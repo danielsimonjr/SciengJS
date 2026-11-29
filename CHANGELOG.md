@@ -6,6 +6,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Changed
 
+- The README roadmap gives the release of the math stage (0.4.0) and of the tikz input type (0.10.0). It said "built" and "built (unreleased)".
 - `docs/ROADMAP.md` lists the work that is planned and not started: viewer reload, hidden and interior edges in the cad drawing, and turned models with a notch in the design-for-manufacture report. The README links to it.
 
 ### Fixed
