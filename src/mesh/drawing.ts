@@ -99,6 +99,13 @@ const BYTES_PER_CONTOUR = 64;
 /** The bytes of the fixed parts of the drawing: the root, the dimensions and the title block, with a title of 80 characters. */
 const FIXED_BYTES = 4096;
 
+/** The bytes of the six groups of the edges, without their paths. */
+const EDGE_GROUP_BYTES = 6 * 96;
+
+/** The dash pattern and the stroke width in millimetres of a hidden edge. */
+const HIDDEN_DASH = "1.5 0.75";
+const HIDDEN_STROKE = 0.25;
+
 /**
  * An upper bound of the bytes of the SVG drawing of the views, computed before the writer starts. The bound counts
  * each point and each contour at its largest, plus the fixed parts.
@@ -112,7 +119,12 @@ export function drawingByteLength(views: CadViews): number {
       points += contour.length;
     }
   }
-  return points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES;
+  for (const view of [views.edges.top, views.edges.front, views.edges.right]) {
+    const segments = view.visible.length + view.hidden.length;
+    contours += segments;
+    points += 2 * segments;
+  }
+  return points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES + EDGE_GROUP_BYTES;
 }
 
 /** A number of the drawing in millimetres, with three decimals at most and no exponent. */
@@ -134,6 +146,17 @@ function contourPath(contour: number[][], map: (point: number[]) => [number, num
 function viewGroup(id: string, contours: number[][][], map: (point: number[]) => [number, number]): string {
   const paths = contours.map((contour) => `  ${contourPath(contour, map)}`);
   return `<g id="${id}">\n${paths.join("\n")}\n</g>`;
+}
+
+/** The SVG group of the visible edges or the hidden edges of one view. Each segment is one open path. */
+function edgeGroup(id: string, segments: number[][][], map: (point: number[]) => [number, number], hidden: boolean): string {
+  const paths = segments.map((s) => {
+    const [x1, y1] = map(s[0]!);
+    const [x2, y2] = map(s[1]!);
+    return `  <path d="M ${coordinate(x1)} ${coordinate(y1)} L ${coordinate(x2)} ${coordinate(y2)}"/>`;
+  });
+  const style = hidden ? ` stroke-dasharray="${HIDDEN_DASH}" stroke-width="${HIDDEN_STROKE}"` : "";
+  return `<g id="${id}"${style}>\n${paths.join("\n")}\n</g>`;
 }
 
 /** A dimension line with its number. The line runs from the start point to the end point. The number has no stroke. */
@@ -236,6 +259,12 @@ export function writeCadDrawingSvg(views: CadViews, options: DrawingOptions): st
     viewGroup("view-top", views.top, top),
     viewGroup("view-front", views.front, front),
     viewGroup("view-right", views.right, right),
+    edgeGroup("view-top-edges", views.edges.top.visible, top, false),
+    edgeGroup("view-top-hidden", views.edges.top.hidden, top, true),
+    edgeGroup("view-front-edges", views.edges.front.visible, front, false),
+    edgeGroup("view-front-hidden", views.edges.front.hidden, front, true),
+    edgeGroup("view-right-edges", views.edges.right.visible, right, false),
+    edgeGroup("view-right-hidden", views.edges.right.hidden, right, true),
     dimWidth,
     dimDepth,
     dimHeight,

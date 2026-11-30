@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 116,
-    "totalTestFiles": 109,
-    "testedCount": 83,
+    "totalSourceFiles": 117,
+    "totalTestFiles": 110,
+    "testedCount": 84,
     "untestedCount": 33,
-    "coveragePercent": "71.6",
+    "coveragePercent": "71.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 116,
-      "testedActive": 83,
+      "activeFiles": 117,
+      "testedActive": 84,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "71.6",
+      "percent": "71.8",
       "breakdown": {
         "active_untested": 33
       }
@@ -102,6 +102,7 @@
     "src/mesh/dfm.ts",
     "src/mesh/drawing.ts",
     "src/mesh/dxf.ts",
+    "src/mesh/edges.ts",
     "src/mesh/glb.ts",
     "src/mesh/index.ts",
     "src/mesh/pinned-three.ts",
@@ -400,6 +401,9 @@
     "src/mesh/dxf.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-dxf.test.ts"
+    ],
+    "src/mesh/edges.ts": [
+      "test/unit/mesh-edges.test.ts"
     ],
     "src/mesh/glb.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -889,6 +893,9 @@
       "src/mesh/read.ts",
       "src/types.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-edges.test.ts": [
+      "src/mesh/edges.ts"
     ],
     "test/unit/mesh-glb.test.ts": [
       "src/core.ts",
