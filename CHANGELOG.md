@@ -6,7 +6,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Added
 
-- The `pdf` drawing of a `cad` document draws the feature edges of each view. A feature edge is an edge where two faces meet at more than 30 degrees. A visible edge is a solid line. A hidden edge is a dashed line of 0.25 mm. A hidden line under a visible line is not drawn. A blind hole, a pocket or a step inside the outline is now visible. `src/mesh/edges.ts` holds the edge finder and the visibility test. The mutation audit `test/mutation/mesh-edges-mutants.json` kills 10 of 10 mutants, with 4 equivalent mutants excluded.
+- The `pdf` drawing of a `cad` document draws the feature edges of each view. A feature edge is an edge where two faces meet at more than 30 degrees, or a silhouette edge of the view, so the sides of a round hole show across its axis. A visible edge is a solid line. A hidden edge is a dashed line of 0.25 mm. A hidden line under a visible line is not drawn. A blind hole, a pocket or a step inside the outline is now visible. `src/mesh/edges.ts` holds the edge finder and the visibility test. The mutation audit `test/mutation/mesh-edges-mutants.json` kills 12 of 12 mutants, with 4 equivalent mutants excluded.
 
 ### Changed
 

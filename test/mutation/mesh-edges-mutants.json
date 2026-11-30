@@ -28,8 +28,8 @@
    "id": "edg-4",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "return n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit;",
-   "replacement": "return n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] > limit;",
+   "original": "if (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit) return true;",
+   "replacement": "if (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] > limit) return true;",
    "equivalent": null
   },
   {
@@ -111,6 +111,22 @@
    "original": "    contours += segments;\n    points += 2 * segments;",
    "replacement": "    contours += segments;",
    "equivalent": "the contour allowance of 64 bytes alone covers one two-point path of at most 60 bytes, so the bound stays above the SVG size"
+  },
+  {
+   "id": "edg-15",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "return silhouette(...n1)[2] * silhouette(...n2)[2] < 0;",
+   "replacement": "return silhouette(...n1)[2] * silhouette(...n2)[2] < -1;",
+   "equivalent": null
+  },
+  {
+   "id": "edg-16",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "featureEdges(mesh, FEATURE_ANGLE, view)",
+   "replacement": "featureEdges(mesh, FEATURE_ANGLE)",
+   "equivalent": null
   }
  ]
 }

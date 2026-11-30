@@ -106,7 +106,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/dfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 90 |
 | `src/mesh/drawing.ts` | @danielsimonjr/sciengjs | src | build-entry | 281 |
 | `src/mesh/dxf.ts` | @danielsimonjr/sciengjs | src | build-entry | 33 |
-| `src/mesh/edges.ts` | @danielsimonjr/sciengjs | src | build-entry | 225 |
+| `src/mesh/edges.ts` | @danielsimonjr/sciengjs | src | build-entry | 230 |
 | `src/mesh/glb.ts` | @danielsimonjr/sciengjs | src | build-entry | 185 |
 | `src/mesh/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/mesh/occt-import-js.d.ts` | @danielsimonjr/sciengjs | src | orphan | 9 |
@@ -263,7 +263,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mermaid-xml.test.ts` | (root) | tests | test | 191 |
 | `test/unit/mesh-3mf.test.ts` | (root) | tests | test | 138 |
 | `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 416 |
-| `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 365 |
+| `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 376 |
 | `test/unit/mesh-dxf.test.ts` | (root) | tests | test | 332 |
 | `test/unit/mesh-edges.test.ts` | (root) | tests | test | 122 |
 | `test/unit/mesh-glb.test.ts` | (root) | tests | test | 111 |

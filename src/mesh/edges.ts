@@ -66,10 +66,11 @@ function normalOf(mesh: EdgeMesh, t: number): [number, number, number] | null {
 }
 
 /**
- * The feature edges of a mesh. Vertices at one position are one vertex, so a mesh that repeats a vertex for each
+ * The feature edges of a mesh. With a view, the silhouette edges of that view are feature edges too, so the
+ * sides of a round hole show in a view across its axis. Vertices at one position are one vertex, so a mesh that repeats a vertex for each
  * face gives the same edges as a welded mesh.
  */
-export function featureEdges(mesh: EdgeMesh, angle = FEATURE_ANGLE): FeatureEdge[] {
+export function featureEdges(mesh: EdgeMesh, angle = FEATURE_ANGLE, silhouette?: View): FeatureEdge[] {
   const p = mesh.positions;
   const ids = new Map<string, number>();
   const weld: number[] = [];
@@ -96,7 +97,11 @@ export function featureEdges(mesh: EdgeMesh, angle = FEATURE_ANGLE): FeatureEdge
     const n1 = normalOf(mesh, edge.faces[0]!);
     const n2 = normalOf(mesh, edge.faces[1]!);
     if (!n1 || !n2) return false;
-    return n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit;
+    if (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit) return true;
+    if (!silhouette) return false;
+    // A silhouette edge: one face turns to the viewer and the other face turns away. The views are linear, so
+    // the depth of a normal is its component along the direction to the viewer.
+    return silhouette(...n1)[2] * silhouette(...n2)[2] < 0;
   });
 }
 
@@ -186,7 +191,7 @@ export function viewEdges(mesh: EdgeMesh, view: View): ViewEdges {
   const grid = triangleGrid(triangles);
   const diagonal = Math.hypot(grid.maxU - grid.minU, grid.maxV - grid.minV);
   const pieces: { edge: number; seg: number[][]; hidden: boolean }[] = [];
-  featureEdges(mesh).forEach((edge, n) => {
+  featureEdges(mesh, FEATURE_ANGLE, view).forEach((edge, n) => {
     const a = at(edge.a);
     const b = at(edge.b);
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);

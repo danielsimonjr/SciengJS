@@ -358,6 +358,17 @@ describe("cad to pdf hidden and interior edges", () => {
     expect(groupBody(svg, "view-top-hidden").match(/<path /g) ?? []).toHaveLength(0);
   });
 
+  test("T-E3 the bore of the plate shows in the front view as two hidden lines 2 mm long at x = 8 and x = 12", async () => {
+    const views = await viewsOf(PLATE);
+    const sides = views.edges.front.hidden.filter((s) => Math.abs(s[0]![0]! - s[1]![0]!) < 1e-6);
+    const xs = [...new Set(sides.map((s) => Math.round(s[0]![0]! * 1000) / 1000))].sort((a, b) => a - b);
+    expect(xs).toEqual([8, 12]);
+    for (const x of xs) {
+      const length = sides.filter((s) => Math.abs(s[0]![0]! - x) < 1e-3).reduce((n, s) => n + Math.abs(s[1]![1]! - s[0]![1]!), 0);
+      expect(length).toBeCloseTo(2, 2);
+    }
+  });
+
   test("T-E2 the byte bound counts the edge segments", async () => {
     const views = await viewsOf(POCKET);
     expect(drawingByteLength(views)).toBeGreaterThanOrEqual(writeCadDrawingSvg(views, { title: "pocket" }).length);

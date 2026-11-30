@@ -460,7 +460,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 225
+      "loc": 230
     },
     {
       "file": "src/mesh/glb.ts",
@@ -1559,7 +1559,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 365
+      "loc": 376
     },
     {
       "file": "test/unit/mesh-dxf.test.ts",
