@@ -2887,6 +2887,20 @@
               "CadMesh"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./edges.ts",
+            "imports": [
+              "VIEWS",
+              "viewEdges"
+            ]
+          },
+          {
+            "file": "./edges.ts",
+            "imports": [
+              "ViewEdges"
+            ],
+            "typeOnly": true
           }
         ],
         "workspaceDependencies": [],
@@ -3143,6 +3157,34 @@
         "functions": [
           "dxfByteLength",
           "writeDxf"
+        ]
+      },
+      "src/mesh/edges.ts": {
+        "description": "The feature edges of a triangle mesh and their visibility in one view of a drawing. A feature edge is an edge with",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "VIEWS",
+          "FEATURE_ANGLE",
+          "EDGE_PIECES",
+          "featureEdges",
+          "viewEdges"
+        ],
+        "interfaces": [
+          "EdgeMesh",
+          "ViewEdges",
+          "FeatureEdge"
+        ],
+        "functions": [
+          "featureEdges",
+          "viewEdges"
+        ],
+        "constants": [
+          "VIEWS",
+          "FEATURE_ANGLE",
+          "EDGE_PIECES"
         ]
       },
       "src/mesh/glb.ts": {
@@ -5659,6 +5701,7 @@
         "src/mesh/dfm.ts",
         "src/mesh/drawing.ts",
         "src/mesh/dxf.ts",
+        "src/mesh/edges.ts",
         "src/mesh/glb.ts",
         "src/mesh/index.ts",
         "src/mesh/occt-import-js.d.ts",

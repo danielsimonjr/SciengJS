@@ -331,3 +331,35 @@ describe("cad to pdf drawing: the room of the dimensions and the title", () => {
     for (const t of texts) expect(t.attrs).toContain('stroke="none"');
   });
 });
+
+/** A plate 20 x 20 x 10 with a blind pocket 6 x 6 and 4 deep at the centre of its top face. */
+const POCKET = {
+  version: 1,
+  model: {
+    type: "difference",
+    children: [
+      { type: "cube", size: [20, 20, 10] },
+      { type: "translate", offset: [7, 7, 6], child: { type: "cube", size: [6, 6, 10] } },
+    ],
+  },
+};
+
+describe("cad to pdf hidden and interior edges", () => {
+  test("T-E1 the front view draws the pocket floor and walls as dashed hidden lines; the top view draws the rim", async () => {
+    const views = await viewsOf(POCKET);
+    const svg = writeCadDrawingSvg(views, { title: "pocket" });
+    expect(svg).toContain('<g id="view-front-hidden" stroke-dasharray=');
+    const hidden = groupBody(svg, "view-front-hidden").match(/<path /g) ?? [];
+    // The floor (one line) and the two wall edges: three hidden lines.
+    expect(hidden.length).toBe(3);
+    const rim = groupBody(svg, "view-top-edges").match(/<path /g) ?? [];
+    // The four outline edges and the four rim edges of the pocket.
+    expect(rim.length).toBe(8);
+    expect(groupBody(svg, "view-top-hidden").match(/<path /g) ?? []).toHaveLength(0);
+  });
+
+  test("T-E2 the byte bound counts the edge segments", async () => {
+    const views = await viewsOf(POCKET);
+    expect(drawingByteLength(views)).toBeGreaterThanOrEqual(writeCadDrawingSvg(views, { title: "pocket" }).length);
+  });
+});

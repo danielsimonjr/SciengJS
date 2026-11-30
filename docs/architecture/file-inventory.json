@@ -1,11 +1,11 @@
 {
-  "totalFiles": 303,
+  "totalFiles": 305,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 109,
+    "build-entry": 110,
     "test-only": 0,
     "orphan": 8,
-    "test": 151,
+    "test": 152,
     "tool": 35,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 35,
-    "src": 117,
-    "tests": 151
+    "src": 118,
+    "tests": 152
   },
   "byPackage": {
-    "(root)": 193,
-    "@danielsimonjr/sciengjs": 110
+    "(root)": 194,
+    "@danielsimonjr/sciengjs": 111
   },
   "files": [
     {
@@ -418,7 +418,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 674
+      "loc": 686
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -446,7 +446,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 252
+      "loc": 281
     },
     {
       "file": "src/mesh/dxf.ts",
@@ -454,6 +454,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 33
+    },
+    {
+      "file": "src/mesh/edges.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 225
     },
     {
       "file": "src/mesh/glb.ts",
@@ -1552,7 +1559,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 333
+      "loc": 365
     },
     {
       "file": "test/unit/mesh-dxf.test.ts",
@@ -1560,6 +1567,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 332
+    },
+    {
+      "file": "test/unit/mesh-edges.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 122
     },
     {
       "file": "test/unit/mesh-glb.test.ts",

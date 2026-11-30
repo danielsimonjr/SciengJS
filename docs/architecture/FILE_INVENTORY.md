@@ -8,37 +8,37 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 303
+**Total files**: 305
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 109 | A `src`-area file that is an entry root. |
+| `build-entry` | 110 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 151 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 152 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 35 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **303** | |
+| **Total** | **305** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 117 |
-| `tests` | 151 |
+| `src` | 118 |
+| `tests` | 152 |
 | `tools` | 35 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 193 |
-| `@danielsimonjr/sciengjs` | 110 |
+| `(root)` | 194 |
+| `@danielsimonjr/sciengjs` | 111 |
 
 ## All files
 
@@ -100,12 +100,13 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 51 |
 | `src/mesh/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 37 |
 | `src/mesh/backend-stl.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
-| `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 674 |
+| `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 686 |
 | `src/mesh/cad-builder.ts` | @danielsimonjr/sciengjs | src | build-entry | 126 |
 | `src/mesh/cad-document.ts` | @danielsimonjr/sciengjs | src | build-entry | 462 |
 | `src/mesh/dfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 90 |
-| `src/mesh/drawing.ts` | @danielsimonjr/sciengjs | src | build-entry | 252 |
+| `src/mesh/drawing.ts` | @danielsimonjr/sciengjs | src | build-entry | 281 |
 | `src/mesh/dxf.ts` | @danielsimonjr/sciengjs | src | build-entry | 33 |
+| `src/mesh/edges.ts` | @danielsimonjr/sciengjs | src | build-entry | 225 |
 | `src/mesh/glb.ts` | @danielsimonjr/sciengjs | src | build-entry | 185 |
 | `src/mesh/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/mesh/occt-import-js.d.ts` | @danielsimonjr/sciengjs | src | orphan | 9 |
@@ -262,8 +263,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mermaid-xml.test.ts` | (root) | tests | test | 191 |
 | `test/unit/mesh-3mf.test.ts` | (root) | tests | test | 138 |
 | `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 416 |
-| `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 333 |
+| `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 365 |
 | `test/unit/mesh-dxf.test.ts` | (root) | tests | test | 332 |
+| `test/unit/mesh-edges.test.ts` | (root) | tests | test | 122 |
 | `test/unit/mesh-glb.test.ts` | (root) | tests | test | 111 |
 | `test/unit/mesh-large.test.ts` | (root) | tests | test | 53 |
 | `test/unit/mesh-limit.test.ts` | (root) | tests | test | 50 |

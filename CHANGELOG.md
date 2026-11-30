@@ -4,6 +4,10 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- The `pdf` drawing of a `cad` document draws the feature edges of each view. A feature edge is an edge where two faces meet at more than 30 degrees. A visible edge is a solid line. A hidden edge is a dashed line of 0.25 mm. A hidden line under a visible line is not drawn. A blind hole, a pocket or a step inside the outline is now visible. `src/mesh/edges.ts` holds the edge finder and the visibility test. The mutation audit `test/mutation/mesh-edges-mutants.json` kills 10 of 10 mutants, with 4 equivalent mutants excluded.
+
 ### Changed
 
 - The README roadmap gives the release of the math stage (0.4.0) and of the tikz input type (0.10.0). It said "built" and "built (unreleased)".

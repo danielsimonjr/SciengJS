@@ -13,9 +13,9 @@ The HTML viewer of a `cad` document or a STEP, IGES or BREP file loads the model
 - That option touches the network rule of the engine. The design records the choice first, in its own commit.
 - The engine package does not change for this item. The tool is for development.
 
-### Hidden and interior edges in the cad drawing
+### Hole callouts in the cad drawing
 
-The `pdf` drawing of a `cad` document shows the outline of each view only. A blind hole, a pocket or a step inside the outline is not visible. A later increment can add the visible interior edges and the hidden edges as dashed lines.
+The `pdf` drawing of a `cad` document draws the visible and the hidden edges of each view. It gives no callout for a hole. A later increment can add a callout with the diameter and the depth of each round hole.
 
 ### Turned models with a notch in the design-for-manufacture report
 

@@ -50,7 +50,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 23 files
+- **mesh**: 24 files
 - **plot**: 8 files
 - **raster**: 2 files
 - **sysml**: 8 files
@@ -1078,6 +1078,8 @@ The codebase is organized into the following modules:
 | `./cad-document.ts` | `CadDocument, ProfileNode, Rgb, SolidNode` | Import (type-only) |
 | `./cad-document.ts` | `DEFAULT_SEGMENTS` | Import |
 | `./read.ts` | `CadFace, CadMesh` | Import (type-only) |
+| `./edges.ts` | `VIEWS, viewEdges` | Import |
+| `./edges.ts` | `ViewEdges` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1162,6 +1164,16 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `dxfByteLength`, `writeDxf`
+
+---
+
+### `src/mesh/edges.ts` - The feature edges of a triangle mesh and their visibility in one view of a drawing. A feature edge is an edge with
+
+**Exports:**
+- Interfaces: `EdgeMesh`, `ViewEdges`, `FeatureEdge`
+- Types: `View`
+- Functions: `featureEdges`, `viewEdges`
+- Constants: `VIEWS`, `FEATURE_ANGLE`, `EDGE_PIECES`
 
 ---
 
@@ -2011,12 +2023,12 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-glb` | 6 files | 8 files |
 | `src/browser/render` | 6 files | 7 files |
 | `src/graph/backend-png` | 7 files | 5 files |
+| `src/mesh/cad-build` | 4 files | 7 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/tex/index` | 11 files | 0 files |
 | `src/browser/input` | 1 file | 9 files |
 | `src/mermaid/common` | 2 files | 8 files |
 | `src/mermaid/render` | 6 files | 4 files |
-| `src/mesh/cad-build` | 3 files | 7 files |
 | `src/tex/stage` | 6 files | 4 files |
 | `src/config` | 3 files | 6 files |
 | `src/core` | 7 files | 1 file |
@@ -2140,7 +2152,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...13 more]
+        N60[...14 more]
     end
 
     subgraph Plot
@@ -2293,17 +2305,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 303 |
+| Total Source Files | 305 |
 | Subsystems | 17 |
-| Total Lines of Code | 36073 |
-| Total Exports | 760 |
+| Total Lines of Code | 36493 |
+| Total Exports | 769 |
 | Total Re-exports | 185 |
 | Total Classes | 7 |
-| Total Interfaces | 154 |
-| Total Functions | 303 |
+| Total Interfaces | 157 |
+| Total Functions | 305 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 92 |
+| Type-only Imports | 94 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

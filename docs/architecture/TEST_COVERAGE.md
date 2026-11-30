@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 116 |
-| Total Test Files | 109 |
-| Source Files with Tests | 83 |
+| Total Source Files | 117 |
+| Total Test Files | 110 |
+| Source Files with Tests | 84 |
 | Source Files without Tests | 33 |
-| Coverage (raw, direct-import) | **71.6%** |
+| Coverage (raw, direct-import) | **71.8%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -149,6 +149,7 @@ The following 33 source files are not directly imported by any test file:
 | `mesh/dfm.ts` | `mesh-viewer.test.ts` |
 | `mesh/drawing.ts` | `mesh-viewer.test.ts`, `mesh-drawing.test.ts` |
 | `mesh/dxf.ts` | `mesh-viewer.test.ts`, `mesh-dxf.test.ts` |
+| `mesh/edges.ts` | `mesh-edges.test.ts` |
 | `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts` |
 | `mesh/index.ts` | `mesh-viewer.test.ts` |
 | `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
@@ -256,6 +257,7 @@ The following 33 source files are not directly imported by any test file:
 | `unit/mesh-dfm.test.ts` | 3 files |
 | `unit/mesh-drawing.test.ts` | 7 files |
 | `unit/mesh-dxf.test.ts` | 8 files |
+| `unit/mesh-edges.test.ts` | 1 files |
 | `unit/mesh-glb.test.ts` | 3 files |
 | `unit/mesh-large.test.ts` | 3 files |
 | `unit/mesh-limit.test.ts` | 3 files |

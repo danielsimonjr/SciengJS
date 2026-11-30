@@ -2,6 +2,8 @@ import { RenderError } from "../errors.ts";
 import type { CadDocument, ProfileNode, Rgb, SolidNode } from "./cad-document.ts";
 import { DEFAULT_SEGMENTS } from "./cad-document.ts";
 import type { CadFace, CadMesh } from "./read.ts";
+import { VIEWS, viewEdges } from "./edges.ts";
+import type { ViewEdges } from "./edges.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
 interface ManifoldModule {
@@ -321,6 +323,18 @@ export interface CadViews {
   min: number[];
   max: number[];
   colored: boolean;
+  /** The feature edges of each view: the visible edges and the hidden edges, as segments in view coordinates. */
+  edges: { top: ViewEdges; front: ViewEdges; right: ViewEdges };
+}
+
+/** The x, y and z of each vertex of the mesh of a solid, and its triangles. */
+function positionsOf(solid: Solid): { positions: Float32Array; triangles: ArrayLike<number> } {
+  const mesh = solid.getMesh();
+  const positions = new Float32Array((mesh.vertProperties.length / mesh.numProp) * 3);
+  for (let v = 0; v < positions.length / 3; v++) {
+    for (let c = 0; c < 3; c++) positions[v * 3 + c] = mesh.vertProperties[v * mesh.numProp + c]!;
+  }
+  return { positions, triangles: mesh.triVerts };
 }
 
 /** Drops the contours with no area. A contour with no area is an artefact of the projection. */
@@ -352,7 +366,9 @@ export function drawCadViews(document: CadDocument, maxFacets: number): Promise<
     const turned = build.keep(solid.rotate([0, 0, -90]));
     const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());
     const colored = [...build.colors.values()].some((c) => c !== null);
-    return { top, front, right, min: [...min], max: [...max], colored };
+    const mesh = positionsOf(solid);
+    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };
+    return { top, front, right, min: [...min], max: [...max], colored, edges };
   });
 }
 
@@ -398,11 +414,7 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
   return withSolid(document, maxFacets, (solid, build) => {
     if (solid.numTri() === 0) throw new RenderError("E_INPUT", "the model holds no solid");
     const { min, max } = solid.boundingBox();
-    const mesh = solid.getMesh();
-    const positions = new Float32Array(mesh.vertProperties.length / mesh.numProp * 3);
-    for (let v = 0; v < positions.length / 3; v++) {
-      for (let c = 0; c < 3; c++) positions[v * 3 + c] = mesh.vertProperties[v * mesh.numProp + c]!;
-    }
+    const { positions, triangles } = positionsOf(solid);
     const thin: ThinSection[] = [];
     const narrow: ThinSection[] = [];
     for (const { axis, index, angles } of SECTION_AXES) {
@@ -424,7 +436,7 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
       volume: solid.volume(),
       area: solid.surfaceArea(),
       positions,
-      triangles: Uint32Array.from(mesh.triVerts),
+      triangles: Uint32Array.from(triangles),
       thin,
       narrow,
     };

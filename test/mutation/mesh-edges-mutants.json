@@ -1,0 +1,116 @@
+{
+ "mutants": [
+  {
+   "id": "edg-1",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "front: (x: number, y: number, z: number): [number, number, number] => [x, z, -y]",
+   "replacement": "front: (x: number, y: number, z: number): [number, number, number] => [x, z, y]",
+   "equivalent": null
+  },
+  {
+   "id": "edg-2",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "right: (x: number, y: number, z: number): [number, number, number] => [y, z, x]",
+   "replacement": "right: (x: number, y: number, z: number): [number, number, number] => [y, z, -x]",
+   "equivalent": null
+  },
+  {
+   "id": "edg-3",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (edge.faces.length !== 2) return true;",
+   "replacement": "if (edge.faces.length !== 2) return false;",
+   "equivalent": null
+  },
+  {
+   "id": "edg-4",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "return n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit;",
+   "replacement": "return n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] > limit;",
+   "equivalent": null
+  },
+  {
+   "id": "edg-5",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (w1 < tolerance || w2 < tolerance || w3 < tolerance) return null;",
+   "replacement": "if (w1 < tolerance || w2 < tolerance) return null;",
+   "equivalent": null
+  },
+  {
+   "id": "edg-6",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "return depth !== null && depth > mid[2] + EPSILON * 1000;",
+   "replacement": "return depth !== null && depth < mid[2] - EPSILON * 1000;",
+   "equivalent": null
+  },
+  {
+   "id": "edg-7",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (own.has(t.index) ||",
+   "replacement": "if (",
+   "equivalent": "a triangle that holds the edge has the depth of the edge on the edge, so the test depth > edge depth + 0.001 is false for it; the exclusion guards rounding only"
+  },
+  {
+   "id": "edg-8",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (kept.some((k) => onSegment(mid, k.seg))) continue;",
+   "replacement": "if (false) continue;",
+   "equivalent": null
+  },
+  {
+   "id": "edg-9",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (Math.abs(area) < EPSILON * EPSILON) continue;",
+   "replacement": "if (false) continue;",
+   "equivalent": "a triangle with no area gives NaN weights in depthAt, and a NaN comparison covers nothing; the skip saves time only"
+  },
+  {
+   "id": "edg-10",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (length < EPSILON) return;",
+   "replacement": "if (false) return;",
+   "equivalent": "an edge seen end on is a point at the end of another drawn edge, so the check of drawn pieces drops it; the skip saves time only"
+  },
+  {
+   "id": "edg-11",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "if (k < -EPSILON || k > 1 + EPSILON) return false;",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "edg-12",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges.test.ts",
+   "original": "for (let i = cell(t.minU, minU, du); i <= cell(t.maxU, minU, du); i++) {",
+   "replacement": "for (let i = cell(t.minU, minU, du); i < cell(t.maxU, minU, du); i++) {",
+   "equivalent": null
+  },
+  {
+   "id": "edg-13",
+   "file": "src/mesh/drawing.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "const style = hidden ? ` stroke-dasharray",
+   "replacement": "const style = !hidden ? ` stroke-dasharray",
+   "equivalent": null
+  },
+  {
+   "id": "edg-14",
+   "file": "src/mesh/drawing.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "    contours += segments;\n    points += 2 * segments;",
+   "replacement": "    contours += segments;",
+   "equivalent": "the contour allowance of 64 bytes alone covers one two-point path of at most 60 bytes, so the bound stays above the SVG size"
+  }
+ ]
+}
