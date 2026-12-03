@@ -82,13 +82,16 @@ describe("the glb output of the samples", () => {
     expect(doc.materials[0]!.baseColorFactor).toEqual([0.8, 0.8, 0.8, 1]);
   });
 
-  test("the positions carry the millimetre values by default and the metre values with linearUnit meter", async () => {
-    const mm = readGlb((await renderGlb("step", STEP)).bytes);
-    const m = readGlb((await renderGlb("step", STEP, { linearUnit: "meter" })).bytes);
-    const mmMax = Math.max(...mm.primitives.flatMap((p) => Array.from(p.positions)).map(Math.abs));
-    const mMax = Math.max(...m.primitives.flatMap((p) => Array.from(p.positions)).map(Math.abs));
-    expect(mmMax).toBeCloseTo(15, 3);
-    expect(mMax).toBeCloseTo(0.015, 6);
+  // One render is one worker with a cold OpenCascade start (0.45 to 1.1 s alone). One test per render keeps each test inside the 5 s default under load.
+  const maxAbs = (glb: ReturnType<typeof readGlb>): number =>
+    Math.max(...glb.primitives.flatMap((p) => Array.from(p.positions)).map(Math.abs));
+
+  test("the positions carry the millimetre values by default", async () => {
+    expect(maxAbs(readGlb((await renderGlb("step", STEP)).bytes))).toBeCloseTo(15, 3);
+  });
+
+  test("the positions carry the metre values with linearUnit meter", async () => {
+    expect(maxAbs(readGlb((await renderGlb("step", STEP, { linearUnit: "meter" })).bytes))).toBeCloseTo(0.015, 6);
   });
 });
 
