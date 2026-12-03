@@ -14,6 +14,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Changed
 
+- Three tests no longer fail the 5 s default timeout under load. The glb unit test and the DFM hairline test now hold one render each, because each render starts a worker with a cold OpenCascade (0.45 to 1.1 s alone). The gallery command line test runs a child process (1.7 s alone) and has a 30 s limit.
 - The README roadmap gives the release of the math stage (0.4.0) and of the tikz input type (0.10.0). It said "built" and "built (unreleased)".
 - `docs/ROADMAP.md` lists the work that is planned and not started: viewer reload, hidden and interior edges in the cad drawing, and turned models with a notch in the design-for-manufacture report. The README links to it.
 

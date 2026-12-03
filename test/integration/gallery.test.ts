@@ -56,7 +56,7 @@ describe("gallery on real fixtures without a browser or TeX", () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  });
+  }, 30000); // a bun child process: 1.7 s alone, over 5 s under load
 
   test("the command line exits 2 when the value of --out is an option", () => {
     const folder = mkdtempSync(join(tmpdir(), "gallery-flag-"));
