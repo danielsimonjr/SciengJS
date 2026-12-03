@@ -4,6 +4,8 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-03
+
 ### Security
 
 - The `trials/t3-tex` trial pins `underscore` to `^1.13.8` through `overrides`. `jison` 0.4.18 reaches `underscore` 1.1.x through `nomnom`, and no `jison` release fixes it. This clears the high advisory GHSA-qpx9-hpmf-5gmw. A smoke test loads `nomnom` and `jison` and generates a parser.
@@ -12,6 +14,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 - The `pdf` drawing of a `cad` document gives a callout for each round hole whose axis is the X, the Y or the Z axis. The engine finds the holes from the mesh of the solid: a closed ring of wall triangles on one circle with normals toward the axis. The callout reads `Ø8 THRU` for a through hole and `Ø3 x 3` (diameter, depth) for a blind hole, with the diameter rounded to two decimals. Equal holes share one callout with their count, for example `2X Ø4 THRU`. The callout is in the view where the hole is a circle. A hole with its axis off the three axes, a square pocket and a pin get no callout.
 - The `pdf` drawing of a `cad` document draws the feature edges of each view. A feature edge is an edge where two faces meet at more than 30 degrees, or a silhouette edge of the view, so the sides of a round hole show across its axis. A visible edge is a solid line. A hidden edge is a dashed line of 0.25 mm. A hidden line under a visible line is not drawn. A blind hole, a pocket or a step inside the outline is now visible. `src/mesh/edges.ts` holds the edge finder and the visibility test. The mutation audit `test/mutation/mesh-edges-mutants.json` kills 12 of 12 mutants, with 4 equivalent mutants excluded.
+- A fixture gallery renders every corpus fixture through the public render and writes one HTML page of the results: `bun test/corpus/gallery.ts --out <folder>`. The page shows each image, the error of each rejection and the reason of each skip.
 
 ### Changed
 
@@ -22,10 +25,6 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 ### Fixed
 
 - The review page of the Mermaid corpus (`docs/analysis/i3-mermaid-corpus.html`) shows the approval state of `approval.json`: 9 of 9 sources approved. The page was not written again after the approval and showed 0 of 9.
-
-### Added
-
-- A fixture gallery renders every corpus fixture through the public render and writes one HTML page of the results: `bun test/corpus/gallery.ts --out <folder>`. The page shows each image, the error of each rejection and the reason of each skip.
 
 ## [1.0.8] - 2026-11-06
 
