@@ -10,5 +10,8 @@
     "flex-js": "1.0.5",
     "jison": "0.4.18",
     "node-kpathsea": "file:shim"
+  },
+  "overrides": {
+    "underscore": "^1.13.8"
   }
 }

@@ -4,6 +4,10 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Security
+
+- The `trials/t3-tex` trial pins `underscore` to `^1.13.8` through `overrides`. `jison` 0.4.18 reaches `underscore` 1.1.x through `nomnom`, and no `jison` release fixes it. This clears the high advisory GHSA-qpx9-hpmf-5gmw. A smoke test loads `nomnom` and `jison` and generates a parser.
+
 ### Added
 
 - The `pdf` drawing of a `cad` document draws the feature edges of each view. A feature edge is an edge where two faces meet at more than 30 degrees, or a silhouette edge of the view, so the sides of a round hole show across its axis. A visible edge is a solid line. A hidden edge is a dashed line of 0.25 mm. A hidden line under a visible line is not drawn. A blind hole, a pocket or a step inside the outline is now visible. `src/mesh/edges.ts` holds the edge finder and the visibility test. The mutation audit `test/mutation/mesh-edges-mutants.json` kills 12 of 12 mutants, with 4 equivalent mutants excluded.
