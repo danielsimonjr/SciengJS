@@ -50,7 +50,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 24 files
+- **mesh**: 25 files
 - **plot**: 8 files
 - **raster**: 2 files
 - **sysml**: 8 files
@@ -1080,6 +1080,8 @@ The codebase is organized into the following modules:
 | `./read.ts` | `CadFace, CadMesh` | Import (type-only) |
 | `./edges.ts` | `VIEWS, viewEdges` | Import |
 | `./edges.ts` | `ViewEdges` | Import (type-only) |
+| `./holes.ts` | `findHoles` | Import |
+| `./holes.ts` | `Hole` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1151,6 +1153,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./cad-build.ts` | `CadViews` | Import (type-only) |
+| `./holes.ts` | `Hole` | Import (type-only) |
 | `./threemf.ts` | `escapeXml` | Import |
 
 **Exports:**
@@ -1188,6 +1191,19 @@ The codebase is organized into the following modules:
 **Exports:**
 - Functions: `triangleGroups`, `writeGlb`
 - Constants: `DEFAULT_COLOUR`
+
+---
+
+### `src/mesh/holes.ts` - The round holes of a triangle mesh whose axis is the X, the Y or the Z axis. A hole is a closed ring of wall
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./edges.ts` | `EdgeMesh` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `Hole`
+- Functions: `findHoles`
 
 ---
 
@@ -2023,7 +2039,7 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-glb` | 6 files | 8 files |
 | `src/browser/render` | 6 files | 7 files |
 | `src/graph/backend-png` | 7 files | 5 files |
-| `src/mesh/cad-build` | 4 files | 7 files |
+| `src/mesh/cad-build` | 5 files | 7 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/tex/index` | 11 files | 0 files |
 | `src/browser/input` | 1 file | 9 files |
@@ -2152,7 +2168,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...14 more]
+        N60[...15 more]
     end
 
     subgraph Plot
@@ -2305,17 +2321,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 305 |
+| Total Source Files | 307 |
 | Subsystems | 17 |
-| Total Lines of Code | 36509 |
-| Total Exports | 769 |
+| Total Lines of Code | 36802 |
+| Total Exports | 771 |
 | Total Re-exports | 185 |
 | Total Classes | 7 |
-| Total Interfaces | 157 |
-| Total Functions | 305 |
+| Total Interfaces | 158 |
+| Total Functions | 306 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 94 |
+| Type-only Imports | 97 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

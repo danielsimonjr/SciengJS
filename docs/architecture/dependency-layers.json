@@ -2901,6 +2901,19 @@
               "ViewEdges"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./holes.ts",
+            "imports": [
+              "findHoles"
+            ]
+          },
+          {
+            "file": "./holes.ts",
+            "imports": [
+              "Hole"
+            ],
+            "typeOnly": true
           }
         ],
         "workspaceDependencies": [],
@@ -3112,6 +3125,13 @@
             "typeOnly": true
           },
           {
+            "file": "./holes.ts",
+            "imports": [
+              "Hole"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "./threemf.ts",
             "imports": [
               "escapeXml"
@@ -3219,6 +3239,30 @@
         ],
         "constants": [
           "DEFAULT_COLOUR"
+        ]
+      },
+      "src/mesh/holes.ts": {
+        "description": "The round holes of a triangle mesh whose axis is the X, the Y or the Z axis. A hole is a closed ring of wall",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "findHoles"
+        ],
+        "interfaces": [
+          "Hole"
+        ],
+        "functions": [
+          "findHoles"
         ]
       },
       "src/mesh/index.ts": {
@@ -5703,6 +5747,7 @@
         "src/mesh/dxf.ts",
         "src/mesh/edges.ts",
         "src/mesh/glb.ts",
+        "src/mesh/holes.ts",
         "src/mesh/index.ts",
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/pinned-three.ts",

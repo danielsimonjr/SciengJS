@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 305
+  totalFiles: 307
   totalModules: 3
-  totalExports: 769
+  totalExports: 771
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -1919,6 +1919,14 @@ modules:
           imports:
             - ViewEdges
           typeOnly: true
+        - file: src/mesh/holes.ts
+          imports:
+            - findHoles
+          typeOnly: false
+        - file: src/mesh/holes.ts
+          imports:
+            - Hole
+          typeOnly: true
       exports:
         - loadManifold
         - CadBuildResult
@@ -2048,6 +2056,10 @@ modules:
           imports:
             - CadViews
           typeOnly: true
+        - file: src/mesh/holes.ts
+          imports:
+            - Hole
+          typeOnly: true
         - file: src/mesh/threemf.ts
           imports:
             - escapeXml
@@ -2100,6 +2112,17 @@ modules:
         - DEFAULT_COLOUR
         - triangleGroups
         - writeGlb
+    src/mesh/holes.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/edges.ts
+          imports:
+            - EdgeMesh
+          typeOnly: true
+      exports:
+        - Hole
+        - findHoles
     src/mesh/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5525,6 +5548,24 @@ modules:
             - readGlb
           typeOnly: false
       exports: []
+    test/unit/mesh-holes.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/cad-build.ts
+          imports:
+            - drawCadViews
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - parseCadDocument
+          typeOnly: false
+        - file: src/mesh/drawing.ts
+          imports:
+            - writeCadDrawingSvg
+          typeOnly: false
+      exports: []
     test/unit/mesh-large.test.ts:
       externalDependencies:
         - bun:test
@@ -6361,19 +6402,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 305
-  totalSourceFiles: 305
+  totalTypeScriptFiles: 307
+  totalSourceFiles: 307
   totalModules: 3
-  totalLinesOfCode: 36509
-  totalExports: 769
-  entryRoots: 110
-  reachableFiles: 110
+  totalLinesOfCode: 36802
+  totalExports: 771
+  entryRoots: 111
+  reachableFiles: 111
   dormantFiles: 8
   orphanedFiles: 8
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 94
+  totalTypeOnlyImports: 97
   noImporterFileCount: 8
   unusedExportsCount: 56
   circularDepsTruncated: false
@@ -6382,8 +6423,8 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 157
-  totalFunctions: 305
+  totalInterfaces: 158
+  totalFunctions: 306
   totalTypeGuards: 6
   totalEnums: 0
   totalConstants: 81
@@ -6457,6 +6498,7 @@ reachability:
     - src/mesh/dxf.ts
     - src/mesh/edges.ts
     - src/mesh/glb.ts
+    - src/mesh/holes.ts
     - src/mesh/pinned-three.ts
     - src/mesh/read.ts
     - src/mesh/stl.ts
@@ -6500,7 +6542,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 110
+  reachableCount: 111
   dormantCount: 8
   orphaned:
     - src/mesh/occt-import-js.d.ts

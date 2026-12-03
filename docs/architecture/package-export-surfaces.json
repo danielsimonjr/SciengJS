@@ -192,6 +192,7 @@
       "estimateGlbBytes",
       "extrude",
       "featureEdges",
+      "findHoles",
       "intersection",
       "layoutViews",
       "loadManifold",
