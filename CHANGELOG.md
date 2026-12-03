@@ -4,6 +4,11 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Security
+
+- The lockfile moves `glob` from 14.0.3 to 14.0.6 and `minimatch` from 11.0.4 to 11.0.8. Both come in through `@mathjax/src`, `mj-context-menu` and `rimraf`. This clears the high advisory GHSA-cf2h-pxjq-68xw and the advisories GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-qxr8-q827-836c. No range in `package.json` changes.
+- One low advisory remains: KaTeX GHSA-238p-pmpm-9mq7. `mermaid` 11.17.2, a dev dependency, requires `katex` `^0.16.47`, and the fix is in 0.18.2.
+
 ## [1.0.9] - 2026-12-03
 
 ### Security
