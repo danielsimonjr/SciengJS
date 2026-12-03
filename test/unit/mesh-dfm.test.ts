@@ -228,7 +228,8 @@ describe("cad to md (design for manufacture)", () => {
     expect(row(await text(request(pair, { minGap: 0.3 })), "Minimum gap")[1]).toBe("pass");
   });
 
-  test("a hairline slot 0.01 mm wide fails the gap check; a hairline fin 0.01 mm thick fails the wall check; a 0.3 mm hole fails the gap check", async () => {
+  // Each request is one worker with a cold OpenCascade start and a section scan. One test per request keeps each test inside the 5 s default under load.
+  test("a hairline slot 0.01 mm wide fails the gap check", async () => {
     const slit = {
       type: "difference",
       children: [
@@ -237,9 +238,15 @@ describe("cad to md (design for manufacture)", () => {
       ],
     };
     expect(row(await text(request(slit)), "Minimum gap")[1]).toBe("fail");
+  });
+
+  test("a hairline fin 0.01 mm thick fails the wall check", async () => {
     const fin = { ...FIN, children: [FIN.children[0], { type: "translate", offset: [18, 0, 5], child: { type: "cube", size: [0.01, 10, 5] } }] };
     expect(row(await text(request(fin)), "Minimum wall")[1]).toBe("fail");
-    // A hole of diameter 0.3 mm has no side longer than 0.75 of the minimum gap: the inscribed disc finds it.
+  });
+
+  // A hole of diameter 0.3 mm has no side longer than 0.75 of the minimum gap: the inscribed disc finds it.
+  test("a 0.3 mm hole fails the gap check", async () => {
     expect(row(await text(request(drilled(0.3))), "Minimum gap")[1]).toBe("fail");
   });
 
