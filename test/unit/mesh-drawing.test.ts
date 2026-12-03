@@ -327,7 +327,8 @@ describe("cad to pdf drawing: the room of the dimensions and the title", () => {
 
   test("T14 every text has no stroke, so the glyphs are filled once", async () => {
     const texts = textsOf(writeCadDrawingSvg(await viewsOf(PLATE), { title: "plate" }));
-    expect(texts.length).toBe(7);
+    // Three dimensions, four title block lines and the callout of the through hole of the plate.
+    expect(texts.length).toBe(8);
     for (const t of texts) expect(t.attrs).toContain('stroke="none"');
   });
 });

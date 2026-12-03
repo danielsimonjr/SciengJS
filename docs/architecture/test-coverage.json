@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 117,
-    "totalTestFiles": 110,
+    "totalSourceFiles": 118,
+    "totalTestFiles": 111,
     "testedCount": 84,
-    "untestedCount": 33,
-    "coveragePercent": "71.8",
+    "untestedCount": 34,
+    "coveragePercent": "71.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 117,
+      "activeFiles": 118,
       "testedActive": 84,
-      "activeUntested": 33,
+      "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "71.8",
+      "percent": "71.2",
       "breakdown": {
-        "active_untested": 33
+        "active_untested": 34
       }
     }
   },
@@ -29,6 +29,7 @@
     "src/mermaid/backend-svg.ts",
     "src/mermaid/index.ts",
     "src/mesh/backend-png.ts",
+    "src/mesh/holes.ts",
     "src/mesh/viewer-script.ts",
     "src/plot/backend-html.ts",
     "src/plot/backend-png.ts",
@@ -379,7 +380,8 @@
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/mesh-drawing.test.ts",
-      "test/unit/mesh-dxf.test.ts"
+      "test/unit/mesh-dxf.test.ts",
+      "test/unit/mesh-holes.test.ts"
     ],
     "src/mesh/cad-builder.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -389,14 +391,16 @@
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/cad-document.test.ts",
-      "test/unit/mesh-drawing.test.ts"
+      "test/unit/mesh-drawing.test.ts",
+      "test/unit/mesh-holes.test.ts"
     ],
     "src/mesh/dfm.ts": [
       "test/integration/mesh-viewer.test.ts"
     ],
     "src/mesh/drawing.ts": [
       "test/integration/mesh-viewer.test.ts",
-      "test/unit/mesh-drawing.test.ts"
+      "test/unit/mesh-drawing.test.ts",
+      "test/unit/mesh-holes.test.ts"
     ],
     "src/mesh/dxf.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -409,6 +413,7 @@
       "test/integration/mesh-viewer.test.ts",
       "test/unit/glb-writer.test.ts"
     ],
+    "src/mesh/holes.ts": [],
     "src/mesh/index.ts": [
       "test/integration/mesh-viewer.test.ts"
     ],
@@ -902,6 +907,11 @@
       "src/registry.ts",
       "src/mesh/read.ts"
     ],
+    "test/unit/mesh-holes.test.ts": [
+      "src/mesh/cad-build.ts",
+      "src/mesh/cad-document.ts",
+      "src/mesh/drawing.ts"
+    ],
     "test/unit/mesh-large.test.ts": [
       "src/config.ts",
       "src/core.ts",
@@ -1083,6 +1093,10 @@
     },
     {
       "file": "src/mesh/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/mesh/holes.ts",
       "category": null
     },
     {

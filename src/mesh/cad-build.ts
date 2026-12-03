@@ -4,6 +4,8 @@ import { DEFAULT_SEGMENTS } from "./cad-document.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 import { VIEWS, viewEdges } from "./edges.ts";
 import type { ViewEdges } from "./edges.ts";
+import { findHoles } from "./holes.ts";
+import type { Hole } from "./holes.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
 interface ManifoldModule {
@@ -325,6 +327,8 @@ export interface CadViews {
   colored: boolean;
   /** The feature edges of each view: the visible edges and the hidden edges, as segments in view coordinates. */
   edges: { top: ViewEdges; front: ViewEdges; right: ViewEdges };
+  /** The round holes along the X, the Y or the Z axis, found from the mesh of the solid. */
+  holes: Hole[];
 }
 
 /** The x, y and z of each vertex of the mesh of a solid, and its triangles. */
@@ -368,7 +372,7 @@ export function drawCadViews(document: CadDocument, maxFacets: number): Promise<
     const colored = [...build.colors.values()].some((c) => c !== null);
     const mesh = positionsOf(solid);
     const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };
-    return { top, front, right, min: [...min], max: [...max], colored, edges };
+    return { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };
   });
 }
 

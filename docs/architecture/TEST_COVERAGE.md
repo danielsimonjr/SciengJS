@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 117 |
-| Total Test Files | 110 |
+| Total Source Files | 118 |
+| Total Test Files | 111 |
 | Source Files with Tests | 84 |
-| Source Files without Tests | 33 |
-| Coverage (raw, direct-import) | **71.8%** |
+| Source Files without Tests | 34 |
+| Coverage (raw, direct-import) | **71.2%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 33 source files are not directly imported by any test file:
+The following 34 source files are not directly imported by any test file:
 
 ### browser/
 
@@ -47,6 +47,7 @@ The following 33 source files are not directly imported by any test file:
 ### mesh/
 
 - `src/mesh/backend-png.ts`
+- `src/mesh/holes.ts`
 - `src/mesh/viewer-script.ts`
 
 ### plot/
@@ -143,11 +144,11 @@ The following 33 source files are not directly imported by any test file:
 | `mesh/backend-html.ts` | `cad-build.test.ts` |
 | `mesh/backend-pdf.ts` | `mesh-drawing.test.ts` |
 | `mesh/backend-stl.ts` | `cad-build.test.ts`, `mesh-3mf.test.ts` |
-| `mesh/cad-build.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts` |
+| `mesh/cad-build.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-holes.test.ts` |
 | `mesh/cad-builder.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts` |
-| `mesh/cad-document.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-document.test.ts`, `mesh-drawing.test.ts` |
+| `mesh/cad-document.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-document.test.ts`, `mesh-drawing.test.ts`, `mesh-holes.test.ts` |
 | `mesh/dfm.ts` | `mesh-viewer.test.ts` |
-| `mesh/drawing.ts` | `mesh-viewer.test.ts`, `mesh-drawing.test.ts` |
+| `mesh/drawing.ts` | `mesh-viewer.test.ts`, `mesh-drawing.test.ts`, `mesh-holes.test.ts` |
 | `mesh/dxf.ts` | `mesh-viewer.test.ts`, `mesh-dxf.test.ts` |
 | `mesh/edges.ts` | `mesh-edges.test.ts` |
 | `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts` |
@@ -259,6 +260,7 @@ The following 33 source files are not directly imported by any test file:
 | `unit/mesh-dxf.test.ts` | 8 files |
 | `unit/mesh-edges.test.ts` | 1 files |
 | `unit/mesh-glb.test.ts` | 3 files |
+| `unit/mesh-holes.test.ts` | 3 files |
 | `unit/mesh-large.test.ts` | 3 files |
 | `unit/mesh-limit.test.ts` | 3 files |
 | `unit/mesh-viewer.test.ts` | 5 files |

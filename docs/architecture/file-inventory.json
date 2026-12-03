@@ -1,11 +1,11 @@
 {
-  "totalFiles": 305,
+  "totalFiles": 307,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 110,
+    "build-entry": 111,
     "test-only": 0,
     "orphan": 8,
-    "test": 152,
+    "test": 153,
     "tool": 35,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 35,
-    "src": 118,
-    "tests": 152
+    "src": 119,
+    "tests": 153
   },
   "byPackage": {
-    "(root)": 194,
-    "@danielsimonjr/sciengjs": 111
+    "(root)": 195,
+    "@danielsimonjr/sciengjs": 112
   },
   "files": [
     {
@@ -418,7 +418,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 686
+      "loc": 690
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -446,7 +446,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 281
+      "loc": 323
     },
     {
       "file": "src/mesh/dxf.ts",
@@ -468,6 +468,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 185
+    },
+    {
+      "file": "src/mesh/holes.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 172
     },
     {
       "file": "src/mesh/index.ts",
@@ -1559,7 +1566,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 376
+      "loc": 377
     },
     {
       "file": "test/unit/mesh-dxf.test.ts",
@@ -1581,6 +1588,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 114
+    },
+    {
+      "file": "test/unit/mesh-holes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 74
     },
     {
       "file": "test/unit/mesh-large.test.ts",

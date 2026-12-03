@@ -3,6 +3,7 @@
  * browser stage prints the SVG to pdf. The writer holds no state: the same views give the same SVG.
  */
 import type { CadViews } from "./cad-build.ts";
+import type { Hole } from "./holes.ts";
 import { escapeXml } from "./threemf.ts";
 
 /** The sheet in millimetres, and the parts of the sheet. The drawing area is the sheet inside the margins, above the title block. */
@@ -99,6 +100,9 @@ const BYTES_PER_CONTOUR = 64;
 /** The bytes of the fixed parts of the drawing: the root, the dimensions and the title block, with a title of 80 characters. */
 const FIXED_BYTES = 4096;
 
+/** The bytes of one hole callout at most: the leader, the text with a diameter and a depth of 11 characters each, and the markup. */
+const BYTES_PER_HOLE = 400;
+
 /** The bytes of the six groups of the edges, without their paths. */
 const EDGE_GROUP_BYTES = 6 * 96;
 
@@ -124,7 +128,7 @@ export function drawingByteLength(views: CadViews): number {
     contours += segments;
     points += 2 * segments;
   }
-  return points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES + EDGE_GROUP_BYTES;
+  return points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES + EDGE_GROUP_BYTES + views.holes.length * BYTES_PER_HOLE;
 }
 
 /** A number of the drawing in millimetres, with three decimals at most and no exponent. */
@@ -166,6 +170,42 @@ function dimensionGroup(id: string, from: [number, number], to: [number, number]
   const line = `<path d="M ${coordinate(x1)} ${coordinate(y1)} L ${coordinate(x2)} ${coordinate(y2)}"/>`;
   const number = `<text x="${coordinate(label[0])}" y="${coordinate(label[1])}" font-size="${TEXT_SIZE}" font-family="sans-serif" text-anchor="middle" fill="#000" stroke="none">${text}</text>`;
   return `<g id="${id}">\n  ${line}\n  ${number}\n</g>`;
+}
+
+/** The leader of a hole callout: its length along each sheet axis in millimetres, at 45 degrees up and to the right. */
+const LEADER = 6;
+
+/** The text of a hole callout: the diameter, then THRU for a through hole or the depth for a blind hole. A count above 1 comes first. */
+function holeText(hole: Hole, count: number): string {
+  const size = `Ø${dimensionText(hole.diameter)}`;
+  const text = hole.through ? `${size} THRU` : `${size} x ${dimensionText(hole.depth)}`;
+  return count > 1 ? `${count}X ${text}` : text;
+}
+
+/**
+ * The callouts of the round holes. Each callout is in the view where its hole is a circle: the top view for a hole along
+ * Z, the front view for a hole along Y and the right view for a hole along X. Holes with the same axis, diameter, depth
+ * and through flag share the callout of the first of them, with their count. The leader starts on the circle.
+ */
+function holeCallouts(holes: Hole[], maps: Array<(p: number[]) => [number, number]>, scale: number): string {
+  const groups = new Map<string, { hole: Hole; count: number }>();
+  for (const hole of holes) {
+    const key = `${hole.axis}|${hole.diameter}|${hole.through}|${hole.through ? 0 : hole.depth}`;
+    const group = groups.get(key);
+    if (group) group.count++;
+    else groups.set(key, { hole, count: 1 });
+  }
+  if (groups.size === 0) return "";
+  const entries = [...groups.values()].map(({ hole, count }) => {
+    const [x, y] = maps[hole.axis]!(hole.centre);
+    const reach = (hole.diameter / 2) * scale * Math.SQRT1_2;
+    const [x1, y1] = [x + reach, y - reach];
+    const [x2, y2] = [x1 + LEADER, y1 - LEADER];
+    const line = `<path d="M ${coordinate(x1)} ${coordinate(y1)} L ${coordinate(x2)} ${coordinate(y2)}"/>`;
+    const label = `<text x="${coordinate(x2 + 1)}" y="${coordinate(y2)}" font-size="${TEXT_SIZE}" font-family="sans-serif" fill="#000" stroke="none">${escapeXml(holeText(hole, count))}</text>`;
+    return `  ${line}\n  ${label}`;
+  });
+  return `<g id="hole-callouts">\n${entries.join("\n")}\n</g>`;
 }
 
 /** The text of the scale: 5:1 for an enlargement, 1:2 for a reduction. */
@@ -269,7 +309,9 @@ export function writeCadDrawingSvg(views: CadViews, options: DrawingOptions): st
     dimDepth,
     dimHeight,
     titleBlock(options.title, scale),
-  ].join("\n");
+    // The hole of axis 0 shows in the right view, of axis 1 in the front view and of axis 2 in the top view.
+    holeCallouts(views.holes, [right, front, top], scale),
+  ].filter((part) => part !== "").join("\n");
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET.width}mm" height="${SHEET.height}mm" viewBox="0 0 ${SHEET.width} ${SHEET.height}">`,
     `<g fill="none" stroke="#000" stroke-width="${STROKE}">`,
