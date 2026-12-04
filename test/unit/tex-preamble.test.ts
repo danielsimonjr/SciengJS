@@ -66,6 +66,30 @@ describe("the rule: which statements belong to the preamble", () => {
     });
   }
 
+  const edgeStatements = [
+    "\\newcommand{\\lb}{\\{}",
+    "\\let\\a=\\{",
+    "\\let\\a@b=x",
+    "\\def\\a@b{x}",
+    "\\usepackage{a}\r\n\\usetikzlibrary{b}",
+  ];
+  for (const statement of edgeStatements) {
+    test(`${JSON.stringify(statement)} belongs to the run`, () => {
+      expect(split(`${statement}\n${BODY}`).bodyStart).toBe(statement.length);
+    });
+  }
+
+  test("a line break of the type CRLF is white space between statements", () => {
+    const source = "\\usepackage{a}\r\n\r\n\\usepackage{b}\r\n" + BODY;
+    expect(split(source).loaded).toEqual(["a", "b"]);
+  });
+
+  test("a name that Object.prototype holds is no statement", () => {
+    for (const name of ["toString", "valueOf", "hasOwnProperty", "constructor", "__proto__"]) {
+      expect(split(`\\${name}\n${BODY}`)).toEqual({ bodyStart: 0, loaded: [] });
+    }
+  });
+
   test("the table of commands is the documented table", () => {
     expect(preambleCommands()).toEqual(
       [
@@ -117,6 +141,22 @@ describe("the rule: which statements belong to the preamble", () => {
     expect(split("\\usetikzlibrary{a}" + BODY).loaded).toEqual([]);
   });
 
+  test("an empty name in a list of packages is no package", () => {
+    expect(split("\\usepackage{a,,b,}\n" + BODY).loaded).toEqual(["a", "b"]);
+  });
+
+  test("white space before the first statement belongs to the run", () => {
+    const source = "\n\n  \\usepackage{a}\n" + BODY;
+    expect(source.slice(0, split(source).bodyStart)).toBe("\n\n  \\usepackage{a}");
+  });
+
+  test("a text that holds the name of a command is no statement", () => {
+    for (const first of ["xmakeatletterz", "xdefz", "xusepackage{a}z"]) {
+      expect(split(`\\usepackage{ok}\n${first}\n${BODY}`).bodyStart).toBe("\\usepackage{ok}".length);
+    }
+    expect(split("xmakeatletterz")).toEqual({ bodyStart: 0, loaded: [] });
+  });
+
   test("a statement with a braced group in a nested position", () => {
     const source = "\\tikzset{a/.style={b={c={d}}}}\n\\definecolor{x}{rgb}{1,0,0}\n" + BODY;
     expect(source.slice(0, split(source).bodyStart).endsWith("{rgb}{1,0,0}")).toBe(true);
@@ -132,7 +172,7 @@ describe("the rule: which statements belong to the preamble", () => {
   });
 
   test("a statement that is not complete ends the run before it", () => {
-    for (const bad of ["\\usepackage{amsmath", "\\usepackage", "\\usepackage[x", "\\tikzset", "\\tikzset x", "\\newcommand{\\a}", "\\newcommand{a}{b}", "\\definecolor{a}{b}", "\\tikzstyle{a}", "\\setlength{x}{1}"]) {
+    for (const bad of ["\\usepackage{amsmath", "\\usepackage", "\\usepackage[x", "\\tikzset", "\\tikzset x", "\\newcommand{\\a}", "\\newcommand{a}{b}", "\\definecolor{a}{b}", "\\tikzstyle{a}", "\\tikzstyle{a}[draw]", "\\tikzstyle{a}x[b]", "\\tikzstyle{a}=x[b]", "\\setlength{x}{1}"]) {
       const source = `\\usepackage{ok}\n${bad}\n${BODY}`;
       expect(split(source).bodyStart).toBe("\\usepackage{ok}".length);
     }
@@ -180,6 +220,13 @@ describe("the wrapper of a bare source", () => {
     expect(wrapSource(BODY, [], ["dvipsnames", "svgnames"]).startsWith("\\documentclass[dvisvgm]{standalone}\\usepackage[dvipsnames,svgnames]{xcolor}\\begin{document}")).toBe(true);
   });
 
+  test("a comment before the statements does not stop the hoisting", () => {
+    const source = "% note\n\\usepackage{amsmath} % again\n" + BODY;
+    expect(wrapSource(source, ["amsmath"])).toBe(
+      "\\documentclass[dvisvgm]{standalone}% note\n\\usepackage{amsmath}\\begin{document} % again\n" + BODY + "\n\\end{document}\n",
+    );
+  });
+
   test("a comment that names a document class does not make a document", () => {
     const out = wrapSource("% \\documentclass{article}\n" + BODY, []);
     expect(out.startsWith("\\documentclass[dvisvgm]{standalone}\\begin{document}% \\documentclass{article}\n")).toBe(true);
@@ -213,6 +260,11 @@ describe("the wrapper of a document", () => {
   test("a class that has no option gets one, and the option is not added twice", () => {
     expect(wrapSource("\\documentclass{article}\nx", [])).toBe("\\documentclass[dvisvgm]{article}\nx");
     expect(wrapSource("\\documentclass[dvisvgm,12pt]{article}\nx", [])).toBe("\\documentclass[dvisvgm,12pt]{article}\nx");
+  });
+
+  test("white space between the options and the class name is dropped", () => {
+    expect(wrapSource("\\documentclass[a] {standalone}\nx", [])).toBe("\\documentclass[a,dvisvgm]{standalone}\nx");
+    expect(wrapSource("\\documentclass [a]\n{standalone}\nx", [])).toBe("\\documentclass[a,dvisvgm]{standalone}\n\nx");
   });
 
   test("a class that spans lines keeps the line count", () => {

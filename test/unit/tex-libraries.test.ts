@@ -48,6 +48,10 @@ describe("library lines", () => {
     expect(d.libraries).toEqual(["decorations.pathmorphing", "positioning", "shapes.geometric"]);
   });
 
+  test("an empty name in a comma list is no library", () => {
+    expect(scan("\\usetikzlibrary{calc,,positioning,}\\usepgflibrary{ ,arrows.meta}").libraries).toEqual(["calc", "pgf:arrows.meta", "positioning"]);
+  });
+
   test("the lines of one source add up, and a name that two lines hold counts once", () => {
     const d = scan("\\usetikzlibrary{positioning}\n\\usetikzlibrary{calendar,positioning}\n\\usetikzlibrary{backgrounds}");
     expect(d.bundles).toEqual(["core", "diagrams", "tikzlibs", "tikzlibs-extra"]);
@@ -143,6 +147,10 @@ describe("xcolor name tables", () => {
     expect(scan("\\usepackage[dvipsnames]{color}").bundles).toEqual(["core", "color"]);
     expect(scan("\\RequirePackage[svgnames]{xcolor}").bundles).toEqual(["core", "color"]);
     expect(scan("\\usepackage[svgnames]{tikz,xcolor}").bundles).toEqual(["core", "color"]);
+  });
+
+  test("the tables come sorted, whatever the order of the options", () => {
+    expect(scan("\\usepackage[x11names,svgnames,dvipsnames]{xcolor}").colorTables).toEqual(["dvipsnames", "svgnames", "x11names"]);
   });
 
   test("a class option and PassOptionsToPackage reach xcolor", () => {
