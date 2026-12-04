@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 121,
-    "totalTestFiles": 117,
-    "testedCount": 87,
+    "totalSourceFiles": 124,
+    "totalTestFiles": 124,
+    "testedCount": 90,
     "untestedCount": 34,
-    "coveragePercent": "71.9",
+    "coveragePercent": "72.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 121,
-      "testedActive": 87,
+      "activeFiles": 124,
+      "testedActive": 90,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "71.9",
+      "percent": "72.6",
       "breakdown": {
         "active_untested": 34
       }
@@ -58,6 +58,7 @@
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
     "src/browser/cdp.ts",
+    "src/browser/element.ts",
     "src/browser/flags.ts",
     "src/browser/input.ts",
     "src/browser/page.ts",
@@ -106,6 +107,7 @@
     "src/mesh/edges.ts",
     "src/mesh/glb.ts",
     "src/mesh/index.ts",
+    "src/mesh/part-frame.ts",
     "src/mesh/pinned-three.ts",
     "src/mesh/read.ts",
     "src/mesh/stl.ts",
@@ -131,6 +133,7 @@
     "src/tex/detect.ts",
     "src/tex/dvi.ts",
     "src/tex/host.ts",
+    "src/tex/preamble.ts",
     "src/tex/render.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
@@ -147,14 +150,19 @@
       "test/unit/assets.test.ts"
     ],
     "src/browser/backend-pdf.ts": [
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
     "src/browser/backend-png.ts": [
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
     "src/browser/cdp.ts": [
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-cdp.test.ts"
+    ],
+    "src/browser/element.ts": [
+      "test/unit/browser-element.test.ts"
     ],
     "src/browser/flags.ts": [
       "test/unit/browser-flags.test.ts"
@@ -162,6 +170,7 @@
     "src/browser/index.ts": [],
     "src/browser/input.ts": [
       "test/integration/plot-pdf.test.ts",
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-input.test.ts",
       "test/unit/plot-pdf.test.ts"
     ],
@@ -191,6 +200,7 @@
       "test/unit/browser-kill-tree.test.ts"
     ],
     "src/config.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -227,6 +237,7 @@
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -297,6 +308,7 @@
       "test/unit/html-md-render.test.ts"
     ],
     "src/index.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -369,6 +381,7 @@
       "test/unit/mesh-3mf.test.ts"
     ],
     "src/mesh/backend-dfm.ts": [
+      "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/mesh/backend-dxf.ts": [
@@ -432,6 +445,9 @@
     "src/mesh/holes.ts": [],
     "src/mesh/index.ts": [
       "test/integration/mesh-viewer.test.ts"
+    ],
+    "src/mesh/part-frame.ts": [
+      "test/unit/mesh-dfm-orientation.test.ts"
     ],
     "src/mesh/pinned-three.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -545,11 +561,16 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/bundles.ts": [
+      "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundles.test.ts",
-      "test/unit/tex-core-preload.test.ts"
+      "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-libraries.test.ts"
     ],
     "src/tex/detect.ts": [
-      "test/unit/tex-detect.test.ts"
+      "test/integration/tex-libraries.test.ts",
+      "test/unit/tex-detect.test.ts",
+      "test/unit/tex-libraries.test.ts",
+      "test/unit/tex-preamble.test.ts"
     ],
     "src/tex/dvi.ts": [
       "test/unit/tex-dvi.test.ts"
@@ -559,6 +580,9 @@
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/index.ts": [],
+    "src/tex/preamble.ts": [
+      "test/unit/tex-preamble.test.ts"
+    ],
     "src/tex/render.ts": [
       "test/integration/tex-render.test.ts",
       "test/unit/tex-limits.test.ts"
@@ -569,6 +593,7 @@
     ],
     "src/tex/stage.ts": [
       "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-preamble.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/tfm.ts": [
@@ -583,6 +608,7 @@
     ],
     "src/tex/wasm.ts": [],
     "src/types.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -606,12 +632,14 @@
     ],
     "src/worker/entry.ts": [],
     "src/worker/protocol.ts": [
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
@@ -631,6 +659,12 @@
     "trials/t4-browser/measure.mjs": []
   },
   "testToSourceMap": {
+    "test/integration/browser-element.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
     "test/integration/browser-render.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -698,6 +732,10 @@
       "src/config.ts",
       "src/types.ts"
     ],
+    "test/integration/tex-libraries.test.ts": [
+      "src/tex/bundles.ts",
+      "src/tex/detect.ts"
+    ],
     "test/integration/tex-render.test.ts": [
       "src/tex/render.ts"
     ],
@@ -711,6 +749,7 @@
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
+    "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
     "test/tex-tools/tangle.test.mjs": [],
     "test/tex-tools/trip-gate.test.mjs": [],
@@ -725,6 +764,13 @@
     ],
     "test/unit/browser-cdp.test.ts": [
       "src/browser/cdp.ts"
+    ],
+    "test/unit/browser-element.test.ts": [
+      "src/browser/backend-pdf.ts",
+      "src/browser/backend-png.ts",
+      "src/browser/element.ts",
+      "src/browser/input.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/browser-flags.test.ts": [
       "src/browser/flags.ts"
@@ -923,6 +969,11 @@
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
     ],
+    "test/unit/mesh-dfm-orientation.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/worker/protocol.ts",
+      "src/mesh/part-frame.ts"
+    ],
     "test/unit/mesh-dfm.test.ts": [
       "src/mesh/backend-dfm.ts",
       "src/mesh/cad-document.ts",
@@ -1083,9 +1134,18 @@
       "src/tex/host.ts",
       "src/tex/vfs.ts"
     ],
+    "test/unit/tex-libraries.test.ts": [
+      "src/tex/bundles.ts",
+      "src/tex/detect.ts"
+    ],
     "test/unit/tex-limits.test.ts": [
       "src/tex/host.ts",
       "src/tex/render.ts"
+    ],
+    "test/unit/tex-preamble.test.ts": [
+      "src/tex/detect.ts",
+      "src/tex/preamble.ts",
+      "src/tex/stage.ts"
     ],
     "test/unit/tex-specials.test.ts": [
       "src/tex/specials.ts"

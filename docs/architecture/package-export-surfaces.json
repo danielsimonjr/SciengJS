@@ -300,6 +300,7 @@
       "FORBIDDEN_CHAR_WARNING",
       "cssSafe",
       "escapeXml",
+      "holdsForbiddenChar",
       "sanitizeSvg",
       "xmlSafe"
     ],

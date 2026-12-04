@@ -17,7 +17,6 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 ### Fixed
 
 - A TeX error in a `tikz` source gave a line number that was 2 or more higher than the line in the source. The wrapper added lines. The wrapper adds no line break now, so the line of an error is the line of the source. A `\documentclass` in a comment no longer makes the source a full document.
-=======
 - `dot` to `svg` wrote characters that XML 1.0 forbids (for example U+0001), and `dot` to `png` then failed with `E_INPUT`. Each such character now becomes U+FFFD with a warning, as in the Mermaid and plot stages.
 - The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.

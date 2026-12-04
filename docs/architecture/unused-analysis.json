@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 58,
+    "unusedExportCount": 61,
     "unreferencedAnywhereCount": 6,
-    "referencedInModuleCount": 52,
+    "referencedInModuleCount": 55,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -54,6 +54,10 @@
     }
   },
   "referencedInModule": {
+    "src/browser/element.ts": [
+      "ElementCheck",
+      "ElementClip"
+    ],
     "src/browser/input.ts": [
       "PngOptions"
     ],
@@ -126,6 +130,9 @@
     ],
     "src/mesh/index.ts": [
       "cad"
+    ],
+    "src/mesh/part-frame.ts": [
+      "PartAxes"
     ],
     "src/mesh/stl.ts": [
       "stlFacetCount"

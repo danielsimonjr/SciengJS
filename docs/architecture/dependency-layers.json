@@ -4182,6 +4182,8 @@
             "file": "../svg/safe.ts",
             "imports": [
               "escapeXml",
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
               "sanitizeSvg"
             ]
           },
@@ -4354,6 +4356,7 @@
         "exports": [
           "FORBIDDEN_CHAR_WARNING",
           "xmlSafe",
+          "holdsForbiddenChar",
           "escapeXml",
           "cssSafe",
           "sanitizeSvg"
@@ -4363,6 +4366,7 @@
         ],
         "functions": [
           "xmlSafe",
+          "holdsForbiddenChar",
           "escapeXml",
           "cssSafe",
           "sanitizeSvg"
@@ -4619,6 +4623,12 @@
               "tokenize",
               "Token"
             ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "xmlSafe"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -4654,6 +4664,13 @@
             "file": "../graph/dot.ts",
             "imports": [
               "dotToSvg"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
             ]
           },
           {

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 319,
+    "totalFiles": 332,
     "totalModules": 3,
-    "totalExports": 791
+    "totalExports": 823
   },
   "modules": {
     "tools": {
@@ -252,6 +252,20 @@
         ],
         "exports": []
       },
+      "tools/tex/library-table.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "hasPrefix",
+          "librariesOf",
+          "buildLibraryTable"
+        ]
+      },
       "tools/tex/linediff.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -292,6 +306,30 @@
           "addedPrimitives"
         ]
       },
+      "tools/tex/readme-libraries.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "COLOR_TABLES",
+              "knownLibraries",
+              "knownPackages",
+              "libraryBundles"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "LIBRARY_BLOCK_START",
+          "LIBRARY_BLOCK_END",
+          "libraryMarkdown"
+        ]
+      },
       "tools/tex/record-bundle-files.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -317,6 +355,44 @@
             "file": "tools/tex/bundle-tree.mjs",
             "imports": [
               "collectTree"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "tools/tex/record-library-files.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/tex/render.ts",
+            "imports": [
+              "renderTex"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/vfs.ts",
+            "imports": [
+              "TexTree"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/tex/bundle-tree.mjs",
+            "imports": [
+              "collectTree"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/tex/library-table.mjs",
+            "imports": [
+              "librariesOf"
             ],
             "typeOnly": false
           }
@@ -826,6 +902,33 @@
           "connectCdp"
         ]
       },
+      "src/browser/element.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_DEVICE_PIXELS",
+              "MAX_SIDE"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ELEMENT_FINDER",
+          "ElementClip",
+          "ElementCheck",
+          "checkElementReport"
+        ]
+      },
       "src/browser/flags.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -906,6 +1009,7 @@
           "MAX_SIDE",
           "MAX_SCALE",
           "MAX_DEVICE_PIXELS",
+          "MAX_SELECTOR_CHARS",
           "MAX_BLOCKED_WARNINGS",
           "MAX_WARNING_URL_CHARS",
           "PngOptions",
@@ -1005,6 +1109,14 @@
             "imports": [
               "CdpConnection",
               "connectCdp"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/element.ts",
+            "imports": [
+              "checkElementReport",
+              "ELEMENT_FINDER"
             ],
             "typeOnly": false
           },
@@ -2911,6 +3023,14 @@
               "WallProjection"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "src/mesh/part-frame.ts",
+            "imports": [
+              "PART_WORLD",
+              "partAxes"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -3343,6 +3463,24 @@
         "nodeDependencies": [],
         "internalDependencies": [],
         "exports": []
+      },
+      "src/mesh/part-frame.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "PartAxes",
+          "PART_WORLD",
+          "partAxes"
+        ]
       },
       "src/mesh/pinned-three.ts": {
         "externalDependencies": [],
@@ -3846,6 +3984,8 @@
             "file": "src/svg/safe.ts",
             "imports": [
               "escapeXml",
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
               "sanitizeSvg"
             ],
             "typeOnly": false
@@ -4007,6 +4147,7 @@
         "exports": [
           "FORBIDDEN_CHAR_WARNING",
           "xmlSafe",
+          "holdsForbiddenChar",
           "escapeXml",
           "SanitizeResult",
           "cssSafe",
@@ -4229,6 +4370,13 @@
               "Token"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "xmlSafe"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -4256,6 +4404,14 @@
             "file": "src/graph/dot.ts",
             "imports": [
               "dotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
             ],
             "typeOnly": false
           },
@@ -4521,6 +4677,12 @@
         "exports": [
           "BundleName",
           "Detection",
+          "COLOR_TABLES",
+          "LibraryKind",
+          "knownPackages",
+          "knownLibraries",
+          "libraryBundles",
+          "sanitize",
           "detectBundles"
         ]
       },
@@ -4704,9 +4866,22 @@
           {
             "file": "src/tex/detect.ts",
             "imports": [
+              "COLOR_TABLES",
               "detectBundles",
+              "knownLibraries",
+              "libraryBundles",
               "BundleName",
-              "Detection"
+              "Detection",
+              "LibraryKind"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/preamble.ts",
+            "imports": [
+              "preambleCommands",
+              "splitPreamble",
+              "PreambleSplit"
             ],
             "typeOnly": false
           },
@@ -4761,12 +4936,29 @@
           "unpackBundle",
           "BundleEntry",
           "BundleSettings",
+          "COLOR_TABLES",
           "detectBundles",
+          "knownLibraries",
+          "libraryBundles",
           "BundleName",
           "Detection",
+          "LibraryKind",
+          "preambleCommands",
+          "splitPreamble",
+          "PreambleSplit",
           "renderTikzSvg",
           "wrapSource",
           "TikzSvg"
+        ]
+      },
+      "src/tex/preamble.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "preambleCommands",
+          "PreambleSplit",
+          "splitPreamble"
         ]
       },
       "src/tex/render.ts": {
@@ -4915,7 +5107,15 @@
             "file": "src/tex/detect.ts",
             "imports": [
               "detectBundles",
+              "sanitize",
               "BundleName"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/preamble.ts",
+            "imports": [
+              "splitPreamble"
             ],
             "typeOnly": false
           },
@@ -5324,6 +5524,46 @@
         ],
         "exports": []
       },
+      "test/integration/browser-element.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "RenderRequest"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "decodePng",
+              "DecodedPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/integration/browser-render.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -5676,7 +5916,50 @@
           {
             "file": "test/support/svg-invariant.ts",
             "imports": [
-              "invariantFaults"
+              "invariantFaults",
+              "PAYLOADS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/tex-libraries.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/tex/bundles.ts",
+            "imports": [
+              "findBundle"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "knownLibraries"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/tikz-corpus.ts",
+            "imports": [
+              "renderTikzSvg"
             ],
             "typeOnly": false
           }
@@ -6335,7 +6618,8 @@
         "nodeDependencies": [],
         "internalDependencies": [],
         "exports": [
-          "invariantFaults"
+          "invariantFaults",
+          "PAYLOADS"
         ]
       },
       "test/support/sysml-corpus.ts": {
@@ -6497,6 +6781,24 @@
         ],
         "exports": []
       },
+      "test/tex-tools/library-table.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "tools/tex/library-table.mjs",
+            "imports": [
+              "buildLibraryTable",
+              "hasPrefix",
+              "librariesOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/tex-tools/primitives.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -6646,6 +6948,77 @@
               "CdpConnection",
               "connectCdp",
               "CdpSocket"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/browser-element.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/element.ts",
+            "imports": [
+              "checkElementReport",
+              "ELEMENT_FINDER"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_DEVICE_PIXELS",
+              "MAX_SELECTOR_CHARS",
+              "MAX_SIDE",
+              "parsePdfOptions",
+              "parsePngOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf",
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
             ],
             "typeOnly": false
           }
@@ -8242,6 +8615,43 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-dfm-orientation.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/part-frame.ts",
+            "imports": [
+              "partAxes"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-dfm.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9373,7 +9783,8 @@
           {
             "file": "test/support/svg-invariant.ts",
             "imports": [
-              "invariantFaults"
+              "invariantFaults",
+              "PAYLOADS"
             ],
             "typeOnly": false
           }
@@ -9748,6 +10159,52 @@
         ],
         "exports": []
       },
+      "test/unit/tex-libraries.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/tex/bundles.ts",
+            "imports": [
+              "BUNDLES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "COLOR_TABLES",
+              "detectBundles",
+              "knownLibraries",
+              "libraryBundles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "returned"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/tex/readme-libraries.ts",
+            "imports": [
+              "libraryMarkdown",
+              "LIBRARY_BLOCK_END",
+              "LIBRARY_BLOCK_START"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/tex-limits.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9782,6 +10239,37 @@
             "file": "test/support/tex-engine.ts",
             "imports": [
               "texBuildOrSkip"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/tex-preamble.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "sanitize"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/preamble.ts",
+            "imports": [
+              "preambleCommands",
+              "splitPreamble"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/stage.ts",
+            "imports": [
+              "wrapSource"
             ],
             "typeOnly": false
           }
@@ -10060,33 +10548,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 319,
-    "totalSourceFiles": 319,
+    "totalTypeScriptFiles": 332,
+    "totalSourceFiles": 332,
     "totalModules": 3,
-    "totalLinesOfCode": 38834,
-    "totalExports": 791,
-    "entryRoots": 114,
-    "reachableFiles": 114,
+    "totalLinesOfCode": 41266,
+    "totalExports": 823,
+    "entryRoots": 117,
+    "reachableFiles": 117,
     "dormantFiles": 8,
     "orphanedFiles": 8,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 106,
+    "totalTypeOnlyImports": 110,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 58,
+    "unusedExportsCount": 61,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
-    "totalInterfaces": 163,
-    "totalFunctions": 319,
+    "totalInterfaces": 166,
+    "totalFunctions": 332,
     "totalTypeGuards": 6,
     "totalEnums": 0,
-    "totalConstants": 82,
-    "totalReExports": 186
+    "totalConstants": 89,
+    "totalReExports": 193
   },
   "reachability": {
     "roots": [
@@ -10105,6 +10593,7 @@
       "src/browser/backend-pdf.ts",
       "src/browser/backend-png.ts",
       "src/browser/cdp.ts",
+      "src/browser/element.ts",
       "src/browser/flags.ts",
       "src/browser/input.ts",
       "src/browser/page.ts",
@@ -10158,6 +10647,7 @@
       "src/mesh/edges.ts",
       "src/mesh/glb.ts",
       "src/mesh/holes.ts",
+      "src/mesh/part-frame.ts",
       "src/mesh/pinned-three.ts",
       "src/mesh/read.ts",
       "src/mesh/stl.ts",
@@ -10191,6 +10681,7 @@
       "src/tex/detect.ts",
       "src/tex/dvi.ts",
       "src/tex/host.ts",
+      "src/tex/preamble.ts",
       "src/tex/render.ts",
       "src/tex/run.ts",
       "src/tex/specials.ts",
@@ -10205,7 +10696,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 114,
+    "reachableCount": 117,
     "dormantCount": 8,
     "orphaned": [
       "src/mesh/occt-import-js.d.ts",

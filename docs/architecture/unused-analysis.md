@@ -10,9 +10,9 @@
 - **Dormant files**: 8
   - **Orphaned (reachable from nothing)**: 8
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 58
+- **Potentially unused exports**: 61
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 52
+  - **Referenced in their own module**: 55
   - **Not classified**: 0
 
 ## Caveats
@@ -79,6 +79,7 @@ No other file imports these names, and their own module does not use them.
 
 No other file imports these names, but their own module uses them.
 
+- `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `PngOptions`
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/render.ts`: `PAGE_URL`
@@ -99,6 +100,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
 - `src/mesh/index.ts`: `cad`
+- `src/mesh/part-frame.ts`: `PartAxes`
 - `src/mesh/stl.ts`: `stlFacetCount`
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`

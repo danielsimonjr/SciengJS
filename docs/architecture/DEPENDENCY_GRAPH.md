@@ -45,18 +45,18 @@ This document provides a comprehensive dependency graph of all files, components
 The codebase is organized into the following modules:
 
 - **root**: 8 files
-- **browser**: 11 files
+- **browser**: 12 files
 - **graph**: 7 files
 - **html**: 6 files
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 26 files
+- **mesh**: 27 files
 - **plot**: 9 files
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
-- **tex**: 16 files
+- **tex**: 17 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -211,7 +211,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/backend-png.ts` - backend-png module
+### `src/browser/backend-png.ts` - Renders html to png: a screenshot of the page in the headless browser, or of one element when the option selector is
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -236,6 +236,21 @@ The codebase is organized into the following modules:
 - Classes: `CdpConnection`
 - Interfaces: `CdpSocket`
 - Functions: `connectCdp`
+
+---
+
+### `src/browser/element.ts` - The function that the client runs in the page to find the element of a selector. The selector is the argument of
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
+
+**Exports:**
+- Interfaces: `ElementClip`, `ElementCheck`
+- Functions: `checkElementReport`
+- Constants: `ELEMENT_FINDER`
 
 ---
 
@@ -278,7 +293,13 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `PngOptions`
 - Functions: `parsePngOptions`, `parsePdfOptions`, `htmlSource`, `browserPathOf`, `blockedWarnings`
-- Constants: `DEFAULT_WIDTH`, `DEFAULT_HEIGHT`, `DEFAULT_SCALE`, `MAX_SIDE`, `MAX_SCALE`, `MAX_DEVICE_PIXELS`, `MAX_BLOCKED_WARNINGS`, `MAX_WARNING_URL_CHARS`
+- Constants:
+
+  ```text
+  DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_SCALE, MAX_SIDE, MAX_SCALE, MAX_DEVICE_PIXELS,
+  MAX_SELECTOR_CHARS, MAX_BLOCKED_WARNINGS, MAX_WARNING_URL_CHARS
+  ```
+
 
 ---
 
@@ -354,6 +375,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `./cdp.ts` | `CdpConnection, connectCdp` | Import |
+| `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
 | `./input.ts` | `MAX_DEVICE_PIXELS` | Import |
 | `./profile.ts` | `makeProfile, removeProfile` | Import |
@@ -1094,6 +1116,7 @@ The codebase is organized into the following modules:
 | `./holes.ts` | `Hole` | Import (type-only) |
 | `./wall-clearance.ts` | `curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals` | Import |
 | `./wall-clearance.ts` | `WallProjection` | Import (type-only) |
+| `./part-frame.ts` | `PART_WORLD, partAxes` | Import |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1259,6 +1282,20 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Default: `default`
+
+---
+
+### `src/mesh/part-frame.ts` - The frame of a part: three orthogonal unit axes, one row each. The wall check and the gap check cut the sections
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./edges.ts` | `EdgeMesh` | Import (type-only) |
+
+**Exports:**
+- Types: `PartAxes`
+- Functions: `partAxes`
+- Constants: `PART_WORLD`
 
 ---
 
@@ -1474,7 +1511,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../svg/safe.ts` | `escapeXml, sanitizeSvg` | Import |
+| `../svg/safe.ts` | `escapeXml, FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
 | `./ticks.ts` | `MAX_TICKS, linearTicks, logTicks, paddedRange` | Import |
@@ -1557,7 +1594,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `SanitizeResult`
-- Functions: `xmlSafe`, `escapeXml`, `cssSafe`, `sanitizeSvg`
+- Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `cssSafe`, `sanitizeSvg`
 - Constants: `FORBIDDEN_CHAR_WARNING`
 
 ---
@@ -1641,6 +1678,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `inputError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
+| `../svg/safe.ts` | `xmlSafe` | Import |
 
 **Exports:**
 - Interfaces:
@@ -1660,6 +1698,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/dot.ts` | `dotToSvg` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `./parse.ts` | `parseSysml` | Import |
 | `./views.ts` | `readSysmlOptions, sysmlToDot` | Import |
 
@@ -1783,8 +1822,9 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `Detection`
-- Types: `BundleName`
-- Functions: `detectBundles`
+- Types: `BundleName`, `LibraryKind`
+- Functions: `knownPackages`, `knownLibraries`, `libraryBundles`, `sanitize`, `detectBundles`
+- Constants: `COLOR_TABLES`
 
 ---
 
@@ -1834,7 +1874,8 @@ The codebase is organized into the following modules:
 | `./specials.ts` | `createSpecials, SPECIAL_UNIT_PER_PT, Specials, SpecialPosition, SpecialResult` | Re-export |
 | `./render.ts` | `renderTex, TexEngine, RenderTexOptions, RenderTexResult` | Re-export |
 | `./bundles.ts` | `BUNDLES, CACHE_SUBFOLDER, bundleUrl, cachePath, findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleEntry, BundleSettings` | Re-export |
-| `./detect.ts` | `detectBundles, BundleName, Detection` | Re-export |
+| `./detect.ts` | `COLOR_TABLES, detectBundles, knownLibraries, libraryBundles, BundleName, Detection, LibraryKind` | Re-export |
+| `./preamble.ts` | `preambleCommands, splitPreamble, PreambleSplit` | Re-export |
 | `./stage.ts` | `renderTikzSvg, wrapSource, TikzSvg` | Re-export |
 
 **Exports:**
@@ -1846,10 +1887,19 @@ The codebase is organized into the following modules:
   dviToSvg, DviOptions, DviSvg, FontFiles, createSpecials, SPECIAL_UNIT_PER_PT, Specials,
   SpecialPosition, SpecialResult, renderTex, TexEngine, RenderTexOptions, RenderTexResult, BUNDLES,
   CACHE_SUBFOLDER, bundleUrl, cachePath, findBundle, loadBundleBytes, loadBundles, unpackBundle,
-  BundleEntry, BundleSettings, detectBundles, BundleName, Detection, renderTikzSvg, wrapSource,
-  TikzSvg
+  BundleEntry, BundleSettings, COLOR_TABLES, detectBundles, knownLibraries, libraryBundles,
+  BundleName, Detection, LibraryKind, preambleCommands, splitPreamble, PreambleSplit, renderTikzSvg,
+  wrapSource, TikzSvg
   ```
 
+
+---
+
+### `src/tex/preamble.ts` - The preamble of a bare TikZ source.
+
+**Exports:**
+- Interfaces: `PreambleSplit`
+- Functions: `preambleCommands`, `splitPreamble`
 
 ---
 
@@ -1904,7 +1954,8 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
 | `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleSettings` | Import |
-| `./detect.ts` | `detectBundles, BundleName` | Import |
+| `./detect.ts` | `detectBundles, sanitize, BundleName` | Import |
+| `./preamble.ts` | `splitPreamble` | Import |
 | `./render.ts` | `renderTex, RenderTexResult, TexEngine` | Import |
 | `./vfs.ts` | `TexTree` | Import |
 
@@ -2097,29 +2148,29 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 57 files |
+| `src/errors` | 0 files | 58 files |
 | `src/worker/protocol` | 2 files | 34 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
+| `src/browser/render` | 7 files | 7 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/browser/render` | 6 files | 7 files |
-| `src/mesh/cad-build` | 6 files | 7 files |
+| `src/mesh/cad-build` | 7 files | 7 files |
+| `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
-| `src/browser/input` | 1 file | 10 files |
+| `src/tex/index` | 12 files | 0 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
-| `src/tex/index` | 11 files | 0 files |
+| `src/tex/stage` | 7 files | 4 files |
 | `src/mermaid/common` | 2 files | 8 files |
-| `src/tex/stage` | 6 files | 4 files |
+| `src/svg/safe` | 1 file | 9 files |
 | `src/config` | 3 files | 6 files |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/core` | 7 files | 1 file |
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/plot/plotter` | 4 files | 4 files |
-| `src/svg/safe` | 1 file | 7 files |
+| `src/sysml/render` | 4 files | 4 files |
 | `src/tex/render` | 6 files | 2 files |
 | `src/mesh/read` | 1 file | 6 files |
-| `src/sysml/render` | 3 files | 4 files |
 | `src/assets` | 1 file | 5 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/math/tex` | 2 files | 4 files |
@@ -2132,11 +2183,11 @@ The codebase is organized into the following modules:
 | `src/plot/backend-pdf` | 6 files | 0 files |
 | `src/plot/backend-svg` | 3 files | 3 files |
 | `src/sysml/backend-png` | 6 files | 0 files |
+| `src/sysml/parse` | 3 files | 3 files |
 | `src/tex/backend-png` | 6 files | 0 files |
 | `src/tex/bundles` | 3 files | 3 files |
 | `src/tex/run` | 4 files | 2 files |
 | `src/tex/vfs` | 1 file | 5 files |
-| `src/graph/backend-pdf` | 5 files | 0 files |
 
 ---
 
@@ -2166,14 +2217,14 @@ graph TD
         N8[backend-pdf]
         N9[backend-png]
         N10[cdp]
-        N11[flags]
-        N12[index]
-        N13[input]
-        N14[page]
-        N15[pinned]
-        N16[profile]
-        N17[proxy]
-        N18[...1 more]
+        N11[element]
+        N12[flags]
+        N13[index]
+        N14[input]
+        N15[page]
+        N16[pinned]
+        N17[profile]
+        N18[...2 more]
     end
 
     subgraph Graph
@@ -2233,7 +2284,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...16 more]
+        N60[...17 more]
     end
 
     subgraph Plot
@@ -2277,9 +2328,9 @@ graph TD
         N86[dvi]
         N87[host]
         N88[index]
-        N89[render]
-        N90[run]
-        N91[...6 more]
+        N89[preamble]
+        N90[render]
+        N91[...7 more]
     end
 
     subgraph Worker
@@ -2309,15 +2360,16 @@ graph TD
 
     N0 --> N3
     N8 --> N93
-    N8 --> N13
+    N8 --> N14
     N9 --> N93
-    N9 --> N13
+    N9 --> N14
     N10 --> N3
-    N12 --> N10
-    N12 --> N11
-    N12 --> N17
-    N13 --> N3
-    N16 --> N3
+    N11 --> N3
+    N11 --> N14
+    N13 --> N10
+    N13 --> N12
+    N14 --> N3
+    N17 --> N3
     N1 --> N3
     N1 --> N7
     N1 --> N0
@@ -2351,7 +2403,7 @@ graph TD
     N25 --> N72
     N26 --> N93
     N26 --> N3
-    N26 --> N13
+    N26 --> N14
     N26 --> N31
     N26 --> N28
     N28 --> N29
@@ -2381,7 +2433,6 @@ graph TD
     N38 --> N36
     N39 --> N93
     N39 --> N25
-    N39 --> N44
 ```
 
 ---
@@ -2391,17 +2442,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 319 |
+| Total Source Files | 332 |
 | Subsystems | 18 |
-| Total Lines of Code | 38834 |
-| Total Exports | 791 |
-| Total Re-exports | 186 |
+| Total Lines of Code | 41266 |
+| Total Exports | 823 |
+| Total Re-exports | 193 |
 | Total Classes | 7 |
-| Total Interfaces | 163 |
-| Total Functions | 319 |
+| Total Interfaces | 166 |
+| Total Functions | 332 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 106 |
+| Type-only Imports | 110 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |
