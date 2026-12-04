@@ -5,8 +5,8 @@ import { pathToFileURL } from "node:url";
 import { afterAll, describe, expect, test } from "bun:test";
 import { findBundle } from "../../src/tex/bundles.ts";
 import { knownLibraries } from "../../src/tex/detect.ts";
-import { renderTikzSvg } from "../../src/tex/stage.ts";
 import { rejectionOf } from "../support/rejections.ts";
+import { renderTikzSvg } from "../support/tikz-corpus.ts";
 
 const BUNDLE_DIR = process.env.SCIENG_TEX_BUNDLE_DIR;
 if (BUNDLE_DIR === undefined || BUNDLE_DIR === "") {
@@ -23,7 +23,8 @@ const settings = (bundleDir = BUNDLE_DIR!, cacheName = "cache") => ({
   allowNetwork: "tex-bundles" as const,
   timeoutMs: 120000,
 });
-const render = (source: string, bundleDir?: string, cacheName?: string) => renderTikzSvg(source, {}, settings(bundleDir, cacheName));
+// The renders go through the public `render`, which runs the stage in a worker. So no TeX state stays in the test process.
+const render = async (source: string, bundleDir?: string, cacheName?: string): Promise<{ svg: string }> => ({ svg: await renderTikzSvg(source, settings(bundleDir, cacheName)) });
 const PICTURE = "\\begin{tikzpicture}\\draw (0,0) -- (1,1);\\end{tikzpicture}";
 
 describe("every library of the table loads from the real bundles", () => {
@@ -111,7 +112,7 @@ describe("a bare source with preamble statements", () => {
 describe("a rejected library never reaches TeX", () => {
   run("graphdrawing rejects with the name and the line, and without a bundle download", async () => {
     const offline = { ...settings(), allowNetwork: "none" as const, cacheDir: path.join(scratch, "empty-cache") };
-    const err = await rejectionOf(renderTikzSvg("\\usetikzlibrary{arrows.meta}\n\\usetikzlibrary{graphdrawing}\n" + PICTURE, {}, offline));
+    const err = await rejectionOf(renderTikzSvg("\\usetikzlibrary{arrows.meta}\n\\usetikzlibrary{graphdrawing}\n" + PICTURE, offline));
     expect(err.code).toBe("E_UNSUPPORTED");
     expect(err.message).toContain("graphdrawing");
     expect(err.line).toBe(2);
