@@ -4,6 +4,8 @@
  */
 import { describe, expect, test } from "bun:test";
 import { render as renderDfm } from "../../src/mesh/backend-dfm.ts";
+import { intersectsWallIntervals } from "../../src/mesh/wall-clearance.ts";
+import type { WallProjection } from "../../src/mesh/wall-clearance.ts";
 import { findPair } from "../../src/pairs.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { rejectionOf } from "../support/rejections.ts";
@@ -354,6 +356,14 @@ describe("cad to md (design for manufacture)", () => {
     const model = { type: "translate", offset: [100, 100, 100], child: turnedNotch(5, 5, [10, 40, 32], 5) };
     const md = await text(request(model));
     expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["pass", "0 of 96 sections have a thin region"]);
+  });
+
+  test("a projected region meets only intervals that overlap or touch it", () => {
+    const axes: WallProjection[] = [{ direction: [1, 0, 0], intervals: [{ min: 2, max: 3 }] }];
+    expect(intersectsWallIntervals(axes, [[0, 0, 0], [1, 0, 0]])).toBe(false);
+    expect(intersectsWallIntervals(axes, [[4, 0, 0], [5, 0, 0]])).toBe(false);
+    expect(intersectsWallIntervals(axes, [[1, 0, 0], [2, 0, 0]])).toBe(true);
+    expect(intersectsWallIntervals(axes, [[1, 0, 0], [4, 0, 0]])).toBe(true);
   });
 
   test("a turned through notch does not change the reported thin regions of a fin", async () => {
