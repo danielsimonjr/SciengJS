@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 126 |
-| Total Test Files | 139 |
-| Source Files with Tests | 93 |
+| Total Source Files | 128 |
+| Total Test Files | 140 |
+| Source Files with Tests | 95 |
 | Source Files without Tests | 33 |
-| Coverage (raw, direct-import) | **73.8%** |
+| Coverage (raw, direct-import) | **74.2%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -114,7 +114,7 @@ The following 33 source files are not directly imported by any test file:
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
 | `browser/render.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-kill-tree.test.ts` |
 | `src/config.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `assets.test.ts`, `cad-numeric-contract.test.ts`, `config-assets.test.ts`, `config.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-large.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
-| `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `render.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts` |
+| `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `render.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts` |
 | `src/errors.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `browser-capture.test.ts`, `cad-document.test.ts`, `cad-numeric-contract.test.ts`, `config-assets.test.ts`, `errors.test.ts`, `gallery-page.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-finite.test.ts`, `mesh-png-order.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `svg-sanitize.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `worker-run.test.ts` |
 | `graph/backend-png.ts` | `graph-png.test.ts` |
 | `graph/backend-svg.ts` | `graph-svg-backend.test.ts` |
@@ -153,12 +153,13 @@ The following 33 source files are not directly imported by any test file:
 | `mesh/drawing.ts` | `mesh-viewer.test.ts`, `cad-names.test.ts`, `mesh-drawing.test.ts`, `mesh-finite.test.ts`, `mesh-holes.test.ts` |
 | `mesh/dxf.ts` | `mesh-viewer.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts` |
 | `mesh/edges.ts` | `mesh-edges-linear.test.ts`, `mesh-edges.test.ts` |
+| `mesh/file-unit.ts` | `mesh-units.test.ts` |
 | `mesh/finite.ts` | `mesh-finite.test.ts` |
 | `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts`, `mesh-finite.test.ts` |
 | `mesh/index.ts` | `mesh-viewer.test.ts` |
 | `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
 | `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
-| `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts` |
+| `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-units.test.ts` |
 | `mesh/stl.ts` | `mesh-viewer.test.ts`, `mesh-finite.test.ts` |
 | `mesh/threemf.ts` | `mesh-viewer.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
@@ -171,7 +172,7 @@ The following 33 source files are not directly imported by any test file:
 | `plot/ticks.ts` | `plot-ticks.test.ts` |
 | `raster/index.ts` | `graph-network.test.ts`, `mermaid-xml.test.ts`, `raster.test.ts`, `svg-output-safety.test.ts` |
 | `raster/warnings.ts` | `raster-warnings.test.ts` |
-| `src/registry.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts`, `tex-wiring.test.ts` |
+| `src/registry.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts`, `tex-wiring.test.ts` |
 | `svg/safe.ts` | `mermaid-xml.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/parse.ts` | `sysml-parse.test.ts`, `sysml-views.test.ts` |
 | `sysml/render.ts` | `sysml-corpus.test.ts`, `sysml-views.test.ts` |
@@ -184,6 +185,7 @@ The following 33 source files are not directly imported by any test file:
 | `tex/host.ts` | `tex-host-names.test.ts`, `tex-limits.test.ts` |
 | `tex/preamble.ts` | `tex-detect-scale.test.ts`, `tex-preamble.test.ts` |
 | `tex/render.ts` | `tex-render.test.ts`, `tex-limits.test.ts` |
+| `tex/scan-work.ts` | `tex-core-preload.test.ts`, `tex-detect-scale.test.ts` |
 | `tex/specials.ts` | `tex-specials.test.ts` |
 | `tex/stage.ts` | `tex-core-preload.test.ts`, `tex-preamble.test.ts`, `tex-wiring.test.ts` |
 | `tex/tfm.ts` | `tex-tfm.test.ts` |
@@ -289,6 +291,7 @@ The following 33 source files are not directly imported by any test file:
 | `unit/mesh-large.test.ts` | 3 files |
 | `unit/mesh-limit.test.ts` | 3 files |
 | `unit/mesh-png-order.test.ts` | 5 files |
+| `unit/mesh-units.test.ts` | 4 files |
 | `unit/mesh-viewer.test.ts` | 5 files |
 | `unit/no-bun-api.test.ts` | 0 files |
 | `unit/no-sandbox-flag.test.ts` | 0 files |
@@ -320,8 +323,8 @@ The following 33 source files are not directly imported by any test file:
 | `unit/teardown.test.ts` | 0 files |
 | `unit/tex-bundle-download.test.ts` | 3 files |
 | `unit/tex-bundles.test.ts` | 1 files |
-| `unit/tex-core-preload.test.ts` | 5 files |
-| `unit/tex-detect-scale.test.ts` | 6 files |
+| `unit/tex-core-preload.test.ts` | 6 files |
+| `unit/tex-detect-scale.test.ts` | 7 files |
 | `unit/tex-detect.test.ts` | 1 files |
 | `unit/tex-dvi.test.ts` | 1 files |
 | `unit/tex-host-names.test.ts` | 2 files |

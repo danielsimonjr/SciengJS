@@ -1,11 +1,11 @@
 {
-  "totalFiles": 354,
+  "totalFiles": 358,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 120,
+    "build-entry": 121,
     "test-only": 0,
-    "orphan": 7,
-    "test": 188,
+    "orphan": 8,
+    "test": 190,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 127,
-    "tests": 188
+    "src": 129,
+    "tests": 190
   },
   "byPackage": {
-    "(root)": 234,
-    "@danielsimonjr/sciengjs": 120
+    "(root)": 236,
+    "@danielsimonjr/sciengjs": 122
   },
   "files": [
     {
@@ -397,7 +397,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 122
+      "loc": 119
     },
     {
       "file": "src/mesh/backend-html.ts",
@@ -477,6 +477,13 @@
       "loc": 310
     },
     {
+      "file": "src/mesh/file-unit.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 174
+    },
+    {
       "file": "src/mesh/finite.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -508,7 +515,7 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "build-entry",
+      "disposition": "orphan",
       "loc": 9
     },
     {
@@ -530,7 +537,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 109
+      "loc": 115
     },
     {
       "file": "src/mesh/stl.ts",
@@ -754,7 +761,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 482
+      "loc": 492
     },
     {
       "file": "src/tex/dvi.ts",
@@ -782,7 +789,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 223
+      "loc": 227
     },
     {
       "file": "src/tex/render.ts",
@@ -797,6 +804,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 93
+    },
+    {
+      "file": "src/tex/scan-work.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 32
     },
     {
       "file": "src/tex/specials.ts",
@@ -1203,6 +1217,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 62
+    },
+    {
+      "file": "test/support/cad-units.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 156
     },
     {
       "file": "test/support/edge-parts.ts",
@@ -1842,6 +1863,13 @@
       "loc": 83
     },
     {
+      "file": "test/unit/mesh-units.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 213
+    },
+    {
       "file": "test/unit/mesh-viewer.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2063,14 +2091,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 116
+      "loc": 118
     },
     {
       "file": "test/unit/tex-detect-scale.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 217
     },
     {
       "file": "test/unit/tex-detect.test.ts",

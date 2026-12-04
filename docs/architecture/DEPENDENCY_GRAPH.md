@@ -51,12 +51,12 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 28 files
+- **mesh**: 29 files
 - **plot**: 9 files
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
-- **tex**: 17 files
+- **tex**: 18 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -1044,7 +1044,7 @@ The codebase is organized into the following modules:
 | `./glb.ts` | `writeGlb` | Import |
 | `./cad-build.ts` | `buildCad` | Import |
 | `./cad-document.ts` | `parseCadDocument, CadDocument` | Import |
-| `./read.ts` | `readCad, CadFormat, CadMesh, LinearUnit` | Import |
+| `./read.ts` | `LINEAR_UNITS, readCad, CadFormat, CadMesh, LinearUnit` | Import |
 
 **Exports:**
 - Interfaces: `GlbDeps`
@@ -1236,6 +1236,19 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/file-unit.ts` - The length unit that a STEP or IGES file declares. The reader of the files (occt-import-js) converts the lengths of a
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Functions: `checkFileUnit`
+- Constants: `STEP_SI_PREFIXES`, `IGES_UNIT_FLAGS`, `IGES_UNIT_NAMES`
+
+---
+
 ### `src/mesh/finite.ts` - Rejects each value that is not a finite number with E_INPUT. The message names the output format, the list of values
 
 **Internal Dependencies:**
@@ -1360,11 +1373,13 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `./file-unit.ts` | `checkFileUnit` | Import |
 
 **Exports:**
 - Interfaces: `CadFace`, `CadMesh`
 - Types: `CadFormat`, `LinearUnit`
 - Functions: `readCad`
+- Constants: `LINEAR_UNITS`
 
 ---
 
@@ -1857,6 +1872,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `./scan-work.ts` | `count, countRead, indexFrom` | Import |
 
 **Exports:**
 - Interfaces: `Detection`
@@ -1935,6 +1951,11 @@ The codebase is organized into the following modules:
 
 ### `src/tex/preamble.ts` - The preamble of a bare TikZ source.
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./scan-work.ts` | `count, countRead` | Import |
+
 **Exports:**
 - Interfaces: `PreambleSplit`
 - Functions: `preambleCommands`, `splitPreamble`
@@ -1973,6 +1994,15 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `EngineSymbols`, `RunOptions`, `RunResult`
 - Functions: `runProgram`
+
+---
+
+### `src/tex/scan-work.ts` - The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the
+
+**Exports:**
+- Classes: `ScanLimitError`
+- Functions: `count`, `countRead`, `indexFrom`
+- Constants: `scanWork`
 
 ---
 
@@ -2194,7 +2224,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 61 files |
+| `src/errors` | 0 files | 62 files |
 | `src/worker/protocol` | 3 files | 34 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
@@ -2214,10 +2244,10 @@ The codebase is organized into the following modules:
 | `src/tex/render` | 7 files | 2 files |
 | `src/core` | 7 files | 1 file |
 | `src/mermaid/backend-png` | 8 files | 0 files |
+| `src/mesh/read` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/mesh/finite` | 1 file | 6 files |
-| `src/mesh/read` | 1 file | 6 files |
 | `src/mesh/threemf` | 4 files | 3 files |
 | `src/assets` | 1 file | 5 files |
 | `src/html/backend-md` | 6 files | 0 files |
@@ -2330,7 +2360,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...18 more]
+        N60[...19 more]
     end
 
     subgraph Plot
@@ -2376,7 +2406,7 @@ graph TD
         N88[index]
         N89[preamble]
         N90[render]
-        N91[...7 more]
+        N91[...8 more]
     end
 
     subgraph Worker
@@ -2488,14 +2518,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 354 |
+| Total Source Files | 358 |
 | Subsystems | 18 |
-| Total Lines of Code | 44800 |
-| Total Exports | 857 |
+| Total Lines of Code | 45494 |
+| Total Exports | 870 |
 | Total Re-exports | 196 |
-| Total Classes | 7 |
+| Total Classes | 8 |
 | Total Interfaces | 170 |
-| Total Functions | 350 |
+| Total Functions | 356 |
 | Total Type Guards | 7 |
 | Total Enums | 0 |
 | Type-only Imports | 123 |
