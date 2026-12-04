@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 125,
-    "totalTestFiles": 134,
+    "totalTestFiles": 136,
     "testedCount": 92,
     "untestedCount": 33,
     "coveragePercent": "73.6",
@@ -213,6 +213,7 @@
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/assets.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/config-assets.test.ts",
       "test/unit/config.test.ts",
@@ -255,6 +256,7 @@
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/browser-capture.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-document.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/config-assets.test.ts",
@@ -330,6 +332,7 @@
       "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -436,8 +439,10 @@
     "src/mesh/cad-build.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-names.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/cad-walk-order.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
@@ -452,9 +457,11 @@
     "src/mesh/cad-document.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-document.test.ts",
       "test/unit/cad-names.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/cad-walk-order.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
@@ -524,6 +531,7 @@
       "test/unit/mesh-viewer.test.ts"
     ],
     "src/mesh/wall-clearance.ts": [
+      "test/unit/cad-names.test.ts",
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/pairs.ts": [
@@ -675,6 +683,7 @@
       "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -882,6 +891,14 @@
       "src/mesh/backend-html.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/cad-deep-nesting.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/mesh/cad-build.ts",
+      "src/mesh/cad-document.ts"
+    ],
     "test/unit/cad-document.test.ts": [
       "src/mesh/cad-document.ts",
       "src/errors.ts"
@@ -896,6 +913,7 @@
       "src/mesh/cad-build.ts",
       "src/mesh/cad-document.ts",
       "src/mesh/drawing.ts",
+      "src/mesh/wall-clearance.ts",
       "src/mesh/threemf.ts",
       "src/worker/protocol.ts"
     ],
@@ -907,6 +925,10 @@
       "src/index.ts",
       "src/config.ts",
       "src/types.ts"
+    ],
+    "test/unit/cad-walk-order.test.ts": [
+      "src/mesh/cad-build.ts",
+      "src/mesh/cad-document.ts"
     ],
     "test/unit/config-assets.test.ts": [
       "src/config.ts",

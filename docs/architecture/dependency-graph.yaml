@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 345
+  totalFiles: 349
   totalModules: 3
-  totalExports: 840
+  totalExports: 846
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -2017,6 +2017,7 @@ modules:
           typeOnly: false
         - file: src/mesh/cad-document.ts
           imports:
+            - BooleanNode
             - CadDocument
             - ProfileNode
             - Rgb
@@ -4467,6 +4468,34 @@ modules:
         - makePlantedTree
         - removeTree
         - assertNoBunGlobal
+    test/support/cad-deep.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - CadData
+        - DeepShape
+        - DEEP_SHAPES
+        - CUBE
+        - deep
+        - deepSource
+    test/support/cad-small-stack.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/cad-deep.ts
+          imports:
+            - deep
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - checkCadDocument
+          typeOnly: false
+      exports: []
     test/support/edge-parts.ts:
       externalDependencies: []
       nodeDependencies:
@@ -5143,6 +5172,39 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/cad-deep-nesting.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - checkCadDocument
+          typeOnly: false
+        - file: test/support/cad-deep.ts
+          imports:
+            - CUBE
+            - deep
+            - DEEP_SHAPES
+            - deepSource
+            - CadData
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
     test/unit/cad-document.test.ts:
       externalDependencies:
         - bun:test
@@ -5199,10 +5261,15 @@ modules:
         - file: src/mesh/cad-document.ts
           imports:
             - checkCadDocument
+            - SolidNode
           typeOnly: false
         - file: src/mesh/drawing.ts
           imports:
             - writeCadDrawingSvg
+          typeOnly: false
+        - file: src/mesh/wall-clearance.ts
+          imports:
+            - curvedNotchProfiles
           typeOnly: false
         - file: src/mesh/threemf.ts
           imports:
@@ -5266,6 +5333,24 @@ modules:
           imports:
             - rejection
             - rejectionOf
+          typeOnly: false
+      exports: []
+    test/unit/cad-walk-order.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - checkCadDocument
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
           typeOnly: false
       exports: []
     test/unit/config-assets.test.ts:
@@ -7543,15 +7628,15 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 345
-  totalSourceFiles: 345
+  totalTypeScriptFiles: 349
+  totalSourceFiles: 349
   totalModules: 3
-  totalLinesOfCode: 43925
-  totalExports: 840
+  totalLinesOfCode: 44442
+  totalExports: 846
   entryRoots: 118
-  reachableFiles: 119
-  dormantFiles: 7
-  orphanedFiles: 7
+  reachableFiles: 118
+  dormantFiles: 8
+  orphanedFiles: 8
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
@@ -7565,10 +7650,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 7
   totalInterfaces: 169
-  totalFunctions: 342
+  totalFunctions: 344
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 93
+  totalConstants: 95
   totalReExports: 193
 reachability:
   roots:
@@ -7690,9 +7775,10 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 119
-  dormantCount: 7
+  reachableCount: 118
+  dormantCount: 8
   orphaned:
+    - src/mesh/occt-import-js.d.ts
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
     - trials/t1-graph/measure.mjs
