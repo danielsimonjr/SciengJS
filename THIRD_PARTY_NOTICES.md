@@ -16,12 +16,12 @@ Version: each row gives the version that the engine pins.
 | tex | TeX packages (bundles) | LPPL, public domain, OFL or GFL. Each package keeps its own licence (see "TeX toolchain and packages") | downloaded in the bundles |
 | mesh | `occt-import-js` 0.0.23 (OpenCascade compiled to WASM) | LGPL-2.1 | a dependency |
 | mesh | `manifold-3d` 3.2.1 (Manifold compiled to WASM) | Apache-2.0 | a dependency |
-| mesh | `manifold-3d` | Apache-2.0 | not yet a dependency |
 | mesh (viewer page) | `three` 0.187.0 (six pinned module files, copied into the assets folder at build) | MIT | a devDependency. The browser stage serves the copies to pages |
 | browser | `mermaid` 11.17.2 (the pinned build `dist/mermaid.min.js`, copied into the assets folder at build) | MIT | a devDependency. The browser stage serves the copy to pages |
 | raster | `@resvg/resvg-wasm` 2.6.2 | MPL-2.0 | a dependency |
 | raster | Liberation Serif Regular 2.1.5 (font, in `assets/fonts/`) | SIL Open Font License 1.1 | bundled |
-| html | `parse5` | MIT | not yet a dependency |
+| html | `parse5` 8.1.0 (HTML parser of the html stage) | MIT | a dependency |
+| html | `entities` 9.0.0 (a dependency of `parse5`) | BSD-2-Clause | a dependency |
 | plot (html output) | `plotly.js-dist-min` 4.2.0 (the pinned Plotly build, loaded by the html page from a CDN with a subresource integrity hash) | MIT | a devDependency. The package does not ship the build. The html page loads it from the CDN |
 | browser | Chromium or Google Chrome | Installed by the user. The engine does not ship it | not a package dependency |
 
@@ -47,9 +47,9 @@ The Eclipse Public License 2.0 applies to Graphviz. The MIT licence applies to t
 | `commander` | 14.0.3 (installed under `speech-rule-engine`) | MIT |
 | `balanced-match` | 4.0.4 | MIT |
 | `brace-expansion` | 5.0.12 | MIT |
-| `@isaacs/nonrecursive-glob-match` | 1.0.3 | BlueOak-1.0.0 |
-| `glob` | 14.0.3 | BlueOak-1.0.0 |
-| `minimatch` | 11.0.4 | BlueOak-1.0.0 |
+| `@isaacs/nonrecursive-glob-match` | 1.1.0 | BlueOak-1.0.0 |
+| `glob` | 14.0.6 | BlueOak-1.0.0 |
+| `minimatch` | 11.0.8 | BlueOak-1.0.0 |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 |
 | `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 |
 | `path-scurry` | 3.0.0 | BlueOak-1.0.0 |
@@ -75,7 +75,7 @@ The file mermaid.min.js also holds the code of the runtime dependencies of `merm
 - Apache-2.0: `@chevrotain/types`.
 - Unlicense: `robust-predicates`.
 
-The file `assets/licenses/mermaid-bundle.txt` holds the licence text of each of the 79 packages, with its name and version. The script `scripts/mermaid-licenses.mjs` writes that file from the installed `mermaid` package. Run the script again after a change of the pinned Mermaid version.
+The file `assets/licenses/mermaid-bundle.txt` holds the licence text of each of the 82 packages, with its name and version. The script `scripts/mermaid-licenses.mjs` writes that file from the installed `mermaid` package. Run the script again after a change of the pinned Mermaid version. The versions in that file are the versions of the installed packages. They can differ from the versions that the build embeds.
 
 ### Three.js (MIT)
 
@@ -104,7 +104,7 @@ The tex stage downloads its bundles on first use. The engine package holds no Te
 The three newest bundles add no archive and no download. Their files come from archives that the table lists already:
 
 - `scieng-tex-tikzlibs.sctb` and `scieng-tex-tikzlibs-extra.sctb` hold the TikZ and pgf library files (`tikzlibrary*.code.tex` and `pgflibrary*.code.tex`) and the pgf module files that only these libraries read. All files come from the archive `pgf.tar.xz`. Each file header offers the LPPL 1.3c and the GPL 2 as options. The engine uses the LPPL.
-- `scieng-tex-color.sctb` holds the three xcolor name tables. `svgnam.def` and `x11nam.def` come from the archive `xcolor.tar.xz`. `dvipsnam.def` comes from the archive `graphics.tar.xz`. The licence of the three files is the LPPL 1.3c. The two xcolor files are generated from `xcolor.dtx`. Their notice allows the distribution of a generated file when the original source files are part of the same distribution. The sources need not be in the same archive or directory. The file `xcolor.dtx` is part of the package xcolor of TeX Live 2023 and of CTAN. The archive `xcolor.tar.xz` and the bundles do not hold it. The file `xcolor.sty` of the core bundle has the same notice and the same status.
+- `scieng-tex-color.sctb` holds three xcolor name tables. The files `svgnam.def` and `x11nam.def` come from the archive `xcolor.tar.xz`. The file `dvipsnam.def` comes from the archive `graphics.tar.xz`. The bundle holds the three files unchanged, with their names. The header of `svgnam.def` and `x11nam.def` gives the copyright: Copyright (C) 2003-2021 Dr. Uwe Kern, and 2021-2023 LaTeX Project. The header names no licence. It points to the terms in `xcolor.dtx`, the source from which docstrip generated the file. The header gives two conditions. A modified file must get a new file name. The generated file may be distributed as long as `xcolor.dtx` is part of the same distribution, and the sources need not be in the same archive or directory. The header text does not define "the same distribution". The package xcolor has the licence lppl1.3c in the field `catalogue-license` of TeX Live 2023. The header of `dvipsnam.def` gives the LPPL, version 1.3 or later. The file `xcolor.dtx` is part of the package xcolor of TeX Live 2023 and of CTAN. The archive `xcolor.tar.xz`, the bundles and the engine package do not hold it. The compiled macros of `xcolor.sty` are in the format `scieng.fmt` of the core bundle. No bundle holds the file `xcolor.sty`.
 - The libraries `graphdrawing`, `luamath`, `profiler` and `external` are in no bundle. The engine rejects them: they need LuaTeX, pdfTeX or a second program.
 
 The column Licence gives the `catalogue-license` field of `texlive.tlpdb` of TeX Live 2023, as written there. The values have these meanings. `lppl`, `lppl1.3` and `lppl1.3c` are the LaTeX Project Public License. `ofl` is the SIL Open Font License. `pd` is public domain. `knuth` is the licence of the Computer Modern TFM files and the Knuth library files. The package `pgf` lists the LPPL, the GPL 2 and the FDL. The engine uses the LPPL. The package `circuitikz` lists the LPPL and the GPL; the engine uses the LPPL. The Type 1 outlines of Computer Modern and of the AMS fonts come from `amsfonts` (OFL). Latin Modern (`lm`, GFL) is not in a bundle. No sample glyph needed Latin Modern. No package with the GPL as its only licence is in a bundle.
