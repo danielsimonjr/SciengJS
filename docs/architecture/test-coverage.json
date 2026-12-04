@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 119,
-    "totalTestFiles": 112,
-    "testedCount": 85,
+    "totalSourceFiles": 120,
+    "totalTestFiles": 114,
+    "testedCount": 86,
     "untestedCount": 34,
-    "coveragePercent": "71.4",
+    "coveragePercent": "71.7",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 119,
-      "testedActive": 85,
+      "activeFiles": 120,
+      "testedActive": 86,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "71.4",
+      "percent": "71.7",
       "breakdown": {
         "active_untested": 34
       }
@@ -113,6 +113,7 @@
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
     "src/pairs.ts",
+    "src/plot/backend-pdf.ts",
     "src/plot/control.ts",
     "src/plot/plotter.ts",
     "src/plot/reader.ts",
@@ -159,7 +160,9 @@
     ],
     "src/browser/index.ts": [],
     "src/browser/input.ts": [
-      "test/unit/browser-input.test.ts"
+      "test/integration/plot-pdf.test.ts",
+      "test/unit/browser-input.test.ts",
+      "test/unit/plot-pdf.test.ts"
     ],
     "src/browser/page.ts": [
       "test/integration/mermaid-browser-capture.test.ts",
@@ -192,6 +195,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
+      "test/integration/plot-pdf.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/assets.test.ts",
       "test/unit/config-assets.test.ts",
@@ -214,6 +218,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/plot-html.test.ts",
+      "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/render.test.ts",
       "test/unit/tex-core-preload.test.ts"
@@ -224,6 +229,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
+      "test/integration/plot-pdf.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/browser-capture.test.ts",
       "test/unit/cad-document.test.ts",
@@ -291,6 +297,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
+      "test/integration/plot-pdf.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -451,9 +458,13 @@
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
+      "test/unit/plot-pdf.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/plot/backend-html.ts": [],
+    "src/plot/backend-pdf.ts": [
+      "test/unit/plot-pdf.test.ts"
+    ],
     "src/plot/backend-png.ts": [],
     "src/plot/backend-svg.ts": [],
     "src/plot/control.ts": [
@@ -463,6 +474,7 @@
     "src/plot/plotter.ts": [
       "test/unit/plot-control.test.ts",
       "test/unit/plot-corpus.test.ts",
+      "test/unit/plot-pdf.test.ts",
       "test/unit/plot-svg.test.ts"
     ],
     "src/plot/reader.ts": [
@@ -492,6 +504,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/plot-html.test.ts",
+      "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
@@ -563,6 +576,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
+      "test/integration/plot-pdf.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -587,7 +601,8 @@
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
-      "test/unit/mesh-limit.test.ts"
+      "test/unit/mesh-limit.test.ts",
+      "test/unit/plot-pdf.test.ts"
     ],
     "src/worker/run.ts": [
       "test/unit/worker-exec-argv.test.ts",
@@ -651,6 +666,13 @@
     ],
     "test/integration/page-checker.test.ts": [],
     "test/integration/pdf-pages.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/plot-pdf.test.ts": [
+      "src/browser/input.ts",
       "src/index.ts",
       "src/errors.ts",
       "src/config.ts",
@@ -952,6 +974,15 @@
       "src/core.ts",
       "src/registry.ts",
       "src/browser/pinned.ts"
+    ],
+    "test/unit/plot-pdf.test.ts": [
+      "src/browser/input.ts",
+      "src/core.ts",
+      "src/pairs.ts",
+      "src/plot/plotter.ts",
+      "src/plot/backend-pdf.ts",
+      "src/registry.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/plot-reader.test.ts": [
       "src/errors.ts",

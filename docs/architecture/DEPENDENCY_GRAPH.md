@@ -51,7 +51,7 @@ The codebase is organized into the following modules:
 - **math**: 6 files
 - **mermaid**: 11 files
 - **mesh**: 26 files
-- **plot**: 8 files
+- **plot**: 9 files
 - **raster**: 2 files
 - **sysml**: 8 files
 - **tex**: 16 files
@@ -1368,6 +1368,23 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/plot/backend-pdf.ts` - Renders plot to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../browser/input.ts` | `MAX_SIDE` | Import |
+| `../errors.ts` | `RenderError` | Import |
+| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-svg.ts` | `readPlotOptions` | Import |
+| `./plotter.ts` | `plotToSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/plot/backend-png.ts` - backend-png module
 
 **Internal Dependencies:**
@@ -1417,12 +1434,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/index.ts` - Package entry point for plot (re-exports 23 symbols)
+### `src/plot/index.ts` - Package entry point for plot (re-exports 24 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `./plotter.ts` | `plotToSvg` | Re-export |
+| `./plotter.ts` | `PlotSvg` | Re-export (type-only) |
 | `./reader.ts` | `readPlotFigure` | Re-export |
 | `./ticks.ts` | `linearTicks, logTicks, paddedRange` | Re-export |
 | `./control.ts` | `bode, step, impulse, poleZero, nyquist, rootLocus, checkTransferFunction, polynomialRoots` | Re-export |
@@ -1432,8 +1450,8 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  plotToSvg, readPlotFigure, linearTicks, logTicks, paddedRange, bode, step, impulse, poleZero,
-  nyquist, rootLocus, checkTransferFunction, polynomialRoots, TransferFunction, Complex,
+  plotToSvg, PlotSvg, readPlotFigure, linearTicks, logTicks, paddedRange, bode, step, impulse,
+  poleZero, nyquist, rootLocus, checkTransferFunction, polynomialRoots, TransferFunction, Complex,
   ControlFigure, ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers,
   NyquistNumbers, RootLocusNumbers
   ```
@@ -1451,6 +1469,7 @@ The codebase is organized into the following modules:
 | `./ticks.ts` | `MAX_TICKS, linearTicks, logTicks, paddedRange` | Import |
 
 **Exports:**
+- Interfaces: `PlotSvg`
 - Functions: `plotToSvg`
 
 ---
@@ -2049,17 +2068,17 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 55 files |
-| `src/worker/protocol` | 2 files | 33 files |
+| `src/errors` | 0 files | 56 files |
+| `src/worker/protocol` | 2 files | 34 files |
 | `src/graph/text` | 0 files | 17 files |
-| `src/mermaid/browser` | 6 files | 8 files |
+| `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
 | `src/browser/render` | 6 files | 7 files |
 | `src/mesh/cad-build` | 6 files | 7 files |
 | `src/graph/backend-png` | 7 files | 5 files |
+| `src/browser/input` | 1 file | 10 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/tex/index` | 11 files | 0 files |
-| `src/browser/input` | 1 file | 9 files |
 | `src/mermaid/common` | 2 files | 8 files |
 | `src/mermaid/render` | 6 files | 4 files |
 | `src/tex/stage` | 6 files | 4 files |
@@ -2069,6 +2088,7 @@ The codebase is organized into the following modules:
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/tex/render` | 6 files | 2 files |
 | `src/mesh/read` | 1 file | 6 files |
+| `src/plot/plotter` | 3 files | 4 files |
 | `src/sysml/render` | 3 files | 4 files |
 | `src/assets` | 1 file | 5 files |
 | `src/html/backend-md` | 6 files | 0 files |
@@ -2078,7 +2098,8 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-png` | 6 files | 0 files |
 | `src/mesh/cad-document` | 1 file | 5 files |
 | `src/mesh/threemf` | 3 files | 3 files |
-| `src/plot/plotter` | 3 files | 3 files |
+| `src/plot/backend-pdf` | 6 files | 0 files |
+| `src/plot/backend-svg` | 3 files | 3 files |
 | `src/sysml/backend-png` | 6 files | 0 files |
 | `src/tex/backend-png` | 6 files | 0 files |
 | `src/tex/bundles` | 3 files | 3 files |
@@ -2087,8 +2108,6 @@ The codebase is organized into the following modules:
 | `src/graph/backend-pdf` | 5 files | 0 files |
 | `src/html/md` | 4 files | 1 file |
 | `src/index` | 5 files | 0 files |
-| `src/mermaid/backend-pdf` | 5 files | 0 files |
-| `src/mermaid/backend-svg` | 5 files | 0 files |
 
 ---
 
@@ -2190,74 +2209,75 @@ graph TD
 
     subgraph Plot
         N61[backend-html]
-        N62[backend-png]
-        N63[backend-svg]
-        N64[control]
-        N65[index]
-        N66[plotter]
-        N67[reader]
-        N68[ticks]
+        N62[backend-pdf]
+        N63[backend-png]
+        N64[backend-svg]
+        N65[control]
+        N66[index]
+        N67[plotter]
+        N68[reader]
+        N69[ticks]
     end
 
     subgraph Raster
-        N69[index]
-        N70[warnings]
+        N70[index]
+        N71[warnings]
     end
 
     subgraph Sysml
-        N71[backend-pdf]
-        N72[backend-png]
-        N73[backend-svg]
-        N74[index]
-        N75[parse]
-        N76[render]
-        N77[tokens]
-        N78[views]
+        N72[backend-pdf]
+        N73[backend-png]
+        N74[backend-svg]
+        N75[index]
+        N76[parse]
+        N77[render]
+        N78[tokens]
+        N79[views]
     end
 
     subgraph Tex
-        N79[backend-pdf]
-        N80[backend-png]
-        N81[backend-svg]
-        N82[bundles]
-        N83[detect]
-        N84[dvi]
-        N85[host]
-        N86[index]
-        N87[render]
-        N88[run]
-        N89[...6 more]
+        N80[backend-pdf]
+        N81[backend-png]
+        N82[backend-svg]
+        N83[bundles]
+        N84[detect]
+        N85[dvi]
+        N86[host]
+        N87[index]
+        N88[render]
+        N89[run]
+        N90[...6 more]
     end
 
     subgraph Worker
-        N90[entry]
-        N91[protocol]
-        N92[run]
+        N91[entry]
+        N92[protocol]
+        N93[run]
     end
 
     subgraph Trials/t1-graph
-        N93[compare-layout.mjs]
-        N94[make-sources.mjs]
-        N95[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N94[compare-layout.mjs]
+        N95[make-sources.mjs]
         N96[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N97[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N97[index.cjs]
+        N98[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N98[pinned.js]
-        N99[measure.mjs]
+        N99[pinned.js]
+        N100[measure.mjs]
     end
 
     N0 --> N3
-    N8 --> N91
+    N8 --> N92
     N8 --> N13
-    N9 --> N91
+    N9 --> N92
     N9 --> N13
     N10 --> N3
     N12 --> N10
@@ -2272,29 +2292,29 @@ graph TD
     N2 --> N3
     N2 --> N4
     N2 --> N5
+    N2 --> N93
     N2 --> N92
-    N2 --> N91
     N2 --> N6
     N19 --> N3
-    N19 --> N91
+    N19 --> N92
     N19 --> N42
     N19 --> N22
     N19 --> N25
     N20 --> N3
     N20 --> N0
-    N20 --> N91
+    N20 --> N92
     N20 --> N22
     N20 --> N25
-    N20 --> N69
     N20 --> N70
+    N20 --> N71
     N21 --> N3
-    N21 --> N91
+    N21 --> N92
     N21 --> N22
     N21 --> N25
     N22 --> N3
     N22 --> N23
     N24 --> N22
-    N26 --> N91
+    N26 --> N92
     N26 --> N3
     N26 --> N13
     N26 --> N31
@@ -2312,19 +2332,19 @@ graph TD
     N32 --> N3
     N33 --> N3
     N33 --> N42
-    N33 --> N91
+    N33 --> N92
     N33 --> N38
     N34 --> N3
     N34 --> N20
-    N34 --> N91
+    N34 --> N92
     N34 --> N38
     N35 --> N3
-    N35 --> N91
+    N35 --> N92
     N35 --> N38
     N37 --> N38
     N38 --> N3
     N38 --> N36
-    N39 --> N91
+    N39 --> N92
     N39 --> N25
     N39 --> N44
     N39 --> N42
@@ -2338,17 +2358,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 310 |
+| Total Source Files | 314 |
 | Subsystems | 17 |
-| Total Lines of Code | 37590 |
-| Total Exports | 778 |
-| Total Re-exports | 185 |
+| Total Lines of Code | 37991 |
+| Total Exports | 787 |
+| Total Re-exports | 186 |
 | Total Classes | 7 |
-| Total Interfaces | 160 |
-| Total Functions | 311 |
+| Total Interfaces | 162 |
+| Total Functions | 317 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 102 |
+| Type-only Imports | 106 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

@@ -242,6 +242,7 @@
       "ImpulseNumbers",
       "MAX_TICKS",
       "NyquistNumbers",
+      "PlotSvg",
       "PoleZeroNumbers",
       "RootLocusNumbers",
       "StepNumbers",

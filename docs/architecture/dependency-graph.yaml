@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 310
+  totalFiles: 314
   totalModules: 3
-  totalExports: 778
+  totalExports: 787
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -2435,6 +2435,37 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/plot/backend-pdf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - MAX_SIDE
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/plot/backend-svg.ts
+          imports:
+            - readPlotOptions
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+      exports:
+        - render
     src/plot/backend-png.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2517,6 +2548,10 @@ modules:
           imports:
             - plotToSvg
           typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - PlotSvg
+          typeOnly: true
         - file: src/plot/reader.ts
           imports:
             - readPlotFigure
@@ -2553,6 +2588,7 @@ modules:
           typeOnly: true
       exports:
         - plotToSvg
+        - PlotSvg
         - readPlotFigure
         - linearTicks
         - logTicks
@@ -2595,6 +2631,7 @@ modules:
             - paddedRange
           typeOnly: false
       exports:
+        - PlotSvg
         - plotToSvg
     src/plot/reader.ts:
       externalDependencies: []
@@ -3763,6 +3800,33 @@ modules:
             - RenderRequest
           typeOnly: true
       exports: []
+    test/integration/plot-pdf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - MAX_SIDE
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - RenderRequest
+          typeOnly: true
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - hasStrokeColor
+            - inspectPdf
+            - pathOperatorCount
+            - textOperatorCount
+            - withoutDates
+          typeOnly: false
+      exports: []
     test/integration/tex-render.test.ts:
       externalDependencies:
         - bun:test
@@ -4158,6 +4222,18 @@ modules:
         - checkPage
         - teardownLaunch
         - warmBrowser
+    test/support/pdf-inspect.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - PdfInfo
+        - inspectPdf
+        - pathOperatorCount
+        - textOperatorCount
+        - withoutDates
+        - hasStrokeColor
     test/support/png-decode.ts:
       externalDependencies: []
       nodeDependencies:
@@ -5858,6 +5934,56 @@ modules:
             - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
+    test/unit/plot-pdf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - MAX_SIDE
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: src/plot/backend-pdf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - registryKey
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+      exports: []
     test/unit/plot-reader.test.ts:
       externalDependencies:
         - bun:test
@@ -6484,19 +6610,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 310
-  totalSourceFiles: 310
+  totalTypeScriptFiles: 314
+  totalSourceFiles: 314
   totalModules: 3
-  totalLinesOfCode: 37590
-  totalExports: 778
-  entryRoots: 112
-  reachableFiles: 112
+  totalLinesOfCode: 37991
+  totalExports: 787
+  entryRoots: 113
+  reachableFiles: 113
   dormantFiles: 8
   orphanedFiles: 8
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 102
+  totalTypeOnlyImports: 106
   noImporterFileCount: 8
   unusedExportsCount: 57
   circularDepsTruncated: false
@@ -6505,12 +6631,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 160
-  totalFunctions: 311
+  totalInterfaces: 162
+  totalFunctions: 317
   totalTypeGuards: 6
   totalEnums: 0
   totalConstants: 81
-  totalReExports: 185
+  totalReExports: 186
 reachability:
   roots:
     - src/index.ts
@@ -6590,6 +6716,7 @@ reachability:
     - src/mesh/wall-clearance.ts
     - src/pairs.ts
     - src/plot/backend-html.ts
+    - src/plot/backend-pdf.ts
     - src/plot/backend-png.ts
     - src/plot/backend-svg.ts
     - src/plot/control.ts
@@ -6625,7 +6752,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 112
+  reachableCount: 113
   dormantCount: 8
   orphaned:
     - src/mesh/occt-import-js.d.ts
