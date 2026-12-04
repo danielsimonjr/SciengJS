@@ -39,7 +39,9 @@ const lists = {
 };
 const cfg = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 for (const b of cfg.bundles.outputs) {
-  const names = [...lists[b.name]].filter((n) => b.name === 'core' || !core.has(n)).sort();
+  // The library bundles and the colour bundle have their own tools (library-table.mjs) and a fixed list.
+  if (!(b.name in lists)) continue;
+  const names =[...lists[b.name]].filter((n) => b.name === 'core' || !core.has(n)).sort();
   for (const n of names) if (!tree.has(n)) throw new Error(`bundle ${b.name}: no file ${n} in the tree`);
   b.include = names;
 }

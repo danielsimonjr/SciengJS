@@ -1,0 +1,377 @@
+{
+  "tikz": {
+    "3d": [
+      "diagrams"
+    ],
+    "angles": [
+      "tikzlibs"
+    ],
+    "animations": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "arrows": [
+      "diagrams"
+    ],
+    "automata": [
+      "tikzlibs"
+    ],
+    "babel": [
+      "tikzlibs"
+    ],
+    "backgrounds": [
+      "diagrams"
+    ],
+    "bending": [],
+    "calc": [],
+    "calendar": [
+      "tikzlibs-extra"
+    ],
+    "cd": [
+      "diagrams"
+    ],
+    "chains": [
+      "tikzlibs"
+    ],
+    "circuits": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "circuits.ee": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "circuits.ee.IEC": [
+      "diagrams",
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "circuits.logic": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "circuits.logic.CDH": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "circuits.logic.IEC": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "circuits.logic.US": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ],
+    "datavisualization": [
+      "diagrams",
+      "tikzlibs-extra"
+    ],
+    "datavisualization.3d": [
+      "diagrams",
+      "tikzlibs-extra"
+    ],
+    "datavisualization.barcharts": [
+      "diagrams",
+      "tikzlibs-extra"
+    ],
+    "datavisualization.formats.functions": [
+      "diagrams",
+      "tikzlibs-extra"
+    ],
+    "datavisualization.polar": [
+      "diagrams",
+      "tikzlibs-extra"
+    ],
+    "datavisualization.sparklines": [
+      "diagrams",
+      "tikzlibs-extra"
+    ],
+    "decorations": [
+      "tikzlibs"
+    ],
+    "decorations.footprints": [
+      "tikzlibs"
+    ],
+    "decorations.fractals": [
+      "tikzlibs"
+    ],
+    "decorations.markings": [
+      "tikzlibs"
+    ],
+    "decorations.pathmorphing": [
+      "tikzlibs"
+    ],
+    "decorations.pathreplacing": [
+      "tikzlibs"
+    ],
+    "decorations.shapes": [
+      "tikzlibs"
+    ],
+    "decorations.text": [
+      "tikzlibs"
+    ],
+    "er": [
+      "tikzlibs"
+    ],
+    "fadings": [
+      "diagrams"
+    ],
+    "fit": [
+      "tikzlibs"
+    ],
+    "fixedpointarithmetic": [
+      "tikzlibs"
+    ],
+    "folding": [
+      "tikzlibs-extra"
+    ],
+    "fpu": [],
+    "graphs": [
+      "tikzlibs"
+    ],
+    "graphs.standard": [
+      "tikzlibs"
+    ],
+    "hobby": [
+      "diagrams"
+    ],
+    "intersections": [
+      "tikzlibs"
+    ],
+    "lindenmayersystems": [
+      "tikzlibs"
+    ],
+    "math": [
+      "tikzlibs"
+    ],
+    "matrix": [
+      "diagrams"
+    ],
+    "mindmap": [
+      "tikzlibs"
+    ],
+    "patterns": [
+      "tikzlibs"
+    ],
+    "patterns.meta": [
+      "tikzlibs"
+    ],
+    "perspective": [
+      "tikzlibs"
+    ],
+    "petri": [
+      "tikzlibs"
+    ],
+    "plothandlers": [
+      "tikzlibs"
+    ],
+    "plotmarks": [
+      "tikzlibs"
+    ],
+    "positioning": [
+      "tikzlibs"
+    ],
+    "quotes": [
+      "diagrams"
+    ],
+    "rdf": [
+      "tikzlibs-extra"
+    ],
+    "scopes": [
+      "tikzlibs"
+    ],
+    "shadings": [
+      "tikzlibs"
+    ],
+    "shadows": [
+      "diagrams"
+    ],
+    "shapes": [
+      "diagrams",
+      "tikzlibs"
+    ],
+    "shapes.arrows": [
+      "diagrams"
+    ],
+    "shapes.callouts": [
+      "diagrams",
+      "tikzlibs"
+    ],
+    "shapes.gates.logic.IEC": [
+      "tikzlibs-extra"
+    ],
+    "shapes.gates.logic.US": [
+      "tikzlibs-extra"
+    ],
+    "shapes.geometric": [
+      "tikzlibs"
+    ],
+    "shapes.misc": [
+      "tikzlibs"
+    ],
+    "shapes.multipart": [
+      "tikzlibs"
+    ],
+    "shapes.symbols": [
+      "diagrams"
+    ],
+    "snakes": [
+      "tikzlibs"
+    ],
+    "spy": [
+      "tikzlibs"
+    ],
+    "svg.path": [
+      "tikzlibs"
+    ],
+    "through": [
+      "tikzlibs"
+    ],
+    "topaths": [],
+    "trees": [
+      "tikzlibs"
+    ],
+    "turtle": [
+      "tikzlibs"
+    ],
+    "views": [
+      "tikzlibs"
+    ]
+  },
+  "pgf": {
+    "arrows": [
+      "diagrams"
+    ],
+    "arrows.meta": [],
+    "arrows.spaced": [
+      "diagrams",
+      "tikzlibs"
+    ],
+    "curvilinear": [],
+    "datavisualization.barcharts": [
+      "tikzlibs-extra"
+    ],
+    "datavisualization.formats.functions": [
+      "tikzlibs-extra"
+    ],
+    "datavisualization.polar": [
+      "tikzlibs-extra"
+    ],
+    "decorations.footprints": [
+      "tikzlibs"
+    ],
+    "decorations.fractals": [
+      "tikzlibs"
+    ],
+    "decorations.markings": [
+      "tikzlibs"
+    ],
+    "decorations.pathmorphing": [
+      "tikzlibs"
+    ],
+    "decorations.pathreplacing": [
+      "tikzlibs"
+    ],
+    "decorations.shapes": [
+      "tikzlibs"
+    ],
+    "decorations.text": [
+      "tikzlibs"
+    ],
+    "fadings": [
+      "diagrams"
+    ],
+    "fixedpointarithmetic": [
+      "tikzlibs"
+    ],
+    "fpu": [],
+    "hobby": [
+      "diagrams"
+    ],
+    "intersections": [
+      "tikzlibs"
+    ],
+    "lindenmayersystems": [
+      "tikzlibs"
+    ],
+    "patterns": [
+      "tikzlibs"
+    ],
+    "patterns.meta": [
+      "tikzlibs"
+    ],
+    "plothandlers": [],
+    "plotmarks": [
+      "tikzlibs"
+    ],
+    "shadings": [
+      "tikzlibs"
+    ],
+    "shapes": [
+      "diagrams",
+      "tikzlibs"
+    ],
+    "shapes.arrows": [
+      "diagrams"
+    ],
+    "shapes.callouts": [
+      "diagrams",
+      "tikzlibs"
+    ],
+    "shapes.gates.ee": [
+      "tikzlibs-extra"
+    ],
+    "shapes.gates.ee.IEC": [
+      "tikzlibs-extra"
+    ],
+    "shapes.gates.logic": [
+      "tikzlibs-extra"
+    ],
+    "shapes.gates.logic.IEC": [
+      "tikzlibs-extra"
+    ],
+    "shapes.gates.logic.US": [
+      "tikzlibs-extra"
+    ],
+    "shapes.geometric": [
+      "tikzlibs"
+    ],
+    "shapes.misc": [
+      "tikzlibs"
+    ],
+    "shapes.multipart": [
+      "tikzlibs"
+    ],
+    "shapes.symbols": [
+      "diagrams"
+    ],
+    "snakes": [
+      "tikzlibs"
+    ],
+    "svg.path": [
+      "tikzlibs"
+    ],
+    "timelines": [
+      "tikzlibs",
+      "tikzlibs-extra"
+    ]
+  },
+  "rejected": [
+    {
+      "prefix": "graphdrawing",
+      "reason": "it needs LuaTeX, and the engine is not LuaTeX"
+    },
+    {
+      "prefix": "luamath",
+      "reason": "it needs LuaTeX, and the engine is not LuaTeX"
+    },
+    {
+      "prefix": "profiler",
+      "reason": "it needs pdfTeX"
+    },
+    {
+      "prefix": "external",
+      "reason": "it runs a second TeX program through write18, and write18 is off"
+    }
+  ]
+}

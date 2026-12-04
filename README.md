@@ -176,6 +176,67 @@ const svg = await render({ type: "math", source: "\\frac{a}{b}", format: "svg" }
 const png = await render({ type: "math", source: "\\ce{H2O + CO2 -> H2CO3}", format: "png", options: { scale: 2 } });
 ```
 
+## TikZ
+
+The `tikz` input runs an own WASM build of `tex.web` with `etex.ch`. The output formats are `svg`, `png` and `pdf`. A source is a bare picture or a full document.
+
+- A bare source is the body of a document. The engine adds the `standalone` class and the `document` environment. The source can start with preamble statements: `\usepackage`, `\usetikzlibrary`, `\tikzset`, `\definecolor`, `\newcommand` and the other commands of the table in `src/tex/preamble.ts`. The `document` environment starts after the last of these statements. A statement that comes after the first drawing command belongs to the body.
+- A source with a `\documentclass` is a full document. The engine adds the class option `dvisvgm` and nothing else.
+- The engine adds no line break. A line number in an error is a line number of your source.
+- A package or library that no bundle holds rejects with `E_UNSUPPORTED` before TeX runs. The message names the package or library and the line.
+- The bundles download on first use from `SCIENG_TEX_BUNDLE_URL`. Each bundle has a pinned sha256. The core bundle is 9.4 MB and loads once for each process. The other bundles are small: `tikzlibs` 123 KB, `tikzlibs-extra` 110 KB, `diagrams` 72 KB, `science` 90 KB, `math` 722 KB and `color` 5 KB.
+
+<!-- tex-libraries:start -->
+The generated lists below come from the detection table of the tex stage (`src/tex/detect.ts` and `src/tex/libraries.json`). A test compares them with the table. Run `node tools/tex/readme-libraries.ts --write` to update them.
+
+Packages. A bundle loads only when the source needs one of its packages or libraries.
+
+| Bundle | Packages |
+|---|---|
+| `core` | `array`, `calc`, `circuitikz`, `color`, `etoolbox`, `fontenc`, `graphicx`, `ifthen`, `inputenc`, `pgf`, `standalone`, `textcomp`, `tikz`, `xcolor`, `xkeyval`, `xspace` |
+| `diagrams` | `smartdiagram`, `tikz-3dplot`, `tikz-cd` |
+| `science` | `bussproofs`, `chemfig`, `chemgreek`, `l3packages`, `mhchem`, `simplekv` |
+| `math` | `amsbsy`, `amscd`, `amsfonts`, `amsgen`, `amsmath`, `amsopn`, `amssymb`, `amstext`, `amsthm`, `eucal` |
+
+The xcolor name tables `dvipsnames`, `svgnames`, `x11names` load the bundle `color`. A package option, a class option or `\PassOptionsToPackage` can name a table.
+
+A package with the GPL as its only licence rejects with `E_UNSUPPORTED`. The message names the replacement:
+
+| Package | Replacement |
+|---|---|
+| `pgfplots` | the plotly input type and the plot stage |
+| `pgf-umlsd` | a Mermaid sequence diagram |
+| `xy` | tikz-cd |
+| `esvect` | \vec or \overrightarrow |
+| `mathrsfs` | \mathscr from the AMS eucal package |
+
+TikZ libraries. `\usetikzlibrary{...}` accepts 83 libraries of the pinned PGF release, as one name or in a comma list. The table gives the bundles that each library needs.
+
+| Bundles | Libraries |
+|---|---|
+| `core` | `arrows.meta`, `bending`, `calc`, `curvilinear`, `fpu`, `topaths` |
+| `core` + `diagrams` | `3d`, `arrows`, `backgrounds`, `cd`, `fadings`, `hobby`, `matrix`, `quotes`, `shadows`, `shapes.arrows`, `shapes.symbols` |
+| `core` + `tikzlibs` | `angles`, `automata`, `babel`, `chains`, `decorations`, `decorations.footprints`, `decorations.fractals`, `decorations.markings`, `decorations.pathmorphing`, `decorations.pathreplacing`, `decorations.shapes`, `decorations.text`, `er`, `fit`, `fixedpointarithmetic`, `graphs`, `graphs.standard`, `intersections`, `lindenmayersystems`, `math`, `mindmap`, `patterns`, `patterns.meta`, `perspective`, `petri`, `plothandlers`, `plotmarks`, `positioning`, `scopes`, `shadings`, `shapes.geometric`, `shapes.misc`, `shapes.multipart`, `snakes`, `spy`, `svg.path`, `through`, `trees`, `turtle`, `views` |
+| `core` + `tikzlibs-extra` | `calendar`, `folding`, `rdf`, `shapes.gates.ee`, `shapes.gates.ee.IEC`, `shapes.gates.logic`, `shapes.gates.logic.IEC`, `shapes.gates.logic.US` |
+| `core` + `diagrams` + `tikzlibs` | `arrows.spaced`, `shapes`, `shapes.callouts` |
+| `core` + `diagrams` + `tikzlibs-extra` | `datavisualization`, `datavisualization.3d`, `datavisualization.barcharts`, `datavisualization.formats.functions`, `datavisualization.polar`, `datavisualization.sparklines` |
+| `core` + `tikzlibs` + `tikzlibs-extra` | `animations`, `circuits`, `circuits.ee`, `circuits.logic`, `circuits.logic.CDH`, `circuits.logic.IEC`, `circuits.logic.US`, `timelines` |
+| `core` + `diagrams` + `tikzlibs` + `tikzlibs-extra` | `circuits.ee.IEC` |
+
+`\usepgflibrary{...}` accepts 40 pgf libraries: `arrows`, `arrows.meta`, `arrows.spaced`, `curvilinear`, `datavisualization.barcharts`, `datavisualization.formats.functions`, `datavisualization.polar`, `decorations.footprints`, `decorations.fractals`, `decorations.markings`, `decorations.pathmorphing`, `decorations.pathreplacing`, `decorations.shapes`, `decorations.text`, `fadings`, `fixedpointarithmetic`, `fpu`, `hobby`, `intersections`, `lindenmayersystems`, `patterns`, `patterns.meta`, `plothandlers`, `plotmarks`, `shadings`, `shapes`, `shapes.arrows`, `shapes.callouts`, `shapes.gates.ee`, `shapes.gates.ee.IEC`, `shapes.gates.logic`, `shapes.gates.logic.IEC`, `shapes.gates.logic.US`, `shapes.geometric`, `shapes.misc`, `shapes.multipart`, `shapes.symbols`, `snakes`, `svg.path`, `timelines`.
+
+A library that needs LuaTeX or a second program rejects with `E_UNSUPPORTED`. The message names the library and the line:
+
+| Library | Reason |
+|---|---|
+| `graphdrawing` and its sub-libraries | it needs LuaTeX, and the engine is not LuaTeX |
+| `luamath` and its sub-libraries | it needs LuaTeX, and the engine is not LuaTeX |
+| `profiler` and its sub-libraries | it needs pdfTeX |
+| `external` and its sub-libraries | it runs a second TeX program through write18, and write18 is off |
+
+A library that is in no bundle rejects with `E_UNSUPPORTED` in the same way.
+<!-- tex-libraries:end -->
+
 ## Plots
 
 The `plot` input draws a chart from JSON. The source is a JSON text with the keys `data` and `layout`. The output formats are `svg`, `png`, `pdf` and `html`. The `svg` and `png` outputs make no network request. The `pdf` output prints the figure in the browser stage, so the render needs `SCIENG_BROWSER`. The pdf has one page with the size of the figure: `layout.width` by `layout.height`, 700 by 450 CSS pixels by default. The page holds vector paths and text, and no image. A figure side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts.

@@ -24,13 +24,13 @@ describe("tikz registry entries", () => {
 describe("wrapSource", () => {
   test("a bare picture goes into a standalone document with the dvisvgm option", () => {
     const out = wrapSource("\\begin{tikzpicture}\\draw (0,0)--(1,1);\\end{tikzpicture}", []);
-    expect(out.startsWith("\\documentclass[dvisvgm]{standalone}\n\\begin{document}\n")).toBe(true);
+    expect(out.startsWith("\\documentclass[dvisvgm]{standalone}\\begin{document}\\begin{tikzpicture}")).toBe(true);
     expect(out.endsWith("\\end{tikzpicture}\n\\end{document}\n")).toBe(true);
   });
 
   test("a detected package that the format does not hold gets a usepackage line; the format packages do not", () => {
     const out = wrapSource("x", ["tikz", "circuitikz", "tikz-cd", "amsmath"]);
-    expect(out).toContain("\\usepackage{tikz-cd}\n\\usepackage{amsmath}\n");
+    expect(out).toContain("\\usepackage{tikz-cd}\\usepackage{amsmath}\\begin{document}x");
     expect(out).not.toContain("\\usepackage{tikz}");
     expect(out).not.toContain("\\usepackage{circuitikz}");
   });
