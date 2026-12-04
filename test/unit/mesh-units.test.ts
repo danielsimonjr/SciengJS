@@ -64,6 +64,10 @@ describe("the length unit of a STEP file gives the size in millimeters", () => {
     expectBox(boxOfMeshes(await readCad("step", encode(stepCube(10 / millimetres, unit)))), 10);
   });
 
+  test.each(STEP_UNITS)("the check itself accepts a cube written in %s", (_label, unit, millimetres) => {
+    expect(() => checkFileUnit("step", encode(stepCube(10 / millimetres, unit)))).not.toThrow();
+  });
+
   test("the table holds each SI prefix that the check accepts", () => {
     const prefixes = STEP_UNITS.flatMap(([, unit]) => ("prefix" in unit && unit.prefix !== null ? [unit.prefix] : []));
     expect(prefixes.sort()).toEqual([...STEP_SI_PREFIXES].sort());
