@@ -40,11 +40,17 @@ export function libraryMarkdown(): string {
   for (const [name, replacement] of Object.entries(packages.rejected)) lines.push(`| \`${name}\` | ${replacement} |`);
 
   const tikz = [...new Set([...libraries.tikz, ...libraries.pgf])].sort(byName);
-  const groups = new Map<string, string[]>();
-  for (const name of tikz) {
-    const key = ["core", ...libraryBundles("tikz", name)!].join(" + ");
-    groups.set(key, [...(groups.get(key) ?? []), name]);
-  }
+  /** The table rows of a list of libraries: one row for each set of bundles. */
+  const groupRows = (kind: "tikz" | "pgf", names: readonly string[]): string[] => {
+    const groups = new Map<string, string[]>();
+    for (const name of names) {
+      const key = ["core", ...libraryBundles(kind, name)!].join(" + ");
+      groups.set(key, [...(groups.get(key) ?? []), name]);
+    }
+    return [...groups]
+      .sort(([a], [b]) => a.length - b.length || (a < b ? -1 : 1))
+      .map(([key, group]) => `| ${key.split(" + ").map((b) => `\`${b}\``).join(" + ")} | ${code(group)} |`);
+  };
   lines.push(
     "",
     `TikZ libraries. \`\\usetikzlibrary{...}\` accepts ${tikz.length} libraries of the pinned PGF release, as one name or in a comma list. The table gives the bundles that each library needs.`,
@@ -52,10 +58,16 @@ export function libraryMarkdown(): string {
     "| Bundles | Libraries |",
     "|---|---|",
   );
-  for (const [key, names] of [...groups].sort(([a], [b]) => a.length - b.length || (a < b ? -1 : 1))) lines.push(`| ${key.split(" + ").map((b) => `\`${b}\``).join(" + ")} | ${code(names)} |`);
+  lines.push(...groupRows("tikz", tikz));
   lines.push(
     "",
-    `\`\\usepgflibrary{...}\` accepts ${libraries.pgf.length} pgf libraries: ${code(libraries.pgf)}.`,
+    `\`\\usepgflibrary{...}\` accepts ${libraries.pgf.length} pgf libraries. The table gives the bundles that each pgf library needs.`,
+    "",
+    "| Bundles | Libraries |",
+    "|---|---|",
+  );
+  lines.push(...groupRows("pgf", [...libraries.pgf].sort(byName)));
+  lines.push(
     "",
     "A library that needs LuaTeX or a second program rejects with `E_UNSUPPORTED`. The message names the library and the line:",
     "",

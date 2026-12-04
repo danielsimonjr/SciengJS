@@ -6,11 +6,16 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Added
 
+- The `tikz` input loads the TikZ and pgf libraries of the pinned PGF release. `\usetikzlibrary` and `\usepgflibrary` take one name or a comma list. A table (`src/tex/libraries.json`) gives the bundles of each library. The new bundles `scieng-tex-tikzlibs.sctb` (122816 bytes) and `scieng-tex-tikzlibs-extra.sctb` (110441 bytes) hold the files of the libraries. A render loads a bundle only when its source needs it. The libraries `graphdrawing`, `luamath`, `profiler` and `external` reject with `E_UNSUPPORTED`, and so does a library that no bundle holds. The message names the library and the line.
+- The `tikz` input accepts the xcolor options `dvipsnames`, `svgnames` and `x11names`. They work in a package option, in a class option and in `\PassOptionsToPackage`. The new bundle `scieng-tex-color.sctb` (5406 bytes) holds the three name tables.
+- A bare `tikz` source can start with preamble statements: `\usepackage`, `\usetikzlibrary`, `\tikzset`, `\definecolor`, `\newcommand` and the other statements of the table in `src/tex/preamble.ts`. Comments and `%` inside a statement are allowed. The engine puts `\begin{document}` after the last statement.
+- The README lists the supported packages, libraries and name tables. A script (`tools/tex/readme-libraries.ts`) writes the list from the detection table, and a test compares the list with the table.
 - The `plot` input type renders to `pdf` through the browser stage. The pdf has one page with the size of the figure (700 by 450 CSS pixels by default). The page holds vector paths and text, and no image. The option `lenient` is the only option. A render with no browser path rejects with `E_STAGE_MISSING`. A figure side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. Each of the 42 pairs of the design table now has a backend. `plotToSvg` returns the `width` and the `height` of the figure with the SVG.
 - A viewer tool opens a CAD, STEP, IGES or BREP model at a local address. The viewer reloads after each successful render of the saved file. Run `bun tools/viewer/watch.ts <model-file>`.
 
 ### Fixed
 
+- A TeX error in a `tikz` source gave a line number that was 2 or more higher than the line in the source. The wrapper added lines. The wrapper adds no line break now, so the line of an error is the line of the source. A `\documentclass` in a comment no longer makes the source a full document.
 - The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
 

@@ -223,7 +223,16 @@ TikZ libraries. `\usetikzlibrary{...}` accepts 83 libraries of the pinned PGF re
 | `core` + `tikzlibs` + `tikzlibs-extra` | `animations`, `circuits`, `circuits.ee`, `circuits.logic`, `circuits.logic.CDH`, `circuits.logic.IEC`, `circuits.logic.US`, `timelines` |
 | `core` + `diagrams` + `tikzlibs` + `tikzlibs-extra` | `circuits.ee.IEC` |
 
-`\usepgflibrary{...}` accepts 40 pgf libraries: `arrows`, `arrows.meta`, `arrows.spaced`, `curvilinear`, `datavisualization.barcharts`, `datavisualization.formats.functions`, `datavisualization.polar`, `decorations.footprints`, `decorations.fractals`, `decorations.markings`, `decorations.pathmorphing`, `decorations.pathreplacing`, `decorations.shapes`, `decorations.text`, `fadings`, `fixedpointarithmetic`, `fpu`, `hobby`, `intersections`, `lindenmayersystems`, `patterns`, `patterns.meta`, `plothandlers`, `plotmarks`, `shadings`, `shapes`, `shapes.arrows`, `shapes.callouts`, `shapes.gates.ee`, `shapes.gates.ee.IEC`, `shapes.gates.logic`, `shapes.gates.logic.IEC`, `shapes.gates.logic.US`, `shapes.geometric`, `shapes.misc`, `shapes.multipart`, `shapes.symbols`, `snakes`, `svg.path`, `timelines`.
+`\usepgflibrary{...}` accepts 40 pgf libraries. The table gives the bundles that each pgf library needs.
+
+| Bundles | Libraries |
+|---|---|
+| `core` | `arrows.meta`, `curvilinear`, `fpu`, `plothandlers` |
+| `core` + `diagrams` | `arrows`, `fadings`, `hobby`, `shapes.arrows`, `shapes.symbols` |
+| `core` + `tikzlibs` | `decorations.footprints`, `decorations.fractals`, `decorations.markings`, `decorations.pathmorphing`, `decorations.pathreplacing`, `decorations.shapes`, `decorations.text`, `fixedpointarithmetic`, `intersections`, `lindenmayersystems`, `patterns`, `patterns.meta`, `plotmarks`, `shadings`, `shapes.geometric`, `shapes.misc`, `shapes.multipart`, `snakes`, `svg.path` |
+| `core` + `tikzlibs-extra` | `datavisualization.barcharts`, `datavisualization.formats.functions`, `datavisualization.polar`, `shapes.gates.ee`, `shapes.gates.ee.IEC`, `shapes.gates.logic`, `shapes.gates.logic.IEC`, `shapes.gates.logic.US` |
+| `core` + `diagrams` + `tikzlibs` | `arrows.spaced`, `shapes`, `shapes.callouts` |
+| `core` + `tikzlibs` + `tikzlibs-extra` | `timelines` |
 
 A library that needs LuaTeX or a second program rejects with `E_UNSUPPORTED`. The message names the library and the line:
 
@@ -402,7 +411,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | DOT | graph, raster | released in 0.1.0 |
 | Mermaid | graph, mermaid, browser | class, state and sequence: released in 0.2.0; other types: released in 0.3.0 |
 | LaTeX math | math (MathJax) | svg, png and pdf: released in 0.4.0; pdf needs the browser stage |
-| TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl` |
+| TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: added after 1.0.9, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8 |
