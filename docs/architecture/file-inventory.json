@@ -1,24 +1,24 @@
 {
-  "totalFiles": 317,
+  "totalFiles": 325,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 114,
+    "build-entry": 116,
     "test-only": 0,
-    "orphan": 8,
-    "test": 159,
-    "tool": 36,
+    "orphan": 7,
+    "test": 163,
+    "tool": 39,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 36,
-    "src": 122,
-    "tests": 159
+    "tools": 39,
+    "src": 123,
+    "tests": 163
   },
   "byPackage": {
-    "(root)": 202,
-    "@danielsimonjr/sciengjs": 115
+    "(root)": 209,
+    "@danielsimonjr/sciengjs": 116
   },
   "files": [
     {
@@ -494,7 +494,7 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 9
     },
     {
@@ -726,7 +726,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 263
+      "loc": 383
     },
     {
       "file": "src/tex/dvi.ts",
@@ -747,7 +747,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 16
+      "loc": 17
+    },
+    {
+      "file": "src/tex/preamble.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 223
     },
     {
       "file": "src/tex/render.ts",
@@ -775,7 +782,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 120
+      "loc": 133
     },
     {
       "file": "src/tex/tfm.ts",
@@ -939,6 +946,13 @@
       "loc": 139
     },
     {
+      "file": "test/integration/tex-libraries.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 174
+    },
+    {
       "file": "test/integration/tex-render.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -950,7 +964,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 65
+      "loc": 77
     },
     {
       "file": "test/integration/tikz-render.test.ts",
@@ -1090,7 +1104,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 229
+      "loc": 242
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -1245,6 +1259,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 149
+    },
+    {
+      "file": "test/tex-tools/library-table.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 97
     },
     {
       "file": "test/tex-tools/primitives.test.mjs",
@@ -1877,11 +1898,25 @@
       "loc": 28
     },
     {
+      "file": "test/unit/tex-libraries.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 253
+    },
+    {
       "file": "test/unit/tex-limits.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
       "loc": 100
+    },
+    {
+      "file": "test/unit/tex-preamble.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 289
     },
     {
       "file": "test/unit/tex-specials.test.ts",
@@ -2031,6 +2066,13 @@
       "loc": 86
     },
     {
+      "file": "tools/tex/library-table.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 122
+    },
+    {
       "file": "tools/tex/linediff.mjs",
       "package": "(root)",
       "area": "tools",
@@ -2052,11 +2094,25 @@
       "loc": 33
     },
     {
+      "file": "tools/tex/readme-libraries.ts",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 97
+    },
+    {
       "file": "tools/tex/record-bundle-files.ts",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
       "loc": 41
+    },
+    {
+      "file": "tools/tex/record-library-files.ts",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 44
     },
     {
       "file": "tools/tex/render.mjs",
@@ -2077,7 +2133,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 47
+      "loc": 49
     },
     {
       "file": "tools/tex/sizes.mjs",

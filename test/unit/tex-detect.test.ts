@@ -13,7 +13,7 @@ describe("bundle names", () => {
   });
 
   test("an empty source needs core", () => {
-    expect(scan("")).toEqual({ bundles: ["core"], packages: [] });
+    expect(scan("")).toEqual({ bundles: ["core"], packages: [], libraries: [], colorTables: [] });
   });
 
   test("core packages stay in core", () => {

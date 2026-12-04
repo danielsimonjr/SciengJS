@@ -1,7 +1,8 @@
 import { RenderError } from "../errors.ts";
 import type { BackendSettings } from "../worker/protocol.ts";
 import { findBundle, loadBundleBytes, loadBundles, unpackBundle, type BundleSettings } from "./bundles.ts";
-import { detectBundles, type BundleName } from "./detect.ts";
+import { detectBundles, sanitize, type BundleName } from "./detect.ts";
+import { splitPreamble } from "./preamble.ts";
 import { renderTex, type RenderTexResult, type TexEngine } from "./render.ts";
 import { TexTree } from "./vfs.ts";
 
@@ -59,21 +60,33 @@ async function coreOf(files: ReadonlyMap<string, Uint8Array>): Promise<LoadedCor
   return value;
 }
 
+/** The first `\documentclass` of a clean text, with its option list and its class name. */
+const DOCUMENT_CLASS = /\\documentclass\s*(?:\[([^\]]*)\])?(\s*\{[^}]*\})?/;
+
 /**
- * Makes a standalone document from a TikZ source. A source with a `\documentclass` is a document: the function only adds
- * the class option `dvisvgm`, which selects the DVI driver of the format. Any other source is the body: the function
- * adds the `standalone` class, one `\usepackage` line for each detected package that the format does not hold, and the
- * `document` environment.
+ * Makes a standalone document from a TikZ source. The wrapper adds no line break, so a line of TeX is a line of the source.
+ *
+ * A source with a `\documentclass` is a document: the function adds the class option `dvisvgm`, which selects the DVI
+ * driver of the format. Any other source is the body: the function adds the `standalone` class and one `\usepackage`
+ * for each detected package that the format does not hold and that the source does not load itself, in front of the first
+ * line. The `document` environment starts after the leading preamble statements of the source (see `splitPreamble`).
+ *
+ * `colorTables` lists the xcolor name tables that the source asks for. The format holds xcolor, so the options of a class
+ * or of `\PassOptionsToPackage` do not reach it. The function loads xcolor again with the tables.
  */
-export function wrapSource(source: string, packages: readonly string[]): string {
-  if (/\\documentclass\b/.test(source)) {
-    return source.replace(/\\documentclass(?:\[([^\]]*)\])?/, (_m, opts?: string) => {
-      const list = (opts ?? "").split(",").map((s) => s.trim()).filter((s) => s !== "");
-      return `\\documentclass[${[...new Set([...list, "dvisvgm"])].join(",")}]`;
-    });
+export function wrapSource(source: string, packages: readonly string[], colorTables: readonly string[] = []): string {
+  const clean = sanitize(source);
+  const tables = colorTables.length === 0 ? "" : `\\usepackage[${colorTables.join(",")}]{xcolor}`;
+  const doc = DOCUMENT_CLASS.exec(clean);
+  if (doc !== null) {
+    const list = (doc[1] ?? "").split(",").map((s) => s.trim()).filter((s) => s !== "");
+    const head = `\\documentclass[${[...new Set([...list, "dvisvgm"])].join(",")}]${(doc[2] ?? "").trim()}${tables}`;
+    const kept = "\n".repeat((source.slice(doc.index, doc.index + doc[0].length).match(/\n/g) ?? []).length);
+    return source.slice(0, doc.index) + head + kept + source.slice(doc.index + doc[0].length);
   }
-  const uses = packages.filter((p) => !FORMAT_PACKAGES.has(p)).map((p) => `\\usepackage{${p}}\n`);
-  return `\\documentclass[dvisvgm]{standalone}\n${uses.join("")}\\begin{document}\n${source}\n\\end{document}\n`;
+  const { bodyStart, loaded } = splitPreamble(clean);
+  const uses = packages.filter((p) => !FORMAT_PACKAGES.has(p) && !loaded.includes(p)).map((p) => `\\usepackage{${p}}`);
+  return `\\documentclass[dvisvgm]{standalone}${tables}${uses.join("")}${source.slice(0, bodyStart)}\\begin{document}${source.slice(bodyStart)}\n\\end{document}\n`;
 }
 
 /** What a tikz render gives: the SVG text and the warnings. */
@@ -109,7 +122,7 @@ export async function renderTikzSvg(
     engine: base.engine,
     format: base.format,
     tree,
-    source: wrapSource(source, detected.packages),
+    source: wrapSource(source, detected.packages, detected.colorTables),
     jobName: "job",
     timeoutMs: settings.timeoutMs,
     ...(margin === undefined ? {} : { margin }),

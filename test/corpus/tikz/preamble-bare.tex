@@ -1,0 +1,11 @@
+% A bare source with preamble statements before the picture.
+\usepackage{amsmath}
+\usetikzlibrary{calc, positioning}
+\tikzset{box/.style={draw, minimum width=8mm}} % a style
+\definecolor{accent}{rgb}{0.8,0.2,0.1}
+\newcommand{\lab}[1]{$\mathbf{#1}$}
+\begin{tikzpicture}
+  \node[box] (a) {\lab{x}};
+  \node[box, right=of a, fill=accent!30] (b) {\lab{y}};
+  \draw[->] (a) -- (b);
+\end{tikzpicture}

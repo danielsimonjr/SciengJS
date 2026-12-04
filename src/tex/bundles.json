@@ -22,5 +22,23 @@
     "file": "scieng-tex-math.sctb",
     "sha256": "ffb760bdb04aa35d4ee56e8bf9ae6a628dd7d204c6aac55d147e651f1854343e",
     "bytes": 721870
+  },
+  {
+    "name": "tikzlibs",
+    "file": "scieng-tex-tikzlibs.sctb",
+    "sha256": "13ed903a781f7f2c24309f1ce966a0a9310c88bcbdf70636f86c93a7e5cdca38",
+    "bytes": 122816
+  },
+  {
+    "name": "tikzlibs-extra",
+    "file": "scieng-tex-tikzlibs-extra.sctb",
+    "sha256": "f4f5eae97de08a1ee1eddb2e2fb1670b5865937897cad98313463a7c36f92764",
+    "bytes": 110441
+  },
+  {
+    "name": "color",
+    "file": "scieng-tex-color.sctb",
+    "sha256": "7424634c4b6e8e69a8226eea6477f6657a9ac4c13d826369d005709f997f79c1",
+    "bytes": 5406
   }
 ]

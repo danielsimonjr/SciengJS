@@ -1,0 +1,6 @@
+\usetikzlibrary{shapes.gates.logic.US, positioning}
+\begin{tikzpicture}[node distance=12mm]
+  \node[and gate US, draw, logic gate inputs=nn] (g) {};
+  \node[or gate US, draw, right=of g, logic gate inputs=nn] (h) {};
+  \draw (g.output) -- (h.input 1);
+\end{tikzpicture}

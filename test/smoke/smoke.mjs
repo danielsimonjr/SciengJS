@@ -134,13 +134,26 @@ if (typeof sysml.parseSysml !== "function" || typeof sysml.sysmlToDot !== "funct
 const sysmlSvg = await render({ type: "sysml", source: "part def A { part b : B; } part def B;", format: "svg" }, {});
 if (!new TextDecoder().decode(sysmlSvg.bytes).includes("<svg")) throw new Error("sysml to svg returned no svg");
 const tex = await import("@danielsimonjr/sciengjs/tex");
-if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== 4 || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
+if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== 7 || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
+const texLibraries = tex.knownLibraries();
+if (texLibraries.tikz.length < 70 || texLibraries.pgf.length < 30 || texLibraries.rejected.length !== 4) throw new Error("the tex subpath did not ship the library table");
+const texDetected = tex.detectBundles("\\\\usepackage[svgnames]{xcolor}\\n\\\\usetikzlibrary{positioning,calendar}\\n\\\\begin{tikzpicture}\\\\end{tikzpicture}");
+if (texDetected.bundles.join() !== "core,color,tikzlibs,tikzlibs-extra") throw new Error("the tex detection found the wrong bundles: " + texDetected.bundles.join());
+let texRejected;
+try {
+  await render({ type: "tikz", source: "\\\\usetikzlibrary{graphdrawing}\\n\\\\begin{tikzpicture}\\\\end{tikzpicture}", format: "svg" }, {});
+} catch (e) {
+  texRejected = e;
+}
+if (texRejected?.code !== "E_UNSUPPORTED" || texRejected.line !== 1 || !String(texRejected.message).includes("graphdrawing")) throw new Error("a library that needs LuaTeX did not reject with E_UNSUPPORTED and its line");
 let texLine = "tex subpath loads; tikz render not run (SCIENG_TEX_BUNDLE_DIR is not set)";
 if (process.env.SCIENG_TEX_BUNDLE_DIR) {
   const texCache = fileURLToPath(new URL("./tex-cache/", import.meta.url));
   const picture = await render({ type: "tikz", source: "\\\\begin{tikzpicture}\\\\draw (0,0) -- (1,1);\\\\end{tikzpicture}", format: "svg" }, { cacheDir: texCache, texBundleUrl: pathToFileURL(process.env.SCIENG_TEX_BUNDLE_DIR).href + "/", allowNetwork: "tex-bundles", timeoutMs: 120000 });
   if (!new TextDecoder().decode(picture.bytes).includes("<path")) throw new Error("tikz to svg returned no path");
-  texLine = "tikz to svg " + picture.bytes.length + " bytes through the bundles of SCIENG_TEX_BUNDLE_DIR";
+  const preambled = await render({ type: "tikz", source: "\\\\usepackage[svgnames]{xcolor}\\n\\\\usetikzlibrary{positioning,decorations.pathmorphing}\\n\\\\begin{tikzpicture}\\\\fill[Tomato] (0,0) rectangle (1,1);\\\\end{tikzpicture}", format: "svg" }, { cacheDir: texCache, texBundleUrl: pathToFileURL(process.env.SCIENG_TEX_BUNDLE_DIR).href + "/", allowNetwork: "tex-bundles", timeoutMs: 120000 });
+  if (!new TextDecoder().decode(preambled.bytes).includes('fill="#ff6347"')) throw new Error("a bare tikz source with preamble lines, a library and an xcolor table did not render the table colour");
+  texLine = "tikz to svg " + picture.bytes.length + " bytes through the bundles of SCIENG_TEX_BUNDLE_DIR, and with a preamble, a library and a colour table";
 }
 console.log(texLine);
 const caps = await capabilities({});

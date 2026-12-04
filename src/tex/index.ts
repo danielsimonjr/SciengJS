@@ -12,5 +12,6 @@ export { dviToSvg, type DviOptions, type DviSvg, type FontFiles } from "./dvi.ts
 export { createSpecials, SPECIAL_UNIT_PER_PT, type Specials, type SpecialPosition, type SpecialResult } from "./specials.ts";
 export { renderTex, type TexEngine, type RenderTexOptions, type RenderTexResult } from "./render.ts";
 export { BUNDLES, CACHE_SUBFOLDER, bundleUrl, cachePath, findBundle, loadBundleBytes, loadBundles, unpackBundle, type BundleEntry, type BundleSettings } from "./bundles.ts";
-export { detectBundles, type BundleName, type Detection } from "./detect.ts";
+export { COLOR_TABLES, detectBundles, knownLibraries, libraryBundles, type BundleName, type Detection, type LibraryKind } from "./detect.ts";
+export { preambleCommands, splitPreamble, type PreambleSplit } from "./preamble.ts";
 export { renderTikzSvg, wrapSource, type TikzSvg } from "./stage.ts";

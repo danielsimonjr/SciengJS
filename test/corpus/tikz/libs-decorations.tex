@@ -1,0 +1,5 @@
+\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+\begin{tikzpicture}
+  \draw[decorate, decoration={zigzag, segment length=4mm, amplitude=1mm}] (0,0) -- (4,0);
+  \draw[postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{>}}}}] (0,1) -- (4,1);
+\end{tikzpicture}

@@ -655,7 +655,160 @@
           "umsa.fd",
           "umsb.fd"
         ]
+      },
+      {
+        "name": "tikzlibs",
+        "file": "scieng-tex-tikzlibs.sctb",
+        "include": [
+          "pgflibraryarrows.spaced.code.tex",
+          "pgflibrarydecorations.footprints.code.tex",
+          "pgflibrarydecorations.fractals.code.tex",
+          "pgflibrarydecorations.markings.code.tex",
+          "pgflibrarydecorations.pathmorphing.code.tex",
+          "pgflibrarydecorations.pathreplacing.code.tex",
+          "pgflibrarydecorations.shapes.code.tex",
+          "pgflibrarydecorations.text.code.tex",
+          "pgflibraryfixedpointarithmetic.code.tex",
+          "pgflibraryintersections.code.tex",
+          "pgflibrarylindenmayersystems.code.tex",
+          "pgflibrarypatterns.code.tex",
+          "pgflibrarypatterns.meta.code.tex",
+          "pgflibraryplotmarks.code.tex",
+          "pgflibraryshadings.code.tex",
+          "pgflibraryshapes.callouts.code.tex",
+          "pgflibraryshapes.code.tex",
+          "pgflibraryshapes.geometric.code.tex",
+          "pgflibraryshapes.misc.code.tex",
+          "pgflibraryshapes.multipart.code.tex",
+          "pgflibrarysnakes.code.tex",
+          "pgflibrarysvg.path.code.tex",
+          "pgfmoduledecorations.code.tex",
+          "pgfmoduleparser.code.tex",
+          "tikzlibraryangles.code.tex",
+          "tikzlibraryautomata.code.tex",
+          "tikzlibrarybabel.code.tex",
+          "tikzlibrarychains.code.tex",
+          "tikzlibrarydecorations.code.tex",
+          "tikzlibrarydecorations.footprints.code.tex",
+          "tikzlibrarydecorations.fractals.code.tex",
+          "tikzlibrarydecorations.markings.code.tex",
+          "tikzlibrarydecorations.pathmorphing.code.tex",
+          "tikzlibrarydecorations.pathreplacing.code.tex",
+          "tikzlibrarydecorations.shapes.code.tex",
+          "tikzlibrarydecorations.text.code.tex",
+          "tikzlibraryer.code.tex",
+          "tikzlibraryfit.code.tex",
+          "tikzlibraryfixedpointarithmetic.code.tex",
+          "tikzlibrarygraphs.code.tex",
+          "tikzlibrarygraphs.standard.code.tex",
+          "tikzlibraryintersections.code.tex",
+          "tikzlibrarylindenmayersystems.code.tex",
+          "tikzlibrarymath.code.tex",
+          "tikzlibrarymindmap.code.tex",
+          "tikzlibrarypatterns.code.tex",
+          "tikzlibrarypatterns.meta.code.tex",
+          "tikzlibraryperspective.code.tex",
+          "tikzlibrarypetri.code.tex",
+          "tikzlibraryplothandlers.code.tex",
+          "tikzlibraryplotmarks.code.tex",
+          "tikzlibrarypositioning.code.tex",
+          "tikzlibraryscopes.code.tex",
+          "tikzlibraryshadings.code.tex",
+          "tikzlibraryshapes.callouts.code.tex",
+          "tikzlibraryshapes.code.tex",
+          "tikzlibraryshapes.geometric.code.tex",
+          "tikzlibraryshapes.misc.code.tex",
+          "tikzlibraryshapes.multipart.code.tex",
+          "tikzlibrarysnakes.code.tex",
+          "tikzlibraryspy.code.tex",
+          "tikzlibrarysvg.path.code.tex",
+          "tikzlibrarythrough.code.tex",
+          "tikzlibrarytrees.code.tex",
+          "tikzlibraryturtle.code.tex",
+          "tikzlibraryviews.code.tex"
+        ]
+      },
+      {
+        "name": "tikzlibs-extra",
+        "file": "scieng-tex-tikzlibs-extra.sctb",
+        "include": [
+          "pgfcalendar.code.tex",
+          "pgfcalendar.sty",
+          "pgflibrarydatavisualization.barcharts.code.tex",
+          "pgflibrarydatavisualization.formats.functions.code.tex",
+          "pgflibrarydatavisualization.polar.code.tex",
+          "pgflibraryshapes.gates.ee.code.tex",
+          "pgflibraryshapes.gates.ee.iec.code.tex",
+          "pgflibraryshapes.gates.logic.code.tex",
+          "pgflibraryshapes.gates.logic.iec.code.tex",
+          "pgflibraryshapes.gates.logic.us.code.tex",
+          "pgflibrarytimelines.code.tex",
+          "pgfmoduleanimations.code.tex",
+          "pgfmoduledatavisualization.code.tex",
+          "pgfmoduleoo.code.tex",
+          "pgfsysanimations.code.tex",
+          "tikzlibraryanimations.code.tex",
+          "tikzlibrarycalendar.code.tex",
+          "tikzlibrarycircuits.code.tex",
+          "tikzlibrarycircuits.ee.code.tex",
+          "tikzlibrarycircuits.ee.iec.code.tex",
+          "tikzlibrarycircuits.logic.cdh.code.tex",
+          "tikzlibrarycircuits.logic.code.tex",
+          "tikzlibrarycircuits.logic.iec.code.tex",
+          "tikzlibrarycircuits.logic.us.code.tex",
+          "tikzlibrarydatavisualization.3d.code.tex",
+          "tikzlibrarydatavisualization.barcharts.code.tex",
+          "tikzlibrarydatavisualization.code.tex",
+          "tikzlibrarydatavisualization.formats.functions.code.tex",
+          "tikzlibrarydatavisualization.polar.code.tex",
+          "tikzlibrarydatavisualization.sparklines.code.tex",
+          "tikzlibraryfolding.code.tex",
+          "tikzlibraryrdf.code.tex",
+          "tikzlibraryshapes.gates.logic.iec.code.tex",
+          "tikzlibraryshapes.gates.logic.us.code.tex"
+        ]
+      },
+      {
+        "name": "color",
+        "file": "scieng-tex-color.sctb",
+        "include": [
+          "dvipsnam.def",
+          "svgnam.def",
+          "x11nam.def"
+        ]
       }
-    ]
+    ],
+    "libraries": {
+      "common": "tikzlibs",
+      "extra": "tikzlibs-extra",
+      "extraPrefixes": [
+        "animations",
+        "calendar",
+        "circuits",
+        "datavisualization",
+        "folding",
+        "rdf",
+        "shapes.gates",
+        "timelines"
+      ],
+      "rejected": [
+        {
+          "prefix": "graphdrawing",
+          "reason": "it needs LuaTeX, and the engine is not LuaTeX"
+        },
+        {
+          "prefix": "luamath",
+          "reason": "it needs LuaTeX, and the engine is not LuaTeX"
+        },
+        {
+          "prefix": "profiler",
+          "reason": "it needs pdfTeX"
+        },
+        {
+          "prefix": "external",
+          "reason": "it runs a second TeX program through write18, and write18 is off"
+        }
+      ]
+    }
   }
 }
