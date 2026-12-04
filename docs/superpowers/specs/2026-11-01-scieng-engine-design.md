@@ -172,7 +172,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
   The gate also fails when a statistic that must change stays the same. A build that fails a gate does not ship.
 - The format provides the option `dvisvgm` to the graphics and color packages, so pgf selects the driver file `pgfsys-dvisvgm.def`. The DVI to SVG converter reads the `dvisvgm:raw`, `dvisvgm:bbox` and `color` specials of that driver. It ignores all other specials.
-- SVG output of the TeX stage: a source can write any `\special`. The DVI does not tell the specials of the source from the specials of the pgf driver. So the stage reads the whole SVG with one allow-list walk (`src/tex/svg-guard.ts`) before it returns it. The list holds the drawing elements and attributes of the converter and of the pgf driver. A reference (`href`, `xlink:href`, `url()`) must be a local fragment (`#id`). An animation may change only a drawing attribute. A value has no backslash and no CSS comment. An element, an attribute or a value that is not on the list rejects with `E_UNSUPPORTED`. A comment, a declaration, text, or an element that does not close in order rejects with `E_INPUT`. The message names the item. The walk changes no byte of an SVG that passes.
+- SVG output of the TeX stage: a source can write any `\special`. The DVI does not tell the specials of the source from the specials of the pgf driver. So the stage gives the whole SVG to the shared output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) before it returns it. The allow-list of the sanitiser holds the drawing markup of the converter and of the pgf driver. It also holds the animation elements of the TikZ `animations` library. An animation may change only a drawing attribute. A value with a backslash goes through the CSS check. The sanitiser removes each other item with a warning. Markup that is not well-formed rejects with `E_INPUT`. An SVG with only allowed markup keeps all its bytes.
 - Runtime: the engine writes the host functions of the WASM module: file open, read and write on the virtual file system, and the terminal output.
 - The format holds LaTeX, `standalone`, `xcolor`, `tikz` and `circuitikz`. The text language is English only. No bundle holds `latex.fmt`.
 - The format and the bundles build from the packages of one pinned TeX Live year.
@@ -446,12 +446,11 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 |---|---|
 | A source that loops or explodes | the time limit and the heap limit of the worker; node and facet limits for CAD; `maxSourceBytes` |
 | A DOT attribute that names a file or URL | Graphviz WASM has no file system and no network; `image` attributes are removed with a warning |
-| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML and plot stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
+| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML, plot and TeX stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
 | A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage, with a warning, so that the SVG stays valid XML |
 | TeX file access or shell escape | a virtual file system; `\write18` off |
 | An HTML page that fetches a resource | the browser stage blocks every request except the loaded page |
 | A tampered TeX bundle | a pinned sha256 per bundle; the download stops at the pinned size; no file is written before the check |
-| Markup that a TeX `\special` writes | an allow-list walk of the SVG of the TeX stage; no script, event handler, script-scheme or remote reference, or `foreignObject` passes |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
 
