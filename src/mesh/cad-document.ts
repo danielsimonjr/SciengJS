@@ -197,6 +197,17 @@ const PROFILE_TYPES: readonly string[] = ["rectangle", "circle", "polygon"];
 /** The largest number of extrude divisions. */
 const MAX_DIVISIONS = 1024;
 
+/**
+ * The largest absolute value of a length, and the largest reach of a model, in millimetres. A single-precision
+ * number holds a position of this size with a step of 0.06 mm, so a larger value gives no precise output.
+ */
+export const MAX_LENGTH = 1e6;
+/** The smallest positive length, in millimetres, after all scale factors. A smaller solid has no usable normals. */
+export const MIN_LENGTH = 1e-6;
+/** The range of the length of a mirror normal. The squared length of such a vector is a number that a double holds. */
+const MIN_NORMAL = 1e-100;
+const MAX_NORMAL = 1e100;
+
 const fail = (path: string, why: string): never => {
   throw new RenderError("E_INPUT", `${path} ${why}`);
 };
@@ -222,14 +233,38 @@ function nonNegative(value: unknown, path: string): number {
   return n;
 }
 
+/** A length that is larger than 0: from MIN_LENGTH to MAX_LENGTH. */
+function positiveLength(value: unknown, path: string): number {
+  const n = positive(value, path);
+  if (n < MIN_LENGTH) fail(path, `must not be less than ${MIN_LENGTH}`);
+  if (n > MAX_LENGTH) fail(path, `must not be more than ${MAX_LENGTH}`);
+  return n;
+}
+
+/** A length that is 0, or from MIN_LENGTH to MAX_LENGTH. */
+function nonNegativeLength(value: unknown, path: string): number {
+  const n = nonNegative(value, path);
+  if (n !== 0 && n < MIN_LENGTH) fail(path, `must be 0 or at least ${MIN_LENGTH}`);
+  if (n > MAX_LENGTH) fail(path, `must not be more than ${MAX_LENGTH}`);
+  return n;
+}
+
+/** A coordinate: any sign, an absolute value of MAX_LENGTH or less. */
+function coordinate(value: unknown, path: string): number {
+  const n = finite(value, path);
+  if (Math.abs(n) > MAX_LENGTH) fail(path, `must not be more than ${MAX_LENGTH} in absolute value`);
+  return n;
+}
+
 function vector(value: unknown, length: number, path: string, check: (v: unknown, p: string) => number = finite): number[] {
   if (!Array.isArray(value) || value.length !== length) return fail(path, `must be a list of ${length} numbers`);
   return value.map((v, i) => check(v, `${path}[${i}]`));
 }
 
-function sizeOf(value: unknown, length: number, path: string): void {
-  if (typeof value === "number") positive(value, path);
-  else vector(value, length, path, positive);
+/** The sizes of a cube or a rectangle: one number for each axis. One number is the size of each axis. */
+function sizeOf(value: unknown, length: number, path: string): number[] {
+  if (typeof value === "number") return new Array<number>(length).fill(positiveLength(value, path));
+  return vector(value, length, path, positiveLength);
 }
 
 function bool(value: unknown, path: string): void {
@@ -304,8 +339,34 @@ function nodeSegments(node: Json, path: string, walk: Walk): number {
   return node.segments === undefined ? walk.segments : segmentsOf(node.segments, `${path}.segments`);
 }
 
-/** Checks one profile and returns its number of edges. */
-function checkProfile(value: unknown, path: string, walk: Walk): number {
+/**
+ * The size of a checked node, from the numbers of the document alone. `edges` is the number of edges of a profile.
+ * `reach` is an upper bound of the distance from the origin to each point of the node. `grain` is a lower bound of
+ * the smallest length of the node before the scale factors above it, or Infinity when the node fixes none.
+ */
+interface Measured {
+  edges: number;
+  reach: number;
+  grain: number;
+}
+
+/** The reach of a list of points: the largest distance from the origin. */
+const reachOfPoints = (points: number[][]): number => points.reduce((r, p) => Math.max(r, Math.hypot(...p)), 0);
+
+/** Rejects a node with a reach over MAX_LENGTH. The message gives the path of the node. */
+function checkReach(reach: number, path: string): number {
+  if (reach > MAX_LENGTH) fail(path, `reaches ${reach.toExponential(2)} mm from the origin; the limit is ${MAX_LENGTH} mm`);
+  return reach;
+}
+
+/** Rejects a node that the scale factors above it shrink below MIN_LENGTH. `shrink` is the product of the smallest factors. */
+function checkGrain(grain: number, shrink: number, path: string): void {
+  const scaled = grain * shrink;
+  if (scaled < MIN_LENGTH) fail(path, `is scaled to ${scaled} mm; the minimum is ${MIN_LENGTH} mm`);
+}
+
+/** Checks one profile and returns its number of edges, its reach and its grain. */
+function checkProfile(value: unknown, path: string, walk: Walk): Measured {
   if (!isObject(value)) return fail(path, "must be an object");
   const type = value.type;
   if (typeof type !== "string" || !PROFILE_TYPES.includes(type)) {
@@ -315,23 +376,25 @@ function checkProfile(value: unknown, path: string, walk: Walk): number {
   checkKeys(value, type as ProfileNode["type"], path);
   checkStyle(value, path);
   switch (type) {
-    case "rectangle":
-      sizeOf(required(value, "size", path), 2, `${path}.size`);
+    case "rectangle": {
+      const size = sizeOf(required(value, "size", path), 2, `${path}.size`);
       if (value.center !== undefined) bool(value.center, `${path}.center`);
-      return 4;
-    case "circle":
-      positive(required(value, "radius", path), `${path}.radius`);
-      return nodeSegments(value, path, walk);
+      return { edges: 4, reach: Math.hypot(...size), grain: Math.min(...size) };
+    }
+    case "circle": {
+      const radius = positiveLength(required(value, "radius", path), `${path}.radius`);
+      return { edges: nodeSegments(value, path, walk), reach: radius, grain: radius };
+    }
     default: {
       const points = list(required(value, "points", path), `${path}.points`, 3);
-      points.forEach((p, i) => vector(p, 2, `${path}.points[${i}]`));
-      return points.length;
+      const checked = points.map((p, i) => vector(p, 2, `${path}.points[${i}]`, coordinate));
+      return { edges: points.length, reach: reachOfPoints(checked), grain: Infinity };
     }
   }
 }
 
-/** Checks one 3D node and its subtree. */
-function checkSolid(value: unknown, path: string, walk: Walk): void {
+/** Checks one 3D node and its subtree, and returns its measure. `shrink` is the product of the smallest scale factors above the node. */
+function checkSolid(value: unknown, path: string, walk: Walk, shrink: number): Measured {
   if (!isObject(value)) return fail(path, "must be an object");
   const type = value.type;
   if (typeof type !== "string" || !Object.hasOwn(NODE_KEYS, type)) return fail(`${path}.type`, "is not a node type");
@@ -339,34 +402,43 @@ function checkSolid(value: unknown, path: string, walk: Walk): void {
   countNode(walk);
   checkKeys(value, type as CadNode["type"], path);
   checkStyle(value, path);
-  const childOf = (): void => checkSolid(required(value, "child", path), `${path}.child`, walk);
+  const childOf = (childShrink = shrink): Measured => checkSolid(required(value, "child", path), `${path}.child`, walk, childShrink);
+  /** The measure of a primitive: its reach and its grain, checked against the limits. */
+  const primitive = (reach: number, grain: number): Measured => {
+    checkGrain(grain, shrink, path);
+    return { edges: 0, reach: checkReach(reach, path), grain };
+  };
   switch (type) {
-    case "cube":
-      sizeOf(required(value, "size", path), 3, `${path}.size`);
+    case "cube": {
+      const size = sizeOf(required(value, "size", path), 3, `${path}.size`);
       if (value.center !== undefined) bool(value.center, `${path}.center`);
       addFacets(walk, 12);
-      return;
+      return primitive(Math.hypot(...size), Math.min(...size));
+    }
     case "cylinder": {
-      positive(required(value, "height", path), `${path}.height`);
+      const height = positiveLength(required(value, "height", path), `${path}.height`);
+      let radii: number[];
       if (value.radius !== undefined) {
         if (value.radius1 !== undefined || value.radius2 !== undefined) fail(`${path}.radius`, "excludes radius1 and radius2");
-        positive(value.radius, `${path}.radius`);
+        radii = [positiveLength(value.radius, `${path}.radius`)];
       } else {
-        const r1 = nonNegative(required(value, "radius1", path), `${path}.radius1`);
-        const r2 = nonNegative(required(value, "radius2", path), `${path}.radius2`);
+        const r1 = nonNegativeLength(required(value, "radius1", path), `${path}.radius1`);
+        const r2 = nonNegativeLength(required(value, "radius2", path), `${path}.radius2`);
         if (r1 === 0 && r2 === 0) fail(`${path}.radius1`, "and radius2 must not both be 0");
+        radii = [r1, r2];
       }
       if (value.center !== undefined) bool(value.center, `${path}.center`);
       addFacets(walk, 4 * nodeSegments(value, path, walk));
-      return;
+      return primitive(Math.hypot(height, Math.max(...radii)), Math.min(height, ...radii.filter((r) => r > 0)));
     }
-    case "sphere":
-      positive(required(value, "radius", path), `${path}.radius`);
+    case "sphere": {
+      const radius = positiveLength(required(value, "radius", path), `${path}.radius`);
       addFacets(walk, sphereFacets(nodeSegments(value, path, walk)));
-      return;
+      return primitive(radius, radius);
+    }
     case "polyhedron": {
       const points = list(required(value, "points", path), `${path}.points`, 4);
-      points.forEach((p, i) => vector(p, 3, `${path}.points[${i}]`));
+      const checked = points.map((p, i) => vector(p, 3, `${path}.points[${i}]`, coordinate));
       const faces = list(required(value, "faces", path), `${path}.faces`, 4);
       let facets = 0;
       faces.forEach((f, i) => {
@@ -379,14 +451,15 @@ function checkSolid(value: unknown, path: string, walk: Walk): void {
         facets += face.length - 2;
       });
       addFacets(walk, facets);
-      return;
+      return primitive(reachOfPoints(checked), Infinity);
     }
     case "extrude": {
-      positive(required(value, "height", path), `${path}.height`);
+      const height = positiveLength(required(value, "height", path), `${path}.height`);
       if (value.twist !== undefined) finite(value.twist, `${path}.twist`);
+      let top = 1;
       if (value.scale !== undefined) {
-        if (typeof value.scale === "number") nonNegative(value.scale, `${path}.scale`);
-        else vector(value.scale, 2, `${path}.scale`, nonNegative);
+        const scale = typeof value.scale === "number" ? [nonNegativeLength(value.scale, `${path}.scale`)] : vector(value.scale, 2, `${path}.scale`, nonNegativeLength);
+        top = Math.max(1, ...scale);
       }
       let divisions = 0;
       if (value.divisions !== undefined) {
@@ -396,9 +469,9 @@ function checkSolid(value: unknown, path: string, walk: Walk): void {
         }
       }
       if (value.center !== undefined) bool(value.center, `${path}.center`);
-      const edges = checkProfile(required(value, "child", path), `${path}.child`, walk);
-      addFacets(walk, 2 * edges * (divisions + 1) + 2 * edges);
-      return;
+      const profile = checkProfile(required(value, "child", path), `${path}.child`, walk);
+      addFacets(walk, 2 * profile.edges * (divisions + 1) + 2 * profile.edges);
+      return primitive(Math.hypot(height, profile.reach * top), Math.min(height, profile.grain));
     }
     case "revolve": {
       if (value.degrees !== undefined) {
@@ -406,32 +479,37 @@ function checkSolid(value: unknown, path: string, walk: Walk): void {
         if (d > 360) fail(`${path}.degrees`, "must not be more than 360");
       }
       const segments = nodeSegments(value, path, walk);
-      const edges = checkProfile(required(value, "child", path), `${path}.child`, walk);
-      addFacets(walk, 2 * edges * segments + 2 * edges);
-      return;
+      const profile = checkProfile(required(value, "child", path), `${path}.child`, walk);
+      addFacets(walk, 2 * profile.edges * segments + 2 * profile.edges);
+      return primitive(profile.reach, profile.grain);
     }
     case "union":
     case "difference":
     case "intersection": {
       const children = list(required(value, "children", path), `${path}.children`, 1);
-      children.forEach((c, i) => checkSolid(c, `${path}.children[${i}]`, walk));
-      return;
+      const measured = children.map((c, i) => checkSolid(c, `${path}.children[${i}]`, walk, shrink));
+      return { edges: 0, reach: checkReach(Math.max(...measured.map((m) => m.reach)), path), grain: Math.min(...measured.map((m) => m.grain)) };
     }
-    case "translate":
-      vector(required(value, "offset", path), 3, `${path}.offset`);
-      return childOf();
-    case "rotate":
+    case "translate": {
+      const offset = vector(required(value, "offset", path), 3, `${path}.offset`, coordinate);
+      const child = childOf();
+      return { ...child, reach: checkReach(child.reach + Math.hypot(...offset), path) };
+    }
+    case "rotate": {
       vector(required(value, "angles", path), 3, `${path}.angles`);
       return childOf();
+    }
     case "scale": {
       const factor = required(value, "factor", path);
-      if (typeof factor === "number") positive(factor, `${path}.factor`);
-      else vector(factor, 3, `${path}.factor`, positive);
-      return childOf();
+      const factors = typeof factor === "number" ? [positive(factor, `${path}.factor`)] : vector(factor, 3, `${path}.factor`, positive);
+      const child = childOf(shrink * Math.min(...factors));
+      return { ...child, reach: checkReach(child.reach * Math.max(...factors), path), grain: child.grain * Math.min(...factors) };
     }
     default: {
       const n = vector(required(value, "normal", path), 3, `${path}.normal`);
-      if (n.every((c) => c === 0)) fail(`${path}.normal`, "must not be the zero vector");
+      const length = Math.hypot(...n);
+      if (length === 0) fail(`${path}.normal`, "must not be the zero vector");
+      if (length < MIN_NORMAL || length > MAX_NORMAL) fail(`${path}.normal`, `must have a length from ${MIN_NORMAL} to ${MAX_NORMAL}`);
       return childOf();
     }
   }
@@ -446,7 +524,7 @@ export function checkCadDocument(value: unknown, limits: CadLimits): CheckedCadD
   if (value.version !== 1) fail("version", "must be 1");
   const walk: Walk = { nodes: 0, facets: 0, limits, segments: DEFAULT_SEGMENTS };
   if (value.segments !== undefined) walk.segments = segmentsOf(value.segments, "segments");
-  checkSolid(required(value, "model", "document"), "model", walk);
+  checkSolid(required(value, "model", "document"), "model", walk, 1);
   return { document: value as unknown as CadDocument, nodes: walk.nodes, facetEstimate: walk.facets };
 }
 

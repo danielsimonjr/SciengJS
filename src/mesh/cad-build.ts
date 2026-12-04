@@ -1,6 +1,6 @@
 import { RenderError } from "../errors.ts";
 import type { CadDocument, ProfileNode, Rgb, SolidNode, Vec3 } from "./cad-document.ts";
-import { DEFAULT_SEGMENTS } from "./cad-document.ts";
+import { DEFAULT_SEGMENTS, MAX_LENGTH } from "./cad-document.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 import { VIEWS, viewEdges } from "./edges.ts";
 import type { EdgeMesh, ViewEdges } from "./edges.ts";
@@ -179,7 +179,15 @@ class Build {
       case "cylinder": {
         const low = node.radius ?? node.radius1!;
         const high = node.radius ?? node.radius2!;
-        return this.primitive(this.keep(Manifold.cylinder(node.height, low, high, node.segments ?? this.segments, node.center ?? false)), color);
+        const segments = node.segments ?? this.segments;
+        const center = node.center ?? false;
+        if (low === 0) {
+          // manifold-3d 3.2.1 rejects a cone with its apex at the bottom. Build the cone with its apex at the top, then turn it over.
+          const cone = this.keep(Manifold.cylinder(node.height, high, 0, segments, center));
+          const turned = this.keep(cone.mirror([0, 0, 1]));
+          return this.primitive(center ? turned : this.keep(turned.translate([0, 0, node.height])), color);
+        }
+        return this.primitive(this.keep(Manifold.cylinder(node.height, low, high, segments, center)), color);
       }
       case "sphere":
         return this.primitive(this.keep(Manifold.sphere(node.radius, node.segments ?? this.segments)), color);
@@ -286,6 +294,7 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
   if (triangles > maxFacets) {
     throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`);
   }
+  checkMeshExtent(meshes);
   const colored = meshes.some((mesh) => mesh.faces.some((face) => face.color !== null));
   return withSolidOf(
     DEFAULT_SEGMENTS,
@@ -295,6 +304,27 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
   );
 }
 
+/** The name of an imported mesh in a message: the name in quotes, or the index when the name is empty. */
+const meshLabel = (mesh: CadMesh, index: number): string => (mesh.name === "" ? String(index) : JSON.stringify(mesh.name));
+
+/**
+ * Rejects a mesh with a coordinate that is not finite, or that is over MAX_LENGTH in absolute value, with E_INPUT. This
+ * is the numeric contract of a CAD document, applied to the vertices of an imported file before the solid is built.
+ */
+function checkMeshExtent(meshes: CadMesh[]): void {
+  meshes.forEach((mesh, index) => {
+    for (let i = 0; i < mesh.positions.length; i++) {
+      const value = mesh.positions[i]!;
+      if (!Number.isFinite(value) || Math.abs(value) > MAX_LENGTH) {
+        throw new RenderError(
+          "E_INPUT",
+          `mesh ${meshLabel(mesh, index)} has the coordinate ${value} at position ${i}; a coordinate is a finite number of ${MAX_LENGTH} mm or less in absolute value`,
+        );
+      }
+    }
+  });
+}
+
 /**
  * Reads each mesh as a closed solid and joins the solids by a union. A mesh with no closed volume rejects with E_INPUT.
  * Manifold.ofMesh throws on every status other than NoError. withSolidOf checks the status and the facets of the union.
@@ -302,7 +332,7 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
 function importedSolid(build: Build, meshes: CadMesh[]): Solid {
   const { Manifold, Mesh } = build.m;
   const parts = meshes.map((mesh, index) => {
-    const name = mesh.name === "" ? String(index) : JSON.stringify(mesh.name);
+    const name = meshLabel(mesh, index);
     const input = new Mesh({ numProp: 3, vertProperties: mesh.positions, triVerts: mesh.indices });
     input.merge();
     let solid: Solid;
@@ -770,7 +800,8 @@ function withSolid<T>(document: CadDocument, maxFacets: number, read: (solid: So
 
 /**
  * Builds a solid with make and gives the solid to the reader. The build frees every WASM object after the reader
- * returns. A failed operation rejects with E_INPUT. A solid over maxFacets rejects with E_LIMIT.
+ * returns. A failed operation, in make or in the reader, rejects with E_INPUT. A solid over maxFacets rejects with
+ * E_LIMIT. An error of the reader that is not a WASM failure passes through: it is a defect, not a bad input.
  */
 async function withSolidOf<T>(
   segments: number,
@@ -793,7 +824,13 @@ async function withSolidOf<T>(
       throw new RenderError("E_INPUT", `the solid operations failed: ${String(status)}`);
     }
     build.checkFacets(solid);
-    return read(solid, build);
+    try {
+      return read(solid, build);
+    } catch (error) {
+      // The WASM engine throws a bare number, never an Error. That is a failure of the solid operations on this model.
+      if (typeof error === "number") throw new RenderError("E_INPUT", `the solid operations failed: the solid engine stopped with code ${error}`);
+      throw error;
+    }
   } finally {
     build.free();
   }
