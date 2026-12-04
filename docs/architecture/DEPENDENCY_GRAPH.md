@@ -51,7 +51,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 27 files
+- **mesh**: 28 files
 - **plot**: 9 files
 - **raster**: 2 files
 - **svg**: 1 file
@@ -112,7 +112,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core.ts` - Renders one request. The registry and the config dependencies are parameters so that tests
+### `src/core.ts` - Removes one byte order mark from the start of a text source. A second mark, and a mark that is not first, stay in the
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -126,7 +126,7 @@ The codebase is organized into the following modules:
 | `./types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, Capability, OutputFormat, RenderOptions, RenderRequest, RenderResult` | Import |
 
 **Exports:**
-- Functions: `renderWithRegistry`, `capabilitiesWithRegistry`
+- Functions: `stripByteOrderMark`, `renderWithRegistry`, `capabilitiesWithRegistry`
 
 ---
 
@@ -978,7 +978,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-glb.ts` | `readMeshes` | Import |
+| `./backend-glb.ts` | `GlbDeps, readMeshes` | Import |
 | `./threemf.ts` | `threemfByteLength, write3mf` | Import |
 
 **Exports:**
@@ -995,11 +995,13 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `readCadRequest` | Import |
 | `./cad-build.ts` | `measureCad` | Import |
+| `./cad-build.ts` | `CadMeasures` | Import (type-only) |
+| `./finite.ts` | `assertFinite` | Import |
 | `./dfm.ts` | `DfmOptions` | Import (type-only) |
 | `./dfm.ts` | `DFM_DEFAULTS, writeDfmReport` | Import |
 
 **Exports:**
-- Functions: `render`
+- Functions: `assertMeasuresFinite`, `render`
 
 ---
 
@@ -1044,7 +1046,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-glb.ts` | `render` | Import |
+| `./backend-glb.ts` | `render, GlbDeps` | Import |
 | `./viewer.ts` | `viewerPageHtml` | Import |
 
 **Exports:**
@@ -1077,7 +1079,7 @@ The codebase is organized into the following modules:
 | `../browser/input.ts` | `blockedWarnings, browserPathOf, parsePngOptions` | Import |
 | `../browser/render.ts` | `renderHtmlPage` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-glb.ts` | `render` | Import |
+| `./backend-glb.ts` | `render, GlbDeps` | Import |
 | `./pinned-three.ts` | `pinnedThree` | Import |
 | `./viewer.ts` | `viewerPageHtml` | Import |
 
@@ -1093,7 +1095,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-glb.ts` | `readMeshes` | Import |
+| `./backend-glb.ts` | `GlbDeps, readMeshes` | Import |
 | `./stl.ts` | `stlByteLength, writeStl` | Import |
 
 **Exports:**
@@ -1101,14 +1103,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/cad-build.ts` - Builds the solid of a checked document and returns one mesh with flat normals at sharp edges.
+### `src/mesh/cad-build.ts` - The name that a node gives to the primitives under it: its own name, else the name above. An empty name is no
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `./cad-document.ts` | `CadDocument, ProfileNode, Rgb, SolidNode, Vec3` | Import (type-only) |
-| `./cad-document.ts` | `DEFAULT_SEGMENTS` | Import |
+| `./cad-document.ts` | `DEFAULT_SEGMENTS, MAX_LENGTH` | Import |
 | `./read.ts` | `CadFace, CadMesh` | Import (type-only) |
 | `./edges.ts` | `VIEWS, viewEdges` | Import |
 | `./edges.ts` | `EdgeMesh, ViewEdges` | Import (type-only) |
@@ -1144,7 +1146,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/cad-document.ts` - cad-document module
+### `src/mesh/cad-document.ts` - The largest absolute value of a length, and the largest reach of a model, in millimetres. A single-precision
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1162,7 +1164,7 @@ The codebase is organized into the following modules:
 
 - Types: `Vec2`, `Vec3`, `Rgb`, `ProfileNode`, `SolidNode`, `CadNode`
 - Functions: `sphereFacets`, `checkCadDocument`, `parseCadDocument`
-- Constants: `DEFAULT_SEGMENTS`, `MIN_SEGMENTS`, `MAX_SEGMENTS`
+- Constants: `DEFAULT_SEGMENTS`, `MIN_SEGMENTS`, `MAX_SEGMENTS`, `MAX_LENGTH`, `MAX_NAME`, `MIN_LENGTH`
 
 ---
 
@@ -1187,6 +1189,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./finite.ts` | `assertFinite` | Import |
 | `./cad-build.ts` | `CadViews` | Import (type-only) |
 | `./holes.ts` | `Hole` | Import (type-only) |
 | `./threemf.ts` | `escapeXml` | Import |
@@ -1200,6 +1203,11 @@ The codebase is organized into the following modules:
 
 ### `src/mesh/dxf.ts` - The DXF writer of the mesh stage (design section "CAD"). The output is ASCII DXF of release R12 (AC1009): a
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./finite.ts` | `assertFinite` | Import |
+
 **Exports:**
 - Functions: `dxfByteLength`, `writeDxf`
 
@@ -1208,23 +1216,37 @@ The codebase is organized into the following modules:
 ### `src/mesh/edges.ts` - The feature edges of a triangle mesh and their visibility in one view of a drawing. A feature edge is an edge with
 
 **Exports:**
-- Interfaces: `EdgeMesh`, `ViewEdges`, `FeatureEdge`
+- Interfaces: `EdgeMesh`, `ViewEdges`, `FeatureEdge`, `EdgePiece`, `CoverStats`
 - Types: `View`
-- Functions: `triangleNormal`, `featureEdges`, `viewEdges`
+- Functions: `triangleNormal`, `featureEdges`, `onSegment`, `edgePieces`, `keepUncoveredPieces`, `viewEdges`
 - Constants: `VIEWS`, `FEATURE_ANGLE`, `EDGE_PIECES`
 
 ---
 
-### `src/mesh/glb.ts` - Writes meshes as one glTF 2.0 binary file. Each mesh is one glTF mesh. Its triangles are grouped
+### `src/mesh/finite.ts` - Rejects each value that is not a finite number with E_INPUT. The message names the output format, the list of values
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Functions: `assertFinite`
+
+---
+
+### `src/mesh/glb.ts` - Splits the triangles of a mesh into groups with one colour and one name. The groups come in the order of the first
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./finite.ts` | `assertFinite` | Import |
 | `./read.ts` | `CadFace, CadMesh` | Import (type-only) |
 
 **Exports:**
-- Functions: `triangleGroups`, `writeGlb`
+- Interfaces: `TriangleGroup`
+- Functions: `materialName`, `triangleGroups`, `writeGlb`
 - Constants: `DEFAULT_COLOUR`
 
 ---
@@ -1338,6 +1360,8 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./finite.ts` | `assertFinite` | Import |
 | `./read.ts` | `CadMesh` | Import (type-only) |
 
 **Exports:**
@@ -1351,7 +1375,8 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
-| `./glb.ts` | `DEFAULT_COLOUR, triangleGroups` | Import |
+| `./finite.ts` | `assertFinite` | Import |
+| `./glb.ts` | `DEFAULT_COLOUR, materialName, triangleGroups` | Import |
 | `./read.ts` | `CadMesh` | Import (type-only) |
 
 **Exports:**
@@ -2148,7 +2173,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 58 files |
+| `src/errors` | 0 files | 60 files |
 | `src/worker/protocol` | 2 files | 34 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
@@ -2170,24 +2195,24 @@ The codebase is organized into the following modules:
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/tex/render` | 6 files | 2 files |
+| `src/mesh/finite` | 1 file | 6 files |
 | `src/mesh/read` | 1 file | 6 files |
+| `src/mesh/threemf` | 4 files | 3 files |
 | `src/assets` | 1 file | 5 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/math/tex` | 2 files | 4 files |
 | `src/mermaid/backend-svg` | 6 files | 0 files |
 | `src/mermaid/index` | 6 files | 0 files |
+| `src/mesh/backend-dfm` | 6 files | 0 files |
 | `src/mesh/backend-pdf` | 6 files | 0 files |
 | `src/mesh/backend-png` | 6 files | 0 files |
 | `src/mesh/cad-document` | 1 file | 5 files |
-| `src/mesh/threemf` | 3 files | 3 files |
+| `src/mesh/drawing` | 4 files | 2 files |
+| `src/mesh/glb` | 3 files | 3 files |
 | `src/plot/backend-pdf` | 6 files | 0 files |
 | `src/plot/backend-svg` | 3 files | 3 files |
 | `src/sysml/backend-png` | 6 files | 0 files |
 | `src/sysml/parse` | 3 files | 3 files |
-| `src/tex/backend-png` | 6 files | 0 files |
-| `src/tex/bundles` | 3 files | 3 files |
-| `src/tex/run` | 4 files | 2 files |
-| `src/tex/vfs` | 1 file | 5 files |
 
 ---
 
@@ -2284,7 +2309,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...17 more]
+        N60[...18 more]
     end
 
     subgraph Plot
@@ -2442,17 +2467,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 332 |
+| Total Source Files | 341 |
 | Subsystems | 18 |
-| Total Lines of Code | 41266 |
-| Total Exports | 823 |
+| Total Lines of Code | 43066 |
+| Total Exports | 839 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
-| Total Interfaces | 166 |
-| Total Functions | 332 |
+| Total Interfaces | 169 |
+| Total Functions | 341 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 110 |
+| Type-only Imports | 121 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

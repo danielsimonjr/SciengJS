@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 332,
+    "totalFiles": 341,
     "totalModules": 3,
-    "totalExports": 823
+    "totalExports": 839
   },
   "modules": {
     "tools": {
@@ -1266,6 +1266,7 @@
           }
         ],
         "exports": [
+          "stripByteOrderMark",
           "renderWithRegistry",
           "capabilitiesWithRegistry"
         ]
@@ -2581,6 +2582,7 @@
           {
             "file": "src/mesh/backend-glb.ts",
             "imports": [
+              "GlbDeps",
               "readMeshes"
             ],
             "typeOnly": false
@@ -2632,6 +2634,20 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "CadMeasures"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/dfm.ts",
             "imports": [
               "DfmOptions"
@@ -2648,6 +2664,7 @@
           }
         ],
         "exports": [
+          "assertMeasuresFinite",
           "render"
         ]
       },
@@ -2777,7 +2794,8 @@
           {
             "file": "src/mesh/backend-glb.ts",
             "imports": [
-              "render"
+              "render",
+              "GlbDeps"
             ],
             "typeOnly": false
           },
@@ -2879,7 +2897,8 @@
           {
             "file": "src/mesh/backend-glb.ts",
             "imports": [
-              "render"
+              "render",
+              "GlbDeps"
             ],
             "typeOnly": false
           },
@@ -2924,6 +2943,7 @@
           {
             "file": "src/mesh/backend-glb.ts",
             "imports": [
+              "GlbDeps",
               "readMeshes"
             ],
             "typeOnly": false
@@ -2966,7 +2986,8 @@
           {
             "file": "src/mesh/cad-document.ts",
             "imports": [
-              "DEFAULT_SEGMENTS"
+              "DEFAULT_SEGMENTS",
+              "MAX_LENGTH"
             ],
             "typeOnly": false
           },
@@ -3142,6 +3163,9 @@
           "DEFAULT_SEGMENTS",
           "MIN_SEGMENTS",
           "MAX_SEGMENTS",
+          "MAX_LENGTH",
+          "MAX_NAME",
+          "MIN_LENGTH",
           "sphereFacets",
           "checkCadDocument",
           "parseCadDocument"
@@ -3185,6 +3209,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/cad-build.ts",
             "imports": [
               "CadViews"
@@ -3221,7 +3252,15 @@
       "src/mesh/dxf.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "dxfByteLength",
           "writeDxf"
@@ -3241,7 +3280,28 @@
           "FeatureEdge",
           "triangleNormal",
           "featureEdges",
+          "onSegment",
+          "EdgePiece",
+          "edgePieces",
+          "CoverStats",
+          "keepUncoveredPieces",
           "viewEdges"
+        ]
+      },
+      "src/mesh/finite.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "assertFinite"
         ]
       },
       "src/mesh/glb.ts": {
@@ -3256,6 +3316,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/read.ts",
             "imports": [
               "CadFace",
@@ -3266,6 +3333,8 @@
         ],
         "exports": [
           "DEFAULT_COLOUR",
+          "TriangleGroup",
+          "materialName",
           "triangleGroups",
           "writeGlb"
         ]
@@ -3546,6 +3615,20 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/read.ts",
             "imports": [
               "CadMesh"
@@ -3571,9 +3654,17 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/glb.ts",
             "imports": [
               "DEFAULT_COLOUR",
+              "materialName",
               "triangleGroups"
             ],
             "typeOnly": false
@@ -6355,6 +6446,26 @@
           "assertNoBunGlobal"
         ]
       },
+      "test/support/edge-parts.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "CadDocument"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "starPrism",
+          "EDGE_PARTS"
+        ]
+      },
       "test/support/gallery.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -6592,6 +6703,14 @@
         "internalDependencies": [],
         "exports": [
           "FIXED_SVG",
+          "render"
+        ]
+      },
+      "test/support/stubs/stub-echo.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
           "render"
         ]
       },
@@ -7355,6 +7474,182 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cad-names.test.ts": {
+        "externalDependencies": [
+          "bun:test",
+          "three/examples/jsm/libs/fflate.module.js"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-html.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-stl.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-3mf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-dxf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "buildCad",
+              "drawCadViews"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/drawing.ts",
+            "imports": [
+              "writeCadDrawingSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/threemf.ts",
+            "imports": [
+              "threemfByteLength",
+              "write3mf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/glb-reader.ts",
+            "imports": [
+              "readGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cad-numeric-contract.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "drawCad",
+              "drawCadViews",
+              "drawMeshes",
+              "buildCad",
+              "measureCad"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument",
+              "MAX_LENGTH",
+              "MIN_LENGTH",
+              "parseCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "CadDocument"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
             ],
             "typeOnly": false
           }
@@ -8889,6 +9184,51 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-edges-linear.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "buildCad"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "CoverStats",
+              "EdgeMesh",
+              "EdgePiece",
+              "VIEWS",
+              "edgePieces",
+              "keepUncoveredPieces",
+              "onSegment",
+              "viewEdges"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/edge-parts.ts",
+            "imports": [
+              "EDGE_PARTS",
+              "starPrism"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-edges.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -8910,6 +9250,167 @@
               "EdgeMesh"
             ],
             "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-finite.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render",
+              "assertMeasuresFinite"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-html.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-stl.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-3mf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "drawCadViews"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "CadMeasures",
+              "CadViews"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/drawing.ts",
+            "imports": [
+              "writeCadDrawingSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/dxf.ts",
+            "imports": [
+              "writeDxf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/glb.ts",
+            "imports": [
+              "writeGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/stl.ts",
+            "imports": [
+              "writeStl"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/threemf.ts",
+            "imports": [
+              "write3mf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeScratch",
+              "makeThreeAssetsFolder",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -9073,6 +9574,78 @@
             "imports": [
               "rejectionOf",
               "resolved"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-png-order.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/pinned.ts",
+            "imports": [
+              "THREE_MODULES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "CadBuildResult"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "makeThreeAssetsFolder",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
             ],
             "typeOnly": false
           }
@@ -9655,6 +10228,56 @@
           {
             "file": "test/support/test-registry.ts",
             "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/render-bom.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "Registry"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "BINARY_INPUT_TYPES",
+              "INPUT_TYPES",
+              "InputType",
+              "OutputFormat"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS",
               "renderIsolated"
             ],
             "typeOnly": false
@@ -10548,32 +11171,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 332,
-    "totalSourceFiles": 332,
+    "totalTypeScriptFiles": 341,
+    "totalSourceFiles": 341,
     "totalModules": 3,
-    "totalLinesOfCode": 41266,
-    "totalExports": 823,
-    "entryRoots": 117,
-    "reachableFiles": 117,
-    "dormantFiles": 8,
-    "orphanedFiles": 8,
+    "totalLinesOfCode": 43066,
+    "totalExports": 839,
+    "entryRoots": 118,
+    "reachableFiles": 119,
+    "dormantFiles": 7,
+    "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 110,
+    "totalTypeOnlyImports": 121,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 61,
+    "unusedExportsCount": 64,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
-    "totalInterfaces": 166,
-    "totalFunctions": 332,
+    "totalInterfaces": 169,
+    "totalFunctions": 341,
     "totalTypeGuards": 6,
     "totalEnums": 0,
-    "totalConstants": 89,
+    "totalConstants": 93,
     "totalReExports": 193
   },
   "reachability": {
@@ -10645,6 +11268,7 @@
       "src/mesh/drawing.ts",
       "src/mesh/dxf.ts",
       "src/mesh/edges.ts",
+      "src/mesh/finite.ts",
       "src/mesh/glb.ts",
       "src/mesh/holes.ts",
       "src/mesh/part-frame.ts",
@@ -10696,10 +11320,9 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 117,
-    "dormantCount": 8,
+    "reachableCount": 119,
+    "dormantCount": 7,
     "orphaned": [
-      "src/mesh/occt-import-js.d.ts",
       "trials/t1-graph/compare-layout.mjs",
       "trials/t1-graph/make-sources.mjs",
       "trials/t1-graph/measure.mjs",

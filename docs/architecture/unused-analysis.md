@@ -7,12 +7,12 @@
 ## Summary
 
 - **Files with no in-repo importer**: 8
-- **Dormant files**: 8
-  - **Orphaned (reachable from nothing)**: 8
+- **Dormant files**: 7
+  - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 61
+- **Potentially unused exports**: 64
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 55
+  - **Referenced in their own module**: 58
   - **Not classified**: 0
 
 ## Caveats
@@ -27,7 +27,6 @@
 
 Source files that no root and no test reaches. Verify each one before you delete it.
 
-- `src/mesh/occt-import-js.d.ts`
 - `trials/t1-graph/compare-layout.mjs`
 - `trials/t1-graph/make-sources.mjs`
 - `trials/t1-graph/measure.mjs`
@@ -83,6 +82,7 @@ No other file imports these names, but their own module uses them.
 - `src/browser/input.ts`: `PngOptions`
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/render.ts`: `PAGE_URL`
+- `src/core.ts`: `stripByteOrderMark`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
 - `src/html/backend-md.ts`: `render`
@@ -96,9 +96,10 @@ No other file imports these names, but their own module uses them.
 - `src/mermaid/backend-svg.ts`: `render`
 - `src/mermaid/common.ts`: `Context`, `DiagramKind`
 - `src/mesh/cad-build.ts`: `loadManifold`
-- `src/mesh/cad-document.ts`: `CadNode`
+- `src/mesh/cad-document.ts`: `CadNode`, `MAX_NAME`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
+- `src/mesh/glb.ts`: `TriangleGroup`
 - `src/mesh/index.ts`: `cad`
 - `src/mesh/part-frame.ts`: `PartAxes`
 - `src/mesh/stl.ts`: `stlFacetCount`

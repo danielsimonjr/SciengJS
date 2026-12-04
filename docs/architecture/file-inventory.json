@@ -1,11 +1,11 @@
 {
-  "totalFiles": 332,
+  "totalFiles": 341,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 117,
+    "build-entry": 119,
     "test-only": 0,
-    "orphan": 8,
-    "test": 168,
+    "orphan": 7,
+    "test": 176,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 125,
-    "tests": 168
+    "src": 126,
+    "tests": 176
   },
   "byPackage": {
-    "(root)": 214,
-    "@danielsimonjr/sciengjs": 118
+    "(root)": 222,
+    "@danielsimonjr/sciengjs": 119
   },
   "files": [
     {
@@ -138,7 +138,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 128
+      "loc": 140
     },
     {
       "file": "src/errors.ts",
@@ -376,7 +376,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 35
+      "loc": 50
     },
     {
       "file": "src/mesh/backend-dxf.ts",
@@ -390,7 +390,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 121
+      "loc": 122
     },
     {
       "file": "src/mesh/backend-html.ts",
@@ -411,7 +411,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 37
+      "loc": 39
     },
     {
       "file": "src/mesh/backend-stl.ts",
@@ -425,7 +425,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 824
+      "loc": 884
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -439,7 +439,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 462
+      "loc": 544
     },
     {
       "file": "src/mesh/dfm.ts",
@@ -453,28 +453,35 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 323
+      "loc": 340
     },
     {
       "file": "src/mesh/dxf.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 33
+      "loc": 39
     },
     {
       "file": "src/mesh/edges.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 230
+      "loc": 310
+    },
+    {
+      "file": "src/mesh/finite.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 19
     },
     {
       "file": "src/mesh/glb.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 185
+      "loc": 206
     },
     {
       "file": "src/mesh/holes.ts",
@@ -494,7 +501,7 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 9
     },
     {
@@ -516,21 +523,21 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 107
+      "loc": 109
     },
     {
       "file": "src/mesh/stl.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 54
+      "loc": 66
     },
     {
       "file": "src/mesh/threemf.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 194
+      "loc": 203
     },
     {
       "file": "src/mesh/viewer-script.ts",
@@ -1142,6 +1149,13 @@
       "loc": 62
     },
     {
+      "file": "test/support/edge-parts.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 62
+    },
+    {
       "file": "test/support/gallery.ts",
       "package": "(root)",
       "area": "tests",
@@ -1153,7 +1167,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 171
+      "loc": 172
     },
     {
       "file": "test/support/network-guard.ts",
@@ -1217,6 +1231,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 26
+    },
+    {
+      "file": "test/support/stubs/stub-echo.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 5
     },
     {
       "file": "test/support/stubs/stub-foreign-error.ts",
@@ -1415,6 +1436,20 @@
       "loc": 163
     },
     {
+      "file": "test/unit/cad-names.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 227
+    },
+    {
+      "file": "test/unit/cad-numeric-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 484
+    },
+    {
       "file": "test/unit/config-assets.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1447,7 +1482,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 246
+      "loc": 252
     },
     {
       "file": "test/unit/graph-corpus.test.ts",
@@ -1657,7 +1692,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 138
+      "loc": 144
     },
     {
       "file": "test/unit/mesh-dfm-orientation.test.ts",
@@ -1678,7 +1713,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 377
+      "loc": 391
     },
     {
       "file": "test/unit/mesh-dxf.test.ts",
@@ -1688,11 +1723,25 @@
       "loc": 332
     },
     {
+      "file": "test/unit/mesh-edges-linear.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 199
+    },
+    {
       "file": "test/unit/mesh-edges.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
       "loc": 122
+    },
+    {
+      "file": "test/unit/mesh-finite.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 277
     },
     {
       "file": "test/unit/mesh-glb.test.ts",
@@ -1721,6 +1770,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 50
+    },
+    {
+      "file": "test/unit/mesh-png-order.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 83
     },
     {
       "file": "test/unit/mesh-viewer.test.ts",
@@ -1840,6 +1896,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 21
+    },
+    {
+      "file": "test/unit/render-bom.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 98
     },
     {
       "file": "test/unit/render.test.ts",
