@@ -5406,9 +5406,9 @@
             ]
           },
           {
-            "file": "./svg-guard.ts",
+            "file": "../svg/safe.ts",
             "imports": [
-              "checkTexSvg"
+              "sanitizeSvg"
             ]
           },
           {
@@ -5579,32 +5579,6 @@
           "loadCore",
           "wrapSource",
           "renderTikzSvg"
-        ]
-      },
-      "src/tex/svg-guard.ts": {
-        "description": "The allow-list walk of the SVG that the TeX stage returns.",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../errors.ts",
-            "imports": [
-              "RenderError"
-            ]
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "ALLOWED_ELEMENTS",
-          "ALLOWED_ATTRIBUTES",
-          "checkTexSvg"
-        ],
-        "functions": [
-          "checkTexSvg"
-        ],
-        "constants": [
-          "ALLOWED_ELEMENTS",
-          "ALLOWED_ATTRIBUTES"
         ]
       },
       "src/tex/tfm.ts": {
@@ -6200,7 +6174,6 @@
         "src/tex/run.ts",
         "src/tex/specials.ts",
         "src/tex/stage.ts",
-        "src/tex/svg-guard.ts",
         "src/tex/tfm.ts",
         "src/tex/type1.ts",
         "src/tex/vfs.ts",

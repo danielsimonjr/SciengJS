@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 332
+  totalFiles: 336
   totalModules: 3
-  totalExports: 823
+  totalExports: 824
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -848,6 +848,7 @@ modules:
           typeOnly: false
         - file: src/errors.ts
           imports:
+            - isRenderError
             - RenderError
           typeOnly: false
         - file: src/pairs.ts
@@ -2812,10 +2813,6 @@ modules:
             - texCoreFiles
             - BundleSettings
           typeOnly: false
-        - file: src/tex/detect.ts
-          imports:
-            - detectBundles
-          typeOnly: false
       exports:
         - BackendEntry
         - Registry
@@ -3192,6 +3189,7 @@ modules:
         - knownPackages
         - knownLibraries
         - libraryBundles
+        - seeker
         - sanitize
         - detectBundles
     src/tex/dvi.ts:
@@ -3425,6 +3423,10 @@ modules:
             - createSpecials
             - SPECIAL_UNIT_PER_PT
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
         - file: src/tex/vfs.ts
           imports:
             - TexTree
@@ -3607,6 +3609,10 @@ modules:
         - file: src/config.ts
           imports:
             - NetworkPolicy
+          typeOnly: true
+        - file: src/errors.ts
+          imports:
+            - RenderErrorCode
           typeOnly: true
         - file: src/types.ts
           imports:
@@ -4096,6 +4102,31 @@ modules:
         - file: test/support/rejections.ts
           imports:
             - rejectionOf
+          typeOnly: false
+      exports: []
+    test/integration/tex-special-markup.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:http
+        - node:net
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
+          typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - BUNDLE_DIR_VAR
+            - texConfig
           typeOnly: false
       exports: []
     test/integration/tikz-corpus.test.ts:
@@ -6682,6 +6713,33 @@ modules:
             - teardownLaunch
           typeOnly: false
       exports: []
+    test/unit/tex-bundle-download.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:http
+        - node:net
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/tex/bundles.ts
+          imports:
+            - loadBundleBytes
+            - BundleEntry
+            - BundleSettings
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+      exports: []
     test/unit/tex-bundles.test.ts:
       externalDependencies:
         - bun:test
@@ -6748,6 +6806,29 @@ modules:
         - file: test/support/settings.ts
           imports:
             - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/tex-detect-scale.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/tex/detect.ts
+          imports:
+            - detectBundles
+            - sanitize
+            - seeker
+          typeOnly: false
+        - file: src/tex/preamble.ts
+          imports:
+            - splitPreamble
           typeOnly: false
       exports: []
     test/unit/tex-detect.test.ts:
@@ -6882,6 +6963,24 @@ modules:
           imports:
             - createSpecials
             - SPECIAL_UNIT_PER_PT
+          typeOnly: false
+      exports: []
+    test/unit/tex-svg-sanitize.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
           typeOnly: false
       exports: []
     test/unit/tex-tfm.test.ts:
@@ -7043,21 +7142,21 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 332
-  totalSourceFiles: 332
+  totalTypeScriptFiles: 336
+  totalSourceFiles: 336
   totalModules: 3
-  totalLinesOfCode: 41266
-  totalExports: 823
+  totalLinesOfCode: 42049
+  totalExports: 824
   entryRoots: 117
-  reachableFiles: 117
-  dormantFiles: 8
-  orphanedFiles: 8
+  reachableFiles: 118
+  dormantFiles: 7
+  orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 110
+  totalTypeOnlyImports: 111
   noImporterFileCount: 8
-  unusedExportsCount: 61
+  unusedExportsCount: 62
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
@@ -7065,7 +7164,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 7
   totalInterfaces: 166
-  totalFunctions: 332
+  totalFunctions: 333
   totalTypeGuards: 6
   totalEnums: 0
   totalConstants: 89
@@ -7189,10 +7288,9 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 117
-  dormantCount: 8
+  reachableCount: 118
+  dormantCount: 7
   orphaned:
-    - src/mesh/occt-import-js.d.ts
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
     - trials/t1-graph/measure.mjs

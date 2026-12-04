@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 124,
-    "totalTestFiles": 124,
+    "totalTestFiles": 128,
     "testedCount": 90,
     "untestedCount": 34,
     "coveragePercent": "72.6",
@@ -208,6 +208,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/assets.test.ts",
       "test/unit/config-assets.test.ts",
@@ -218,7 +219,9 @@
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/render.test.ts",
-      "test/unit/svg-output-safety.test.ts"
+      "test/unit/svg-output-safety.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
     ],
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
@@ -245,6 +248,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/browser-capture.test.ts",
       "test/unit/cad-document.test.ts",
@@ -263,7 +267,9 @@
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-detect-scale.test.ts",
       "test/unit/worker-run.test.ts"
     ],
     "src/graph/backend-pdf.ts": [],
@@ -316,12 +322,15 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
-      "test/unit/svg-output-safety.test.ts"
+      "test/unit/svg-output-safety.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
     ],
     "src/math/backend-pdf.ts": [
       "test/unit/math-backends.test.ts"
@@ -535,7 +544,8 @@
     ],
     "src/svg/safe.ts": [
       "test/unit/mermaid-xml.test.ts",
-      "test/unit/svg-sanitize.test.ts"
+      "test/unit/svg-sanitize.test.ts",
+      "test/unit/tex-svg-sanitize.test.ts"
     ],
     "src/sysml/backend-pdf.ts": [],
     "src/sysml/backend-png.ts": [],
@@ -562,12 +572,14 @@
     ],
     "src/tex/bundles.ts": [
       "test/integration/tex-libraries.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundles.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-libraries.test.ts"
     ],
     "src/tex/detect.ts": [
       "test/integration/tex-libraries.test.ts",
+      "test/unit/tex-detect-scale.test.ts",
       "test/unit/tex-detect.test.ts",
       "test/unit/tex-libraries.test.ts",
       "test/unit/tex-preamble.test.ts"
@@ -581,6 +593,7 @@
     ],
     "src/tex/index.ts": [],
     "src/tex/preamble.ts": [
+      "test/unit/tex-detect-scale.test.ts",
       "test/unit/tex-preamble.test.ts"
     ],
     "src/tex/render.ts": [
@@ -616,6 +629,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -624,7 +638,9 @@
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/render.test.ts",
-      "test/unit/svg-output-safety.test.ts"
+      "test/unit/svg-output-safety.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
     ],
     "src/version.ts": [
       "test/unit/config-assets.test.ts",
@@ -738,6 +754,12 @@
     ],
     "test/integration/tex-render.test.ts": [
       "src/tex/render.ts"
+    ],
+    "test/integration/tex-special-markup.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
     ],
     "test/integration/tikz-corpus.test.ts": [],
     "test/integration/tikz-render.test.ts": [
@@ -1114,6 +1136,13 @@
       "src/sysml/render.ts"
     ],
     "test/unit/teardown.test.ts": [],
+    "test/unit/tex-bundle-download.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/tex/bundles.ts"
+    ],
     "test/unit/tex-bundles.test.ts": [
       "src/tex/bundles.ts"
     ],
@@ -1123,6 +1152,14 @@
       "src/registry.ts",
       "src/tex/bundles.ts",
       "src/tex/stage.ts"
+    ],
+    "test/unit/tex-detect-scale.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/tex/detect.ts",
+      "src/tex/preamble.ts"
     ],
     "test/unit/tex-detect.test.ts": [
       "src/tex/detect.ts"
@@ -1149,6 +1186,9 @@
     ],
     "test/unit/tex-specials.test.ts": [
       "src/tex/specials.ts"
+    ],
+    "test/unit/tex-svg-sanitize.test.ts": [
+      "src/svg/safe.ts"
     ],
     "test/unit/tex-tfm.test.ts": [
       "src/tex/tfm.ts"
