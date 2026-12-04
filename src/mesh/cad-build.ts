@@ -6,7 +6,7 @@ import { VIEWS, viewEdges } from "./edges.ts";
 import type { EdgeMesh, ViewEdges } from "./edges.ts";
 import { findHoles } from "./holes.ts";
 import type { Hole } from "./holes.ts";
-import { possibleWallIntervals, intersectsWallIntervals } from "./wall-clearance.ts";
+import { curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals } from "./wall-clearance.ts";
 import type { WallProjection } from "./wall-clearance.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
@@ -438,7 +438,10 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
           const thinAt = thinPieces(build, section, minWall).pieces;
           let walls = persistentWalls(build, turned, at, thinAt, minWall);
           if (walls.length > 0) {
-            if (frame === undefined) frame = wallFrame(build, solid, mesh, min, max, minWall);
+            if (frame === undefined) {
+              frame = wallFrame(build, solid, mesh, min, max, minWall);
+              if (frame === null && curvedNotchWallsAreWide(build, document.model, minWall)) frame = { axes: [], origin: [0, 0, 0] };
+            }
             if (frame !== null) walls = wallRegionsInFrame(walls, frame, at, toModel);
             if (walls.length > 0) thin.push({ axis, at, area: areaOf(walls) });
           }
@@ -498,14 +501,44 @@ function wallRegionsInFrame(
   });
 }
 
+/** True when the axial floors and each constant profile of the curved stock pass the wall check. */
+function curvedNotchWallsAreWide(build: Build, model: SolidNode, minWall: number): boolean {
+  const profiles = curvedNotchProfiles(model, minWall);
+  if (!profiles) return false;
+  try {
+    const stock = build.solid(profiles.model, null);
+    return stock.status() === "NoError"
+      && profiles.heights.every((at) => profileLosesOnlyCorners(build, build.keep(stock.slice(at)), minWall));
+  } catch {
+    return false;
+  }
+}
+
+/** True when the opening removes only separate convex corners from the profile. */
+function profileLosesOnlyCorners(build: Build, profile: Section, minWall: number): boolean {
+  const vertices = sectionVertices(build, profile, minWall);
+  const opened = wallOpening(build, profile, minWall);
+  const removed = simplified(build, build.keep(profile.subtract(opened)), minWall);
+  const pieces = removed.decompose().map((piece) => build.keep(piece));
+  return pieces.every((piece) => {
+    if (piece.area() === 0) return true;
+    const held = heldVertices(build, piece, vertices, minWall);
+    return held.length === 1 && held[0]!.convex;
+  });
+}
+
+/** An opening of the section that keeps a wall equal to the minimum wall. */
+function wallOpening(build: Build, section: Section, minWall: number): Section {
+  const half = (minWall / 2) * (1 - 1e-6);
+  return build.keep(build.keep(section.offset(-half, "Round", 2, OFFSET_SEGMENTS)).offset(half, "Round", 2, OFFSET_SEGMENTS));
+}
+
 /**
  * The thin pieces of a section: the regions that an opening by minWall removes, and that count. The opening shrinks
  * the section by a little less than half of minWall, so that a wall equal to minWall stays.
  */
 function thinPieces(build: Build, section: Section, minWall: number): Found {
-  const segments = OFFSET_SEGMENTS;
-  const half = (minWall / 2) * (1 - 1e-6);
-  const opened = build.keep(build.keep(section.offset(-half, "Round", 2, segments)).offset(half, "Round", 2, segments));
+  const opened = wallOpening(build, section, minWall);
   const wideIn = (shape: Section): number => build.keep(shape.intersect(opened)).area();
   return { pieces: countedPieces(build, section, build.keep(section.subtract(opened)), minWall, wideIn), wideIn };
 }

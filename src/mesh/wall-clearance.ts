@@ -1,4 +1,4 @@
-import type { Vec3 } from "./cad-document.ts";
+import type { SolidNode, Vec3 } from "./cad-document.ts";
 import { triangleNormal } from "./edges.ts";
 import type { EdgeMesh } from "./edges.ts";
 
@@ -103,4 +103,82 @@ export function intersectsWallIntervals(axes: WallProjection[], points: Vec3[]):
     }
     return intervals.some((interval) => min <= interval.max && max >= interval.min);
   });
+}
+
+/** A flat-sided solid whose profile is constant between its bottom and top. */
+interface UprightPrism {
+  type: "cube" | "cylinder";
+  bottom: number;
+  top: number;
+}
+
+/** The height range of an upright box or straight cylinder. */
+function uprightPrism(node: SolidNode): UprightPrism | null {
+  let z = 0;
+  while (node.type === "translate") {
+    z += node.offset[2];
+    node = node.child;
+  }
+  let height: number;
+  switch (node.type) {
+    case "cube":
+      height = typeof node.size === "number" ? node.size : node.size[2];
+      break;
+    case "cylinder":
+      if ((node.radius ?? node.radius1) !== (node.radius ?? node.radius2)) return null;
+      height = node.height;
+      break;
+    default:
+      return null;
+  }
+  const bottom = node.center ? z - height / 2 : z;
+  return { type: node.type, bottom, top: bottom + height };
+}
+
+/** An unturned model and one section height for each of its constant profiles. */
+export interface CurvedNotchProfiles {
+  model: SolidNode;
+  heights: number[];
+}
+
+/** The maximum number of cuts to check in the unturned model. */
+const MAX_PROFILE_CUTS = 32;
+
+/**
+ * Find the constant profiles of a turned straight cylinder with upright cuts that continue to its top.
+ * The floor below each cut must be thicker than the minimum wall. If it is not, use the original sections.
+ */
+export function curvedNotchProfiles(node: SolidNode, minWall: number): CurvedNotchProfiles | null {
+  let turned = false;
+  while (node.type === "translate" || node.type === "rotate") {
+    if (node.type === "rotate") turned = true;
+    node = node.child;
+  }
+  if (!turned || node.type !== "difference" || node.children.length > MAX_PROFILE_CUTS + 1) return null;
+
+  const [stock, ...cuts] = node.children;
+  if (!stock || cuts.length === 0) return null;
+  const span = uprightPrism(stock);
+  if (span?.type !== "cylinder") return null;
+  const { bottom, top } = span;
+  const tolerance = NORMAL_TOLERANCE * Math.max(minWall, Math.abs(bottom), Math.abs(top));
+  const requiredWall = minWall + tolerance;
+  if (!(top - bottom > requiredWall)) return null;
+  const levels = new Set([bottom, top]);
+  for (const cutter of cuts) {
+    const cut = uprightPrism(cutter);
+    if (!cut || cut.top < top) return null;
+    if (cut.bottom <= bottom || cut.bottom >= top) continue;
+    if (cut.bottom - bottom <= requiredWall) return null;
+    levels.add(cut.bottom);
+  }
+  const sorted = [...levels].sort((a, b) => a - b);
+  const heights: number[] = [];
+  for (let i = 1; i < sorted.length; i++) {
+    const lo = sorted[i - 1]!;
+    const width = sorted[i]! - lo;
+    if (!(width > 2 * tolerance)) return null;
+    heights.push(lo + width / 2);
+  }
+  return { model: node, heights };
 }
