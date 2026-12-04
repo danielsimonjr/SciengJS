@@ -6,7 +6,7 @@ import path from "node:path";
 import { renderWithRegistry } from "../../src/core.ts";
 import { RenderError } from "../../src/errors.ts";
 import { DEFAULT_REGISTRY, type Registry } from "../../src/registry.ts";
-import { texCoreFiles } from "../../src/tex/bundles.ts";
+import { findBundle, loadBundleBytes, texCoreFiles, unpackBundle } from "../../src/tex/bundles.ts";
 import { loadCore } from "../../src/tex/stage.ts";
 import { ISOLATED_CONFIG_DEPS, TEST_REGISTRY } from "../support/test-registry.ts";
 import { testSettings } from "../support/settings.ts";
@@ -38,11 +38,51 @@ describe("the preload of a registry entry", () => {
   });
 });
 
+describe("the time and the error of a preload", () => {
+  test("the time of the preload counts against timeoutMs", async () => {
+    const registry: Registry = {
+      "dot:svg": { backend: "test/fixed", moduleUrl: STUB, preload: () => new Promise((resolve) => setTimeout(() => resolve(undefined), 1500)) },
+    };
+    const t0 = performance.now();
+    const err = await renderWithRegistry({ type: "dot", format: "svg", source: "loop" }, { timeoutMs: 2500 }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((err as RenderError).code).toBe("E_TIMEOUT");
+    expect(performance.now() - t0).toBeLessThan(3800);
+  }, 20000);
+
+  test("the worker reports the error of a failed core preload and does not load the bundle again", async () => {
+    const registry: Registry = {
+      "tikz:svg": { ...DEFAULT_REGISTRY["tikz:svg"]!, preload: async () => { throw new RenderError("E_INTEGRITY", "marker: the parent load failed"); } },
+    };
+    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const err = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((err as RenderError).code).toBe("E_INTEGRITY");
+    expect((err as RenderError).message).toContain("marker");
+  });
+});
+
 describe("the tikz preload", () => {
-  test("a source with a GPL-only package loads no bundle", async () => {
+  test("the preload does not read the source: a large source of unclosed lines costs it no time", async () => {
     const preload = DEFAULT_REGISTRY["tikz:svg"]!.preload!;
+    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const t0 = performance.now();
+    await preload(testSettings({ allowNetwork: "none", cacheDir: empty }), "\\usepackage{".repeat(200000)).catch(() => undefined);
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
+
+  test("with no core bundle, a source with a GPL-only package still reports the package, not the bundle", async () => {
+    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    // A preload that does not reuse the core files of this process: another test of the same run can have loaded them.
+    const registry: Registry = {
+      "tikz:svg": {
+        ...DEFAULT_REGISTRY["tikz:svg"]!,
+        preload: (settings) => texCoreFiles(settings, async (s) => unpackBundle(await loadBundleBytes(findBundle("core"), s))),
+      },
+    };
     const source = String.raw`\usepackage{pgfplots}` + "\n" + String.raw`\begin{tikzpicture}\end{tikzpicture}`;
-    expect(await preload(testSettings({ allowNetwork: "none" }), source)).toBeUndefined();
+    const err = await renderWithRegistry({ type: "tikz", format: "svg", source }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((err as RenderError).code).toBe("E_UNSUPPORTED");
+    const plain = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((plain as RenderError).code).toBe("E_STAGE_MISSING");
   });
 });
 

@@ -130,5 +130,15 @@ jobs:
       - name: Library gate (every library, name tables and preamble lines)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-libraries.test.ts
 
+      # The specials of a source cannot write markup outside the allow-list: svg, png and, where the runner has Chrome, pdf.
+      # A listener on 127.0.0.1 must see no request.
+      - name: Special markup gate (svg, png, pdf)
+        shell: bash
+        run: |
+          for b in /usr/bin/google-chrome "C:/Program Files/Google/Chrome/Application/chrome.exe" "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; do
+            if [ -e "$b" ]; then export SCIENG_BROWSER="$b"; break; fi
+          done
+          SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-special-markup.test.ts
+
       - name: Corpus gate (tikz samples)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tikz-corpus.test.ts

@@ -49,6 +49,14 @@ const SVG_ELEMENTS: ReadonlySet<string> = new Set([
   "text", "tspan", "textPath", "marker", "linearGradient", "radialGradient", "stop", "clipPath", "mask", "pattern",
   "symbol", "use", "image", "style", "foreignObject", "switch", "filter", "feDropShadow", "feGaussianBlur", "feOffset",
   "feFlood", "feComposite", "feMerge", "feMergeNode", "feBlend", "feColorMatrix", "feMorphology",
+  // The animation elements of the pgf driver (TikZ animations library). `attributeName` must be in ANIMATED_ATTRIBUTES.
+  "animate", "animateTransform", "animateMotion",
+]);
+
+/** The attributes that an animation element may change. No attribute that holds a reference, a style or a script is here. */
+const ANIMATED_ATTRIBUTES: ReadonlySet<string> = new Set([
+  "d", "opacity", "fill-opacity", "stroke-opacity", "visibility", "stroke-width", "fill", "stroke", "viewBox",
+  "stroke-dasharray", "stroke-dashoffset", "transform", "marker-start", "marker-end", "x", "y", "width", "height",
 ]);
 
 /** The XHTML elements that the content of a foreignObject may hold. Each other element is removed with its content. */
@@ -73,6 +81,9 @@ const SVG_ATTRIBUTES: ReadonlySet<string> = new Set([
   "k2", "k3", "k4", "values", "type", "radius", "visibility", "display", "color", "overflow", "pointer-events",
   "vector-effect", "transform-origin", "shape-rendering", "text-rendering", "image-rendering", "color-interpolation-filters", "href",
   "xlink:href", "xlink:title", "target", "role", "xmlns", "xmlns:xlink", "tabindex", "focusable",
+  // The attributes of the animation elements.
+  "attributeName", "attributeType", "begin", "dur", "end", "min", "max", "restart", "repeatCount", "repeatDur",
+  "calcMode", "keyTimes", "keySplines", "keyPoints", "from", "to", "by", "additive", "accumulate", "path",
 ]);
 
 /** The attributes of the XHTML elements in a foreignObject. Each `data-` and `aria-` attribute is also allowed. */
@@ -226,7 +237,9 @@ function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | 
     return resourceAllowed(element, value) ? "keep" : "element";
   }
   if (name === "style") return cssSafe(value) ? "keep" : "drop";
-  if (/url\s*\(/i.test(value) || /@import|image-set\(|expression\(/i.test(value)) return cssSafe(value) ? "keep" : "drop";
+  if (name === "attributeName") return ANIMATED_ATTRIBUTES.has(value) ? "keep" : "element";
+  // The browser reads a presentation value with its CSS parser, where an escape such as "u\72l(" spells "url(".
+  if (value.includes("\\") || /url\s*\(/i.test(value) || /@import|image-set\(|expression\(/i.test(value)) return cssSafe(value) ? "keep" : "drop";
   return "keep";
 }
 

@@ -1,7 +1,6 @@
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { texCoreFiles, type BundleSettings } from "./tex/bundles.ts";
-import { detectBundles } from "./tex/detect.ts";
 
 /** One backend: the module that the worker loads for a (type, format) pair. */
 export interface BackendEntry {
@@ -26,16 +25,12 @@ function backendUrl(name: string): string {
 }
 
 /**
- * The preload of the tikz entries. The package detection runs first. A source that the detection rejects loads no
- * bundle: the worker then reports the error, as it does without a preload.
+ * The preload of the tikz entries. It does not read the source: the package scan runs in the worker, under the time
+ * limit of the render. Every tikz render needs the core bundle, so the preload loads it for each text source. When the
+ * load fails, the worker reports the error after its package scan, so a package error comes first, as without a preload.
  */
 async function texPreload(settings: BundleSettings, source: string | Uint8Array): Promise<ReadonlyMap<string, Uint8Array> | undefined> {
   if (typeof source !== "string") return undefined;
-  try {
-    detectBundles(source);
-  } catch {
-    return undefined;
-  }
   return texCoreFiles(settings);
 }
 

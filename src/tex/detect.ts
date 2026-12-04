@@ -146,10 +146,88 @@ const COMMAND_RULES: ReadonlyArray<readonly [string, string]> = [
 /** Environments whose body the scan blanks. */
 const VERBATIM_BEGIN = /^\\begin\s*\{(verbatim\*?|lstlisting|minted)\}/;
 const VERB = /^\\verb\*?([^A-Za-z\s*])/;
-const PACKAGE_LINE = /\\(?:usepackage|RequirePackage(?:WithOptions)?)\s*(?:\[([^\]]*)\])?\s*\{([^}]*)\}/g;
-const LIBRARY_LINE = /\\(usetikzlibrary|usepgflibrary)\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}/g;
-const CLASS_LINE = /\\documentclass\s*(?:\[([^\]]*)\])?/g;
-const PASS_OPTIONS_LINE = /\\PassOptionsToPackage\s*\{([^}]*)\}\s*\{([^}]*)\}/g;
+const PACKAGE_HEAD = /\\(?:usepackage|RequirePackage(?:WithOptions)?)/g;
+const LIBRARY_HEAD = /\\(usetikzlibrary|usepgflibrary)/g;
+const CLASS_HEAD = /\\documentclass/g;
+const PASS_OPTIONS_HEAD = /\\PassOptionsToPackage/g;
+
+/**
+ * Returns a function that finds the first `ch` at or after a position. The function keeps what it read: `found` is the
+ * first `ch` at or after `low`. A query reads only the characters that no earlier query read, so all queries together
+ * read each character of the text at most two times, also when no `ch` follows.
+ */
+export function seeker(text: string, ch: string): (from: number) => number {
+  let low = Number.POSITIVE_INFINITY;
+  let found = -1;
+  return (from) => {
+    if (from >= low) {
+      if (found < 0 || found >= from) return found;
+      low = from;
+      found = text.indexOf(ch, from);
+      return found;
+    }
+    let k = from;
+    while (k < low && k < text.length && text[k] !== ch) k += 1;
+    if (k < low && k < text.length) found = k;
+    low = from;
+    return found;
+  };
+}
+
+const isBlank = (c: string | undefined): boolean => c !== undefined && /\s/.test(c);
+
+/** One command line: the position of the command, the text of its `[...]` option list or `undefined`, and its `{...}` arguments. */
+interface CommandLine {
+  index: number;
+  head: RegExpExecArray;
+  options: string | undefined;
+  args: string[];
+}
+
+/**
+ * Reads each command line that `head` starts: blanks, an option list in brackets when `options` is true, and `argCount`
+ * arguments in braces. An argument ends at the first close brace and an option list at the first close bracket, as in
+ * the regular expressions of the earlier scan. The scan is linear: the search for a close character never starts again
+ * from an earlier position.
+ */
+function commandLines(text: string, head: RegExp, options: boolean, argCount: number): CommandLine[] {
+  const closeBracket = seeker(text, "]");
+  const closeBrace = seeker(text, "}");
+  const skip = (p: number): number => {
+    let q = p;
+    while (isBlank(text[q])) q += 1;
+    return q;
+  };
+  const out: CommandLine[] = [];
+  head.lastIndex = 0;
+  for (let m = head.exec(text); m !== null; m = head.exec(text)) {
+    let at = skip(m.index + m[0].length);
+    let list: string | undefined;
+    if (options && text[at] === "[") {
+      const close = closeBracket(at + 1);
+      if (close >= 0) {
+        list = text.slice(at + 1, close);
+        at = skip(close + 1);
+      }
+    }
+    const args: string[] = [];
+    for (let k = 0; k < argCount; k += 1) {
+      if (k > 0) at = skip(at);
+      if (text[at] !== "{") break;
+      const close = closeBrace(at + 1);
+      if (close < 0) break;
+      args.push(text.slice(at + 1, close));
+      at = close + 1;
+    }
+    if (args.length < argCount) {
+      head.lastIndex = m.index + 1;
+      continue;
+    }
+    out.push({ index: m.index, head: m, options: list, args });
+    head.lastIndex = Math.max(at, m.index + 1);
+  }
+  return out;
+}
 
 const BUNDLE_OF = new Map<string, BundleName>();
 for (const [bundle, names] of Object.entries(BUNDLE_PACKAGES) as Array<[BundleName, readonly string[]]>) {
@@ -193,6 +271,10 @@ function blank(chars: string[], from: number, to: number): void {
  */
 export function sanitize(source: string): string {
   const chars = source.split("");
+  // Each search below goes forward only. An environment with no end once has no end later, so the scan remembers it.
+  const noEnd = new Set<string>();
+  const delimiters = new Map<string, (from: number) => number>();
+  const newline = seeker(source, "\n");
   let i = 0;
   while (i < source.length) {
     const c = source[i];
@@ -208,7 +290,9 @@ export function sanitize(source: string): string {
       const next = source[i + 1];
       if (begin !== null) {
         const bodyStart = i + begin[0].length;
-        const end = source.indexOf(`\\end{${begin[1]}}`, bodyStart);
+        const name = begin[1] as string;
+        const end = noEnd.has(name) ? -1 : source.indexOf(`\\end{${name}}`, bodyStart);
+        if (end < 0) noEnd.add(name);
         if (end >= 0) {
           blank(chars, bodyStart, end);
           i = end;
@@ -217,8 +301,14 @@ export function sanitize(source: string): string {
         }
       } else if (verb !== null) {
         const textStart = i + verb[0].length;
-        const close = source.indexOf(verb[1] as string, textStart);
-        const lineEnd = source.indexOf("\n", textStart);
+        const delimiter = verb[1] as string;
+        let find = delimiters.get(delimiter);
+        if (find === undefined) {
+          find = seeker(source, delimiter);
+          delimiters.set(delimiter, find);
+        }
+        const close = find(textStart);
+        const lineEnd = newline(textStart);
         if (close >= 0 && (lineEnd < 0 || close < lineEnd)) {
           blank(chars, i, close + 1);
           i = close + 1;
@@ -250,29 +340,30 @@ function colorTablesOf(options: string | undefined): string[] {
 function findPackages(text: string): { findings: Finding[]; tables: Set<string> } {
   const findings: Finding[] = [];
   const tables = new Set<string>();
-  for (const m of text.matchAll(CLASS_LINE)) {
-    for (const table of colorTablesOf(m[1])) tables.add(table);
+  for (const m of commandLines(text, CLASS_HEAD, true, 0)) {
+    for (const table of colorTablesOf(m.options)) tables.add(table);
   }
-  for (const m of text.matchAll(PASS_OPTIONS_LINE)) {
-    if (COLOR_PACKAGES.has((m[2] as string).trim())) {
-      for (const table of colorTablesOf(m[1])) tables.add(table);
+  for (const m of commandLines(text, PASS_OPTIONS_HEAD, false, 2)) {
+    if (COLOR_PACKAGES.has((m.args[1] as string).trim())) {
+      for (const table of colorTablesOf(m.args[0])) tables.add(table);
     }
   }
-  for (const m of text.matchAll(PACKAGE_LINE)) {
-    if ((m[2] as string).split(",").some((part) => COLOR_PACKAGES.has(part.trim()))) {
-      for (const table of colorTablesOf(m[1])) tables.add(table);
+  for (const m of commandLines(text, PACKAGE_HEAD, true, 1)) {
+    const names = m.args[0] as string;
+    if (names.split(",").some((part) => COLOR_PACKAGES.has(part.trim()))) {
+      for (const table of colorTablesOf(m.options)) tables.add(table);
     }
-    for (const part of (m[2] as string).split(",")) {
+    for (const part of names.split(",")) {
       const name = part.trim();
       if (name !== "") {
-        const encoding = name === "fontenc" ? foreignEncoding(m[1]) : undefined;
+        const encoding = name === "fontenc" ? foreignEncoding(m.options) : undefined;
         findings.push(encoding === undefined ? { name, index: m.index } : { name, index: m.index, encoding });
       }
     }
   }
-  for (const m of text.matchAll(LIBRARY_LINE)) {
-    const library: LibraryKind = m[1] === "usepgflibrary" ? "pgf" : "tikz";
-    for (const part of (m[2] as string).split(",")) {
+  for (const m of commandLines(text, LIBRARY_HEAD, true, 1)) {
+    const library: LibraryKind = m.head[1] === "usepgflibrary" ? "pgf" : "tikz";
+    for (const part of (m.args[0] as string).split(",")) {
       const name = part.trim();
       if (name !== "") {
         findings.push({ name, index: m.index, library });
@@ -318,14 +409,21 @@ function checkLibrary(kind: LibraryKind, name: string, line: number): LibraryEnt
   return entry;
 }
 
-function lineOf(text: string, index: number): number {
+/**
+ * Returns a function that gives the line of a position. The positions come in order, so the function counts the line
+ * breaks from the last position only.
+ */
+function lineCounter(text: string): (index: number) => number {
+  let at = 0;
   let line = 1;
-  for (let k = 0; k < index; k += 1) {
-    if (text[k] === "\n") {
-      line += 1;
+  return (index) => {
+    if (index < at) {
+      at = 0;
+      line = 1;
     }
-  }
-  return line;
+    for (; at < index; at += 1) if (text[at] === "\n") line += 1;
+    return line;
+  };
 }
 
 /**
@@ -341,9 +439,10 @@ export function detectBundles(source: string): Detection {
   const bundles = new Set<BundleName>(["core"]);
   const packages = new Set<string>();
   const libraries = new Set<string>();
+  const lineOf = lineCounter(text);
   for (const { name, index, encoding, library } of findings) {
     if (library !== undefined) {
-      const entry = checkLibrary(library, name, lineOf(text, index));
+      const entry = checkLibrary(library, name, lineOf(index));
       for (const bundle of entry.bundles) bundles.add(bundle);
       libraries.add(library === "pgf" ? `pgf:${entry.name}` : entry.name);
       continue;
@@ -352,7 +451,7 @@ export function detectBundles(source: string): Detection {
       throw new RenderError(
         "E_UNSUPPORTED",
         `Font encoding "${encoding}" is not available: only the OT1 encoding is bundled, and the Latin Modern fonts that T1 needs are in no bundle. Use the OT1 encoding or remove the fontenc option.`,
-        { line: lineOf(text, index) },
+        { line: lineOf(index) },
       );
     }
     const replacement = Object.hasOwn(GPL_REPLACEMENTS, name) ? GPL_REPLACEMENTS[name] : undefined;
@@ -361,12 +460,12 @@ export function detectBundles(source: string): Detection {
       throw new RenderError(
         "E_UNSUPPORTED",
         `TeX package "${name}" has the GPL as its only licence, so no bundle holds it. Replacement: ${replacement}.`,
-        { line: lineOf(text, index) },
+        { line: lineOf(index) },
       );
     }
     if (bundle === undefined) {
       throw new RenderError("E_UNSUPPORTED", `TeX package "${name}" is not in any bundle.`, {
-        line: lineOf(text, index),
+        line: lineOf(index),
       });
     }
     bundles.add(bundle);

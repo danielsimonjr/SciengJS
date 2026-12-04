@@ -80,7 +80,9 @@ describe("bundle manager", () => {
     expect(err.code).toBe("E_INTEGRITY");
     expect(err.message).toContain("diagrams");
     expect(exists(cachePath(entry, settings()))).toBe(false);
-    expect(readdirSync(path.dirname(cachePath(entry, settings())))).toEqual([]);
+    // A body that fails its pin is never written, so the cache folder is empty or not there.
+    const folder = path.dirname(cachePath(entry, settings()));
+    expect(exists(folder) ? readdirSync(folder) : []).toEqual([]);
   });
 
   test("a copy of the wrong size rejects with E_INTEGRITY and leaves no file", async () => {
