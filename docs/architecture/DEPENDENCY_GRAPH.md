@@ -45,7 +45,7 @@ This document provides a comprehensive dependency graph of all files, components
 The codebase is organized into the following modules:
 
 - **root**: 8 files
-- **browser**: 12 files
+- **browser**: 13 files
 - **graph**: 7 files
 - **html**: 6 files
 - **entry**: 1 file
@@ -306,6 +306,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `scriptJson`, `scriptData`, `plotlyPageHtml`, `svgPageHtml`, `mermaidPageHtml`
+- Constants: `SVG_PAGE_POLICY`
 
 ---
 
@@ -324,7 +325,20 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/profile.ts` - Removes the profile. A held file is retried until the deadline, a Date.now() time. Any other error, or a deadline with t
+### `src/browser/processes.ts` - Every running process with its command line. Windows reads the process table through PowerShell. Other systems
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `child_process` | `spawnSync` |
+
+**Exports:**
+- Interfaces: `ProcessEntry`
+- Functions: `listProcesses`, `listCommandLines`, `holdsFolder`, `isRunning`, `processesHoldingFolder`, `processesHolding`, `killProcessTrees`
+
+---
+
+### `src/browser/profile.ts` - Sets the folder that holds each new profile of this thread. The render worker sets the job folder of the parent,
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -339,7 +353,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
-- Functions: `makeProfile`, `removeProfile`
+- Functions: `setProfileRoot`, `makeProfile`, `removeProfile`
 - Constants: `PROFILE_PREFIX`
 
 ---
@@ -376,7 +390,7 @@ The codebase is organized into the following modules:
 | `./cdp.ts` | `CdpConnection, connectCdp` | Import |
 | `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
-| `./input.ts` | `MAX_DEVICE_PIXELS` | Import |
+| `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
 | `./profile.ts` | `makeProfile, removeProfile` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
@@ -384,7 +398,7 @@ The codebase is organized into the following modules:
 - Interfaces: `PinnedBytes`, `HtmlPageResult`
 - Types: `HtmlFormat`, `HtmlPageRequest`
 - Functions: `capturePage`, `killTree`, `renderHtmlPage`
-- Constants: `PAGE_URL`
+- Constants: `PAGE_URL`, `REMOVE_PEER_INTERFACES`
 
 ---
 
@@ -837,7 +851,7 @@ The codebase is organized into the following modules:
 | `../browser/input.ts` | `blockedWarnings, browserPathOf` | Import |
 | `../browser/pinned.ts` | `MERMAID_CDN_URL, MERMAID_FILE, MERMAID_SHA256` | Import |
 | `../errors.ts` | `RenderError` | Import |
-| `../browser/page.ts` | `mermaidPageHtml, svgPageHtml` | Import |
+| `../browser/page.ts` | `mermaidPageHtml, svgPageHtml, SVG_PAGE_POLICY` | Import |
 | `../browser/render.ts` | `renderHtmlPage, HtmlFormat, HtmlPageRequest, PinnedBytes` | Import |
 | `../assets.ts` | `readAsset` | Import |
 
@@ -2060,6 +2074,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
+| `../browser/profile.ts` | `setProfileRoot` | Import |
 
 ---
 
@@ -2084,18 +2099,23 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `worker_threads` | `Worker, WorkerOptions` |
-| `path` | `extname` |
+| `fs` | `mkdtempSync, readdirSync, rmdirSync` |
+| `os` | `tmpdir` |
+| `path` | `extname, join` |
 | `url` | `fileURLToPath` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../browser/processes.ts` | `killProcessTrees, processesHoldingFolder` | Import |
+| `../browser/profile.ts` | `removeProfile` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
-- Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
+- Functions: `reapJob`, `workerExecArgv`, `constructWorker`, `runInWorker`
+- Constants: `JOB_PREFIX`
 
 ---
 
@@ -2264,8 +2284,8 @@ graph TD
         N14[input]
         N15[page]
         N16[pinned]
-        N17[profile]
-        N18[...2 more]
+        N17[processes]
+        N18[...3 more]
     end
 
     subgraph Graph
@@ -2410,7 +2430,6 @@ graph TD
     N13 --> N10
     N13 --> N12
     N14 --> N3
-    N17 --> N3
     N1 --> N3
     N1 --> N7
     N1 --> N0
@@ -2474,6 +2493,7 @@ graph TD
     N38 --> N36
     N39 --> N93
     N39 --> N25
+    N39 --> N44
 ```
 
 ---
@@ -2483,17 +2503,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 347 |
+| Total Source Files | 355 |
 | Subsystems | 18 |
-| Total Lines of Code | 44356 |
-| Total Exports | 847 |
-| Total Re-exports | 193 |
+| Total Lines of Code | 44948 |
+| Total Exports | 862 |
+| Total Re-exports | 196 |
 | Total Classes | 8 |
-| Total Interfaces | 169 |
-| Total Functions | 345 |
-| Total Type Guards | 6 |
+| Total Interfaces | 170 |
+| Total Functions | 353 |
+| Total Type Guards | 7 |
 | Total Enums | 0 |
-| Type-only Imports | 122 |
+| Type-only Imports | 123 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

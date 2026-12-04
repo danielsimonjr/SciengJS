@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 347
+  totalFiles: 355
   totalModules: 3
-  totalExports: 847
+  totalExports: 862
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -716,6 +716,7 @@ modules:
         - scriptJson
         - scriptData
         - plotlyPageHtml
+        - SVG_PAGE_POLICY
         - svgPageHtml
         - mermaidPageHtml
     src/browser/pinned.ts:
@@ -738,6 +739,20 @@ modules:
         - ThreeModule
         - THREE_MODULES
         - THREE_MAIN_URL
+    src/browser/processes.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+      internalDependencies: []
+      exports:
+        - ProcessEntry
+        - listProcesses
+        - listCommandLines
+        - holdsFolder
+        - isRunning
+        - processesHoldingFolder
+        - processesHolding
+        - killProcessTrees
     src/browser/profile.ts:
       externalDependencies: []
       nodeDependencies:
@@ -751,6 +766,7 @@ modules:
           typeOnly: false
       exports:
         - PROFILE_PREFIX
+        - setProfileRoot
         - makeProfile
         - removeProfile
     src/browser/proxy.ts:
@@ -791,6 +807,7 @@ modules:
         - file: src/browser/input.ts
           imports:
             - MAX_DEVICE_PIXELS
+            - MAX_SIDE
           typeOnly: false
         - file: src/browser/profile.ts
           imports:
@@ -808,6 +825,7 @@ modules:
         - PinnedBytes
         - HtmlPageRequest
         - HtmlPageResult
+        - REMOVE_PEER_INTERFACES
         - capturePage
         - killTree
         - renderHtmlPage
@@ -1506,6 +1524,7 @@ modules:
           imports:
             - mermaidPageHtml
             - svgPageHtml
+            - SVG_PAGE_POLICY
           typeOnly: false
         - file: src/browser/render.ts
           imports:
@@ -3684,6 +3703,10 @@ modules:
             - WorkerJob
             - WorkerMessage
           typeOnly: true
+        - file: src/browser/profile.ts
+          imports:
+            - setProfileRoot
+          typeOnly: false
       exports: []
     src/worker/protocol.ts:
       externalDependencies: []
@@ -3712,10 +3735,21 @@ modules:
     src/worker/run.ts:
       externalDependencies: []
       nodeDependencies:
+        - node:fs
+        - node:os
         - node:path
         - node:url
         - node:worker_threads
       internalDependencies:
+        - file: src/browser/processes.ts
+          imports:
+            - killProcessTrees
+            - processesHoldingFolder
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - removeProfile
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -3729,6 +3763,8 @@ modules:
       exports:
         - WorkerExit
         - WorkerLimits
+        - JOB_PREFIX
+        - reapJob
         - workerExecArgv
         - constructWorker
         - runInWorker
@@ -3886,6 +3922,19 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
+    test/integration/browser-egress.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:dgram
+        - node:fs
+        - node:net
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+      exports: []
     test/integration/browser-element.test.ts:
       externalDependencies:
         - bun:test
@@ -3910,11 +3959,52 @@ modules:
             - rejectionOf
           typeOnly: false
       exports: []
+    test/integration/browser-lifetime.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - PROFILE_PREFIX
+          typeOnly: false
+        - file: src/browser/processes.ts
+          imports:
+            - isRunning
+            - listProcesses
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - JOB_PREFIX
+            - runInWorker
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/integration/browser-navigation.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+      exports: []
     test/integration/browser-render.test.ts:
       externalDependencies:
         - bun:test
       nodeDependencies:
-        - node:child_process
         - node:fs
         - node:net
         - node:os
@@ -3931,6 +4021,35 @@ modules:
         - file: src/browser/profile.ts
           imports:
             - PROFILE_PREFIX
+          typeOnly: false
+        - file: src/browser/processes.ts
+          imports:
+            - processesHolding
+          typeOnly: false
+      exports: []
+    test/integration/browser-svg-page-policy.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/browser/page.ts
+          imports:
+            - svgPageHtml
+            - SVG_PAGE_POLICY
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - inspectPdf
+            - pathOperatorCount
           typeOnly: false
       exports: []
     test/integration/gallery.test.ts:
@@ -4279,6 +4398,12 @@ modules:
         - node:path
       internalDependencies: []
       exports: []
+    test/node/backends/browser-oom.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - render
     test/node/backends/heap.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -4321,6 +4446,17 @@ modules:
             - noSandboxAmong
             - rendererCount
           typeOnly: false
+      exports: []
+    test/node/browser-lifetime.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:os
+        - node:path
+        - node:test
+        - node:url
+      internalDependencies: []
       exports: []
     test/node/browser-probe.mjs:
       externalDependencies: []
@@ -4624,12 +4760,17 @@ modules:
         - countOpaquePixels
     test/support/process-list.ts:
       externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-      internalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/processes.ts
+          imports:
+            - holdsFolder
+            - listCommandLines
+            - processesHolding
+          typeOnly: false
       exports:
-        - listCommandLines
         - holdsFolder
+        - listCommandLines
         - processesHolding
     test/support/rejections.ts:
       externalDependencies:
@@ -4669,6 +4810,20 @@ modules:
           typeOnly: true
       exports:
         - testSettings
+    test/support/stubs/stub-browser-crash.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/render.ts
+          imports:
+            - renderHtmlPage
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+      exports:
+        - render
     test/support/stubs/stub-dot.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7594,33 +7749,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 347
-  totalSourceFiles: 347
+  totalTypeScriptFiles: 355
+  totalSourceFiles: 355
   totalModules: 3
-  totalLinesOfCode: 44356
-  totalExports: 847
-  entryRoots: 119
-  reachableFiles: 119
+  totalLinesOfCode: 44948
+  totalExports: 862
+  entryRoots: 120
+  reachableFiles: 120
   dormantFiles: 8
   orphanedFiles: 8
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 122
+  totalTypeOnlyImports: 123
   noImporterFileCount: 8
-  unusedExportsCount: 64
+  unusedExportsCount: 67
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 8
-  totalInterfaces: 169
-  totalFunctions: 345
-  totalTypeGuards: 6
+  totalInterfaces: 170
+  totalFunctions: 353
+  totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 96
-  totalReExports: 193
+  totalConstants: 99
+  totalReExports: 196
 reachability:
   roots:
     - src/index.ts
@@ -7643,6 +7798,7 @@ reachability:
     - src/browser/input.ts
     - src/browser/page.ts
     - src/browser/pinned.ts
+    - src/browser/processes.ts
     - src/browser/profile.ts
     - src/browser/proxy.ts
     - src/browser/render.ts
@@ -7742,7 +7898,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 119
+  reachableCount: 120
   dormantCount: 8
   orphaned:
     - src/mesh/occt-import-js.d.ts
