@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 365
+  totalFiles: 370
   totalModules: 3
-  totalExports: 884
+  totalExports: 890
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -2073,6 +2073,7 @@ modules:
           typeOnly: false
         - file: src/mesh/cad-document.ts
           imports:
+            - BooleanNode
             - CadDocument
             - ProfileNode
             - Rgb
@@ -4629,6 +4630,23 @@ modules:
             - staleReferences
           typeOnly: false
       exports: []
+    test/scripts/docs-truth.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/types.ts
+          imports:
+            - OUTPUT_FORMATS
+            - INPUT_TYPES
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+      exports: []
     test/scripts/release-guard.test.mjs:
       externalDependencies:
         - bun:test
@@ -4761,6 +4779,34 @@ modules:
         - makePlantedTree
         - removeTree
         - assertNoBunGlobal
+    test/support/cad-deep.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - CadData
+        - DeepShape
+        - DEEP_SHAPES
+        - CUBE
+        - deep
+        - deepSource
+    test/support/cad-small-stack.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/cad-deep.ts
+          imports:
+            - deep
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - checkCadDocument
+          typeOnly: false
+      exports: []
     test/support/ci-coverage.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -5476,6 +5522,39 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/cad-deep-nesting.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - checkCadDocument
+          typeOnly: false
+        - file: test/support/cad-deep.ts
+          imports:
+            - CUBE
+            - deep
+            - DEEP_SHAPES
+            - deepSource
+            - CadData
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
     test/unit/cad-document.test.ts:
       externalDependencies:
         - bun:test
@@ -5532,10 +5611,15 @@ modules:
         - file: src/mesh/cad-document.ts
           imports:
             - checkCadDocument
+            - SolidNode
           typeOnly: false
         - file: src/mesh/drawing.ts
           imports:
             - writeCadDrawingSvg
+          typeOnly: false
+        - file: src/mesh/wall-clearance.ts
+          imports:
+            - curvedNotchProfiles
           typeOnly: false
         - file: src/mesh/threemf.ts
           imports:
@@ -5599,6 +5683,24 @@ modules:
           imports:
             - rejection
             - rejectionOf
+          typeOnly: false
+      exports: []
+    test/unit/cad-walk-order.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - checkCadDocument
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
           typeOnly: false
       exports: []
     test/unit/config-assets.test.ts:
@@ -7904,11 +8006,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 365
-  totalSourceFiles: 365
+  totalTypeScriptFiles: 370
+  totalSourceFiles: 370
   totalModules: 3
-  totalLinesOfCode: 47140
-  totalExports: 884
+  totalLinesOfCode: 47831
+  totalExports: 890
   entryRoots: 120
   reachableFiles: 121
   dormantFiles: 7
@@ -7926,10 +8028,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 8
   totalInterfaces: 171
-  totalFunctions: 374
+  totalFunctions: 376
   totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 99
+  totalConstants: 101
   totalReExports: 196
 reachability:
   roots:

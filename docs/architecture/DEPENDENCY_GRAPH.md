@@ -1116,13 +1116,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/cad-build.ts` - The name that a node gives to the primitives under it: its own name, else the name above. An empty name is no
+### `src/mesh/cad-build.ts` - Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
-| `./cad-document.ts` | `CadDocument, ProfileNode, Rgb, SolidNode, Vec3` | Import (type-only) |
+| `./cad-document.ts` | `BooleanNode, CadDocument, ProfileNode, Rgb, SolidNode, Vec3` | Import (type-only) |
 | `./cad-document.ts` | `DEFAULT_SEGMENTS, MAX_LENGTH` | Import |
 | `./read.ts` | `CadFace, CadMesh` | Import (type-only) |
 | `./edges.ts` | `VIEWS, viewEdges` | Import |
@@ -2503,14 +2503,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 365 |
+| Total Source Files | 370 |
 | Subsystems | 18 |
-| Total Lines of Code | 47140 |
-| Total Exports | 884 |
+| Total Lines of Code | 47831 |
+| Total Exports | 890 |
 | Total Re-exports | 196 |
 | Total Classes | 8 |
 | Total Interfaces | 171 |
-| Total Functions | 374 |
+| Total Functions | 376 |
 | Total Type Guards | 7 |
 | Total Enums | 0 |
 | Type-only Imports | 123 |
