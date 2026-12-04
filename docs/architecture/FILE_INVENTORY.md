@@ -265,7 +265,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mermaid-state.test.ts` | (root) | tests | test | 220 |
 | `test/unit/mermaid-xml.test.ts` | (root) | tests | test | 191 |
 | `test/unit/mesh-3mf.test.ts` | (root) | tests | test | 138 |
-| `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 489 |
+| `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 499 |
 | `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 377 |
 | `test/unit/mesh-dxf.test.ts` | (root) | tests | test | 332 |
 | `test/unit/mesh-edges.test.ts` | (root) | tests | test | 122 |

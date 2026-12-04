@@ -10,14 +10,14 @@
 |--------|-------|
 | Total Source Files | 119 |
 | Total Test Files | 112 |
-| Source Files with Tests | 84 |
-| Source Files without Tests | 35 |
-| Coverage (raw, direct-import) | **70.6%** |
+| Source Files with Tests | 85 |
+| Source Files without Tests | 34 |
+| Coverage (raw, direct-import) | **71.4%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 35 source files are not directly imported by any test file:
+The following 34 source files are not directly imported by any test file:
 
 ### browser/
 
@@ -49,7 +49,6 @@ The following 35 source files are not directly imported by any test file:
 - `src/mesh/backend-png.ts`
 - `src/mesh/holes.ts`
 - `src/mesh/viewer-script.ts`
-- `src/mesh/wall-clearance.ts`
 
 ### plot/
 
@@ -159,6 +158,7 @@ The following 35 source files are not directly imported by any test file:
 | `mesh/stl.ts` | `mesh-viewer.test.ts` |
 | `mesh/threemf.ts` | `mesh-viewer.test.ts`, `mesh-3mf.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
+| `mesh/wall-clearance.ts` | `mesh-dfm.test.ts` |
 | `src/pairs.ts` | `browser-pdf-pairs.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `tex-wiring.test.ts` |
 | `plot/control.ts` | `plot-control.test.ts` |
 | `plot/plotter.ts` | `plot-control.test.ts`, `plot-corpus.test.ts`, `plot-svg.test.ts` |
@@ -257,7 +257,7 @@ The following 35 source files are not directly imported by any test file:
 | `unit/mermaid-state.test.ts` | 3 files |
 | `unit/mermaid-xml.test.ts` | 9 files |
 | `unit/mesh-3mf.test.ts` | 7 files |
-| `unit/mesh-dfm.test.ts` | 3 files |
+| `unit/mesh-dfm.test.ts` | 4 files |
 | `unit/mesh-drawing.test.ts` | 7 files |
 | `unit/mesh-dxf.test.ts` | 8 files |
 | `unit/mesh-edges.test.ts` | 1 files |

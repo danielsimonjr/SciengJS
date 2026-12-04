@@ -1573,7 +1573,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 489
+      "loc": 499
     },
     {
       "file": "test/unit/mesh-drawing.test.ts",

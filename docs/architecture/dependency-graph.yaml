@@ -5449,6 +5449,14 @@ modules:
           imports:
             - render
           typeOnly: false
+        - file: src/mesh/wall-clearance.ts
+          imports:
+            - intersectsWallIntervals
+          typeOnly: false
+        - file: src/mesh/wall-clearance.ts
+          imports:
+            - WallProjection
+          typeOnly: true
         - file: src/pairs.ts
           imports:
             - findPair
@@ -6470,7 +6478,7 @@ statistics:
   totalTypeScriptFiles: 310
   totalSourceFiles: 310
   totalModules: 3
-  totalLinesOfCode: 37323
+  totalLinesOfCode: 37333
   totalExports: 776
   entryRoots: 112
   reachableFiles: 112
@@ -6479,7 +6487,7 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 100
+  totalTypeOnlyImports: 101
   noImporterFileCount: 8
   unusedExportsCount: 56
   circularDepsTruncated: false

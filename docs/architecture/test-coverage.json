@@ -2,18 +2,18 @@
   "metadata": {
     "totalSourceFiles": 119,
     "totalTestFiles": 112,
-    "testedCount": 84,
-    "untestedCount": 35,
-    "coveragePercent": "70.6",
+    "testedCount": 85,
+    "untestedCount": 34,
+    "coveragePercent": "71.4",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 119,
-      "testedActive": 84,
-      "activeUntested": 35,
+      "testedActive": 85,
+      "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "70.6",
+      "percent": "71.4",
       "breakdown": {
-        "active_untested": 35
+        "active_untested": 34
       }
     }
   },
@@ -31,7 +31,6 @@
     "src/mesh/backend-png.ts",
     "src/mesh/holes.ts",
     "src/mesh/viewer-script.ts",
-    "src/mesh/wall-clearance.ts",
     "src/plot/backend-html.ts",
     "src/plot/backend-png.ts",
     "src/plot/backend-svg.ts",
@@ -112,6 +111,7 @@
     "src/mesh/stl.ts",
     "src/mesh/threemf.ts",
     "src/mesh/viewer.ts",
+    "src/mesh/wall-clearance.ts",
     "src/pairs.ts",
     "src/plot/control.ts",
     "src/plot/plotter.ts",
@@ -441,7 +441,9 @@
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-viewer.test.ts"
     ],
-    "src/mesh/wall-clearance.ts": [],
+    "src/mesh/wall-clearance.ts": [
+      "test/unit/mesh-dfm.test.ts"
+    ],
     "src/pairs.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/mesh-3mf.test.ts",
@@ -880,6 +882,7 @@
     ],
     "test/unit/mesh-dfm.test.ts": [
       "src/mesh/backend-dfm.ts",
+      "src/mesh/wall-clearance.ts",
       "src/pairs.ts",
       "src/worker/protocol.ts"
     ],
@@ -1104,10 +1107,6 @@
     },
     {
       "file": "src/mesh/viewer-script.ts",
-      "category": null
-    },
-    {
-      "file": "src/mesh/wall-clearance.ts",
       "category": null
     },
     {
