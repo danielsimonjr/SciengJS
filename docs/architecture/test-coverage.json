@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 125,
-    "totalTestFiles": 134,
+    "totalTestFiles": 138,
     "testedCount": 92,
     "untestedCount": 33,
     "coveragePercent": "73.6",
@@ -818,6 +818,10 @@
     ],
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
+    "test/scripts/release-guard.test.mjs": [],
+    "test/scripts/release-procedure.test.mjs": [],
+    "test/scripts/release-requirements.test.mjs": [],
+    "test/scripts/temp-leaks.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],

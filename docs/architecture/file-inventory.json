@@ -1,26 +1,33 @@
 {
-  "totalFiles": 345,
+  "totalFiles": 351,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 119,
+    "build-entry": 118,
     "test-only": 0,
-    "orphan": 7,
-    "test": 180,
-    "tool": 39,
+    "orphan": 8,
+    "test": 184,
+    "tool": 41,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 39,
+    "tools": 41,
     "src": 126,
-    "tests": 180
+    "tests": 184
   },
   "byPackage": {
-    "(root)": 226,
+    "(root)": 232,
     "@danielsimonjr/sciengjs": 119
   },
   "files": [
+    {
+      "file": "scripts/check-temp-leaks.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 99
+    },
     {
       "file": "scripts/mermaid-licenses.mjs",
       "package": "(root)",
@@ -34,6 +41,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 107
+    },
+    {
+      "file": "scripts/release-guard.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 673
     },
     {
       "file": "src/assets.ts",
@@ -501,7 +515,7 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "build-entry",
+      "disposition": "orphan",
       "loc": 9
     },
     {
@@ -929,14 +943,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 111
+      "loc": 107
     },
     {
       "file": "test/integration/mermaid-browser.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 85
+      "loc": 74
     },
     {
       "file": "test/integration/mesh-viewer.test.ts",
@@ -957,7 +971,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 70
+      "loc": 61
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -971,7 +985,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 114
+      "loc": 106
     },
     {
       "file": "test/integration/tex-libraries.test.ts",
@@ -1135,6 +1149,34 @@
       "loc": 45
     },
     {
+      "file": "test/scripts/release-guard.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 606
+    },
+    {
+      "file": "test/scripts/release-procedure.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 95
+    },
+    {
+      "file": "test/scripts/release-requirements.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 99
+    },
+    {
+      "file": "test/scripts/temp-leaks.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 86
+    },
+    {
       "file": "test/smoke/smoke.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1146,7 +1188,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 100
+      "loc": 131
     },
     {
       "file": "test/support/bun-scan.ts",
@@ -1300,7 +1342,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 39
+      "loc": 51
     },
     {
       "file": "test/support/xml-wellformed.ts",
@@ -1412,7 +1454,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 66
+      "loc": 70
     },
     {
       "file": "test/unit/browser-proxy.test.ts",
@@ -2000,7 +2042,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 116
+      "loc": 127
     },
     {
       "file": "test/unit/tex-detect-scale.test.ts",

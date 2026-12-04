@@ -3,12 +3,28 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 345,
+    "totalFiles": 351,
     "totalModules": 3,
-    "totalExports": 840
+    "totalExports": 856
   },
   "modules": {
     "tools": {
+      "scripts/check-temp-leaks.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "loadPrefixes",
+          "listEntries",
+          "newEntries"
+        ]
+      },
       "scripts/mermaid-licenses.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -29,6 +45,31 @@
         ],
         "internalDependencies": [],
         "exports": []
+      },
+      "scripts/release-guard.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:path",
+          "node:url",
+          "node:zlib"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "loadRequirements",
+          "entryFilesOf",
+          "checkPackList",
+          "checkBuild",
+          "checkChangelog",
+          "checkVersionNotPublished",
+          "defaultFetchAsset",
+          "checkBundles",
+          "readTarEntries",
+          "checkTarball",
+          "runGuard"
+        ]
       },
       "tools/tex/add-bundle-package.mjs": {
         "externalDependencies": [],
@@ -5730,11 +5771,7 @@
           "bun:test"
         ],
         "nodeDependencies": [
-          "node:fs",
-          "node:module",
-          "node:os",
-          "node:path",
-          "node:url"
+          "node:fs"
         ],
         "internalDependencies": [
           {
@@ -5771,6 +5808,13 @@
               "pinnedMermaid"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -5780,17 +5824,20 @@
           "bun:test"
         ],
         "nodeDependencies": [
-          "node:fs",
-          "node:module",
-          "node:os",
-          "node:path",
-          "node:url"
+          "node:fs"
         ],
         "internalDependencies": [
           {
             "file": "src/index.ts",
             "imports": [
               "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
             ],
             "typeOnly": false
           }
@@ -5917,11 +5964,7 @@
           "bun:test"
         ],
         "nodeDependencies": [
-          "node:fs",
-          "node:module",
-          "node:os",
-          "node:path",
-          "node:url"
+          "node:fs"
         ],
         "internalDependencies": [
           {
@@ -5937,6 +5980,13 @@
               "RenderRequest"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -5991,17 +6041,20 @@
         "nodeDependencies": [
           "node:fs",
           "node:http",
-          "node:module",
-          "node:net",
-          "node:os",
-          "node:path",
-          "node:url"
+          "node:net"
         ],
         "internalDependencies": [
           {
             "file": "src/index.ts",
             "imports": [
               "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
             ],
             "typeOnly": false
           },
@@ -6434,6 +6487,95 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/scripts/release-guard.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:http",
+          "node:os",
+          "node:path",
+          "node:zlib"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/release-guard.mjs",
+            "imports": [
+              "checkBuild",
+              "checkBundles",
+              "checkChangelog",
+              "checkPackList",
+              "checkTarball",
+              "checkVersionNotPublished",
+              "defaultFetchAsset",
+              "entryFilesOf",
+              "loadRequirements",
+              "readTarEntries",
+              "runGuard"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/release-procedure.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/scripts/release-requirements.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/release-guard.mjs",
+            "imports": [
+              "entryFilesOf",
+              "loadRequirements"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/temp-leaks.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/check-temp-leaks.mjs",
+            "imports": [
+              "listEntries",
+              "loadPrefixes",
+              "newEntries"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/smoke/smoke.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -6473,6 +6615,8 @@
           "wasmWithCustomSection",
           "makeScratch",
           "removeScratch",
+          "MermaidAssets",
+          "mermaidAssets",
           "makeAssetsFolder",
           "makeThreeAssetsFolder",
           "wasmImportingMissingFunction",
@@ -11348,15 +11492,15 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 345,
-    "totalSourceFiles": 345,
+    "totalTypeScriptFiles": 351,
+    "totalSourceFiles": 351,
     "totalModules": 3,
-    "totalLinesOfCode": 43925,
-    "totalExports": 840,
+    "totalLinesOfCode": 45609,
+    "totalExports": 856,
     "entryRoots": 118,
-    "reachableFiles": 119,
-    "dormantFiles": 7,
-    "orphanedFiles": 7,
+    "reachableFiles": 118,
+    "dormantFiles": 8,
+    "orphanedFiles": 8,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
@@ -11369,8 +11513,8 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
-    "totalInterfaces": 169,
-    "totalFunctions": 342,
+    "totalInterfaces": 170,
+    "totalFunctions": 357,
     "totalTypeGuards": 6,
     "totalEnums": 0,
     "totalConstants": 93,
@@ -11497,9 +11641,10 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 119,
-    "dormantCount": 7,
+    "reachableCount": 118,
+    "dormantCount": 8,
     "orphaned": [
+      "src/mesh/occt-import-js.d.ts",
       "trials/t1-graph/compare-layout.mjs",
       "trials/t1-graph/make-sources.mjs",
       "trials/t1-graph/measure.mjs",
