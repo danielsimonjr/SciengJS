@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 118 |
-| Total Test Files | 111 |
+| Total Source Files | 119 |
+| Total Test Files | 112 |
 | Source Files with Tests | 84 |
-| Source Files without Tests | 34 |
-| Coverage (raw, direct-import) | **71.2%** |
+| Source Files without Tests | 35 |
+| Coverage (raw, direct-import) | **70.6%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 34 source files are not directly imported by any test file:
+The following 35 source files are not directly imported by any test file:
 
 ### browser/
 
@@ -49,6 +49,7 @@ The following 34 source files are not directly imported by any test file:
 - `src/mesh/backend-png.ts`
 - `src/mesh/holes.ts`
 - `src/mesh/viewer-script.ts`
+- `src/mesh/wall-clearance.ts`
 
 ### plot/
 
@@ -202,6 +203,7 @@ The following 34 source files are not directly imported by any test file:
 | `integration/tex-render.test.ts` | 1 files |
 | `integration/tikz-corpus.test.ts` | 0 files |
 | `integration/tikz-render.test.ts` | 4 files |
+| `integration/viewer-watch.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
 | `tex-tools/etrip-gate.test.mjs` | 0 files |
 | `tex-tools/primitives.test.mjs` | 0 files |

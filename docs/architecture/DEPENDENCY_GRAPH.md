@@ -50,7 +50,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 25 files
+- **mesh**: 26 files
 - **plot**: 8 files
 - **raster**: 2 files
 - **sysml**: 8 files
@@ -1075,13 +1075,15 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
-| `./cad-document.ts` | `CadDocument, ProfileNode, Rgb, SolidNode` | Import (type-only) |
+| `./cad-document.ts` | `CadDocument, ProfileNode, Rgb, SolidNode, Vec3` | Import (type-only) |
 | `./cad-document.ts` | `DEFAULT_SEGMENTS` | Import |
 | `./read.ts` | `CadFace, CadMesh` | Import (type-only) |
 | `./edges.ts` | `VIEWS, viewEdges` | Import |
-| `./edges.ts` | `ViewEdges` | Import (type-only) |
+| `./edges.ts` | `EdgeMesh, ViewEdges` | Import (type-only) |
 | `./holes.ts` | `findHoles` | Import |
 | `./holes.ts` | `Hole` | Import (type-only) |
+| `./wall-clearance.ts` | `possibleWallIntervals, intersectsWallIntervals` | Import |
+| `./wall-clearance.ts` | `WallProjection` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1175,7 +1177,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `EdgeMesh`, `ViewEdges`, `FeatureEdge`
 - Types: `View`
-- Functions: `featureEdges`, `viewEdges`
+- Functions: `triangleNormal`, `featureEdges`, `viewEdges`
 - Constants: `VIEWS`, `FEATURE_ANGLE`, `EDGE_PIECES`
 
 ---
@@ -1328,6 +1330,21 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `ViewerOptions`
 - Functions: `viewerPageHtml`
+
+---
+
+### `src/mesh/wall-clearance.ts` - The possible thin-wall intervals of a solid with three common orthogonal face directions. A lower and upper face
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./cad-document.ts` | `Vec3` | Import (type-only) |
+| `./edges.ts` | `triangleNormal` | Import |
+| `./edges.ts` | `EdgeMesh` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `WallProjection`
+- Functions: `possibleWallIntervals`, `intersectsWallIntervals`
 
 ---
 
@@ -2038,8 +2055,8 @@ The codebase is organized into the following modules:
 | `src/mermaid/browser` | 6 files | 8 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
 | `src/browser/render` | 6 files | 7 files |
+| `src/mesh/cad-build` | 6 files | 7 files |
 | `src/graph/backend-png` | 7 files | 5 files |
-| `src/mesh/cad-build` | 5 files | 7 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/tex/index` | 11 files | 0 files |
 | `src/browser/input` | 1 file | 9 files |
@@ -2059,6 +2076,7 @@ The codebase is organized into the following modules:
 | `src/mermaid/index` | 6 files | 0 files |
 | `src/mesh/backend-pdf` | 6 files | 0 files |
 | `src/mesh/backend-png` | 6 files | 0 files |
+| `src/mesh/cad-document` | 1 file | 5 files |
 | `src/mesh/threemf` | 3 files | 3 files |
 | `src/plot/plotter` | 3 files | 3 files |
 | `src/sysml/backend-png` | 6 files | 0 files |
@@ -2071,7 +2089,6 @@ The codebase is organized into the following modules:
 | `src/index` | 5 files | 0 files |
 | `src/mermaid/backend-pdf` | 5 files | 0 files |
 | `src/mermaid/backend-svg` | 5 files | 0 files |
-| `src/mermaid/class` | 3 files | 2 files |
 
 ---
 
@@ -2168,7 +2185,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...15 more]
+        N60[...16 more]
     end
 
     subgraph Plot
@@ -2321,17 +2338,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 307 |
+| Total Source Files | 310 |
 | Subsystems | 17 |
-| Total Lines of Code | 36812 |
-| Total Exports | 771 |
+| Total Lines of Code | 37323 |
+| Total Exports | 776 |
 | Total Re-exports | 185 |
 | Total Classes | 7 |
-| Total Interfaces | 158 |
-| Total Functions | 306 |
+| Total Interfaces | 159 |
+| Total Functions | 310 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 97 |
+| Type-only Imports | 100 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

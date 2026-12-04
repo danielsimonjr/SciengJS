@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 118,
-    "totalTestFiles": 111,
+    "totalSourceFiles": 119,
+    "totalTestFiles": 112,
     "testedCount": 84,
-    "untestedCount": 34,
-    "coveragePercent": "71.2",
+    "untestedCount": 35,
+    "coveragePercent": "70.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 118,
+      "activeFiles": 119,
       "testedActive": 84,
-      "activeUntested": 34,
+      "activeUntested": 35,
       "excludedTotal": 0,
-      "percent": "71.2",
+      "percent": "70.6",
       "breakdown": {
-        "active_untested": 34
+        "active_untested": 35
       }
     }
   },
@@ -31,6 +31,7 @@
     "src/mesh/backend-png.ts",
     "src/mesh/holes.ts",
     "src/mesh/viewer-script.ts",
+    "src/mesh/wall-clearance.ts",
     "src/plot/backend-html.ts",
     "src/plot/backend-png.ts",
     "src/plot/backend-svg.ts",
@@ -440,6 +441,7 @@
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-viewer.test.ts"
     ],
+    "src/mesh/wall-clearance.ts": [],
     "src/pairs.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/mesh-3mf.test.ts",
@@ -661,6 +663,7 @@
       "src/config.ts",
       "src/types.ts"
     ],
+    "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
@@ -1101,6 +1104,10 @@
     },
     {
       "file": "src/mesh/viewer-script.ts",
+      "category": null
+    },
+    {
+      "file": "src/mesh/wall-clearance.ts",
       "category": null
     },
     {
