@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] plot to pdf through the browser stage. The design table lists the pair, and the registry has no backend for it. The backend draws the SVG of the plotter in the browser stage, as the sysml, math and tikz backends do. The page size is the figure size. A figure side over 16384 CSS pixels rejects with E_LIMIT before the browser starts. Tests cover the routing, the limits, the missing stage, the page size and the vector content.
 - [x] Check turned notches in straight cylinders. The wall check tests the profiles only when a section shows a thin region. The check uses at most 33 profiles. Tests cover several rotations, thin floors and thin ribs. The check bounds the number of cuts and adds no dependency. Three new gap tests catch three legacy mutations by assertion.
 
 - [x] Reload the CAD viewer after a save. Speed uses a 250 ms file check and a 500 ms page check. Stability uses one render at a time. The page keeps the last successful render after an error. Five tests and a Chrome draw check cover the tool. The server uses only the loopback address and checks the host and port. The tool reuses the engine HTML render and adds no dependency.
