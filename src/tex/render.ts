@@ -2,6 +2,7 @@ import { isRenderError, RenderError } from "../errors.ts";
 import { dviToSvg, type DviSvg } from "./dvi.ts";
 import { runProgram, type EngineSymbols } from "./run.ts";
 import { createSpecials, SPECIAL_UNIT_PER_PT } from "./specials.ts";
+import { checkTexSvg } from "./svg-guard.ts";
 import type { TexTree } from "./vfs.ts";
 import type { WasmModule } from "./wasm.ts";
 
@@ -122,6 +123,8 @@ export async function renderTex(o: RenderTexOptions): Promise<RenderTexResult> {
     if (isRenderError(e)) throw e;
     throw new RenderError("E_INTERNAL", `the DVI conversion failed: ${e instanceof Error ? e.message : String(e)}`);
   }
+  // The specials write text into the SVG. Only the drawing markup of the allow-list may leave the stage.
+  checkTexSvg(converted.svg);
   const svgMs = performance.now() - t1;
   return { ...converted, log, terminal: r.terminal, refused: r.refused, dvi, ignoredSpecials: specials.ignored(), texMs, svgMs };
 }
