@@ -1,0 +1,332 @@
+{
+  "mutants": [
+    {
+      "id": "sg-1",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (depth === 0 && element === \"svg\" && raw === SVG_NS) return;",
+      "replacement": "if (element === \"svg\" && raw === SVG_NS) return;",
+      "equivalent": null
+    },
+    {
+      "id": "sg-2",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (name === \"xmlns:xlink\" && raw === XLINK_NS) return;",
+      "replacement": "if (name === \"xmlns:xlink\") return;",
+      "equivalent": null
+    },
+    {
+      "id": "sg-3",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (/\\\\|\\/\\*/.test(value)) throw",
+      "replacement": "if (/\\/\\*/.test(value)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-4",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (!/^#[^\\s#]*$/.test(value))",
+      "replacement": "if (!/#[^\\s#]*$/.test(value))",
+      "equivalent": null
+    },
+    {
+      "id": "sg-5",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (name === \"style\") return checkStyle(value);",
+      "replacement": "if (name === \"style\") return;",
+      "equivalent": null
+    },
+    {
+      "id": "sg-6",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (name === \"attributeName\" && !ANIMATABLE.has(value))",
+      "replacement": "if (name === \"attributeName\" && false)",
+      "equivalent": null
+    },
+    {
+      "id": "sg-7",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (!localUrls(value)) throw fail(\"E_UNSUPPORTED\", `the attribute ${name}",
+      "replacement": "if (false) throw fail(\"E_UNSUPPORTED\", `the attribute ${name}",
+      "equivalent": null
+    },
+    {
+      "id": "sg-8",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (value[m.index + m[0].length] !== \"#\") return false;",
+      "replacement": "if (value[m.index + m[0].length] === \"/\") return false;",
+      "equivalent": null
+    },
+    {
+      "id": "sg-10",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (colon < 0 || !STYLE_PROPERTIES.has(prop))",
+      "replacement": "if (colon < 0)",
+      "equivalent": null
+    },
+    {
+      "id": "sg-11",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (!isSpace(c)) throw fail(\"E_INPUT\", `text",
+      "replacement": "if (false) throw fail(\"E_INPUT\", `text",
+      "equivalent": null
+    },
+    {
+      "id": "sg-12",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (next === \"!\" || next === \"?\")",
+      "replacement": "if (next === \"?\")",
+      "equivalent": null
+    },
+    {
+      "id": "sg-13",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (rootDone) throw fail(\"E_INPUT\", \"an element after",
+      "replacement": "if (false) throw fail(\"E_INPUT\", \"an element after",
+      "equivalent": null
+    },
+    {
+      "id": "sg-14",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (open !== m[0]) throw",
+      "replacement": "if (open === undefined) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-15",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (!ALLOWED_ELEMENTS.has(element)) throw",
+      "replacement": "if (element === \"script\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-16",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (stack.length === 0 && element !== \"svg\") throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-17",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (j === before) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-18",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (raw.includes(\"<\")) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-19",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (seen.has(a[0])) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-20",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (stack.length > 0) throw fail",
+      "replacement": "if (false) throw fail",
+      "equivalent": null
+    },
+    {
+      "id": "sg-21",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (!rootDone) throw fail",
+      "replacement": "if (false) throw fail",
+      "equivalent": null
+    },
+    {
+      "id": "sg-22",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (Object.hasOwn(ENTITIES, body)) return ENTITIES[body]!;",
+      "replacement": "if (Object.hasOwn(ENTITIES, body)) return \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "sg-23",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (!Number.isInteger(code) || code > 0x10ffff) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sg-24",
+      "file": "src/tex/svg-guard.ts",
+      "test": "test/unit/tex-svg-guard.test.ts",
+      "original": "if (stack.length === 0) rootDone = true;\n      i = j + 1;",
+      "replacement": "i = j + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-1",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (from >= low) {",
+      "replacement": "if (from > low) {",
+      "equivalent": "with from equal to low the second branch scans nothing and returns the kept answer, as the first branch does"
+    },
+    {
+      "id": "dt-2",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (found < 0 || found >= from) return found;",
+      "replacement": "if (found < 0 || found > from) return found;",
+      "equivalent": "with found equal to from, indexOf from that position returns the same position"
+    },
+    {
+      "id": "dt-3",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (k < low && k < text.length) found = k;",
+      "replacement": "if (k < text.length) found = k;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-4",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (options && text[at] === \"[\") {",
+      "replacement": "if (text[at] === \"[\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-5",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (k > 0) at = skip(at);",
+      "replacement": "at = skip(at);",
+      "equivalent": "the position before the first argument is already past the blanks (after the head or after the option list)"
+    },
+    {
+      "id": "dt-6",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "head.lastIndex = m.index + 1;\n      continue;",
+      "replacement": "head.lastIndex = at;\n      continue;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-7",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (index < at) {",
+      "replacement": "if (index < 0) {",
+      "equivalent": "detectBundles sorts the findings, so the positions never go back and the reset never runs"
+    },
+    {
+      "id": "dt-8",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "const end = noEnd.has(name) ? -1 :",
+      "replacement": "const end = noEnd.size > 0 ? -1 :",
+      "equivalent": null
+    },
+    {
+      "id": "dt-9",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (end < 0) noEnd.add(name);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dt-10",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "      if (found < 0 || found >= from) return found;\n      low = from;",
+      "replacement": "      low = from;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-1",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-download.test.ts",
+      "original": "if (got + value.length > entry.bytes) {",
+      "replacement": "if (got + value.length > entry.bytes * 64) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-2",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-download.test.ts",
+      "original": "if (length > entry.bytes) {",
+      "replacement": "if (length > entry.bytes * 1e9) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-3",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-download.test.ts",
+      "original": "if (running !== undefined) return running;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-4",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-download.test.ts",
+      "original": ".finally(() => inFlight.delete(key));",
+      "replacement": ";",
+      "equivalent": null
+    },
+    {
+      "id": "bd-5",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundles.test.ts",
+      "original": "if (bytes.length !== entry.bytes || sha256(bytes) !== entry.sha256) {\n    throw",
+      "replacement": "if (bytes.length !== entry.bytes) {\n    throw",
+      "equivalent": null
+    },
+    {
+      "id": "bd-6",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-download.test.ts",
+      "original": "if (size > entry.bytes) throw tooBig(size);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "co-1",
+      "file": "src/core.ts",
+      "test": "test/unit/tex-core-preload.test.ts",
+      "original": "{ timeoutMs: remainingMs, maxMemoryMb",
+      "replacement": "{ timeoutMs: cfg.timeoutMs, maxMemoryMb",
+      "equivalent": null
+    },
+    {
+      "id": "st-1",
+      "file": "src/tex/stage.ts",
+      "test": "test/unit/tex-core-preload.test.ts",
+      "original": "  if (settings.texCoreError !== undefined) throw new RenderError(settings.texCoreError.code, settings.texCoreError.message);\n",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

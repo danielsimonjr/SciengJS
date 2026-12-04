@@ -38,6 +38,28 @@ describe("the preload of a registry entry", () => {
   });
 });
 
+describe("the time and the error of a preload", () => {
+  test("the time of the preload counts against timeoutMs", async () => {
+    const registry: Registry = {
+      "dot:svg": { backend: "test/fixed", moduleUrl: STUB, preload: () => new Promise((resolve) => setTimeout(() => resolve(undefined), 1500)) },
+    };
+    const t0 = performance.now();
+    const err = await renderWithRegistry({ type: "dot", format: "svg", source: "loop" }, { timeoutMs: 2500 }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((err as RenderError).code).toBe("E_TIMEOUT");
+    expect(performance.now() - t0).toBeLessThan(3800);
+  }, 20000);
+
+  test("the worker reports the error of a failed core preload and does not load the bundle again", async () => {
+    const registry: Registry = {
+      "tikz:svg": { ...DEFAULT_REGISTRY["tikz:svg"]!, preload: async () => { throw new RenderError("E_INTEGRITY", "marker: the parent load failed"); } },
+    };
+    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const err = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((err as RenderError).code).toBe("E_INTEGRITY");
+    expect((err as RenderError).message).toContain("marker");
+  });
+});
+
 describe("the tikz preload", () => {
   test("the preload does not read the source: a large source of unclosed lines costs it no time", async () => {
     const preload = DEFAULT_REGISTRY["tikz:svg"]!.preload!;

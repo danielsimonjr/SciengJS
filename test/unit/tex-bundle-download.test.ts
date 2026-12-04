@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, readdirSync, rmSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { createServer as createNetServer, type AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, test } from "bun:test";
+import { render } from "../../src/index.ts";
 import { loadBundleBytes, type BundleEntry, type BundleSettings } from "../../src/tex/bundles.ts";
 import { rejectionOf } from "../support/rejections.ts";
 
@@ -93,8 +95,20 @@ describe("the download of a bundle", () => {
     await withServer(flood(64 << 20, 64 << 20, sent), async (base, cacheDir, _h, files) => {
       const err = await rejectionOf(loadBundleBytes(entry, settings(base, cacheDir)));
       expect(err.code).toBe("E_INTEGRITY");
+      // The declared length rejects before the body: the message gives that length.
+      expect(err.message).toContain(`is ${64 << 20} bytes`);
       expect(files()).toEqual([]);
     });
+  });
+
+  test("a file: URL of a file over the pin rejects with its size before a read", async () => {
+    n += 1;
+    const dir = path.join(work, `f${n}`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, entry.file), Buffer.alloc(entry.bytes + 1));
+    const err = await rejectionOf(loadBundleBytes(entry, settings(pathToFileURL(dir).href + "/", path.join(work, `c${n}`))));
+    expect(err.code).toBe("E_INTEGRITY");
+    expect(err.message).toContain(`is ${entry.bytes + 1} bytes`);
   });
 
   test("a missing length with a body over the pin stops at the cap, and no file is written at any time", async () => {
@@ -195,6 +209,20 @@ describe("the download of a bundle", () => {
       },
     );
   });
+
+  test("a render against a server that never answers ends at timeoutMs, not at two times timeoutMs", async () => {
+    await withServer(
+      () => undefined,
+      async (base, cacheDir) => {
+        const t0 = performance.now();
+        const err = await rejectionOf(
+          render({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { cacheDir, texBundleUrl: base, allowNetwork: "tex-bundles", timeoutMs: 3000 }),
+        );
+        expect(err.code).toBe("E_TIMEOUT");
+        expect(performance.now() - t0).toBeLessThan(4500);
+      },
+    );
+  }, 20000);
 
   test("two loads at the same time send one request", async () => {
     await withServer(

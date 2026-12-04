@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, test } from "bun:test";
 import { render } from "../../src/index.ts";
-import { detectBundles, sanitize } from "../../src/tex/detect.ts";
+import { detectBundles, sanitize, seeker } from "../../src/tex/detect.ts";
 import { splitPreamble } from "../../src/tex/preamble.ts";
 
 /**
@@ -55,6 +55,40 @@ describe("the package scan is linear in the size of the source", () => {
     const d = detectBundles(`${"\\usepackage[".repeat(1000)}\n\\usepackage{amsmath}\n\\usetikzlibrary{calc}\\begin{verbatim}`);
     expect(d.packages).toEqual(["amsmath"]);
     expect(d.libraries).toEqual(["calc"]);
+  });
+});
+
+describe("the forward search and the command lines of the scan", () => {
+  test("the search gives the first character at or after each position, in any order of the positions", () => {
+    const text = "ab]cd]ef";
+    const find = seeker(text, "]");
+    expect([find(4), find(0), find(3), find(6), find(2), find(5)]).toEqual([5, 2, 5, -1, 2, 5]);
+    const none = seeker("abc", "]");
+    expect([none(1), none(0), none(2)]).toEqual([-1, -1, -1]);
+  });
+
+  test("a line that fails after a closed option list does not hide a line inside that list", () => {
+    expect(detectBundles("\\usepackage[ \\usepackage{amsmath} ] x").packages).toEqual(["amsmath"]);
+  });
+
+  test("an option list before the arguments of \\PassOptionsToPackage is not read", () => {
+    expect(detectBundles("\\PassOptionsToPackage[x]{svgnames}{xcolor}").colorTables).toEqual([]);
+    expect(detectBundles("\\PassOptionsToPackage {svgnames} {xcolor}").colorTables).toEqual(["svgnames"]);
+  });
+
+  test("an unclosed verbatim environment does not stop the blanking of another environment", () => {
+    const d = detectBundles("\\begin{verbatim}\n\\begin{lstlisting}\\usepackage{xy}\\end{lstlisting}\n\\usepackage{amsmath}");
+    expect(d.packages).toEqual(["amsmath"]);
+  });
+
+  test("the line of each library error counts the line breaks before it", () => {
+    let line = 0;
+    try {
+      detectBundles("\\usetikzlibrary{calc}\n\n\\usetikzlibrary{calc}\n\\usetikzlibrary{notalibrary}");
+    } catch (e) {
+      line = (e as { line?: number }).line ?? -1;
+    }
+    expect(line).toBe(4);
   });
 });
 
