@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 361,
+    "totalFiles": 362,
     "totalModules": 3,
-    "totalExports": 875
+    "totalExports": 880
   },
   "modules": {
     "tools": {
@@ -4824,6 +4824,15 @@
               "RenderError"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/tex/scan-work.ts",
+            "imports": [
+              "count",
+              "countRead",
+              "indexFrom"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -5107,7 +5116,16 @@
       "src/tex/preamble.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tex/scan-work.ts",
+            "imports": [
+              "count",
+              "countRead"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "preambleCommands",
           "PreambleSplit",
@@ -5220,6 +5238,18 @@
           "RunOptions",
           "RunResult",
           "runProgram"
+        ]
+      },
+      "src/tex/scan-work.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "scanWork",
+          "ScanLimitError",
+          "count",
+          "countRead",
+          "indexFrom"
         ]
       },
       "src/tex/specials.ts": {
@@ -11219,6 +11249,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/tex/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/tex/stage.ts",
             "imports": [
               "loadCore"
@@ -11273,6 +11310,17 @@
             "file": "src/tex/preamble.ts",
             "imports": [
               "splitPreamble"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/scan-work.ts",
+            "imports": [
+              "count",
+              "countRead",
+              "indexFrom",
+              "ScanLimitError",
+              "scanWork"
             ],
             "typeOnly": false
           }
@@ -11778,13 +11826,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 361,
-    "totalSourceFiles": 361,
+    "totalTypeScriptFiles": 362,
+    "totalSourceFiles": 362,
     "totalModules": 3,
-    "totalLinesOfCode": 46747,
-    "totalExports": 875,
-    "entryRoots": 119,
-    "reachableFiles": 119,
+    "totalLinesOfCode": 46895,
+    "totalExports": 880,
+    "entryRoots": 120,
+    "reachableFiles": 120,
     "dormantFiles": 8,
     "orphanedFiles": 8,
     "testOnlyFiles": 0,
@@ -11798,12 +11846,12 @@
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
-    "totalClasses": 7,
+    "totalClasses": 8,
     "totalInterfaces": 171,
-    "totalFunctions": 367,
+    "totalFunctions": 370,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 98,
+    "totalConstants": 99,
     "totalReExports": 196
   },
   "reachability": {
@@ -11916,6 +11964,7 @@
       "src/tex/preamble.ts",
       "src/tex/render.ts",
       "src/tex/run.ts",
+      "src/tex/scan-work.ts",
       "src/tex/specials.ts",
       "src/tex/stage.ts",
       "src/tex/tfm.ts",
@@ -11928,7 +11977,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 119,
+    "reachableCount": 120,
     "dormantCount": 8,
     "orphaned": [
       "src/mesh/occt-import-js.d.ts",

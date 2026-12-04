@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 126 |
+| Total Source Files | 127 |
 | Total Test Files | 143 |
-| Source Files with Tests | 93 |
+| Source Files with Tests | 94 |
 | Source Files without Tests | 33 |
-| Coverage (raw, direct-import) | **73.8%** |
+| Coverage (raw, direct-import) | **74.0%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -184,6 +184,7 @@ The following 33 source files are not directly imported by any test file:
 | `tex/host.ts` | `tex-host-names.test.ts`, `tex-limits.test.ts` |
 | `tex/preamble.ts` | `tex-detect-scale.test.ts`, `tex-preamble.test.ts` |
 | `tex/render.ts` | `tex-render.test.ts`, `tex-limits.test.ts` |
+| `tex/scan-work.ts` | `tex-core-preload.test.ts`, `tex-detect-scale.test.ts` |
 | `tex/specials.ts` | `tex-specials.test.ts` |
 | `tex/stage.ts` | `tex-core-preload.test.ts`, `tex-preamble.test.ts`, `tex-wiring.test.ts` |
 | `tex/tfm.ts` | `tex-tfm.test.ts` |
@@ -324,8 +325,8 @@ The following 33 source files are not directly imported by any test file:
 | `unit/teardown.test.ts` | 0 files |
 | `unit/tex-bundle-download.test.ts` | 3 files |
 | `unit/tex-bundles.test.ts` | 1 files |
-| `unit/tex-core-preload.test.ts` | 5 files |
-| `unit/tex-detect-scale.test.ts` | 6 files |
+| `unit/tex-core-preload.test.ts` | 6 files |
+| `unit/tex-detect-scale.test.ts` | 7 files |
 | `unit/tex-detect.test.ts` | 1 files |
 | `unit/tex-dvi.test.ts` | 1 files |
 | `unit/tex-host-names.test.ts` | 2 files |

@@ -7,6 +7,7 @@ import { renderWithRegistry } from "../../src/core.ts";
 import { RenderError } from "../../src/errors.ts";
 import { DEFAULT_REGISTRY, type Registry } from "../../src/registry.ts";
 import { findBundle, loadBundleBytes, texCoreFiles, unpackBundle } from "../../src/tex/bundles.ts";
+import { scanWork } from "../../src/tex/scan-work.ts";
 import { loadCore } from "../../src/tex/stage.ts";
 import { ISOLATED_CONFIG_DEPS, TEST_REGISTRY } from "../support/test-registry.ts";
 import { testSettings } from "../support/settings.ts";
@@ -72,12 +73,13 @@ describe("the time and the error of a preload", () => {
 });
 
 describe("the tikz preload", () => {
-  test("the preload does not read the source: a large source of unclosed lines costs it no time", async () => {
+  test("the preload does not read the source: a large source of unclosed lines costs it no read", async () => {
     const preload = DEFAULT_REGISTRY["tikz:svg"]!.preload!;
     const empty = emptyFolder("scieng-preload-");
-    const t0 = performance.now();
+    scanWork.characters = 0;
     await preload(testSettings({ allowNetwork: "none", cacheDir: empty }), "\\usepackage{".repeat(200000)).catch(() => undefined);
-    expect(performance.now() - t0).toBeLessThan(500);
+    // The scan counts each character that it reads. A preload that scans the source would read more than 2 million.
+    expect(scanWork.characters).toBe(0);
   });
 
   test("with no core bundle, a source with a GPL-only package still reports the package, not the bundle", async () => {

@@ -8,14 +8,14 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 361
+**Total files**: 362
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 119 | A `src`-area file that is an entry root. |
+| `build-entry` | 120 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
 | `test` | 193 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
@@ -23,13 +23,13 @@ This report lists each source file that the map census finds, with a disposition
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **361** | |
+| **Total** | **362** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 127 |
+| `src` | 128 |
 | `tests` | 193 |
 | `tools` | 41 |
 
@@ -38,7 +38,7 @@ This report lists each source file that the map census finds, with a disposition
 | Package | Files |
 | --- | --: |
 | `(root)` | 241 |
-| `@danielsimonjr/sciengjs` | 120 |
+| `@danielsimonjr/sciengjs` | 121 |
 
 ## All files
 
@@ -150,13 +150,14 @@ This report lists each source file that the map census finds, with a disposition
 | `src/tex/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/tex/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/tex/bundles.ts` | @danielsimonjr/sciengjs | src | build-entry | 243 |
-| `src/tex/detect.ts` | @danielsimonjr/sciengjs | src | build-entry | 482 |
+| `src/tex/detect.ts` | @danielsimonjr/sciengjs | src | build-entry | 492 |
 | `src/tex/dvi.ts` | @danielsimonjr/sciengjs | src | build-entry | 319 |
 | `src/tex/host.ts` | @danielsimonjr/sciengjs | src | build-entry | 338 |
 | `src/tex/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
-| `src/tex/preamble.ts` | @danielsimonjr/sciengjs | src | build-entry | 223 |
+| `src/tex/preamble.ts` | @danielsimonjr/sciengjs | src | build-entry | 227 |
 | `src/tex/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
 | `src/tex/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 93 |
+| `src/tex/scan-work.ts` | @danielsimonjr/sciengjs | src | build-entry | 32 |
 | `src/tex/specials.ts` | @danielsimonjr/sciengjs | src | build-entry | 166 |
 | `src/tex/stage.ts` | @danielsimonjr/sciengjs | src | build-entry | 140 |
 | `src/tex/tfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 38 |
@@ -342,8 +343,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/teardown.test.ts` | (root) | tests | test | 33 |
 | `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 273 |
 | `test/unit/tex-bundles.test.ts` | (root) | tests | test | 179 |
-| `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 127 |
-| `test/unit/tex-detect-scale.test.ts` | (root) | tests | test | 117 |
+| `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 129 |
+| `test/unit/tex-detect-scale.test.ts` | (root) | tests | test | 217 |
 | `test/unit/tex-detect.test.ts` | (root) | tests | test | 309 |
 | `test/unit/tex-dvi.test.ts` | (root) | tests | test | 229 |
 | `test/unit/tex-host-names.test.ts` | (root) | tests | test | 28 |
