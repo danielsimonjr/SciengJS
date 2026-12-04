@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 330,
+    "totalFiles": 332,
     "totalModules": 3,
-    "totalExports": 818
+    "totalExports": 823
   },
   "modules": {
     "tools": {
@@ -1216,7 +1216,6 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "isRenderError",
               "RenderError"
             ],
             "typeOnly": false
@@ -1444,11 +1443,18 @@
             "typeOnly": false
           },
           {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "sanitizeSvg",
+              "xmlSafe"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/graph/image.ts",
             "imports": [
-              "stripImageAttributes",
-              "dropImageElements",
-              "dropStylesheetInstructions"
+              "stripImageAttributes"
             ],
             "typeOnly": false
           }
@@ -1465,9 +1471,7 @@
         "exports": [
           "ImageRemoval",
           "StripResult",
-          "stripImageAttributes",
-          "dropImageElements",
-          "dropStylesheetInstructions"
+          "stripImageAttributes"
         ]
       },
       "src/graph/index.ts": {
@@ -1497,10 +1501,17 @@
       "src/graph/text.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "xmlSafe"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "sourceText",
-          "xmlSafe",
           "escapeDot",
           "escapeRecord"
         ]
@@ -2143,6 +2154,13 @@
               "renderMermaidSvg"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -2267,8 +2285,9 @@
             "typeOnly": false
           },
           {
-            "file": "src/graph/text.ts",
+            "file": "src/svg/safe.ts",
             "imports": [
+              "FORBIDDEN_CHAR_WARNING",
               "xmlSafe"
             ],
             "typeOnly": false
@@ -2395,6 +2414,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mermaid/class.ts",
             "imports": [
               "classToDot",
@@ -2442,9 +2468,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/graph/text.ts",
+            "file": "src/svg/safe.ts",
             "imports": [
-              "xmlSafe"
+              "escapeXml"
             ],
             "typeOnly": false
           },
@@ -2511,7 +2537,7 @@
           {
             "file": "src/graph/text.ts",
             "imports": [
-              "xmlSafe"
+              "escapeDot"
             ],
             "typeOnly": false
           },
@@ -2997,6 +3023,14 @@
               "WallProjection"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "src/mesh/part-frame.ts",
+            "imports": [
+              "PART_WORLD",
+              "partAxes"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -3429,6 +3463,24 @@
         "nodeDependencies": [],
         "internalDependencies": [],
         "exports": []
+      },
+      "src/mesh/part-frame.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "PartAxes",
+          "PART_WORLD",
+          "partAxes"
+        ]
       },
       "src/mesh/pinned-three.ts": {
         "externalDependencies": [],
@@ -3929,6 +3981,16 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
@@ -4054,6 +4116,13 @@
               "BundleSettings"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "detectBundles"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -4061,6 +4130,28 @@
           "Registry",
           "DEFAULT_REGISTRY",
           "registryKey"
+        ]
+      },
+      "src/svg/safe.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "FORBIDDEN_CHAR_WARNING",
+          "xmlSafe",
+          "holdsForbiddenChar",
+          "escapeXml",
+          "SanitizeResult",
+          "cssSafe",
+          "sanitizeSvg"
         ]
       },
       "src/sysml/backend-pdf.ts": {
@@ -4279,6 +4370,13 @@
               "Token"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "xmlSafe"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -4306,6 +4404,14 @@
             "file": "src/graph/dot.ts",
             "imports": [
               "dotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
             ],
             "typeOnly": false
           },
@@ -4576,7 +4682,6 @@
           "knownPackages",
           "knownLibraries",
           "libraryBundles",
-          "seeker",
           "sanitize",
           "detectBundles"
         ]
@@ -4893,13 +4998,6 @@
             "typeOnly": false
           },
           {
-            "file": "src/tex/svg-guard.ts",
-            "imports": [
-              "checkTexSvg"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/tex/vfs.ts",
             "imports": [
               "TexTree"
@@ -5046,24 +5144,6 @@
           "renderTikzSvg"
         ]
       },
-      "src/tex/svg-guard.ts": {
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": [
-          "ALLOWED_ELEMENTS",
-          "ALLOWED_ATTRIBUTES",
-          "checkTexSvg"
-        ]
-      },
       "src/tex/tfm.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -5175,13 +5255,6 @@
             "file": "src/config.ts",
             "imports": [
               "NetworkPolicy"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderErrorCode"
             ],
             "typeOnly": true
           },
@@ -5811,6 +5884,46 @@
         ],
         "exports": []
       },
+      "test/integration/svg-output-safety-browser.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:http",
+          "node:module",
+          "node:net",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/pdf-inspect.ts",
+            "imports": [
+              "inspectPdf",
+              "pathOperatorCount"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-invariant.ts",
+            "imports": [
+              "invariantFaults",
+              "PAYLOADS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/integration/tex-libraries.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -5880,47 +5993,6 @@
             "file": "test/support/rejections.ts",
             "imports": [
               "rejectionOf"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
-      "test/integration/tex-special-markup.test.ts": {
-        "externalDependencies": [
-          "bun:test"
-        ],
-        "nodeDependencies": [
-          "node:http",
-          "node:net"
-        ],
-        "internalDependencies": [
-          {
-            "file": "src/index.ts",
-            "imports": [
-              "render"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/tex/svg-guard.ts",
-            "imports": [
-              "checkTexSvg"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/rejections.ts",
-            "imports": [
-              "rejectionOf"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/tikz-corpus.ts",
-            "imports": [
-              "BUNDLE_DIR_VAR",
-              "texConfig"
             ],
             "typeOnly": false
           }
@@ -6539,6 +6611,15 @@
           "normalizeSvg",
           "SvgComparison",
           "compareSvg"
+        ]
+      },
+      "test/support/svg-invariant.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "invariantFaults",
+          "PAYLOADS"
         ]
       },
       "test/support/sysml-corpus.ts": {
@@ -7502,8 +7583,6 @@
           {
             "file": "src/graph/image.ts",
             "imports": [
-              "dropImageElements",
-              "dropStylesheetInstructions",
               "stripImageAttributes"
             ],
             "typeOnly": false
@@ -8400,7 +8479,7 @@
             "typeOnly": false
           },
           {
-            "file": "src/graph/text.ts",
+            "file": "src/svg/safe.ts",
             "imports": [
               "xmlSafe"
             ],
@@ -8530,6 +8609,43 @@
             "file": "src/mesh/backend-glb.ts",
             "imports": [
               "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-dfm-orientation.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/part-frame.ts",
+            "imports": [
+              "partAxes"
             ],
             "typeOnly": false
           }
@@ -9627,6 +9743,84 @@
         ],
         "exports": []
       },
+      "test/unit/svg-output-safety.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/raster/index.ts",
+            "imports": [
+              "svgToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-invariant.ts",
+            "imports": [
+              "invariantFaults",
+              "PAYLOADS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/svg-sanitize.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "cssSafe",
+              "escapeXml",
+              "FORBIDDEN_CHAR_WARNING",
+              "sanitizeSvg",
+              "xmlSafe"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/sysml-backends.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9782,46 +9976,6 @@
         ],
         "exports": []
       },
-      "test/unit/tex-bundle-download.test.ts": {
-        "externalDependencies": [
-          "bun:test"
-        ],
-        "nodeDependencies": [
-          "node:crypto",
-          "node:fs",
-          "node:http",
-          "node:net",
-          "node:os",
-          "node:path",
-          "node:url"
-        ],
-        "internalDependencies": [
-          {
-            "file": "src/index.ts",
-            "imports": [
-              "render"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/tex/bundles.ts",
-            "imports": [
-              "loadBundleBytes",
-              "BundleEntry",
-              "BundleSettings"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/rejections.ts",
-            "imports": [
-              "rejectionOf"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
       "test/unit/tex-bundles.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9919,42 +10073,6 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
-      "test/unit/tex-detect-scale.test.ts": {
-        "externalDependencies": [
-          "bun:test"
-        ],
-        "nodeDependencies": [
-          "node:fs",
-          "node:os",
-          "node:path"
-        ],
-        "internalDependencies": [
-          {
-            "file": "src/index.ts",
-            "imports": [
-              "render"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/tex/detect.ts",
-            "imports": [
-              "detectBundles",
-              "sanitize",
-              "seeker"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/tex/preamble.ts",
-            "imports": [
-              "splitPreamble"
             ],
             "typeOnly": false
           }
@@ -10169,32 +10287,6 @@
             "imports": [
               "createSpecials",
               "SPECIAL_UNIT_PER_PT"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
-      "test/unit/tex-svg-guard.test.ts": {
-        "externalDependencies": [
-          "bun:test",
-          "parse5"
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "src/tex/svg-guard.ts",
-            "imports": [
-              "ALLOWED_ATTRIBUTES",
-              "ALLOWED_ELEMENTS",
-              "checkTexSvg"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/rejections.ts",
-            "imports": [
-              "rejection"
             ],
             "typeOnly": false
           }
@@ -10456,32 +10548,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 330,
-    "totalSourceFiles": 330,
+    "totalTypeScriptFiles": 332,
+    "totalSourceFiles": 332,
     "totalModules": 3,
-    "totalLinesOfCode": 40914,
-    "totalExports": 818,
-    "entryRoots": 116,
+    "totalLinesOfCode": 41266,
+    "totalExports": 823,
+    "entryRoots": 117,
     "reachableFiles": 117,
-    "dormantFiles": 7,
-    "orphanedFiles": 7,
+    "dormantFiles": 8,
+    "orphanedFiles": 8,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 109,
+    "totalTypeOnlyImports": 110,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 60,
+    "unusedExportsCount": 61,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
-    "totalInterfaces": 165,
-    "totalFunctions": 330,
+    "totalInterfaces": 166,
+    "totalFunctions": 332,
     "totalTypeGuards": 6,
     "totalEnums": 0,
-    "totalConstants": 88,
+    "totalConstants": 89,
     "totalReExports": 193
   },
   "reachability": {
@@ -10555,6 +10647,7 @@
       "src/mesh/edges.ts",
       "src/mesh/glb.ts",
       "src/mesh/holes.ts",
+      "src/mesh/part-frame.ts",
       "src/mesh/pinned-three.ts",
       "src/mesh/read.ts",
       "src/mesh/stl.ts",
@@ -10573,6 +10666,7 @@
       "src/plot/ticks.ts",
       "src/raster/warnings.ts",
       "src/registry.ts",
+      "src/svg/safe.ts",
       "src/sysml/backend-pdf.ts",
       "src/sysml/backend-png.ts",
       "src/sysml/backend-svg.ts",
@@ -10592,7 +10686,6 @@
       "src/tex/run.ts",
       "src/tex/specials.ts",
       "src/tex/stage.ts",
-      "src/tex/svg-guard.ts",
       "src/tex/tfm.ts",
       "src/tex/type1.ts",
       "src/tex/vfs.ts",
@@ -10604,8 +10697,9 @@
       "src/worker/run.ts"
     ],
     "reachableCount": 117,
-    "dormantCount": 7,
+    "dormantCount": 8,
     "orphaned": [
+      "src/mesh/occt-import-js.d.ts",
       "trials/t1-graph/compare-layout.mjs",
       "trials/t1-graph/make-sources.mjs",
       "trials/t1-graph/measure.mjs",

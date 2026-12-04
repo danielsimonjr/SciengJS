@@ -285,7 +285,7 @@ describe("cad to md (design for manufacture)", () => {
     {
       label: "two turned blocks carry the gap across adjacent sections",
       minGap: 1.5,
-      sections: 10,
+      sections: 11,
       model: {
         type: "rotate",
         angles: [40, 25, 80],
@@ -305,7 +305,7 @@ describe("cad to md (design for manufacture)", () => {
     {
       label: "an empty adjacent section does not keep a slant cut at a turned notch",
       minGap: 2,
-      sections: 1,
+      sections: 6,
       model: {
         type: "rotate",
         angles: [50, 45, 0],
@@ -321,7 +321,7 @@ describe("cad to md (design for manufacture)", () => {
     {
       label: "a turned slot moves the gap between adjacent sections",
       minGap: 0.8,
-      sections: 2,
+      sections: 48,
       model: {
         type: "rotate",
         angles: [15, 30, 45],
@@ -437,16 +437,16 @@ describe("cad to md (design for manufacture)", () => {
     expect(md).not.toContain("## Thin walls");
   });
 
-  test.each([[0.3, 25], [0.79, 1]] as const)("a turned curved notch with a %j mm floor still fails", async (floor, sections) => {
+  test.each([[0.3, 14], [0.79, 14]] as const)("a turned curved notch with a %j mm floor still fails", async (floor, sections) => {
     const model = { type: "rotate", angles: [10, 40, 32], child: curvedNotch(floor) };
     const md = await text(request(model));
     expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", `${sections} of 96 sections have a thin region`]);
   });
 
   test.each([
-    [0.01, 89],
-    [0.3, 88],
-    [0.79, 37],
+    [0.01, 83],
+    [0.3, 79],
+    [0.79, 31],
   ] as const)("a turned curved wall %j mm thick above a thick floor still fails", async (thickness, sections) => {
     const stock = { type: "cylinder", radius: 10, height: 5 };
     const cut = { type: "translate", offset: [0, 0, 2], child: { type: "cylinder", radius: 10 - thickness, height: 4 } };
@@ -467,13 +467,13 @@ describe("cad to md (design for manufacture)", () => {
       ],
     };
     const md = await text(request({ type: "rotate", angles: [10, 40, 32], child }));
-    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "12 of 96 sections have a thin region"]);
+    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "8 of 96 sections have a thin region"]);
   });
 
   test("a 0.3 mm roof over a side cut in curved stock still fails", async () => {
     const child = curvedNotch(2, 2.7);
     const md = await text(request({ type: "rotate", angles: [10, 40, 32], child }));
-    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "23 of 96 sections have a thin region"]);
+    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "14 of 96 sections have a thin region"]);
   });
 
   test("curved notch profiles use each slab centre and require cuts open through the top", () => {
@@ -482,27 +482,45 @@ describe("cad to md (design for manufacture)", () => {
     expect(curvedNotchProfiles(turn(curvedNotch(2, 2.7)), 0.8)).toBeNull();
   });
 
-  test("a 0.02 mm upright lip left by one cut in curved stock still fails", async () => {
-    const stock = { type: "cylinder", radius: 10, height: 5, segments: 32 };
-    const tool = { type: "translate", offset: [8, -11, 1], child: { type: "cube", size: [1.98, 11, 6] } };
-    const child = { type: "difference", children: [stock, tool] };
-    const md = await text(request({ type: "rotate", angles: [45, 45, 45], child }));
-    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "6 of 96 sections have a thin region"]);
+  /** Curved stock with one upright cut that leaves a lip at the rim. The lip is thinner where the cut is wider. */
+  const lip = (width: number) => ({
+    type: "difference",
+    children: [
+      { type: "cylinder", radius: 10, height: 5, segments: 32 },
+      { type: "translate", offset: [8, -11, 1], child: { type: "cube", size: [width, 11, 6] } },
+    ],
   });
 
-  test("a short 0.1 mm rib between two cuts in curved stock still fails", async () => {
-    const stock = { type: "cylinder", radius: 10, height: 5, segments: 32 };
-    const child = {
-      type: "difference",
-      children: [
-        stock,
-        { type: "translate", offset: [-11, -11, 1], child: { type: "cube", size: [10.95, 1.2, 6] } },
-        { type: "translate", offset: [0.05, -11, 1], child: { type: "cube", size: [11, 1.2, 6] } },
-      ],
-    };
-    const md = await text(request({ type: "rotate", angles: [10, 40, 32], child }));
-    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "3 of 96 sections have a thin region"]);
+  /** Curved stock with two upright cuts that leave a 0.1 mm rib of the given length from the rim. */
+  const rib = (length: number) => ({
+    type: "difference",
+    children: [
+      { type: "cylinder", radius: 10, height: 5, segments: 32 },
+      { type: "translate", offset: [-11, -11, 1], child: { type: "cube", size: [10.95, 1 + length, 6] } },
+      { type: "translate", offset: [0.05, -11, 1], child: { type: "cube", size: [11, 1 + length, 6] } },
+    ],
   });
+
+  /** The wall verdict of a model in each turned position. */
+  const wallVerdicts = async (child: unknown): Promise<string[]> => {
+    const out: string[] = [];
+    for (const angles of [[0, 0, 0], [10, 40, 32], [45, 45, 45], [20, 30, 40]]) {
+      out.push(row(await text(request({ type: "rotate", angles, child })), "Minimum wall")[1]!);
+    }
+    return out;
+  };
+
+  test("a 0.02 mm lip or a 0.1 mm rib shorter than 0.75 x minWall between two sections gives the same verdict in each position", async () => {
+    // Design: "A shorter and narrower region does not count" and "The checks do not find a thin wall ... between two
+    // sections". The unturned part passes, so each turned position passes too.
+    expect(await wallVerdicts(lip(1.98))).toEqual(["pass", "pass", "pass", "pass"]);
+    expect(await wallVerdicts(rib(0.2))).toEqual(["pass", "pass", "pass", "pass"]);
+  }, 60000);
+
+  test("a 0.1 mm lip and a 0.1 mm rib 1.4 mm long in curved stock fail in each position", async () => {
+    expect(await wallVerdicts(lip(1.9))).toEqual(["fail", "fail", "fail", "fail"]);
+    expect(await wallVerdicts(rib(1.4))).toEqual(["fail", "fail", "fail", "fail"]);
+  }, 60000);
 
   test("a projected region meets only intervals that overlap or touch it", () => {
     const axes: WallProjection[] = [{ direction: [1, 0, 0], intervals: [{ min: 2, max: 3 }] }];
@@ -518,14 +536,14 @@ describe("cad to md (design for manufacture)", () => {
     const withFin = (block: unknown) => ({ ...notched, child: { type: "union", children: [block, fin] } });
     const plain = await text(request(withFin(notched.child.children[0])));
     const combined = await text(request(withFin(notched.child)));
-    expect(row(combined, "Minimum wall").slice(1, 3)).toEqual(["fail", "13 of 96 sections have a thin region"]);
+    expect(row(combined, "Minimum wall").slice(1, 3)).toEqual(["fail", "19 of 96 sections have a thin region"]);
     const thinReport = (md: string) => md.split("## Thin walls\n")[1]!.split("\n## ")[0];
     expect(thinReport(combined)).toBe(thinReport(plain));
   });
 
   test.each([
-    [[0.79, 5, 4], [10, 2.5, 5], 3],
-    [[0.7, 2, 2], [10, 4, 5], 1],
+    [[0.79, 5, 4], [10, 2.5, 5], 30],
+    [[0.7, 2, 2], [10, 4, 5], 15],
   ] as const)("a turned fin of size %j near the wall limit still fails", async (size, offset, sections) => {
     const model = {
       type: "rotate",
@@ -556,7 +574,7 @@ describe("cad to md (design for manufacture)", () => {
   test("a cup with 0.5 mm walls turned on one axis still fails the wall check", async () => {
     const md = await text(request({ type: "rotate", angles: [30, 0, 0], child: cup(0.5) }));
     expect(row(md, "Minimum wall")[1]).toBe("fail");
-    expect(row(md, "Minimum wall")[2]).toBe("90 of 96 sections have a thin region");
+    expect(row(md, "Minimum wall")[2]).toBe("88 of 96 sections have a thin region");
   });
 
   test("a pair of blocks and a slot turned on two axes still fail the gap check on the Y sections", async () => {
@@ -587,6 +605,9 @@ describe("cad to md (design for manufacture)", () => {
     expect(md.split("## Thin walls")[1]!).not.toMatch(/^- X = /m);
   });
 
+  // The design keeps this pass: "The corner of a right-angle edge is at most minWall/√2 long. A shorter and narrower
+  // region does not count." The tab is 0.5 mm long (less than 0.75 x 0.8 mm) and 0.1 mm thick (less than a quarter of
+  // 0.8 mm), so the check cannot tell it from the corner of an opening. A longer tab fails: see mesh-dfm-orientation.
   test("a tab 0.1 mm thick and 0.5 mm long on a block passes the wall check", async () => {
     const tab = {
       type: "union",
@@ -640,6 +661,6 @@ describe("cad to md (design for manufacture)", () => {
     const plate = { type: "translate", offset: [0, 0, 20], child: { type: "rotate", angles: [60, 0, 0], child: { type: "cube", size: [20, 10, 0.3] } } };
     const md = await text(request(plate));
     expect(row(md, "Minimum wall")[1]).toBe("fail");
-    expect(row(md, "Minimum wall")[2]).toBe("96 of 96 sections have a thin region");
+    expect(row(md, "Minimum wall")[2]).toBe("64 of 96 sections have a thin region");
   });
 });

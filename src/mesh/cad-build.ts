@@ -8,6 +8,7 @@ import { findHoles } from "./holes.ts";
 import type { Hole } from "./holes.ts";
 import { curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals } from "./wall-clearance.ts";
 import type { WallProjection } from "./wall-clearance.ts";
+import { PART_WORLD, partAxes } from "./part-frame.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
 interface ManifoldModule {
@@ -19,6 +20,8 @@ interface ManifoldModule {
 interface Solid {
   translate(v: number[]): Solid;
   rotate(v: number[]): Solid;
+  /** Applies a 4 x 4 matrix in column-major order. */
+  transform(m: number[]): Solid;
   scale(v: number[] | number): Solid;
   mirror(v: number[]): Solid;
   asOriginal(): Solid;
@@ -424,30 +427,39 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
     if (solid.numTri() === 0) throw new RenderError("E_INPUT", "the model holds no solid");
     const { min, max } = solid.boundingBox();
     const mesh = positionsOf(solid);
+    const part = inPartFrame(build, solid, mesh);
+    const local = part.solid;
+    const size = part.size;
+    const localMesh = positionsOf(local);
+    // A section cuts across each frame axis but its own. A solid thinner than the minimum wall on such an axis is a
+    // thin wall in that section, whatever the size of the section. This keeps the verdict monotonic in the size.
+    const thinAcross = (index: number): boolean => size.some((extent, j) => j !== index && extent < minWall * (1 - 1e-6));
     let frame: WallFrame | null | undefined;
     const thin: ThinSection[] = [];
     const narrow: ThinSection[] = [];
     for (const { axis, index, angles, toModel } of SECTION_AXES) {
-      const turned = index === 2 ? solid : build.keep(solid.rotate([...angles]));
-      const lo = min[index]!;
-      const step = (max[index]! - lo) / WALL_SECTIONS;
+      const turned = index === 2 ? local : build.keep(local.rotate([...angles]));
+      const step = size[index]! / WALL_SECTIONS;
+      const origin = part.origin[index]!;
       for (let i = 0; i < WALL_SECTIONS; i++) {
-        const at = lo + (i + 0.5) * step;
+        const at = (i + 0.5) * step;
         const section = build.keep(turned.slice(at));
-        if (frame?.axes.length !== 0) {
+        if (thinAcross(index)) {
+          thin.push({ axis, at: origin + at, area: section.area() });
+        } else if (frame?.axes.length !== 0) {
           const thinAt = thinPieces(build, section, minWall).pieces;
           let walls = persistentWalls(build, turned, at, thinAt, minWall);
           if (walls.length > 0) {
             if (frame === undefined) {
-              frame = wallFrame(build, solid, mesh, min, max, minWall);
+              frame = wallFrame(build, local, localMesh, [0, 0, 0], size, minWall);
               if (frame === null && curvedNotchWallsAreWide(build, document.model, minWall)) frame = { axes: [], origin: [0, 0, 0] };
             }
             if (frame !== null) walls = wallRegionsInFrame(walls, frame, at, toModel);
-            if (walls.length > 0) thin.push({ axis, at, area: areaOf(walls) });
+            if (walls.length > 0) thin.push({ axis, at: origin + at, area: areaOf(walls) });
           }
         }
         const gapAt = gapPieces(build, section, minGap).pieces;
-        if (gapAt.length > 0 && persists(build, turned, at, gapAt, minGap, gapPieces)) narrow.push({ axis, at, area: areaOf(gapAt) });
+        if (gapAt.length > 0 && persists(build, turned, at, gapAt, minGap, gapPieces)) narrow.push({ axis, at: origin + at, area: areaOf(gapAt) });
       }
     }
     return {
@@ -461,6 +473,27 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
       narrow,
     };
   });
+}
+
+/**
+ * A solid in its part frame: the solid turned to the axes of partAxes and moved so that its bounding box starts at
+ * the origin. The size is the size of the box on the frame axes. The origin is the start of the box in the frame
+ * coordinates before the move, so a position in the section list is a position on a frame axis. In the world frame,
+ * that position is the model coordinate. The turn and the move happen in double precision, before any mesh read.
+ */
+interface PartFrame {
+  solid: Solid;
+  size: number[];
+  origin: number[];
+}
+
+function inPartFrame(build: Build, solid: Solid, mesh: EdgeMesh): PartFrame {
+  const axes = partAxes(mesh);
+  const matrix = [0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((r) => (c < 3 ? axes[r]![c]! : 0)).concat(c < 3 ? 0 : 1));
+  const turned = axes === PART_WORLD ? solid : build.keep(solid.transform(matrix));
+  const { min, max } = turned.boundingBox();
+  const moved = build.keep(turned.translate(min.map((lo) => -lo)));
+  return { solid: moved, size: max.map((hi, i) => hi - min[i]!), origin: [...min] };
 }
 
 /** The possible wall intervals of the mesh and the origin of its coordinates in the model. */
@@ -540,7 +573,7 @@ function wallOpening(build: Build, section: Section, minWall: number): Section {
 function thinPieces(build: Build, section: Section, minWall: number): Found {
   const opened = wallOpening(build, section, minWall);
   const wideIn = (shape: Section): number => build.keep(shape.intersect(opened)).area();
-  return { pieces: countedPieces(build, section, build.keep(section.subtract(opened)), minWall, wideIn), wideIn };
+  return { pieces: countedPieces(build, section, build.keep(section.subtract(opened)), minWall, wideIn, true), wideIn };
 }
 
 /**
@@ -552,7 +585,7 @@ function gapPieces(build: Build, section: Section, minGap: number): Found {
   const half = (minGap / 2) * (1 - 1e-6);
   const closed = build.keep(build.keep(section.offset(half, "Round", 2, segments)).offset(-half, "Round", 2, segments));
   const wideIn = (shape: Section): number => build.keep(shape.subtract(closed)).area();
-  return { pieces: countedPieces(build, section, build.keep(closed.subtract(section)), minGap, wideIn), wideIn };
+  return { pieces: countedPieces(build, section, build.keep(closed.subtract(section)), minGap, wideIn, false), wideIn };
 }
 
 /**
@@ -581,7 +614,7 @@ interface SectionVertex {
  * piece holds a disc of radius min/8. First, the simplify step removes the slivers of zero width with a reversed
  * winding. A shrink grows such a sliver, so the slivers must go before the tests.
  */
-function countedPieces(build: Build, section: Section, removed: Section, min: number, wideIn: (shape: Section) => number): Section[] {
+function countedPieces(build: Build, section: Section, removed: Section, min: number, wideIn: (shape: Section) => number, opening: boolean): Section[] {
   const segments = OFFSET_SEGMENTS;
   const vertices = sectionVertices(build, section, min);
   const cleaned = simplified(build, removed, min);
@@ -592,7 +625,7 @@ function countedPieces(build: Build, section: Section, removed: Section, min: nu
     let wall = false;
     for (const part of openedParts(build, piece, min)) {
       const held = heldVertices(build, part, vertices, min);
-      if (held.length === 1) continue;
+      if (held.length === 1 || (opening && held.filter((v) => v.convex).length === 1)) continue;
       const side = longestSide(part);
       if (held.length >= 2 && held.every((v) => v.convex) && side <= 2 * min && bordersWide(build, part, min, wideIn)) continue;
       wall = true;

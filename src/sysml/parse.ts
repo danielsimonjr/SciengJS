@@ -1,5 +1,6 @@
 import { inputError } from "../errors.ts";
 import { tokenize, type Token } from "./tokens.ts";
+import { xmlSafe } from "../svg/safe.ts";
 
 /** An attribute: its name, its type name, its literal value as written, and its line. */
 export interface Attribute {
@@ -373,7 +374,7 @@ class Parser {
       this.pos += 1;
       const literal = this.next("a literal");
       if (literal.kind === "symbol") throw inputError(literal.line, `expected a literal, found "${literal.value}"`);
-      value = literal.kind === "string" ? JSON.stringify(literal.value) : literal.value;
+      value = literal.kind === "string" ? JSON.stringify(xmlSafe(literal.value)) : literal.value;
     }
     this.symbol(";");
     owner.attributes.push({ name, type, value, line });

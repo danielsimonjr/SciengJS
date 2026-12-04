@@ -1,4 +1,4 @@
-import { xmlSafe } from "../graph/text.ts";
+import { escapeXml } from "../svg/safe.ts";
 import type { BlockEvent, Branch, MessageEvent, SeqEvent, SequenceModel } from "./sequence.ts";
 
 const MARGIN = 20;
@@ -26,16 +26,6 @@ const FONT_SIZE = 14;
 /** Measures the laid-out width of one text run. */
 function textWidth(value: string): number {
   return value.length * CHAR_WIDTH;
-}
-
-/** Makes one text value safe for XML: it replaces each forbidden character, then escapes the markup characters. */
-function escapeXml(value: string): string {
-  return xmlSafe(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
 }
 
 /** Tracks the leftmost and the rightmost x coordinate drawn so far. */

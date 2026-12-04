@@ -1,11 +1,11 @@
 {
-  "totalFiles": 330,
+  "totalFiles": 332,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 117,
     "test-only": 0,
-    "orphan": 7,
-    "test": 167,
+    "orphan": 8,
+    "test": 168,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 124,
-    "tests": 167
+    "src": 125,
+    "tests": 168
   },
   "byPackage": {
-    "(root)": 213,
-    "@danielsimonjr/sciengjs": 117
+    "(root)": 214,
+    "@danielsimonjr/sciengjs": 118
   },
   "files": [
     {
@@ -138,7 +138,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 128
     },
     {
       "file": "src/errors.ts",
@@ -180,7 +180,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 330
+      "loc": 286
     },
     {
       "file": "src/graph/index.ts",
@@ -194,7 +194,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 27
+      "loc": 17
     },
     {
       "file": "src/html/backend-md.ts",
@@ -306,7 +306,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 20
+      "loc": 22
     },
     {
       "file": "src/mermaid/browser.ts",
@@ -341,14 +341,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 30
+      "loc": 31
     },
     {
       "file": "src/mermaid/sequence-layout.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 324
+      "loc": 314
     },
     {
       "file": "src/mermaid/sequence.ts",
@@ -362,7 +362,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 178
+      "loc": 174
     },
     {
       "file": "src/mesh/backend-3mf.ts",
@@ -425,7 +425,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 791
+      "loc": 824
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -446,7 +446,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 90
+      "loc": 109
     },
     {
       "file": "src/mesh/drawing.ts",
@@ -494,8 +494,15 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "build-entry",
+      "disposition": "orphan",
       "loc": 9
+    },
+    {
+      "file": "src/mesh/part-frame.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 144
     },
     {
       "file": "src/mesh/pinned-three.ts",
@@ -600,7 +607,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 573
+      "loc": 568
     },
     {
       "file": "src/plot/reader.ts",
@@ -635,7 +642,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 86
+      "loc": 91
+    },
+    {
+      "file": "src/svg/safe.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 386
     },
     {
       "file": "src/sysml/backend-pdf.ts",
@@ -670,14 +684,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 599
+      "loc": 600
     },
     {
       "file": "src/sysml/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 17
+      "loc": 19
     },
     {
       "file": "src/sysml/tokens.ts",
@@ -719,14 +733,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 243
+      "loc": 204
     },
     {
       "file": "src/tex/detect.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 482
+      "loc": 383
     },
     {
       "file": "src/tex/dvi.ts",
@@ -761,7 +775,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 135
+      "loc": 132
     },
     {
       "file": "src/tex/run.ts",
@@ -782,14 +796,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 140
-    },
-    {
-      "file": "src/tex/svg-guard.ts",
-      "package": "@danielsimonjr/sciengjs",
-      "area": "src",
-      "disposition": "build-entry",
-      "loc": 196
+      "loc": 133
     },
     {
       "file": "src/tex/tfm.ts",
@@ -845,7 +852,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 66
+      "loc": 60
     },
     {
       "file": "src/worker/run.ts",
@@ -953,6 +960,13 @@
       "loc": 139
     },
     {
+      "file": "test/integration/svg-output-safety-browser.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 114
+    },
+    {
       "file": "test/integration/tex-libraries.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -965,13 +979,6 @@
       "area": "tests",
       "disposition": "test",
       "loc": 61
-    },
-    {
-      "file": "test/integration/tex-special-markup.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 93
     },
     {
       "file": "test/integration/tikz-corpus.test.ts",
@@ -1226,6 +1233,13 @@
       "loc": 74
     },
     {
+      "file": "test/support/svg-invariant.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 128
+    },
+    {
       "file": "test/support/sysml-corpus.ts",
       "package": "(root)",
       "area": "tests",
@@ -1454,7 +1468,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 203
+      "loc": 163
     },
     {
       "file": "test/unit/graph-large.test.ts",
@@ -1646,11 +1660,18 @@
       "loc": 138
     },
     {
+      "file": "test/unit/mesh-dfm-orientation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 229
+    },
+    {
       "file": "test/unit/mesh-dfm.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 645
+      "loc": 666
     },
     {
       "file": "test/unit/mesh-drawing.test.ts",
@@ -1842,6 +1863,20 @@
       "loc": 74
     },
     {
+      "file": "test/unit/svg-output-safety.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 201
+    },
+    {
+      "file": "test/unit/svg-sanitize.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 203
+    },
+    {
       "file": "test/unit/sysml-backends.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1877,32 +1912,18 @@
       "loc": 33
     },
     {
-      "file": "test/unit/tex-bundle-download.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 255
-    },
-    {
       "file": "test/unit/tex-bundles.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 179
+      "loc": 177
     },
     {
       "file": "test/unit/tex-core-preload.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 109
-    },
-    {
-      "file": "test/unit/tex-detect-scale.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 117
+      "loc": 76
     },
     {
       "file": "test/unit/tex-detect.test.ts",
@@ -1952,13 +1973,6 @@
       "area": "tests",
       "disposition": "test",
       "loc": 128
-    },
-    {
-      "file": "test/unit/tex-svg-guard.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 164
     },
     {
       "file": "test/unit/tex-tfm.test.ts",

@@ -77,8 +77,6 @@
     "graph": [
       "DotSvgResult",
       "dotToSvg",
-      "dropImageElements",
-      "dropStylesheetInstructions",
       "escapeDot",
       "escapeRecord",
       "readScale",
@@ -86,8 +84,7 @@
       "renderPng",
       "sourceText",
       "stripImageAttributes",
-      "svgDocumentToPng",
-      "xmlSafe"
+      "svgDocumentToPng"
     ],
     "html": [
       "convertHtml",
@@ -170,6 +167,7 @@
       "LinearUnit",
       "MAX_SEGMENTS",
       "MIN_SEGMENTS",
+      "PART_WORLD",
       "SCALES",
       "SHEET",
       "ThinSection",
@@ -204,6 +202,7 @@
       "measureCad",
       "mirror",
       "parseCadDocument",
+      "partAxes",
       "pinnedThree",
       "polygon",
       "polyhedron",
@@ -296,6 +295,14 @@
       "readAsset",
       "registryKey",
       "renderWithRegistry"
+    ],
+    "svg": [
+      "FORBIDDEN_CHAR_WARNING",
+      "cssSafe",
+      "escapeXml",
+      "holdsForbiddenChar",
+      "sanitizeSvg",
+      "xmlSafe"
     ],
     "sysml": [
       "Attribute",
