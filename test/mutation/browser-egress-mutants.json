@@ -1,11 +1,124 @@
 {
   "mutants": [
-    {"id": "eg-1", "file": "src/browser/page.ts", "test": "test/integration/browser-svg-page-policy.test.ts", "original": "<meta http-equiv=\"Content-Security-Policy\" content=\"${SVG_PAGE_POLICY}\">", "replacement": "", "equivalent": null},
-    {"id": "eg-2", "file": "src/browser/page.ts", "test": "test/integration/browser-svg-page-policy.test.ts", "original": "\"default-src 'none'; style-src", "replacement": "\"default-src *; script-src * 'unsafe-inline'; style-src", "equivalent": null},
-    {"id": "eg-3", "file": "src/browser/render.ts", "test": "test/integration/browser-egress.test.ts", "original": "if (type === \"page\" || type === \"iframe\") {", "replacement": "if (type === \"iframe\") {", "equivalent": null},
-    {"id": "eg-4", "file": "src/browser/render.ts", "test": "test/integration/browser-egress.test.ts", "original": "/^(webkit)?RTC[A-Za-z]*$/", "replacement": "/^RTC[A-Za-z]*$/", "equivalent": null},
-    {"id": "eg-5", "file": "src/browser/flags.ts", "test": "test/unit/browser-flags.test.ts", "original": "    \"--webrtc-ip-handling-policy=disable_non_proxied_udp\",\n", "replacement": "", "equivalent": null},
-    {"id": "eg-6", "file": "src/browser/flags.ts", "test": "test/unit/browser-flags.test.ts", "original": "    \"--disable-quic\",\n", "replacement": "", "equivalent": null},
-    {"id": "eg-7", "file": "src/browser/render.ts", "test": "test/integration/browser-svg-page-policy.test.ts", "original": "...(this.policy === undefined ? [] : [{ name: \"Content-Security-Policy\", value: this.policy }]),", "replacement": "", "equivalent": "the meta element of the same page carries the same policy; the header is a second copy, so no output changes"}
+    {
+      "id": "eg-1",
+      "file": "src/browser/page.ts",
+      "test": "test/integration/browser-svg-page-policy.test.ts",
+      "original": "<meta http-equiv=\"Content-Security-Policy\" content=\"${SVG_PAGE_POLICY}\">",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "eg-2",
+      "file": "src/browser/page.ts",
+      "test": "test/integration/browser-svg-page-policy.test.ts",
+      "original": "\"default-src 'none'; style-src",
+      "replacement": "\"default-src *; script-src * 'unsafe-inline'; style-src",
+      "equivalent": null
+    },
+    {
+      "id": "eg-3",
+      "file": "src/browser/render.ts",
+      "test": "test/integration/browser-egress.test.ts",
+      "original": "if (type === \"page\" || type === \"iframe\") {",
+      "replacement": "if (type === \"iframe\") {",
+      "equivalent": null
+    },
+    {
+      "id": "eg-4",
+      "file": "src/browser/render.ts",
+      "test": "test/integration/browser-egress.test.ts",
+      "original": "/^(webkit)?RTC[A-Za-z]*$/",
+      "replacement": "/^RTC[A-Za-z]*$/",
+      "equivalent": null
+    },
+    {
+      "id": "eg-5",
+      "file": "src/browser/flags.ts",
+      "test": "test/unit/browser-flags.test.ts",
+      "original": "    \"--webrtc-ip-handling-policy=disable_non_proxied_udp\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "eg-6",
+      "file": "src/browser/flags.ts",
+      "test": "test/unit/browser-flags.test.ts",
+      "original": "    \"--disable-quic\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "eg-7",
+      "file": "src/browser/render.ts",
+      "test": "test/integration/browser-svg-page-policy.test.ts",
+      "original": "...(this.policy === undefined ? [] : [{ name: \"Content-Security-Policy\", value: this.policy }]),",
+      "replacement": "",
+      "equivalent": "the meta element of the same page carries the same policy; the header is a second copy, so no output changes"
+    },
+    {
+      "id": "eg-8",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/browser-input.test.ts",
+      "original": "if (Math.round(width * scale) < 1 || ",
+      "replacement": "if (",
+      "equivalent": null
+    },
+    {
+      "id": "eg-9",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/browser-input.test.ts",
+      "original": " || Math.round(height * scale) < 1) {\n    throw new RenderError(\"E_INPUT\", `option scale",
+      "replacement": ") {\n    throw new RenderError(\"E_INPUT\", `option scale",
+      "equivalent": null
+    },
+    {
+      "id": "eg-10",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/browser-input.test.ts",
+      "original": "if (Math.round(width * scale) < 1 ||",
+      "replacement": "if (Math.round(width * scale) < 0 ||",
+      "equivalent": null
+    },
+    {
+      "id": "eg-11",
+      "file": "src/browser/render.ts",
+      "test": "test/integration/browser-navigation.test.ts",
+      "original": "    if (event.reason !== \"reload\" && samePage(event.url)) return;\n    awayFrom(",
+      "replacement": "    return;\n    awayFrom(",
+      "equivalent": null
+    },
+    {
+      "id": "eg-12",
+      "file": "src/browser/render.ts",
+      "test": "test/integration/browser-navigation.test.ts",
+      "original": "if (req.fitToDiagram === true) await fitPageToDiagram(cdp, s);",
+      "replacement": "await fitPageToDiagram(cdp, s);",
+      "equivalent": null
+    },
+    {
+      "id": "eg-13",
+      "file": "src/worker/run.ts",
+      "test": "test/integration/browser-lifetime.test.ts",
+      "original": "if (readdirSync(jobDir).length === 0) {",
+      "replacement": "if (true) {",
+      "equivalent": null
+    },
+    {
+      "id": "eg-14",
+      "file": "src/worker/run.ts",
+      "test": "test/integration/browser-lifetime.test.ts",
+      "original": "    for (const entry of held) killProcessTree(entry.pid);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "eg-15",
+      "file": "src/browser/render.ts",
+      "test": "test/integration/browser-navigation.test.ts",
+      "original": "    if (event.reason !== \"reload\" && samePage(event.url)) return;",
+      "replacement": "    if (samePage(event.url)) return;",
+      "equivalent": "no test page reloads itself; the frameNavigated listener also rejects a reload as a new document"
+    }
   ]
 }

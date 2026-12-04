@@ -56,9 +56,27 @@ export function holdsFolder(commandLine: string, folder: string): boolean {
   return new RegExp(`${escapeRegExp(folder)}(?![A-Za-z0-9_-])`).test(commandLine);
 }
 
-/** The running processes that name this folder on their command line, without the listing process itself. */
+/**
+ * True while the process has not exited. A process that has an exit code but is still in the process table (Windows
+ * keeps a killed process there until its last handle closes) counts as exited.
+ */
+export function isRunning(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return (err as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+/**
+ * The running processes that name this folder on their command line, without the listing process itself and without
+ * a process that has already exited.
+ */
 export function processesHoldingFolder(folder: string): ProcessEntry[] {
-  return listProcesses().filter((entry) => holdsFolder(entry.commandLine, folder) && !entry.commandLine.includes("Get-CimInstance"));
+  return listProcesses().filter(
+    (entry) => holdsFolder(entry.commandLine, folder) && !entry.commandLine.includes("Get-CimInstance") && isRunning(entry.pid),
+  );
 }
 
 /** The command lines of the running processes that name this folder. */

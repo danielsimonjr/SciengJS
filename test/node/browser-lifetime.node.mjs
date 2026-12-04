@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { JOB_PREFIX, runInWorker } from "../../dist/worker/run.js";
-import { listCommandLines } from "../../dist/browser/processes.js";
+import { isRunning, listProcesses } from "../../dist/browser/processes.js";
 
 const browser = process.env.SCIENG_BROWSER ?? "";
 const here = dirname(fileURLToPath(import.meta.url));
@@ -30,5 +30,5 @@ test("a worker that ends with E_LIMIT while its browser runs leaves no process a
   assert.equal(code, "E_LIMIT", message);
   const jobRoot = join(tmpdir(), JOB_PREFIX);
   assert.deepEqual(readdirSync(tmpdir()).filter((name) => name.startsWith(JOB_PREFIX) && !before.includes(name)), []);
-  assert.deepEqual(listCommandLines().filter((line) => line.includes(jobRoot)), []);
+  assert.deepEqual(listProcesses().filter((entry) => entry.commandLine.includes(jobRoot) && isRunning(entry.pid)), []);
 });
