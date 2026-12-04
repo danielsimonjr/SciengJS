@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 365,
+    "totalFiles": 369,
     "totalModules": 3,
-    "totalExports": 888
+    "totalExports": 894
   },
   "modules": {
     "tools": {
@@ -3042,6 +3042,7 @@
           {
             "file": "src/mesh/cad-document.ts",
             "imports": [
+              "BooleanNode",
               "CadDocument",
               "ProfileNode",
               "Rgb",
@@ -6915,6 +6916,47 @@
           "assertNoBunGlobal"
         ]
       },
+      "test/support/cad-deep.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "CadData",
+          "DeepShape",
+          "DEEP_SHAPES",
+          "CUBE",
+          "deep",
+          "deepSource"
+        ]
+      },
+      "test/support/cad-small-stack.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/cad-deep.ts",
+            "imports": [
+              "deep"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "buildCad"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/support/cad-units.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -7976,6 +8018,58 @@
         ],
         "exports": []
       },
+      "test/unit/cad-deep-nesting.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "buildCad"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/cad-deep.ts",
+            "imports": [
+              "CUBE",
+              "deep",
+              "DEEP_SHAPES",
+              "deepSource",
+              "CadData"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/cad-document.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -8063,7 +8157,8 @@
           {
             "file": "src/mesh/cad-document.ts",
             "imports": [
-              "checkCadDocument"
+              "checkCadDocument",
+              "SolidNode"
             ],
             "typeOnly": false
           },
@@ -8071,6 +8166,13 @@
             "file": "src/mesh/drawing.ts",
             "imports": [
               "writeCadDrawingSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/wall-clearance.ts",
+            "imports": [
+              "curvedNotchProfiles"
             ],
             "typeOnly": false
           },
@@ -8173,6 +8275,36 @@
             "imports": [
               "rejection",
               "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cad-walk-order.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "buildCad"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "checkCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
             ],
             "typeOnly": false
           }
@@ -11938,11 +12070,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 365,
-    "totalSourceFiles": 365,
+    "totalTypeScriptFiles": 369,
+    "totalSourceFiles": 369,
     "totalModules": 3,
-    "totalLinesOfCode": 47445,
-    "totalExports": 888,
+    "totalLinesOfCode": 47962,
+    "totalExports": 894,
     "entryRoots": 121,
     "reachableFiles": 121,
     "dormantFiles": 8,
@@ -11960,10 +12092,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
     "totalInterfaces": 171,
-    "totalFunctions": 373,
+    "totalFunctions": 375,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 103,
+    "totalConstants": 105,
     "totalReExports": 196
   },
   "reachability": {

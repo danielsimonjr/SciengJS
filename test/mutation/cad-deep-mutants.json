@@ -1,0 +1,100 @@
+{
+  "mutants": [
+    {
+      "id": "cdp-1",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-deep-nesting.test.ts",
+      "original": "if (next < frame.children.length) {",
+      "replacement": "if (next <= frame.children.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-2",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-walk-order.test.ts",
+      "original": "nodeShrink = frame.shrink;",
+      "replacement": "nodeShrink = shrink;",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-3",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-deep-nesting.test.ts",
+      "original": "reach = Math.max(reach, m.reach);",
+      "replacement": "reach = m.reach;",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-4",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-deep-nesting.test.ts",
+      "original": "reach = Math.max(reach, m.reach);",
+      "replacement": "reach = Math.min(reach, m.reach);",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-5",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-numeric-contract.test.ts",
+      "original": "for (let i = finishes.length - 1; i >= 0; i--) result = finishes[i]!(result);",
+      "replacement": "for (let i = 0; i < finishes.length; i++) result = finishes[i]!(result);",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-6",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-deep-nesting.test.ts",
+      "original": "nodePath = `${frame.path}.children[${next}]`;",
+      "replacement": "nodePath = `${frame.path}.children[0]`;",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-7",
+      "file": "src/mesh/cad-document.ts",
+      "test": "test/unit/cad-walk-order.test.ts",
+      "original": "frames.push({ path: nodePath, shrink: nodeShrink, finishes, children, measured: [] });\n      finishes = [];",
+      "replacement": "frames.push({ path: nodePath, shrink: nodeShrink, finishes, children, measured: [] });",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-8",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/cad-deep-nesting.test.ts",
+      "original": "if (frame.parts.length < frame.children.length) {",
+      "replacement": "if (frame.parts.length <= frame.children.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-9",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/cad-walk-order.test.ts",
+      "original": "color = frame.color;\n          name = frame.name;",
+      "replacement": "color = inherited;\n          name = inheritedName;",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-10",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/cad-build.test.ts",
+      "original": "return this.keep(parts[0]!.translate(node.offset));",
+      "replacement": "return this.keep(parts[0]!.translate([0, 0, 0]));",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-11",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/cad-build.test.ts",
+      "original": "stack.push({ node, children: node.children, parts: [], color: ownColor, name: ownName });\n        node = node.children[0]!;",
+      "replacement": "stack.push({ node, children: node.children.slice().reverse(), parts: [], color: ownColor, name: ownName });\n        node = node.children[node.children.length - 1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cdp-12",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/cad-names.test.ts",
+      "original": "stack.push({ node, children: [node.child], parts: [], color: ownColor, name: ownName });",
+      "replacement": "stack.push({ node, children: [node.child], parts: [], color: color, name: name });",
+      "equivalent": "a transform has one child, so the colour and the name that its frame holds are read only before a second child, and there is none"
+    }
+  ]
+}

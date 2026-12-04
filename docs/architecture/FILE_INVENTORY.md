@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 365
+**Total files**: 369
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 121 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 195 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 199 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 41 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **365** | |
+| **Total** | **369** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 129 |
-| `tests` | 195 |
+| `tests` | 199 |
 | `tools` | 41 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 243 |
+| `(root)` | 247 |
 | `@danielsimonjr/sciengjs` | 122 |
 
 ## All files
@@ -104,9 +104,9 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 51 |
 | `src/mesh/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 39 |
 | `src/mesh/backend-stl.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
-| `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 884 |
+| `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 949 |
 | `src/mesh/cad-builder.ts` | @danielsimonjr/sciengjs | src | build-entry | 126 |
-| `src/mesh/cad-document.ts` | @danielsimonjr/sciengjs | src | build-entry | 595 |
+| `src/mesh/cad-document.ts` | @danielsimonjr/sciengjs | src | build-entry | 646 |
 | `src/mesh/dfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
 | `src/mesh/drawing.ts` | @danielsimonjr/sciengjs | src | build-entry | 340 |
 | `src/mesh/dxf.ts` | @danielsimonjr/sciengjs | src | build-entry | 39 |
@@ -221,6 +221,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/smoke/smoke.mjs` | (root) | tests | test | 242 |
 | `test/support/assets-fixture.ts` | (root) | tests | test | 131 |
 | `test/support/bun-scan.ts` | (root) | tests | test | 62 |
+| `test/support/cad-deep.ts` | (root) | tests | test | 84 |
+| `test/support/cad-small-stack.mjs` | (root) | tests | test | 36 |
 | `test/support/cad-units.ts` | (root) | tests | test | 156 |
 | `test/support/edge-parts.ts` | (root) | tests | test | 62 |
 | `test/support/gallery.ts` | (root) | tests | test | 198 |
@@ -264,9 +266,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-proxy.test.ts` | (root) | tests | test | 51 |
 | `test/unit/browser-stage.test.ts` | (root) | tests | test | 64 |
 | `test/unit/cad-build.test.ts` | (root) | tests | test | 252 |
+| `test/unit/cad-deep-nesting.test.ts` | (root) | tests | test | 179 |
 | `test/unit/cad-document.test.ts` | (root) | tests | test | 163 |
-| `test/unit/cad-names.test.ts` | (root) | tests | test | 227 |
+| `test/unit/cad-names.test.ts` | (root) | tests | test | 250 |
 | `test/unit/cad-numeric-contract.test.ts` | (root) | tests | test | 484 |
+| `test/unit/cad-walk-order.test.ts` | (root) | tests | test | 79 |
 | `test/unit/config-assets.test.ts` | (root) | tests | test | 111 |
 | `test/unit/config.test.ts` | (root) | tests | test | 273 |
 | `test/unit/errors.test.ts` | (root) | tests | test | 69 |
