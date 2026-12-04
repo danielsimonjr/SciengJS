@@ -146,7 +146,7 @@ The following 34 source files are not directly imported by any test file:
 | `mesh/backend-stl.ts` | `cad-build.test.ts`, `mesh-3mf.test.ts` |
 | `mesh/cad-build.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-holes.test.ts` |
 | `mesh/cad-builder.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts` |
-| `mesh/cad-document.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-document.test.ts`, `mesh-drawing.test.ts`, `mesh-holes.test.ts` |
+| `mesh/cad-document.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-document.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-holes.test.ts` |
 | `mesh/dfm.ts` | `mesh-viewer.test.ts` |
 | `mesh/drawing.ts` | `mesh-viewer.test.ts`, `mesh-drawing.test.ts`, `mesh-holes.test.ts` |
 | `mesh/dxf.ts` | `mesh-viewer.test.ts`, `mesh-dxf.test.ts` |
@@ -257,7 +257,7 @@ The following 34 source files are not directly imported by any test file:
 | `unit/mermaid-state.test.ts` | 3 files |
 | `unit/mermaid-xml.test.ts` | 9 files |
 | `unit/mesh-3mf.test.ts` | 7 files |
-| `unit/mesh-dfm.test.ts` | 4 files |
+| `unit/mesh-dfm.test.ts` | 5 files |
 | `unit/mesh-drawing.test.ts` | 7 files |
 | `unit/mesh-dxf.test.ts` | 8 files |
 | `unit/mesh-edges.test.ts` | 1 files |

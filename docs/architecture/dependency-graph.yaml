@@ -5453,8 +5453,13 @@ modules:
           imports:
             - render
           typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - SolidNode
+          typeOnly: true
         - file: src/mesh/wall-clearance.ts
           imports:
+            - curvedNotchProfiles
             - intersectsWallIntervals
           typeOnly: false
         - file: src/mesh/wall-clearance.ts
@@ -6482,7 +6487,7 @@ statistics:
   totalTypeScriptFiles: 310
   totalSourceFiles: 310
   totalModules: 3
-  totalLinesOfCode: 37584
+  totalLinesOfCode: 37590
   totalExports: 778
   entryRoots: 112
   reachableFiles: 112
@@ -6491,7 +6496,7 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 101
+  totalTypeOnlyImports: 102
   noImporterFileCount: 8
   unusedExportsCount: 57
   circularDepsTruncated: false

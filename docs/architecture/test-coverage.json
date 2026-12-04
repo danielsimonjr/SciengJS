@@ -392,6 +392,7 @@
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/cad-document.test.ts",
+      "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-holes.test.ts"
     ],
@@ -882,6 +883,7 @@
     ],
     "test/unit/mesh-dfm.test.ts": [
       "src/mesh/backend-dfm.ts",
+      "src/mesh/cad-document.ts",
       "src/mesh/wall-clearance.ts",
       "src/pairs.ts",
       "src/worker/protocol.ts"
