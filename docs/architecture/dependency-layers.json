@@ -5140,6 +5140,14 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "./scan-work.ts",
+            "imports": [
+              "count",
+              "countRead",
+              "indexFrom"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -5506,7 +5514,15 @@
         "description": "The preamble of a bare TikZ source.",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./scan-work.ts",
+            "imports": [
+              "count",
+              "countRead"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "preambleCommands",
@@ -5632,6 +5648,31 @@
         ],
         "functions": [
           "runProgram"
+        ]
+      },
+      "src/tex/scan-work.ts": {
+        "description": "The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "scanWork",
+          "ScanLimitError",
+          "count",
+          "countRead",
+          "indexFrom"
+        ],
+        "classes": [
+          "ScanLimitError"
+        ],
+        "functions": [
+          "count",
+          "countRead",
+          "indexFrom"
+        ],
+        "constants": [
+          "scanWork"
         ]
       },
       "src/tex/specials.ts": {
@@ -6362,6 +6403,7 @@
         "src/tex/preamble.ts",
         "src/tex/render.ts",
         "src/tex/run.ts",
+        "src/tex/scan-work.ts",
         "src/tex/specials.ts",
         "src/tex/stage.ts",
         "src/tex/tfm.ts",

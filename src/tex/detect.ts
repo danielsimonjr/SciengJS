@@ -1,5 +1,6 @@
 import { RenderError } from "../errors.ts";
 import libraryTable from "./libraries.json" with { type: "json" };
+import { count, countRead, indexFrom } from "./scan-work.ts";
 
 /**
  * Package detection of the TeX stage.
@@ -163,11 +164,12 @@ export function seeker(text: string, ch: string): (from: number) => number {
     if (from >= low) {
       if (found < 0 || found >= from) return found;
       low = from;
-      found = text.indexOf(ch, from);
+      found = indexFrom(text, ch, from);
       return found;
     }
     let k = from;
     while (k < low && k < text.length && text[k] !== ch) k += 1;
+    countRead(from, k + 1);
     if (k < low && k < text.length) found = k;
     low = from;
     return found;
@@ -196,11 +198,15 @@ function commandLines(text: string, head: RegExp, options: boolean, argCount: nu
   const skip = (p: number): number => {
     let q = p;
     while (isBlank(text[q])) q += 1;
+    countRead(p, q + 1);
     return q;
   };
   const out: CommandLine[] = [];
   head.lastIndex = 0;
+  let searched = 0;
   for (let m = head.exec(text); m !== null; m = head.exec(text)) {
+    countRead(searched, m.index + m[0].length);
+    searched = Math.max(searched, m.index + m[0].length);
     let at = skip(m.index + m[0].length);
     let list: string | undefined;
     if (options && text[at] === "[") {
@@ -258,6 +264,7 @@ function foreignEncoding(options: string | undefined): string | undefined {
 
 /** Replaces the characters of a range with spaces and keeps the line breaks. */
 function blank(chars: string[], from: number, to: number): void {
+  countRead(from, to);
   for (let k = from; k < to; k += 1) {
     if (chars[k] !== "\n") {
       chars[k] = " ";
@@ -276,10 +283,12 @@ export function sanitize(source: string): string {
   const delimiters = new Map<string, (from: number) => number>();
   const newline = seeker(source, "\n");
   let i = 0;
+  count(source.length);
   while (i < source.length) {
+    count(1);
     const c = source[i];
     if (c === "%") {
-      const end = source.indexOf("\n", i);
+      const end = indexFrom(source, "\n", i);
       const stop = end < 0 ? source.length : end;
       blank(chars, i, stop);
       i = stop;
@@ -291,7 +300,7 @@ export function sanitize(source: string): string {
       if (begin !== null) {
         const bodyStart = i + begin[0].length;
         const name = begin[1] as string;
-        const end = noEnd.has(name) ? -1 : source.indexOf(`\\end{${name}}`, bodyStart);
+        const end = noEnd.has(name) ? -1 : indexFrom(source, `\\end{${name}}`, bodyStart);
         if (end < 0) noEnd.add(name);
         if (end >= 0) {
           blank(chars, bodyStart, end);
@@ -421,6 +430,7 @@ function lineCounter(text: string): (index: number) => number {
       at = 0;
       line = 1;
     }
+    countRead(at, index);
     for (; at < index; at += 1) if (text[at] === "\n") line += 1;
     return line;
   };

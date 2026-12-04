@@ -1,0 +1,68 @@
+{
+  "mutants": [
+    {
+      "id": "sw-1",
+      "file": "src/tex/scan-work.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "scanWork.characters += n;",
+      "replacement": "scanWork.characters = n;",
+      "equivalent": null
+    },
+    {
+      "id": "sw-2",
+      "file": "src/tex/scan-work.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (scanWork.characters > scanWork.limit) throw",
+      "replacement": "if (scanWork.characters >= scanWork.limit) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sw-3",
+      "file": "src/tex/scan-work.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "if (to > from) count(to - from);",
+      "replacement": "count(to - from);",
+      "equivalent": null
+    },
+    {
+      "id": "sw-4",
+      "file": "src/tex/scan-work.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "countRead(from, at < 0 ? text.length : at + needle.length);",
+      "replacement": "countRead(from, at < 0 ? from : at + needle.length);",
+      "equivalent": null
+    },
+    {
+      "id": "sw-5",
+      "file": "src/tex/scan-work.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "countRead(from, at < 0 ? text.length : at + needle.length);",
+      "replacement": "countRead(from, at < 0 ? text.length : at);",
+      "equivalent": null
+    },
+    {
+      "id": "sw-6",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "      found = indexFrom(text, ch, from);\n      return found;",
+      "replacement": "      found = text.indexOf(ch, from);\n      return found;",
+      "equivalent": null
+    },
+    {
+      "id": "sw-7",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "const end = noEnd.has(name) ? -1 : indexFrom(source,",
+      "replacement": "const end = noEnd.has(name) ? -1 : source.indexOf(",
+      "equivalent": null
+    },
+    {
+      "id": "sw-8",
+      "file": "src/tex/detect.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "    countRead(at, index);\n    for (; at < index; at += 1)",
+      "replacement": "    for (; at < index; at += 1)",
+      "equivalent": "the line counter reads each position once, so its count is below the count of the scan and never the largest part of it"
+    }
+  ]
+}

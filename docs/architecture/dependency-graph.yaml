@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 354
+  totalFiles: 355
   totalModules: 3
-  totalExports: 857
+  totalExports: 862
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -3262,6 +3262,12 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/tex/scan-work.ts
+          imports:
+            - count
+            - countRead
+            - indexFrom
+          typeOnly: false
       exports:
         - BundleName
         - Detection
@@ -3475,7 +3481,12 @@ modules:
     src/tex/preamble.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/tex/scan-work.ts
+          imports:
+            - count
+            - countRead
+          typeOnly: false
       exports:
         - preambleCommands
         - PreambleSplit
@@ -3549,6 +3560,16 @@ modules:
         - RunOptions
         - RunResult
         - runProgram
+    src/tex/scan-work.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - scanWork
+        - ScanLimitError
+        - count
+        - countRead
+        - indexFrom
     src/tex/specials.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7368,6 +7389,10 @@ modules:
             - texCoreFiles
             - unpackBundle
           typeOnly: false
+        - file: src/tex/scan-work.ts
+          imports:
+            - scanWork
+          typeOnly: false
         - file: src/tex/stage.ts
           imports:
             - loadCore
@@ -7403,6 +7428,14 @@ modules:
         - file: src/tex/preamble.ts
           imports:
             - splitPreamble
+          typeOnly: false
+        - file: src/tex/scan-work.ts
+          imports:
+            - count
+            - countRead
+            - indexFrom
+            - ScanLimitError
+            - scanWork
           typeOnly: false
       exports: []
     test/unit/tex-detect.test.ts:
@@ -7716,15 +7749,15 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 354
-  totalSourceFiles: 354
+  totalTypeScriptFiles: 355
+  totalSourceFiles: 355
   totalModules: 3
-  totalLinesOfCode: 44800
-  totalExports: 857
-  entryRoots: 119
+  totalLinesOfCode: 44948
+  totalExports: 862
+  entryRoots: 120
   reachableFiles: 120
-  dormantFiles: 7
-  orphanedFiles: 7
+  dormantFiles: 8
+  orphanedFiles: 8
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
@@ -7736,12 +7769,12 @@ statistics:
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
-  totalClasses: 7
+  totalClasses: 8
   totalInterfaces: 170
-  totalFunctions: 350
+  totalFunctions: 353
   totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 98
+  totalConstants: 99
   totalReExports: 196
 reachability:
   roots:
@@ -7853,6 +7886,7 @@ reachability:
     - src/tex/preamble.ts
     - src/tex/render.ts
     - src/tex/run.ts
+    - src/tex/scan-work.ts
     - src/tex/specials.ts
     - src/tex/stage.ts
     - src/tex/tfm.ts
@@ -7865,8 +7899,9 @@ reachability:
     - src/worker/protocol.ts
     - src/worker/run.ts
   reachableCount: 120
-  dormantCount: 7
+  dormantCount: 8
   orphaned:
+    - src/mesh/occt-import-js.d.ts
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
     - trials/t1-graph/measure.mjs

@@ -1,10 +1,10 @@
 {
-  "totalFiles": 354,
+  "totalFiles": 355,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 120,
     "test-only": 0,
-    "orphan": 7,
+    "orphan": 8,
     "test": 188,
     "tool": 39,
     "config": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 127,
+    "src": 128,
     "tests": 188
   },
   "byPackage": {
     "(root)": 234,
-    "@danielsimonjr/sciengjs": 120
+    "@danielsimonjr/sciengjs": 121
   },
   "files": [
     {
@@ -508,7 +508,7 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "build-entry",
+      "disposition": "orphan",
       "loc": 9
     },
     {
@@ -754,7 +754,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 482
+      "loc": 492
     },
     {
       "file": "src/tex/dvi.ts",
@@ -782,7 +782,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 223
+      "loc": 227
     },
     {
       "file": "src/tex/render.ts",
@@ -797,6 +797,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 93
+    },
+    {
+      "file": "src/tex/scan-work.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 32
     },
     {
       "file": "src/tex/specials.ts",
@@ -2063,14 +2070,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 116
+      "loc": 118
     },
     {
       "file": "test/unit/tex-detect-scale.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 217
     },
     {
       "file": "test/unit/tex-detect.test.ts",
