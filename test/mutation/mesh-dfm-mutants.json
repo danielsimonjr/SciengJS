@@ -495,6 +495,70 @@
    "original": "[u, v, at]",
    "replacement": "[v, u, at]",
    "equivalent": null
+  },
+  {
+   "id": "curve-proof-skipped",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "frame === null && curvedNotchWallsAreWide(build, document.model, minWall)",
+   "replacement": "frame === null && false",
+   "equivalent": null
+  },
+  {
+   "id": "curve-profile-some",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "profiles.heights.every((at) => profileLosesOnlyCorners",
+   "replacement": "profiles.heights.some((at) => profileLosesOnlyCorners",
+   "equivalent": null
+  },
+  {
+   "id": "curve-short-remnants-discarded",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "return held.length === 1 && held[0]!.convex;",
+   "replacement": "return (held.length === 1 && held[0]!.convex) || piece.area() < minWall * minWall / 4;",
+   "equivalent": null
+  },
+  {
+   "id": "curve-cutter-stops-before-top",
+   "file": "src/mesh/wall-clearance.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "if (!cut || cut.top < top) return null;",
+   "replacement": "if (!cut) return null;",
+   "equivalent": null
+  },
+  {
+   "id": "curve-axial-floor-ignored",
+   "file": "src/mesh/wall-clearance.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "if (cut.bottom - bottom <= requiredWall) return null;",
+   "replacement": "if (cut.bottom - bottom < 0) return null;",
+   "equivalent": null
+  },
+  {
+   "id": "curve-cut-height-ignored",
+   "file": "src/mesh/wall-clearance.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "levels.add(cut.bottom);",
+   "replacement": "levels.add(bottom);",
+   "equivalent": null
+  },
+  {
+   "id": "curve-unordered-heights",
+   "file": "src/mesh/wall-clearance.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "const sorted = [...levels].sort((a, b) => a - b);",
+   "replacement": "const sorted = [...levels];",
+   "equivalent": null
+  },
+  {
+   "id": "curve-rotation-stays",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm.test.ts",
+   "original": "const stock = build.solid(profiles.model, null);",
+   "replacement": "const stock = build.solid(model, null);",
+   "equivalent": null
   }
  ]
 }
