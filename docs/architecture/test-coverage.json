@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 120,
-    "totalTestFiles": 114,
-    "testedCount": 86,
+    "totalSourceFiles": 121,
+    "totalTestFiles": 118,
+    "testedCount": 87,
     "untestedCount": 34,
-    "coveragePercent": "71.7",
+    "coveragePercent": "71.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 120,
-      "testedActive": 86,
+      "activeFiles": 121,
+      "testedActive": 87,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "71.7",
+      "percent": "71.9",
       "breakdown": {
         "active_untested": 34
       }
@@ -130,6 +130,7 @@
     "src/tex/detect.ts",
     "src/tex/dvi.ts",
     "src/tex/host.ts",
+    "src/tex/preamble.ts",
     "src/tex/render.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
@@ -533,11 +534,16 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/bundles.ts": [
+      "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundles.test.ts",
-      "test/unit/tex-core-preload.test.ts"
+      "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-libraries.test.ts"
     ],
     "src/tex/detect.ts": [
-      "test/unit/tex-detect.test.ts"
+      "test/integration/tex-libraries.test.ts",
+      "test/unit/tex-detect.test.ts",
+      "test/unit/tex-libraries.test.ts",
+      "test/unit/tex-preamble.test.ts"
     ],
     "src/tex/dvi.ts": [
       "test/unit/tex-dvi.test.ts"
@@ -547,6 +553,9 @@
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/index.ts": [],
+    "src/tex/preamble.ts": [
+      "test/unit/tex-preamble.test.ts"
+    ],
     "src/tex/render.ts": [
       "test/integration/tex-render.test.ts",
       "test/unit/tex-limits.test.ts"
@@ -557,6 +566,7 @@
     ],
     "src/tex/stage.ts": [
       "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-preamble.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/tfm.ts": [
@@ -678,6 +688,10 @@
       "src/config.ts",
       "src/types.ts"
     ],
+    "test/integration/tex-libraries.test.ts": [
+      "src/tex/bundles.ts",
+      "src/tex/detect.ts"
+    ],
     "test/integration/tex-render.test.ts": [
       "src/tex/render.ts"
     ],
@@ -691,6 +705,7 @@
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
+    "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
     "test/tex-tools/tangle.test.mjs": [],
     "test/tex-tools/trip-gate.test.mjs": [],
@@ -1052,9 +1067,18 @@
       "src/tex/host.ts",
       "src/tex/vfs.ts"
     ],
+    "test/unit/tex-libraries.test.ts": [
+      "src/tex/bundles.ts",
+      "src/tex/detect.ts"
+    ],
     "test/unit/tex-limits.test.ts": [
       "src/tex/host.ts",
       "src/tex/render.ts"
+    ],
+    "test/unit/tex-preamble.test.ts": [
+      "src/tex/detect.ts",
+      "src/tex/preamble.ts",
+      "src/tex/stage.ts"
     ],
     "test/unit/tex-specials.test.ts": [
       "src/tex/specials.ts"
