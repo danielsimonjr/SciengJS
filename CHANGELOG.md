@@ -16,6 +16,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Fixed
 
+- The `png` render of a CAD, STEP, IGES or BREP model checks the pinned Three.js files before it builds the solid. Before, a missing or changed asset gave its error only after the full build (4.2 s for a model of two spheres with 400 segments, against 0.5 s for a cube). The render now rejects with `E_STAGE_MISSING` or `E_INTEGRITY` at once. A test proves the order with a build function that must not run.
 - A TeX error in a `tikz` source gave a line number that was 2 or more higher than the line in the source. The wrapper added lines. The wrapper adds no line break now, so the line of an error is the line of the source. A `\documentclass` in a comment no longer makes the source a full document.
 - The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
