@@ -6,7 +6,7 @@
 const SVG_ELEMENTS = new Set([
   "svg", "g", "defs", "title", "desc", "a", "path", "polygon", "polyline", "line", "rect", "circle", "ellipse",
   "text", "tspan", "textPath", "marker", "linearGradient", "radialGradient", "stop", "clipPath", "mask", "pattern",
-  "symbol", "use", "image", "style", "foreignObject", "filter", "feDropShadow", "feGaussianBlur", "feOffset",
+  "symbol", "use", "image", "style", "foreignObject", "switch", "filter", "feDropShadow", "feGaussianBlur", "feOffset",
   "feFlood", "feComposite", "feMerge", "feMergeNode", "feBlend", "feColorMatrix", "feMorphology",
 ]);
 const HTML_ELEMENTS = new Set([
@@ -97,3 +97,32 @@ export function invariantFaults(svg: string): string[] {
   if (stack.length > 0) faults.push(`unclosed ${stack.join(",")}`);
   return faults;
 }
+
+/** The payloads of the matrix. Each one tries one way out of a text node, an attribute value, a URL or a style. */
+export const PAYLOADS: readonly string[] = [
+  'x"><script>window.__pwn=1</script><text a="',
+  "x'><script>alert(1)</script>",
+  '"onmouseover="alert(1)" x="',
+  "</text><script>alert(1)</script><text>",
+  "&#x3c;script&#x3e;alert(1)&#x3c;/script&#x3e;",
+  "&lt;script&gt;alert(1)&lt;/script&gt;",
+  "]]><script>alert(1)</script><![CDATA[",
+  "<![CDATA[x]]>",
+  "a --> b -- c <!-- d",
+  "&nbsp;&copy;&unknown;",
+  "a\u0000b\u0001c\u0008d\u000bE\u000cf\u000eg\u001fh",
+  "x\ufffey\uffffz",
+  "x\ud800y\udc00z",
+  "javascript:alert(1)",
+  " JaVaScRiPt:alert(1)",
+  "data:text/html,<script>alert(1)</script>",
+  "url(http://127.0.0.1:9/x.png)",
+  "red;background:url(http://127.0.0.1:9/x.png)",
+  "@import 'http://127.0.0.1:9/x.css';",
+  "expression(alert(1))",
+  '<image href="http://127.0.0.1:9/x.png"/>',
+  '<image xlink:href="file:///etc/passwd"/>',
+  '<use href="http://127.0.0.1:9/x.svg#a"/>',
+  "<foreignObject><iframe src='http://127.0.0.1:9/'></iframe><form action='http://127.0.0.1:9/'></form></foreignObject>",
+  "x".repeat(20000) + '"<script>',
+];

@@ -3,7 +3,7 @@ import { render } from "../../src/index.ts";
 import { RenderError } from "../../src/errors.ts";
 import { svgToPng } from "../../src/raster/index.ts";
 import { makeAssetsFolder, makeScratch, realFiles, removeScratch } from "../support/assets-fixture.ts";
-import { invariantFaults } from "../support/svg-invariant.ts";
+import { invariantFaults, PAYLOADS } from "../support/svg-invariant.ts";
 
 // The output safety invariant: every stage that writes SVG from untrusted text gives well-formed XML 1.0 with only
 // allow-listed elements and attributes, no script, no event handler, no remote or file reference, no script URL and
@@ -15,32 +15,6 @@ afterAll(() => removeScratch(scratch));
 
 const dec = new TextDecoder();
 
-/** The payloads of the matrix. Each one tries one way out of a text node, an attribute value, a URL or a style. */
-const PAYLOADS: readonly string[] = [
-  'x"><script>window.__pwn=1</script><text a="',
-  "x'><script>alert(1)</script>",
-  '"onmouseover="alert(1)" x="',
-  "</text><script>alert(1)</script><text>",
-  "&#x3c;script&#x3e;alert(1)&#x3c;/script&#x3e;",
-  "&lt;script&gt;alert(1)&lt;/script&gt;",
-  "]]><script>alert(1)</script><![CDATA[",
-  "<![CDATA[x]]>",
-  "a\u0000b\u0001c\u0008d\u000bE\u000cf\u000eg\u001fh",
-  "x\ufffey\uffffz",
-  "x\ud800y\udc00z",
-  "javascript:alert(1)",
-  " JaVaScRiPt:alert(1)",
-  "data:text/html,<script>alert(1)</script>",
-  "url(http://127.0.0.1:9/x.png)",
-  "red;background:url(http://127.0.0.1:9/x.png)",
-  "@import 'http://127.0.0.1:9/x.css';",
-  "expression(alert(1))",
-  '<image href="http://127.0.0.1:9/x.png"/>',
-  '<image xlink:href="file:///etc/passwd"/>',
-  '<use href="http://127.0.0.1:9/x.svg#a"/>',
-  "<foreignObject><iframe src='http://127.0.0.1:9/'></iframe><form action='http://127.0.0.1:9/'></form></foreignObject>",
-  "x".repeat(20000) + '"<script>',
-];
 
 const dotStr = (s: string): string => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 const htmlEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -58,6 +32,8 @@ function dotSource(p: string): string {
 }
 
 const line = (p: string): string => p.replace(/[\r\n]/g, " ");
+/** A SysML string literal: the tokenizer reads only the escapes \" and \\, so each other character goes in as it is. */
+const sysmlString = (p: string): string => `"${line(p).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 
 const SOURCES: Record<string, (p: string) => { type: string; source: string; options?: Record<string, unknown> }> = {
   dot: (p) => ({ type: "dot", source: dotSource(p) }),
@@ -78,7 +54,17 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   }),
   "sysml bdd": (p) => ({
     type: "sysml",
-    source: `part def Vehicle { attribute note = ${JSON.stringify(line(p)).replace(/\\u[0-9a-f]{4}/g, "?")}; }`,
+    source: `part def Vehicle { attribute note = ${sysmlString(p)}; }`,
+  }),
+  "sysml ibd": (p) => ({
+    type: "sysml",
+    source: `part def Wheel { attribute w = ${sysmlString(p)}; }\npart def Vehicle { part wheel : Wheel; attribute v = ${sysmlString(p)}; }`,
+    options: { view: "ibd", root: "Vehicle" },
+  }),
+  "sysml requirements": (p) => ({
+    type: "sysml",
+    source: `requirement def Limit { attribute k = ${sysmlString(p)}; }\nrequirement r : Limit;\npart def V;\nsatisfy r by V;`,
+    options: { view: "requirements" },
   }),
   plot: (p) => ({
     type: "plot",
@@ -164,6 +150,29 @@ describe("the reviewer payloads", () => {
   });
 });
 
+describe("F15: one rule for a character that XML 1.0 forbids, in every stage", () => {
+  const C1 = String.fromCharCode(1);
+  const REPLACEMENT = String.fromCharCode(0xfffd);
+  const WARNING = "each character outside the XML 1.0 range is shown as U+FFFD";
+  const cases: Array<[string, { type: string; source: string; options?: Record<string, unknown> }]> = [
+    ["dot", { type: "dot", source: `digraph { a [label="a${C1}b"] }` }],
+    ["mermaid sequence", { type: "mermaid", source: `sequenceDiagram\nA->>B: a${C1}b` }],
+    ["mermaid class", { type: "mermaid", source: `classDiagram\nclass Order {\n  +a${C1}b\n}` }],
+    ["mermaid state", { type: "mermaid", source: `stateDiagram-v2\n[*] --> S\nS --> T : a${C1}b` }],
+    ["sysml", { type: "sysml", source: `part def V { attribute n = "a${C1}b"; }` }],
+    ["plot", { type: "plot", source: JSON.stringify({ data: [{ type: "scatter", x: [1], y: [1] }], layout: { title: { text: `a${C1}b` } } }) }],
+  ];
+  for (const [stage, req] of cases) {
+    test(`${stage}: the character becomes U+FFFD with one warning`, async () => {
+      const out = await render({ type: req.type, format: "svg", source: req.source, options: req.options } as never);
+      const svg = dec.decode(out.bytes);
+      expect(svg).toContain(`a${REPLACEMENT}b`);
+      expect(svg).not.toContain(C1);
+      expect(out.warnings.filter((w) => w.endsWith(WARNING))).toHaveLength(1);
+    });
+  }
+});
+
 describe("the payload matrix", () => {
   for (const [stage, make] of Object.entries(SOURCES)) {
     test(`${stage}: every payload gives an SVG that holds the invariant, or a clean rejection`, async () => {
@@ -184,6 +193,7 @@ describe("the payload matrix", () => {
           }
         }
       }
+      if (process.env.SVG_SAFETY_COUNTS) console.log(`${stage}: ${rendered} rendered, ${PAYLOADS.length - rendered} rejected`);
       expect(faults).toEqual([]);
       expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - 3);
     }, 240000);

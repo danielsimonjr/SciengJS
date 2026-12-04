@@ -1,4 +1,4 @@
-import { escapeXml, sanitizeSvg } from "../svg/safe.ts";
+import { escapeXml, FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg } from "../svg/safe.ts";
 import { RenderError } from "../errors.ts";
 import { readPlotFigure } from "./reader.ts";
 import { MAX_TICKS, linearTicks, logTicks, paddedRange } from "./ticks.ts";
@@ -444,6 +444,7 @@ export interface PlotSvg {
 /** Reads a Plotly figure subset and returns standalone SVG text with the warnings of the reader and the figure size. */
 export function plotToSvg(source: string | object, options?: { lenient?: boolean }): PlotSvg {
   const { figure, warnings } = readPlotFigure(source, options);
+  if (holdsForbiddenChar(figure)) warnings.push(FORBIDDEN_CHAR_WARNING);
   const layout = figure.layout;
   const data = figure.data;
   const width = num(layout.width, 700);
@@ -563,5 +564,5 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
     "</svg>",
   ].join("\n");
   const clean = sanitizeSvg(svg);
-  return { svg: clean.svg, warnings: [...warnings, ...clean.warnings], width, height };
+  return { svg: clean.svg, warnings: [...warnings, ...clean.warnings.filter((w) => !warnings.includes(w))], width, height };
 }

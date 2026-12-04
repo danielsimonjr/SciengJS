@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { render } from "../../src/index.ts";
 import { inspectPdf, pathOperatorCount } from "../support/pdf-inspect.ts";
-import { invariantFaults } from "../support/svg-invariant.ts";
+import { invariantFaults, PAYLOADS } from "../support/svg-invariant.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -86,5 +86,29 @@ describe.skipIf(!haveBrowser)("SVG output safety through the browser stage", () 
     } finally {
       await net.stop();
     }
+  }, 120000);
+
+  test("legitimate Mermaid browser diagrams keep every element: no sanitiser warning", async () => {
+    const assetsUrl = assetsWithMermaid();
+    const sources = [
+      "flowchart LR\nA[Start] --> B{Choose}\nB -->|yes| C[Done]",
+      "gantt\ndateFormat YYYY-MM-DD\ntitle Plan\nsection Work\nDesign :a1, 2026-01-01, 5d\nBuild :after a1, 4d",
+      "journey\ntitle My day\nsection Go to work\nMake tea: 5: Me\nGo upstairs: 3: Me, Cat",
+      'pie title Pets\n"Dogs" : 386\n"Cats" : 85',
+      "erDiagram\nCUSTOMER ||--o{ ORDER : places",
+    ];
+    for (const source of sources) {
+      const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl, timeoutMs: 90000 });
+      const head = source.split("\n")[0];
+      expect([head, out.warnings]).toEqual([head, []]);
+      expect(invariantFaults(new TextDecoder().decode(out.bytes))).toEqual([]);
+    }
+  }, 300000);
+
+  test("the payload matrix through one Mermaid flowchart: one node per payload", async () => {
+    const label = (p: string): string => p.replace(/[\r\n]/g, " ").replace(/"/g, "#quot;");
+    const source = "flowchart LR\n" + PAYLOADS.map((p, i) => `  n${i}["${label(p)}"]`).join("\n");
+    const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl: assetsWithMermaid(), timeoutMs: 90000 });
+    expect(invariantFaults(new TextDecoder().decode(out.bytes))).toEqual([]);
   }, 120000);
 });

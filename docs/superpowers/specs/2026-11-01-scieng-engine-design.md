@@ -441,17 +441,6 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 ## Security
 
-### SVG output
-
-The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A clean SVG comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
-
-- An element that is not an SVG drawing element (for example `script`, `iframe`, `set` or `animate`), with its content. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
-- An event handler attribute (a name that starts with `on`) and each attribute that is not on the allow-list. `data-` and `aria-` attributes stay.
-- A hyperlink (`href` of `a`) other than a fragment, a relative path, or an `http`, `https` or `mailto` URL. The check reads the URL after the references are decoded and the whitespace and control characters are removed.
-- A resource reference other than a fragment: the element goes. An `image` keeps a `data:image/png`, `jpeg`, `gif` or `webp` URL.
-- CSS (a `style` attribute, a `style` element, or an attribute value with `url(`) that holds a `url()` other than a fragment, `@import`, `image-set(`, `expression(`, a script URL, `behavior`, a binding or a CSS escape.
-- A processing instruction other than the XML declaration, and a DOCTYPE with an internal subset (that one rejects).
-
 | Risk | Control |
 |---|---|
 | A source that loops or explodes | the time limit and the heap limit of the worker; node and facet limits for CAD; `maxSourceBytes` |
@@ -463,6 +452,17 @@ The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-form
 | A tampered TeX bundle | a pinned sha256 per bundle; a mismatch deletes the file |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
+
+### SVG output
+
+The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A clean SVG comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
+
+- An element that is not an SVG drawing element (for example `script`, `iframe`, `set` or `animate`), with its content. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
+- An event handler attribute (a name that starts with `on`) and each attribute that is not on the allow-list. `data-` and `aria-` attributes stay.
+- A hyperlink (`href` of `a`) other than a fragment, a relative path, or an `http`, `https` or `mailto` URL. The check reads the URL after the references are decoded and the whitespace and control characters are removed.
+- A resource reference other than a fragment: the element goes. An `image` keeps a `data:image/png`, `jpeg`, `gif` or `webp` URL.
+- CSS (a `style` attribute, a `style` element, or an attribute value with `url(`) that holds a `url()` other than a fragment, `@import`, `image-set(`, `expression(`, a script URL, `behavior`, a binding or a CSS escape.
+- A processing instruction other than the XML declaration, and a DOCTYPE with an internal subset (that one rejects).
 
 The engine is not a sandbox for a hostile process. The worker limits stop a runaway render. They do not isolate the machine from a defect in a WASM engine. A host that renders hostile input at scale runs the engine in a container.
 

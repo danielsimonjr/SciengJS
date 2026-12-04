@@ -19,6 +19,16 @@ export function xmlSafe(text: string): string {
   return text.replace(/[^\u{9}\u{A}\u{D}\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu, "\u{FFFD}");
 }
 
+/** True when a string, or a string anywhere in an array or object, holds a code point that XML 1.0 forbids. */
+export function holdsForbiddenChar(value: unknown): boolean {
+  if (typeof value === "string") return xmlSafe(value) !== value;
+  if (Array.isArray(value)) return value.some(holdsForbiddenChar);
+  if (value !== null && typeof value === "object") {
+    return Object.entries(value).some(([key, item]) => holdsForbiddenChar(key) || holdsForbiddenChar(item));
+  }
+  return false;
+}
+
 /** Makes text safe for an XML text node or a quoted attribute value: XML-safe, with the five markup characters escaped. */
 export function escapeXml(text: string): string {
   return xmlSafe(text)
@@ -37,7 +47,7 @@ const XLINK_NS = "http://www.w3.org/1999/xlink";
 const SVG_ELEMENTS: ReadonlySet<string> = new Set([
   "svg", "g", "defs", "title", "desc", "a", "path", "polygon", "polyline", "line", "rect", "circle", "ellipse",
   "text", "tspan", "textPath", "marker", "linearGradient", "radialGradient", "stop", "clipPath", "mask", "pattern",
-  "symbol", "use", "image", "style", "foreignObject", "filter", "feDropShadow", "feGaussianBlur", "feOffset",
+  "symbol", "use", "image", "style", "foreignObject", "switch", "filter", "feDropShadow", "feGaussianBlur", "feOffset",
   "feFlood", "feComposite", "feMerge", "feMergeNode", "feBlend", "feColorMatrix", "feMorphology",
 ]);
 
@@ -61,7 +71,7 @@ const SVG_ATTRIBUTES: ReadonlySet<string> = new Set([
   "stop-opacity", "patternUnits", "patternContentUnits", "patternTransform", "filter", "filterUnits",
   "primitiveUnits", "in", "in2", "result", "stdDeviation", "flood-color", "flood-opacity", "mode", "operator", "k1",
   "k2", "k3", "k4", "values", "type", "radius", "visibility", "display", "color", "overflow", "pointer-events",
-  "vector-effect", "shape-rendering", "text-rendering", "image-rendering", "color-interpolation-filters", "href",
+  "vector-effect", "transform-origin", "shape-rendering", "text-rendering", "image-rendering", "color-interpolation-filters", "href",
   "xlink:href", "xlink:title", "target", "role", "xmlns", "xmlns:xlink", "tabindex", "focusable",
 ]);
 
@@ -124,7 +134,7 @@ function decode(text: string, offset: number): string {
     out += text.slice(i, amp);
     REFERENCE.lastIndex = amp;
     const m = REFERENCE.exec(text);
-    if (m === null) fail("an & that starts no XML reference", offset + amp);
+    if (m === null) fail(`an & that starts no XML reference (${JSON.stringify(text.slice(amp, amp + 12))})`, offset + amp);
     if (m[1] !== undefined) {
       out += NAMED[m[1]];
     } else {

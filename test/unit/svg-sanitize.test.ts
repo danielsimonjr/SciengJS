@@ -111,6 +111,11 @@ describe("sanitizeSvg: removals", () => {
     expect(r.svg).toBe(wrap("<a/>"));
   });
 
+  test("decodes a hexadecimal reference in CSS before the url() check", () => {
+    const r = sanitizeSvg(wrap('<rect style="background:&#x75;rl(http://h/x)"/>'));
+    expect(r.svg).toBe(wrap("<rect/>"));
+  });
+
   test("removes a style element whose attribute was also removed, with no repeated text", () => {
     const r = sanitizeSvg(wrap("<style onload=\"x\">@import 'a';</style><g/>"));
     expect(r.svg).toBe(wrap("<g/>"));
