@@ -39,10 +39,21 @@ describe("the preload of a registry entry", () => {
 });
 
 describe("the tikz preload", () => {
-  test("a source with a GPL-only package loads no bundle", async () => {
+  test("the preload does not read the source: a large source of unclosed lines costs it no time", async () => {
     const preload = DEFAULT_REGISTRY["tikz:svg"]!.preload!;
+    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const t0 = performance.now();
+    await preload(testSettings({ allowNetwork: "none", cacheDir: empty }), "\\usepackage{".repeat(200000)).catch(() => undefined);
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
+
+  test("with no core bundle, a source with a GPL-only package still reports the package, not the bundle", async () => {
+    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
     const source = String.raw`\usepackage{pgfplots}` + "\n" + String.raw`\begin{tikzpicture}\end{tikzpicture}`;
-    expect(await preload(testSettings({ allowNetwork: "none" }), source)).toBeUndefined();
+    const err = await renderWithRegistry({ type: "tikz", format: "svg", source }, { allowNetwork: "none", cacheDir: empty }, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((err as RenderError).code).toBe("E_UNSUPPORTED");
+    const plain = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    expect((plain as RenderError).code).toBe("E_STAGE_MISSING");
   });
 });
 
