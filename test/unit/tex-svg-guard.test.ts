@@ -86,6 +86,11 @@ describe("the TeX SVG allow-list walk", () => {
     ["style attribute with a CSS escape", '<rect style="fill:u\\72l(http://127.0.0.1:1/p#a)"/>', "E_UNSUPPORTED", "style"],
     ["style attribute with an at-rule", '<rect style="@import \'http://127.0.0.1:1/a.css\'"/>', "E_UNSUPPORTED", "style"],
     ["style attribute with an unknown property", '<rect style="behavior:url(#a)"/>', "E_UNSUPPORTED", "behavior"],
+    ["presentation attribute with a CSS escape of url", '<rect fill="u\\72l(http://127.0.0.1:1/p#a)"/>', "E_UNSUPPORTED", "fill"],
+    ["presentation attribute with an entity backslash", '<rect stroke="u&#92;72l(http://127.0.0.1:1/p#a)"/>', "E_UNSUPPORTED", "stroke"],
+    ["presentation attribute with a CSS comment", '<rect fill="ur/**/l(x)"/>', "E_UNSUPPORTED", "fill"],
+    ["animation values with a CSS escape of url", '<animate attributeName="fill" values="red;u\\72l(http://127.0.0.1:1/p#a)"/>', "E_UNSUPPORTED", "values"],
+    ["animation values with a remote url", '<animate attributeName="fill" values="red;url(http://127.0.0.1:1/p#a)"/>', "E_UNSUPPORTED", "values"],
     ["presentation attribute with a remote url", '<rect fill="url(http://127.0.0.1:1/p#a)"/>', "E_UNSUPPORTED", "fill"],
     ["mask with a remote url", '<g mask="url( \'//127.0.0.1/m#a\' )"></g>', "E_UNSUPPORTED", "mask"],
     ["animation of href", '<animate attributeName="href" to="javascript:alert(1)"/>', "E_UNSUPPORTED", "attributeName"],
@@ -94,11 +99,14 @@ describe("the TeX SVG allow-list walk", () => {
     ["set element", '<set attributeName="href" to="javascript:x"/>', "E_UNSUPPORTED", "set"],
     ["src attribute of the rdf library", '<g src="http://127.0.0.1:1/x"></g>', "E_UNSUPPORTED", "src"],
     ["namespace change to XHTML", '<g xmlns="http://www.w3.org/1999/xhtml"></g>', "E_UNSUPPORTED", "xmlns"],
-    ["xml:base", '<g xml:base="http://127.0.0.1:1/"></g>', "E_UNSUPPORTED", "xml:base"],
-    ["CDATA section", "<g><![CDATA[<script>x</script>]]></g>", "E_INPUT", "markup"],
-    ["document type with an entity", '<!DOCTYPE svg [<!ENTITY e SYSTEM "http://127.0.0.1:1/">]>', "E_INPUT", "markup"],
-    ["processing instruction", '<?xml-stylesheet href="http://127.0.0.1:1/a.css"?>', "E_INPUT", "markup"],
-    ["comment", "<!-- x -->", "E_INPUT", "markup"],
+    ["SVG namespace declared again below the root", '<svg xmlns="http://www.w3.org/2000/svg"></svg>', "E_UNSUPPORTED", "xmlns"],
+    ["xlink prefix bound to another namespace", '<g xmlns:xlink="http://127.0.0.1:1/"></g>', "E_UNSUPPORTED", "xmlns:xlink"],
+    ["entity that decodes to a character reference in href", '<use href="&amp;#106;avascript:x"/>', "E_UNSUPPORTED", "href"],
+    ["xml:base",'<g xml:base="http://127.0.0.1:1/"></g>', "E_UNSUPPORTED", "xml:base"],
+    ["CDATA section", "<g><![CDATA[<script>x</script>]]></g>", "E_INPUT", "a comment, a declaration"],
+    ["document type with an entity", '<!DOCTYPE svg [<!ENTITY e SYSTEM "http://127.0.0.1:1/">]>', "E_INPUT", "a comment, a declaration"],
+    ["processing instruction", '<?xml-stylesheet href="http://127.0.0.1:1/a.css"?>', "E_INPUT", "a comment, a declaration"],
+    ["comment", "<!-- x -->", "E_INPUT", "a comment, a declaration"],
     ["entity reference in text", "&lt;script&gt;", "E_INPUT", "text"],
     ["unknown entity in a value", '<g id="&e;"></g>', "E_INPUT", "entity"],
     ["text content", "<g>hello</g>", "E_INPUT", "text"],
@@ -128,6 +136,11 @@ describe("the TeX SVG allow-list walk", () => {
     expect(rejection(() => checkTexSvg("<g></g>")).code).toBe("E_INPUT");
     expect(rejection(() => checkTexSvg('<svg xmlns="http://www.w3.org/1999/xhtml"></svg>')).code).toBe("E_UNSUPPORTED");
     expect(rejection(() => checkTexSvg(`${doc("")}<g></g>`)).code).toBe("E_INPUT");
+    expect(rejection(() => checkTexSvg("")).message).toContain("no root svg element");
+    expect(rejection(() => checkTexSvg(" \n")).code).toBe("E_INPUT");
+    expect(rejection(() => checkTexSvg('<svg xmlns="http://www.w3.org/2000/svg"><g>')).message).toContain("does not close");
+    expect(() => checkTexSvg('<svg xmlns="http://www.w3.org/2000/svg"/>')).not.toThrow();
+    expect(rejection(() => checkTexSvg('<svg xmlns="http://www.w3.org/2000/svg"/><svg xmlns="http://www.w3.org/2000/svg"/>')).code).toBe("E_INPUT");
   });
 
   test("the walk is linear: a fragment 8 times longer costs less than 32 times the steps of time", () => {

@@ -78,8 +78,8 @@ function localUrls(value: string): boolean {
   return true;
 }
 
+/** Checks a style attribute: each declaration names a property of the list. The caller has rejected escapes and comments. */
 function checkStyle(value: string): void {
-  if (/[\\@<>{}]|\/\*/.test(value)) throw fail("E_UNSUPPORTED", `a style attribute with the text "${value.slice(0, 60)}"`);
   for (const decl of value.split(";")) {
     if (decl.trim() === "") continue;
     const colon = decl.indexOf(":");
@@ -97,6 +97,9 @@ function checkAttribute(element: string, name: string, raw: string, depth: numbe
   if (name === "xmlns:xlink" && raw === XLINK_NS) return;
   if (!ALLOWED_ATTRIBUTES.has(name)) throw fail("E_UNSUPPORTED", `the attribute "${name}" on <${element}>`);
   const value = decode(raw);
+  // The browser reads presentation values with its CSS parser, where an escape such as "u\72l(" is "url(". The pgf
+  // driver writes no backslash and no comment in a value.
+  if (/\\|\/\*/.test(value)) throw fail("E_UNSUPPORTED", `the attribute ${name} with a backslash or a CSS comment in its value`);
   if (name === "href" || name === "xlink:href") {
     if (!/^#[^\s#]*$/.test(value)) throw fail("E_UNSUPPORTED", `the attribute ${name} with a value that is not a local fragment (#id)`);
     return;

@@ -59,6 +59,20 @@ describe("the specials of a TeX source cannot write markup outside the allow-lis
     }, 600000);
   }
 
+  run("the animation, transparency group, radial shading and color specials of the pgf driver pass the walk", async () => {
+    const P = (s: string): string => `\\begin{tikzpicture}${s}\\end{tikzpicture}`;
+    const sources = [
+      "\\usetikzlibrary{animations}\n" + P('\\node :fill={0s="red",2s="blue"} [fill=blue!20,draw] {A};\\draw :rotate={0s="0",2s="90"} (0,0)--(1,0);'),
+      "\\usetikzlibrary{animations}\n" + P('\\node :opacity={0s="1",2s="0"} {C};\\node [draw] :shift={along={(0,0) circle (1)} sloped in 2s} {D};'),
+      P("\\begin{scope}[transparency group,opacity=.5]\\fill (0,0) circle(1);\\end{scope}\\shade[ball color=red] (3,0) circle (1);"),
+      "\\color{blue}" + P("\\draw (0,0)--(1,1);\\node {\\textcolor{red}{x}};"),
+    ];
+    for (const source of sources) {
+      const out = await render({ type: "tikz", format: "svg", source }, { ...texConfig(bundleDir!), timeoutMs: 60000 });
+      expect(() => checkTexSvg(new TextDecoder().decode(out.bytes))).not.toThrow();
+    }
+  }, 300000);
+
   run("a picture that uses shading, clipping, opacity, dashes, arrows and a fading passes the walk", async () => {
     const source = [
       "\\usetikzlibrary{fadings,patterns,arrows.meta}",
