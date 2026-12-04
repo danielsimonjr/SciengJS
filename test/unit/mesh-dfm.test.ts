@@ -4,7 +4,8 @@
  */
 import { describe, expect, test } from "bun:test";
 import { render as renderDfm } from "../../src/mesh/backend-dfm.ts";
-import { intersectsWallIntervals } from "../../src/mesh/wall-clearance.ts";
+import type { SolidNode } from "../../src/mesh/cad-document.ts";
+import { curvedNotchProfiles, intersectsWallIntervals } from "../../src/mesh/wall-clearance.ts";
 import type { WallProjection } from "../../src/mesh/wall-clearance.ts";
 import { findPair } from "../../src/pairs.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
@@ -79,11 +80,11 @@ const turnedNotch = (depth: number, height: number, angles = [10, 40, 32], width
 });
 
 /** A straight curved stock with an open slot that starts at the given height. */
-const curvedNotch = (floor: number) => ({
+const curvedNotch = (floor: number, cutHeight = 6): SolidNode => ({
   type: "difference",
   children: [
     { type: "cylinder", radius: 10, height: 5 },
-    { type: "translate", offset: [-2, -11, floor], child: { type: "cube", size: [4, 6, 6] } },
+    { type: "translate", offset: [-2, -11, floor], child: { type: "cube", size: [4, 6, cutHeight] } },
   ],
 });
 
@@ -470,10 +471,15 @@ describe("cad to md (design for manufacture)", () => {
   });
 
   test("a 0.3 mm roof over a side cut in curved stock still fails", async () => {
-    const child = curvedNotch(2);
-    child.children[1]!.child!.size[2] = 2.7;
+    const child = curvedNotch(2, 2.7);
     const md = await text(request({ type: "rotate", angles: [10, 40, 32], child }));
     expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", "23 of 96 sections have a thin region"]);
+  });
+
+  test("curved notch profiles use each slab centre and require cuts open through the top", () => {
+    const turn = (child: SolidNode): SolidNode => ({ type: "rotate", angles: [10, 40, 32], child });
+    expect(curvedNotchProfiles(turn(curvedNotch(4.5)), 0.8)?.heights).toEqual([2.25, 4.75]);
+    expect(curvedNotchProfiles(turn(curvedNotch(2, 2.7)), 0.8)).toBeNull();
   });
 
   test("a 0.02 mm upright lip left by one cut in curved stock still fails", async () => {
