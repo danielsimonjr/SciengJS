@@ -1,14 +1,11 @@
-import { describe, expect, test } from "bun:test";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync } from "node:fs";
-import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { render } from "../../src/index.ts";
 import { mermaidPageHtml } from "../../src/browser/page.ts";
 import { MERMAID_CDN_URL } from "../../src/browser/pinned.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
 import { pinnedMermaid } from "../../src/mermaid/browser.ts";
+import { mermaidAssets } from "../support/assets-fixture.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -32,21 +29,20 @@ const WIDE_GANTT = [
 ].join("\n");
 const INJECTION = ["flowchart LR", 'A["</script><script>window.x=1</script>"] --> B'].join("\n");
 
-/** A folder under a temporary root that holds the pinned Mermaid file, as the build copies it. */
-function assetsWithMermaid(): string {
-  const folder = join(mkdtempSync(join(tmpdir(), "sciengjs-capture-assets-")), "assets");
-  mkdirSync(folder, { recursive: true });
-  copyFileSync(createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"), join(folder, "mermaid.min.js"));
-  return pathToFileURL(folder).href + "/";
-}
-
 const pngWidth = (bytes: Uint8Array): number => new DataView(bytes.buffer, bytes.byteOffset).getUint32(16);
 const viewBoxWidth = (svg: string): number => Number(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) /.exec(svg)?.[1]);
 const text = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
 
 describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser stage", () => {
-  const assetsUrl = assetsWithMermaid();
-  const settings = { browser: browserPath, assetsUrl };
+  const assets = mermaidAssets("sciengjs-capture-assets-");
+  beforeAll(() => assets.create());
+  afterAll(() => assets.remove());
+  const settings = {
+    browser: browserPath,
+    get assetsUrl() {
+      return assets.url;
+    },
+  };
 
   test("the svg of a browser type has an explicit width and height from its viewBox", async () => {
     const svg = text((await render({ type: "mermaid", source: WIDE_GANTT, format: "svg" }, settings)).bytes);
@@ -89,7 +85,7 @@ describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser s
       "window.__sciengDone = { ok: true, svg: String(window.x) };",
     );
     expect(html).toContain("String(window.x)");
-    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, pinned: pinnedMermaid(assetsUrl) });
+    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, pinned: pinnedMermaid(assets.url) });
     expect(text(out.bytes)).toBe("undefined");
   }, 120000);
 
@@ -98,7 +94,7 @@ describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser s
     const html =
       `<!DOCTYPE html><html><body><script src="${other}"></script>` +
       "<script>window.__sciengDone = { ok: true, svg: typeof mermaid };</script></body></html>";
-    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, pinned: pinnedMermaid(assetsUrl) });
+    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, pinned: pinnedMermaid(assets.url) });
     expect(text(out.bytes)).toBe("undefined");
     expect(out.blocked).toEqual([other]);
   }, 120000);

@@ -1,12 +1,9 @@
-import { describe, expect, test } from "bun:test";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync } from "node:fs";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { render } from "../../src/index.ts";
+import { mermaidAssets } from "../support/assets-fixture.ts";
 import { inspectPdf, pathOperatorCount } from "../support/pdf-inspect.ts";
 import { invariantFaults, PAYLOADS } from "../support/svg-invariant.ts";
 
@@ -21,14 +18,7 @@ if (!haveBrowser) {
   console.log(`SVG output safety browser tests skipped: SCIENG_BROWSER is ${browserPath === "" ? "not set" : `not an existing file (${browserPath})`}`);
 }
 
-/** A folder under a temporary root that holds the pinned Mermaid file, as the build copies it. */
-function assetsWithMermaid(): string {
-  const root = mkdtempSync(join(tmpdir(), "sciengjs-safety-assets-"));
-  const folder = join(root, "assets");
-  mkdirSync(folder, { recursive: true });
-  copyFileSync(createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"), join(folder, "mermaid.min.js"));
-  return pathToFileURL(folder).href + "/";
-}
+const assets = mermaidAssets("sciengjs-safety-assets-");
 
 /** Starts a loopback listener that counts the requests. The caller stops it in the same test. */
 async function listener(): Promise<{ url: string; hits: () => number; stop: () => Promise<void> }> {
@@ -47,6 +37,9 @@ async function listener(): Promise<{ url: string; hits: () => number; stop: () =
 }
 
 describe.skipIf(!haveBrowser)("SVG output safety through the browser stage", () => {
+  beforeAll(() => assets.create());
+  afterAll(() => assets.remove());
+
   test("F4: a DOT font name that injects a script draws to pdf with no script run", async () => {
     const net = await listener();
     try {
@@ -74,7 +67,7 @@ describe.skipIf(!haveBrowser)("SVG output safety through the browser stage", () 
         `  D --> E["<video src='${u}/v.mp4' poster='${u}/p.png'></video>"]`,
         `  E --> F["<svg><image href='${u}/svgimg.png'/></svg>"]`,
       ].join("\n");
-      const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl: assetsWithMermaid(), timeoutMs: 90000 });
+      const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl: assets.url, timeoutMs: 90000 });
       const svg = new TextDecoder().decode(out.bytes);
       expect(svg).not.toContain("127.0.0.1");
       expect(svg).not.toContain("<form");
@@ -89,7 +82,6 @@ describe.skipIf(!haveBrowser)("SVG output safety through the browser stage", () 
   }, 120000);
 
   test("legitimate Mermaid browser diagrams keep every element: no sanitiser warning", async () => {
-    const assetsUrl = assetsWithMermaid();
     const sources = [
       "flowchart LR\nA[Start] --> B{Choose}\nB -->|yes| C[Done]",
       "gantt\ndateFormat YYYY-MM-DD\ntitle Plan\nsection Work\nDesign :a1, 2026-01-01, 5d\nBuild :after a1, 4d",
@@ -98,7 +90,7 @@ describe.skipIf(!haveBrowser)("SVG output safety through the browser stage", () 
       "erDiagram\nCUSTOMER ||--o{ ORDER : places",
     ];
     for (const source of sources) {
-      const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl, timeoutMs: 90000 });
+      const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl: assets.url, timeoutMs: 90000 });
       const head = source.split("\n")[0];
       expect([head, out.warnings]).toEqual([head, []]);
       expect(invariantFaults(new TextDecoder().decode(out.bytes))).toEqual([]);
@@ -108,7 +100,7 @@ describe.skipIf(!haveBrowser)("SVG output safety through the browser stage", () 
   test("the payload matrix through one Mermaid flowchart: one node per payload", async () => {
     const label = (p: string): string => p.replace(/[\r\n]/g, " ").replace(/"/g, "#quot;");
     const source = "flowchart LR\n" + PAYLOADS.map((p, i) => `  n${i}["${label(p)}"]`).join("\n");
-    const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl: assetsWithMermaid(), timeoutMs: 90000 });
+    const out = await render({ type: "mermaid", format: "svg", source }, { browser: browserPath, assetsUrl: assets.url, timeoutMs: 90000 });
     expect(invariantFaults(new TextDecoder().decode(out.bytes))).toEqual([]);
   }, 120000);
 });
