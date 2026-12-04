@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
@@ -76,7 +76,16 @@ async function download(url: string, settings: BundleSettings, entry: BundleEntr
   } catch {
     throw new RenderError("E_CONFIG", `texBundleUrl gives the URL ${url} for the TeX bundle ${entry.name}, and it is not a URL`);
   }
+  const tooBig = (size: number | string): RenderError =>
+    new RenderError("E_INTEGRITY", `the TeX bundle ${entry.name} from ${url} is ${size} bytes, and the pin says ${entry.bytes}`);
   if (parsed.protocol === "file:") {
+    let size: number;
+    try {
+      size = (await stat(fileURLToPath(parsed))).size;
+    } catch (e) {
+      throw fail(e instanceof Error ? e.message : String(e));
+    }
+    if (size > entry.bytes) throw tooBig(size);
     try {
       return new Uint8Array(await readFile(fileURLToPath(parsed)));
     } catch (e) {
@@ -88,8 +97,27 @@ async function download(url: string, settings: BundleSettings, entry: BundleEntr
     const res = await fetch(parsed, { redirect: "follow", signal: AbortSignal.timeout(settings.timeoutMs) });
     if (!res.ok) throw fail(`the server answered ${res.status}`);
     const length = Number(res.headers.get("content-length") ?? 0);
-    if (length > entry.bytes) throw new RenderError("E_INTEGRITY", `the TeX bundle ${entry.name} from ${url} is ${length} bytes, and the pin says ${entry.bytes}`);
-    return new Uint8Array(await res.arrayBuffer());
+    if (length > entry.bytes) {
+      await res.body?.cancel().catch(() => undefined);
+      throw tooBig(length);
+    }
+    // Read with a byte cap: a body that has no length, or a false one, stops one chunk after the pinned size.
+    const out = new Uint8Array(entry.bytes);
+    let got = 0;
+    const reader = res.body?.getReader();
+    if (reader !== undefined) {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (got + value.length > entry.bytes) {
+          await reader.cancel().catch(() => undefined);
+          throw tooBig(`more than ${entry.bytes}`);
+        }
+        out.set(value, got);
+        got += value.length;
+      }
+    }
+    return out.subarray(0, got);
   } catch (e) {
     if (e instanceof RenderError) throw e;
     throw fail(e instanceof Error ? e.message : String(e));
@@ -99,12 +127,24 @@ async function download(url: string, settings: BundleSettings, entry: BundleEntr
 /**
  * Returns the verified bytes of a bundle. The order is the cache, then the download.
  * A cached file is hashed on every load. A cached file with a wrong hash is deleted, and the load goes on to the download.
- * A download is allowed only when `allowNetwork` has `tex-bundles`. It goes to a temporary file in the cache folder,
- * its hash and size are checked, and only then does a rename put it in place. A wrong hash deletes the temporary file and
- * rejects with `E_INTEGRITY`, so a wrong file never stays in the cache. A bundle that is not cached, with the download not allowed,
- * rejects with `E_STAGE_MISSING`.
+ * A download is allowed only when `allowNetwork` has `tex-bundles`. The download stops at the pinned size, and its size
+ * and hash are checked in memory. Only a body that matches its pin goes to a temporary file in the cache folder, and a
+ * rename then puts it in place. A wrong body rejects with `E_INTEGRITY` and writes no file. A bundle that is not cached,
+ * with the download not allowed, rejects with `E_STAGE_MISSING`. Two loads of one bundle at the same time share one load.
  */
-export async function loadBundleBytes(entry: BundleEntry, settings: BundleSettings): Promise<Uint8Array> {
+export function loadBundleBytes(entry: BundleEntry, settings: BundleSettings): Promise<Uint8Array> {
+  const key = `${cachePath(entry, settings)}\0${entry.sha256}\0${bundleUrl(entry, settings)}`;
+  const running = inFlight.get(key);
+  if (running !== undefined) return running;
+  const load = loadOnce(entry, settings).finally(() => inFlight.delete(key));
+  inFlight.set(key, load);
+  return load;
+}
+
+/** The loads that run now, by cache path, pin and URL. A load leaves the map when it ends, so a failed load is not kept. */
+const inFlight = new Map<string, Promise<Uint8Array>>();
+
+async function loadOnce(entry: BundleEntry, settings: BundleSettings): Promise<Uint8Array> {
   const target = cachePath(entry, settings);
   const cached = await readIfThere(target);
   if (cached !== undefined) {
@@ -119,17 +159,16 @@ export async function loadBundleBytes(entry: BundleEntry, settings: BundleSettin
     );
   }
   const bytes = await download(url, settings, entry);
+  if (bytes.length !== entry.bytes || sha256(bytes) !== entry.sha256) {
+    throw new RenderError(
+      "E_INTEGRITY",
+      `the TeX bundle ${entry.name} from ${url} does not match its pin (sha256 ${entry.sha256}, ${entry.bytes} bytes). The download is not kept.`,
+    );
+  }
   await mkdir(path.dirname(target), { recursive: true });
   const temp = `${target}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`;
-  await writeFile(temp, bytes);
   try {
-    if (bytes.length !== entry.bytes || sha256(bytes) !== entry.sha256) {
-      await rm(temp, { force: true });
-      throw new RenderError(
-        "E_INTEGRITY",
-        `the TeX bundle ${entry.name} from ${url} does not match its pin (sha256 ${entry.sha256}, ${entry.bytes} bytes). The download is deleted.`,
-      );
-    }
+    await writeFile(temp, bytes);
     await rename(temp, target);
   } catch (e) {
     await rm(temp, { force: true });

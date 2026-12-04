@@ -1,4 +1,5 @@
 import type { NetworkPolicy } from "../config.ts";
+import type { RenderErrorCode } from "../errors.ts";
 import type { InputType, OutputFormat, RenderAsset, RenderOptions } from "../types.ts";
 
 /** The configuration values that a backend reads. */
@@ -29,6 +30,11 @@ export interface BackendSettings {
   texBundleUrl: string;
   /** The files of the core TeX bundle, checked and unpacked by the parent process. Only a tex render has them. */
   texCore?: ReadonlyMap<string, Uint8Array>;
+  /**
+   * The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the
+   * step where it loads the core bundle, so it does not download the bundle a second time.
+   */
+  texCoreError?: { code: RenderErrorCode; message: string };
 }
 
 /** What the worker receives: one render request and the backend module that serves it. */
