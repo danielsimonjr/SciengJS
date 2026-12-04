@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 126,
-    "totalTestFiles": 138,
+    "totalTestFiles": 139,
     "testedCount": 93,
     "untestedCount": 33,
     "coveragePercent": "73.8",
@@ -605,6 +605,7 @@
     ],
     "src/svg/safe.ts": [
       "test/unit/mermaid-xml.test.ts",
+      "test/unit/svg-animation.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/tex-svg-sanitize.test.ts"
     ],
@@ -1263,6 +1264,9 @@
       "src/types.ts"
     ],
     "test/unit/review-page.test.ts": [],
+    "test/unit/svg-animation.test.ts": [
+      "src/svg/safe.ts"
+    ],
     "test/unit/svg-compare.test.ts": [],
     "test/unit/svg-output-safety.test.ts": [
       "src/index.ts",

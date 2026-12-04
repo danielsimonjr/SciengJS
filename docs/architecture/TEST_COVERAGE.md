@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 126 |
-| Total Test Files | 138 |
+| Total Test Files | 139 |
 | Source Files with Tests | 93 |
 | Source Files without Tests | 33 |
 | Coverage (raw, direct-import) | **73.8%** |
@@ -172,7 +172,7 @@ The following 33 source files are not directly imported by any test file:
 | `raster/index.ts` | `graph-network.test.ts`, `mermaid-xml.test.ts`, `raster.test.ts`, `svg-output-safety.test.ts` |
 | `raster/warnings.ts` | `raster-warnings.test.ts` |
 | `src/registry.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts`, `tex-wiring.test.ts` |
-| `svg/safe.ts` | `mermaid-xml.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
+| `svg/safe.ts` | `mermaid-xml.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/parse.ts` | `sysml-parse.test.ts`, `sysml-views.test.ts` |
 | `sysml/render.ts` | `sysml-corpus.test.ts`, `sysml-views.test.ts` |
 | `sysml/tokens.ts` | `sysml-parse.test.ts` |
@@ -309,6 +309,7 @@ The following 33 source files are not directly imported by any test file:
 | `unit/render-bom.test.ts` | 3 files |
 | `unit/render.test.ts` | 4 files |
 | `unit/review-page.test.ts` | 0 files |
+| `unit/svg-animation.test.ts` | 1 files |
 | `unit/svg-compare.test.ts` | 0 files |
 | `unit/svg-output-safety.test.ts` | 5 files |
 | `unit/svg-sanitize.test.ts` | 2 files |
