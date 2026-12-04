@@ -415,7 +415,9 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
 
 ### STEP, IGES, BREP
 
-- Input: the file bytes. The option `linearUnit` sets the output unit (millimeter by default) for STEP and IGES.
+- Input: the file bytes. The option `linearUnit` sets the output unit for STEP and IGES. The values are `millimeter` (the default), `centimeter`, `meter`, `inch` and `foot`. Any other value rejects with `E_INPUT`.
+- The reader converts the lengths of the file from the length unit that the file declares to the output unit. A STEP file declares an SI unit (the metre, with or without a prefix). It can also declare a conversion based unit, such as the inch or the foot. The reader converts a conversion based unit with the factor that the file gives. The SI prefixes are `EXA`, `KILO`, `HECTO`, `DECA`, `DECI`, `CENTI`, `MILLI`, `MICRO` and `NANO`. An IGES file declares the units flag 1 to 11 (parameter 14), or the flag 3 and a unit name (parameter 15).
+- A length unit that the reader does not convert rejects with `E_UNSUPPORTED`, and the message names the unit. Four kinds of unit reject. The first is an SI prefix other than the ones above. The second is a STEP length unit that is neither an SI unit nor a conversion based unit. The third is an IGES units flag other than 1 to 11. The fourth is an IGES unit name that is not one of `IN`, `INCH`, `MM`, `FT`, `MI`, `M`, `KM`, `MIL`, `UM`, `CM` and `UIN`. The reader reads such a unit wrongly without a warning, so the check runs before the reader.
 - The face colors of the source carry into the glTF materials.
 - The `dxf` output takes the option `z` only. Its coordinates are in millimeters, the default unit of the reader. The `linearUnit` option is not accepted by `dxf`.
 - The face colors of the source give the colour warning of the `dxf` output.
