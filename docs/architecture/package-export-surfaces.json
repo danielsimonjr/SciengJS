@@ -323,6 +323,8 @@
       "tokenize"
     ],
     "tex": [
+      "ALLOWED_ATTRIBUTES",
+      "ALLOWED_ELEMENTS",
       "BUNDLES",
       "BundleEntry",
       "BundleName",
@@ -357,6 +359,7 @@
       "Type1Glyph",
       "bundleUrl",
       "cachePath",
+      "checkTexSvg",
       "createSpecials",
       "decryptType1",
       "detectBundles",
@@ -377,6 +380,7 @@
       "renderTikzSvg",
       "runProgram",
       "sanitize",
+      "seeker",
       "splitPreamble",
       "texCoreFiles",
       "treeName",

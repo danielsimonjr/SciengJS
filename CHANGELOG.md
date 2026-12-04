@@ -16,12 +16,16 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Fixed
 
+- The time of the TeX package scan grew with the square of the source size. Each unclosed package, library, class or option line made the scan read to the end of the source again. Each unclosed verbatim environment did the same. A 188 KB source stopped the thread of the caller for 18 s. The scan is now linear (128000 unclosed lines in 0.4 s), and it runs only in the render worker, under `timeoutMs`. Affected: 0.10.0 to 1.0.9.
+- One `tikz` render could download the core TeX bundle two times. The parent process did not keep the error of a failed load, and the worker loaded the bundle again. The worker now reports the error of the parent load after its package scan, and the time of the parent load counts against `timeoutMs`. Two loads of one bundle at the same time in one thread share one request. Affected: 0.10.0 to 1.0.9.
 - A TeX error in a `tikz` source gave a line number that was 2 or more higher than the line in the source. The wrapper added lines. The wrapper adds no line break now, so the line of an error is the line of the source. A `\documentclass` in a comment no longer makes the source a full document.
 - The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
 
 ### Security
 
+- A `\special` in a `tikz` source could write any markup into the SVG output. The specials are `dvisvgm:raw`, `rawdef`, `rawput` and `color`. The markup could be a script, an event handler, a script-scheme or remote reference, an `image` or a `foreignObject`. In `tikz` to `pdf` the script ran in the browser stage. The TeX stage now reads the whole SVG with one allow-list walk. An item outside the drawing markup of the converter and the pgf driver rejects with `E_UNSUPPORTED` or `E_INPUT`. An SVG that passes keeps its bytes. Affected: 0.10.0 to 1.0.9.
+- The TeX bundle download read the whole body and wrote it to the cache folder before the size and sha256 check. The download now stops at the pinned size, checks the body in memory, and writes and renames a file only for a body that matches its pin. Affected: 0.10.0 to 1.0.9.
 - The lockfile moves `glob` from 14.0.3 to 14.0.6 and `minimatch` from 11.0.4 to 11.0.8. Both come in through `@mathjax/src`, `mj-context-menu` and `rimraf`. This clears the high advisory GHSA-cf2h-pxjq-68xw and the advisories GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-qxr8-q827-836c. No range in `package.json` changes.
 - One low advisory remains: KaTeX GHSA-238p-pmpm-9mq7. `mermaid` 11.17.2, a dev dependency, requires `katex` `^0.16.47`, and the fix is in 0.18.2.
 

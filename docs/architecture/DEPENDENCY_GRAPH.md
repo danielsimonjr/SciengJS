@@ -54,7 +54,7 @@ The codebase is organized into the following modules:
 - **plot**: 9 files
 - **raster**: 2 files
 - **sysml**: 8 files
-- **tex**: 17 files
+- **tex**: 18 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -116,7 +116,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./config.ts` | `loadConfig, ConfigDeps, SciengConfig` | Import |
-| `./errors.ts` | `RenderError` | Import |
+| `./errors.ts` | `isRenderError, RenderError` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
 | `./registry.ts` | `registryKey, Registry` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
@@ -165,7 +165,6 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./tex/bundles.ts` | `texCoreFiles, BundleSettings` | Import |
-| `./tex/detect.ts` | `detectBundles` | Import |
 
 **Exports:**
 - Interfaces: `BackendEntry`
@@ -1748,7 +1747,7 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `crypto` | `createHash, randomBytes` |
-| `fs/promises` | `mkdir, readFile, rename, rm, writeFile` |
+| `fs/promises` | `mkdir, readFile, rename, rm, stat, writeFile` |
 | `path` | `default` |
 | `url` | `fileURLToPath` |
 | `zlib` | `inflateRawSync` |
@@ -1777,7 +1776,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `Detection`
 - Types: `BundleName`, `LibraryKind`
-- Functions: `knownPackages`, `knownLibraries`, `libraryBundles`, `sanitize`, `detectBundles`
+- Functions: `knownPackages`, `knownLibraries`, `libraryBundles`, `seeker`, `sanitize`, `detectBundles`
 - Constants: `COLOR_TABLES`
 
 ---
@@ -1866,6 +1865,7 @@ The codebase is organized into the following modules:
 | `./dvi.ts` | `dviToSvg, DviSvg` | Import |
 | `./run.ts` | `runProgram, EngineSymbols` | Import |
 | `./specials.ts` | `createSpecials, SPECIAL_UNIT_PER_PT` | Import |
+| `./svg-guard.ts` | `checkTexSvg` | Import |
 | `./vfs.ts` | `TexTree` | Import (type-only) |
 | `./wasm.ts` | `WasmModule` | Import (type-only) |
 
@@ -1916,6 +1916,19 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `LoadedCore`, `TikzSvg`
 - Functions: `loadCore`, `wrapSource`, `renderTikzSvg`
+
+---
+
+### `src/tex/svg-guard.ts` - The allow-list walk of the SVG that the TeX stage returns.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Functions: `checkTexSvg`
+- Constants: `ALLOWED_ELEMENTS`, `ALLOWED_ATTRIBUTES`
 
 ---
 
@@ -1977,12 +1990,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/worker/protocol.ts` - Type definitions (3 interfaces, 1 type aliases)
+### `src/worker/protocol.ts` - The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
+| `../errors.ts` | `RenderErrorCode` | Import (type-only) |
 | `../types.ts` | `InputType, OutputFormat, RenderAsset, RenderOptions` | Import (type-only) |
 
 **Exports:**
@@ -2102,8 +2116,8 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 57 files |
-| `src/worker/protocol` | 2 files | 34 files |
+| `src/errors` | 0 files | 59 files |
+| `src/worker/protocol` | 3 files | 34 files |
 | `src/graph/text` | 0 files | 17 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/browser/render` | 7 files | 7 files |
@@ -2117,10 +2131,10 @@ The codebase is organized into the following modules:
 | `src/mermaid/common` | 2 files | 8 files |
 | `src/mermaid/render` | 6 files | 4 files |
 | `src/config` | 3 files | 6 files |
+| `src/tex/render` | 7 files | 2 files |
 | `src/core` | 7 files | 1 file |
 | `src/graph/dot` | 2 files | 6 files |
 | `src/mermaid/backend-png` | 8 files | 0 files |
-| `src/tex/render` | 6 files | 2 files |
 | `src/mesh/read` | 1 file | 6 files |
 | `src/plot/plotter` | 3 files | 4 files |
 | `src/sysml/render` | 3 files | 4 files |
@@ -2280,7 +2294,7 @@ graph TD
         N87[index]
         N88[preamble]
         N89[render]
-        N90[...7 more]
+        N90[...8 more]
     end
 
     subgraph Worker
@@ -2392,17 +2406,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 325 |
+| Total Source Files | 330 |
 | Subsystems | 17 |
-| Total Lines of Code | 39895 |
-| Total Exports | 814 |
+| Total Lines of Code | 40914 |
+| Total Exports | 818 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
 | Total Interfaces | 165 |
-| Total Functions | 328 |
+| Total Functions | 330 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 108 |
+| Type-only Imports | 109 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

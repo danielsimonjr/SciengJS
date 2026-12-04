@@ -134,6 +134,7 @@
           {
             "file": "./errors.ts",
             "imports": [
+              "isRenderError",
               "RenderError"
             ]
           },
@@ -266,12 +267,6 @@
             "imports": [
               "texCoreFiles",
               "BundleSettings"
-            ]
-          },
-          {
-            "file": "./tex/detect.ts",
-            "imports": [
-              "detectBundles"
             ]
           }
         ],
@@ -4801,6 +4796,7 @@
               "readFile",
               "rename",
               "rm",
+              "stat",
               "writeFile"
             ]
           },
@@ -4893,6 +4889,7 @@
           "knownPackages",
           "knownLibraries",
           "libraryBundles",
+          "seeker",
           "sanitize",
           "detectBundles"
         ],
@@ -4903,6 +4900,7 @@
           "knownPackages",
           "knownLibraries",
           "libraryBundles",
+          "seeker",
           "sanitize",
           "detectBundles"
         ],
@@ -5297,6 +5295,12 @@
             ]
           },
           {
+            "file": "./svg-guard.ts",
+            "imports": [
+              "checkTexSvg"
+            ]
+          },
+          {
             "file": "./vfs.ts",
             "imports": [
               "TexTree"
@@ -5466,6 +5470,32 @@
           "renderTikzSvg"
         ]
       },
+      "src/tex/svg-guard.ts": {
+        "description": "The allow-list walk of the SVG that the TeX stage returns.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ALLOWED_ELEMENTS",
+          "ALLOWED_ATTRIBUTES",
+          "checkTexSvg"
+        ],
+        "functions": [
+          "checkTexSvg"
+        ],
+        "constants": [
+          "ALLOWED_ELEMENTS",
+          "ALLOWED_ATTRIBUTES"
+        ]
+      },
       "src/tex/tfm.ts": {
         "description": "Reads the character widths and the design size of a TFM file.",
         "externalDependencies": [],
@@ -5581,7 +5611,7 @@
         "exports": []
       },
       "src/worker/protocol.ts": {
-        "description": "Type definitions (3 interfaces, 1 type aliases)",
+        "description": "The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5589,6 +5619,13 @@
             "file": "../config.ts",
             "imports": [
               "NetworkPolicy"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderErrorCode"
             ],
             "typeOnly": true
           },
@@ -6045,6 +6082,7 @@
         "src/tex/run.ts",
         "src/tex/specials.ts",
         "src/tex/stage.ts",
+        "src/tex/svg-guard.ts",
         "src/tex/tfm.ts",
         "src/tex/type1.ts",
         "src/tex/vfs.ts",
