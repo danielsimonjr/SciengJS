@@ -19,7 +19,7 @@
 //        node scripts/release-guard.mjs --after-publish <tarball>
 //   <tarball>       A tarball from `npm pack`. The output gives its shasum.
 //   --build-only    Run the build and pack checks only. CI uses it on every change.
-//   --bundle-url    Replace the release URL of the requirements file. {version} stands for the version.
+//   --bundle-url    Replace the release URL that the built engine holds (dist/config.js). {version} stands for the version.
 //   --after-publish Compare the tarball with the registry entry of the published version.
 //   --root          The package folder. Default: the parent folder of this script.
 //   --requirements  The requirements file. Default: release-requirements.json next to this script.
@@ -46,7 +46,8 @@ const REQUIRED_KEYS = [
   "changelog",
   "bundlePins",
   "shippedBundlePins",
-  "bundleUrl",
+  "bundleUrlModule",
+  "bundleUrlExport",
   "fetchTimeoutMs",
   "registryTimeoutMs",
   "requiredFiles",
@@ -470,7 +471,7 @@ function checkPublished({ tarball, pkg, io }) {
  * @param {string} options.root The package folder, for messages.
  * @param {string[]} options.argv
  * @param {object} options.requirements
- * @param {object} options.io readText, readBinary, listFiles, mtime, sourceExists, packDryRun, git, npmView, npmViewDist, fetchAsset
+ * @param {object} options.io readText, readBinary, listFiles, mtime, sourceExists, packDryRun, git, npmView, npmViewDist, fetchAsset, bundleUrl
  * @returns {Promise<{ ok: boolean, lines: string[] }>}
  */
 export async function runGuard({ argv, requirements, io }) {
@@ -571,9 +572,18 @@ export async function runGuard({ argv, requirements, io }) {
   } catch {
     pins = undefined;
   }
-  const bundles = await checkBundles({
+  let bundleUrl;
+  const urlProblems = [];
+  if (args.bundleUrl === undefined) {
+    try {
+      bundleUrl = await io.bundleUrl(pkg.version);
+    } catch (error) {
+      urlProblems.push(problem("bundle-url", `the release URL of the TeX bundles is not readable from ${requirements.bundleUrlModule}: ${firstLine(error?.message ?? error)}`));
+    }
+  }
+  const bundles = urlProblems.length > 0 ? urlProblems : await checkBundles({
     pins,
-    baseUrl: args.bundleUrl ?? requirements.bundleUrl,
+    baseUrl: args.bundleUrl ?? bundleUrl,
     version: pkg.version,
     fetchAsset: io.fetchAsset,
     timeoutMs: requirements.fetchTimeoutMs,
@@ -599,6 +609,27 @@ function walk(root, folder) {
   return found;
 }
 
+/**
+ * Reads the release URL of the TeX bundles of one version from the built engine. The engine uses the same function
+ * for the default of `texBundleUrl`, so the URL is written once, in `src/config.ts`.
+ *
+ * @param {object} options
+ * @param {string} options.root The package folder.
+ * @param {{ bundleUrlModule: string, bundleUrlExport: string }} options.requirements
+ * @param {string} options.version
+ * @returns {Promise<string>}
+ */
+export async function readBundleUrl({ root, requirements, version }) {
+  const file = path.join(root, requirements.bundleUrlModule);
+  if (!existsSync(file)) throw new Error(`${requirements.bundleUrlModule} does not exist; run the build first`);
+  const module = await import(pathToFileURL(file).href);
+  const make = module[requirements.bundleUrlExport];
+  if (typeof make !== "function") throw new Error(`${requirements.bundleUrlModule} exports no function ${requirements.bundleUrlExport}`);
+  const url = make(version);
+  if (typeof url !== "string" || !url.startsWith("https://")) throw new Error(`${requirements.bundleUrlExport} returned ${JSON.stringify(url)}, not an https URL`);
+  return url;
+}
+
 /** The input and output that the command line uses. */
 function realIo(root, requirements) {
   const run = (command, args, timeout) => {
@@ -622,7 +653,8 @@ function realIo(root, requirements) {
     },
     sourceExists: (rel) => existsSync(path.join(root, rel)),
     packDryRun: () => {
-      const result = run("npm", ["pack", "--dry-run", "--json", "--ignore-scripts", "--loglevel=error"], requirements.registryTimeoutMs);
+      // `--no-update-notifier`: with a cold npm cache, npm asks the registry for its own latest version after the command.
+      const result = run("npm", ["pack", "--dry-run", "--json", "--ignore-scripts", "--no-update-notifier", "--loglevel=error"], requirements.registryTimeoutMs);
       if (result.status !== 0) throw new Error(`npm pack --dry-run failed: ${firstLine(result.stderr) || firstLine(result.stdout)}`);
       return JSON.parse(result.stdout.slice(result.stdout.indexOf("[")))[0].files.map((file) => file.path);
     },
@@ -634,6 +666,7 @@ function realIo(root, requirements) {
     npmView: (name) => run("npm", ["view", name, "versions", "--json", "--loglevel=error"], requirements.registryTimeoutMs),
     npmViewDist: (name, version) => run("npm", ["view", `${name}@${version}`, "dist", "--json", "--loglevel=error"], requirements.registryTimeoutMs),
     fetchAsset: defaultFetchAsset,
+    bundleUrl: (version) => readBundleUrl({ root, requirements, version }),
   };
 }
 

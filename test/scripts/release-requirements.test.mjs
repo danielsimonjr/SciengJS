@@ -3,7 +3,7 @@
 import { describe, expect, test } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import { entryFilesOf, loadRequirements } from "../../scripts/release-guard.mjs";
 
 const ROOT = join(import.meta.dir, "..", "..");
@@ -68,10 +68,26 @@ describe("the manifest, the build and the engine agree with the guard", () => {
     expect(build.declarationMap).toBeFalsy();
     expect(pkg.files).not.toContain("src");
   });
-  test("the release URL equals the default of the engine", () => {
-    const base = /const RELEASE_URL_BASE = "([^"]+)"/.exec(read("src/config.ts"))?.[1];
-    expect(base).toBeDefined();
-    expect(requirements.bundleUrl).toBe(`${base}/v{version}/`);
+  test("the release URL is written once, in src/config.ts, and the requirements hold no URL", () => {
+    const holders = [];
+    for (const folder of ["src", "scripts", "tools", ".github"]) {
+      for (const entry of readdirSync(join(ROOT, folder), { recursive: true, withFileTypes: true })) {
+        if (!entry.isFile() || !/\.(ts|mjs|js|json|ya?ml)$/.test(entry.name)) continue;
+        const file = join(entry.parentPath ?? entry.path, entry.name);
+        if (readFileSync(file, "utf8").includes("releases/download")) holders.push(relative(ROOT, file).split(sep).join("/"));
+      }
+    }
+    expect(holders).toEqual(["src/config.ts"]);
+    expect(JSON.stringify(requirements)).not.toContain("https://");
+    expect(requirements.bundleUrl).toBeUndefined();
+  });
+  test("the guard reads the URL from the function that the engine uses for its default", async () => {
+    const config = read("src/config.ts");
+    expect(config).toContain(`export function ${requirements.bundleUrlExport}(engineVersion: string): string`);
+    expect(config).toContain(`texBundleUrl: ${requirements.bundleUrlExport}(engineVersion)`);
+    expect(requirements.bundleUrlModule).toBe(`${requirements.outputFolder}/config.js`);
+    const module = await import("../../src/config.ts");
+    expect(module[requirements.bundleUrlExport]("1.2.3")).toMatch(/^https:\/\/.+\/v1\.2\.3\/$/);
   });
   test("the guard files and the pin lists that it names exist", () => {
     for (const file of [requirements.changelog, requirements.bundlePins, requirements.procedure, ...requirements.buildInputs]) {

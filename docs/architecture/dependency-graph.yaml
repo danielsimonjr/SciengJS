@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 351
+  totalFiles: 352
   totalModules: 3
-  totalExports: 856
+  totalExports: 858
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -59,6 +59,7 @@ modules:
         - readTarEntries
         - checkTarball
         - runGuard
+        - readBundleUrl
     tools/tex/add-bundle-package.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -870,6 +871,7 @@ modules:
         - SciengConfig
         - ConfigDeps
         - DEFAULT_ASSETS_URL
+        - defaultTexBundleUrl
         - loadConfig
     src/core.ts:
       externalDependencies: []
@@ -4462,6 +4464,7 @@ modules:
         - node:http
         - node:os
         - node:path
+        - node:url
         - node:zlib
       internalDependencies:
         - file: scripts/release-guard.mjs
@@ -4475,6 +4478,7 @@ modules:
             - defaultFetchAsset
             - entryFilesOf
             - loadRequirements
+            - readBundleUrl
             - readTarEntries
             - runGuard
           typeOnly: false
@@ -4499,6 +4503,10 @@ modules:
           imports:
             - entryFilesOf
             - loadRequirements
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - '*'
           typeOnly: false
       exports: []
     test/scripts/temp-leaks.test.mjs:
@@ -4650,6 +4658,17 @@ modules:
       exports:
         - Restore
         - blockNetwork
+    test/support/network-spy.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:dns
+        - node:fs
+        - node:module
+        - node:net
+        - node:path
+      internalDependencies: []
+      exports: []
     test/support/page-checker.ts:
       externalDependencies: []
       nodeDependencies:
@@ -7645,11 +7664,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 351
-  totalSourceFiles: 351
+  totalTypeScriptFiles: 352
+  totalSourceFiles: 352
   totalModules: 3
-  totalLinesOfCode: 45609
-  totalExports: 856
+  totalLinesOfCode: 45858
+  totalExports: 858
   entryRoots: 118
   reachableFiles: 118
   dormantFiles: 8
@@ -7667,7 +7686,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 7
   totalInterfaces: 170
-  totalFunctions: 357
+  totalFunctions: 359
   totalTypeGuards: 6
   totalEnums: 0
   totalConstants: 93

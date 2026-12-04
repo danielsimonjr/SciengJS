@@ -297,6 +297,7 @@
       "bundledFontPathIn",
       "capabilitiesWithRegistry",
       "checkAssetsUrl",
+      "defaultTexBundleUrl",
       "findPair",
       "inputError",
       "isRenderError",

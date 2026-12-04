@@ -212,6 +212,7 @@
       "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
+      "test/scripts/release-requirements.test.mjs",
       "test/unit/assets.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/config-assets.test.ts",
@@ -820,7 +821,9 @@
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
-    "test/scripts/release-requirements.test.mjs": [],
+    "test/scripts/release-requirements.test.mjs": [
+      "src/config.ts"
+    ],
     "test/scripts/temp-leaks.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],

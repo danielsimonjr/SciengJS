@@ -3,10 +3,11 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import {
   checkBuild,
@@ -18,12 +19,14 @@ import {
   defaultFetchAsset,
   entryFilesOf,
   loadRequirements,
+  readBundleUrl,
   readTarEntries,
   runGuard,
 } from "../../scripts/release-guard.mjs";
 
 const ROOT = join(import.meta.dir, "..", "..");
 const SCRIPT = join(ROOT, "scripts", "release-guard.mjs");
+const SPY = join(ROOT, "test", "support", "network-spy.mjs");
 const requirements = loadRequirements(join(ROOT, "scripts", "release-requirements.json"));
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -425,6 +428,7 @@ function fakeIo(over = {}) {
     git: (args) => (calls.push(["git", ...args]), args[0] === "status" ? "" : "abc123\n"),
     npmView: () => (calls.push(["npmView"]), { status: 0, stdout: '["1.0.0"]', stderr: "" }),
     fetchAsset: async (url) => (calls.push(["fetch", url]), { status: 200, bytes: bundle.length, sha256: sha256(bundle) }),
+    bundleUrl: async (version) => (calls.push(["bundleUrl", version]), `https://example.test/rel/v${version}/`),
     ...over,
   };
   return io;
@@ -470,6 +474,28 @@ describe("runGuard", () => {
     expect(ok).toBe(false);
     expect(lines.join("\n")).toContain("already on the registry");
     expect(io.calls.some((c) => c[0] === "fetch")).toBe(true);
+  });
+
+  test("the bundles are read at the URL that the engine gives for the version, not at a URL of the guard", async () => {
+    const io = fakeIo();
+    await guard(io);
+    expect(io.calls.filter((c) => c[0] === "bundleUrl")).toEqual([["bundleUrl", "2.0.0"]]);
+    expect(io.calls.filter((c) => c[0] === "fetch")).toEqual([["fetch", "https://example.test/rel/v2.0.0/core.sctb"]]);
+  });
+
+  test("a URL that the engine cannot give fails the guard and fetches nothing", async () => {
+    const io = fakeIo({ bundleUrl: async () => { throw new Error("dist/config.js does not exist; run the build first"); } });
+    const { ok, lines } = await guard(io);
+    expect(ok).toBe(false);
+    expect(lines.join("\n")).toContain("dist/config.js");
+    expect(io.calls.some((c) => c[0] === "fetch")).toBe(false);
+  });
+
+  test("the option --bundle-url replaces the URL of the engine", async () => {
+    const io = fakeIo();
+    await guard(io, ["--bundle-url", "https://mirror.test/v{version}/"]);
+    expect(io.calls.some((c) => c[0] === "bundleUrl")).toBe(false);
+    expect(io.calls.filter((c) => c[0] === "fetch")).toEqual([["fetch", "https://mirror.test/v2.0.0/core.sctb"]]);
   });
 
   test("a missing release asset fails and names the file", async () => {
@@ -603,4 +629,116 @@ describe("the command line", () => {
     expect(result.status).toBe(1);
     expect(`${result.stdout}${result.stderr}`).toContain("none.json");
   });
+});
+
+describe("readBundleUrl", () => {
+  let dir;
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), "sciengjs-bundle-url-"));
+    mkdirSync(join(dir, "dist"));
+    writeFileSync(
+      join(dir, "dist", "config.js"),
+      [
+        "export const defaultTexBundleUrl = (version) => 'https://example.test/r/v' + version + '/';",
+        "export const notAFunction = 3;",
+        "export const plain = () => 'http://example.test/';",
+        "",
+      ].join("\n"),
+    );
+  });
+  afterAll(() => {
+    rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+  });
+  const reqs = (over = {}) => ({ bundleUrlModule: "dist/config.js", bundleUrlExport: "defaultTexBundleUrl", ...over });
+
+  test("returns what the function of the built module gives for the version", async () => {
+    expect(await readBundleUrl({ root: dir, requirements: reqs(), version: "3.1.4" })).toBe("https://example.test/r/v3.1.4/");
+  });
+  test("a module that is not built fails and says to build", async () => {
+    await expect(readBundleUrl({ root: dir, requirements: reqs({ bundleUrlModule: "dist/none.js" }), version: "1.0.0" })).rejects.toThrow(/dist\/none\.js does not exist; run the build first/);
+  });
+  test("an export that is not a function fails and names the export", async () => {
+    await expect(readBundleUrl({ root: dir, requirements: reqs({ bundleUrlExport: "notAFunction" }), version: "1.0.0" })).rejects.toThrow(/exports no function notAFunction/);
+    await expect(readBundleUrl({ root: dir, requirements: reqs({ bundleUrlExport: "missing" }), version: "1.0.0" })).rejects.toThrow(/exports no function missing/);
+  });
+  test("a URL that is not https fails", async () => {
+    await expect(readBundleUrl({ root: dir, requirements: reqs({ bundleUrlExport: "plain" }), version: "1.0.0" })).rejects.toThrow(/not an https URL/);
+  });
+});
+
+describe("--build-only makes no network call", () => {
+  let fixture;
+  let requirementsFile;
+  /** Runs a script with node under the network spy. Returns the result and the lines that the spy wrote. */
+  const run = (script, args, spyScript) => {
+    const log = join(fixture, `spy-${Math.random().toString(36).slice(2)}.log`);
+    const result = spawnSync("node", [script, ...args], {
+      encoding: "utf8",
+      cwd: fixture,
+      env: {
+        ...process.env,
+        NODE_OPTIONS: `--import=${pathToFileURL(SPY).href}`,
+        SCIENG_SPY_LOG: log,
+        SCIENG_SPY_SCRIPT: spyScript,
+        npm_config_cache: join(fixture, "npm-cache"),
+        npm_config_loglevel: "error",
+      },
+      timeout: 110000,
+    });
+    const lines = existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean) : [];
+    return { result, lines };
+  };
+
+  beforeAll(() => {
+    fixture = mkdtempSync(join(tmpdir(), "sciengjs-release-guard-net-"));
+    for (const folder of ["src", "src/tex", "dist", "scripts"]) mkdirSync(join(fixture, folder));
+    writeFileSync(join(fixture, "package.json"), JSON.stringify({ name: "fixture-pkg", version: "0.0.1", main: "./dist/index.js", types: "./dist/index.d.ts", files: ["dist"] }));
+    writeFileSync(join(fixture, "README.md"), "x\n");
+    writeFileSync(join(fixture, "LICENSE"), "x\n");
+    writeFileSync(join(fixture, "src", "index.ts"), "export const a = 1;\n");
+    writeFileSync(join(fixture, "src", "tex", "bundles.json"), "[]");
+    writeFileSync(join(fixture, "dist", "index.js"), "export const a = 1;\n");
+    writeFileSync(join(fixture, "dist", "index.d.ts"), "export declare const a = 1;\n");
+    const later = new Date(Date.now() + 10000);
+    utimesSync(join(fixture, "dist", "index.js"), later, later);
+    utimesSync(join(fixture, "dist", "index.d.ts"), later, later);
+    requirementsFile = join(fixture, "requirements.json");
+    writeFileSync(
+      requirementsFile,
+      JSON.stringify({ ...requirements, buildInputs: ["package.json"], requiredFiles: ["LICENSE", "README.md", "package.json", "dist/index.js", "dist/index.d.ts"], forbidden: [] }),
+    );
+    writeFileSync(
+      join(fixture, "scripts", "probe-network.mjs"),
+      [
+        'import net from "node:net";',
+        'import { execFileSync } from "node:child_process";',
+        'try { net.connect(1, "127.0.0.1"); } catch {}',
+        'try { await fetch("http://127.0.0.1:1/"); } catch {}',
+        'try { execFileSync(process.execPath, ["-e", ""]); } catch {}',
+        "",
+      ].join("\n"),
+    );
+  });
+  afterAll(() => {
+    rmSync(fixture, { recursive: true, force: true, maxRetries: 5 });
+  });
+
+  test("the spy sees a socket, a fetch and a child process, so an empty log means something", () => {
+    const { lines } = run(join(fixture, "scripts", "probe-network.mjs"), [], "probe-network.mjs");
+    const kinds = lines.map((line) => line.split(" ")[1]);
+    expect(kinds).toContain("connect");
+    expect(kinds).toContain("fetch");
+    expect(kinds).toContain("spawn");
+  }, 120000);
+
+  test("a built tree passes, and the only child process is the dry run of npm pack", () => {
+    const { result, lines } = run(SCRIPT, ["--build-only", "--root", fixture, "--requirements", requirementsFile], "release-guard.mjs");
+    expect(`${result.stdout}${result.stderr}`).toContain("ok    pack:");
+    expect(result.status).toBe(0);
+    const network = lines.filter((line) => /^\d+ (connect|lookup|fetch)$/.test(line));
+    expect(network).toEqual([]);
+    const spawned = lines.filter((line) => /^\d+ spawn /.test(line)).map((line) => line.replace(/^\d+ spawn /, ""));
+    expect(spawned.length).toBeGreaterThan(0);
+    for (const command of spawned) expect(command).toMatch(/^npm pack --dry-run /);
+  }, 120000);
 });

@@ -7,7 +7,8 @@
   "changelog": "CHANGELOG.md",
   "bundlePins": "src/tex/bundles.json",
   "shippedBundlePins": "dist/tex/bundles.json",
-  "bundleUrl": "https://github.com/danielsimonjr/sciengjs/releases/download/v{version}/",
+  "bundleUrlModule": "dist/config.js",
+  "bundleUrlExport": "defaultTexBundleUrl",
   "fetchTimeoutMs": 180000,
   "registryTimeoutMs": 60000,
   "requiredFiles": [

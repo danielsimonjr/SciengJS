@@ -48,6 +48,22 @@ describe("the release procedure", () => {
     }
   });
 
+  test("the step before the publish step runs the guard on the tarball that the publish step names", () => {
+    const publish = steps.findIndex((line) => /npm publish/.test(line));
+    expect(steps.filter((line) => /npm publish/.test(line)).length).toBe(1);
+    expect(publish).toBeGreaterThan(0);
+    expect(steps[publish - 1]).toContain("`bun run check:release <tarball>`");
+    expect(steps[publish]).toContain("`npm publish <tarball> --ignore-scripts");
+  });
+
+  test("the procedure says that the publish of a tarball runs no script, and the script prepublishOnly runs the same guard", () => {
+    expect(section).toContain("`npm publish <tarball>` runs no lifecycle script");
+    expect(section).toContain("`prepublishOnly`");
+    expect(scripts).toContain("prepublishOnly");
+    const all = JSON.parse(read("package.json")).scripts;
+    expect(all.prepublishOnly).toBe(all["check:release"]);
+  });
+
   test("each sentence of a step has at most 20 words", () => {
     const long = [];
     for (const line of steps) {

@@ -75,7 +75,7 @@ The release machine runs the steps below, in order. Replace `X.Y.Z` with the new
 14. Run `bun run check:published <tarball>`. The command checks that the registry shasum equals the shasum of the local tarball.
 15. Make an empty folder. Run `npm install @danielsimonjr/sciengjs@X.Y.Z` in it. Render one `dot` input to `svg` and one `tikz` input to `svg`. The `tikz` render downloads the core bundle from the release URL.
 
-The command `npm publish <tarball>` runs no lifecycle script, so step 12 is the guard. The script `prepublishOnly` runs the same guard when someone runs `npm publish` in the package folder. The data of the guard is in `scripts/release-requirements.json`. It holds the required files, the forbidden files and the release URL. The package ships no source map, because the package ships no source.
+The command `npm publish <tarball>` runs no lifecycle script, so step 12 is the guard. The script `prepublishOnly` runs the same guard when someone runs `npm publish` in the package folder. The data of the guard is in `scripts/release-requirements.json`. It holds the required files and the forbidden files. The guard reads the release URL from the function `defaultTexBundleUrl` of the built `dist/config.js`. The engine uses the same function for its default `texBundleUrl`, so the URL is written once, in `src/config.ts`. The package ships no source map, because the package ships no source.
 
 ## Increments
 

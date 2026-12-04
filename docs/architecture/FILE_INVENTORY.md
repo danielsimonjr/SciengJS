@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 351
+**Total files**: 352
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 118 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 184 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 185 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 41 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **351** | |
+| **Total** | **352** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 126 |
-| `tests` | 184 |
+| `tests` | 185 |
 | `tools` | 41 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 232 |
+| `(root)` | 233 |
 | `@danielsimonjr/sciengjs` | 119 |
 
 ## All files
@@ -47,7 +47,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 99 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 41 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 107 |
-| `scripts/release-guard.mjs` | (root) | tools | tool | 673 |
+| `scripts/release-guard.mjs` | (root) | tools | tool | 706 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 23 |
@@ -61,7 +61,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 35 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 617 |
-| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 251 |
+| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 259 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 150 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 58 |
 | `src/graph/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
@@ -205,9 +205,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/tex-timeout.node.mjs` | (root) | tests | test | 48 |
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
 | `test/node/worker.node.mjs` | (root) | tests | test | 45 |
-| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 606 |
-| `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 95 |
-| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 99 |
+| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 745 |
+| `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 111 |
+| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 115 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 86 |
 | `test/smoke/smoke.mjs` | (root) | tests | test | 242 |
 | `test/support/assets-fixture.ts` | (root) | tests | test | 131 |
@@ -216,6 +216,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/gallery.ts` | (root) | tests | test | 198 |
 | `test/support/glb-reader.ts` | (root) | tests | test | 172 |
 | `test/support/network-guard.ts` | (root) | tests | test | 44 |
+| `test/support/network-spy.mjs` | (root) | tests | test | 37 |
 | `test/support/page-checker.ts` | (root) | tests | test | 414 |
 | `test/support/pdf-inspect.ts` | (root) | tests | test | 100 |
 | `test/support/png-decode.ts` | (root) | tests | test | 114 |

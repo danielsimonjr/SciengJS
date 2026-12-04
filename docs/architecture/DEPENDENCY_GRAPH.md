@@ -88,7 +88,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/config.ts` - Resolves the configuration. Precedence: call option, then environment, then file, then default.
+### `src/config.ts` - The release URL that holds the TeX bundles of one engine version. The engine uses it as the default of `texBundleUrl`,
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -107,7 +107,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `SciengConfig`, `ConfigDeps`
 - Types: `NetworkPolicy`
-- Functions: `loadConfig`
+- Functions: `defaultTexBundleUrl`, `loadConfig`
 - Constants: `DEFAULT_ASSETS_URL`
 
 ---
@@ -2468,14 +2468,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 351 |
+| Total Source Files | 352 |
 | Subsystems | 18 |
-| Total Lines of Code | 45609 |
-| Total Exports | 856 |
+| Total Lines of Code | 45858 |
+| Total Exports | 858 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
 | Total Interfaces | 170 |
-| Total Functions | 357 |
+| Total Functions | 359 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
 | Type-only Imports | 122 |
