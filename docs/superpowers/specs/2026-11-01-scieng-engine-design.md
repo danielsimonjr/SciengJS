@@ -84,6 +84,7 @@ export function capabilities(config?: Partial<SciengConfig>): Promise<Capability
 ```
 
 - `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers two resource limits: the source size (`maxSourceBytes`) and the heap of the render worker (`maxMemoryMb`).
+- A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges` and `brep` are bytes, and `render` does not change them.
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
 
@@ -208,6 +209,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - CAD documents only: a 3MF file (`3mf`) and a Markdown report of the design for manufacture (`md`).
 - CAD documents, STEP, IGES and BREP files: a DXF drawing (`dxf`).
 - CAD documents only: a one-page third-angle drawing (`pdf`).
+- Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `dxf`, `md` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
 
@@ -309,9 +311,19 @@ With `lenient: true`, the engine skips a statement with an unknown keyword to it
 - A node is one JSON object with a `type`. `extrude`, `revolve` and the transforms take one `child`. The operations take a `children` list of one node or more. `difference` subtracts the second and later children from the first.
 - A 2D profile is allowed only as the `child` of `extrude` or `revolve`. A 3D node is not allowed there.
 - An unknown key, a missing key, a wrong type, a number that is not finite, or a size that is not positive rejects with `E_INPUT`. The message gives the JSON path of the value, for example `model.children[1].radius`.
+- The numeric contract. The reader checks each number of the document before the solid operations start, in one place. The unit of a length is the millimetre.
+  - Each number is finite. A JSON number that a double cannot hold, for example `1e999`, is not finite.
+  - The limit of a length is 1e6 (one kilometre). The limit applies to the absolute value of `size`, `radius`, `radius1`, `radius2` and `height`. It also applies to each number of `offset`. It also applies to each coordinate of a `polyhedron` point or a `polygon` point. A single-precision number holds a position of 1e6 with a step of 0.06 mm, so a larger value gives no precise output. The limit is not a setting. A value over the limit rejects with `E_INPUT`. The message gives the JSON path of the value.
+  - A `size`, a `radius`, a `height` and a scale `factor` are larger than 0. A `radius1`, a `radius2` and an extrude `scale` are 0 or larger.
+  - An angle (`angles` of `rotate`, and `twist`) can be any finite number of degrees.
+  - The length of a `mirror` `normal` is from 1e-100 to 1e100, so that the squared length is a number that a double holds.
+  - A product of numbers can pass each check above and still go beyond the limit, for example three nested `scale` nodes with the factor 1000. So the reader also finds the reach of each node: an upper bound of the distance from the origin to each point of the node. The bound of a `cube` is the length of its diagonal. The bound of a `cylinder` is the square root of the sum of the squares of its `height` and its largest radius. The bound of a `sphere` or a `circle` is its radius. The bound of a `rectangle` is its diagonal. The bound of a `polyhedron` or a `polygon` is its largest point distance. The bound of an `extrude` has two parts: its `height`, and the bound of its profile times the largest of 1 and its scale values. The bound is the square root of the sum of their squares. The bound of a `revolve` is the bound of its profile. The bound of an operation is the largest bound of its children. The bound of a `translate` is the bound of its child plus the length of the offset. The bound of a `rotate` or a `mirror` is the bound of its child. The bound of a `scale` is the bound of its child times its largest factor. A node with a bound over the limit rejects with `E_INPUT`. The message gives the JSON path of the node.
+  - A STEP, IGES or BREP file that goes to `dxf` has the same limit on each vertex. A coordinate over the limit, or a coordinate that is not finite, rejects with `E_INPUT`. The check runs before the solid is built.
+  - A failure of the solid operations that the checks above do not stop rejects with `E_INPUT` and the text "the solid operations failed". The code `E_INTERNAL` is for a defect of the engine, not for a value of the document.
 - The reader counts the nodes before the solid operations start. A document with more than `maxCadNodes` nodes rejects with `E_LIMIT`.
 - The reader estimates the facets of each primitive from its segments before the solid operations start. An estimate over `maxCadFacets` rejects with `E_LIMIT`. The result of the solid operations is checked again, because an operation can add facets.
 - A `color` is three numbers from 0 to 1 (red, green, blue). A node without a colour takes the colour of the nearest parent with a colour. A face of the result keeps the colour of the primitive that made the face. Thus the cut face of a `difference` has the colour of the cutting solid. The `glb`, `html` and `png` outputs carry the colours. The `stl` output carries no colour and no name. The `3mf` output carries the colours and the names. The `dxf` output carries no colour and no name. The `md` output carries no colour and no name.
+- The names follow the rule of the colours. The mesh of the document has the name of the root node, or `model`. A primitive takes the name of the nearest node with a name, from the primitive up to a child of the root. The root name is not a face name. A face of the result keeps the name of the primitive that made the face. So the cut face of a `difference` has the name of the cutting solid. The mesh stays one closed solid. The `glb` and `3mf` outputs carry the name of each group of faces as the name of its material. A group of faces with no name keeps the material name of its colour. The `html` and `png` pages embed the `glb`. The `stl`, `dxf`, `md` and `pdf` outputs carry no face name.
 
 The `3mf` output is a 3MF Core package:
 
@@ -319,7 +331,7 @@ The `3mf` output is a 3MF Core package:
 - Each part is stored without compression, with a fixed date. Thus the same model always gives the same bytes.
 - The unit of the model is `millimeter`.
 - Each mesh is one `object` with its name. A mesh with no triangle is not written.
-- The colours are one `basematerials` group. A triangle without a colour takes the default grey of the `glb` output.
+- The colours are one `basematerials` group. A triangle without a colour takes the default grey of the `glb` output. A material has one colour and one name. The name is the face group name when the group has one. Otherwise the name is `face` and the colour values, or `default`.
 - An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
 
 The `dxf` output is a 2D drawing of a solid, in the X-Y plane. The solid is that of a CAD document, a STEP file, an IGES file or a BREP file:
