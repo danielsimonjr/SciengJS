@@ -40,8 +40,11 @@ function leftovers(): { folders: string[]; processes: string[] } {
 }
 
 const HUNG = "<!DOCTYPE html><script>for(;;){}</script>";
+// A worker floods the request guard while the page thread never ends, so the load event never comes and the CDP
+// events keep the render worker busy. On a fast host a flood alone can finish before the time limit.
 const FLOOD =
-  "<p>x</p><script>setInterval(function(){for(var i=0;i<2000;i++){fetch('http://a.invalid/'+i+'/'+'z'.repeat(2000)).catch(function(){});}},1)</script>";
+  "<p>x</p><script>new Worker(URL.createObjectURL(new Blob([\"(async()=>{for(;;){for(let i=0;i<500;i++){fetch('http://a.invalid/'+i+'/'+'z'.repeat(2000)).catch(()=>{});}await new Promise(r=>setTimeout(r,1));}})()\"],{type:'text/javascript'})));" +
+  "for(;;){}</script>";
 
 async function codeOf(work: Promise<unknown>): Promise<string> {
   try {
