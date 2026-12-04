@@ -4,6 +4,7 @@
  * compression, with a fixed date, so the same meshes always give the same bytes.
  */
 import { RenderError } from "../errors.ts";
+import { assertFinite } from "./finite.ts";
 import { DEFAULT_COLOUR, triangleGroups } from "./glb.ts";
 import type { CadMesh } from "./read.ts";
 
@@ -104,6 +105,7 @@ function modelXml(meshes: CadMesh[]): string {
       }
     }
     const p = mesh.positions;
+    assertFinite("3mf", `mesh "${mesh.name}" positions`, p);
     const vertices: string[] = [];
     for (let i = 0; i + 2 < p.length; i += 3) {
       vertices.push(`<vertex x="${coordinate(p[i]!)}" y="${coordinate(p[i + 1]!)}" z="${coordinate(p[i + 2]!)}"/>`);

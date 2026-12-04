@@ -1,4 +1,5 @@
 import { RenderError } from "../errors.ts";
+import { assertFinite } from "./finite.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 
 const MAGIC = 0x46546c67; // "glTF"
@@ -64,9 +65,10 @@ function pad4(bytes: Uint8Array, fill: number): Uint8Array {
  * by face colour, and each colour is one primitive with one material. Faces without a colour use a
  * default grey material. The positions and the normals are shared by the primitives of one mesh.
  * A mesh without triangles is left out. Input with no triangle at all rejects with E_INPUT, because a
- * glTF buffer cannot have zero bytes.
+ * glTF buffer cannot have zero bytes. A position or a normal that is not finite rejects with E_INPUT. The message
+ * names the output format, which is "glb" unless the caller writes the glb for the page of another format.
  */
-export function writeGlb(meshes: CadMesh[]): Uint8Array {
+export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
   const materials: Material[] = [];
   const materialIndex = new Map<string, number>();
   const materialOf = (key: string): number => {
@@ -93,6 +95,7 @@ export function writeGlb(meshes: CadMesh[]): Uint8Array {
     const groups = triangleGroups(mesh);
     if (groups.size === 0) continue;
     const positions = Float32Array.from(mesh.positions);
+    assertFinite(format, `mesh "${mesh.name}" positions`, positions);
     const vertexCount = positions.length / 3;
     const min = [Infinity, Infinity, Infinity];
     const max = [-Infinity, -Infinity, -Infinity];
@@ -106,6 +109,7 @@ export function writeGlb(meshes: CadMesh[]): Uint8Array {
     };
     if (mesh.normals !== undefined) {
       const normals = Float32Array.from(mesh.normals);
+      assertFinite(format, `mesh "${mesh.name}" normals`, normals);
       attributes.NORMAL = addAccessor({ bytes: bytesOf(normals), componentType: COMPONENT_FLOAT32, type: "VEC3", count: normals.length / 3 });
     }
 

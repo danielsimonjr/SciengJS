@@ -1,6 +1,6 @@
 import { RenderError } from "../errors.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
-import { readMeshes } from "./backend-glb.ts";
+import { type GlbDeps, readMeshes } from "./backend-glb.ts";
 import { stlByteLength, writeStl } from "./stl.ts";
 
 /**
@@ -8,8 +8,8 @@ import { stlByteLength, writeStl } from "./stl.ts";
  * so the render warns when the model has a colour. An output over maxMemoryMb rejects with E_LIMIT before the
  * writer starts.
  */
-export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const meshes = await readMeshes(request);
+export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
+  const meshes = await readMeshes(request, deps);
   const needed = stlByteLength(meshes);
   const limitBytes = request.settings.maxMemoryMb * 1048576;
   if (needed > limitBytes) {
