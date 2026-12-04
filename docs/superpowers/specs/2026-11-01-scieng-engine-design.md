@@ -127,7 +127,8 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 ### graph
 
 - Input: DOT text. Output: SVG text.
-- The Graphviz WASM build has no file system access and no network access. An `image`, `URL` or `href` attribute cannot fetch a file. The backend still removes `image` attributes and reports a warning, because the SVG would reference a file that the reader does not have. The backend also removes `stylesheet` attributes with a warning, because a viewer loads the style sheet of an `xml-stylesheet` instruction from its address. Any `xml-stylesheet` instruction in the output is removed too. A `URL` or `href` attribute stays as a hyperlink in the SVG. A viewer follows it only when a person clicks it.
+- The Graphviz WASM build has no file system access and no network access. An `image`, `URL` or `href` attribute cannot fetch a file. The backend still removes `image` attributes and reports a warning, because the SVG would reference a file that the reader does not have. The backend also removes `stylesheet` attributes with a warning, because a viewer loads the style sheet of an `xml-stylesheet` instruction from its address. Any `xml-stylesheet` instruction in the output is removed too. A `URL` or `href` attribute stays as a hyperlink in the SVG only when it is a fragment, a relative path, or an `http`, `https` or `mailto` URL. A viewer follows it only when a person clicks it.
+- Graphviz writes a font name into the SVG with no escape. The backend removes each `fontname` and `labelfontname` attribute, and each `FACE` attribute of an HTML-like label, whose value holds a character other than a letter, a digit, a space or one of `, . _ + -`. Each removal gives a warning.
 
 ### browser
 
@@ -440,10 +441,23 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 ## Security
 
+### SVG output
+
+The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A clean SVG comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
+
+- An element that is not an SVG drawing element (for example `script`, `iframe`, `set` or `animate`), with its content. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
+- An event handler attribute (a name that starts with `on`) and each attribute that is not on the allow-list. `data-` and `aria-` attributes stay.
+- A hyperlink (`href` of `a`) other than a fragment, a relative path, or an `http`, `https` or `mailto` URL. The check reads the URL after the references are decoded and the whitespace and control characters are removed.
+- A resource reference other than a fragment: the element goes. An `image` keeps a `data:image/png`, `jpeg`, `gif` or `webp` URL.
+- CSS (a `style` attribute, a `style` element, or an attribute value with `url(`) that holds a `url()` other than a fragment, `@import`, `image-set(`, `expression(`, a script URL, `behavior`, a binding or a CSS escape.
+- A processing instruction other than the XML declaration, and a DOCTYPE with an internal subset (that one rejects).
+
 | Risk | Control |
 |---|---|
 | A source that loops or explodes | the time limit and the heap limit of the worker; node and facet limits for CAD; `maxSourceBytes` |
 | A DOT attribute that names a file or URL | Graphviz WASM has no file system and no network; `image` attributes are removed with a warning |
+| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML and plot stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
+| A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage, with a warning, so that the SVG stays valid XML |
 | TeX file access or shell escape | a virtual file system; `\write18` off |
 | An HTML page that fetches a resource | the browser stage blocks every request except the loaded page |
 | A tampered TeX bundle | a pinned sha256 per bundle; a mismatch deletes the file |
