@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 120 |
-| Total Test Files | 114 |
-| Source Files with Tests | 86 |
+| Total Source Files | 121 |
+| Total Test Files | 116 |
+| Source Files with Tests | 87 |
 | Source Files without Tests | 34 |
-| Coverage (raw, direct-import) | **71.7%** |
+| Coverage (raw, direct-import) | **71.9%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -102,19 +102,20 @@ The following 34 source files are not directly imported by any test file:
 | Source File | Test Files |
 |-------------|------------|
 | `src/assets.ts` | `assets.test.ts` |
-| `browser/backend-pdf.ts` | `browser-stage.test.ts` |
-| `browser/backend-png.ts` | `browser-stage.test.ts` |
+| `browser/backend-pdf.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
+| `browser/backend-png.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
 | `browser/cdp.ts` | `browser-capture.test.ts`, `browser-cdp.test.ts` |
+| `browser/element.ts` | `browser-element.test.ts` |
 | `browser/flags.ts` | `browser-flags.test.ts` |
-| `browser/input.ts` | `plot-pdf.test.ts`, `browser-input.test.ts`, `plot-pdf.test.ts` |
+| `browser/input.ts` | `plot-pdf.test.ts`, `browser-element.test.ts`, `browser-input.test.ts`, `plot-pdf.test.ts` |
 | `browser/page.ts` | `mermaid-browser-capture.test.ts`, `browser-page.test.ts` |
 | `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-pinned.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
 | `browser/profile.ts` | `browser-render.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
 | `browser/render.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-kill-tree.test.ts` |
-| `src/config.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `assets.test.ts`, `config-assets.test.ts`, `config.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-large.test.ts`, `render.test.ts` |
+| `src/config.ts` | `browser-element.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `assets.test.ts`, `config-assets.test.ts`, `config.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-large.test.ts`, `render.test.ts` |
 | `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render.test.ts`, `tex-core-preload.test.ts` |
-| `src/errors.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `browser-capture.test.ts`, `cad-document.test.ts`, `config-assets.test.ts`, `errors.test.ts`, `gallery-page.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `render.test.ts`, `tex-core-preload.test.ts`, `worker-run.test.ts` |
+| `src/errors.ts` | `browser-element.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `browser-capture.test.ts`, `cad-document.test.ts`, `config-assets.test.ts`, `errors.test.ts`, `gallery-page.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `render.test.ts`, `tex-core-preload.test.ts`, `worker-run.test.ts` |
 | `graph/backend-png.ts` | `graph-png.test.ts` |
 | `graph/backend-svg.ts` | `graph-svg-backend.test.ts` |
 | `graph/dot.ts` | `graph-corpus.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `raster-warnings.test.ts` |
@@ -124,7 +125,7 @@ The following 34 source files are not directly imported by any test file:
 | `html/fetch-image.ts` | `html-fetch-image.test.ts` |
 | `html/images.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
 | `html/md.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
-| `src/index.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts` |
+| `src/index.ts` | `browser-element.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts` |
 | `math/backend-pdf.ts` | `math-backends.test.ts` |
 | `math/backend-png.ts` | `math-backends.test.ts` |
 | `math/backend-svg.ts` | `math-backends.test.ts` |
@@ -183,9 +184,9 @@ The following 34 source files are not directly imported by any test file:
 | `tex/tfm.ts` | `tex-tfm.test.ts` |
 | `tex/type1.ts` | `tex-type1.test.ts` |
 | `tex/vfs.ts` | `tex-host-names.test.ts`, `tex-vfs.test.ts` |
-| `src/types.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `render.test.ts` |
+| `src/types.ts` | `browser-element.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `render.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
-| `worker/protocol.ts` | `browser-stage.test.ts`, `cad-build.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-limit.test.ts`, `plot-pdf.test.ts` |
+| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-limit.test.ts`, `plot-pdf.test.ts` |
 | `worker/run.ts` | `worker-exec-argv.test.ts`, `worker-run.test.ts` |
 
 ---
@@ -194,6 +195,7 @@ The following 34 source files are not directly imported by any test file:
 
 | Test File | Imports from Source |
 |-----------|---------------------|
+| `integration/browser-element.test.ts` | 4 files |
 | `integration/browser-render.test.ts` | 6 files |
 | `integration/gallery.test.ts` | 0 files |
 | `integration/mermaid-browser-capture.test.ts` | 8 files |
@@ -214,6 +216,7 @@ The following 34 source files are not directly imported by any test file:
 | `unit/assets.test.ts` | 2 files |
 | `unit/browser-capture.test.ts` | 3 files |
 | `unit/browser-cdp.test.ts` | 1 files |
+| `unit/browser-element.test.ts` | 5 files |
 | `unit/browser-flags.test.ts` | 1 files |
 | `unit/browser-input.test.ts` | 1 files |
 | `unit/browser-kill-tree.test.ts` | 1 files |

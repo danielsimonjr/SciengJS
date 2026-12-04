@@ -10,9 +10,9 @@
 - **Dormant files**: 8
   - **Orphaned (reachable from nothing)**: 8
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 57
+- **Potentially unused exports**: 59
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 51
+  - **Referenced in their own module**: 53
   - **Not classified**: 0
 
 ## Caveats
@@ -79,6 +79,7 @@ No other file imports these names, and their own module does not use them.
 
 No other file imports these names, but their own module uses them.
 
+- `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `PngOptions`
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/render.ts`: `PAGE_URL`
