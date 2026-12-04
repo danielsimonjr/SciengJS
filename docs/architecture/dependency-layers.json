@@ -4921,13 +4921,25 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "COLOR_TABLES",
+          "knownPackages",
+          "knownLibraries",
+          "libraryBundles",
+          "sanitize",
           "detectBundles"
         ],
         "interfaces": [
           "Detection"
         ],
         "functions": [
+          "knownPackages",
+          "knownLibraries",
+          "libraryBundles",
+          "sanitize",
           "detectBundles"
+        ],
+        "constants": [
+          "COLOR_TABLES"
         ]
       },
       "src/tex/dvi.ts": {
@@ -5124,9 +5136,22 @@
           {
             "file": "./detect.ts",
             "imports": [
+              "COLOR_TABLES",
               "detectBundles",
+              "knownLibraries",
+              "libraryBundles",
               "BundleName",
-              "Detection"
+              "Detection",
+              "LibraryKind"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./preamble.ts",
+            "imports": [
+              "preambleCommands",
+              "splitPreamble",
+              "PreambleSplit"
             ],
             "reExport": true
           },
@@ -5182,9 +5207,16 @@
           "unpackBundle",
           "BundleEntry",
           "BundleSettings",
+          "COLOR_TABLES",
           "detectBundles",
+          "knownLibraries",
+          "libraryBundles",
           "BundleName",
           "Detection",
+          "LibraryKind",
+          "preambleCommands",
+          "splitPreamble",
+          "PreambleSplit",
           "renderTikzSvg",
           "wrapSource",
           "TikzSvg"
@@ -5230,12 +5262,37 @@
           "unpackBundle",
           "BundleEntry",
           "BundleSettings",
+          "COLOR_TABLES",
           "detectBundles",
+          "knownLibraries",
+          "libraryBundles",
           "BundleName",
           "Detection",
+          "LibraryKind",
+          "preambleCommands",
+          "splitPreamble",
+          "PreambleSplit",
           "renderTikzSvg",
           "wrapSource",
           "TikzSvg"
+        ]
+      },
+      "src/tex/preamble.ts": {
+        "description": "The preamble of a bare TikZ source.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "preambleCommands",
+          "splitPreamble"
+        ],
+        "interfaces": [
+          "PreambleSplit"
+        ],
+        "functions": [
+          "preambleCommands",
+          "splitPreamble"
         ]
       },
       "src/tex/render.ts": {
@@ -5400,7 +5457,14 @@
             "file": "./detect.ts",
             "imports": [
               "detectBundles",
+              "sanitize",
               "BundleName"
+            ]
+          },
+          {
+            "file": "./preamble.ts",
+            "imports": [
+              "splitPreamble"
             ]
           },
           {
@@ -6009,6 +6073,7 @@
         "src/tex/dvi.ts",
         "src/tex/host.ts",
         "src/tex/index.ts",
+        "src/tex/preamble.ts",
         "src/tex/render.ts",
         "src/tex/run.ts",
         "src/tex/specials.ts",

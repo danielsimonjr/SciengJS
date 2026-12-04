@@ -99,7 +99,13 @@ The font `assets/fonts/LiberationSerif-Regular.ttf` is Liberation Serif Regular,
 
 ### TeX toolchain and packages
 
-The tex stage downloads its bundles on first use. The engine package holds no TeX package file and no font file. The engine package holds the pinned sha256 of each bundle in `src/tex/bundles.json`. There are four bundle files: `scieng-tex-core.sctb`, `scieng-tex-diagrams.sctb`, `scieng-tex-science.sctb` and `scieng-tex-math.sctb`. They hold unmodified files of the TeX Live 2023 archives in the table. The archives come from `tlnet-final`. Each has a sha256 pin in `tools/tex/config.json`. The core bundle also holds the WASM build of `tex.web` with `etex.ch` and the format `scieng.fmt`.
+The tex stage downloads its bundles on first use. The engine package holds no TeX package file and no font file. The engine package holds the pinned sha256 of each bundle in `src/tex/bundles.json`. There are seven bundle files: `scieng-tex-core.sctb`, `scieng-tex-diagrams.sctb`, `scieng-tex-science.sctb`, `scieng-tex-math.sctb`, `scieng-tex-tikzlibs.sctb`, `scieng-tex-tikzlibs-extra.sctb` and `scieng-tex-color.sctb`. They hold unmodified files of the TeX Live 2023 archives in the table. The archives come from `tlnet-final`. Each has a sha256 pin in `tools/tex/config.json`. The core bundle also holds the WASM build of `tex.web` with `etex.ch` and the format `scieng.fmt`.
+
+The three newest bundles add no archive and no download. Their files come from archives that the table lists already:
+
+- `scieng-tex-tikzlibs.sctb` and `scieng-tex-tikzlibs-extra.sctb` hold the TikZ and pgf library files (`tikzlibrary*.code.tex` and `pgflibrary*.code.tex`) and the pgf module files that only these libraries read. All files come from the archive `pgf.tar.xz`. Each file header offers the LPPL 1.3c and the GPL 2 as options. The engine uses the LPPL.
+- `scieng-tex-color.sctb` holds the three xcolor name tables. `svgnam.def` and `x11nam.def` come from the archive `xcolor.tar.xz`. `dvipsnam.def` comes from the archive `graphics.tar.xz`. The licence of the three files is the LPPL 1.3c. The two xcolor files are generated from `xcolor.dtx`. Their notice allows the distribution of a generated file when the original source files are part of the same distribution. The sources need not be in the same archive or directory. The file `xcolor.dtx` is part of the package xcolor of TeX Live 2023 and of CTAN. The archive `xcolor.tar.xz` and the bundles do not hold it. The file `xcolor.sty` of the core bundle has the same notice and the same status.
+- The libraries `graphdrawing`, `luamath`, `profiler` and `external` are in no bundle. The engine rejects them: they need LuaTeX, pdfTeX or a second program.
 
 The column Licence gives the `catalogue-license` field of `texlive.tlpdb` of TeX Live 2023, as written there. The values have these meanings. `lppl`, `lppl1.3` and `lppl1.3c` are the LaTeX Project Public License. `ofl` is the SIL Open Font License. `pd` is public domain. `knuth` is the licence of the Computer Modern TFM files and the Knuth library files. The package `pgf` lists the LPPL, the GPL 2 and the FDL. The engine uses the LPPL. The package `circuitikz` lists the LPPL and the GPL; the engine uses the LPPL. The Type 1 outlines of Computer Modern and of the AMS fonts come from `amsfonts` (OFL). Latin Modern (`lm`, GFL) is not in a bundle. No sample glyph needed Latin Modern. No package with the GPL as its only licence is in a bundle.
 
@@ -116,7 +122,7 @@ The column Licence gives the `catalogue-license` field of `texlive.tlpdb` of TeX
 | cm | `cm.tar.xz` | knuth | format and core bundle |
 | etoolbox | `etoolbox.tar.xz` | lppl1.3c | extra bundles |
 | firstaid | `firstaid.tar.xz` | lppl1.3c | format and core bundle |
-| graphics | `graphics.tar.xz` | lppl1.3c | format and core bundle |
+| graphics | `graphics.tar.xz` | lppl1.3c | format and core bundle, and the extra bundles |
 | graphics-cfg | `graphics-cfg.tar.xz` | pd | format and core bundle |
 | graphics-def | `graphics-def.tar.xz` | lppl1.3c | format and core bundle |
 | hobby | `hobby.tar.xz` | lppl1.3c | extra bundles |
@@ -128,7 +134,7 @@ The column Licence gives the `catalogue-license` field of `texlive.tlpdb` of TeX
 | latex | `latex.tar.xz` | lppl1.3c | format and core bundle |
 | latex-fonts | `latex-fonts.tar.xz` | lppl | format and core bundle |
 | mhchem | `mhchem.tar.xz` | lppl1.3c | extra bundles |
-| pgf | `pgf.tar.xz` | lppl1.3c gpl2 fdl | format and core bundle |
+| pgf | `pgf.tar.xz` | lppl1.3c gpl2 fdl | format and core bundle, and the extra bundles |
 | simplekv | `simplekv.tar.xz` | lppl1.3c | extra bundles |
 | smartdiagram | `smartdiagram.tar.xz` | lppl1.3 | extra bundles |
 | standalone | `standalone.tar.xz` | lppl1.3 | format and core bundle |
@@ -136,7 +142,7 @@ The column Licence gives the `catalogue-license` field of `texlive.tlpdb` of TeX
 | tikz-cd | `tikz-cd.tar.xz` | lppl1.3 | extra bundles |
 | tools | `tools.tar.xz` | lppl1.3c | format and core bundle |
 | unicode-data | `unicode-data.tar.xz` | lppl1.3c | format and core bundle |
-| xcolor | `xcolor.tar.xz` | lppl1.3c | format and core bundle |
+| xcolor | `xcolor.tar.xz` | lppl1.3c | format and core bundle, and the extra bundles |
 | xkeyval | `xkeyval.tar.xz` | lppl1.3 | format and core bundle |
 | xstring | `xstring.tar.xz` | lppl1.3c | extra bundles |
 

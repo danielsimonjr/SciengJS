@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 319
+  totalFiles: 327
   totalModules: 3
-  totalExports: 795
+  totalExports: 817
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -178,6 +178,17 @@ modules:
             - COMPARISONS
           typeOnly: false
       exports: []
+    tools/tex/library-table.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - hasPrefix
+        - librariesOf
+        - buildLibraryTable
     tools/tex/linediff.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -208,6 +219,23 @@ modules:
       internalDependencies: []
       exports:
         - addedPrimitives
+    tools/tex/readme-libraries.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/tex/detect.ts
+          imports:
+            - COLOR_TABLES
+            - knownLibraries
+            - knownPackages
+            - libraryBundles
+          typeOnly: false
+      exports:
+        - LIBRARY_BLOCK_START
+        - LIBRARY_BLOCK_END
+        - libraryMarkdown
     tools/tex/record-bundle-files.ts:
       externalDependencies: []
       nodeDependencies:
@@ -225,6 +253,29 @@ modules:
         - file: tools/tex/bundle-tree.mjs
           imports:
             - collectTree
+          typeOnly: false
+      exports: []
+    tools/tex/record-library-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/render.ts
+          imports:
+            - renderTex
+          typeOnly: false
+        - file: src/tex/vfs.ts
+          imports:
+            - TexTree
+          typeOnly: false
+        - file: tools/tex/bundle-tree.mjs
+          imports:
+            - collectTree
+          typeOnly: false
+        - file: tools/tex/library-table.mjs
+          imports:
+            - librariesOf
           typeOnly: false
       exports: []
     tools/tex/render.mjs:
@@ -3090,6 +3141,12 @@ modules:
       exports:
         - BundleName
         - Detection
+        - COLOR_TABLES
+        - LibraryKind
+        - knownPackages
+        - knownLibraries
+        - libraryBundles
+        - sanitize
         - detectBundles
     src/tex/dvi.ts:
       externalDependencies: []
@@ -3216,9 +3273,19 @@ modules:
           typeOnly: false
         - file: src/tex/detect.ts
           imports:
+            - COLOR_TABLES
             - detectBundles
+            - knownLibraries
+            - libraryBundles
             - BundleName
             - Detection
+            - LibraryKind
+          typeOnly: false
+        - file: src/tex/preamble.ts
+          imports:
+            - preambleCommands
+            - splitPreamble
+            - PreambleSplit
           typeOnly: false
         - file: src/tex/stage.ts
           imports:
@@ -3267,12 +3334,27 @@ modules:
         - unpackBundle
         - BundleEntry
         - BundleSettings
+        - COLOR_TABLES
         - detectBundles
+        - knownLibraries
+        - libraryBundles
         - BundleName
         - Detection
+        - LibraryKind
+        - preambleCommands
+        - splitPreamble
+        - PreambleSplit
         - renderTikzSvg
         - wrapSource
         - TikzSvg
+    src/tex/preamble.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - preambleCommands
+        - PreambleSplit
+        - splitPreamble
     src/tex/render.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3371,7 +3453,12 @@ modules:
         - file: src/tex/detect.ts
           imports:
             - detectBundles
+            - sanitize
             - BundleName
+          typeOnly: false
+        - file: src/tex/preamble.ts
+          imports:
+            - splitPreamble
           typeOnly: false
         - file: src/tex/render.ts
           imports:
@@ -3890,6 +3977,32 @@ modules:
             - pathOperatorCount
             - textOperatorCount
             - withoutDates
+          typeOnly: false
+      exports: []
+    test/integration/tex-libraries.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/tex/bundles.ts
+          imports:
+            - findBundle
+          typeOnly: false
+        - file: src/tex/detect.ts
+          imports:
+            - knownLibraries
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - renderTikzSvg
           typeOnly: false
       exports: []
     test/integration/tex-render.test.ts:
@@ -4486,6 +4599,18 @@ modules:
             - etripConstants
             - etripMessageOf
             - dropEchoText
+          typeOnly: false
+      exports: []
+    test/tex-tools/library-table.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: tools/tex/library-table.mjs
+          imports:
+            - buildLibraryTable
+            - hasPrefix
+            - librariesOf
           typeOnly: false
       exports: []
     test/tex-tools/primitives.test.mjs:
@@ -6547,6 +6672,36 @@ modules:
             - TexTree
           typeOnly: false
       exports: []
+    test/unit/tex-libraries.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/tex/bundles.ts
+          imports:
+            - BUNDLES
+          typeOnly: false
+        - file: src/tex/detect.ts
+          imports:
+            - COLOR_TABLES
+            - detectBundles
+            - knownLibraries
+            - libraryBundles
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+        - file: tools/tex/readme-libraries.ts
+          imports:
+            - libraryMarkdown
+            - LIBRARY_BLOCK_END
+            - LIBRARY_BLOCK_START
+          typeOnly: false
+      exports: []
     test/unit/tex-limits.test.ts:
       externalDependencies:
         - bun:test
@@ -6569,6 +6724,25 @@ modules:
         - file: test/support/tex-engine.ts
           imports:
             - texBuildOrSkip
+          typeOnly: false
+      exports: []
+    test/unit/tex-preamble.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/tex/detect.ts
+          imports:
+            - sanitize
+          typeOnly: false
+        - file: src/tex/preamble.ts
+          imports:
+            - preambleCommands
+            - splitPreamble
+          typeOnly: false
+        - file: src/tex/stage.ts
+          imports:
+            - wrapSource
           typeOnly: false
       exports: []
     test/unit/tex-specials.test.ts:
@@ -6741,13 +6915,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 319
-  totalSourceFiles: 319
+  totalTypeScriptFiles: 327
+  totalSourceFiles: 327
   totalModules: 3
-  totalLinesOfCode: 38881
-  totalExports: 795
-  entryRoots: 115
-  reachableFiles: 115
+  totalLinesOfCode: 40341
+  totalExports: 817
+  entryRoots: 116
+  reachableFiles: 116
   dormantFiles: 8
   orphanedFiles: 8
   testOnlyFiles: 0
@@ -6762,12 +6936,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 164
-  totalFunctions: 319
+  totalInterfaces: 165
+  totalFunctions: 329
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 84
-  totalReExports: 186
+  totalConstants: 87
+  totalReExports: 193
 reachability:
   roots:
     - src/index.ts
@@ -6872,6 +7046,7 @@ reachability:
     - src/tex/detect.ts
     - src/tex/dvi.ts
     - src/tex/host.ts
+    - src/tex/preamble.ts
     - src/tex/render.ts
     - src/tex/run.ts
     - src/tex/specials.ts
@@ -6885,7 +7060,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 115
+  reachableCount: 116
   dormantCount: 8
   orphaned:
     - src/mesh/occt-import-js.d.ts

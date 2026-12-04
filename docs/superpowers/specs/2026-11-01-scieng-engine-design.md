@@ -176,9 +176,14 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - The format and the bundles build from the packages of one pinned TeX Live year.
 - Licence rule: a package goes into a bundle only under the LPPL or in the public domain. A package that offers the LPPL as one option also qualifies. For a package with a licence choice, the engine uses the LPPL. A package with the GPL as its only licence does not go into a bundle. A font goes into a bundle only under the OFL or the GFL. The licence of Knuth also qualifies for the files of Knuth: the Computer Modern metric files (`cm`), `knuth-lib` and `hyphen.tex`. This licence permits copies of an unchanged file, and a changed file must have a new name. `tex.web` has the same licence terms. A TFM metric file is package data, not a font: the OFL and GFL rule applies to the outline files. For a file with no licence field in the catalogue, the engine reads the licence from the file header.
 - Extra bundles hold the rest of the package set:
-  - diagrams: `tikz-cd`, `tikz-3dplot`, `smartdiagram`, the `hobby` TikZ library;
+  - diagrams: `tikz-cd`, `tikz-3dplot`, `smartdiagram`, the `hobby` TikZ library and the other libraries that the library table assigns to it;
   - science: `chemfig`, `mhchem`, `bussproofs`;
-  - math and color: the AMS set, `xcolor`.
+  - math: the AMS set;
+  - tikzlibs: the TikZ and pgf libraries of the pinned PGF release that most pictures use, and the pgf modules that they read;
+  - tikzlibs-extra: the libraries that few pictures use (`animations`, `calendar`, `circuits`, `datavisualization`, `folding`, `rdf`, `shapes.gates`, `timelines`) and the pgf modules that only these libraries read;
+  - color: the xcolor name tables `dvipsnames`, `svgnames` and `x11names`. A source loads this bundle only when it asks for a table.
+- The library table `src/tex/libraries.json` maps each TikZ and pgf library to the bundles that it needs. A build tool writes the table from a render of each library with the full file tree. A new bundle holds a file only when a library reads it, and only in one bundle. A render of a bare picture loads the core bundle and the bundles that its package lines, libraries and tables name.
+- No bundle can hold these libraries, and the engine rejects them with `E_UNSUPPORTED`. `graphdrawing` and `luamath` need LuaTeX. `profiler` needs pdfTeX. `external` starts a second TeX program through `\write18`.
 - These packages have the GPL as their only licence. No bundle holds them. Each has a replacement:
 
   | Package | Replacement |
@@ -189,7 +194,8 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | `esvect` | `\vec` or `\overrightarrow` |
   | `mathrsfs` | `\mathscr` from the AMS `eucal` package |
 
-- Package detection: the backend scans the source for environments and commands, and loads only the bundles that the source needs. The method follows the templater of the Upmath renderer (`parpalak/i.upmath.me`, MIT), with credit. A source that loads a package that no bundle holds rejects with `E_UNSUPPORTED`. The message names the package and its replacement when the table above gives one.
+- Package detection: the backend scans the source for environments and commands, and loads only the bundles that the source needs. The method follows the templater of the Upmath renderer (`parpalak/i.upmath.me`, MIT), with credit. A source that loads a package that no bundle holds rejects with `E_UNSUPPORTED`. The message names the package and its replacement when the table above gives one. The scan also reads `\usetikzlibrary` and `\usepgflibrary` (comma lists, white space, dotted names). It reads the xcolor name tables in a package option, a class option or `\PassOptionsToPackage`. A library that no bundle holds rejects with `E_UNSUPPORTED`. The message names the library and the line.
+- Preamble: a source without `\documentclass` is the body of a document. The engine adds the `standalone` class and the `document` environment. Preamble statements at the start of the source (`\usepackage`, `\usetikzlibrary`, `\tikzset`, `\definecolor`, `\newcommand` and the other statements that `src/tex/preamble.ts` lists) stay in front of `\begin{document}`. The wrapper adds no line break, so a line number of an error is a line number of the source. A source with a `\documentclass` is a full document, and the engine adds only the class option `dvisvgm`.
 - Bundles download on first use from `SCIENG_TEX_BUNDLE_URL` into `SCIENG_CACHE_DIR`. Each bundle has a pinned sha256 in the engine package. A hash mismatch deletes the download and rejects with `E_INTEGRITY`.
 - TeX runs on a virtual file system that holds only the bundles and the source. `\write18` is off. `\openin` and `\input` see only the virtual tree.
 - DVI to SVG: the engine reads the DVI output and writes SVG with each glyph as a `<path>`. The outlines come from the Type 1 Computer Modern fonts of the AMS (OFL). Latin Modern (GFL) supplies the fonts that the AMS Type 1 fonts do not hold. The engine uses no font with a shareware licence.

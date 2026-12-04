@@ -54,7 +54,7 @@ The codebase is organized into the following modules:
 - **plot**: 9 files
 - **raster**: 2 files
 - **sysml**: 8 files
-- **tex**: 16 files
+- **tex**: 17 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -1791,8 +1791,9 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `Detection`
-- Types: `BundleName`
-- Functions: `detectBundles`
+- Types: `BundleName`, `LibraryKind`
+- Functions: `knownPackages`, `knownLibraries`, `libraryBundles`, `sanitize`, `detectBundles`
+- Constants: `COLOR_TABLES`
 
 ---
 
@@ -1842,7 +1843,8 @@ The codebase is organized into the following modules:
 | `./specials.ts` | `createSpecials, SPECIAL_UNIT_PER_PT, Specials, SpecialPosition, SpecialResult` | Re-export |
 | `./render.ts` | `renderTex, TexEngine, RenderTexOptions, RenderTexResult` | Re-export |
 | `./bundles.ts` | `BUNDLES, CACHE_SUBFOLDER, bundleUrl, cachePath, findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleEntry, BundleSettings` | Re-export |
-| `./detect.ts` | `detectBundles, BundleName, Detection` | Re-export |
+| `./detect.ts` | `COLOR_TABLES, detectBundles, knownLibraries, libraryBundles, BundleName, Detection, LibraryKind` | Re-export |
+| `./preamble.ts` | `preambleCommands, splitPreamble, PreambleSplit` | Re-export |
 | `./stage.ts` | `renderTikzSvg, wrapSource, TikzSvg` | Re-export |
 
 **Exports:**
@@ -1854,10 +1856,19 @@ The codebase is organized into the following modules:
   dviToSvg, DviOptions, DviSvg, FontFiles, createSpecials, SPECIAL_UNIT_PER_PT, Specials,
   SpecialPosition, SpecialResult, renderTex, TexEngine, RenderTexOptions, RenderTexResult, BUNDLES,
   CACHE_SUBFOLDER, bundleUrl, cachePath, findBundle, loadBundleBytes, loadBundles, unpackBundle,
-  BundleEntry, BundleSettings, detectBundles, BundleName, Detection, renderTikzSvg, wrapSource,
-  TikzSvg
+  BundleEntry, BundleSettings, COLOR_TABLES, detectBundles, knownLibraries, libraryBundles,
+  BundleName, Detection, LibraryKind, preambleCommands, splitPreamble, PreambleSplit, renderTikzSvg,
+  wrapSource, TikzSvg
   ```
 
+
+---
+
+### `src/tex/preamble.ts` - The preamble of a bare TikZ source.
+
+**Exports:**
+- Interfaces: `PreambleSplit`
+- Functions: `preambleCommands`, `splitPreamble`
 
 ---
 
@@ -1912,7 +1923,8 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
 | `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleSettings` | Import |
-| `./detect.ts` | `detectBundles, BundleName` | Import |
+| `./detect.ts` | `detectBundles, sanitize, BundleName` | Import |
+| `./preamble.ts` | `splitPreamble` | Import |
 | `./render.ts` | `renderTex, RenderTexResult, TexEngine` | Import |
 | `./vfs.ts` | `TexTree` | Import |
 
@@ -2114,11 +2126,11 @@ The codebase is organized into the following modules:
 | `src/mesh/cad-build` | 7 files | 7 files |
 | `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
+| `src/tex/index` | 12 files | 0 files |
 | `src/mesh/index` | 11 files | 0 files |
-| `src/tex/index` | 11 files | 0 files |
+| `src/tex/stage` | 7 files | 4 files |
 | `src/mermaid/common` | 2 files | 8 files |
 | `src/mermaid/render` | 6 files | 4 files |
-| `src/tex/stage` | 6 files | 4 files |
 | `src/config` | 3 files | 6 files |
 | `src/core` | 7 files | 1 file |
 | `src/graph/dot` | 2 files | 6 files |
@@ -2281,9 +2293,9 @@ graph TD
         N85[dvi]
         N86[host]
         N87[index]
-        N88[render]
-        N89[run]
-        N90[...6 more]
+        N88[preamble]
+        N89[render]
+        N90[...7 more]
     end
 
     subgraph Worker
@@ -2395,14 +2407,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 319 |
+| Total Source Files | 327 |
 | Subsystems | 17 |
-| Total Lines of Code | 38881 |
-| Total Exports | 795 |
-| Total Re-exports | 186 |
+| Total Lines of Code | 40341 |
+| Total Exports | 817 |
+| Total Re-exports | 193 |
 | Total Classes | 7 |
-| Total Interfaces | 164 |
-| Total Functions | 319 |
+| Total Interfaces | 165 |
+| Total Functions | 329 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
 | Type-only Imports | 110 |

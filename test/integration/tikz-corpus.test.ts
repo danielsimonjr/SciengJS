@@ -19,12 +19,24 @@ const STRUCTURE: Record<string, { glyphs: number; paths: number }> = {
   "chemfig-phenol.tex": { glyphs: 2, paths: 12 },
   // V_s, R_1, R_2, V_out: 2+2+2+4 = 10 glyphs. 6 drawing paths: 3 symbols and 3 wire paths.
   "circuit-divider.tex": { glyphs: 10, paths: 16 },
+  // Zigzag line: 1 path. Marked line: 1 path and 1 arrow mark. No text.
+  "libs-decorations.tex": { glyphs: 0, paths: 3 },
+  // Background rectangle, 2 lines, 1 intersection dot, 1 fit rectangle: 5 paths. No text.
+  "libs-fit-intersections.tex": { glyphs: 0, paths: 5 },
+  // AND gate, OR gate and 1 wire: 3 paths. No text.
+  "libs-logic-gates.tex": { glyphs: 0, paths: 3 },
+  // A, B, C: 3 glyphs. 3 node outlines and 2 arrows of 2 paths each: 7 drawing paths.
+  "libs-positioning-shapes.tex": { glyphs: 3, paths: 10 },
   // 2 H 2 + O 2 -> 2 H 2 O: 10 characters and an arrow of 3 glyphs; no drawing path.
   "mhchem-reaction.tex": { glyphs: 13, paths: 13 },
+  // x, y: 2 glyphs. 2 node outlines and 1 arrow of 2 paths: 4 drawing paths.
+  "preamble-bare.tex": { glyphs: 2, paths: 6 },
   // a, b, c: 3 glyphs. 2 drawing paths: the triangle and the right-angle mark.
   "tikz-triangle.tex": { glyphs: 3, paths: 5 },
   // A B C D f g h k: 8 glyphs. Four arrows of 2 paths each: 8 drawing paths.
   "tikzcd-square.tex": { glyphs: 8, paths: 16 },
+  // Three filled squares, one for each name table: 3 paths. No text.
+  "xcolor-tables.tex": { glyphs: 0, paths: 3 },
 };
 
 describe("TikZ corpus", () => {

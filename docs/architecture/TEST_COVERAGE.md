@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 122 |
-| Total Test Files | 117 |
-| Source Files with Tests | 88 |
+| Total Source Files | 123 |
+| Total Test Files | 121 |
+| Source Files with Tests | 89 |
 | Source Files without Tests | 34 |
-| Coverage (raw, direct-import) | **72.1%** |
+| Coverage (raw, direct-import) | **72.4%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -175,13 +175,14 @@ The following 34 source files are not directly imported by any test file:
 | `sysml/tokens.ts` | `sysml-parse.test.ts` |
 | `sysml/views.ts` | `sysml-views.test.ts` |
 | `tex/backend-svg.ts` | `tex-wiring.test.ts` |
-| `tex/bundles.ts` | `tex-bundles.test.ts`, `tex-core-preload.test.ts` |
-| `tex/detect.ts` | `tex-detect.test.ts` |
+| `tex/bundles.ts` | `tex-libraries.test.ts`, `tex-bundles.test.ts`, `tex-core-preload.test.ts`, `tex-libraries.test.ts` |
+| `tex/detect.ts` | `tex-libraries.test.ts`, `tex-detect.test.ts`, `tex-libraries.test.ts`, `tex-preamble.test.ts` |
 | `tex/dvi.ts` | `tex-dvi.test.ts` |
 | `tex/host.ts` | `tex-host-names.test.ts`, `tex-limits.test.ts` |
+| `tex/preamble.ts` | `tex-preamble.test.ts` |
 | `tex/render.ts` | `tex-render.test.ts`, `tex-limits.test.ts` |
 | `tex/specials.ts` | `tex-specials.test.ts` |
-| `tex/stage.ts` | `tex-core-preload.test.ts`, `tex-wiring.test.ts` |
+| `tex/stage.ts` | `tex-core-preload.test.ts`, `tex-preamble.test.ts`, `tex-wiring.test.ts` |
 | `tex/tfm.ts` | `tex-tfm.test.ts` |
 | `tex/type1.ts` | `tex-type1.test.ts` |
 | `tex/vfs.ts` | `tex-host-names.test.ts`, `tex-vfs.test.ts` |
@@ -205,12 +206,14 @@ The following 34 source files are not directly imported by any test file:
 | `integration/page-checker.test.ts` | 0 files |
 | `integration/pdf-pages.test.ts` | 4 files |
 | `integration/plot-pdf.test.ts` | 5 files |
+| `integration/tex-libraries.test.ts` | 2 files |
 | `integration/tex-render.test.ts` | 1 files |
 | `integration/tikz-corpus.test.ts` | 0 files |
 | `integration/tikz-render.test.ts` | 4 files |
 | `integration/viewer-watch.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
 | `tex-tools/etrip-gate.test.mjs` | 0 files |
+| `tex-tools/library-table.test.mjs` | 0 files |
 | `tex-tools/primitives.test.mjs` | 0 files |
 | `tex-tools/tangle.test.mjs` | 0 files |
 | `tex-tools/trip-gate.test.mjs` | 0 files |
@@ -302,7 +305,9 @@ The following 34 source files are not directly imported by any test file:
 | `unit/tex-detect.test.ts` | 1 files |
 | `unit/tex-dvi.test.ts` | 1 files |
 | `unit/tex-host-names.test.ts` | 2 files |
+| `unit/tex-libraries.test.ts` | 2 files |
 | `unit/tex-limits.test.ts` | 2 files |
+| `unit/tex-preamble.test.ts` | 3 files |
 | `unit/tex-specials.test.ts` | 1 files |
 | `unit/tex-tfm.test.ts` | 1 files |
 | `unit/tex-type1.test.ts` | 1 files |

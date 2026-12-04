@@ -1,0 +1,8 @@
+\usetikzlibrary{positioning, shapes.geometric}
+\begin{tikzpicture}[node distance=8mm, every node/.style={draw}]
+  \node (a) {A};
+  \node[diamond, right=of a] (b) {B};
+  \node[ellipse, below=of b] (c) {C};
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- (c);
+\end{tikzpicture}
