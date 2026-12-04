@@ -6,9 +6,22 @@ import { createServer as createNetServer, type AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, test } from "bun:test";
-import { render } from "../../src/index.ts";
-import { loadBundleBytes, type BundleEntry, type BundleSettings } from "../../src/tex/bundles.ts";
+import { renderWithRegistry } from "../../src/core.ts";
+import { DEFAULT_REGISTRY, type Registry } from "../../src/registry.ts";
+import { findBundle, loadBundleBytes, texCoreFiles, unpackBundle, type BundleEntry, type BundleSettings } from "../../src/tex/bundles.ts";
 import { rejectionOf } from "../support/rejections.ts";
+import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
+
+/**
+ * The tikz entry with a preload that does not reuse the core files of this process: another test of the same run can
+ * have loaded them already.
+ */
+const FRESH_CORE_REGISTRY: Registry = {
+  "tikz:svg": {
+    ...DEFAULT_REGISTRY["tikz:svg"]!,
+    preload: (settings) => texCoreFiles(settings, async (s) => unpackBundle(await loadBundleBytes(findBundle("core"), s))),
+  },
+};
 
 /**
  * The download of a bundle checks the size while it reads, checks the sha256 before any file is written, and writes
@@ -216,7 +229,12 @@ describe("the download of a bundle", () => {
       async (base, cacheDir) => {
         const t0 = performance.now();
         const err = await rejectionOf(
-          render({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { cacheDir, texBundleUrl: base, allowNetwork: "tex-bundles", timeoutMs: 3000 }),
+          renderWithRegistry(
+            { type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" },
+            { cacheDir, texBundleUrl: base, allowNetwork: "tex-bundles", timeoutMs: 3000 },
+            FRESH_CORE_REGISTRY,
+            ISOLATED_CONFIG_DEPS,
+          ),
         );
         expect(err.code).toBe("E_TIMEOUT");
         expect(performance.now() - t0).toBeLessThan(4500);

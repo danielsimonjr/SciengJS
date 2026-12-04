@@ -6,7 +6,7 @@ import path from "node:path";
 import { renderWithRegistry } from "../../src/core.ts";
 import { RenderError } from "../../src/errors.ts";
 import { DEFAULT_REGISTRY, type Registry } from "../../src/registry.ts";
-import { texCoreFiles } from "../../src/tex/bundles.ts";
+import { findBundle, loadBundleBytes, texCoreFiles, unpackBundle } from "../../src/tex/bundles.ts";
 import { loadCore } from "../../src/tex/stage.ts";
 import { ISOLATED_CONFIG_DEPS, TEST_REGISTRY } from "../support/test-registry.ts";
 import { testSettings } from "../support/settings.ts";
@@ -71,10 +71,17 @@ describe("the tikz preload", () => {
 
   test("with no core bundle, a source with a GPL-only package still reports the package, not the bundle", async () => {
     const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    // A preload that does not reuse the core files of this process: another test of the same run can have loaded them.
+    const registry: Registry = {
+      "tikz:svg": {
+        ...DEFAULT_REGISTRY["tikz:svg"]!,
+        preload: (settings) => texCoreFiles(settings, async (s) => unpackBundle(await loadBundleBytes(findBundle("core"), s))),
+      },
+    };
     const source = String.raw`\usepackage{pgfplots}` + "\n" + String.raw`\begin{tikzpicture}\end{tikzpicture}`;
-    const err = await renderWithRegistry({ type: "tikz", format: "svg", source }, { allowNetwork: "none", cacheDir: empty }, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    const err = await renderWithRegistry({ type: "tikz", format: "svg", source }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
     expect((err as RenderError).code).toBe("E_UNSUPPORTED");
-    const plain = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
+    const plain = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
     expect((plain as RenderError).code).toBe("E_STAGE_MISSING");
   });
 });
