@@ -73,8 +73,9 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 "$url" --output "$file"
           node -e 'const [f, s] = process.argv.slice(1); const h = require("crypto").createHash("sha256").update(require("fs").readFileSync(f)).digest("hex"); if (h !== s) { console.error(`${f}: SHA-256 is ${h}, want ${s}`); process.exit(1); } console.log(`${f}: OK`)' "$file" "$sha"
 
+      # The run must remove each temporary folder that it makes. The checker fails on a new sciengjs-* or scieng-* entry.
       - name: Test
-        run: bun test
+        run: node scripts/check-temp-leaks.mjs -- bun test
 
       - name: Build
         run: bun run build
@@ -112,6 +113,11 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      # The release guard on the built package: each required file is in the tarball list, no forbidden file is, and
+      # the build is not older than the source. The release itself runs the guard with no flag (see the build plan).
+      - name: Release guard on the built package
+        run: node scripts/release-guard.mjs --build-only
 
       - name: Pack, install in a fresh folder and import under Node 22
         run: node test/smoke/smoke.mjs
