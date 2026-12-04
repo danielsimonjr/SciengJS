@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 125,
-    "totalTestFiles": 134,
-    "testedCount": 92,
+    "totalSourceFiles": 126,
+    "totalTestFiles": 138,
+    "testedCount": 93,
     "untestedCount": 33,
-    "coveragePercent": "73.6",
+    "coveragePercent": "73.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 125,
-      "testedActive": 92,
+      "activeFiles": 126,
+      "testedActive": 93,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "73.6",
+      "percent": "73.8",
       "breakdown": {
         "active_untested": 33
       }
@@ -62,6 +62,7 @@
     "src/browser/input.ts",
     "src/browser/page.ts",
     "src/browser/pinned.ts",
+    "src/browser/processes.ts",
     "src/browser/profile.ts",
     "src/browser/proxy.ts",
     "src/browser/render.ts",
@@ -176,6 +177,7 @@
       "test/unit/plot-pdf.test.ts"
     ],
     "src/browser/page.ts": [
+      "test/integration/browser-svg-page-policy.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/unit/browser-page.test.ts"
     ],
@@ -188,7 +190,12 @@
       "test/unit/plot-html.test.ts",
       "test/unit/three-pinned.test.ts"
     ],
+    "src/browser/processes.ts": [
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-render.test.ts"
+    ],
     "src/browser/profile.ts": [
+      "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-render.test.ts"
     ],
     "src/browser/proxy.ts": [
@@ -202,7 +209,10 @@
       "test/unit/browser-kill-tree.test.ts"
     ],
     "src/config.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -244,7 +254,10 @@
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -320,7 +333,10 @@
       "test/unit/html-md-render.test.ts"
     ],
     "src/index.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -359,6 +375,7 @@
     "src/mermaid/backend-png.ts": [],
     "src/mermaid/backend-svg.ts": [],
     "src/mermaid/browser.ts": [
+      "test/integration/browser-svg-page-policy.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/unit/browser-pinned.test.ts"
     ],
@@ -665,7 +682,10 @@
     ],
     "src/tex/wasm.ts": [],
     "src/types.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -711,6 +731,7 @@
       "test/unit/plot-pdf.test.ts"
     ],
     "src/worker/run.ts": [
+      "test/integration/browser-lifetime.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -723,7 +744,28 @@
     "trials/t4-browser/measure.mjs": []
   },
   "testToSourceMap": {
+    "test/integration/browser-egress.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
     "test/integration/browser-element.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/browser-lifetime.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/browser/profile.ts",
+      "src/browser/processes.ts",
+      "src/worker/run.ts"
+    ],
+    "test/integration/browser-navigation.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/config.ts",
@@ -735,7 +777,12 @@
       "src/config.ts",
       "src/types.ts",
       "src/browser/render.ts",
-      "src/browser/profile.ts"
+      "src/browser/profile.ts",
+      "src/browser/processes.ts"
+    ],
+    "test/integration/browser-svg-page-policy.test.ts": [
+      "src/browser/page.ts",
+      "src/mermaid/browser.ts"
     ],
     "test/integration/gallery.test.ts": [],
     "test/integration/mermaid-browser-capture.test.ts": [
