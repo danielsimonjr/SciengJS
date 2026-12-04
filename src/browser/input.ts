@@ -12,6 +12,8 @@ export const MAX_SIDE = 16384;
 export const MAX_SCALE = 8;
 /** The largest count of device pixels of a png: (width * scale) * (height * scale). */
 export const MAX_DEVICE_PIXELS = 64 * 1024 * 1024;
+/** The longest selector of the option selector, in characters. */
+export const MAX_SELECTOR_CHARS = 512;
 /** The largest count of refused URLs that get one warning each. */
 export const MAX_BLOCKED_WARNINGS = 50;
 /** The largest count of URL characters in one warning. */
@@ -22,6 +24,8 @@ export interface PngOptions {
   width: number;
   height: number;
   scale: number;
+  /** A CSS selector. The png then shows the box of the first element that matches it, not the page. */
+  selector?: string;
 }
 
 function rejectUnknownKeys(options: Record<string, unknown>, allowed: readonly string[], pair: string): void {
@@ -46,15 +50,24 @@ function positiveNumber(options: Record<string, unknown>, key: string, fallback:
   throw new RenderError("E_INPUT", `option ${key} must be a finite number greater than 0`);
 }
 
+/** Reads the option selector. It must be text of 1 to MAX_SELECTOR_CHARS characters, or be absent. */
+function selectorOption(options: Record<string, unknown>): string | undefined {
+  if (!("selector" in options)) return undefined;
+  const value = options.selector;
+  if (typeof value === "string" && value.length >= 1 && value.length <= MAX_SELECTOR_CHARS) return value;
+  throw new RenderError("E_INPUT", `option selector must be text of 1 to ${MAX_SELECTOR_CHARS} characters`);
+}
+
 /**
  * Checks the options of html to png. An unknown key, a bad value, a side over MAX_SIDE, a scale over MAX_SCALE
  * or a device pixel count over MAX_DEVICE_PIXELS rejects with E_INPUT.
  */
 export function parsePngOptions(options: Record<string, unknown>): PngOptions {
-  rejectUnknownKeys(options, ["width", "height", "scale"], "html to png");
+  rejectUnknownKeys(options, ["width", "height", "scale", "selector"], "html to png");
   const width = positiveInteger(options, "width", DEFAULT_WIDTH);
   const height = positiveInteger(options, "height", DEFAULT_HEIGHT);
   const scale = positiveNumber(options, "scale", DEFAULT_SCALE);
+  const selector = selectorOption(options);
   if (width > MAX_SIDE || height > MAX_SIDE) {
     throw new RenderError("E_INPUT", `options width and height must not be more than ${MAX_SIDE}`);
   }
@@ -64,7 +77,7 @@ export function parsePngOptions(options: Record<string, unknown>): PngOptions {
   if (width * scale * (height * scale) > MAX_DEVICE_PIXELS) {
     throw new RenderError("E_INPUT", `the png must not have more than ${MAX_DEVICE_PIXELS} device pixels`);
   }
-  return { width, height, scale };
+  return selector === undefined ? { width, height, scale } : { width, height, scale, selector };
 }
 
 /** Checks the options of html to pdf. The pdf takes no option. */
