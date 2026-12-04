@@ -438,8 +438,18 @@ function rootOf(id: string, axisCfg: (id: string) => Rec, depth = 0): string {
   return rootOf(target, axisCfg, depth + 1);
 }
 
-/** Reads a Plotly figure subset and returns standalone SVG text with the warnings of the reader. */
-export function plotToSvg(source: string | object, options?: { lenient?: boolean }): { svg: string; warnings: string[] } {
+/** The result of the plotter: the SVG text, the warnings of the reader, and the figure size in CSS pixels. */
+export interface PlotSvg {
+  svg: string;
+  warnings: string[];
+  /** The width of the figure, the width attribute of the SVG root. */
+  width: number;
+  /** The height of the figure, the height attribute of the SVG root. */
+  height: number;
+}
+
+/** Reads a Plotly figure subset and returns standalone SVG text with the warnings of the reader and the figure size. */
+export function plotToSvg(source: string | object, options?: { lenient?: boolean }): PlotSvg {
   const { figure, warnings } = readPlotFigure(source, options);
   const layout = figure.layout;
   const data = figure.data;
@@ -559,5 +569,5 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
     legend,
     "</svg>",
   ].join("\n");
-  return { svg, warnings };
+  return { svg, warnings, width, height };
 }

@@ -38,6 +38,7 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "mermaid", request: { type: "mermaid", format: "pdf", source: "graph TD; A-->B" } },
   { name: "sysml", request: { type: "sysml", format: "pdf", source: "part def A { part b : B; } part def B;" } },
   { name: "math", request: { type: "math", format: "pdf", source: String.raw`\frac{a+b}{c-d}` } },
+  { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
 ];
 
 /** A folder that holds the pinned Mermaid file, as the build copies it. A checkout with no build has no assets folder. */
