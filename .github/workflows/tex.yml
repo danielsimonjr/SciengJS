@@ -126,3 +126,8 @@ jobs:
 
       - name: Corpus gate (tikz samples)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tikz-corpus.test.ts
+
+      # Renders every TikZ and pgf library of src/tex/libraries.json from the packed bundles, the three xcolor
+      # name tables, the hoisting of preamble lines, the error line numbers and the rejections.
+      - name: Library gate (every library, name tables and preamble lines)
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-libraries.test.ts

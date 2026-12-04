@@ -12,7 +12,8 @@ const BUNDLE_DIR = process.env.SCIENG_TEX_BUNDLE_DIR;
 if (BUNDLE_DIR === undefined || BUNDLE_DIR === "") {
   console.log("SKIP test/integration/tex-libraries.test.ts: SCIENG_TEX_BUNDLE_DIR is not set. It names the folder that `node tools/tex/bundles.mjs pack` wrote.");
 }
-const run = BUNDLE_DIR ? test : test.skip;
+/** A test that renders. It skips without the bundles. Each render loads files, so the limit is longer than the default of Bun. */
+const run = (name: string, fn: () => Promise<void>, timeout = 120000): void => (BUNDLE_DIR ? test : test.skip)(name, fn, timeout);
 const scratch = mkdtempSync(path.join(tmpdir(), "scieng-tex-libraries-"));
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
