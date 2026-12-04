@@ -163,6 +163,12 @@ describe("the animation of a drawing attribute", () => {
     });
   }
 
+  test("the mpath element stays removed", () => {
+    const out = sanitizeSvg(doc('<g><path id="p" d="M0 0L1 1"/><animateMotion dur="2s"><mpath href="#p"/></animateMotion></g>'));
+    expect(out.svg).toBe(doc('<g><path id="p" d="M0 0L1 1"/><animateMotion dur="2s"></animateMotion></g>'));
+    expect(out.warnings).toEqual(["an element mpath was removed"]);
+  });
+
   test("the set element stays removed, whatever it targets", () => {
     const out = sanitizeSvg(doc('<g><set attributeName="r" to="5"/></g>'));
     expect(out.svg).toBe(doc("<g></g>"));
