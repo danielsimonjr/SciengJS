@@ -4,7 +4,7 @@ metadata:
   language: typescript
   totalFiles: 310
   totalModules: 3
-  totalExports: 776
+  totalExports: 778
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -1948,6 +1948,7 @@ modules:
           typeOnly: true
         - file: src/mesh/wall-clearance.ts
           imports:
+            - curvedNotchProfiles
             - possibleWallIntervals
             - intersectsWallIntervals
           typeOnly: false
@@ -2376,6 +2377,7 @@ modules:
       internalDependencies:
         - file: src/mesh/cad-document.ts
           imports:
+            - SolidNode
             - Vec3
           typeOnly: true
         - file: src/mesh/edges.ts
@@ -2390,6 +2392,8 @@ modules:
         - WallProjection
         - possibleWallIntervals
         - intersectsWallIntervals
+        - CurvedNotchProfiles
+        - curvedNotchProfiles
     src/pairs.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6478,8 +6482,8 @@ statistics:
   totalTypeScriptFiles: 310
   totalSourceFiles: 310
   totalModules: 3
-  totalLinesOfCode: 37333
-  totalExports: 776
+  totalLinesOfCode: 37584
+  totalExports: 778
   entryRoots: 112
   reachableFiles: 112
   dormantFiles: 8
@@ -6489,15 +6493,15 @@ statistics:
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 101
   noImporterFileCount: 8
-  unusedExportsCount: 56
+  unusedExportsCount: 57
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 159
-  totalFunctions: 310
+  totalInterfaces: 160
+  totalFunctions: 311
   totalTypeGuards: 6
   totalEnums: 0
   totalConstants: 81

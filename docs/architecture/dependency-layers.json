@@ -2920,6 +2920,7 @@
           {
             "file": "./wall-clearance.ts",
             "imports": [
+              "curvedNotchProfiles",
               "possibleWallIntervals",
               "intersectsWallIntervals"
             ]
@@ -3692,6 +3693,7 @@
           {
             "file": "./cad-document.ts",
             "imports": [
+              "SolidNode",
               "Vec3"
             ],
             "typeOnly": true
@@ -3713,14 +3715,17 @@
         "workspaceDependencies": [],
         "exports": [
           "possibleWallIntervals",
-          "intersectsWallIntervals"
+          "intersectsWallIntervals",
+          "curvedNotchProfiles"
         ],
         "interfaces": [
-          "WallProjection"
+          "WallProjection",
+          "CurvedNotchProfiles"
         ],
         "functions": [
           "possibleWallIntervals",
-          "intersectsWallIntervals"
+          "intersectsWallIntervals",
+          "curvedNotchProfiles"
         ]
       }
     },

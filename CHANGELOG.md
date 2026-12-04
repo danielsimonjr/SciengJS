@@ -10,6 +10,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Fixed
 
+- The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
 
 ### Security

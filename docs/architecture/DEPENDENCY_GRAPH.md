@@ -1082,7 +1082,7 @@ The codebase is organized into the following modules:
 | `./edges.ts` | `EdgeMesh, ViewEdges` | Import (type-only) |
 | `./holes.ts` | `findHoles` | Import |
 | `./holes.ts` | `Hole` | Import (type-only) |
-| `./wall-clearance.ts` | `possibleWallIntervals, intersectsWallIntervals` | Import |
+| `./wall-clearance.ts` | `curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals` | Import |
 | `./wall-clearance.ts` | `WallProjection` | Import (type-only) |
 
 **Exports:**
@@ -1338,13 +1338,13 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./cad-document.ts` | `Vec3` | Import (type-only) |
+| `./cad-document.ts` | `SolidNode, Vec3` | Import (type-only) |
 | `./edges.ts` | `triangleNormal` | Import |
 | `./edges.ts` | `EdgeMesh` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `WallProjection`
-- Functions: `possibleWallIntervals`, `intersectsWallIntervals`
+- Interfaces: `WallProjection`, `CurvedNotchProfiles`
+- Functions: `possibleWallIntervals`, `intersectsWallIntervals`, `curvedNotchProfiles`
 
 ---
 
@@ -2340,12 +2340,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 310 |
 | Subsystems | 17 |
-| Total Lines of Code | 37333 |
-| Total Exports | 776 |
+| Total Lines of Code | 37584 |
+| Total Exports | 778 |
 | Total Re-exports | 185 |
 | Total Classes | 7 |
-| Total Interfaces | 159 |
-| Total Functions | 310 |
+| Total Interfaces | 160 |
+| Total Functions | 311 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
 | Type-only Imports | 101 |
