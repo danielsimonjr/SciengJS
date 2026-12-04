@@ -1,0 +1,185 @@
+import { describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { RenderError } from "../../src/errors.ts";
+import { cssSafe, escapeXml, FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../../src/svg/safe.ts";
+
+const S = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">';
+const wrap = (body: string): string => `${S}${body}</svg>`;
+
+function code(fn: () => unknown): string {
+  try {
+    fn();
+    return "";
+  } catch (err) {
+    return err instanceof RenderError ? `${err.code} ${err.message}` : String(err);
+  }
+}
+
+describe("escapeXml", () => {
+  test("escapes the five markup characters and replaces each forbidden character", () => {
+    expect(escapeXml(`a&b<c>d"e'f\u0001g\ud800`)).toBe("a&amp;b&lt;c&gt;d&quot;e&apos;f�g�");
+    expect(escapeXml("plain \u{1f600}")).toBe("plain \u{1f600}");
+  });
+});
+
+describe("sanitizeSvg: a clean SVG", () => {
+  test("every expected SVG of the corpus comes out with the same bytes and no warning", () => {
+    const root = path.join(import.meta.dir, "..", "corpus");
+    let count = 0;
+    for (const dir of ["dot", "mermaid", "plot", "sysml", "tikz"]) {
+      for (const name of readdirSync(path.join(root, dir)).filter((n) => n.endsWith(".expected.svg"))) {
+        const svg = readFileSync(path.join(root, dir, name), "utf8");
+        expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+        count++;
+      }
+    }
+    expect(count).toBeGreaterThan(30);
+  });
+
+  test("keeps the XML declaration, a DOCTYPE, comments, CDATA, references and allowed links", () => {
+    const svg =
+      '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n' +
+      wrap(
+        '<!-- a comment --><defs><style><![CDATA[.a{fill:url(#g)}]]></style><linearGradient id="g"/></defs>' +
+          '<a xlink:href="https://example.org/a?x=1&amp;y=2" target="_blank"><text>&lt;&#65;&#x42;&quot;&apos;</text></a>' +
+          '<a href="mailto:a@example.org"/><a href="#n1"/><a href="page.html"/><use href="#g"/><rect fill="url(#g)" style="fill:red"/>' +
+          '<image href="data:image/png;base64,AAAA"/><g data-scieng-id="x" aria-label="y"/>' +
+          '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="l"><span>a</span><br/><a href="https://example.org">b</a></div></foreignObject>',
+      );
+    expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+  });
+});
+
+describe("sanitizeSvg: removals", () => {
+  const cases: Array<[string, string, string, string]> = [
+    ["a script element with its content", '<script>alert(1)</script><g/>', "<g/>", "an element script was removed"],
+    ["a self-closing unknown element", '<iframe src="x"/><g/>', "<g/>", "an element iframe was removed"],
+    ["a nested removed tree", "<script><g><script>x</script></g></script><g/>", "<g/>", "an element script was removed"],
+    ["an event handler", '<g onload="alert(1)" id="a"/>', '<g id="a"/>', "an attribute onload of g was removed"],
+    ["an upper-case event handler", '<g ONclick="x"/>', "<g/>", "an attribute ONclick of g was removed"],
+    ["an unknown attribute", '<text a="">x</text>', "<text>x</text>", "an attribute a of text was removed"],
+    ["a script link", '<a xlink:href="javascript:alert(1)"/>', "<a/>", "an attribute xlink:href of a was removed"],
+    ["a script link with spaces, case and a reference", '<a href=" Java&#x09;Script:x"/>', "<a/>", "an attribute href of a was removed"],
+    ["a data link", '<a href="data:text/html,x"/>', "<a/>", "an attribute href of a was removed"],
+    ["a protocol-relative link", '<a href="//127.0.0.1/x"/>', "<a/>", "an attribute href of a was removed"],
+    ["a file link", '<a href="file:///etc/passwd"/>', "<a/>", "an attribute href of a was removed"],
+    ["a remote image", '<image href="http://127.0.0.1:9/x.png"/><g/>', "<g/>", "an image element that referenced a file was removed"],
+    ["an image element with an end tag", '<image xlink:href="a.png"></image><g/>', "<g/>", "an image element that referenced a file was removed"],
+    ["an SVG data image", '<image href="data:image/svg+xml,x"/>', "", "an image element that referenced a file was removed"],
+    ["a remote use", '<use href="http://127.0.0.1:9/x.svg#a"/>', "", "an element use that referenced a resource was removed"],
+    ["a remote fill", '<rect fill="url(http://127.0.0.1:9/x)"/>', "<rect/>", "an attribute fill of rect was removed"],
+    ["a quoted remote fill", "<rect fill=\"url('http://h/x')\"/>", "<rect/>", "an attribute fill of rect was removed"],
+    ["a style with a remote url", '<rect style="background:url(http://h/x)"/>', "<rect/>", "an attribute style of rect was removed"],
+    ["a style with an import", "<rect style=\"@import 'x'\"/>", "<rect/>", "an attribute style of rect was removed"],
+    ["a style with an expression", '<rect style="width:expression(alert(1))"/>', "<rect/>", "an attribute style of rect was removed"],
+    ["a style with an escape", '<rect style="background:u\\72l(x)"/>', "<rect/>", "an attribute style of rect was removed"],
+    ["a style element with an import", "<style>@import 'http://h/x.css';</style><g/>", "<g/>", "a style element that loads or runs content was removed"],
+    ["a style element with a remote url in CDATA", "<style><![CDATA[a{background:url(http://h/x)}]]></style>", "", "a style element that loads or runs content was removed"],
+    ["a style element with image-set", '<style>a{background:image-set("x.png" 1x)}</style>', "", "a style element that loads or runs content was removed"],
+    ["a form in a foreignObject", '<foreignObject><form action="http://h/"><p>x</p></form></foreignObject>', "<foreignObject></foreignObject>", "an element form was removed"],
+    ["an img in a foreignObject", '<foreignObject><div><img src="http://h/x"/>t</div></foreignObject>', "<foreignObject><div>t</div></foreignObject>", "an element img was removed"],
+    ["an svg in a foreignObject", "<foreignObject><svg><image href='http://h/x'/></svg></foreignObject>", "<foreignObject></foreignObject>", "an element svg was removed"],
+    ["an HTML element outside a foreignObject", "<div>x</div><g/>", "<g/>", "an element div was removed"],
+    ["a prefixed element", '<h:script xmlns:h="http://www.w3.org/1999/xhtml">x</h:script>', "", "an element h:script was removed"],
+    ["an element with another namespace", '<g xmlns="http://www.w3.org/1999/xhtml"><g/></g>', "", "an element g that referenced a resource was removed"],
+    ["an element that rebinds xlink", '<a xmlns:xlink="urn:x"/>', "", "an element a that referenced a resource was removed"],
+    ["xlink on an HTML element", '<foreignObject><div xmlns:xlink="http://www.w3.org/1999/xlink"/></foreignObject>', "<foreignObject></foreignObject>", "an element div that referenced a resource was removed"],
+    ["an animation", '<a><set attributeName="href" to="javascript:x"/></a>', "<a></a>", "an element set was removed"],
+    ["a processing instruction", '<?xml-stylesheet href="http://h/x.css"?>\n', "", "a style sheet instruction that referenced a file was removed"],
+  ];
+  for (const [what, body, kept, warning] of cases) {
+    test(`removes ${what}`, () => {
+      const r = sanitizeSvg(body.startsWith("<?") ? body + wrap("") : wrap(body));
+      expect(r.svg).toBe(body.startsWith("<?") ? wrap("") : wrap(kept));
+      expect(r.warnings).toEqual([warning]);
+    });
+  }
+
+  test("removes a processing instruction other than the declaration, with its line end", () => {
+    const r = sanitizeSvg('<?xml version="1.0"?>\r\n<?pi x?>\r\n' + wrap("<?pi y?><g/>"));
+    expect(r.svg).toBe('<?xml version="1.0"?>\r\n' + wrap("<g/>"));
+    expect(r.warnings).toEqual(["a processing instruction was removed"]);
+  });
+
+  test("keeps a processing instruction inside a removed element out of the edit list", () => {
+    expect(sanitizeSvg(wrap("<script><?pi x?></script><g/>")).svg).toBe(wrap("<g/>"));
+  });
+
+  test("gives one warning for many equal removals", () => {
+    const r = sanitizeSvg(wrap('<g onload="a"/><g onload="b"/>'));
+    expect(r.warnings).toEqual(["an attribute onload of g was removed"]);
+    expect(r.svg).toBe(wrap("<g/><g/>"));
+  });
+
+  test("replaces each forbidden character with U+FFFD and warns once", () => {
+    const r = sanitizeSvg(wrap("<text id=\"a\u0001\">x\u0000y￿z\ud800</text>"));
+    expect(r.warnings[0]).toBe(FORBIDDEN_CHAR_WARNING);
+    expect(r.svg).not.toMatch(/[\u0000\u0001￿\ud800]/);
+  });
+});
+
+describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT", () => {
+  const bad: Array<[string, string]> = [
+    ["a quote in an attribute", '<svg><text font-family="g"x">a</text></svg>'],
+    ["a < in an attribute", '<svg><text a="<">a</text></svg>'],
+    ["a raw & in text", "<svg><text>a & b</text></svg>"],
+    ["an unknown entity", "<svg><text>&nbsp;</text></svg>"],
+    ["a reference to a forbidden character", "<svg><text>&#1;</text></svg>"],
+    ["a reference to U+FFFE", "<svg><text>&#xFFFE;</text></svg>"],
+    ["a reference in an attribute to a forbidden character", '<svg><g id="&#0;"/></svg>'],
+    ["an unclosed element", "<svg><g></svg>"],
+    ["a wrong end tag", "<svg><g></text></svg>"],
+    ["an end tag with no open element", "<svg></svg></g>"],
+    ["a duplicate attribute", '<svg><g id="a" id="b"/></svg>'],
+    ["an attribute with no value", "<svg><g hidden/></svg>"],
+    ["an attribute with no quote", "<svg><g id=a/></svg>"],
+    ["an attribute with no end quote", '<svg><g id="a/></svg>'],
+    ["two attributes with no space", '<svg><g id="a"class="b"/></svg>'],
+    ["a ]]> in text", "<svg><text>a]]>b</text></svg>"],
+    ["a CDATA outside the root", "<![CDATA[x]]><svg/>"],
+    ["an unclosed CDATA", "<svg><![CDATA[x</svg>"],
+    ["an unclosed comment", "<svg><!-- x</svg>"],
+    ["a comment that holds --", "<svg><!-- a -- b --></svg>"],
+    ["an unclosed processing instruction", "<svg><?pi x</svg>"],
+    ["a DOCTYPE with an internal subset", '<!DOCTYPE svg [<!ENTITY x "y">]><svg/>'],
+    ["an unclosed DOCTYPE", "<!DOCTYPE svg"],
+    ["a DOCTYPE after the root", "<svg/><!DOCTYPE svg>"],
+    ["text outside the root", "x<svg/>"],
+    ["a second root", "<svg/><svg/>"],
+    ["no root", "<!-- x -->"],
+    ["a root that is not svg", "<g/>"],
+    ["a script root", "<script>x</script>"],
+    ["a < that starts no tag", "<svg>< g/></svg>"],
+    ["an end tag with no name", "<svg></ ></svg>"],
+    ["an end tag with no >", "<svg><g></g x></svg>"],
+    ["a bad attribute name", '<svg><g -x="1"/></svg>'],
+  ];
+  for (const [what, svg] of bad) {
+    test(what, () => {
+      expect(code(() => sanitizeSvg(svg))).toStartWith("E_INPUT the SVG output is not well-formed XML at offset ");
+    });
+  }
+
+  test("accepts spaces around = and before the end of a tag", () => {
+    const svg = "<svg  ><g id = 'a' ></g ><g\tid=\"b\"\n/></svg>";
+    expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+  });
+});
+
+describe("cssSafe", () => {
+  test("allows fragment urls and plain CSS, and refuses each loader", () => {
+    expect(cssSafe("a{fill:url(#g);stroke:url( '#h' )} /* url(http://x) */")).toBe(true);
+    for (const css of ["url(x.png)", 'url("http://h")', "@IMPORT 'x'", "a\\62", "x:expression(1)", "behavior:url(#x)", "-moz-binding:x", "background:JavaScript:x", "vbscript:x", "image-set('a' 1x)"]) {
+      expect([css, cssSafe(css)]).toEqual([css, false]);
+    }
+  });
+});
+
+describe("xmlSafe", () => {
+  test("keeps the edges of each allowed range", () => {
+    const kept = "\t\n\r ퟿�\u{10000}\u{10ffff}";
+    expect(xmlSafe(kept)).toBe(kept);
+    expect(xmlSafe("\u001f￾")).toBe("��");
+  });
+});

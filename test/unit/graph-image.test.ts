@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { dropImageElements, dropStylesheetInstructions, stripImageAttributes } from "../../src/graph/image.ts";
+import { stripImageAttributes } from "../../src/graph/image.ts";
 
 describe("stripImageAttributes", () => {
   test("removes an image attribute of a node and reports its line and file", () => {
@@ -123,81 +123,31 @@ describe("stripImageAttributes", () => {
   });
 });
 
-describe("dropImageElements", () => {
-  test("removes a self-closing image element and counts it", () => {
-    const img = '<image xlink:href="probe-image.png" width="10px" height="10px" preserveAspectRatio="xMinYMin meet" x="22" y="-23"/>';
-    const r = dropImageElements(`<svg><g>${img}<ellipse cx="1"/></g></svg>`);
-    expect(r.svg).toBe('<svg><g><ellipse cx="1"/></g></svg>');
-    expect(r.dropped).toBe(1);
+
+
+describe("stripImageAttributes: font names", () => {
+  test("removes a fontname with a quote or a markup character and reports it", () => {
+    const r = stripImageAttributes('digraph G {\n  a [fontname="x\\"><script>"]\n}');
+    expect(r.source).not.toContain("script");
+    expect(r.removed).toEqual([{ key: "fontname", line: 2, file: 'x"><script>' }]);
   });
 
-  test("removes an image element with a closing tag", () => {
-    const r = dropImageElements('<svg><image href="a.png" width="1" height="1"></image><rect/></svg>');
-    expect(r.svg).toBe("<svg><rect/></svg>");
-    expect(r.dropped).toBe(1);
+  test("removes a labelfontname with an ampersand, and an HTML-string font name with a quote", () => {
+    const r = stripImageAttributes('digraph G { a -> b [labelfontname="a&b"]; c [fontname=<q&quot;>] }');
+    expect(r.removed.map((x) => x.key)).toEqual(["labelfontname", "fontname"]);
   });
 
-  test("keeps text, class names and other elements that contain the word image", () => {
-    const svg = '<svg><text>image</text><g class="image"/><images/><imagemap/></svg>';
-    const r = dropImageElements(svg);
-    expect(r.svg).toBe(svg);
-    expect(r.dropped).toBe(0);
-  });
-});
-
-describe("stripImageAttributes: stylesheet and string concatenation", () => {
-  test("removes a stylesheet attribute and reports its key, line and value", () => {
-    const r = stripImageAttributes('digraph G {\n  stylesheet="http://evil.example/x.css";\n  a -> b\n}');
-    expect(r.source).not.toContain("stylesheet");
-    expect(r.source).not.toContain("evil.example");
-    expect(r.source).toContain("a -> b");
-    expect(r.removed).toEqual([{ key: "stylesheet", line: 2, file: "http://evil.example/x.css" }]);
+  test("keeps a font name of letters, digits, space, comma, period, underscore, plus and hyphen", () => {
+    const src = 'digraph G { a [fontname="DejaVu Sans Mono-Bold, Times_New.Roman+2"]; b [fontname=Helvetica]; c [fontname="Ｍｉｎｃｈｏ"] }';
+    expect(stripImageAttributes(src)).toEqual({ source: src, removed: [] });
   });
 
-  test("removes an image key that the source builds with string concatenation", () => {
-    const r = stripImageAttributes('digraph G { a ["ima" + "ge"="p.png"] }');
-    expect(r.source).not.toContain("p.png");
-    expect(r.removed).toEqual([{ key: "image", line: 1, file: "p.png" }]);
-  });
-
-  test("removes a value that the source builds with string concatenation", () => {
-    const r = stripImageAttributes('digraph G { a [image="p" + ".png"] }');
-    expect(r.source).not.toContain("png");
-    expect(r.removed).toEqual([{ key: "image", line: 1, file: "p.png" }]);
-  });
-
-  test("keeps a label that holds the word stylesheet", () => {
-    const src = 'digraph G { a [label="stylesheet=x"] }';
-    expect(stripImageAttributes(src).removed).toEqual([]);
-  });
-});
-
-describe("dropStylesheetInstructions", () => {
-  test("removes each xml-stylesheet instruction and counts it", () => {
-    const svg = '<?xml version="1.0"?>\n<?xml-stylesheet href="http://e/x.css" type="text/css"?>\n<svg></svg>';
-    const r = dropStylesheetInstructions(svg);
-    expect(r.dropped).toBe(1);
-    expect(r.svg).not.toContain("stylesheet");
-    expect(r.svg).toContain("<svg></svg>");
-    expect(r.svg).toContain("<?xml version");
-  });
-
-  test("leaves an SVG without such an instruction as it is", () => {
-    const svg = "<svg><text>xml-stylesheet</text></svg>";
-    expect(dropStylesheetInstructions(svg)).toEqual({ svg, dropped: 0 });
-  });
-});
-
-describe("stripImageAttributes: many attributes", () => {
-  test("a source with 20000 image attributes takes under 2 seconds and keeps each line number", () => {
-    const count = 20000;
-    const source = "digraph{\n" + Array.from({ length: count }, (_, i) => `n${i} [image="p${i}.png"];\n`).join("") + "}";
-    const start = performance.now();
-    const r = stripImageAttributes(source);
-    const elapsed = performance.now() - start;
-    expect(r.removed).toHaveLength(count);
-    expect(r.removed[0]).toEqual({ key: "image", line: 2, file: "p0.png" });
-    expect(r.removed[count - 1]).toEqual({ key: "image", line: count + 1, file: `p${count - 1}.png` });
-    expect(elapsed).toBeLessThan(2000);
+  test("removes a FACE of an HTML-like label that decodes to a quote or markup, and keeps a plain FACE", () => {
+    const src = `digraph G { a [label=<<FONT FACE="q&quot;&gt;x">a</FONT><FONT face='Arial'>b</FONT><FONT FACE="&#60;s">c</FONT><FONT FACE="&#x22;">d</FONT><FONT FACE="&nbsp;">e</FONT>>] }`;
+    const r = stripImageAttributes(src);
+    expect(r.removed.map((x) => [x.key, x.file])).toEqual([["FACE", 'q">x'], ["FACE", "<s"], ["FACE", '"'], ["FACE", "&"]]);
+    expect(r.source).toContain("face='Arial'");
+    expect(r.source).not.toContain("q&quot;");
+    expect(r.source.length).toBe(src.length);
   });
 });

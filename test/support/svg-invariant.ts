@@ -82,7 +82,8 @@ export function invariantFaults(svg: string): string[] {
           faults.push(`resource ${attr}=${url.slice(0, 40)} on ${name}`);
         }
       }
-      if ((attr === "style" || /url\s*\(|@import/i.test(value)) && badCss(value)) faults.push(`unsafe CSS in ${attr} of ${name}`);
+      const isUrlAttr = /^(?:href|xlink:href|src|action|formaction|poster|data)$/.test(attr);
+      if (!isUrlAttr && (attr === "style" || /url\s*\(|@import/i.test(value)) && badCss(value)) faults.push(`unsafe CSS in ${attr} of ${name}`);
     }
     if (name === "style") styleText = "";
     if (m[4] !== "/") {

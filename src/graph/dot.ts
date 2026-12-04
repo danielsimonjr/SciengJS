@@ -1,5 +1,6 @@
 import { RenderError } from "../errors.ts";
-import { stripImageAttributes, dropImageElements, dropStylesheetInstructions } from "./image.ts";
+import { FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../svg/safe.ts";
+import { stripImageAttributes } from "./image.ts";
 
 type VizModule = typeof import("@viz-js/viz");
 type Viz = Awaited<ReturnType<VizModule["instance"]>>;
@@ -24,17 +25,24 @@ export interface DotSvgResult {
   warnings: string[];
 }
 
-/** Renders a DOT source to SVG with the viz library. Image and stylesheet attributes are removed first. A syntax error rejects with E_INPUT. The viz instance is a parameter so that a test can fail it. */
+/** The warning of one attribute that the source scanner removed. */
+function removalWarning(key: string, line: number, value: string): string {
+  if (key === "image") return `line ${line}: image attribute "${value}" removed; the graph stage reads no image file`;
+  if (key === "stylesheet") return `line ${line}: stylesheet attribute "${value}" removed; the graph stage links no external style sheet`;
+  return `line ${line}: ${key} attribute removed; a font name holds only letters, digits, space and the characters , . _ + -`;
+}
+
+/**
+ * Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and
+ * stylesheet attributes and unsafe font names are removed before layout, and the SVG goes through the output sanitiser.
+ * A syntax error rejects with E_INPUT. The viz instance is a parameter so that a test can fail it.
+ */
 export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<DotSvgResult> {
-  const stripped = stripImageAttributes(source);
   const warnings: string[] = [];
-  for (const removed of stripped.removed) {
-    warnings.push(
-      removed.key === "image"
-        ? `line ${removed.line}: image attribute "${removed.file}" removed; the graph stage reads no image file`
-        : `line ${removed.line}: ${removed.key} attribute "${removed.file}" removed; the graph stage links no external style sheet`,
-    );
-  }
+  const safe = xmlSafe(source);
+  if (safe !== source) warnings.push(FORBIDDEN_CHAR_WARNING);
+  const stripped = stripImageAttributes(safe);
+  for (const removed of stripped.removed) warnings.push(removalWarning(removed.key, removed.line, removed.file));
 
   const viz = await getViz();
   const result = viz.render(stripped.source, { format: "svg" });
@@ -52,15 +60,7 @@ export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizI
     );
   }
 
-  const dropped = dropImageElements(result.output);
-  if (dropped.dropped > 0) {
-    warnings.push("an image element that referenced a file was removed");
-  }
-
-  const sheets = dropStylesheetInstructions(dropped.svg);
-  if (sheets.dropped > 0) {
-    warnings.push("a style sheet instruction that referenced a file was removed");
-  }
-
-  return { svg: sheets.svg, warnings };
+  const clean = sanitizeSvg(result.output);
+  for (const warning of clean.warnings) if (!warnings.includes(warning)) warnings.push(warning);
+  return { svg: clean.svg, warnings };
 }

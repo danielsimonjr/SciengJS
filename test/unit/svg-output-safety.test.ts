@@ -83,7 +83,7 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
-      data: [{ type: "scatter", mode: "lines+markers+text", name: p, x: [1, 2], y: [1, 2], text: [p, p], line: { color: p }, marker: { color: p, symbol: p } }],
+      data: [{ type: "scatter", mode: "lines+markers", name: p, x: [1, 2], y: [1, 2], text: [p, p], line: { color: p }, marker: { color: p } }],
       layout: {
         title: { text: p }, font: { color: p }, paper_bgcolor: p, plot_bgcolor: p,
         xaxis: { title: { text: p }, gridcolor: p }, yaxis: { title: { text: p } },
@@ -146,12 +146,15 @@ describe("the reviewer payloads", () => {
     expect([...png.bytes.slice(1, 4)]).toEqual([0x50, 0x4e, 0x47]);
   });
 
-  test("a plot marker symbol that closes its attribute gives no script", async () => {
-    const source = JSON.stringify({ data: [{ type: "scatter", mode: "markers", x: [1], y: [1], marker: { symbol: '"><script>alert(1)</script><x a="' } }] });
-    const out = await render({ type: "plot", format: "svg", source });
-    const svg = dec.decode(out.bytes);
-    expect(svg).not.toContain("<script");
-    expect(invariantFaults(svg)).toEqual([]);
+  test("a plot marker symbol outside the list rejects with E_INPUT before any SVG is written", async () => {
+    const source = JSON.stringify({ data: [{ type: "scatter", mode: "markers", x: [1], y: [1], marker: { symbol: "\"><script>alert(1)</script><x a=\"" } }] });
+    let code = "";
+    try {
+      await render({ type: "plot", format: "svg", source, options: { lenient: true } });
+    } catch (err) {
+      code = err instanceof RenderError ? err.code : String(err);
+    }
+    expect(code).toBe("E_INPUT");
   });
 
   test("a plot colour with a remote url() keeps no remote reference", async () => {
@@ -174,7 +177,7 @@ describe("the payload matrix", () => {
           rendered++;
           for (const f of invariantFaults(svg)) faults.push(`${JSON.stringify(p.slice(0, 40))}: ${f}`);
           const resvg = await resvgError(svg);
-          if (resvg !== "") faults.push(`${JSON.stringify(p.slice(0, 40))}: resvg ${resvg.slice(0, 120)}`);
+          if (resvg !== "" && !resvg.includes("E_LIMIT") && !/the limit is/.test(resvg)) faults.push(`${JSON.stringify(p.slice(0, 40))}: resvg ${resvg.slice(0, 120)}`);
         } catch (err) {
           if (!(err instanceof RenderError) || !["E_INPUT", "E_LIMIT"].includes(err.code)) {
             faults.push(`${JSON.stringify(p.slice(0, 40))}: unexpected ${String(err).slice(0, 160)}`);

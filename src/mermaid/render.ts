@@ -1,4 +1,5 @@
 import { dotToSvg } from "../graph/dot.ts";
+import { sanitizeSvg } from "../svg/safe.ts";
 import { classToDot, parseClassDiagram } from "./class.ts";
 import { prepare } from "./common.ts";
 import { parseSequenceDiagram } from "./sequence.ts";
@@ -25,6 +26,6 @@ export async function renderMermaidSvg(source: string, options: Record<string, u
     const dot = await dotToSvg(stateToDot(parseStateDiagram(src)));
     return { svg: dot.svg, warnings: [...src.warnings, ...dot.warnings] };
   }
-  const svg = layoutSequence(parseSequenceDiagram(src));
-  return { svg, warnings: [...src.warnings] };
+  const clean = sanitizeSvg(layoutSequence(parseSequenceDiagram(src)));
+  return { svg: clean.svg, warnings: [...src.warnings, ...clean.warnings] };
 }

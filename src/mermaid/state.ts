@@ -1,5 +1,5 @@
 import { inputError } from "../errors.ts";
-import { xmlSafe } from "../graph/text.ts";
+import { escapeDot } from "../graph/text.ts";
 import { outside, type ContentLine, type Source } from "./common.ts";
 
 /** One declared state of a stateDiagram-v2. */
@@ -147,10 +147,6 @@ export function parseStateDiagram(src: Source): StateModel {
   return { direction, states: [...states.values()], transitions };
 }
 
-function escapeDotText(text: string): string {
-  return xmlSafe(text).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-}
-
 /** Builds the DOT source of a parsed state diagram. Each state is a rounded box. */
 export function stateToDot(model: StateModel): string {
   const lines: string[] = [
@@ -165,13 +161,13 @@ export function stateToDot(model: StateModel): string {
     lines.push('  "end*" [shape=doublecircle, style=filled, fillcolor=black, width=0.2, label=""];');
   }
   for (const state of model.states) {
-    lines.push(`  "${escapeDotText(state.id)}" [label="${escapeDotText(state.label)}"];`);
+    lines.push(`  "${escapeDot(state.id)}" [label="${escapeDot(state.label)}"];`);
   }
   for (const transition of model.transitions) {
     const from = transition.from === "[*]" ? "start*" : transition.from;
     const to = transition.to === "[*]" ? "end*" : transition.to;
-    const label = transition.label === undefined ? "" : ` [label="${escapeDotText(transition.label)}"]`;
-    lines.push(`  "${escapeDotText(from)}" -> "${escapeDotText(to)}"${label};`);
+    const label = transition.label === undefined ? "" : ` [label="${escapeDot(transition.label)}"]`;
+    lines.push(`  "${escapeDot(from)}" -> "${escapeDot(to)}"${label};`);
   }
   lines.push("}");
   return lines.join("\n") + "\n";
