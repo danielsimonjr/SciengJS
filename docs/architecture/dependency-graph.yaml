@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 352
+  totalFiles: 353
   totalModules: 3
-  totalExports: 858
+  totalExports: 860
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -2928,6 +2928,8 @@ modules:
         - xmlSafe
         - holdsForbiddenChar
         - escapeXml
+        - ANIMATED_ATTRIBUTES
+        - SVG_ATTRIBUTES
         - SanitizeResult
         - cssSafe
         - sanitizeSvg
@@ -7063,6 +7065,22 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
+    test/unit/svg-animation.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - ANIMATED_ATTRIBUTES
+            - sanitizeSvg
+            - SVG_ATTRIBUTES
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
+          typeOnly: false
+      exports: []
     test/unit/svg-compare.test.ts:
       externalDependencies:
         - bun:test
@@ -7664,11 +7682,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 352
-  totalSourceFiles: 352
+  totalTypeScriptFiles: 353
+  totalSourceFiles: 353
   totalModules: 3
-  totalLinesOfCode: 45858
-  totalExports: 858
+  totalLinesOfCode: 46141
+  totalExports: 860
   entryRoots: 118
   reachableFiles: 118
   dormantFiles: 8
@@ -7689,7 +7707,7 @@ statistics:
   totalFunctions: 359
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 93
+  totalConstants: 95
   totalReExports: 193
 reachability:
   roots:

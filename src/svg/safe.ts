@@ -53,10 +53,27 @@ const SVG_ELEMENTS: ReadonlySet<string> = new Set([
   "animate", "animateTransform", "animateMotion",
 ]);
 
-/** The attributes that an animation element may change. No attribute that holds a reference, a style or a script is here. */
-const ANIMATED_ATTRIBUTES: ReadonlySet<string> = new Set([
-  "d", "opacity", "fill-opacity", "stroke-opacity", "visibility", "stroke-width", "fill", "stroke", "viewBox",
-  "stroke-dasharray", "stroke-dashoffset", "transform", "marker-start", "marker-end", "x", "y", "width", "height",
+/**
+ * The attributes that an animation element may change: the geometry and the presentation attributes of a drawing.
+ * Each name is also on SVG_ATTRIBUTES, so an animation never writes a value that the static markup could not hold.
+ * No attribute that holds a reference (`href`, `xlink:href`), a style (`style`, `class`), an identity (`id`) or an event
+ * is here, and no attribute of the animation elements. The value of an animation (`from`, `to`, `by`, `values`) goes
+ * through the same URL rule as the static value of the attribute.
+ */
+export const ANIMATED_ATTRIBUTES: ReadonlySet<string> = new Set([
+  // Geometry.
+  "d", "points", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "fx", "fy", "width", "height", "viewBox",
+  "preserveAspectRatio", "transform", "gradientTransform", "patternTransform", "transform-origin", "dx", "dy", "rotate",
+  "textLength", "startOffset", "refX", "refY", "markerWidth", "markerHeight", "orient", "offset", "stdDeviation", "k1",
+  "k2", "k3", "k4", "radius",
+  // Presentation.
+  "opacity", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray",
+  "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "visibility", "display", "color",
+  "overflow", "pointer-events", "vector-effect", "shape-rendering", "text-rendering", "image-rendering",
+  "color-interpolation-filters", "clip-path", "clip-rule", "mask", "filter", "marker-start", "marker-mid", "marker-end",
+  "stop-color", "stop-opacity", "flood-color", "flood-opacity", "font-family", "font-size", "font-weight", "font-style",
+  "font-variant", "font-stretch", "text-anchor", "text-decoration", "dominant-baseline", "alignment-baseline",
+  "baseline-shift", "letter-spacing", "word-spacing",
 ]);
 
 /** The XHTML elements that the content of a foreignObject may hold. Each other element is removed with its content. */
@@ -65,8 +82,8 @@ const XHTML_ELEMENTS: ReadonlySet<string> = new Set([
   "li", "table", "thead", "tbody", "tr", "td", "th", "hr", "a",
 ]);
 
-/** The attributes of the SVG elements. Each `data-` and `aria-` attribute is also allowed. */
-const SVG_ATTRIBUTES: ReadonlySet<string> = new Set([
+/** The attributes of the SVG elements. Each `data-` and `aria-` attribute is also allowed. The tests read this table. */
+export const SVG_ATTRIBUTES: ReadonlySet<string> = new Set([
   "id", "class", "style", "transform", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "fx", "fy",
   "width", "height", "d", "points", "viewBox", "preserveAspectRatio", "version", "fill", "fill-opacity", "fill-rule",
   "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap",
