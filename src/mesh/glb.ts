@@ -1,4 +1,5 @@
 import { RenderError } from "../errors.ts";
+import { assertFinite } from "./finite.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 
 const MAGIC = 0x46546c67; // "glTF"
@@ -26,23 +27,41 @@ interface Accessor {
   max?: number[];
 }
 
-/** Maps each triangle of a mesh to the key of its material: a colour, or "default". */
-export function triangleGroups(mesh: CadMesh): Map<string, number[]> {
+/** The triangles of a mesh that share one material: one colour (or none) and one name (or none). */
+export interface TriangleGroup {
+  /** Tells apart the groups of one colour and different names. */
+  key: string;
+  colour: [number, number, number] | null;
+  name: string | null;
+  triangles: number[];
+}
+
+/** The material name of a group: the group name, else `face` and the colour values, else `default`. */
+export function materialName(group: Pick<TriangleGroup, "colour" | "name">): string {
+  return group.name ?? (group.colour === null ? "default" : `face ${group.colour.join(",")}`);
+}
+
+/**
+ * Splits the triangles of a mesh into groups with one colour and one name. The groups come in the order of the first
+ * triangle of each group. A triangle that no face covers is in the group with no colour and no name.
+ */
+export function triangleGroups(mesh: CadMesh): TriangleGroup[] {
   const triangles = mesh.indices.length / 3;
-  const keyOf = new Array<string>(triangles).fill("default");
+  const styleOf = new Array<{ colour: [number, number, number] | null; name: string | null } | undefined>(triangles);
   for (const face of mesh.faces as CadFace[]) {
-    if (face.color === null) continue;
-    const key = face.color.join(",");
-    for (let t = face.first; t <= face.last && t < triangles; t++) keyOf[t] = key;
+    if (face.color === null && face.name === undefined) continue;
+    const style = { colour: face.color, name: face.name ?? null };
+    for (let t = face.first; t <= face.last && t < triangles; t++) styleOf[t] = style;
   }
-  const groups = new Map<string, number[]>();
+  const groups = new Map<string, TriangleGroup>();
   for (let t = 0; t < triangles; t++) {
-    const key = keyOf[t]!;
-    const list = groups.get(key);
-    if (list === undefined) groups.set(key, [t]);
-    else list.push(t);
+    const { colour, name } = styleOf[t] ?? { colour: null, name: null };
+    const key = JSON.stringify([colour, name]);
+    const group = groups.get(key);
+    if (group === undefined) groups.set(key, { key, colour, name, triangles: [t] });
+    else group.triangles.push(t);
   }
-  return groups;
+  return [...groups.values()];
 }
 
 /** Packs a typed array as the bytes of one buffer view. */
@@ -64,18 +83,18 @@ function pad4(bytes: Uint8Array, fill: number): Uint8Array {
  * by face colour, and each colour is one primitive with one material. Faces without a colour use a
  * default grey material. The positions and the normals are shared by the primitives of one mesh.
  * A mesh without triangles is left out. Input with no triangle at all rejects with E_INPUT, because a
- * glTF buffer cannot have zero bytes.
+ * glTF buffer cannot have zero bytes. A position or a normal that is not finite rejects with E_INPUT. The message
+ * names the output format, which is "glb" unless the caller writes the glb for the page of another format.
  */
-export function writeGlb(meshes: CadMesh[]): Uint8Array {
+export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
   const materials: Material[] = [];
   const materialIndex = new Map<string, number>();
-  const materialOf = (key: string): number => {
-    let index = materialIndex.get(key);
+  const materialOf = (group: TriangleGroup): number => {
+    let index = materialIndex.get(group.key);
     if (index === undefined) {
       index = materials.length;
-      const colour = key === "default" ? DEFAULT_COLOUR : (key.split(",").map(Number) as [number, number, number]);
-      materials.push({ name: key === "default" ? "default" : `face ${key}`, colour });
-      materialIndex.set(key, index);
+      materials.push({ name: materialName(group), colour: group.colour ?? DEFAULT_COLOUR });
+      materialIndex.set(group.key, index);
     }
     return index;
   };
@@ -91,8 +110,9 @@ export function writeGlb(meshes: CadMesh[]): Uint8Array {
   for (const mesh of meshes) {
     // A mesh with no triangle gets no accessor, so that the file holds no unused accessor.
     const groups = triangleGroups(mesh);
-    if (groups.size === 0) continue;
+    if (groups.length === 0) continue;
     const positions = Float32Array.from(mesh.positions);
+    assertFinite(format, `mesh "${mesh.name}" positions`, positions);
     const vertexCount = positions.length / 3;
     const min = [Infinity, Infinity, Infinity];
     const max = [-Infinity, -Infinity, -Infinity];
@@ -106,19 +126,20 @@ export function writeGlb(meshes: CadMesh[]): Uint8Array {
     };
     if (mesh.normals !== undefined) {
       const normals = Float32Array.from(mesh.normals);
+      assertFinite(format, `mesh "${mesh.name}" normals`, normals);
       attributes.NORMAL = addAccessor({ bytes: bytesOf(normals), componentType: COMPONENT_FLOAT32, type: "VEC3", count: normals.length / 3 });
     }
 
     const primitives: unknown[] = [];
-    for (const [key, triangles] of groups) {
-      const indices = new Uint32Array(triangles.length * 3);
-      triangles.forEach((t, n) => {
+    for (const group of groups) {
+      const indices = new Uint32Array(group.triangles.length * 3);
+      group.triangles.forEach((t, n) => {
         indices[n * 3] = mesh.indices[t * 3]!;
         indices[n * 3 + 1] = mesh.indices[t * 3 + 1]!;
         indices[n * 3 + 2] = mesh.indices[t * 3 + 2]!;
       });
       const indexAccessor = addAccessor({ bytes: bytesOf(indices), componentType: COMPONENT_UINT32, type: "SCALAR", count: indices.length });
-      primitives.push({ attributes, indices: indexAccessor, material: materialOf(key), mode: MODE_TRIANGLES });
+      primitives.push({ attributes, indices: indexAccessor, material: materialOf(group), mode: MODE_TRIANGLES });
     }
     nodes.push({ mesh: gltfMeshes.length, name: mesh.name });
     gltfMeshes.push({ name: mesh.name, primitives });

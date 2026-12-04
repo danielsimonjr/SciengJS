@@ -1,0 +1,372 @@
+{
+ "mutants": [
+  {
+   "id": "mfx-1",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (n < MIN_LENGTH) fail(path, `must not be less than ${MIN_LENGTH}`);",
+   "replacement": "if (n <= MIN_LENGTH) fail(path, `must not be less than ${MIN_LENGTH}`);",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-2",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "`must not be less than ${MIN_LENGTH}`);\n  if (n > MAX_LENGTH)",
+   "replacement": "`must not be less than ${MIN_LENGTH}`);\n  if (n >= MAX_LENGTH)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-3",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (n !== 0 && n < MIN_LENGTH)",
+   "replacement": "if (n < MIN_LENGTH)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-4",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "`must be 0 or at least ${MIN_LENGTH}`);\n  if (n > MAX_LENGTH)",
+   "replacement": "`must be 0 or at least ${MIN_LENGTH}`);\n  if (n >= MAX_LENGTH)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-5",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (Math.abs(n) > MAX_LENGTH) fail(path, `must not be more than ${MAX_LENGTH} in absolute value`);",
+   "replacement": "if (n > MAX_LENGTH) fail(path, `must not be more than ${MAX_LENGTH} in absolute value`);",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-6",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (reach > MAX_LENGTH) fail(path,",
+   "replacement": "if (reach >= MAX_LENGTH) fail(path,",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-7",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (scaled < MIN_LENGTH) fail(path,",
+   "replacement": "if (scaled <= MIN_LENGTH) fail(path,",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-8",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (length < MIN_NORMAL || length > MAX_NORMAL)",
+   "replacement": "if (length < MIN_NORMAL)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-9",
+   "file": "src/mesh/cad-document.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "node.name.length > MAX_NAME",
+   "replacement": "node.name.length >= MAX_NAME",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-10",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (typeof error === \"number\") throw new RenderError(\"E_INPUT\"",
+   "replacement": "if (typeof error === \"string\") throw new RenderError(\"E_INPUT\"",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-11",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (!Number.isFinite(value) || Math.abs(value) > MAX_LENGTH) {",
+   "replacement": "if (Math.abs(value) > MAX_LENGTH) {",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-12",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "if (!Number.isFinite(value) || Math.abs(value) > MAX_LENGTH) {",
+   "replacement": "if (!Number.isFinite(value) || value > MAX_LENGTH) {",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-13",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "        if (low === 0) {",
+   "replacement": "        if (low < 0) {",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-14",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-numeric-contract.test.ts",
+   "original": "return this.primitive(center ? turned : this.keep(turned.translate([0, 0, node.height])), color, name);",
+   "replacement": "return this.primitive(turned, color, name);",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-15",
+   "file": "src/mesh/finite.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "Number.isFinite(float32 ? Math.fround(value) : value)",
+   "replacement": "Number.isFinite(value)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-16",
+   "file": "src/mesh/finite.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "for (let i = 0; i < values.length; i++) {",
+   "replacement": "for (let i = 0; i < values.length - 1; i++) {",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-17",
+   "file": "src/mesh/stl.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "if (!(mesh.indices[i]! < vertices)) {",
+   "replacement": "if (mesh.indices[i]! > vertices) {",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-18",
+   "file": "src/mesh/stl.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "assertFinite(\"stl\", `mesh \"${mesh.name}\" positions`, mesh.positions, true);",
+   "replacement": "assertFinite(\"stl\", `mesh \"${mesh.name}\" positions`, mesh.positions);",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-19",
+   "file": "src/mesh/glb.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "      assertFinite(format, `mesh \"${mesh.name}\" normals`, normals);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-20",
+   "file": "src/mesh/glb.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "    assertFinite(format, `mesh \"${mesh.name}\" positions`, positions);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-21",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "    assertFinite(\"3mf\", `mesh \"${mesh.name}\" positions`, p);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-22",
+   "file": "src/mesh/dxf.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "  contours.forEach((contour, c) => contour.forEach((point, p) => assertFinite(\"dxf\", `contour ${c} point ${p}`, point)));\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-23",
+   "file": "src/mesh/backend-dfm.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "[measures.volume, measures.area]",
+   "replacement": "[measures.volume]",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-24",
+   "file": "src/mesh/backend-dfm.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "[section.at, section.area]",
+   "replacement": "[section.at]",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-25",
+   "file": "src/mesh/backend-dfm.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "  assertMeasuresFinite(measures);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-26",
+   "file": "src/mesh/drawing.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "  assertFinite(\"pdf\", \"the bounding box maximum\", views.max);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-27",
+   "file": "src/mesh/drawing.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "[...hole.centre, hole.diameter, hole.depth]",
+   "replacement": "[...hole.centre, hole.diameter]",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-28",
+   "file": "src/mesh/backend-glb.ts",
+   "test": "test/unit/mesh-finite.test.ts",
+   "original": "writeGlb(meshes, request.format)",
+   "replacement": "writeGlb(meshes)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-29",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges-linear.test.ts",
+   "original": "2 * COVER_DISTANCE + 2 * EPSILON * length",
+   "replacement": "0.1 * COVER_DISTANCE + 2 * EPSILON * length",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-30",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges-linear.test.ts",
+   "original": "Math.max(total / ordered.length, 4 * widening(0),",
+   "replacement": "Math.max(total, 4 * widening(0),",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-31",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges-linear.test.ts",
+   "original": "const pad = widening(Math.hypot(x2 - x1, y2 - y1));",
+   "replacement": "const pad = 0;",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-32",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges-linear.test.ts",
+   "original": "if (stats !== undefined) stats.tests++;",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-33",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges-linear.test.ts",
+   "original": "const ordered = [...pieces.filter((x) => !x.hidden), ...pieces.filter((x) => x.hidden)];",
+   "replacement": "const ordered = [...pieces];",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-34",
+   "file": "src/mesh/edges.ts",
+   "test": "test/unit/mesh-edges-linear.test.ts",
+   "original": "const hidden = grid.at(mid[0], mid[1]).some(",
+   "replacement": "const hidden = false && grid.at(mid[0], mid[1]).some(",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-35",
+   "file": "src/mesh/glb.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "const style = { colour: face.color, name: face.name ?? null };",
+   "replacement": "const style = { colour: face.color, name: null };",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-36",
+   "file": "src/mesh/glb.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "if (face.color === null && face.name === undefined) continue;",
+   "replacement": "if (face.color === null) continue;",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-37",
+   "file": "src/mesh/glb.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "return group.name ?? (group.colour === null",
+   "replacement": "return (group.colour === null",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-38",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "    if (node === this.root) return inherited;\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-39",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "node.name === undefined || node.name === \"\" ? inherited : node.name",
+   "replacement": "node.name === undefined ? inherited : node.name",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-40",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "this.nameOf(node.child, name));",
+   "replacement": "name);",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-41",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "const profileName = this.nameOf(node.child, name);",
+   "replacement": "const profileName = name;",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-42",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "escapeXml(materialName(group))",
+   "replacement": "materialName(group)",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-43",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "total += BOUND.nameUnit * face.name.length;",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-44",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/cad-names.test.ts",
+   "original": "const key = JSON.stringify([face.color, face.name]);\n      if (named.has(key)) continue;",
+   "replacement": "const key = JSON.stringify([face.color, face.name]);\n      if (named.has(key) && false) continue;",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-45",
+   "file": "src/core.ts",
+   "test": "test/unit/render-bom.test.ts",
+   "original": "source.startsWith(BYTE_ORDER_MARK) ? source.slice(BYTE_ORDER_MARK.length) : source",
+   "replacement": "source.startsWith(BYTE_ORDER_MARK) ? source.slice(BYTE_ORDER_MARK.length * 2) : source",
+   "equivalent": null
+  },
+  {
+   "id": "mfx-46",
+   "file": "src/core.ts",
+   "test": "test/unit/render-bom.test.ts",
+   "original": "typeof req.source === \"string\" ? stripByteOrderMark(req.source) : req.source",
+   "replacement": "req.source",
+   "equivalent": null
+  }
+ ]
+}

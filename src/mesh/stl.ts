@@ -1,3 +1,5 @@
+import { RenderError } from "../errors.ts";
+import { assertFinite } from "./finite.ts";
 import type { CadMesh } from "./read.ts";
 
 /** The bytes of the STL header. */
@@ -20,9 +22,19 @@ export function stlByteLength(meshes: CadMesh[]): number {
 
 /**
  * Writes the meshes as one binary STL file, little-endian. Each facet normal comes from the vertices of the facet
- * (right-hand rule). STL holds no colour and no name, so the writer drops them.
+ * (right-hand rule). STL holds no colour and no name, so the writer drops them. A position that a single-precision
+ * float cannot hold, or a vertex index outside the mesh, rejects with E_INPUT before the first byte.
  */
 export function writeStl(meshes: CadMesh[]): Uint8Array {
+  for (const mesh of meshes) {
+    assertFinite("stl", `mesh "${mesh.name}" positions`, mesh.positions, true);
+    const vertices = mesh.positions.length / 3;
+    for (let i = 0; i < mesh.indices.length; i++) {
+      if (!(mesh.indices[i]! < vertices)) {
+        throw new RenderError("E_INPUT", `the stl output cannot hold mesh "${mesh.name}" indices[${i}] = ${mesh.indices[i]}: the mesh has ${vertices} vertices`);
+      }
+    }
+  }
   const bytes = new Uint8Array(stlByteLength(meshes));
   const view = new DataView(bytes.buffer);
   bytes.set(new TextEncoder().encode(HEADER_TEXT));

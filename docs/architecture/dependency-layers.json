@@ -119,7 +119,7 @@
         ]
       },
       "src/core.ts": {
-        "description": "Renders one request. The registry and the config dependencies are parameters so that tests",
+        "description": "Removes one byte order mark from the start of a text source. A second mark, and a mark that is not first, stay in the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -181,10 +181,12 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "stripByteOrderMark",
           "renderWithRegistry",
           "capabilitiesWithRegistry"
         ],
         "functions": [
+          "stripByteOrderMark",
           "renderWithRegistry",
           "capabilitiesWithRegistry"
         ]
@@ -2533,6 +2535,7 @@
           {
             "file": "./backend-glb.ts",
             "imports": [
+              "GlbDeps",
               "readMeshes"
             ]
           },
@@ -2584,6 +2587,19 @@
             ]
           },
           {
+            "file": "./cad-build.ts",
+            "imports": [
+              "CadMeasures"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
             "file": "./dfm.ts",
             "imports": [
               "DfmOptions"
@@ -2600,9 +2616,11 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "assertMeasuresFinite",
           "render"
         ],
         "functions": [
+          "assertMeasuresFinite",
           "render"
         ]
       },
@@ -2743,7 +2761,8 @@
           {
             "file": "./backend-glb.ts",
             "imports": [
-              "render"
+              "render",
+              "GlbDeps"
             ]
           },
           {
@@ -2847,7 +2866,8 @@
           {
             "file": "./backend-glb.ts",
             "imports": [
-              "render"
+              "render",
+              "GlbDeps"
             ]
           },
           {
@@ -2893,6 +2913,7 @@
           {
             "file": "./backend-glb.ts",
             "imports": [
+              "GlbDeps",
               "readMeshes"
             ]
           },
@@ -2913,7 +2934,7 @@
         ]
       },
       "src/mesh/cad-build.ts": {
-        "description": "Builds the solid of a checked document and returns one mesh with flat normals at sharp edges.",
+        "description": "The name that a node gives to the primitives under it: its own name, else the name above. An empty name is no",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2937,7 +2958,8 @@
           {
             "file": "./cad-document.ts",
             "imports": [
-              "DEFAULT_SEGMENTS"
+              "DEFAULT_SEGMENTS",
+              "MAX_LENGTH"
             ]
           },
           {
@@ -3101,7 +3123,7 @@
         ]
       },
       "src/mesh/cad-document.ts": {
-        "description": "cad-document module",
+        "description": "The largest absolute value of a length, and the largest reach of a model, in millimetres. A single-precision",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -3117,6 +3139,9 @@
           "DEFAULT_SEGMENTS",
           "MIN_SEGMENTS",
           "MAX_SEGMENTS",
+          "MAX_LENGTH",
+          "MAX_NAME",
+          "MIN_LENGTH",
           "sphereFacets",
           "checkCadDocument",
           "parseCadDocument"
@@ -3149,7 +3174,10 @@
         "constants": [
           "DEFAULT_SEGMENTS",
           "MIN_SEGMENTS",
-          "MAX_SEGMENTS"
+          "MAX_SEGMENTS",
+          "MAX_LENGTH",
+          "MAX_NAME",
+          "MIN_LENGTH"
         ]
       },
       "src/mesh/dfm.ts": {
@@ -3201,6 +3229,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
             "file": "./cad-build.ts",
             "imports": [
               "CadViews"
@@ -3251,7 +3285,14 @@
         "description": "The DXF writer of the mesh stage (design section \"CAD\"). The output is ASCII DXF of release R12 (AC1009): a",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "dxfByteLength",
@@ -3274,16 +3315,24 @@
           "EDGE_PIECES",
           "triangleNormal",
           "featureEdges",
+          "onSegment",
+          "edgePieces",
+          "keepUncoveredPieces",
           "viewEdges"
         ],
         "interfaces": [
           "EdgeMesh",
           "ViewEdges",
-          "FeatureEdge"
+          "FeatureEdge",
+          "EdgePiece",
+          "CoverStats"
         ],
         "functions": [
           "triangleNormal",
           "featureEdges",
+          "onSegment",
+          "edgePieces",
+          "keepUncoveredPieces",
           "viewEdges"
         ],
         "constants": [
@@ -3292,8 +3341,8 @@
           "EDGE_PIECES"
         ]
       },
-      "src/mesh/glb.ts": {
-        "description": "Writes meshes as one glTF 2.0 binary file. Each mesh is one glTF mesh. Its triangles are grouped",
+      "src/mesh/finite.ts": {
+        "description": "Rejects each value that is not a finite number with E_INPUT. The message names the output format, the list of values",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -3301,6 +3350,32 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "assertFinite"
+        ],
+        "functions": [
+          "assertFinite"
+        ]
+      },
+      "src/mesh/glb.ts": {
+        "description": "Splits the triangles of a mesh into groups with one colour and one name. The groups come in the order of the first",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
             ]
           },
           {
@@ -3315,10 +3390,15 @@
         "workspaceDependencies": [],
         "exports": [
           "DEFAULT_COLOUR",
+          "materialName",
           "triangleGroups",
           "writeGlb"
         ],
+        "interfaces": [
+          "TriangleGroup"
+        ],
         "functions": [
+          "materialName",
           "triangleGroups",
           "writeGlb"
         ],
@@ -3676,6 +3756,18 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
             "file": "./read.ts",
             "imports": [
               "CadMesh"
@@ -3707,9 +3799,16 @@
             ]
           },
           {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
             "file": "./glb.ts",
             "imports": [
               "DEFAULT_COLOUR",
+              "materialName",
               "triangleGroups"
             ]
           },
@@ -6104,6 +6203,7 @@
         "src/mesh/drawing.ts",
         "src/mesh/dxf.ts",
         "src/mesh/edges.ts",
+        "src/mesh/finite.ts",
         "src/mesh/glb.ts",
         "src/mesh/holes.ts",
         "src/mesh/index.ts",

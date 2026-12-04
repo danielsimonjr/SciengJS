@@ -1,7 +1,7 @@
 import { blockedWarnings, browserPathOf, parsePngOptions } from "../browser/input.ts";
 import { renderHtmlPage } from "../browser/render.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
-import { render as renderGlb } from "./backend-glb.ts";
+import { render as renderGlb, type GlbDeps } from "./backend-glb.ts";
 import { pinnedThree } from "./pinned-three.ts";
 import { viewerPageHtml } from "./viewer.ts";
 
@@ -10,9 +10,11 @@ const PNG_KEYS = ["width", "height", "scale"] as const;
 
 /**
  * Renders a STEP, IGES or BREP file to png: the viewer page in the headless browser. The client fulfils the pinned
- * Three.js URLs from the assets folder, so no request leaves the process. The worker calls this function.
+ * Three.js URLs from the assets folder, so no request leaves the process. The worker calls this function. The checks
+ * of the configuration (the browser path and the pinned assets) run before the solid is built, because they cost
+ * nothing and a failure needs no model. The deps give the readers of the model; a test gives fake readers.
  */
-export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
+export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
   const pngOptions: Record<string, unknown> = {};
   const meshOptions: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.options)) {
@@ -20,8 +22,8 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
   }
   const size = parsePngOptions(pngOptions);
   const browser = browserPathOf(request.settings.browser);
-  const glb = await renderGlb({ ...request, options: meshOptions });
   const pinned = pinnedThree(request.settings.assetsUrl);
+  const glb = await renderGlb({ ...request, options: meshOptions }, deps);
   const out = await renderHtmlPage({
     html: viewerPageHtml(glb.bytes, { title: `${request.type} model`, controls: false }),
     format: "png",

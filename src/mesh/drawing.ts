@@ -2,6 +2,7 @@
  * The third-angle drawing of a CAD model on one A4 landscape sheet, written as SVG in sheet millimetres. The
  * browser stage prints the SVG to pdf. The writer holds no state: the same views give the same SVG.
  */
+import { assertFinite } from "./finite.ts";
 import type { CadViews } from "./cad-build.ts";
 import type { Hole } from "./holes.ts";
 import { escapeXml } from "./threemf.ts";
@@ -252,12 +253,28 @@ function titleBlock(title: string, scale: number): string {
   return `<g id="title-block">\n  ${frame}\n${texts.join("\n")}\n</g>`;
 }
 
+/** Rejects a number of the views that is not finite with E_INPUT. The message names the pdf output and the position. */
+function assertViewsFinite(views: CadViews): void {
+  assertFinite("pdf", "the bounding box minimum", views.min);
+  assertFinite("pdf", "the bounding box maximum", views.max);
+  for (const [view, contours] of [["top", views.top], ["front", views.front], ["right", views.right]] as const) {
+    contours.forEach((contour, c) => contour.forEach((point, p) => assertFinite("pdf", `${view} contour ${c} point ${p}`, point)));
+  }
+  for (const [view, edges] of [["top", views.edges.top], ["front", views.edges.front], ["right", views.edges.right]] as const) {
+    for (const [kind, segments] of [["visible", edges.visible], ["hidden", edges.hidden]] as const) {
+      segments.forEach((segment, s) => segment.forEach((point, p) => assertFinite("pdf", `${view} ${kind} edge ${s} point ${p}`, point)));
+    }
+  }
+  views.holes.forEach((hole, h) => assertFinite("pdf", `hole ${h}`, [...hole.centre, hole.diameter, hole.depth]));
+}
+
 /**
  * Writes the drawing of the three views as one SVG document in sheet millimetres. The front view is drawn with Z up
  * and X to the right. The top view is above the front view, and the right view is to the right of the front view.
  * The Y axis of the model goes up in the top view and to the right in the right view, so no coordinate is swapped.
  */
 export function writeCadDrawingSvg(views: CadViews, options: DrawingOptions): string {
+  assertViewsFinite(views);
   const layout = layoutViews(views);
   const { scale, frontLeft, frontBottom, rightLeft, topBottom, min, size } = layout;
   const [width, depth, height] = size as [number, number, number];

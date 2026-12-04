@@ -21,6 +21,17 @@ const MIME: Record<OutputFormat, string> = {
 
 const encoder = new TextEncoder();
 
+/** The byte order mark of a UTF-8 text. A text editor on Windows can write it at the start of a file. */
+const BYTE_ORDER_MARK = "\uFEFF";
+
+/**
+ * Removes one byte order mark from the start of a text source. A second mark, and a mark that is not first, stay in the
+ * source. This is the one place that decodes a source: each text input type reads the source after this call.
+ */
+export function stripByteOrderMark(source: string): string {
+  return source.startsWith(BYTE_ORDER_MARK) ? source.slice(BYTE_ORDER_MARK.length) : source;
+}
+
 /**
  * Renders one request. The registry and the config dependencies are parameters so that tests
  * inject them. The public `render` passes the built-in registry.
@@ -52,7 +63,8 @@ export async function renderWithRegistry(
     throw new RenderError("E_INPUT", `${req.type} takes text, not bytes`);
   }
 
-  const sourceBytes = typeof req.source === "string" ? encoder.encode(req.source).byteLength : req.source.byteLength;
+  const source = typeof req.source === "string" ? stripByteOrderMark(req.source) : req.source;
+  const sourceBytes = typeof source === "string" ? encoder.encode(source).byteLength : source.byteLength;
   if (sourceBytes > cfg.maxSourceBytes) {
     throw new RenderError("E_LIMIT", `source is ${sourceBytes} bytes; the limit is ${cfg.maxSourceBytes}`);
   }
@@ -85,7 +97,7 @@ export async function renderWithRegistry(
   const started = performance.now();
   if (entry.preload !== undefined) {
     try {
-      const preloaded = await entry.preload(settings, req.source);
+      const preloaded = await entry.preload(settings, source);
       if (preloaded !== undefined) settings.texCore = preloaded;
     } catch (e) {
       if (isRenderError(e)) settings.texCoreError = { code: e.code, message: e.message };
@@ -101,7 +113,7 @@ export async function renderWithRegistry(
       request: {
         type: req.type,
         format: req.format,
-        source: req.source,
+        source,
         options: (req.options ?? {}) as RenderOptions,
         settings,
       },

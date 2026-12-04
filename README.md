@@ -396,6 +396,7 @@ const { bytes } = await render({ type: "cad", source, format: "stl" }, {});
 ```
 
 - The faces keep the colour of the primitive that made them. The cut face of a `difference` has the colour of the cutter.
+- The faces keep the name of the primitive that made them. A primitive takes the name of the nearest named node above it, up to a child of the root. The name of the root node is the name of the mesh. A name has 256 characters or fewer. The `glb`, `3mf`, `html` and `png` outputs carry the name of a face group as the name of its material. The other formats carry no face name.
 - STL holds no colour and no name. A coloured model gives a warning in STL.
 - `format: "3mf"` gives a 3MF package that keeps the colours and the names. The unit is millimeter.
 - `format: "dxf"` gives a 2D drawing in the X-Y plane: the outline of the model, or with the option `z` the section at that height. Each closed contour is one closed polyline, in millimetres.
@@ -403,6 +404,9 @@ const { bytes } = await render({ type: "cad", source, format: "stl" }, {});
 - `format: "md"` gives a report of the design for manufacture in Markdown: the size, the volume and the surface area, and three checks. The overhang check gives the area that needs support for a print along +Z (option `overhang`, default 45 degrees from the vertical). The wall check finds the walls thinner than the option `minWall` (default 0.8 mm) in 32 sections on each axis. The sections use a frame from the flat faces of the part, so the verdicts do not change when the model is turned or moved. The gap check finds the slots, holes and clearances narrower than the option `minGap` (default 0.5 mm) in the same sections. A failed check does not reject the render.
 - A document with more than `maxCadNodes` nodes rejects with `E_LIMIT` before the solid operations start. A model with more than `maxCadFacets` facets also rejects with `E_LIMIT`.
 - A bad value rejects with `E_INPUT`. The message gives the JSON path, for example `model.children[1].radius`.
+- Every number is finite. A length is at most 1e6 mm. A `size`, a `radius`, a `height` and a scale `factor` are at least 1e-6 mm. A mirror `normal` has a length from 1e-100 to 1e100. An angle is any finite number.
+- A node that reaches more than 1e6 mm from the origin through its transforms rejects with `E_INPUT` at that node. A scale that shrinks a primitive below 1e-6 mm rejects the same way.
+- Every output format holds finite numbers only. A value that is not finite, or that a single-precision float cannot hold, rejects with `E_INPUT`. The message names the format.
 
 ## SysML
 

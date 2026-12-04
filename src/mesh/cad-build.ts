@@ -1,6 +1,6 @@
 import { RenderError } from "../errors.ts";
 import type { CadDocument, ProfileNode, Rgb, SolidNode, Vec3 } from "./cad-document.ts";
-import { DEFAULT_SEGMENTS } from "./cad-document.ts";
+import { DEFAULT_SEGMENTS, MAX_LENGTH } from "./cad-document.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 import { VIEWS, viewEdges } from "./edges.ts";
 import type { EdgeMesh, ViewEdges } from "./edges.ts";
@@ -119,9 +119,12 @@ const NORMAL_OFFSET = 3 + NORMAL_CHANNEL;
 
 const vec3 = (v: number | number[]): number[] => (typeof v === "number" ? [v, v, v] : v);
 
-/** The build state: the module, the default segments, the colour of each original solid and every live object. */
+/** The build state: the module, the default segments, the colour and the name of each original solid and every live object. */
 class Build {
   readonly colors = new Map<number, Rgb | null>();
+  readonly names = new Map<number, string | null>();
+  /** The root node of the model. Its name is the name of the mesh and not the name of a face group. */
+  private root: SolidNode | undefined;
   private readonly live: { delete(): void }[] = [];
 
   constructor(
@@ -151,11 +154,18 @@ class Build {
     this.live.length = 0;
   }
 
-  /** Marks a primitive as an original solid with a colour, so the faces of the result keep the colour. */
-  primitive(solid: Solid, color: Rgb | null): Solid {
+  /** Marks a primitive as an original solid with a colour and a name, so the faces of the result keep both. */
+  primitive(solid: Solid, color: Rgb | null, name: string | null): Solid {
     const original = this.keep(solid.asOriginal());
     this.colors.set(original.originalID(), color);
+    this.names.set(original.originalID(), name);
     return original;
+  }
+
+  /** Builds the model of a document. The name of the root node is not the name of a face group. */
+  model(node: SolidNode): Solid {
+    this.root = node;
+    return this.solid(node, null);
   }
 
   profile(node: ProfileNode): Profile {
@@ -170,48 +180,68 @@ class Build {
     }
   }
 
-  solid(node: SolidNode, inherited: Rgb | null): Solid {
+  /** Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. */
+  solid(node: SolidNode, inherited: Rgb | null, inheritedName: string | null = null): Solid {
     const color = node.color ?? inherited;
+    const name = this.nameOf(node, inheritedName);
     const { Manifold } = this.m;
     switch (node.type) {
       case "cube":
-        return this.primitive(this.keep(Manifold.cube(vec3(node.size), node.center ?? false)), color);
+        return this.primitive(this.keep(Manifold.cube(vec3(node.size), node.center ?? false)), color, name);
       case "cylinder": {
         const low = node.radius ?? node.radius1!;
         const high = node.radius ?? node.radius2!;
-        return this.primitive(this.keep(Manifold.cylinder(node.height, low, high, node.segments ?? this.segments, node.center ?? false)), color);
+        const segments = node.segments ?? this.segments;
+        const center = node.center ?? false;
+        if (low === 0) {
+          // manifold-3d 3.2.1 rejects a cone with its apex at the bottom. Build the cone with its apex at the top, then turn it over.
+          const cone = this.keep(Manifold.cylinder(node.height, high, 0, segments, center));
+          const turned = this.keep(cone.mirror([0, 0, 1]));
+          return this.primitive(center ? turned : this.keep(turned.translate([0, 0, node.height])), color, name);
+        }
+        return this.primitive(this.keep(Manifold.cylinder(node.height, low, high, segments, center)), color, name);
       }
       case "sphere":
-        return this.primitive(this.keep(Manifold.sphere(node.radius, node.segments ?? this.segments)), color);
+        return this.primitive(this.keep(Manifold.sphere(node.radius, node.segments ?? this.segments)), color, name);
       case "polyhedron":
-        return this.primitive(this.polyhedron(node.points, node.faces), color);
+        return this.primitive(this.polyhedron(node.points, node.faces), color, name);
       case "extrude": {
         const profileColor = node.child.color ?? color;
+        const profileName = this.nameOf(node.child, name);
         // manifold-3d 3.2.1 reads a number scaleTop as [n, 0]: always pass both components.
         const scale = typeof node.scale === "number" ? [node.scale, node.scale] : (node.scale ?? [1, 1]);
         const solid = this.profile(node.child).extrude(node.height, node.divisions ?? 0, node.twist ?? 0, scale, node.center ?? false);
-        return this.primitive(this.keep(solid), profileColor);
+        return this.primitive(this.keep(solid), profileColor, profileName);
       }
       case "revolve": {
         const solid = this.profile(node.child).revolve(node.segments ?? this.segments, node.degrees ?? 360);
-        return this.primitive(this.keep(solid), node.child.color ?? color);
+        return this.primitive(this.keep(solid), node.child.color ?? color, this.nameOf(node.child, name));
       }
       case "union":
       case "difference":
       case "intersection": {
-        const parts = node.children.map((child) => this.solid(child, color));
+        const parts = node.children.map((child) => this.solid(child, color, name));
         if (parts.length === 1) return parts[0]!;
         return this.checkFacets(this.keep(Manifold[node.type](parts)));
       }
       case "translate":
-        return this.keep(this.solid(node.child, color).translate(node.offset));
+        return this.keep(this.solid(node.child, color, name).translate(node.offset));
       case "rotate":
-        return this.keep(this.solid(node.child, color).rotate(node.angles));
+        return this.keep(this.solid(node.child, color, name).rotate(node.angles));
       case "scale":
-        return this.keep(this.solid(node.child, color).scale(vec3(node.factor)));
+        return this.keep(this.solid(node.child, color, name).scale(vec3(node.factor)));
       default:
-        return this.keep(this.solid(node.child, color).mirror(node.normal));
+        return this.keep(this.solid(node.child, color, name).mirror(node.normal));
     }
+  }
+
+  /**
+   * The name that a node gives to the primitives under it: its own name, else the name above. An empty name is no
+   * name. The root node gives no name, because its name is the name of the mesh.
+   */
+  private nameOf(node: { name?: string }, inherited: string | null): string | null {
+    if (node === this.root) return inherited;
+    return node.name === undefined || node.name === "" ? inherited : node.name;
   }
 
   /** Builds a polyhedron. The build splits each face into a fan of triangles. */
@@ -248,7 +278,7 @@ export function buildCad(document: CadDocument, maxFacets: number): Promise<CadB
   return withSolid(document, maxFacets, (solid, build) => {
     const shaded = build.keep(solid.calculateNormals(NORMAL_CHANNEL, SHARP_ANGLE));
     const out = shaded.getMesh(NORMAL_CHANNEL);
-    return { mesh: toCadMesh(out, build.colors, document.model.name ?? "model"), volume: solid.volume() };
+    return { mesh: toCadMesh(out, build.colors, build.names, document.model.name ?? "model"), volume: solid.volume() };
   });
 }
 
@@ -286,6 +316,7 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
   if (triangles > maxFacets) {
     throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`);
   }
+  checkMeshExtent(meshes);
   const colored = meshes.some((mesh) => mesh.faces.some((face) => face.color !== null));
   return withSolidOf(
     DEFAULT_SEGMENTS,
@@ -295,6 +326,27 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
   );
 }
 
+/** The name of an imported mesh in a message: the name in quotes, or the index when the name is empty. */
+const meshLabel = (mesh: CadMesh, index: number): string => (mesh.name === "" ? String(index) : JSON.stringify(mesh.name));
+
+/**
+ * Rejects a mesh with a coordinate that is not finite, or that is over MAX_LENGTH in absolute value, with E_INPUT. This
+ * is the numeric contract of a CAD document, applied to the vertices of an imported file before the solid is built.
+ */
+function checkMeshExtent(meshes: CadMesh[]): void {
+  meshes.forEach((mesh, index) => {
+    for (let i = 0; i < mesh.positions.length; i++) {
+      const value = mesh.positions[i]!;
+      if (!Number.isFinite(value) || Math.abs(value) > MAX_LENGTH) {
+        throw new RenderError(
+          "E_INPUT",
+          `mesh ${meshLabel(mesh, index)} has the coordinate ${value} at position ${i}; a coordinate is a finite number of ${MAX_LENGTH} mm or less in absolute value`,
+        );
+      }
+    }
+  });
+}
+
 /**
  * Reads each mesh as a closed solid and joins the solids by a union. A mesh with no closed volume rejects with E_INPUT.
  * Manifold.ofMesh throws on every status other than NoError. withSolidOf checks the status and the facets of the union.
@@ -302,7 +354,7 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
 function importedSolid(build: Build, meshes: CadMesh[]): Solid {
   const { Manifold, Mesh } = build.m;
   const parts = meshes.map((mesh, index) => {
-    const name = mesh.name === "" ? String(index) : JSON.stringify(mesh.name);
+    const name = meshLabel(mesh, index);
     const input = new Mesh({ numProp: 3, vertProperties: mesh.positions, triVerts: mesh.indices });
     input.merge();
     let solid: Solid;
@@ -765,12 +817,13 @@ function persists(
  * after the reader returns. A failed operation rejects with E_INPUT. A solid over maxFacets rejects with E_LIMIT.
  */
 function withSolid<T>(document: CadDocument, maxFacets: number, read: (solid: Solid, build: Build) => T): Promise<T> {
-  return withSolidOf(document.segments ?? DEFAULT_SEGMENTS, maxFacets, (build) => build.solid(document.model, null), read);
+  return withSolidOf(document.segments ?? DEFAULT_SEGMENTS, maxFacets, (build) => build.model(document.model), read);
 }
 
 /**
  * Builds a solid with make and gives the solid to the reader. The build frees every WASM object after the reader
- * returns. A failed operation rejects with E_INPUT. A solid over maxFacets rejects with E_LIMIT.
+ * returns. A failed operation, in make or in the reader, rejects with E_INPUT. A solid over maxFacets rejects with
+ * E_LIMIT. An error of the reader that is not a WASM failure passes through: it is a defect, not a bad input.
  */
 async function withSolidOf<T>(
   segments: number,
@@ -793,14 +846,20 @@ async function withSolidOf<T>(
       throw new RenderError("E_INPUT", `the solid operations failed: ${String(status)}`);
     }
     build.checkFacets(solid);
-    return read(solid, build);
+    try {
+      return read(solid, build);
+    } catch (error) {
+      // The WASM engine throws a bare number, never an Error. That is a failure of the solid operations on this model.
+      if (typeof error === "number") throw new RenderError("E_INPUT", `the solid operations failed: the solid engine stopped with code ${error}`);
+      throw error;
+    }
   } finally {
     build.free();
   }
 }
 
 /** Converts the output mesh to flat arrays. Each run of triangles from one original solid becomes one face. */
-function toCadMesh(out: ManifoldMesh, colors: Map<number, Rgb | null>, name: string): CadMesh {
+function toCadMesh(out: ManifoldMesh, colors: Map<number, Rgb | null>, names: Map<number, string | null>, name: string): CadMesh {
   const stride = out.numProp;
   const count = out.vertProperties.length / stride;
   const positions = new Float32Array(count * 3);
@@ -818,7 +877,8 @@ function toCadMesh(out: ManifoldMesh, colors: Map<number, Rgb | null>, name: str
     const first = runIndex[r]! / 3;
     const last = runIndex[r + 1]! / 3 - 1;
     if (last < first) continue;
-    faces.push({ first, last, color: colors.get(runIds[r]!) ?? null });
+    const faceName = names.get(runIds[r]!) ?? null;
+    faces.push(faceName === null ? { first, last, color: colors.get(runIds[r]!) ?? null } : { first, last, color: colors.get(runIds[r]!) ?? null, name: faceName });
   }
   return { name, positions, normals, indices: Uint32Array.from(out.triVerts), faces };
 }

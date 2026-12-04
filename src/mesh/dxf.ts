@@ -3,6 +3,8 @@
  * header with the release, and one closed POLYLINE on layer 0 for each contour. The lines end with CR LF.
  */
 
+import { assertFinite } from "./finite.ts";
+
 /** The bytes that a size bound counts per point, per contour, and the fixed part. */
 const BOUND = { point: 120, contour: 200, fixed: 1024 };
 
@@ -17,8 +19,12 @@ export function dxfByteLength(contours: number[][][]): number {
   return contours.reduce((n, c) => n + BOUND.contour + BOUND.point * c.length, BOUND.fixed);
 }
 
-/** Writes the contours as one DXF file. Each contour is a list of [x, y] points, closed back to its first point. */
+/**
+ * Writes the contours as one DXF file. Each contour is a list of [x, y] points, closed back to its first point. A
+ * coordinate that is not finite rejects with E_INPUT before the first byte.
+ */
 export function writeDxf(contours: number[][][]): Uint8Array {
+  contours.forEach((contour, c) => contour.forEach((point, p) => assertFinite("dxf", `contour ${c} point ${p}`, point)));
   const parts: string[] = [group(0, "SECTION"), group(2, "HEADER"), group(9, "$ACADVER"), group(1, "AC1009"), group(0, "ENDSEC")];
   parts.push(group(0, "SECTION"), group(2, "ENTITIES"));
   for (const contour of contours) {

@@ -68,8 +68,8 @@
    "id": "drw-9",
    "file": "src/mesh/drawing.ts",
    "test": "test/unit/mesh-drawing.test.ts",
-   "original": "return points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES;",
-   "replacement": "return (points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES) / 2;",
+   "original": "return points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES + EDGE_GROUP_BYTES + views.holes.length * BYTES_PER_HOLE;",
+   "replacement": "return (points * BYTES_PER_POINT + contours * BYTES_PER_CONTOUR + FIXED_BYTES + EDGE_GROUP_BYTES + views.holes.length * BYTES_PER_HOLE) / 2;",
    "equivalent": null
   },
   {

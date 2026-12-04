@@ -113,8 +113,9 @@ export function readGlb(bytes: Uint8Array): GlbDocument {
     baseColorFactor: m.pbrMetallicRoughness?.baseColorFactor as number[],
     name: m.name as string | undefined,
   }));
-  const colours = new Set(materials.map((m: { baseColorFactor: number[] }) => JSON.stringify(m.baseColorFactor)));
-  if (colours.size !== materials.length) throw new Error("two materials have the same colour");
+  // A material is one colour with one name: a colour that has two names is two materials.
+  const styles = new Set(materials.map((m: { baseColorFactor: number[]; name: string | undefined }) => JSON.stringify([m.baseColorFactor, m.name])));
+  if (styles.size !== materials.length) throw new Error("two materials have the same colour and the same name");
   const usedAccessors = new Set<number>();
   const usedMaterials = new Set<number>();
   const primitives: GlbPrimitive[] = [];

@@ -112,10 +112,11 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
 
 /**
  * Renders a CAD document, or a STEP, IGES or BREP file, to glTF binary. The worker calls this function.
- * An output over maxMemoryMb rejects with E_LIMIT before the writer starts.
+ * An output over maxMemoryMb rejects with E_LIMIT before the writer starts. A value that is not finite rejects with
+ * E_INPUT, and the message names the requested output format: the html and png pages embed the glb.
  */
 export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
   const meshes = await readMeshes(request, deps);
   checkGlbLimit(meshes, request.settings.maxMemoryMb);
-  return { bytes: writeGlb(meshes) };
+  return { bytes: writeGlb(meshes, request.format) };
 }

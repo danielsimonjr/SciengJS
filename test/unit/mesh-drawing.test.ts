@@ -242,6 +242,20 @@ describe("cad to pdf drawing", () => {
     expect(err.code).toBe("E_LIMIT");
   });
 
+  test("T9b the byte bound is the sum of the points, the contours, the edge pieces, the holes and the fixed parts", () => {
+    const point = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    const none = { visible: [], hidden: [] };
+    const views = { top: [point], front: [], right: [], min: [0, 0, 0], max: [1, 1, 1], colored: false, edges: { top: none, front: none, right: none }, holes: [] } as unknown as CadViews;
+    // 4 points of 32 bytes, 1 contour of 64 bytes, 4096 fixed bytes and 576 bytes of the six edge groups.
+    expect(drawingByteLength(views)).toBe(4 * 32 + 64 + 4096 + 576);
+    const hole = { axis: 2, centre: [0.5, 0.5], diameter: 0.2, through: true, depth: 1 };
+    expect(drawingByteLength({ ...views, holes: [hole, hole] } as unknown as CadViews) - drawingByteLength(views)).toBe(2 * 400);
+    const segment = [[0, 0], [1, 1]];
+    const edges = { ...views.edges, front: { visible: [segment], hidden: [segment] } };
+    // Each edge segment is one contour of 2 points.
+    expect(drawingByteLength({ ...views, edges } as unknown as CadViews) - drawingByteLength(views)).toBe(2 * (2 * 32 + 64));
+  });
+
   test("T10 the same model gives the same SVG", async () => {
     const first = await cadDrawingSvg(request(PLATE));
     const second = await cadDrawingSvg(request(PLATE));
