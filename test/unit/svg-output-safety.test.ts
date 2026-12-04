@@ -128,7 +128,7 @@ describe("the reviewer payloads", () => {
     expect(svg).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/);
     expect(svg).toContain("a\ufffdb\ufffdc\ufffdd\ufffde");
     expect(out.warnings).toContain("each character outside the XML 1.0 range is shown as U+FFFD");
-    const png = await render({ type: "dot", format: "png", source });
+    const png = await render({ type: "dot", format: "png", source }, { assetsUrl: ASSETS });
     expect([...png.bytes.slice(1, 4)]).toEqual([0x50, 0x4e, 0x47]);
   });
 
