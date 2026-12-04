@@ -1619,7 +1619,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `SanitizeResult`
 - Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `cssSafe`, `sanitizeSvg`
-- Constants: `FORBIDDEN_CHAR_WARNING`
+- Constants: `FORBIDDEN_CHAR_WARNING`, `ANIMATED_ATTRIBUTES`, `SVG_ATTRIBUTES`
 
 ---
 
@@ -2468,10 +2468,10 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 345 |
+| Total Source Files | 346 |
 | Subsystems | 18 |
-| Total Lines of Code | 43925 |
-| Total Exports | 840 |
+| Total Lines of Code | 44208 |
+| Total Exports | 842 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
 | Total Interfaces | 169 |

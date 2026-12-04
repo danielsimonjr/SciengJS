@@ -7,8 +7,8 @@
 ## Summary
 
 - **Files with no in-repo importer**: 8
-- **Dormant files**: 7
-  - **Orphaned (reachable from nothing)**: 7
+- **Dormant files**: 8
+  - **Orphaned (reachable from nothing)**: 8
   - **Test-only (only a test reaches them)**: 0
 - **Potentially unused exports**: 64
   - **Unreferenced anywhere**: 6
@@ -27,6 +27,7 @@
 
 Source files that no root and no test reaches. Verify each one before you delete it.
 
+- `src/mesh/occt-import-js.d.ts`
 - `trials/t1-graph/compare-layout.mjs`
 - `trials/t1-graph/make-sources.mjs`
 - `trials/t1-graph/measure.mjs`
