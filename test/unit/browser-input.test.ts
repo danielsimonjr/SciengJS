@@ -107,3 +107,11 @@ test("a blocked warning cuts a long URL and escapes control characters", () => {
     "the page requested http://a.invalid/\\u000a\\u000d\\u0009\\u001b\\u007f\\u2028; the browser stage refused the request",
   );
 });
+
+test("the png options reject a scale that gives a png of no pixel, before the browser starts", () => {
+  for (const options of [{ scale: 0.0001 }, { scale: 0.00001 }, { width: 1, height: 1, scale: 0.49 }, { width: 100, height: 1, scale: 0.4 }]) {
+    expect(() => parsePngOptions(options)).toThrow(expect.objectContaining({ code: "E_INPUT", message: expect.stringContaining("option scale") }));
+  }
+  expect(parsePngOptions({ width: 1, height: 1, scale: 0.5 })).toEqual({ width: 1, height: 1, scale: 0.5 });
+  expect(parsePngOptions({ width: 800, height: 600, scale: 0.002 })).toEqual({ width: 800, height: 600, scale: 0.002 });
+});
