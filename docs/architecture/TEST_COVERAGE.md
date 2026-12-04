@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 122 |
-| Total Test Files | 120 |
-| Source Files with Tests | 88 |
+| Total Source Files | 123 |
+| Total Test Files | 121 |
+| Source Files with Tests | 89 |
 | Source Files without Tests | 34 |
-| Coverage (raw, direct-import) | **72.1%** |
+| Coverage (raw, direct-import) | **72.4%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -139,7 +139,7 @@ The following 34 source files are not directly imported by any test file:
 | `mermaid/sequence.ts` | `mermaid-sequence.test.ts`, `mermaid-xml.test.ts` |
 | `mermaid/state.ts` | `mermaid-state.test.ts`, `mermaid-xml.test.ts` |
 | `mesh/backend-3mf.ts` | `mesh-3mf.test.ts` |
-| `mesh/backend-dfm.ts` | `mesh-dfm.test.ts` |
+| `mesh/backend-dfm.ts` | `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts` |
 | `mesh/backend-dxf.ts` | `mesh-dxf.test.ts` |
 | `mesh/backend-glb.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `mesh-3mf.test.ts`, `mesh-limit.test.ts` |
 | `mesh/backend-html.ts` | `cad-build.test.ts` |
@@ -154,6 +154,7 @@ The following 34 source files are not directly imported by any test file:
 | `mesh/edges.ts` | `mesh-edges.test.ts` |
 | `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts` |
 | `mesh/index.ts` | `mesh-viewer.test.ts` |
+| `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
 | `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/read.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts` |
 | `mesh/stl.ts` | `mesh-viewer.test.ts` |
@@ -187,7 +188,7 @@ The following 34 source files are not directly imported by any test file:
 | `tex/vfs.ts` | `tex-host-names.test.ts`, `tex-vfs.test.ts` |
 | `src/types.ts` | `browser-element.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `tikz-render.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `render.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
-| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-limit.test.ts`, `plot-pdf.test.ts` |
+| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-limit.test.ts`, `plot-pdf.test.ts` |
 | `worker/run.ts` | `worker-exec-argv.test.ts`, `worker-run.test.ts` |
 
 ---
@@ -265,6 +266,7 @@ The following 34 source files are not directly imported by any test file:
 | `unit/mermaid-state.test.ts` | 3 files |
 | `unit/mermaid-xml.test.ts` | 9 files |
 | `unit/mesh-3mf.test.ts` | 7 files |
+| `unit/mesh-dfm-orientation.test.ts` | 3 files |
 | `unit/mesh-dfm.test.ts` | 5 files |
 | `unit/mesh-drawing.test.ts` | 7 files |
 | `unit/mesh-dxf.test.ts` | 8 files |

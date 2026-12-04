@@ -68,8 +68,8 @@
    "id": "dfm-9",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "lo + (i + 0.5) * step",
-   "replacement": "lo + i * step",
+   "original": "const at = (i + 0.5) * step;",
+   "replacement": "const at = i * step;",
    "equivalent": null
   },
   {
@@ -244,16 +244,16 @@
    "id": "dfm-31",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "if (held.length === 1) continue;",
-   "replacement": "if (held.length === 0) continue;",
+   "original": "if (held.length === 1 || (opening",
+   "replacement": "if (held.length === 0 || (opening",
    "equivalent": null
   },
   {
    "id": "dfm-32",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "if (held.length === 1) continue;",
-   "replacement": "if (held.length >= 1) continue;",
+   "original": "if (held.length === 1 || (opening",
+   "replacement": "if (held.length >= 1 || (opening",
    "equivalent": null
   },
   {

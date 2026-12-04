@@ -112,9 +112,6 @@
       "Context",
       "DiagramKind"
     ],
-    "src/mesh/backend-png.ts": [
-      "render"
-    ],
     "src/mesh/cad-build.ts": [
       "loadManifold"
     ],
@@ -133,6 +130,9 @@
     ],
     "src/mesh/index.ts": [
       "cad"
+    ],
+    "src/mesh/part-frame.ts": [
+      "PartAxes"
     ],
     "src/mesh/stl.ts": [
       "stlFacetCount"

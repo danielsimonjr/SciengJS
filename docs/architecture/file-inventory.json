@@ -1,11 +1,11 @@
 {
-  "totalFiles": 325,
+  "totalFiles": 327,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 116,
     "test-only": 0,
-    "orphan": 7,
-    "test": 163,
+    "orphan": 8,
+    "test": 164,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 123,
-    "tests": 163
+    "src": 124,
+    "tests": 164
   },
   "byPackage": {
-    "(root)": 209,
-    "@danielsimonjr/sciengjs": 116
+    "(root)": 210,
+    "@danielsimonjr/sciengjs": 117
   },
   "files": [
     {
@@ -425,7 +425,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 791
+      "loc": 824
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -446,7 +446,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 90
+      "loc": 109
     },
     {
       "file": "src/mesh/drawing.ts",
@@ -494,8 +494,15 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "build-entry",
+      "disposition": "orphan",
       "loc": 9
+    },
+    {
+      "file": "src/mesh/part-frame.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 144
     },
     {
       "file": "src/mesh/pinned-three.ts",
@@ -1632,11 +1639,18 @@
       "loc": 138
     },
     {
+      "file": "test/unit/mesh-dfm-orientation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 229
+    },
+    {
       "file": "test/unit/mesh-dfm.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 645
+      "loc": 666
     },
     {
       "file": "test/unit/mesh-drawing.test.ts",

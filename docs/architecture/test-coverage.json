@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 122,
-    "totalTestFiles": 120,
-    "testedCount": 88,
+    "totalSourceFiles": 123,
+    "totalTestFiles": 121,
+    "testedCount": 89,
     "untestedCount": 34,
-    "coveragePercent": "72.1",
+    "coveragePercent": "72.4",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 122,
-      "testedActive": 88,
+      "activeFiles": 123,
+      "testedActive": 89,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "72.1",
+      "percent": "72.4",
       "breakdown": {
         "active_untested": 34
       }
@@ -107,6 +107,7 @@
     "src/mesh/edges.ts",
     "src/mesh/glb.ts",
     "src/mesh/index.ts",
+    "src/mesh/part-frame.ts",
     "src/mesh/pinned-three.ts",
     "src/mesh/read.ts",
     "src/mesh/stl.ts",
@@ -373,6 +374,7 @@
       "test/unit/mesh-3mf.test.ts"
     ],
     "src/mesh/backend-dfm.ts": [
+      "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/mesh/backend-dxf.ts": [
@@ -436,6 +438,9 @@
     "src/mesh/holes.ts": [],
     "src/mesh/index.ts": [
       "test/integration/mesh-viewer.test.ts"
+    ],
+    "src/mesh/part-frame.ts": [
+      "test/unit/mesh-dfm-orientation.test.ts"
     ],
     "src/mesh/pinned-three.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -620,6 +625,7 @@
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
@@ -942,6 +948,11 @@
       "src/types.ts",
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
+    ],
+    "test/unit/mesh-dfm-orientation.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/worker/protocol.ts",
+      "src/mesh/part-frame.ts"
     ],
     "test/unit/mesh-dfm.test.ts": [
       "src/mesh/backend-dfm.ts",

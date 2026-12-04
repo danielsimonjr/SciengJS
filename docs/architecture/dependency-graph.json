@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 325,
+    "totalFiles": 327,
     "totalModules": 3,
-    "totalExports": 814
+    "totalExports": 817
   },
   "modules": {
     "tools": {
@@ -2996,6 +2996,14 @@
               "WallProjection"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "src/mesh/part-frame.ts",
+            "imports": [
+              "PART_WORLD",
+              "partAxes"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -3428,6 +3436,24 @@
         "nodeDependencies": [],
         "internalDependencies": [],
         "exports": []
+      },
+      "src/mesh/part-frame.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "PartAxes",
+          "PART_WORLD",
+          "partAxes"
+        ]
       },
       "src/mesh/pinned-three.ts": {
         "externalDependencies": [],
@@ -8468,6 +8494,43 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-dfm-orientation.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/part-frame.ts",
+            "imports": [
+              "partAxes"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-dfm.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -10286,19 +10349,19 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 325,
-    "totalSourceFiles": 325,
+    "totalTypeScriptFiles": 327,
+    "totalSourceFiles": 327,
     "totalModules": 3,
-    "totalLinesOfCode": 39895,
-    "totalExports": 814,
-    "entryRoots": 115,
+    "totalLinesOfCode": 40341,
+    "totalExports": 817,
+    "entryRoots": 116,
     "reachableFiles": 116,
-    "dormantFiles": 7,
-    "orphanedFiles": 7,
+    "dormantFiles": 8,
+    "orphanedFiles": 8,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 108,
+    "totalTypeOnlyImports": 110,
     "noImporterFileCount": 8,
     "unusedExportsCount": 60,
     "circularDepsTruncated": false,
@@ -10308,10 +10371,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
     "totalInterfaces": 165,
-    "totalFunctions": 328,
+    "totalFunctions": 329,
     "totalTypeGuards": 6,
     "totalEnums": 0,
-    "totalConstants": 86,
+    "totalConstants": 87,
     "totalReExports": 193
   },
   "reachability": {
@@ -10385,6 +10448,7 @@
       "src/mesh/edges.ts",
       "src/mesh/glb.ts",
       "src/mesh/holes.ts",
+      "src/mesh/part-frame.ts",
       "src/mesh/pinned-three.ts",
       "src/mesh/read.ts",
       "src/mesh/stl.ts",
@@ -10433,8 +10497,9 @@
       "src/worker/run.ts"
     ],
     "reachableCount": 116,
-    "dormantCount": 7,
+    "dormantCount": 8,
     "orphaned": [
+      "src/mesh/occt-import-js.d.ts",
       "trials/t1-graph/compare-layout.mjs",
       "trials/t1-graph/make-sources.mjs",
       "trials/t1-graph/measure.mjs",

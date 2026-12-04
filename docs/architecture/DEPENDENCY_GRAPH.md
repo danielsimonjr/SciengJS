@@ -50,7 +50,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
-- **mesh**: 26 files
+- **mesh**: 27 files
 - **plot**: 9 files
 - **raster**: 2 files
 - **sysml**: 8 files
@@ -1106,6 +1106,7 @@ The codebase is organized into the following modules:
 | `./holes.ts` | `Hole` | Import (type-only) |
 | `./wall-clearance.ts` | `curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals` | Import |
 | `./wall-clearance.ts` | `WallProjection` | Import (type-only) |
+| `./part-frame.ts` | `PART_WORLD, partAxes` | Import |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1271,6 +1272,20 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Default: `default`
+
+---
+
+### `src/mesh/part-frame.ts` - The frame of a part: three orthogonal unit axes, one row each. The wall check and the gap check cut the sections
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./edges.ts` | `EdgeMesh` | Import (type-only) |
+
+**Exports:**
+- Types: `PartAxes`
+- Functions: `partAxes`
+- Constants: `PART_WORLD`
 
 ---
 
@@ -2108,7 +2123,7 @@ The codebase is organized into the following modules:
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/browser/render` | 7 files | 7 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/mesh/cad-build` | 6 files | 7 files |
+| `src/mesh/cad-build` | 7 files | 7 files |
 | `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
@@ -2238,7 +2253,7 @@ graph TD
         N57[backend-stl]
         N58[cad-build]
         N59[cad-builder]
-        N60[...16 more]
+        N60[...17 more]
     end
 
     subgraph Plot
@@ -2392,17 +2407,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 325 |
+| Total Source Files | 327 |
 | Subsystems | 17 |
-| Total Lines of Code | 39895 |
-| Total Exports | 814 |
+| Total Lines of Code | 40341 |
+| Total Exports | 817 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
 | Total Interfaces | 165 |
-| Total Functions | 328 |
+| Total Functions | 329 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 108 |
+| Type-only Imports | 110 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |
