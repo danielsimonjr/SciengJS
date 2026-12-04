@@ -9,6 +9,7 @@ const CHUNK_BIN = 0x004e4942; // "BIN" and a zero byte
 const COMPONENT_UINT32 = 5125;
 const COMPONENT_FLOAT32 = 5126;
 const MODE_TRIANGLES = 4;
+/** The RGB colour, as three numbers from 0 to 1, of a triangle group that names no colour: a light grey. */
 export const DEFAULT_COLOUR: [number, number, number] = [0.8, 0.8, 0.8];
 
 /** One material of the output. */

@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 345
+  totalFiles: 348
   totalModules: 3
-  totalExports: 840
+  totalExports: 844
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -4417,6 +4417,31 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/scripts/ci-coverage.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/ci-coverage.mjs
+          imports:
+            - findUncovered
+            - jobBlock
+            - kindOf
+            - staleReferences
+          typeOnly: false
+      exports: []
+    test/scripts/repo-tools-pin.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
     test/smoke/smoke.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -4467,6 +4492,15 @@ modules:
         - makePlantedTree
         - removeTree
         - assertNoBunGlobal
+    test/support/ci-coverage.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - kindOf
+        - jobBlock
+        - findUncovered
+        - staleReferences
     test/support/edge-parts.ts:
       externalDependencies: []
       nodeDependencies:
@@ -7543,11 +7577,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 345
-  totalSourceFiles: 345
+  totalTypeScriptFiles: 348
+  totalSourceFiles: 348
   totalModules: 3
-  totalLinesOfCode: 43925
-  totalExports: 840
+  totalLinesOfCode: 44166
+  totalExports: 844
   entryRoots: 118
   reachableFiles: 119
   dormantFiles: 7
@@ -7565,7 +7599,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 7
   totalInterfaces: 169
-  totalFunctions: 342
+  totalFunctions: 346
   totalTypeGuards: 6
   totalEnums: 0
   totalConstants: 93

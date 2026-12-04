@@ -1,11 +1,11 @@
 {
-  "totalFiles": 345,
+  "totalFiles": 348,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 119,
     "test-only": 0,
     "orphan": 7,
-    "test": 180,
+    "test": 183,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 39,
     "src": 126,
-    "tests": 180
+    "tests": 183
   },
   "byPackage": {
-    "(root)": 226,
+    "(root)": 229,
     "@danielsimonjr/sciengjs": 119
   },
   "files": [
@@ -33,7 +33,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 107
+      "loc": 110
     },
     {
       "file": "src/assets.ts",
@@ -439,7 +439,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 595
+      "loc": 596
     },
     {
       "file": "src/mesh/dfm.ts",
@@ -481,7 +481,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 206
+      "loc": 207
     },
     {
       "file": "src/mesh/holes.ts",
@@ -845,7 +845,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 2
+      "loc": 3
     },
     {
       "file": "src/worker/entry.ts",
@@ -1135,6 +1135,20 @@
       "loc": 45
     },
     {
+      "file": "test/scripts/ci-coverage.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 107
+    },
+    {
+      "file": "test/scripts/repo-tools-pin.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 53
+    },
+    {
       "file": "test/smoke/smoke.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1154,6 +1168,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 62
+    },
+    {
+      "file": "test/support/ci-coverage.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 75
     },
     {
       "file": "test/support/edge-parts.ts",

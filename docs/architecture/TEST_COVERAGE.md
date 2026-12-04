@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 125 |
-| Total Test Files | 134 |
+| Total Test Files | 136 |
 | Source Files with Tests | 92 |
 | Source Files without Tests | 33 |
 | Coverage (raw, direct-import) | **73.6%** |
@@ -216,6 +216,8 @@ The following 33 source files are not directly imported by any test file:
 | `integration/tikz-render.test.ts` | 4 files |
 | `integration/viewer-watch.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
+| `scripts/ci-coverage.test.mjs` | 0 files |
+| `scripts/repo-tools-pin.test.mjs` | 0 files |
 | `tex-tools/etrip-gate.test.mjs` | 0 files |
 | `tex-tools/library-table.test.mjs` | 0 files |
 | `tex-tools/primitives.test.mjs` | 0 files |
