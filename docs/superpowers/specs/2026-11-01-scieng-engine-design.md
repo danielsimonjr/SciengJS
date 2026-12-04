@@ -140,13 +140,37 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   - `--proxy-server` names a proxy in the engine process. The proxy refuses every connection, records each attempt and forwards nothing.
   - `--proxy-bypass-list=<-loopback>` sends loopback connections through the same proxy.
   - `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1` stops every DNS lookup.
-  - `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` keeps WebRTC on the proxy.
+  - `--webrtc-ip-handling-policy=disable_non_proxied_udp` and `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` keep WebRTC on the proxy. A WebRTC connection then sends no UDP datagram. A test on the browser build proves the first flag. On the tested build, the second flag alone lets STUN and TURN datagrams out. The client keeps both flags, because the build decides which name it reads.
+  - `--disable-quic` stops QUIC, so no HTTP/3 or WebTransport session uses UDP.
   - `--disable-background-networking`, `--disable-component-update`, `--disable-sync`, `--no-pings` and `--disable-component-extensions-with-background-pages` stop the requests that the browser makes by itself.
 - The client never passes `--no-sandbox`. A host where the browser sandbox cannot start rejects the render with `E_STAGE_MISSING`.
 - The client intercepts every request through the `Fetch` domain. The client fulfils two kinds of request from the process. The first is the page that the client loads. The second is each exact pinned URL in the asset list of the engine. The list holds the Mermaid, Plotly, KaTeX, WaveDrom and Three.js builds that the engine pages name. The client fulfils a pinned URL with the local copy in the engine package. The client refuses every other network request and every other `file:` request.
 - A page keeps its pinned CDN URLs, so the page also works in a normal browser. With the forced flags and the `Fetch` interception, a render sends no request and opens no connection out of the process. See `docs/analysis/t4-browser.md`.
+- The client adds a second layer for WebRTC. Before a page, a frame in another process or a pop-up runs, the client adds a script to each new document of that target. The script removes the WebRTC interfaces (`RTCPeerConnection`, `webkitRTCPeerConnection`, `RTCDataChannel` and the related `RTC` interfaces) and `WebTransport`. A fresh `about:blank` frame of the same process is a new document of the target too, so the script also runs there. The launch flag is the first layer. The script layer is a second layer only: a defect in one layer does not open the route.
+- The page that the client loads has an origin that is not secure (`http://sciengjs-page.invalid/`). The browser then gives the page no service worker and no `WebTransport`.
+- Egress routes. Each route has a test that renders a page through the public render against a TCP and a UDP listener on 127.0.0.1. Each test sees zero connections and zero datagrams.
+
+  | Route | First layer | Second layer |
+  | --- | --- | --- |
+  | HTTP and HTTPS requests of every kind (subresource, fetch, XHR, frame, pop-up, EventSource, beacon, keepalive fetch, `<a ping>`, CSS and font loads, preload, prefetch) | `Fetch` interception refuses the request | the refusing proxy |
+  | WebSocket (`ws` and `wss`) | the refusing proxy | `--host-resolver-rules` for a host name |
+  | DNS prefetch and preconnect | `--host-resolver-rules` and the refusing proxy | `Fetch` interception for the request that follows |
+  | WebRTC STUN and TURN over UDP | `--webrtc-ip-handling-policy=disable_non_proxied_udp` | the script removes the WebRTC interfaces |
+  | WebRTC TURN over TCP | the refusing proxy | the script removes the WebRTC interfaces |
+  | WebTransport and QUIC | no `WebTransport` on an origin that is not secure | `--disable-quic` and the script |
+  | Service worker | no service worker on an origin that is not secure | `Fetch` interception |
+  | Shared and dedicated worker | `Fetch` interception of the page session | the refusing proxy |
+  | Prerender and speculation rules | `Fetch` interception | the refusing proxy |
+  | FTP, `gopher` and other schemes | the browser has no handler; `Fetch` interception | the refusing proxy |
+  | Proxy auto-config | the client never passes a PAC flag; a page cannot set one | none needed |
+  | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
+
+- Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
+- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
+- The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
+- A pdf of a page that the engine builds from its own SVG gets the page size of the diagram box. The caller gives this fact as data with the request. A user page of `render_html` that holds the element `sciengjs-diagram` keeps the default page size. A diagram box with a side over 16384 CSS pixels rejects with `E_LIMIT` before the print.
 
 ### math
 
@@ -401,6 +425,7 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
 
 - HTML to PNG and HTML to PDF use the browser stage, with the network block of that stage.
 - HTML to PNG takes the options `width`, `height` and `scale`, and the option `selector`. The option `selector` is a CSS selector of 1 to 512 characters. The PNG then shows the box of the first element that matches the selector, at the device scale `scale`, and not the page.
+  - `width` and `height` are whole numbers from 1 to 16384. `scale` is a number above 0 and not more than 8. `width` times `scale` and `height` times `scale`, each rounded, must be at least 1, so that the png has a pixel. A value outside these ranges rejects with `E_INPUT` before the browser starts, and the message names the option.
   - The selector goes to the page as the argument of a function call. The engine never writes it into script text.
   - A selector with no match rejects with `E_INPUT`. A selector that is not CSS rejects with `E_INPUT`. An element with no size rejects with `E_INPUT`. An element that starts left of or above the page rejects with `E_INPUT`. Each message names the selector.
   - More than one match gives a warning, and the PNG shows the first match.
@@ -444,6 +469,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - The source uses `node:` modules, WASM and web APIs that Node 22 and Bun both provide. It uses no `Bun.*` API and no Node API that Bun lacks. A lint rule rejects `Bun.` in `src/`.
 - Development uses Bun: `bun test`, `bun run`. The package build emits ESM for Node.
 - Each render runs in a `worker_threads` worker with `resourceLimits` set from `maxMemoryMb`. A render that passes `timeoutMs` terminates its worker and rejects with `E_TIMEOUT`. A heap exhaustion of the render worker rejects with `E_LIMIT`. A worker crash for any other reason rejects with `E_INTERNAL`. Either crash leaves the next render unaffected.
+- Cleanup contract of the browser stage. The parent makes a job folder in the temporary folder for each render, before the worker starts. The worker puts each browser profile in that folder. The worker stops its browser by a kill of the process tree while the browser process is alive, then removes the profile. The ends of a render are a result, a typed rejection, `E_TIMEOUT`, `E_LIMIT` and a crash. After the worker stops, at each end, the parent reaps the job before the render promise settles. An empty job folder needs no process listing. Else the parent kills by id, with its tree, each process whose command line holds the exact job folder, then removes the folder. The parent names no process by image name. A job that the parent cannot reap within 30 seconds rejects with `E_INTERNAL`. So no browser process and no profile folder of a render remains when its promise settles. A process that has an exit code counts as gone, also while Windows still lists it. The engine has no abort signal and no render queue. An end of the host process itself is outside this contract. A host that kills its own process must remove the job folder and the browser of a render in progress.
 
 ## The adapter: scieng-mcp
 
@@ -473,7 +499,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A clean SVG comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
 
-- An element that is not an SVG drawing element (for example `script`, `iframe`, `set` or `animate`), with its content. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
+- An element that is not an SVG drawing element or an animation element (for example `script`, `iframe` or `set`), with its content. The animation elements are `animate`, `animateTransform` and `animateMotion`. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
+- An animation element whose `attributeName` is not a geometry attribute or a presentation attribute of a drawing, with its content. Geometry attributes are position, size, radius, path, points, view box, transform and offset. Presentation attributes are colour, opacity, stroke, fill, font, visibility, display, clip path, mask, filter and markers. A reference (`href`, `xlink:href`), a style (`style`, `class`), an identity (`id`), an event and an attribute of an animation element are never animated. The values `from`, `to`, `by` and `values` of an animation follow the CSS rule below, as the static value of the same attribute does.
 - An event handler attribute (a name that starts with `on`) and each attribute that is not on the allow-list. `data-` and `aria-` attributes stay.
 - A hyperlink (`href` of `a`) other than a fragment, a relative path, or an `http`, `https` or `mailto` URL. The check reads the URL after the references are decoded and the whitespace and control characters are removed.
 - A resource reference other than a fragment: the element goes. An `image` keeps a `data:image/png`, `jpeg`, `gif` or `webp` URL.

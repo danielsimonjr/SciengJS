@@ -45,7 +45,7 @@ This document provides a comprehensive dependency graph of all files, components
 The codebase is organized into the following modules:
 
 - **root**: 8 files
-- **browser**: 12 files
+- **browser**: 13 files
 - **graph**: 7 files
 - **html**: 6 files
 - **entry**: 1 file
@@ -56,7 +56,7 @@ The codebase is organized into the following modules:
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
-- **tex**: 17 files
+- **tex**: 18 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -88,7 +88,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/config.ts` - Resolves the configuration. Precedence: call option, then environment, then file, then default.
+### `src/config.ts` - The release URL that holds the TeX bundles of one engine version. The engine uses it as the default of `texBundleUrl`,
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -107,7 +107,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `SciengConfig`, `ConfigDeps`
 - Types: `NetworkPolicy`
-- Functions: `loadConfig`
+- Functions: `defaultTexBundleUrl`, `loadConfig`
 - Constants: `DEFAULT_ASSETS_URL`
 
 ---
@@ -306,6 +306,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `scriptJson`, `scriptData`, `plotlyPageHtml`, `svgPageHtml`, `mermaidPageHtml`
+- Constants: `SVG_PAGE_POLICY`
 
 ---
 
@@ -324,7 +325,20 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/profile.ts` - Removes the profile. A held file is retried until the deadline, a Date.now() time. Any other error, or a deadline with t
+### `src/browser/processes.ts` - Every running process with its command line. Windows reads the process table through PowerShell. Other systems
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `child_process` | `spawnSync` |
+
+**Exports:**
+- Interfaces: `ProcessEntry`
+- Functions: `listProcesses`, `listCommandLines`, `holdsFolder`, `isRunning`, `processesHoldingFolder`, `processesHolding`, `killProcessTrees`
+
+---
+
+### `src/browser/profile.ts` - Sets the folder that holds each new profile of this thread. The render worker sets the job folder of the parent,
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -339,7 +353,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
-- Functions: `makeProfile`, `removeProfile`
+- Functions: `setProfileRoot`, `makeProfile`, `removeProfile`
 - Constants: `PROFILE_PREFIX`
 
 ---
@@ -376,7 +390,7 @@ The codebase is organized into the following modules:
 | `./cdp.ts` | `CdpConnection, connectCdp` | Import |
 | `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
-| `./input.ts` | `MAX_DEVICE_PIXELS` | Import |
+| `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
 | `./profile.ts` | `makeProfile, removeProfile` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
@@ -384,7 +398,7 @@ The codebase is organized into the following modules:
 - Interfaces: `PinnedBytes`, `HtmlPageResult`
 - Types: `HtmlFormat`, `HtmlPageRequest`
 - Functions: `capturePage`, `killTree`, `renderHtmlPage`
-- Constants: `PAGE_URL`
+- Constants: `PAGE_URL`, `REMOVE_PEER_INTERFACES`
 
 ---
 
@@ -837,7 +851,7 @@ The codebase is organized into the following modules:
 | `../browser/input.ts` | `blockedWarnings, browserPathOf` | Import |
 | `../browser/pinned.ts` | `MERMAID_CDN_URL, MERMAID_FILE, MERMAID_SHA256` | Import |
 | `../errors.ts` | `RenderError` | Import |
-| `../browser/page.ts` | `mermaidPageHtml, svgPageHtml` | Import |
+| `../browser/page.ts` | `mermaidPageHtml, svgPageHtml, SVG_PAGE_POLICY` | Import |
 | `../browser/render.ts` | `renderHtmlPage, HtmlFormat, HtmlPageRequest, PinnedBytes` | Import |
 | `../assets.ts` | `readAsset` | Import |
 
@@ -1619,7 +1633,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `SanitizeResult`
 - Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `cssSafe`, `sanitizeSvg`
-- Constants: `FORBIDDEN_CHAR_WARNING`
+- Constants: `FORBIDDEN_CHAR_WARNING`, `ANIMATED_ATTRIBUTES`, `SVG_ATTRIBUTES`
 
 ---
 
@@ -1843,6 +1857,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `./scan-work.ts` | `count, countRead, indexFrom` | Import |
 
 **Exports:**
 - Interfaces: `Detection`
@@ -1921,6 +1936,11 @@ The codebase is organized into the following modules:
 
 ### `src/tex/preamble.ts` - The preamble of a bare TikZ source.
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./scan-work.ts` | `count, countRead` | Import |
+
 **Exports:**
 - Interfaces: `PreambleSplit`
 - Functions: `preambleCommands`, `splitPreamble`
@@ -1959,6 +1979,15 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `EngineSymbols`, `RunOptions`, `RunResult`
 - Functions: `runProgram`
+
+---
+
+### `src/tex/scan-work.ts` - The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the
+
+**Exports:**
+- Classes: `ScanLimitError`
+- Functions: `count`, `countRead`, `indexFrom`
+- Constants: `scanWork`
 
 ---
 
@@ -2045,6 +2074,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
+| `../browser/profile.ts` | `setProfileRoot` | Import |
 
 ---
 
@@ -2069,18 +2099,23 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `worker_threads` | `Worker, WorkerOptions` |
-| `path` | `extname` |
+| `fs` | `mkdtempSync, readdirSync, rmdirSync` |
+| `os` | `tmpdir` |
+| `path` | `extname, join` |
 | `url` | `fileURLToPath` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../browser/processes.ts` | `killProcessTrees, processesHoldingFolder` | Import |
+| `../browser/profile.ts` | `removeProfile` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
-- Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
+- Functions: `reapJob`, `workerExecArgv`, `constructWorker`, `runInWorker`
+- Constants: `JOB_PREFIX`
 
 ---
 
@@ -2249,8 +2284,8 @@ graph TD
         N14[input]
         N15[page]
         N16[pinned]
-        N17[profile]
-        N18[...2 more]
+        N17[processes]
+        N18[...3 more]
     end
 
     subgraph Graph
@@ -2356,7 +2391,7 @@ graph TD
         N88[index]
         N89[preamble]
         N90[render]
-        N91[...7 more]
+        N91[...8 more]
     end
 
     subgraph Worker
@@ -2395,7 +2430,6 @@ graph TD
     N13 --> N10
     N13 --> N12
     N14 --> N3
-    N17 --> N3
     N1 --> N3
     N1 --> N7
     N1 --> N0
@@ -2459,6 +2493,7 @@ graph TD
     N38 --> N36
     N39 --> N93
     N39 --> N25
+    N39 --> N44
 ```
 
 ---
@@ -2468,17 +2503,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 349 |
+| Total Source Files | 366 |
 | Subsystems | 18 |
-| Total Lines of Code | 44442 |
-| Total Exports | 846 |
-| Total Re-exports | 193 |
-| Total Classes | 7 |
-| Total Interfaces | 169 |
-| Total Functions | 344 |
-| Total Type Guards | 6 |
+| Total Lines of Code | 47412 |
+| Total Exports | 886 |
+| Total Re-exports | 196 |
+| Total Classes | 8 |
+| Total Interfaces | 171 |
+| Total Functions | 372 |
+| Total Type Guards | 7 |
 | Total Enums | 0 |
-| Type-only Imports | 122 |
+| Type-only Imports | 123 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

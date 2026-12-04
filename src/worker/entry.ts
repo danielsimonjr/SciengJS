@@ -1,6 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
+import { setProfileRoot } from "../browser/profile.ts";
 
 /**
  * The worker side of a render. The worker loads the backend module, runs one request and posts one message.
@@ -24,6 +25,7 @@ async function run(job: WorkerJob): Promise<WorkerMessage> {
 }
 
 const job = workerData as WorkerJob;
+setProfileRoot(job.jobDir);
 const message = await run(job);
 if (!message.ok && !(RENDER_ERROR_CODES as readonly string[]).includes(message.code)) {
   message.code = "E_INTERNAL" satisfies RenderErrorCode;
