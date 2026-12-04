@@ -1,6 +1,30 @@
 /** The attribute keys that name an external resource. The scanner removes each of them. */
 const EXTERNAL_KEYS: readonly string[] = ["image", "stylesheet"];
 
+/**
+ * The attribute keys of a font name. Graphviz writes a font name into the SVG with no escape, so the scanner removes
+ * each font name that holds a character outside FONT_NAME.
+ */
+const FONT_KEYS: readonly string[] = ["fontname", "labelfontname"];
+
+/** The characters of a font name that the graph stage keeps: letters, digits, space, comma, period, underscore, plus and hyphen. */
+const FONT_NAME = /^[\p{L}\p{N} ,._+-]*$/u;
+
+/** The FACE attribute of an HTML-like label, with its quoted value. */
+const FACE_ATTRIBUTE = /\bFACE\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+
+/** The XML references that an HTML-like label decodes. */
+function decodeHtmlLabel(text: string): string {
+  return text.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (_all, ref: string) => {
+    if (ref[0] === "#") {
+      const cp = ref[1] === "x" || ref[1] === "X" ? Number.parseInt(ref.slice(2), 16) : Number.parseInt(ref.slice(1), 10);
+      return cp > 0x10ffff ? "\u{FFFD}" : String.fromCodePoint(cp);
+    }
+    // An unknown name decodes to a character that FONT_NAME refuses, so the check fails closed.
+    return ({ quot: '"', amp: "&", lt: "<", gt: ">", apos: "'" } as Record<string, string>)[ref.toLowerCase()] ?? "&";
+  });
+}
+
 /** One attribute that the scanner removed: its key, the line of the key and the text of its value. */
 export interface ImageRemoval {
   key: string;
@@ -204,15 +228,31 @@ class LineCounter {
   }
 }
 
-/** Removes each image and stylesheet attribute of a DOT source and reports its key, line and value. Comments, quoted strings and HTML strings keep their text. */
+/**
+ * Removes each image and stylesheet attribute of a DOT source, each font name with a character outside FONT_NAME and
+ * each such FACE attribute of an HTML-like label, and reports its key, line and value. Comments, quoted strings and
+ * the rest of each HTML string keep their text.
+ */
 export function stripImageAttributes(source: string): StripResult {
   const tokens = tokenize(source);
   const ranges: Range[] = [];
   const lines = new LineCounter(source);
   for (let i = 0; i < tokens.length; i++) {
     const key = tokens[i];
-    const isKey = (key.kind === "ident" || key.kind === "string") && EXTERNAL_KEYS.includes(key.text);
-    if (!isKey) {
+    if (key.kind === "html") {
+      for (const m of key.text.matchAll(FACE_ATTRIBUTE)) {
+        const face = decodeHtmlLabel(m[1] ?? m[2] ?? "");
+        if (!FONT_NAME.test(face)) {
+          const start = key.start + 1 + m.index;
+          ranges.push({ start, end: start + m[0].length, key: "FACE", line: lines.at(start), file: face });
+        }
+      }
+      continue;
+    }
+    const isWordKey = key.kind === "ident" || key.kind === "string";
+    const isExternal = isWordKey && EXTERNAL_KEYS.includes(key.text);
+    const isFont = isWordKey && FONT_KEYS.includes(key.text);
+    if (!isExternal && !isFont) {
       continue;
     }
     const eq = tokens[i + 1];
@@ -221,6 +261,10 @@ export function stripImageAttributes(source: string): StripResult {
     }
     const value = tokens[i + 2];
     if (!value || (value.kind !== "ident" && value.kind !== "string" && value.kind !== "html")) {
+      continue;
+    }
+    if (isFont && FONT_NAME.test(value.kind === "html" ? decodeHtmlLabel(value.text) : value.text)) {
+      i += 2;
       continue;
     }
     let end = value.end;
@@ -239,92 +283,4 @@ export function stripImageAttributes(source: string): StripResult {
   }
   const removed: ImageRemoval[] = ranges.map((range) => ({ key: range.key, line: range.line, file: range.file }));
   return { source: chars.join(""), removed };
-}
-
-function findImageClose(svg: string, from: number): number {
-  const len = svg.length;
-  let idx = svg.indexOf("</image", from);
-  while (idx !== -1) {
-    const c = svg.charAt(idx + 7);
-    if (c === ">") {
-      return idx + 8;
-    }
-    if (c !== "" && isSpace(c)) {
-      let m = idx + 7;
-      while (m < len && isSpace(svg[m])) {
-        m++;
-      }
-      if (m < len && svg[m] === ">") {
-        return m + 1;
-      }
-    }
-    idx = svg.indexOf("</image", idx + 7);
-  }
-  return -1;
-}
-
-function imageRemovalEnd(svg: string, start: number): number {
-  const len = svg.length;
-  let j = start + 6;
-  let quote: string | null = null;
-  while (j < len) {
-    const c = svg[j];
-    if (quote !== null) {
-      if (c === quote) {
-        quote = null;
-      }
-    } else if (c === '"' || c === "'") {
-      quote = c;
-    } else if (c === ">") {
-      break;
-    }
-    j++;
-  }
-  if (j >= len) {
-    return len;
-  }
-  let k = j - 1;
-  while (k >= 0 && isSpace(svg[k])) {
-    k--;
-  }
-  if (k >= start && svg[k] === "/") {
-    return j + 1;
-  }
-  const close = findImageClose(svg, j + 1);
-  return close === -1 ? len : close;
-}
-
-/** Removes each SVG image element, with its attributes and its closing tag, and counts the removed elements. */
-export function dropImageElements(svg: string): { svg: string; dropped: number } {
-  const len = svg.length;
-  let out = "";
-  let copied = 0;
-  let i = 0;
-  let dropped = 0;
-  while (i < len) {
-    if (svg.startsWith("<image", i)) {
-      const next = svg.charAt(i + 6);
-      if (next === "/" || next === ">" || isSpace(next)) {
-        const removeEnd = imageRemovalEnd(svg, i);
-        out += svg.slice(copied, i);
-        dropped++;
-        copied = removeEnd;
-        i = removeEnd;
-        continue;
-      }
-    }
-    i++;
-  }
-  out += svg.slice(copied);
-  return { svg: out, dropped };
-}
-
-/** Removes each xml-stylesheet processing instruction of an SVG and counts the removed instructions. */
-export function dropStylesheetInstructions(svg: string): { svg: string; dropped: number } {
-  let dropped = 0;
-  const out = svg.replace(/<\?xml-stylesheet[^>]*?\?>(\r?\n)?/g, () => {
-    dropped++;
-    return "";
-  });
-  return { svg: out, dropped };
 }

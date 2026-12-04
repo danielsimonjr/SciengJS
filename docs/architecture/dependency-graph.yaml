@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 327
+  totalFiles: 332
   totalModules: 3
-  totalExports: 817
+  totalExports: 823
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -991,11 +991,15 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - sanitizeSvg
+            - xmlSafe
+          typeOnly: false
         - file: src/graph/image.ts
           imports:
             - stripImageAttributes
-            - dropImageElements
-            - dropStylesheetInstructions
           typeOnly: false
       exports:
         - DotSvgResult
@@ -1008,8 +1012,6 @@ modules:
         - ImageRemoval
         - StripResult
         - stripImageAttributes
-        - dropImageElements
-        - dropStylesheetInstructions
     src/graph/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1028,10 +1030,13 @@ modules:
     src/graph/text.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - xmlSafe
+          typeOnly: false
       exports:
         - sourceText
-        - xmlSafe
         - escapeDot
         - escapeRecord
     src/html/backend-md.ts:
@@ -1469,6 +1474,10 @@ modules:
           imports:
             - renderMermaidSvg
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
       exports:
         - render
     src/mermaid/browser.ts:
@@ -1551,8 +1560,9 @@ modules:
             - inputError
             - RenderError
           typeOnly: false
-        - file: src/graph/text.ts
+        - file: src/svg/safe.ts
           imports:
+            - FORBIDDEN_CHAR_WARNING
             - xmlSafe
           typeOnly: false
       exports:
@@ -1649,6 +1659,10 @@ modules:
           imports:
             - dotToSvg
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
         - file: src/mermaid/class.ts
           imports:
             - classToDot
@@ -1678,9 +1692,9 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
+        - file: src/svg/safe.ts
           imports:
-            - xmlSafe
+            - escapeXml
           typeOnly: false
         - file: src/mermaid/sequence.ts
           imports:
@@ -1726,7 +1740,7 @@ modules:
           typeOnly: false
         - file: src/graph/text.ts
           imports:
-            - xmlSafe
+            - escapeDot
           typeOnly: false
         - file: src/mermaid/common.ts
           imports:
@@ -2707,6 +2721,13 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+            - FORBIDDEN_CHAR_WARNING
+            - holdsForbiddenChar
+            - sanitizeSvg
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -2800,6 +2821,22 @@ modules:
         - Registry
         - DEFAULT_REGISTRY
         - registryKey
+    src/svg/safe.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - FORBIDDEN_CHAR_WARNING
+        - xmlSafe
+        - holdsForbiddenChar
+        - escapeXml
+        - SanitizeResult
+        - cssSafe
+        - sanitizeSvg
     src/sysml/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2948,6 +2985,10 @@ modules:
             - tokenize
             - Token
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - xmlSafe
+          typeOnly: false
       exports:
         - Attribute
         - PartUsage
@@ -2970,6 +3011,11 @@ modules:
         - file: src/graph/dot.ts
           imports:
             - dotToSvg
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - holdsForbiddenChar
           typeOnly: false
         - file: src/sysml/parse.ts
           imports:
@@ -3979,6 +4025,33 @@ modules:
             - withoutDates
           typeOnly: false
       exports: []
+    test/integration/svg-output-safety-browser.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:http
+        - node:module
+        - node:net
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - inspectPdf
+            - pathOperatorCount
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
+            - PAYLOADS
+          typeOnly: false
+      exports: []
     test/integration/tex-libraries.test.ts:
       externalDependencies:
         - bun:test
@@ -4490,6 +4563,13 @@ modules:
         - normalizeSvg
         - SvgComparison
         - compareSvg
+    test/support/svg-invariant.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - invariantFaults
+        - PAYLOADS
     test/support/sysml-corpus.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5116,8 +5196,6 @@ modules:
       internalDependencies:
         - file: src/graph/image.ts
           imports:
-            - dropImageElements
-            - dropStylesheetInstructions
             - stripImageAttributes
           typeOnly: false
       exports: []
@@ -5673,7 +5751,7 @@ modules:
             - parseClassDiagram
             - ClassModel
           typeOnly: false
-        - file: src/graph/text.ts
+        - file: src/svg/safe.ts
           imports:
             - xmlSafe
           typeOnly: false
@@ -6458,6 +6536,56 @@ modules:
             - normalizeSvg
           typeOnly: false
       exports: []
+    test/unit/svg-output-safety.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/raster/index.ts
+          imports:
+            - svgToPng
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
+            - PAYLOADS
+          typeOnly: false
+      exports: []
+    test/unit/svg-sanitize.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - cssSafe
+            - escapeXml
+            - FORBIDDEN_CHAR_WARNING
+            - sanitizeSvg
+            - xmlSafe
+          typeOnly: false
+      exports: []
     test/unit/sysml-backends.test.ts:
       externalDependencies:
         - bun:test
@@ -6915,13 +7043,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 327
-  totalSourceFiles: 327
+  totalTypeScriptFiles: 332
+  totalSourceFiles: 332
   totalModules: 3
-  totalLinesOfCode: 40341
-  totalExports: 817
-  entryRoots: 116
-  reachableFiles: 116
+  totalLinesOfCode: 41266
+  totalExports: 823
+  entryRoots: 117
+  reachableFiles: 117
   dormantFiles: 8
   orphanedFiles: 8
   testOnlyFiles: 0
@@ -6929,18 +7057,18 @@ statistics:
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 110
   noImporterFileCount: 8
-  unusedExportsCount: 60
+  unusedExportsCount: 61
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 165
-  totalFunctions: 329
+  totalInterfaces: 166
+  totalFunctions: 332
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 87
+  totalConstants: 89
   totalReExports: 193
 reachability:
   roots:
@@ -7032,6 +7160,7 @@ reachability:
     - src/plot/ticks.ts
     - src/raster/warnings.ts
     - src/registry.ts
+    - src/svg/safe.ts
     - src/sysml/backend-pdf.ts
     - src/sysml/backend-png.ts
     - src/sysml/backend-svg.ts
@@ -7060,7 +7189,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 116
+  reachableCount: 117
   dormantCount: 8
   orphaned:
     - src/mesh/occt-import-js.d.ts

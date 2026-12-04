@@ -1,4 +1,5 @@
 import { dotToSvg } from "../graph/dot.ts";
+import { FORBIDDEN_CHAR_WARNING, holdsForbiddenChar } from "../svg/safe.ts";
 import { parseSysml } from "./parse.ts";
 import { readSysmlOptions, sysmlToDot } from "./views.ts";
 
@@ -13,5 +14,6 @@ export async function renderSysmlSvg(source: string, options: Record<string, unk
   const opts = readSysmlOptions(options);
   const model = parseSysml(source, opts.lenient);
   const dot = await dotToSvg(sysmlToDot(model, opts));
-  return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings] };
+  const chars = holdsForbiddenChar(source) && !dot.warnings.includes(FORBIDDEN_CHAR_WARNING) ? [FORBIDDEN_CHAR_WARNING] : [];
+  return { svg: dot.svg, warnings: [...model.warnings, ...chars, ...dot.warnings] };
 }
