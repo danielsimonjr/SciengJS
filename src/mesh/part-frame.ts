@@ -7,7 +7,7 @@ import type { EdgeMesh } from "./edges.ts";
 export type PartAxes = [number[], number[], number[]];
 
 /** The largest angle in radians between two normals of one flat face. Float32 noise is about 1e-6; the facets of a 1024-gon are 6e-3 apart. */
-export const FACE_TOLERANCE = 1e-3;
+const FACE_TOLERANCE = 1e-3;
 
 /** Two neighbor triangles that meet at less than this angle (in radians, 30 degrees) are facets of one curved face. */
 const CURVED_ANGLE = Math.PI / 6;

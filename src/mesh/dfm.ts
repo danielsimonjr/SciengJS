@@ -42,9 +42,28 @@ export function supportArea(positions: Float32Array, triangles: Uint32Array, min
     const ny = uz * vx - ux * vz;
     const nz = ux * vy - uy * vx;
     const length = Math.hypot(nx, ny, nz);
-    if (length > 0 && nz / length < limit) total += length / 2;
+    if (length > 0 && nz / length < limit - normalTolerance(positions, a, b, c, ux, uy, uz, vx, vy, vz, length)) total += length / 2;
   }
   return total;
+}
+
+/** The relative rounding error of a single-precision coordinate: half of one unit in the last place. */
+const FLOAT32_ROUNDING = 2 ** -24;
+
+/**
+ * The largest error of the vertical component of a unit triangle normal that the float32 rounding of the vertices
+ * can cause. Each coordinate moves by at most d = FLOAT32_ROUNDING x the largest coordinate of the triangle, so each
+ * edge vector moves by at most 2√3 d. The cross product u x v then moves by at most 2√3 d (|u| + |v|), and the unit
+ * normal by twice that over |u x v|. 8 is larger than 4√3. For a 10 mm face 10 mm from the origin, the tolerance is
+ * about 1e-6, or 1e-4 degrees at a 45 degree face.
+ */
+function normalTolerance(
+  p: Float32Array, a: number, b: number, c: number,
+  ux: number, uy: number, uz: number, vx: number, vy: number, vz: number, length: number,
+): number {
+  let largest = 0;
+  for (const i of [a, b, c]) largest = Math.max(largest, Math.abs(p[i]!), Math.abs(p[i + 1]!), Math.abs(p[i + 2]!));
+  return (8 * FLOAT32_ROUNDING * largest * (Math.hypot(ux, uy, uz) + Math.hypot(vx, vy, vz))) / length;
 }
 
 /** A number with at most three decimals, and no negative zero. */

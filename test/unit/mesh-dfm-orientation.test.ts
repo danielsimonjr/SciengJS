@@ -10,6 +10,7 @@ import { describe, expect, test } from "bun:test";
 import { render as renderDfm } from "../../src/mesh/backend-dfm.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { testSettings } from "../support/settings.ts";
+import { partAxes } from "../../src/mesh/part-frame.ts";
 
 const request = (model: unknown, options: Record<string, unknown> = {}, segments = 32): WorkerJob["request"] =>
   ({ type: "cad", format: "md", source: JSON.stringify({ version: 1, segments, model }), options, settings: testSettings() }) as WorkerJob["request"];
@@ -25,6 +26,9 @@ const verdict = (md: string, name: string): string => {
 
 const cube = (size: number | number[], offset = [0, 0, 0]) => ({ type: "translate", offset, child: { type: "cube", size } });
 const cylinder = (radius: number, height: number, offset = [0, 0, 0]) => ({ type: "translate", offset, child: { type: "cylinder", radius, height } });
+
+/** The number of sections with a found region in a check row. */
+const count = (md: string, name: string): number => Number(/(\d+) of 96/.exec(md.split("\n").find((l) => l.startsWith(`| ${name} |`))!)![1]);
 
 /** The parts of the matrix, each with its wall verdict and its gap verdict. */
 const PARTS = [
@@ -94,13 +98,46 @@ describe("cad to md: the wall and gap verdicts do not depend on the position of 
   for (const part of PARTS) {
     test(`${part.name}: wall ${part.wall}, gap ${part.gap} in ${POSES.length} positions`, async () => {
       const seen: string[] = [];
+      const counts: string[] = [];
       for (const pose of POSES) {
         const md = await text(request(posed(part.model, pose)));
         seen.push(`${pose.angles.join(",")} + ${pose.offset.join(",")}: wall ${verdict(md, "Minimum wall")}, gap ${verdict(md, "Minimum gap")}`);
+        counts.push(`${pose.angles.join(",")} + ${pose.offset.join(",")}: ${count(md, "Minimum wall")} / ${count(md, "Minimum gap")}`);
       }
       const expected = POSES.map((pose) => `${pose.angles.join(",")} + ${pose.offset.join(",")}: wall ${part.wall}, gap ${part.gap}`);
       expect(seen).toEqual(expected);
+      // The section counts match too: in the part frame, each position cuts the same sections.
+      const unturned = counts[0]!.split(": ")[1];
+      expect(counts).toEqual(POSES.map((pose) => `${pose.angles.join(",")} + ${pose.offset.join(",")}: ${unturned}`));
     }, 120000);
+  }
+
+  /** Curved parts with a real defect: they must fail in each turned position too. */
+  const CURVED_FAILS = [
+    {
+      name: "round cup with a 0.5 mm rim",
+      model: { type: "difference", children: [cylinder(5, 10), cylinder(4.5, 20, [0, 0, 2])] },
+      check: "Minimum wall",
+    },
+    {
+      name: "round cup with a 0.3 mm slot through the 2 mm rim",
+      model: { type: "difference", children: [cylinder(5, 10), cylinder(3, 20, [0, 0, 2]), cube([8, 0.3, 20], [0, -0.15, 4])] },
+      check: "Minimum gap",
+    },
+    {
+      name: "block with a tab 0.4 mm thick, 3 mm long and 3 mm tall",
+      model: { type: "union", children: [cube([20, 10, 5]), cube([3, 0.4, 3], [20, 4.8, 1])] },
+      check: "Minimum wall",
+    },
+  ];
+  for (const part of CURVED_FAILS) {
+    test(`${part.name} fails the ${part.check.toLowerCase()} check in each position`, async () => {
+      const seen: string[] = [];
+      for (const angles of [[0, 0, 0], [10, 0, 0], [0, 0, 45], [20, 30, 40]]) {
+        seen.push(`${angles.join(",")}: ${verdict(await text(request({ type: "rotate", angles, child: part.model })), part.check)}`);
+      }
+      expect(seen).toEqual(["0,0,0: fail", "10,0,0: fail", "0,0,45: fail", "20,30,40: fail"]);
+    }, 60000);
   }
 
   test("the cup with the slot passes at 30 and 45 degrees with 96 segments", async () => {
@@ -152,5 +189,41 @@ describe("cad to md: a face at the overhang angle", () => {
       expect(verdict(await text(request(at(45.1), { overhang: 45.2 })), "Overhang")).toBe("pass");
       expect(verdict(await text(request(at(45.1), { overhang: 45.0 })), "Overhang")).toBe("fail");
     }
+  });
+});
+
+describe("the part frame", () => {
+  /** One triangle with the given normal direction and area, built from two perpendicular legs. */
+  const triangle = (u: number[], v: number[], scale: number): number[] => [0, 0, 0, ...u.map((c) => c * scale), ...v.map((c) => c * scale)];
+  const s = Math.SQRT1_2;
+  const mesh = (triangles: number[][]) => ({
+    positions: Float32Array.from(triangles.flat()),
+    triangles: Uint32Array.from(triangles.flatMap((_, t) => [3 * t, 3 * t + 1, 3 * t + 2])),
+  });
+
+  test("a normal line holds the area of both opposite faces, and the frame is right-handed", () => {
+    // Normal +b and -b, b = (s, s, 0), each of area 2; normal a = (0, 0.6, 0.8) of area 3, not perpendicular to b;
+    // normal c = (-s, s, 0), perpendicular to b, of area 1. Only the merged line of b is larger than a.
+    const b = [s, s, 0];
+    const m = mesh([
+      triangle([0, 0, 1], [s, -s, 0], 2),
+      triangle([s, -s, 0], [0, 0, 1], 2),
+      triangle([1, 0, 0], [0, 0.8, -0.6], Math.sqrt(6)),
+      triangle([0, 0, 1], [s, s, 0], Math.SQRT2),
+    ]);
+    const axes = partAxes(m);
+    expect(axes.some((axis) => Math.abs(axis[0]! * b[0]! + axis[1]! * b[1]!) > 0.999)).toBe(true);
+    const [x, y, z] = axes;
+    const det = x[0]! * (y[1]! * z[2]! - y[2]! * z[1]!) - x[1]! * (y[0]! * z[2]! - y[2]! * z[0]!) + x[2]! * (y[0]! * z[1]! - y[1]! * z[0]!);
+    expect(det).toBeCloseTo(1, 9);
+  });
+
+  test("a moved part lists the thin sections at its model positions", async () => {
+    const fin = { type: "union", children: [cube([20, 10, 5]), cube([0.3, 10, 5], [18, 0, 5])] };
+    const zOf = (md: string) => [...md.matchAll(/^- Z = ([\d.]+) mm/gm)].map((m) => Number(m[1]));
+    const here = zOf(await text(request(fin)));
+    const moved = zOf(await text(request({ type: "translate", offset: [0, 0, 100], child: fin })));
+    expect(here.length).toBeGreaterThan(0);
+    expect(moved.map((z) => Math.round((z - 100) * 1000))).toEqual(here.map((z) => Math.round(z * 1000)));
   });
 });

@@ -2975,6 +2975,13 @@
               "WallProjection"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./part-frame.ts",
+            "imports": [
+              "PART_WORLD",
+              "partAxes"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -3552,6 +3559,31 @@
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": []
+      },
+      "src/mesh/part-frame.ts": {
+        "description": "The frame of a part: three orthogonal unit axes, one row each. The wall check and the gap check cut the sections",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "PART_WORLD",
+          "partAxes"
+        ],
+        "functions": [
+          "partAxes"
+        ],
+        "constants": [
+          "PART_WORLD"
+        ]
       },
       "src/mesh/pinned-three.ts": {
         "description": "Reads the pinned Three.js files from the assets folder and checks the SHA-256 of each. A missing file rejects with",
@@ -5922,6 +5954,7 @@
         "src/mesh/holes.ts",
         "src/mesh/index.ts",
         "src/mesh/occt-import-js.d.ts",
+        "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
         "src/mesh/read.ts",
         "src/mesh/stl.ts",

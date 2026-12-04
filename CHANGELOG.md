@@ -14,6 +14,10 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 - The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
+- The wall check and the gap check of the `md` report give the same verdict when the part is turned or moved. The checks cut the sections in a frame that comes from the flat faces of the part. Before, three parts failed when turned. A 10 mm cube with a 3 mm hole turned by [20, 30, 40] failed the wall check. A cup with a 2 mm rim and a slot turned 30 degrees failed the wall check. A pocketed cylinder turned 10 degrees about X failed the gap check. A real 0.5 mm wall, a 0.3 mm slot and a 0.3 mm fin still fail in each position. The section positions of a turned part are on the frame axes.
+- The wall check no longer counts a corner of the opening as a wall because of a near concave vertex. An example of such a vertex is a vertex of a hole polygon. A cup with a 2 mm rim and a slot failed the wall check after a turn of 1e-6 degrees.
+- The overhang check passes a face exactly at the overhang angle. Before, a 10 mm cube turned 45 degrees about Y failed with 200 mm² by the float rounding of the vertices. The check now allows the rounding bound of each triangle normal, about 1e-4 degrees for a 10 mm face.
+- The wall check fails a solid thinner than the minimum wall at each size. Before, a 0.1 mm cube and a 10 mm cube with `minWall` 40 passed.
 
 ### Security
 
