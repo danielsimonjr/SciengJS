@@ -1,0 +1,108 @@
+{
+  "mutants": [
+    {
+      "id": "fu-1",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "[\"EXA\", \"KILO\", \"HECTO\", \"DECA\", \"DECI\", \"CENTI\", \"MILLI\", \"MICRO\", \"NANO\"]",
+      "replacement": "[\"EXA\", \"KILO\", \"HECTO\", \"DECA\", \"DECI\", \"CENTI\", \"MILLI\", \"MICRO\"]",
+      "equivalent": null
+    },
+    {
+      "id": "fu-2",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (prefix !== undefined && !STEP_SI_PREFIXES.includes(prefix))",
+      "replacement": "if (!STEP_SI_PREFIXES.includes(prefix as string))",
+      "equivalent": null
+    },
+    {
+      "id": "fu-3",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (CONVERSION_BASED.test(entity)) return;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fu-4",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "const flag = flagText === \"\" ? IGES_DEFAULT_FLAG : Number(flagText);",
+      "replacement": "const flag = flagText === \"\" ? 2 : Number(flagText);",
+      "equivalent": "the flags 1 and 2 are both supported, so the default gives the same verdict; the reader reads an empty parameter by itself"
+    },
+    {
+      "id": "fu-5",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (!IGES_UNIT_FLAGS.includes(flag)) throw unsupported(\"iges\", `flag ${flag}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fu-6",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (!IGES_UNIT_NAMES.includes(name)) {",
+      "replacement": "if (!IGES_UNIT_NAMES.includes(name.toUpperCase())) {",
+      "equivalent": null
+    },
+    {
+      "id": "fu-7",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (!Number.isInteger(flag)) throw unsupported(\"iges\", `flag \"${shown(flagText)}\"`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fu-8",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "  if (global.startsWith(\"1H\")) {\n    delimiter = global[2] ?? \",\";\n    i = 3;\n  }",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fu-9",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "  if (global.startsWith(\"1H\", i)) {\n    record = global[i + 2] ?? \";\";\n    i += 3;\n  }",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fu-10",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "      out.push(global.slice(start, start + Number(string[1])));",
+      "replacement": "      out.push(global.slice(start, start + Number(string[1]) - 1));",
+      "equivalent": null
+    },
+    {
+      "id": "fu-11",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "    } else if (seen) {\n      break;\n    }",
+      "replacement": "    }",
+      "equivalent": "after the global section the loop reads each later line and finds no G in column 73, so the result is the same and only the time is longer"
+    },
+    {
+      "id": "fu-12",
+      "file": "src/mesh/read.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (format !== \"brep\") checkFileUnit(format, bytes);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fu-13",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-units.test.ts",
+      "original": "if (entity === undefined || checked.has(entity)) continue;",
+      "replacement": "if (entity === undefined) continue;",
+      "equivalent": "a unit that the check read once is read again and gives the same verdict; the set only saves time"
+    }
+  ]
+}

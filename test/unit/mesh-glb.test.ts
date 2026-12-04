@@ -101,7 +101,7 @@ describe("the glb options", () => {
   });
 
   test("an unknown linear unit rejects with E_INPUT", async () => {
-    await expect(renderGlb("step", STEP, { linearUnit: "inch" })).rejects.toMatchObject({ code: "E_INPUT" });
+    await expect(renderGlb("step", STEP, { linearUnit: "furlong" })).rejects.toMatchObject({ code: "E_INPUT" });
   });
 
   test("the BREP reader takes no option", async () => {
