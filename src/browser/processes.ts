@@ -1,0 +1,84 @@
+import { spawnSync } from "node:child_process";
+
+const IS_WINDOWS = process.platform === "win32";
+/** The longest run of one process listing, in milliseconds. */
+const LIST_TIMEOUT_MS = 30000;
+
+/** One running process: its id and its command line. */
+export interface ProcessEntry {
+  pid: number;
+  commandLine: string;
+}
+
+/**
+ * Every running process with its command line. Windows reads the process table through PowerShell. Other systems
+ * read ps. A listing that fails throws, so that a check that could not read never reports clean.
+ */
+export function listProcesses(): ProcessEntry[] {
+  const result = IS_WINDOWS
+    ? spawnSync(
+        "powershell",
+        [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.CommandLine)" }',
+        ],
+        { encoding: "utf8", windowsHide: true, timeout: LIST_TIMEOUT_MS },
+      )
+    : spawnSync("ps", ["-axww", "-o", "pid=,args="], { encoding: "utf8", timeout: LIST_TIMEOUT_MS });
+  if (result.error !== undefined || result.status !== 0) {
+    throw new Error(`cannot list the processes: ${result.error?.message ?? result.stderr}`);
+  }
+  const entries: ProcessEntry[] = [];
+  for (const line of result.stdout.split(/\r?\n/)) {
+    const match = /^\s*(\d+) ?(.*)$/.exec(line);
+    if (match === null || match[2]!.trim() === "") continue;
+    entries.push({ pid: Number(match[1]), commandLine: match[2]! });
+  }
+  return entries;
+}
+
+/** The command line of every running process. */
+export function listCommandLines(): string[] {
+  return listProcesses().map((entry) => entry.commandLine);
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * True when the command line names this folder as a whole. A folder whose name extends the given name does not
+ * match, so a run that shares a prefix with this check cannot be reported as this check.
+ */
+export function holdsFolder(commandLine: string, folder: string): boolean {
+  return new RegExp(`${escapeRegExp(folder)}(?![A-Za-z0-9_-])`).test(commandLine);
+}
+
+/** The running processes that name this folder on their command line, without the listing process itself. */
+export function processesHoldingFolder(folder: string): ProcessEntry[] {
+  return listProcesses().filter((entry) => holdsFolder(entry.commandLine, folder) && !entry.commandLine.includes("Get-CimInstance"));
+}
+
+/** The command lines of the running processes that name this folder. */
+export function processesHolding(folder: string): string[] {
+  return processesHoldingFolder(folder).map((entry) => entry.commandLine);
+}
+
+/**
+ * Kills one process by id with every process that it started. Windows uses `taskkill /T /F`; other systems send
+ * SIGKILL to the process. A process that is already gone is not an error. The caller names only processes whose
+ * command line holds a folder that this engine created, so no other process is a target.
+ */
+export function killProcessTree(pid: number): void {
+  if (IS_WINDOWS) {
+    spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+    return;
+  }
+  try {
+    process.kill(pid, "SIGKILL");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "ESRCH") throw err;
+  }
+}

@@ -1,5 +1,9 @@
 import { Worker, type WorkerOptions } from "node:worker_threads";
-import { extname } from "node:path";
+import { mkdtempSync, readdirSync, rmdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { extname, join } from "node:path";
+import { killProcessTree, processesHoldingFolder } from "../browser/processes.ts";
+import { removeProfile } from "../browser/profile.ts";
 import { fileURLToPath } from "node:url";
 import { RenderError } from "../errors.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
@@ -22,12 +26,43 @@ export interface WorkerLimits {
   onWorkerExit?: (exit: WorkerExit) => void;
   /** The longest wait for the worker to stop after the render settles, in milliseconds. */
   terminateWaitMs?: number;
+  /** The longest wait to reap the processes and the files of a job after its worker stopped, in milliseconds. */
+  reapWaitMs?: number;
   /** Creates the worker. Tests replace it with a double. */
   createWorker?: (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker;
 }
 
 /** The default longest wait for a worker to stop. It is the only place where this value is set. */
 const DEFAULT_TERMINATE_WAIT_MS = 5000;
+/** The default longest wait to reap a job. It is the only place where this value is set. */
+const DEFAULT_REAP_WAIT_MS = 10000;
+/** The prefix of the job folder of each render. A browser profile of the job goes in it. */
+export const JOB_PREFIX = "sciengjs-job-";
+const REAP_POLL_MS = 200;
+
+/**
+ * Reaps a job after its worker stopped. An empty job folder means that the worker removed its own browser and
+ * profile, so the folder goes and no process listing runs. Else each process whose command line holds the job
+ * folder is killed by id with its tree, until none is left, and then the folder goes. The listing matches the
+ * exact folder of this job, so no other process is a target. A job that is still held at the deadline rejects.
+ */
+export async function reapJob(jobDir: string, waitMs: number): Promise<void> {
+  if (readdirSync(jobDir).length === 0) {
+    rmdirSync(jobDir);
+    return;
+  }
+  const deadline = Date.now() + waitMs;
+  for (;;) {
+    const held = processesHoldingFolder(jobDir);
+    if (held.length === 0) break;
+    for (const entry of held) killProcessTree(entry.pid);
+    if (Date.now() >= deadline) {
+      throw new Error(`${held.length} browser processes of the job folder ${jobDir} did not stop`);
+    }
+    await new Promise<void>((resolve) => setTimeout(resolve, REAP_POLL_MS));
+  }
+  await removeProfile(jobDir, deadline);
+}
 
 /** Node flags that take their value from the next token, such as `-e <code>`. */
 const VALUE_FLAGS = new Set(["-e", "--eval", "-p", "--print", "--input-type"]);
@@ -135,8 +170,12 @@ function entryUrl(): URL {
 export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<BackendOutput> {
   return new Promise<BackendOutput>((resolve, reject) => {
     const create = limits.createWorker ?? createDefaultWorker;
-    const worker = create(entryUrl(), job, limits.maxMemoryMb);
+    // The parent owns the job folder, so it outlives a worker that ends at any point: a time limit, a heap
+    // exhaustion, a crash or an error. The worker puts each browser profile in it.
+    const jobDir = mkdtempSync(join(tmpdir(), JOB_PREFIX));
+    const worker = create(entryUrl(), { ...job, jobDir }, limits.maxMemoryMb);
     const terminateWaitMs = limits.terminateWaitMs ?? DEFAULT_TERMINATE_WAIT_MS;
+    const reapWaitMs = limits.reapWaitMs ?? DEFAULT_REAP_WAIT_MS;
     let settled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -148,9 +187,17 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         .then((exitCode) => {
           limits.onWorkerExit?.({ exitCode });
         })
-        .then(action, (err: unknown) => {
-          reject(new RenderError("E_INTERNAL", `render worker did not stop cleanly: ${messageOf(err)}`));
-        });
+        .then(
+          () =>
+            reapJob(jobDir, reapWaitMs).then(action, (err: unknown) => {
+              reject(new RenderError("E_INTERNAL", `cannot reap the browser of the render: ${messageOf(err)}`));
+            }),
+          (err: unknown) => {
+            // The worker did not stop, so it can still start a browser. The reap still runs, as far as it can.
+            reapJob(jobDir, reapWaitMs).catch(() => undefined);
+            reject(new RenderError("E_INTERNAL", `render worker did not stop cleanly: ${messageOf(err)}`));
+          },
+        );
     };
 
     timer = setTimeout(() => {

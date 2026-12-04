@@ -1,0 +1,11 @@
+{
+  "mutants": [
+    {"id": "eg-1", "file": "src/browser/page.ts", "test": "test/integration/browser-svg-page-policy.test.ts", "original": "<meta http-equiv=\"Content-Security-Policy\" content=\"${SVG_PAGE_POLICY}\">", "replacement": "", "equivalent": null},
+    {"id": "eg-2", "file": "src/browser/page.ts", "test": "test/integration/browser-svg-page-policy.test.ts", "original": "\"default-src 'none'; style-src", "replacement": "\"default-src *; script-src * 'unsafe-inline'; style-src", "equivalent": null},
+    {"id": "eg-3", "file": "src/browser/render.ts", "test": "test/integration/browser-egress.test.ts", "original": "if (type === \"page\" || type === \"iframe\") {", "replacement": "if (type === \"iframe\") {", "equivalent": null},
+    {"id": "eg-4", "file": "src/browser/render.ts", "test": "test/integration/browser-egress.test.ts", "original": "/^(webkit)?RTC[A-Za-z]*$/", "replacement": "/^RTC[A-Za-z]*$/", "equivalent": null},
+    {"id": "eg-5", "file": "src/browser/flags.ts", "test": "test/unit/browser-flags.test.ts", "original": "    \"--webrtc-ip-handling-policy=disable_non_proxied_udp\",\n", "replacement": "", "equivalent": null},
+    {"id": "eg-6", "file": "src/browser/flags.ts", "test": "test/unit/browser-flags.test.ts", "original": "    \"--disable-quic\",\n", "replacement": "", "equivalent": null},
+    {"id": "eg-7", "file": "src/browser/render.ts", "test": "test/integration/browser-svg-page-policy.test.ts", "original": "...(this.policy === undefined ? [] : [{ name: \"Content-Security-Policy\", value: this.policy }]),", "replacement": "", "equivalent": "the meta element of the same page carries the same policy; the header is a second copy, so no output changes"}
+  ]
+}

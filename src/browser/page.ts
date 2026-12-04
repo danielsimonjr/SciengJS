@@ -38,9 +38,21 @@ export function plotlyPageHtml(figure: unknown, cdnUrl: string, sri: string, tit
   );
 }
 
-/** A page that shows one SVG document. The SVG text comes from the engine, not from the caller. */
+/**
+ * The Content-Security-Policy of a page that the engine builds from its own SVG. No script runs and no resource
+ * loads, also when an SVG gets past the sanitiser. Inline style and data images and fonts stay.
+ */
+export const SVG_PAGE_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:";
+
+/**
+ * A page that shows one SVG document. The SVG text comes from the engine, not from the caller. The policy comes
+ * before the SVG. The client also sends it as a response header of the page.
+ */
 export function svgPageHtml(svg: string): string {
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${PAGE_STYLE}</style></head><body><div id="sciengjs-diagram">${svg}</div></body></html>`;
+  return (
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${SVG_PAGE_POLICY}">` +
+    `<style>${PAGE_STYLE}</style></head><body><div id="sciengjs-diagram">${svg}</div></body></html>`
+  );
 }
 
 /**
