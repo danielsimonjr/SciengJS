@@ -63,6 +63,19 @@ const slotted = (width: number) => ({
   ],
 });
 
+/** A 20 x 10 x 5 block with a notch from the top and front, then turned about three axes. */
+const turnedNotch = (depth: number, height: number, angles = [10, 40, 32], width = 2) => ({
+  type: "rotate",
+  angles,
+  child: {
+    type: "difference",
+    children: [
+      { type: "cube", size: [20, 10, 5] },
+      { type: "translate", offset: [10 - width / 2, -1, 5 - height], child: { type: "cube", size: [width, depth + 1, height + 1] } },
+    ],
+  },
+});
+
 /** The plate with a through hole of the given diameter at (10, 5). */
 const drilled = (diameter: number) => ({
   ...PLATE,
@@ -324,6 +337,59 @@ describe("cad to md (design for manufacture)", () => {
     const md = await text(request({ type: "rotate", angles: [30, 30, 0], child: TEE }));
     expect(row(md, "Minimum wall")[1]).toBe("pass");
     expect(row(md, "Minimum gap")[1]).toBe("pass");
+  });
+
+  test.each([
+    ["a through notch turned on three axes", turnedNotch(3, 5)],
+    ["a wide through notch turned on three axes", turnedNotch(5, 5, [10, 40, 32], 5)],
+    ["a shallow notch turned on two axes", turnedNotch(3, 0.5, [45, 35.264, 0], 3)],
+    ["a shallow notch turned on three axes", turnedNotch(3, 0.5, [45, 45, 45], 3)],
+  ] as const)("%s in a thick block passes the wall check", async (_, model) => {
+    const md = await text(request(model));
+    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["pass", "0 of 96 sections have a thin region"]);
+    expect(md).not.toContain("## Thin walls");
+  });
+
+  test("a thick turned notch translated away from the origin passes the wall check", async () => {
+    const model = { type: "translate", offset: [100, 100, 100], child: turnedNotch(5, 5, [10, 40, 32], 5) };
+    const md = await text(request(model));
+    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["pass", "0 of 96 sections have a thin region"]);
+  });
+
+  test("a turned through notch does not change the reported thin regions of a fin", async () => {
+    const notched = turnedNotch(3, 5);
+    const fin = { type: "translate", offset: [2, 2, 5], child: { type: "cube", size: [0.3, 2, 3] } };
+    const withFin = (block: unknown) => ({ ...notched, child: { type: "union", children: [block, fin] } });
+    const plain = await text(request(withFin(notched.child.children[0])));
+    const combined = await text(request(withFin(notched.child)));
+    expect(row(combined, "Minimum wall").slice(1, 3)).toEqual(["fail", "13 of 96 sections have a thin region"]);
+    const thinReport = (md: string) => md.split("## Thin walls\n")[1]!.split("\n## ")[0];
+    expect(thinReport(combined)).toBe(thinReport(plain));
+  });
+
+  test.each([
+    [[0.79, 5, 4], [10, 2.5, 5], 3],
+    [[0.7, 2, 2], [10, 4, 5], 1],
+  ] as const)("a turned fin of size %j near the wall limit still fails", async (size, offset, sections) => {
+    const model = {
+      type: "rotate",
+      angles: [45, 45, 45],
+      child: {
+        type: "union",
+        children: [
+          { type: "cube", size: [20, 10, 5] },
+          { type: "translate", offset, child: { type: "cube", size } },
+        ],
+      },
+    };
+    const md = await text(request(model));
+    expect(row(md, "Minimum wall").slice(1, 3)).toEqual(["fail", `${sections} of 96 sections have a thin region`]);
+  });
+
+  test("a turned notch with a 0.3 mm wall behind it fails the wall check", async () => {
+    const md = await text(request(turnedNotch(9.7, 5)));
+    expect(row(md, "Minimum wall")[1]).toBe("fail");
+    expect(md).toContain("## Thin walls");
   });
 
   test("a 2 mm rod lying along X passes the wall check", async () => {

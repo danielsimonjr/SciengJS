@@ -1,11 +1,13 @@
 import { RenderError } from "../errors.ts";
-import type { CadDocument, ProfileNode, Rgb, SolidNode } from "./cad-document.ts";
+import type { CadDocument, ProfileNode, Rgb, SolidNode, Vec3 } from "./cad-document.ts";
 import { DEFAULT_SEGMENTS } from "./cad-document.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 import { VIEWS, viewEdges } from "./edges.ts";
-import type { ViewEdges } from "./edges.ts";
+import type { EdgeMesh, ViewEdges } from "./edges.ts";
 import { findHoles } from "./holes.ts";
 import type { Hole } from "./holes.ts";
+import { possibleWallIntervals, intersectsWallIntervals } from "./wall-clearance.ts";
+import type { WallProjection } from "./wall-clearance.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
 interface ManifoldModule {
@@ -376,11 +378,14 @@ export function drawCadViews(document: CadDocument, maxFacets: number): Promise<
   });
 }
 
-/** The axes of the wall check and the gap check. A rotation turns each axis into the Z axis, so that a slice of the turned solid cuts across the original axis. */
+/**
+ * The section axes and the transforms between model and section coordinates. A rotation turns each axis into
+ * the Z axis for a slice. The inverse transform gives the model coordinates of a point in that slice.
+ */
 const SECTION_AXES = [
-  { axis: "X", index: 0, angles: [0, -90, 0] },
-  { axis: "Y", index: 1, angles: [90, 0, 0] },
-  { axis: "Z", index: 2, angles: [0, 0, 0] },
+  { axis: "X", index: 0, angles: [0, -90, 0], toModel: (u: number, v: number, at: number): Vec3 => [at, v, -u] },
+  { axis: "Y", index: 1, angles: [90, 0, 0], toModel: (u: number, v: number, at: number): Vec3 => [u, at, -v] },
+  { axis: "Z", index: 2, angles: [0, 0, 0], toModel: (u: number, v: number, at: number): Vec3 => [u, v, at] },
 ] as const;
 
 /** The segments of a full circle in the round joins of the wall check and the gap check. The joins change only the corners of a section. */
@@ -418,18 +423,26 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
   return withSolid(document, maxFacets, (solid, build) => {
     if (solid.numTri() === 0) throw new RenderError("E_INPUT", "the model holds no solid");
     const { min, max } = solid.boundingBox();
-    const { positions, triangles } = positionsOf(solid);
+    const mesh = positionsOf(solid);
+    let frame: WallFrame | null | undefined;
     const thin: ThinSection[] = [];
     const narrow: ThinSection[] = [];
-    for (const { axis, index, angles } of SECTION_AXES) {
+    for (const { axis, index, angles, toModel } of SECTION_AXES) {
       const turned = index === 2 ? solid : build.keep(solid.rotate([...angles]));
       const lo = min[index]!;
       const step = (max[index]! - lo) / WALL_SECTIONS;
       for (let i = 0; i < WALL_SECTIONS; i++) {
         const at = lo + (i + 0.5) * step;
         const section = build.keep(turned.slice(at));
-        const thinAt = thinPieces(build, section, minWall).pieces;
-        if (thinAt.length > 0 && persists(build, turned, at, thinAt, minWall, thinPieces)) thin.push({ axis, at, area: areaOf(thinAt) });
+        if (frame?.axes.length !== 0) {
+          const thinAt = thinPieces(build, section, minWall).pieces;
+          let walls = persistentWalls(build, turned, at, thinAt, minWall);
+          if (walls.length > 0) {
+            if (frame === undefined) frame = wallFrame(build, solid, mesh, min, max, minWall);
+            if (frame !== null) walls = wallRegionsInFrame(walls, frame, at, toModel);
+            if (walls.length > 0) thin.push({ axis, at, area: areaOf(walls) });
+          }
+        }
         const gapAt = gapPieces(build, section, minGap).pieces;
         if (gapAt.length > 0 && persists(build, turned, at, gapAt, minGap, gapPieces)) narrow.push({ axis, at, area: areaOf(gapAt) });
       }
@@ -439,11 +452,49 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
       max: [...max],
       volume: solid.volume(),
       area: solid.surfaceArea(),
-      positions,
-      triangles: Uint32Array.from(triangles),
+      positions: mesh.positions,
+      triangles: Uint32Array.from(mesh.triangles),
       thin,
       narrow,
     };
+  });
+}
+
+/** The possible wall intervals of the mesh and the origin of its coordinates in the model. */
+interface WallFrame {
+  axes: WallProjection[];
+  origin: Vec3;
+}
+
+/**
+ * The frame of the possible wall intervals, or null when the mesh cannot give the intervals. Use local coordinates
+ * for a solid far from the origin, because the mesh rounds the coordinates to single precision.
+ */
+function wallFrame(build: Build, solid: Solid, mesh: EdgeMesh, min: number[], max: number[], minWall: number): WallFrame | null {
+  const size = max.map((hi, i) => hi - min[i]!);
+  if (!min.some((lo, i) => Math.abs(lo) > size[i]!)) {
+    const axes = possibleWallIntervals(mesh, min, max, minWall);
+    return axes && { axes, origin: [0, 0, 0] };
+  }
+  const local = build.keep(solid.translate(min.map((lo) => -lo)));
+  const axes = possibleWallIntervals(positionsOf(local), [0, 0, 0], size, minWall);
+  return axes && { axes, origin: [min[0]!, min[1]!, min[2]!] };
+}
+
+/** The regions that meet a possible wall interval after a move from the section to the frame. */
+function wallRegionsInFrame(
+  pieces: Section[],
+  { axes, origin }: WallFrame,
+  at: number,
+  toModel: (u: number, v: number, at: number) => Vec3,
+): Section[] {
+  if (axes.length === 0) return [];
+  return pieces.filter((piece) => {
+    const points = piece.toPolygons().flatMap((polygon) => polygon.map(([u, v]): Vec3 => {
+      const [x, y, z] = toModel(u!, v!, at);
+      return [x - origin[0], y - origin[1], z - origin[2]];
+    }));
+    return intersectsWallIntervals(axes, points);
   });
 }
 
@@ -598,11 +649,28 @@ function areaOf(pieces: Section[]): number {
   return pieces.reduce((sum, piece) => sum + piece.area(), 0);
 }
 
+/** The wall regions that the neighboring sections confirm or do not hold mostly as wide solid. */
+function persistentWalls(build: Build, turned: Solid, at: number, pieces: Section[], minWall: number): Section[] {
+  if (pieces.length === 0) return pieces;
+
+  const neighbors = [at - minWall / 2, at + minWall / 2]
+    .map((position) => build.keep(turned.slice(position)))
+    .filter((section) => section.area() > 0)
+    .map((section) => thinPieces(build, section, minWall));
+  const nearby = neighbors.flatMap(({ pieces }) => pieces);
+  return pieces.filter((piece) => {
+    const area = piece.area();
+    const wideArea = Math.max(0, ...neighbors.map((neighbor) => neighbor.wideIn(piece)));
+    if (wideArea <= area / 2) return true;
+    const near = build.keep(piece.offset(minWall / 2, "Round", 2, OFFSET_SEGMENTS));
+    return nearby.some((other) => build.keep(other.intersect(near)).area() > 0);
+  });
+}
+
 /**
- * True when a piece of the section is a real thin region, not the slant cut of an edge or a vertex. The test looks at
- * the sections at min/2 before and after. A piece is a slant cut when one of these sections holds more than half of
- * the piece as a wide region. Also, neither section has a found piece within min/2 of the piece. A wall or a pin that
- * ends before the next section does not have a wide region there, so the wall or the pin counts.
+ * True when a piece of the section is a narrow gap. The test looks at the sections at min/2 before and after. A piece
+ * is a slant cut when one of these sections holds more than half of the piece as wide space and neither section has
+ * a narrow gap within min/2 of the piece.
  */
 function persists(
   build: Build,

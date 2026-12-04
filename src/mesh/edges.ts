@@ -53,7 +53,7 @@ export interface FeatureEdge {
 }
 
 /** The unit normal of triangle t, or null for a triangle with no area. */
-function normalOf(mesh: EdgeMesh, t: number): [number, number, number] | null {
+export function triangleNormal(mesh: EdgeMesh, t: number): [number, number, number] | null {
   const p = mesh.positions;
   const i = mesh.triangles[3 * t]! * 3;
   const j = mesh.triangles[3 * t + 1]! * 3;
@@ -94,8 +94,8 @@ export function featureEdges(mesh: EdgeMesh, angle = FEATURE_ANGLE, silhouette?:
   const limit = Math.cos((angle * Math.PI) / 180);
   return [...edges.values()].filter((edge) => {
     if (edge.faces.length !== 2) return true;
-    const n1 = normalOf(mesh, edge.faces[0]!);
-    const n2 = normalOf(mesh, edge.faces[1]!);
+    const n1 = triangleNormal(mesh, edge.faces[0]!);
+    const n2 = triangleNormal(mesh, edge.faces[1]!);
     if (!n1 || !n2) return false;
     if (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit) return true;
     if (!silhouette) return false;
