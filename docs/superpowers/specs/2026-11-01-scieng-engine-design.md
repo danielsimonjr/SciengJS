@@ -205,6 +205,12 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
 
+#### Viewer reload tool
+
+A development tool in the repository reads one CAD document, STEP file, IGES file or BREP file. The tool calls the engine to make the HTML viewer. It listens on `127.0.0.1` only and accepts requests for its own host and port. It serves the HTML page and the revision of the page. The browser checks this revision at the same address and loads the page again when the revision changes.
+
+The tool makes a new page when the source file changes. If a render fails, the tool reports the error and keeps the last page. The tool continues to monitor the file. The browser requests no source file. The engine package and its network rules stay the same.
+
 ### raster
 
 - Input: SVG. Output: PNG at a given scale. No browser.
