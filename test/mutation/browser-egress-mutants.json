@@ -108,7 +108,7 @@
       "id": "eg-14",
       "file": "src/worker/run.ts",
       "test": "test/integration/browser-lifetime.test.ts",
-      "original": "    for (const entry of held) killProcessTree(entry.pid);\n",
+      "original": "    killProcessTrees(order.map((entry) => entry.pid));\n",
       "replacement": "",
       "equivalent": null
     },

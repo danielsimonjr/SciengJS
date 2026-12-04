@@ -85,18 +85,21 @@ export function processesHolding(folder: string): string[] {
 }
 
 /**
- * Kills one process by id with every process that it started. Windows uses `taskkill /T /F`; other systems send
- * SIGKILL to the process. A process that is already gone is not an error. The caller names only processes whose
- * command line holds a folder that this engine created, so no other process is a target.
+ * Kills processes by id with every process that each started. Windows uses one `taskkill /T /F` for all ids; other
+ * systems send SIGKILL to each process. A process that is already gone is not an error. The caller names only
+ * processes whose command line holds a folder that this engine created, so no other process is a target.
  */
-export function killProcessTree(pid: number): void {
+export function killProcessTrees(pids: readonly number[]): void {
+  if (pids.length === 0) return;
   if (IS_WINDOWS) {
-    spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+    spawnSync("taskkill", ["/T", "/F", ...pids.flatMap((pid) => ["/PID", String(pid)])], { stdio: "ignore", windowsHide: true });
     return;
   }
-  try {
-    process.kill(pid, "SIGKILL");
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException).code !== "ESRCH") throw err;
+  for (const pid of pids) {
+    try {
+      process.kill(pid, "SIGKILL");
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ESRCH") throw err;
+    }
   }
 }

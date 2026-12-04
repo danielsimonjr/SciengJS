@@ -2,7 +2,7 @@ import { Worker, type WorkerOptions } from "node:worker_threads";
 import { mkdtempSync, readdirSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { killProcessTree, processesHoldingFolder } from "../browser/processes.ts";
+import { killProcessTrees, processesHoldingFolder } from "../browser/processes.ts";
 import { removeProfile } from "../browser/profile.ts";
 import { fileURLToPath } from "node:url";
 import { RenderError } from "../errors.ts";
@@ -35,7 +35,7 @@ export interface WorkerLimits {
 /** The default longest wait for a worker to stop. It is the only place where this value is set. */
 const DEFAULT_TERMINATE_WAIT_MS = 5000;
 /** The default longest wait to reap a job. It is the only place where this value is set. */
-const DEFAULT_REAP_WAIT_MS = 10000;
+const DEFAULT_REAP_WAIT_MS = 30000;
 /** The prefix of the job folder of each render. A browser profile of the job goes in it. */
 export const JOB_PREFIX = "sciengjs-job-";
 const REAP_POLL_MS = 200;
@@ -55,7 +55,9 @@ export async function reapJob(jobDir: string, waitMs: number): Promise<void> {
   for (;;) {
     const held = processesHoldingFolder(jobDir);
     if (held.length === 0) break;
-    for (const entry of held) killProcessTree(entry.pid);
+    // The browser process (the one with no --type flag) goes first, so that its tree goes with it.
+    const order = [...held].sort((a, b) => Number(/--type=/.test(a.commandLine)) - Number(/--type=/.test(b.commandLine)));
+    killProcessTrees(order.map((entry) => entry.pid));
     if (Date.now() >= deadline) {
       throw new Error(`${held.length} browser processes of the job folder ${jobDir} did not stop`);
     }
