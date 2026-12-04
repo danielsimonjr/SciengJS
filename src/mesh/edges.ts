@@ -5,7 +5,9 @@
  *
  * Each feature edge is cut into pieces, at most EDGE_PIECES. A piece is hidden when a triangle that does not hold the edge
  * covers the midpoint of the piece and is nearer to the viewer. A piece that lies on a piece already drawn is not
- * drawn again: a visible piece wins over a hidden piece, as on a drawing a visible line covers a hidden line.
+ * drawn again: a visible piece wins over a hidden piece, as on a drawing a visible line covers a hidden line. The
+ * test for a piece already drawn is geometric, so two collinear edges with different end points still cover each
+ * other. A grid of the drawn pieces keeps the test linear in the number of pieces.
  */
 
 /** A triangle mesh: x, y and z of each vertex, and three vertex indices for each triangle. */
@@ -152,7 +154,7 @@ function triangleGrid(triangles: ViewTriangle[]) {
 }
 
 /** True when point q lies on segment s, within EPSILON. */
-function onSegment(q: number[], s: number[][]): boolean {
+export function onSegment(q: number[], s: number[][]): boolean {
   const [x1, y1] = s[0] as [number, number];
   const [x2, y2] = s[1] as [number, number];
   const dx = x2 - x1, dy = y2 - y1;
@@ -160,7 +162,7 @@ function onSegment(q: number[], s: number[][]): boolean {
   if (len2 === 0) return Math.hypot(q[0]! - x1, q[1]! - y1) < EPSILON;
   const k = ((q[0]! - x1) * dx + (q[1]! - y1) * dy) / len2;
   if (k < -EPSILON || k > 1 + EPSILON) return false;
-  return Math.hypot(q[0]! - (x1 + k * dx), q[1]! - (y1 + k * dy)) < EPSILON * 1000;
+  return Math.hypot(q[0]! - (x1 + k * dx), q[1]! - (y1 + k * dy)) < COVER_DISTANCE;
 }
 
 /** Joins the pieces of one edge that follow one another into one segment. */
@@ -174,8 +176,18 @@ function joinPieces(pieces: number[][][]): number[][][] {
   return out;
 }
 
-/** The visible and the hidden feature edges of a mesh in one view. An edge seen end on is a point and is dropped. */
-export function viewEdges(mesh: EdgeMesh, view: View): ViewEdges {
+/** One piece of a feature edge in view coordinates, with the number of its edge and its visibility. */
+export interface EdgePiece {
+  edge: number;
+  seg: number[][];
+  hidden: boolean;
+}
+
+/**
+ * The pieces of the feature edges of a mesh in one view. An edge seen end on is a point and gives no piece. Each piece
+ * is marked hidden when a nearer triangle covers its midpoint.
+ */
+export function edgePieces(mesh: EdgeMesh, view: View): EdgePiece[] {
   const p = mesh.positions;
   const at = (v: number) => view(p[3 * v]!, p[3 * v + 1]!, p[3 * v + 2]!);
   const triangles: ViewTriangle[] = [];
@@ -190,7 +202,7 @@ export function viewEdges(mesh: EdgeMesh, view: View): ViewEdges {
   }
   const grid = triangleGrid(triangles);
   const diagonal = Math.hypot(grid.maxU - grid.minU, grid.maxV - grid.minV);
-  const pieces: { edge: number; seg: number[][]; hidden: boolean }[] = [];
+  const pieces: EdgePiece[] = [];
   featureEdges(mesh, FEATURE_ANGLE, view).forEach((edge, n) => {
     const a = at(edge.a);
     const b = at(edge.b);
@@ -211,18 +223,86 @@ export function viewEdges(mesh: EdgeMesh, view: View): ViewEdges {
       pieces.push({ edge: n, seg: [[start[0], start[1]], [end[0], end[1]]], hidden });
     }
   });
-  // Visible pieces first, so a hidden piece under a visible piece is dropped.
-  const kept: typeof pieces = [];
-  for (const piece of [...pieces.filter((x) => !x.hidden), ...pieces.filter((x) => x.hidden)]) {
-    const mid = [(piece.seg[0]![0]! + piece.seg[1]![0]!) / 2, (piece.seg[0]![1]! + piece.seg[1]![1]!) / 2];
-    if (kept.some((k) => onSegment(mid, k.seg))) continue;
-    kept.push(piece);
+  return pieces;
+}
+
+/** The distance in view units within which the midpoint of a piece lies on a piece already drawn. */
+const COVER_DISTANCE = EPSILON * 1000;
+
+/** The most cells that the grid of drawn pieces has on one side. */
+const GRID_SIDE = 4096;
+
+/** The count of the tests of one pass: each test compares the midpoint of a piece with one piece already drawn. */
+export interface CoverStats {
+  tests: number;
+}
+
+/**
+ * The pieces that stay on the drawing, in drawing order. A visible piece comes first, so a hidden piece under a visible
+ * piece is dropped. A piece is dropped when its midpoint lies on a piece already kept (see onSegment). A uniform grid
+ * holds the kept pieces: each piece is entered in every cell that its box, widened by the test distance, meets. The
+ * midpoint of a new piece meets only the pieces of its own cell, so the pass is linear in the number of pieces for a
+ * drawing with a bounded density. The result is the result of a test of the midpoint against every kept piece. The
+ * counter in stats gets the number of tests.
+ */
+export function keepUncoveredPieces(pieces: EdgePiece[], stats?: CoverStats): EdgePiece[] {
+  const ordered = [...pieces.filter((x) => !x.hidden), ...pieces.filter((x) => x.hidden)];
+  if (ordered.length === 0) return [];
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, total = 0, longest = 0;
+  for (const { seg } of ordered) {
+    const length = Math.hypot(seg[1]![0]! - seg[0]![0]!, seg[1]![1]! - seg[0]![1]!);
+    total += length;
+    longest = Math.max(longest, length);
+    for (const [x, y] of seg) {
+      minX = Math.min(minX, x!);
+      maxX = Math.max(maxX, x!);
+      minY = Math.min(minY, y!);
+      maxY = Math.max(maxY, y!);
+    }
   }
+  // The widening of a box: the test distance, and the slack of the parameter along the piece.
+  const widening = (length: number): number => 2 * COVER_DISTANCE + 2 * EPSILON * length;
+  const side = Math.max(total / ordered.length, 4 * widening(0), (Math.max(maxX - minX, maxY - minY) + 2 * widening(longest)) / GRID_SIDE);
+  const originX = minX - widening(longest);
+  const originY = minY - widening(longest);
+  const cellOf = (value: number, origin: number): number => Math.floor((value - origin) / side);
+  const stride = GRID_SIDE + 8;
+  const cells = new Map<number, EdgePiece[]>();
+  const kept: EdgePiece[] = [];
+  for (const piece of ordered) {
+    const [[x1, y1], [x2, y2]] = piece.seg as [[number, number], [number, number]];
+    const mid = [(x1 + x2) / 2, (y1 + y2) / 2];
+    const near = cells.get(cellOf(mid[0]!, originX) * stride + cellOf(mid[1]!, originY));
+    if (near?.some((k) => {
+      if (stats !== undefined) stats.tests++;
+      return onSegment(mid, k.seg);
+    })) {
+      continue;
+    }
+    kept.push(piece);
+    const pad = widening(Math.hypot(x2 - x1, y2 - y1));
+    for (let i = cellOf(Math.min(x1, x2) - pad, originX); i <= cellOf(Math.max(x1, x2) + pad, originX); i++) {
+      for (let j = cellOf(Math.min(y1, y2) - pad, originY); j <= cellOf(Math.max(y1, y2) + pad, originY); j++) {
+        const key = i * stride + j;
+        const list = cells.get(key);
+        if (list === undefined) cells.set(key, [piece]);
+        else list.push(piece);
+      }
+    }
+  }
+  return kept;
+}
+
+/** The visible and the hidden feature edges of a mesh in one view. An edge seen end on is a point and is dropped. */
+export function viewEdges(mesh: EdgeMesh, view: View): ViewEdges {
+  const kept = keepUncoveredPieces(edgePieces(mesh, view));
   const collect = (hidden: boolean) => {
     const byEdge = new Map<number, number[][][]>();
     for (const piece of kept) {
       if (piece.hidden !== hidden) continue;
-      byEdge.set(piece.edge, [...(byEdge.get(piece.edge) ?? []), piece.seg]);
+      const list = byEdge.get(piece.edge);
+      if (list === undefined) byEdge.set(piece.edge, [piece.seg]);
+      else list.push(piece.seg);
     }
     return [...byEdge.values()].flatMap((list) => joinPieces(list));
   };
