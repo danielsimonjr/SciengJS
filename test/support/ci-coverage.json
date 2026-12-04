@@ -3,18 +3,49 @@
   "ignoredWorkflows": "^trial-",
   "bunTestFiles": "\\.(test|spec)\\.[cm]?[jt]sx?$",
   "nodeTestFiles": "\\.node\\.mjs$",
-  "gateScriptFolders": ["test/node/", "test/smoke/"],
+  "gateScriptFolders": [
+    "test/node/",
+    "test/smoke/"
+  ],
   "bunTestLine": "run:\\s*(\\S.*\\s)?bun test\\s*$",
   "nodeScript": "test:node",
   "helpers": [
-    { "path": "test/node/browser-probe.mjs", "reason": "browser-probe.node.mjs imports it" }
+    {
+      "path": "test/node/browser-probe.mjs",
+      "reason": "browser-probe.node.mjs imports it"
+    }
   ],
   "gates": [
-    { "env": "SCIENG_TEX_BUNDLE_DIR", "reads": "SCIENG_TEX_BUNDLE_DIR" },
-    { "env": "SCIENG_TEX_BUILD_DIR", "reads": "SCIENG_TEX_BUILD_DIR|texBuildOrSkip|BUILD_DIR_VAR" },
-    { "env": "SCIENG_BROWSER", "reads": "SCIENG_BROWSER", "workflow": "ci.yml", "job": "test" }
+    {
+      "env": "SCIENG_TEX_BUNDLE_DIR",
+      "reads": "SCIENG_TEX_BUNDLE_DIR"
+    },
+    {
+      "env": "SCIENG_TEX_BUILD_DIR",
+      "reads": "SCIENG_TEX_BUILD_DIR|texBuildOrSkip|BUILD_DIR_VAR"
+    },
+    {
+      "env": "SCIENG_BROWSER",
+      "reads": "SCIENG_BROWSER",
+      "workflow": "ci.yml",
+      "job": "test"
+    }
   ],
   "gateExceptions": [
-    { "path": "test/integration/gallery.test.ts", "env": "SCIENG_TEX_BUNDLE_DIR", "reason": "the test sets the variable for a child process that it starts, and needs no bundle" }
+    {
+      "path": "test/integration/gallery.test.ts",
+      "env": "SCIENG_TEX_BUNDLE_DIR",
+      "reason": "the test sets the variable for a child process that it starts, and needs no bundle"
+    },
+    {
+      "path": "test/scripts/ci-coverage.test.mjs",
+      "env": "SCIENG_TEX_BUNDLE_DIR",
+      "reason": "the test holds the name as fixture text and reads no variable"
+    },
+    {
+      "path": "test/scripts/ci-coverage.test.mjs",
+      "env": "SCIENG_TEX_BUILD_DIR",
+      "reason": "the test holds the name as fixture text and reads no variable"
+    }
   ]
 }

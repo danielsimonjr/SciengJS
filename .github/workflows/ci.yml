@@ -116,8 +116,11 @@ jobs:
       - name: Pack, install in a fresh folder and import under Node 22
         run: node test/smoke/smoke.mjs
 
-      - name: Worker path of the built package under Node 22 (heap and time limits, render from node -e)
-        run: node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs
+      # The script test:node in package.json lists each Node test of the built package: the worker path (heap and time
+      # limits, render from node -e), the math stage and the mesh stage. The TeX time limit test is in the list too.
+      # It skips here without a TeX build and runs in tex.yml.
+      - name: Node tests of the built package under Node 22
+        run: bun run test:node
 
   # The browser gates: the process tree of each render, the sandbox flag, the large screenshot, and on Linux
   # a render in a network namespace with only loopback plus a negative control. Each system runs Bun and Node 22.
@@ -203,7 +206,7 @@ jobs:
           node-version: 24
 
       - name: Install repo-tools (pinned)
-        run: npm install --global --ignore-scripts --no-audit --no-fund @danielsimonjr/repo-tools@2.8.0
+        run: npm install --global --ignore-scripts --no-audit --no-fund @danielsimonjr/repo-tools@2.11.0
 
       - name: Architecture documents match the source graph
         run: repo-tools check . --docs=docs/architecture

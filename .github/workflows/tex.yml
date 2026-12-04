@@ -124,6 +124,21 @@ jobs:
       - name: Engine render test (T6 hash and the bounds fix)
         run: SCIENG_TEX_BUILD_DIR=.tex-build bun test test/integration/tex-render.test.ts
 
+      # The limit tests and the render of a tikz source run on the engine of this job. A test that skips without
+      # SCIENG_TEX_BUILD_DIR or SCIENG_TEX_BUNDLE_DIR runs here, on a line that sets the variable (test/support/ci-coverage.json).
+      - name: Engine limit tests (shell escape, tree refusals, output bound, time limit)
+        run: SCIENG_TEX_BUILD_DIR=.tex-build bun test test/unit/tex-limits.test.ts
+
+      - name: Worker time limit of the built package under Node
+        if: matrix.runtime == 'node'
+        run: SCIENG_TEX_BUILD_DIR=.tex-build node --test test/node/tex-timeout.node.mjs
+
+      - name: Tikz render through the bundles
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tikz-render.test.ts
+
+      - name: Smoke test of the packed package with the bundles
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles node test/smoke/smoke.mjs
+
       # Renders every TikZ and pgf library of src/tex/libraries.json from the packed bundles, the three xcolor
       # name tables, the hoisting of preamble lines, the error line numbers and the rejections. This step runs
       # before the corpus gate: the corpus gate fails while a sample is not approved, and a failed step stops the job.
