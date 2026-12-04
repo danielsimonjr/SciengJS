@@ -1,0 +1,20 @@
+{
+ "mutants": [
+  { "id": "frame-1", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "const CURVED_ANGLE = Math.PI / 6;", "replacement": "const CURVED_ANGLE = Math.PI / 60;", "equivalent": null },
+  { "id": "frame-2", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "if (cos < flat && cos > smooth)", "replacement": "if (cos < flat)", "equivalent": null },
+  { "id": "frame-3", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "Math.abs(dot(c.axis, n)) >= near", "replacement": "dot(c.axis, n) >= near", "equivalent": null },
+  { "id": "frame-4", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "clusters.sort((a, b) => b.area - a.area);", "replacement": "clusters.sort((a, b) => a.area - b.area);", "equivalent": null },
+  { "id": "frame-5", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "if (!found) return toWorldOrder(tiltedWorld(first));", "replacement": "if (!found) return WORLD;", "equivalent": null },
+  { "id": "frame-6", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "const f = dot(k, v) / (1 + c);", "replacement": "const f = dot(k, v) / (1 - c);", "equivalent": null },
+  { "id": "frame-7", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "if (axes.every((a) =>", "replacement": "if (!axes.every((a) =>", "equivalent": null },
+  { "id": "frame-8", "file": "src/mesh/part-frame.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "if (dot(cross(out[0]!, out[1]!), out[2]!) < 0)", "replacement": "if (dot(cross(out[0]!, out[1]!), out[2]!) > 0)", "equivalent": null },
+  { "id": "frame-9", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "extent < minWall * (1 - 1e-6)", "replacement": "extent <= minWall", "equivalent": null },
+  { "id": "frame-10", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm.test.ts", "original": "size.some((extent, j) => j !== index && extent", "replacement": "size.some((extent, j) => extent", "equivalent": null },
+  { "id": "frame-11", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "(opening && held.filter((v) => v.convex).length === 1)", "replacement": "false", "equivalent": null },
+  { "id": "frame-12", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "build.keep(turned.translate(min.map((lo) => -lo)))", "replacement": "turned", "equivalent": null },
+  { "id": "frame-13", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "thin.push({ axis, at: origin + at, area: areaOf(walls) })", "replacement": "thin.push({ axis, at, area: areaOf(walls) })", "equivalent": null },
+  { "id": "frame-14", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "nz / length < limit - normalTolerance(", "replacement": "nz / length < limit + normalTolerance(", "equivalent": null },
+  { "id": "frame-15", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "const FLOAT32_ROUNDING = 2 ** -24;", "replacement": "const FLOAT32_ROUNDING = 2 ** -12;", "equivalent": null },
+  { "id": "frame-16", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "(8 * FLOAT32_ROUNDING * largest", "replacement": "(0 * FLOAT32_ROUNDING * largest", "equivalent": null }
+ ]
+}
