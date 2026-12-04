@@ -1223,7 +1223,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 86
+      "loc": 100
     },
     {
       "file": "test/smoke/smoke.mjs",
