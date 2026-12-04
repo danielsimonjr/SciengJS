@@ -1,11 +1,11 @@
 {
-  "totalFiles": 348,
+  "totalFiles": 349,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 119,
     "test-only": 0,
     "orphan": 7,
-    "test": 183,
+    "test": 184,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 39,
     "src": 126,
-    "tests": 183
+    "tests": 184
   },
   "byPackage": {
-    "(root)": 229,
+    "(root)": 230,
     "@danielsimonjr/sciengjs": 119
   },
   "files": [
@@ -656,7 +656,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 399
+      "loc": 416
     },
     {
       "file": "src/sysml/backend-pdf.ts",
@@ -1286,7 +1286,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 131
+      "loc": 141
     },
     {
       "file": "test/support/sysml-corpus.ts",
@@ -1945,6 +1945,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 61
+    },
+    {
+      "file": "test/unit/svg-animation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 256
     },
     {
       "file": "test/unit/svg-compare.test.ts",

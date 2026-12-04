@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 348
+  totalFiles: 349
   totalModules: 3
-  totalExports: 844
+  totalExports: 846
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -2891,6 +2891,8 @@ modules:
         - xmlSafe
         - holdsForbiddenChar
         - escapeXml
+        - ANIMATED_ATTRIBUTES
+        - SVG_ATTRIBUTES
         - SanitizeResult
         - cssSafe
         - sanitizeSvg
@@ -6976,6 +6978,22 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
+    test/unit/svg-animation.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - ANIMATED_ATTRIBUTES
+            - sanitizeSvg
+            - SVG_ATTRIBUTES
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
+          typeOnly: false
+      exports: []
     test/unit/svg-compare.test.ts:
       externalDependencies:
         - bun:test
@@ -7577,11 +7595,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 348
-  totalSourceFiles: 348
+  totalTypeScriptFiles: 349
+  totalSourceFiles: 349
   totalModules: 3
-  totalLinesOfCode: 44166
-  totalExports: 844
+  totalLinesOfCode: 44449
+  totalExports: 846
   entryRoots: 118
   reachableFiles: 119
   dormantFiles: 7
@@ -7602,7 +7620,7 @@ statistics:
   totalFunctions: 346
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 93
+  totalConstants: 95
   totalReExports: 193
 reachability:
   roots:

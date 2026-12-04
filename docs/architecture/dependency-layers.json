@@ -4452,6 +4452,8 @@
           "xmlSafe",
           "holdsForbiddenChar",
           "escapeXml",
+          "ANIMATED_ATTRIBUTES",
+          "SVG_ATTRIBUTES",
           "cssSafe",
           "sanitizeSvg"
         ],
@@ -4466,7 +4468,9 @@
           "sanitizeSvg"
         ],
         "constants": [
-          "FORBIDDEN_CHAR_WARNING"
+          "FORBIDDEN_CHAR_WARNING",
+          "ANIMATED_ATTRIBUTES",
+          "SVG_ATTRIBUTES"
         ]
       }
     },
