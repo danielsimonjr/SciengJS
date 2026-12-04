@@ -929,7 +929,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 94
+      "loc": 97
     },
     {
       "file": "test/integration/browser-navigation.test.ts",
