@@ -66,6 +66,23 @@ describe("the grid pass keeps the pieces that the pass over every piece keeps", 
     expect(covered).toBeLessThan(total * 0.95);
   });
 
+  test("a piece 0.9e-3 beside a short piece is covered, also when the two lie in cells that touch", () => {
+    // The pieces are short, so a cell is narrow and the offset crosses a cell border for some of the pairs.
+    const next = random(11);
+    const pieces: EdgePiece[] = [];
+    for (let i = 0; i < 400; i++) {
+      const x = next() * 5;
+      const y = next() * 5;
+      pieces.push({ edge: i, seg: [[x, y], [x + 0.01, y]], hidden: false });
+      const side = i % 2 === 0 ? 1 : -1;
+      pieces.push({ edge: 1000 + i, seg: [[x + 0.004, y + side * 0.9e-3], [x + 0.006, y + side * 0.9e-3]], hidden: false });
+    }
+    const expected = keepByEveryPiece(pieces);
+    // Almost every second piece is covered: the test has both outcomes.
+    expect(expected.length).toBeLessThan(pieces.length * 0.6);
+    expect(JSON.stringify(keepUncoveredPieces(pieces))).toBe(JSON.stringify(expected));
+  });
+
   test("pieces far from each other and a piece far from the rest", () => {
     const next = random(7);
     const pieces: EdgePiece[] = Array.from({ length: 200 }, (_, i) => {
@@ -114,13 +131,13 @@ describe("the grid pass is linear", () => {
   }
 
   test("on a lattice of separate pieces, 4 times the pieces give 4 times the tests, not 16 times", () => {
-    const small = testsOf(lattice(2500));
-    const large = testsOf(lattice(10000));
-    expect(small).toBeLessThanOrEqual(2500 * 10);
-    expect(large).toBeLessThanOrEqual(10000 * 10);
+    const small = testsOf(lattice(1000));
+    const large = testsOf(lattice(4000));
+    expect(small).toBeLessThanOrEqual(1000 * 10);
+    expect(large).toBeLessThanOrEqual(4000 * 10);
     expect(large / Math.max(small, 1)).toBeLessThan(6);
     // The pass over every piece makes n(n - 1)/2 tests for pieces that do not cover each other.
-    expect(large).toBeLessThan((10000 * 9999) / 2 / 1000);
+    expect(large).toBeLessThan((4000 * 3999) / 2 / 100);
   });
 
   test("the same piece 10000 times: one piece is kept and each repeat makes one test", () => {

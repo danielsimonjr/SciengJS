@@ -121,6 +121,14 @@ describe("the name of a face group", () => {
     expect(named.faces.map(({ first, last, color }) => ({ first, last, color }))).toEqual(plain.faces.map(({ first, last, color }) => ({ first, last, color })));
   });
 
+  test("the size bound counts a name once for each material, not once for each face", async () => {
+    const mesh = await built(doc({ type: "cube", size: 1, name: '"'.repeat(256), color: RED }));
+    expect(mesh.faces).toHaveLength(1);
+    const twice = { ...mesh, faces: [...mesh.faces, ...mesh.faces] };
+    // The second face adds the bytes of one colour entry, and no bytes of the name: 256 characters of 6 bytes each.
+    expect(threemfByteLength([twice]) - threemfByteLength([mesh])).toBeLessThan(256 * 6);
+  });
+
   test("the size bound of the 3mf output holds with the longest escapes in the names", async () => {
     const name = '"'.repeat(256);
     const mesh = await built(doc({ type: "union", children: [{ type: "cube", size: 1, name, color: RED }, { type: "translate", offset: [3, 0, 0], child: { type: "cube", size: 1, name: "<".repeat(256), color: BLUE } }] }));

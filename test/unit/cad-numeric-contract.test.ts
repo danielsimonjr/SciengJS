@@ -393,6 +393,15 @@ describe("the numeric contract through render", () => {
   });
 });
 
+describe("the limit itself", () => {
+  test("a top or a bottom radius of exactly MAX_LENGTH passes the check of the document", () => {
+    for (const [radius1, radius2] of [[MAX_LENGTH, 0], [0, MAX_LENGTH]]) {
+      const model = { type: "cylinder", height: MIN_LENGTH, center: true, radius1, radius2 };
+      expect(() => checkCadDocument({ version: 1, model }, LIMITS)).not.toThrow();
+    }
+  });
+});
+
 describe("a cone with its apex at the bottom", () => {
   const cone = (radius1: number, radius2: number, center: boolean): CadDocument =>
     checkCadDocument({ version: 1, model: { type: "cylinder", height: 3, radius1, radius2, segments: 64, center } }, LIMITS).document;

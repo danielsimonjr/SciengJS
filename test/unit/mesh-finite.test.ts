@@ -225,6 +225,16 @@ describe("md", () => {
     });
   }
 
+  test("the md render rejects measures that are not finite, before it writes the report", async () => {
+    const request = { type: "cad", format: "md", source: JSON.stringify({ version: 1, model: { type: "cube", size: 5 } }), options: {}, settings: testSettings() } as unknown as WorkerJob["request"];
+    const bad = { ...measures(), volume: NaN };
+    const e = await rejectionOf(renderDfm(request, { measure: async () => bad }));
+    expect(e.code).toBe("E_INPUT");
+    expect(e.message).toMatch(/^the md output cannot hold the volume and the area\[0\] = NaN/);
+    const ok = await renderDfm(request, { measure: async () => measures() });
+    expect(new TextDecoder().decode(ok.bytes)).toContain("Minimum wall");
+  });
+
   test("the md render of a real model runs the guard and renders", async () => {
     const source = JSON.stringify({ version: 1, model: { type: "cube", size: 5 } });
     const out = await renderDfm({ type: "cad", format: "md", source, options: {}, settings: testSettings() } as unknown as WorkerJob["request"]);

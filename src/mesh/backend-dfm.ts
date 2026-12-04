@@ -41,9 +41,10 @@ export function assertMeasuresFinite(measures: CadMeasures): void {
  * The report gives the measures of the model, the overhang check, the wall check and the gap check. A failed check does not
  * reject the render.
  */
-export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
+export async function render(request: WorkerJob["request"], deps: { measure?: typeof measureCad } = {}): Promise<BackendOutput> {
   const options = readDfmOptions(request.options);
-  const measures = await measureCad(readCadRequest(request), request.settings.maxCadFacets, options.minWall, options.minGap);
+  const measure = deps.measure ?? measureCad;
+  const measures = await measure(readCadRequest(request), request.settings.maxCadFacets, options.minWall, options.minGap);
   assertMeasuresFinite(measures);
   return { bytes: writeDfmReport(measures, options) };
 }
