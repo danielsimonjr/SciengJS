@@ -103,7 +103,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/backend-stl.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
 | `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 884 |
 | `src/mesh/cad-builder.ts` | @danielsimonjr/sciengjs | src | build-entry | 126 |
-| `src/mesh/cad-document.ts` | @danielsimonjr/sciengjs | src | build-entry | 544 |
+| `src/mesh/cad-document.ts` | @danielsimonjr/sciengjs | src | build-entry | 595 |
 | `src/mesh/dfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
 | `src/mesh/drawing.ts` | @danielsimonjr/sciengjs | src | build-entry | 340 |
 | `src/mesh/dxf.ts` | @danielsimonjr/sciengjs | src | build-entry | 39 |
