@@ -216,10 +216,10 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 107 |
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 745 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 111 |
-| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 115 |
+| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 117 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 100 |
-| `test/smoke/smoke.mjs` | (root) | tests | test | 242 |
+| `test/smoke/smoke.mjs` | (root) | tests | test | 244 |
 | `test/support/assets-fixture.ts` | (root) | tests | test | 131 |
 | `test/support/bun-scan.ts` | (root) | tests | test | 62 |
 | `test/support/ci-coverage.mjs` | (root) | tests | test | 75 |
