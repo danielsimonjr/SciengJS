@@ -2,11 +2,24 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 355
+  totalFiles: 362
   totalModules: 3
-  totalExports: 862
+  totalExports: 880
 modules:
   tools:
+    scripts/check-temp-leaks.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - loadPrefixes
+        - listEntries
+        - newEntries
     scripts/mermaid-licenses.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -24,6 +37,29 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    scripts/release-guard.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - loadRequirements
+        - entryFilesOf
+        - checkPackList
+        - checkBuild
+        - checkChangelog
+        - checkVersionNotPublished
+        - defaultFetchAsset
+        - checkBundles
+        - readTarEntries
+        - checkTarball
+        - runGuard
+        - readBundleUrl
     tools/tex/add-bundle-package.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -853,6 +889,7 @@ modules:
         - SciengConfig
         - ConfigDeps
         - DEFAULT_ASSETS_URL
+        - defaultTexBundleUrl
         - loadConfig
     src/core.ts:
       externalDependencies: []
@@ -4075,10 +4112,6 @@ modules:
         - bun:test
       nodeDependencies:
         - node:fs
-        - node:module
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
@@ -4100,20 +4133,24 @@ modules:
           imports:
             - pinnedMermaid
           typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
+          typeOnly: false
       exports: []
     test/integration/mermaid-browser.test.ts:
       externalDependencies:
         - bun:test
       nodeDependencies:
         - node:fs
-        - node:module
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
             - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
           typeOnly: false
       exports: []
     test/integration/mesh-viewer.test.ts:
@@ -4192,10 +4229,6 @@ modules:
         - bun:test
       nodeDependencies:
         - node:fs
-        - node:module
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
@@ -4205,6 +4238,10 @@ modules:
           imports:
             - RenderRequest
           typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
+          typeOnly: false
       exports: []
     test/integration/plot-pdf.test.ts:
       externalDependencies:
@@ -4239,15 +4276,15 @@ modules:
       nodeDependencies:
         - node:fs
         - node:http
-        - node:module
         - node:net
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
             - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
           typeOnly: false
         - file: test/support/pdf-inspect.ts
           imports:
@@ -4576,6 +4613,77 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/scripts/release-guard.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:http
+        - node:os
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies:
+        - file: scripts/release-guard.mjs
+          imports:
+            - checkBuild
+            - checkBundles
+            - checkChangelog
+            - checkPackList
+            - checkTarball
+            - checkVersionNotPublished
+            - defaultFetchAsset
+            - entryFilesOf
+            - loadRequirements
+            - readBundleUrl
+            - readTarEntries
+            - runGuard
+          typeOnly: false
+      exports: []
+    test/scripts/release-procedure.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    test/scripts/release-requirements.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: scripts/release-guard.mjs
+          imports:
+            - entryFilesOf
+            - loadRequirements
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
+    test/scripts/temp-leaks.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/check-temp-leaks.mjs
+          imports:
+            - listEntries
+            - loadPrefixes
+            - newEntries
+          typeOnly: false
+      exports: []
     test/smoke/smoke.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -4608,6 +4716,8 @@ modules:
         - wasmWithCustomSection
         - makeScratch
         - removeScratch
+        - MermaidAssets
+        - mermaidAssets
         - makeAssetsFolder
         - makeThreeAssetsFolder
         - wasmImportingMissingFunction
@@ -4707,6 +4817,17 @@ modules:
       exports:
         - Restore
         - blockNetwork
+    test/support/network-spy.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:dns
+        - node:fs
+        - node:module
+        - node:net
+        - node:path
+      internalDependencies: []
+      exports: []
     test/support/page-checker.ts:
       externalDependencies: []
       nodeDependencies:
@@ -7749,11 +7870,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 355
-  totalSourceFiles: 355
+  totalTypeScriptFiles: 362
+  totalSourceFiles: 362
   totalModules: 3
-  totalLinesOfCode: 44948
-  totalExports: 862
+  totalLinesOfCode: 46895
+  totalExports: 880
   entryRoots: 120
   reachableFiles: 120
   dormantFiles: 8
@@ -7770,8 +7891,8 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 8
-  totalInterfaces: 170
-  totalFunctions: 353
+  totalInterfaces: 171
+  totalFunctions: 370
   totalTypeGuards: 7
   totalEnums: 0
   totalConstants: 99

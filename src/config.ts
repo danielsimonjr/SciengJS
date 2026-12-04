@@ -94,10 +94,18 @@ function nonEmpty(value: string | undefined): string | undefined {
   return value === undefined || value === "" ? undefined : value;
 }
 
+/**
+ * The release URL that holds the TeX bundles of one engine version. The engine uses it as the default of `texBundleUrl`,
+ * and the release guard reads it from the built file, so the URL is written once.
+ */
+export function defaultTexBundleUrl(engineVersion: string): string {
+  return `${RELEASE_URL_BASE}/v${engineVersion}/`;
+}
+
 /** The defaults that need no platform folder. This file is the only place that holds the defaults. */
 function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" | "cacheDir" | "rasterFont">> {
   return {
-    texBundleUrl: `${RELEASE_URL_BASE}/v${engineVersion}/`,
+    texBundleUrl: defaultTexBundleUrl(engineVersion),
     timeoutMs: 60000,
     maxSourceBytes: 10485760,
     maxMemoryMb: 2048,

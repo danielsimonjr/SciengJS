@@ -43,13 +43,17 @@ test("the pinned SHA-256 equals the hash of the Mermaid build that the build cop
 }, 30000);
 
 test("a pinned Mermaid file with other bytes rejects with E_INTEGRITY before the browser starts", async () => {
-  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { mkdtempSync, rmSync, writeFileSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { pathToFileURL } = await import("node:url");
   const { pinnedMermaid } = await import("../../src/mermaid/browser.ts");
   const folder = mkdtempSync(join(tmpdir(), "sciengjs-pinned-"));
-  writeFileSync(join(folder, MERMAID_FILE), "window.mermaid = {};");
-  expect(() => pinnedMermaid(pathToFileURL(folder).href + "/")).toThrow(expect.objectContaining({ code: "E_INTEGRITY" }));
+  try {
+    writeFileSync(join(folder, MERMAID_FILE), "window.mermaid = {};");
+    expect(() => pinnedMermaid(pathToFileURL(folder).href + "/")).toThrow(expect.objectContaining({ code: "E_INTEGRITY" }));
+  } finally {
+    rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
+  }
 });
 
 test("the notices name every runtime dependency of the pinned Mermaid build, and the licence texts ship", () => {

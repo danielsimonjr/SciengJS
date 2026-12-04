@@ -1,6 +1,6 @@
 // The core TeX bundle loads once in the parent process. Each fresh render worker gets a copy of its files.
-import { describe, expect, test } from "bun:test";
-import { mkdtempSync } from "node:fs";
+import { afterAll, describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { renderWithRegistry } from "../../src/core.ts";
@@ -11,6 +11,17 @@ import { scanWork } from "../../src/tex/scan-work.ts";
 import { loadCore } from "../../src/tex/stage.ts";
 import { ISOLATED_CONFIG_DEPS, TEST_REGISTRY } from "../support/test-registry.ts";
 import { testSettings } from "../support/settings.ts";
+
+const scratch: string[] = [];
+/** An empty cache folder. The suite removes each one in afterAll. */
+function emptyFolder(prefix: string): string {
+  const folder = mkdtempSync(path.join(tmpdir(), prefix));
+  scratch.push(folder);
+  return folder;
+}
+afterAll(() => {
+  for (const folder of scratch) rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
+});
 
 const STUB = TEST_REGISTRY["dot:svg"]!.moduleUrl;
 const decode = (b: Uint8Array): unknown => JSON.parse(new TextDecoder().decode(b));
@@ -54,7 +65,7 @@ describe("the time and the error of a preload", () => {
     const registry: Registry = {
       "tikz:svg": { ...DEFAULT_REGISTRY["tikz:svg"]!, preload: async () => { throw new RenderError("E_INTEGRITY", "marker: the parent load failed"); } },
     };
-    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const empty = emptyFolder("scieng-preload-");
     const err = await renderWithRegistry({ type: "tikz", format: "svg", source: "\\begin{tikzpicture}\\end{tikzpicture}" }, { allowNetwork: "none", cacheDir: empty }, registry, ISOLATED_CONFIG_DEPS).catch((e: unknown) => e);
     expect((err as RenderError).code).toBe("E_INTEGRITY");
     expect((err as RenderError).message).toContain("marker");
@@ -64,7 +75,7 @@ describe("the time and the error of a preload", () => {
 describe("the tikz preload", () => {
   test("the preload does not read the source: a large source of unclosed lines costs it no read", async () => {
     const preload = DEFAULT_REGISTRY["tikz:svg"]!.preload!;
-    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const empty = emptyFolder("scieng-preload-");
     scanWork.characters = 0;
     await preload(testSettings({ allowNetwork: "none", cacheDir: empty }), "\\usepackage{".repeat(200000)).catch(() => undefined);
     // The scan counts each character that it reads. A preload that scans the source would read more than 2 million.
@@ -72,7 +83,7 @@ describe("the tikz preload", () => {
   });
 
   test("with no core bundle, a source with a GPL-only package still reports the package, not the bundle", async () => {
-    const empty = mkdtempSync(path.join(tmpdir(), "scieng-preload-"));
+    const empty = emptyFolder("scieng-preload-");
     // A preload that does not reuse the core files of this process: another test of the same run can have loaded them.
     const registry: Registry = {
       "tikz:svg": {
@@ -109,7 +120,7 @@ describe("loadCore with the files of the parent", () => {
       ["scieng.fmt", new Uint8Array([2, 3])],
       ["a.tex", new Uint8Array([4])],
     ]);
-    const empty = mkdtempSync(path.join(tmpdir(), "scieng-no-cache-"));
+    const empty = emptyFolder("scieng-no-cache-");
     const core = await loadCore(testSettings({ allowNetwork: "none", cacheDir: empty, texCore }));
     expect(core.format.bytes).toEqual(new Uint8Array([2, 3]));
     expect(core.tree.get("a.tex")).toEqual(new Uint8Array([4]));
