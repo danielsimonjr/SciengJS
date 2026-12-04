@@ -1923,7 +1923,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 255
+      "loc": 273
     },
     {
       "file": "test/unit/tex-bundles.test.ts",
@@ -1937,7 +1937,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 109
+      "loc": 116
     },
     {
       "file": "test/unit/tex-detect-scale.test.ts",

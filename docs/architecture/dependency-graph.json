@@ -10041,16 +10041,27 @@
         ],
         "internalDependencies": [
           {
-            "file": "src/index.ts",
+            "file": "src/core.ts",
             "imports": [
-              "render"
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "Registry"
             ],
             "typeOnly": false
           },
           {
             "file": "src/tex/bundles.ts",
             "imports": [
+              "findBundle",
               "loadBundleBytes",
+              "texCoreFiles",
+              "unpackBundle",
               "BundleEntry",
               "BundleSettings"
             ],
@@ -10060,6 +10071,13 @@
             "file": "test/support/rejections.ts",
             "imports": [
               "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
             ],
             "typeOnly": false
           }
@@ -10140,7 +10158,10 @@
           {
             "file": "src/tex/bundles.ts",
             "imports": [
-              "texCoreFiles"
+              "findBundle",
+              "loadBundleBytes",
+              "texCoreFiles",
+              "unpackBundle"
             ],
             "typeOnly": false
           },
@@ -10707,7 +10728,7 @@
     "totalTypeScriptFiles": 336,
     "totalSourceFiles": 336,
     "totalModules": 3,
-    "totalLinesOfCode": 42049,
+    "totalLinesOfCode": 42074,
     "totalExports": 824,
     "entryRoots": 117,
     "reachableFiles": 118,

@@ -6725,19 +6725,31 @@ modules:
         - node:path
         - node:url
       internalDependencies:
-        - file: src/index.ts
+        - file: src/core.ts
           imports:
-            - render
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - Registry
           typeOnly: false
         - file: src/tex/bundles.ts
           imports:
+            - findBundle
             - loadBundleBytes
+            - texCoreFiles
+            - unpackBundle
             - BundleEntry
             - BundleSettings
           typeOnly: false
         - file: test/support/rejections.ts
           imports:
             - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
     test/unit/tex-bundles.test.ts:
@@ -6792,7 +6804,10 @@ modules:
           typeOnly: false
         - file: src/tex/bundles.ts
           imports:
+            - findBundle
+            - loadBundleBytes
             - texCoreFiles
+            - unpackBundle
           typeOnly: false
         - file: src/tex/stage.ts
           imports:
@@ -7145,7 +7160,7 @@ statistics:
   totalTypeScriptFiles: 336
   totalSourceFiles: 336
   totalModules: 3
-  totalLinesOfCode: 42049
+  totalLinesOfCode: 42074
   totalExports: 824
   entryRoots: 117
   reachableFiles: 118

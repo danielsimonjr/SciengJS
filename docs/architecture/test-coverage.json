@@ -220,7 +220,6 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
     "src/core.ts": [
@@ -237,6 +236,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/render.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
@@ -267,7 +267,6 @@
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
-      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/worker-run.test.ts"
@@ -329,7 +328,6 @@
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
     "src/math/backend-pdf.ts": [
@@ -539,6 +537,7 @@
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
+      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
@@ -639,7 +638,6 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
     "src/version.ts": [
@@ -1137,10 +1135,8 @@
     ],
     "test/unit/teardown.test.ts": [],
     "test/unit/tex-bundle-download.test.ts": [
-      "src/index.ts",
-      "src/errors.ts",
-      "src/config.ts",
-      "src/types.ts",
+      "src/core.ts",
+      "src/registry.ts",
       "src/tex/bundles.ts"
     ],
     "test/unit/tex-bundles.test.ts": [

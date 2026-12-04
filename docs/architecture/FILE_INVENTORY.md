@@ -315,9 +315,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/sysml-parse.test.ts` | (root) | tests | test | 288 |
 | `test/unit/sysml-views.test.ts` | (root) | tests | test | 169 |
 | `test/unit/teardown.test.ts` | (root) | tests | test | 33 |
-| `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 255 |
+| `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 273 |
 | `test/unit/tex-bundles.test.ts` | (root) | tests | test | 179 |
-| `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 109 |
+| `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 116 |
 | `test/unit/tex-detect-scale.test.ts` | (root) | tests | test | 117 |
 | `test/unit/tex-detect.test.ts` | (root) | tests | test | 309 |
 | `test/unit/tex-dvi.test.ts` | (root) | tests | test | 229 |
