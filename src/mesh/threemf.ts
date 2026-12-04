@@ -5,7 +5,7 @@
  */
 import { RenderError } from "../errors.ts";
 import { assertFinite } from "./finite.ts";
-import { DEFAULT_COLOUR, triangleGroups } from "./glb.ts";
+import { DEFAULT_COLOUR, materialName, triangleGroups } from "./glb.ts";
 import type { CadMesh } from "./read.ts";
 
 const XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>';
@@ -95,13 +95,11 @@ function modelXml(meshes: CadMesh[]): string {
     const triangles = mesh.indices.length / 3;
     if (triangles === 0) continue;
     const keyOf = new Array<string>(triangles);
-    for (const [key, list] of triangleGroups(mesh)) {
-      for (const t of list) keyOf[t] = key;
-      if (!baseOf.has(key)) {
-        baseOf.set(key, bases.length);
-        const colour = key === "default" ? DEFAULT_COLOUR : key.split(",").map(Number);
-        const name = key === "default" ? "default" : `face ${key}`;
-        bases.push(`<base name="${name}" displaycolor="${displayColor(colour)}"/>`);
+    for (const group of triangleGroups(mesh)) {
+      for (const t of group.triangles) keyOf[t] = group.key;
+      if (!baseOf.has(group.key)) {
+        baseOf.set(group.key, bases.length);
+        bases.push(`<base name="${escapeXml(materialName(group))}" displaycolor="${displayColor(group.colour ?? DEFAULT_COLOUR)}"/>`);
       }
     }
     const p = mesh.positions;
@@ -139,6 +137,15 @@ export function threemfByteLength(meshes: CadMesh[]): number {
   for (const mesh of meshes) {
     total += BOUND.mesh + BOUND.nameUnit * mesh.name.length + BOUND.vertex * (mesh.positions.length / 3) + BOUND.triangle * (mesh.indices.length / 3);
     total += BOUND.colour * (mesh.faces.length + 1);
+    // Each distinct group of colour and name is one material, and the name is written once for each material.
+    const named = new Set<string>();
+    for (const face of mesh.faces) {
+      if (face.name === undefined) continue;
+      const key = JSON.stringify([face.color, face.name]);
+      if (named.has(key)) continue;
+      named.add(key);
+      total += BOUND.nameUnit * face.name.length;
+    }
   }
   return total;
 }

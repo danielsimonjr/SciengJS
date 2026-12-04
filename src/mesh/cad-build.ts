@@ -119,9 +119,12 @@ const NORMAL_OFFSET = 3 + NORMAL_CHANNEL;
 
 const vec3 = (v: number | number[]): number[] => (typeof v === "number" ? [v, v, v] : v);
 
-/** The build state: the module, the default segments, the colour of each original solid and every live object. */
+/** The build state: the module, the default segments, the colour and the name of each original solid and every live object. */
 class Build {
   readonly colors = new Map<number, Rgb | null>();
+  readonly names = new Map<number, string | null>();
+  /** The root node of the model. Its name is the name of the mesh and not the name of a face group. */
+  private root: SolidNode | undefined;
   private readonly live: { delete(): void }[] = [];
 
   constructor(
@@ -151,11 +154,18 @@ class Build {
     this.live.length = 0;
   }
 
-  /** Marks a primitive as an original solid with a colour, so the faces of the result keep the colour. */
-  primitive(solid: Solid, color: Rgb | null): Solid {
+  /** Marks a primitive as an original solid with a colour and a name, so the faces of the result keep both. */
+  primitive(solid: Solid, color: Rgb | null, name: string | null): Solid {
     const original = this.keep(solid.asOriginal());
     this.colors.set(original.originalID(), color);
+    this.names.set(original.originalID(), name);
     return original;
+  }
+
+  /** Builds the model of a document. The name of the root node is not the name of a face group. */
+  model(node: SolidNode): Solid {
+    this.root = node;
+    return this.solid(node, null);
   }
 
   profile(node: ProfileNode): Profile {
@@ -170,12 +180,14 @@ class Build {
     }
   }
 
-  solid(node: SolidNode, inherited: Rgb | null): Solid {
+  /** Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. */
+  solid(node: SolidNode, inherited: Rgb | null, inheritedName: string | null = null): Solid {
     const color = node.color ?? inherited;
+    const name = this.nameOf(node, inheritedName);
     const { Manifold } = this.m;
     switch (node.type) {
       case "cube":
-        return this.primitive(this.keep(Manifold.cube(vec3(node.size), node.center ?? false)), color);
+        return this.primitive(this.keep(Manifold.cube(vec3(node.size), node.center ?? false)), color, name);
       case "cylinder": {
         const low = node.radius ?? node.radius1!;
         const high = node.radius ?? node.radius2!;
@@ -185,41 +197,51 @@ class Build {
           // manifold-3d 3.2.1 rejects a cone with its apex at the bottom. Build the cone with its apex at the top, then turn it over.
           const cone = this.keep(Manifold.cylinder(node.height, high, 0, segments, center));
           const turned = this.keep(cone.mirror([0, 0, 1]));
-          return this.primitive(center ? turned : this.keep(turned.translate([0, 0, node.height])), color);
+          return this.primitive(center ? turned : this.keep(turned.translate([0, 0, node.height])), color, name);
         }
-        return this.primitive(this.keep(Manifold.cylinder(node.height, low, high, segments, center)), color);
+        return this.primitive(this.keep(Manifold.cylinder(node.height, low, high, segments, center)), color, name);
       }
       case "sphere":
-        return this.primitive(this.keep(Manifold.sphere(node.radius, node.segments ?? this.segments)), color);
+        return this.primitive(this.keep(Manifold.sphere(node.radius, node.segments ?? this.segments)), color, name);
       case "polyhedron":
-        return this.primitive(this.polyhedron(node.points, node.faces), color);
+        return this.primitive(this.polyhedron(node.points, node.faces), color, name);
       case "extrude": {
         const profileColor = node.child.color ?? color;
+        const profileName = this.nameOf(node.child, name);
         // manifold-3d 3.2.1 reads a number scaleTop as [n, 0]: always pass both components.
         const scale = typeof node.scale === "number" ? [node.scale, node.scale] : (node.scale ?? [1, 1]);
         const solid = this.profile(node.child).extrude(node.height, node.divisions ?? 0, node.twist ?? 0, scale, node.center ?? false);
-        return this.primitive(this.keep(solid), profileColor);
+        return this.primitive(this.keep(solid), profileColor, profileName);
       }
       case "revolve": {
         const solid = this.profile(node.child).revolve(node.segments ?? this.segments, node.degrees ?? 360);
-        return this.primitive(this.keep(solid), node.child.color ?? color);
+        return this.primitive(this.keep(solid), node.child.color ?? color, this.nameOf(node.child, name));
       }
       case "union":
       case "difference":
       case "intersection": {
-        const parts = node.children.map((child) => this.solid(child, color));
+        const parts = node.children.map((child) => this.solid(child, color, name));
         if (parts.length === 1) return parts[0]!;
         return this.checkFacets(this.keep(Manifold[node.type](parts)));
       }
       case "translate":
-        return this.keep(this.solid(node.child, color).translate(node.offset));
+        return this.keep(this.solid(node.child, color, name).translate(node.offset));
       case "rotate":
-        return this.keep(this.solid(node.child, color).rotate(node.angles));
+        return this.keep(this.solid(node.child, color, name).rotate(node.angles));
       case "scale":
-        return this.keep(this.solid(node.child, color).scale(vec3(node.factor)));
+        return this.keep(this.solid(node.child, color, name).scale(vec3(node.factor)));
       default:
-        return this.keep(this.solid(node.child, color).mirror(node.normal));
+        return this.keep(this.solid(node.child, color, name).mirror(node.normal));
     }
+  }
+
+  /**
+   * The name that a node gives to the primitives under it: its own name, else the name above. An empty name is no
+   * name. The root node gives no name, because its name is the name of the mesh.
+   */
+  private nameOf(node: { name?: string }, inherited: string | null): string | null {
+    if (node === this.root) return inherited;
+    return node.name === undefined || node.name === "" ? inherited : node.name;
   }
 
   /** Builds a polyhedron. The build splits each face into a fan of triangles. */
@@ -256,7 +278,7 @@ export function buildCad(document: CadDocument, maxFacets: number): Promise<CadB
   return withSolid(document, maxFacets, (solid, build) => {
     const shaded = build.keep(solid.calculateNormals(NORMAL_CHANNEL, SHARP_ANGLE));
     const out = shaded.getMesh(NORMAL_CHANNEL);
-    return { mesh: toCadMesh(out, build.colors, document.model.name ?? "model"), volume: solid.volume() };
+    return { mesh: toCadMesh(out, build.colors, build.names, document.model.name ?? "model"), volume: solid.volume() };
   });
 }
 
@@ -795,7 +817,7 @@ function persists(
  * after the reader returns. A failed operation rejects with E_INPUT. A solid over maxFacets rejects with E_LIMIT.
  */
 function withSolid<T>(document: CadDocument, maxFacets: number, read: (solid: Solid, build: Build) => T): Promise<T> {
-  return withSolidOf(document.segments ?? DEFAULT_SEGMENTS, maxFacets, (build) => build.solid(document.model, null), read);
+  return withSolidOf(document.segments ?? DEFAULT_SEGMENTS, maxFacets, (build) => build.model(document.model), read);
 }
 
 /**
@@ -837,7 +859,7 @@ async function withSolidOf<T>(
 }
 
 /** Converts the output mesh to flat arrays. Each run of triangles from one original solid becomes one face. */
-function toCadMesh(out: ManifoldMesh, colors: Map<number, Rgb | null>, name: string): CadMesh {
+function toCadMesh(out: ManifoldMesh, colors: Map<number, Rgb | null>, names: Map<number, string | null>, name: string): CadMesh {
   const stride = out.numProp;
   const count = out.vertProperties.length / stride;
   const positions = new Float32Array(count * 3);
@@ -855,7 +877,8 @@ function toCadMesh(out: ManifoldMesh, colors: Map<number, Rgb | null>, name: str
     const first = runIndex[r]! / 3;
     const last = runIndex[r + 1]! / 3 - 1;
     if (last < first) continue;
-    faces.push({ first, last, color: colors.get(runIds[r]!) ?? null });
+    const faceName = names.get(runIds[r]!) ?? null;
+    faces.push(faceName === null ? { first, last, color: colors.get(runIds[r]!) ?? null } : { first, last, color: colors.get(runIds[r]!) ?? null, name: faceName });
   }
   return { name, positions, normals, indices: Uint32Array.from(out.triVerts), faces };
 }

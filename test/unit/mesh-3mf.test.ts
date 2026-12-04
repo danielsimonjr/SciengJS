@@ -114,15 +114,21 @@ describe("cad to 3mf", () => {
     expect(model).toContain('name="a\uFFFDb&#10;c&#9;d"');
   });
 
+  /** The meshes of a cube whose name is the given name. A STEP file can hold a name longer than the name of a CAD node. */
+  const cubeMeshes = async (name: string) => {
+    const meshes = await import("../../src/mesh/backend-glb.ts").then((m) => m.readMeshes(request({ version: 1, model: { type: "cube", size: 1 } })));
+    return meshes.map((mesh) => ({ ...mesh, name }));
+  };
+
   test("the size bound counts the name, so a long name still gives E_LIMIT", async () => {
-    const doc = { version: 1, model: { type: "cube", size: 1, name: '"'.repeat(20000) } };
-    const err = await rejectionOf(render3mf(request(doc, { ...testSettings(), maxMemoryMb: 0.02 })));
+    const meshes = await cubeMeshes('"'.repeat(20000));
+    const step = { ...request({}), type: "step", source: new Uint8Array([1]), settings: { ...testSettings(), maxMemoryMb: 0.02 } } as unknown as WorkerJob["request"];
+    const err = await rejectionOf(render3mf(step, { readCad: async () => meshes }));
     expect(err).toMatchObject({ code: "E_LIMIT" });
   });
 
   test("the size bound is an upper bound of the written size", async () => {
-    const doc = { version: 1, model: { type: "cube", size: 1, name: '<"&>'.repeat(500) } };
-    const meshes = await import("../../src/mesh/backend-glb.ts").then((m) => m.readMeshes(request(doc)));
+    const meshes = await cubeMeshes('<"&>'.repeat(500));
     expect(write3mf(meshes).byteLength).toBeLessThanOrEqual(threemfByteLength(meshes));
   });
 

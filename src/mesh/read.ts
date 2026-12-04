@@ -12,6 +12,8 @@ export interface CadFace {
   last: number;
   /** The RGB colour in the range 0 to 1, or null when the face has no colour. */
   color: [number, number, number] | null;
+  /** The name of the face group, or absent when the group has no name. The glb and 3mf writers use it as the material name. */
+  name?: string;
 }
 
 /** One mesh of a CAD file, as flat arrays. */

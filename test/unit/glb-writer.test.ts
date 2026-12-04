@@ -226,8 +226,14 @@ describe("the test reader rejects broken files", () => {
     expect(() => readGlb(b)).toThrow(/unit length/);
   });
 
-  test("two materials with the same colour", () => {
-    expect(() => readGlb(patchJson(good(), `[0,0,0.5,1]`, `[1,0,0.0,1]`))).toThrow(/same colour/);
+  test("two materials with the same colour and the same name", () => {
+    const colour = patchJson(good(), `[0,0,0.5,1]`, `[1,0,0.0,1]`);
+    const same = patchJson(patchJson(colour, `"face 1,0,0"`, `"same name!"`), `"face 0,0,0.5"`, `"same name!"  `);
+    expect(() => readGlb(same)).toThrow(/same colour and the same name/);
+  });
+
+  test("two materials with the same colour and different names are two materials", () => {
+    expect(returned(() => readGlb(patchJson(good(), `[0,0,0.5,1]`, `[1,0,0.0,1]`))).materials.length).toBe(3);
   });
 
   test("a default scene that does not exist", () => {

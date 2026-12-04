@@ -202,6 +202,9 @@ const MAX_DIVISIONS = 1024;
  * number holds a position of this size with a step of 0.06 mm, so a larger value gives no precise output.
  */
 export const MAX_LENGTH = 1e6;
+
+/** The most characters of the name of a node. */
+export const MAX_NAME = 256;
 /** The smallest positive length, in millimetres, after all scale factors. A smaller solid has no usable normals. */
 export const MIN_LENGTH = 1e-6;
 /** The range of the length of a mirror normal. The squared length of such a vector is a number that a double holds. */
@@ -314,6 +317,7 @@ export function sphereFacets(segments: number): number {
 
 function checkStyle(node: Json, path: string): void {
   if (node.name !== undefined && typeof node.name !== "string") fail(`${path}.name`, "must be a string");
+  if (typeof node.name === "string" && node.name.length > MAX_NAME) fail(`${path}.name`, `must have ${MAX_NAME} characters or fewer`);
   if (node.color !== undefined) {
     vector(node.color, 3, `${path}.color`, (v, p) => {
       const n = finite(v, p);
