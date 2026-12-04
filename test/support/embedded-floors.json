@@ -1,0 +1,37 @@
+{
+  "asset": "node_modules/mermaid/dist/mermaid.min.js",
+  "note": "The asset is the file that scripts/prepare-build.mjs copies to assets/mermaid.min.js. A new advisory for an embedded component needs an entry in `advisories` with a written reachability, or a floor at or above its fixed version.",
+  "components": [
+    {
+      "name": "dompurify",
+      "pattern": "DOMPurify (\d+\.\d+\.\d+)",
+      "floor": "3.4.12",
+      "noticesLine": "embeds `dompurify` ",
+      "advisories": [
+        {
+          "id": "GHSA-qm7q-q8h9-jg8q",
+          "fixedIn": "3.4.18",
+          "reachability": "The flaw needs the DOMPurify option SAFE_FOR_TEMPLATES set to true and a template engine that compiles the output. The build holds the name SAFE_FOR_TEMPLATES once, in the code that reads the option, so Mermaid never sets it. The page of the browser stage has no template engine, and the engine sanitises the SVG that it returns."
+        },
+        {
+          "id": "GHSA-hrxw-jjj6-2g2j",
+          "fixedIn": "3.5.0",
+          "reachability": "The same condition as GHSA-qm7q-q8h9-jg8q: the option SAFE_FOR_TEMPLATES is never set in the build."
+        }
+      ]
+    },
+    {
+      "name": "katex",
+      "pattern": "renderToHTMLTree\"\),[A-Za-z0-9_$]+=\"(\d+\.\d+\.\d+)\"",
+      "floor": "0.16.47",
+      "noticesLine": " and `katex` ",
+      "advisories": [
+        {
+          "id": "GHSA-238p-pmpm-9mq7",
+          "fixedIn": "0.18.2",
+          "reachability": "The flaw needs a polluted Object.prototype in the page, and it lets an inherited value turn on the KaTeX option trust. The page is the page of the engine with the pinned build. A source cannot set a prototype property. The engine removes each link whose scheme is not http, https or mailto from the SVG that it returns."
+        }
+      ]
+    }
+  ]
+}
