@@ -245,6 +245,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
 - A key outside the subset rejects with `E_INPUT` and the key path. The option `lenient: true` ignores the key and reports a warning.
 - Helpers build a figure from a transfer function given as numerator and denominator coefficients: `bode`, `step`, `impulse`, `nyquist`, `poleZero`, `rootLocus`. Each helper computes every point. Each helper returns the key numbers (crossover frequencies, gain and phase margins, rise time, overshoot, settling time) with the figure.
 - The `html` output is a page that draws the same figure with Plotly, for interactive use.
+- The `pdf` output prints the SVG of the plotter in the browser stage. The pdf has one page of the figure size: `layout.width` by `layout.height`, 700 by 450 CSS pixels by default. The page holds vector paths and text, and no image. A figure side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. The `pdf` output takes the option `lenient` only. A render with no browser path rejects with `E_STAGE_MISSING`.
 
 ### SysML
 

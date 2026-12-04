@@ -3777,6 +3777,58 @@
           "render"
         ]
       },
+      "src/plot/backend-pdf.ts": {
+        "description": "Renders plot to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-svg.ts",
+            "imports": [
+              "readPlotOptions"
+            ]
+          },
+          {
+            "file": "./plotter.ts",
+            "imports": [
+              "plotToSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/plot/backend-png.ts": {
         "description": "backend-png module",
         "externalDependencies": [],
@@ -3904,7 +3956,7 @@
         ]
       },
       "src/plot/index.ts": {
-        "description": "Package entry point for plot (re-exports 23 symbols)",
+        "description": "Package entry point for plot (re-exports 24 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -3914,6 +3966,14 @@
               "plotToSvg"
             ],
             "reExport": true
+          },
+          {
+            "file": "./plotter.ts",
+            "imports": [
+              "PlotSvg"
+            ],
+            "reExport": true,
+            "typeOnly": true
           },
           {
             "file": "./reader.ts",
@@ -3966,6 +4026,7 @@
         "workspaceDependencies": [],
         "exports": [
           "plotToSvg",
+          "PlotSvg",
           "readPlotFigure",
           "linearTicks",
           "logTicks",
@@ -3991,6 +4052,7 @@
         ],
         "reExported": [
           "plotToSvg",
+          "PlotSvg",
           "readPlotFigure",
           "linearTicks",
           "logTicks",
@@ -4045,6 +4107,9 @@
         "workspaceDependencies": [],
         "exports": [
           "plotToSvg"
+        ],
+        "interfaces": [
+          "PlotSvg"
         ],
         "functions": [
           "plotToSvg"
@@ -5825,6 +5890,7 @@
       "name": "Plot",
       "files": [
         "src/plot/backend-html.ts",
+        "src/plot/backend-pdf.ts",
         "src/plot/backend-png.ts",
         "src/plot/backend-svg.ts",
         "src/plot/control.ts",

@@ -48,6 +48,7 @@ export const DEFAULT_REGISTRY: Registry = {
   "math:pdf": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("math/backend-pdf") },
   "plot:svg": { backend: "plot/svg", moduleUrl: backendUrl("plot/backend-svg") },
   "plot:png": { backend: "plot/svg+raster/resvg", moduleUrl: backendUrl("plot/backend-png") },
+  "plot:pdf": { backend: "plot/svg+browser/chromium", moduleUrl: backendUrl("plot/backend-pdf") },
   "plot:html": { backend: "plot/plotly", moduleUrl: backendUrl("plot/backend-html") },
   "mermaid:svg": { backend: "mermaid/native", moduleUrl: backendUrl("mermaid/backend-svg") },
   "mermaid:png": { backend: "mermaid/native+raster/resvg", moduleUrl: backendUrl("mermaid/backend-png") },

@@ -6,6 +6,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Added
 
+- The `plot` input type renders to `pdf` through the browser stage. The pdf has one page with the size of the figure (700 by 450 CSS pixels by default). The page holds vector paths and text, and no image. The option `lenient` is the only option. A render with no browser path rejects with `E_STAGE_MISSING`. A figure side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. Each of the 42 pairs of the design table now has a backend. `plotToSvg` returns the `width` and the `height` of the figure with the SVG.
 - A viewer tool opens a CAD, STEP, IGES or BREP model at a local address. The viewer reloads after each successful render of the saved file. Run `bun tools/viewer/watch.ts <model-file>`.
 
 ### Fixed

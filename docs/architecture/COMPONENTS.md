@@ -415,10 +415,16 @@ export function readPlotFigure(
 
 ## `src/plot/plotter.ts`
 
-Purpose: the plotter. It converts a Plotly figure subset to a standalone SVG. Every number has a fixed count of decimals. So one figure always gives the same bytes.
+Purpose: the plotter. It converts a Plotly figure subset to a standalone SVG. Every number has a fixed count of decimals. So one figure always gives the same bytes. The result also holds the `width` and the `height` of the figure in CSS pixels.
 
 ```ts
-export function plotToSvg(source: string | object, options?: { lenient?: boolean }): { svg: string; warnings: string[] };
+export interface PlotSvg {
+  svg: string;
+  warnings: string[];
+  width: number;
+  height: number;
+}
+export function plotToSvg(source: string | object, options?: { lenient?: boolean }): PlotSvg;
 ```
 
 ## `src/plot/ticks.ts`
@@ -458,6 +464,14 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
 ## `src/plot/backend-png.ts`
 
 Purpose: the plot to PNG backend. It renders the SVG of the figure. Then it converts that SVG to PNG at the option scale. The accepted options are `lenient` and `scale`.
+
+```ts
+export async function render(request: WorkerJob["request"]): Promise<BackendOutput>;
+```
+
+## `src/plot/backend-pdf.ts`
+
+Purpose: the plot to PDF backend. It renders the SVG of the figure. Then `drawSvgToPdf` prints that SVG in the browser stage. The page has the size of the figure, so the pdf has one page of vector paths and text. The only option is `lenient`. A figure side over `MAX_SIDE` (16384 CSS pixels) rejects with `E_LIMIT` before the browser starts.
 
 ```ts
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput>;
