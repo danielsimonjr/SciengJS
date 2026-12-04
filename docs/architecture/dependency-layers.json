@@ -2981,7 +2981,7 @@
         ]
       },
       "src/mesh/cad-build.ts": {
-        "description": "The name that a node gives to the primitives under it: its own name, else the name above. An empty name is no",
+        "description": "Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2994,6 +2994,7 @@
           {
             "file": "./cad-document.ts",
             "imports": [
+              "BooleanNode",
               "CadDocument",
               "ProfileNode",
               "Rgb",

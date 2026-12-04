@@ -1,11 +1,11 @@
 {
-  "totalFiles": 362,
+  "totalFiles": 366,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 120,
     "test-only": 0,
     "orphan": 8,
-    "test": 193,
+    "test": 197,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 128,
-    "tests": 193
+    "tests": 197
   },
   "byPackage": {
-    "(root)": 241,
+    "(root)": 245,
     "@danielsimonjr/sciengjs": 121
   },
   "files": [
@@ -446,7 +446,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 884
+      "loc": 949
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -460,7 +460,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 595
+      "loc": 646
     },
     {
       "file": "src/mesh/dfm.ts",
@@ -1254,6 +1254,20 @@
       "loc": 62
     },
     {
+      "file": "test/support/cad-deep.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
+    },
+    {
+      "file": "test/support/cad-small-stack.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 36
+    },
+    {
       "file": "test/support/edge-parts.ts",
       "package": "(root)",
       "area": "tests",
@@ -1548,6 +1562,13 @@
       "loc": 252
     },
     {
+      "file": "test/unit/cad-deep-nesting.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
+    },
+    {
       "file": "test/unit/cad-document.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1559,7 +1580,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 227
+      "loc": 250
     },
     {
       "file": "test/unit/cad-numeric-contract.test.ts",
@@ -1567,6 +1588,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 484
+    },
+    {
+      "file": "test/unit/cad-walk-order.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 79
     },
     {
       "file": "test/unit/config-assets.test.ts",

@@ -1,5 +1,5 @@
 import { RenderError } from "../errors.ts";
-import type { CadDocument, ProfileNode, Rgb, SolidNode, Vec3 } from "./cad-document.ts";
+import type { BooleanNode, CadDocument, ProfileNode, Rgb, SolidNode, Vec3 } from "./cad-document.ts";
 import { DEFAULT_SEGMENTS, MAX_LENGTH } from "./cad-document.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 import { VIEWS, viewEdges } from "./edges.ts";
@@ -119,6 +119,20 @@ const NORMAL_OFFSET = 3 + NORMAL_CHANNEL;
 
 const vec3 = (v: number | number[]): number[] => (typeof v === "number" ? [v, v, v] : v);
 
+/** A transform node: it has one 3D child. */
+type TransformNode = Extract<SolidNode, { type: "translate" | "rotate" | "scale" | "mirror" }>;
+
+const isBoolean = (node: SolidNode): node is BooleanNode => node.type === "union" || node.type === "difference" || node.type === "intersection";
+
+/** A node with 3D children while the children are built: the solids that are ready, and the colour and the name for the children. */
+interface BuildFrame {
+  node: BooleanNode | TransformNode;
+  children: SolidNode[];
+  parts: Solid[];
+  color: Rgb | null;
+  name: string | null;
+}
+
 /** The build state: the module, the default segments, the colour and the name of each original solid and every live object. */
 class Build {
   readonly colors = new Map<number, Rgb | null>();
@@ -127,11 +141,15 @@ class Build {
   private root: SolidNode | undefined;
   private readonly live: { delete(): void }[] = [];
 
-  constructor(
-    readonly m: ManifoldModule & { Mesh: MeshCtor },
-    readonly segments: number,
-    readonly maxFacets: number,
-  ) {}
+  readonly m: ManifoldModule & { Mesh: MeshCtor };
+  readonly segments: number;
+  readonly maxFacets: number;
+
+  constructor(m: ManifoldModule & { Mesh: MeshCtor }, segments: number, maxFacets: number) {
+    this.m = m;
+    this.segments = segments;
+    this.maxFacets = maxFacets;
+  }
 
   /** Rejects with E_LIMIT when a solid has more facets than the limit. An operation can add facets. */
   checkFacets(solid: Solid): Solid {
@@ -180,10 +198,53 @@ class Build {
     }
   }
 
-  /** Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. */
-  solid(node: SolidNode, inherited: Rgb | null, inheritedName: string | null = null): Solid {
-    const color = node.color ?? inherited;
-    const name = this.nameOf(node, inheritedName);
+  /**
+   * Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The
+   * walk keeps its own stack of the nodes with a child, so the depth of the document never uses the call stack. The
+   * children are built in document order, the first child first, and each operation runs after its last child.
+   */
+  solid(root: SolidNode, inherited: Rgb | null, inheritedName: string | null = null): Solid {
+    const stack: BuildFrame[] = [];
+    let node = root;
+    let color = inherited;
+    let name = inheritedName;
+    for (;;) {
+      const ownColor = node.color ?? color;
+      const ownName = this.nameOf(node, name);
+      if (isBoolean(node)) {
+        stack.push({ node, children: node.children, parts: [], color: ownColor, name: ownName });
+        node = node.children[0]!;
+        color = ownColor;
+        name = ownName;
+        continue;
+      }
+      if (node.type === "translate" || node.type === "rotate" || node.type === "scale" || node.type === "mirror") {
+        stack.push({ node, children: [node.child], parts: [], color: ownColor, name: ownName });
+        node = node.child;
+        color = ownColor;
+        name = ownName;
+        continue;
+      }
+      let built = this.leaf(node, ownColor, ownName);
+      // Return the solid up the stack, until a node has a child that is not built.
+      for (;;) {
+        const frame = stack[stack.length - 1];
+        if (frame === undefined) return built;
+        frame.parts.push(built);
+        if (frame.parts.length < frame.children.length) {
+          node = frame.children[frame.parts.length]!;
+          color = frame.color;
+          name = frame.name;
+          break;
+        }
+        stack.pop();
+        built = this.combine(frame.node, frame.parts);
+      }
+    }
+  }
+
+  /** Builds a node that has no 3D child: a primitive, an extrude or a revolve. `color` and `name` are the values of the node. */
+  private leaf(node: Exclude<SolidNode, BooleanNode | TransformNode>, color: Rgb | null, name: string | null): Solid {
     const { Manifold } = this.m;
     switch (node.type) {
       case "cube":
@@ -217,21 +278,25 @@ class Build {
         const solid = this.profile(node.child).revolve(node.segments ?? this.segments, node.degrees ?? 360);
         return this.primitive(this.keep(solid), node.child.color ?? color, this.nameOf(node.child, name));
       }
+    }
+  }
+
+  /** Applies a boolean operation or a transform to the solids of its children. */
+  private combine(node: BooleanNode | TransformNode, parts: Solid[]): Solid {
+    switch (node.type) {
       case "union":
       case "difference":
-      case "intersection": {
-        const parts = node.children.map((child) => this.solid(child, color, name));
+      case "intersection":
         if (parts.length === 1) return parts[0]!;
-        return this.checkFacets(this.keep(Manifold[node.type](parts)));
-      }
+        return this.checkFacets(this.keep(this.m.Manifold[node.type](parts)));
       case "translate":
-        return this.keep(this.solid(node.child, color, name).translate(node.offset));
+        return this.keep(parts[0]!.translate(node.offset));
       case "rotate":
-        return this.keep(this.solid(node.child, color, name).rotate(node.angles));
+        return this.keep(parts[0]!.rotate(node.angles));
       case "scale":
-        return this.keep(this.solid(node.child, color, name).scale(vec3(node.factor)));
+        return this.keep(parts[0]!.scale(vec3(node.factor)));
       default:
-        return this.keep(this.solid(node.child, color, name).mirror(node.normal));
+        return this.keep(parts[0]!.mirror(node.normal));
     }
   }
 
