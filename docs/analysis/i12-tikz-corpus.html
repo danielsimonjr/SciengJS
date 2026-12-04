@@ -12,7 +12,7 @@ svg { max-width: 100%; height: auto; border: 1px solid #ccc; }
 </head>
 <body>
 <h1>TikZ stage: corpus review</h1>
-<p>Approval status: 5 of 5 sources approved. The reviewer approves each source in test/corpus/tikz/approval.json.</p>
+<p>Approval status: 5 of 11 sources approved. The reviewer approves each source in test/corpus/tikz/approval.json.</p>
 <section>
 <h2>chemfig-phenol.tex</h2>
 <p>Status: approved.</p>
@@ -453,6 +453,322 @@ M 85.35823 85.35823 L 113.81097 85.35823
 
 </section>
 <section>
+<h2>libs-decorations.tex</h2>
+<p>Status: not approved.</p>
+<pre>\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+\begin{tikzpicture}
+  \draw[decorate, decoration={zigzag, segment length=4mm, amplitude=1mm}] (0,0) -- (4,0);
+  \draw[postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{&gt;}}}}] (0,1) -- (4,1);
+\end{tikzpicture}
+</pre>
+<p>Glyph paths: 0. All paths: 3. Text elements: 0. Font-family attributes: 0.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -73 115.784 35.971" width="115.784pt" height="35.971pt">
+<g fill="rgb(0,0,0)">
+</g>
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g stroke-miterlimit="10" transform="translate(-71.8008,-41.0633)scale(0.996264,-0.996264)">
+<g stroke="#000" fill="#000">
+ 
+<g stroke-width="0.4">
+ 
+<path d=" 
+M 0.0 0.0 L 2.84526 2.84526 L 8.5358 -2.84526 L 14.22633 2.84526 L 19.91687 -2.84526 L 25.6074 2.84526 L 31.29794 -2.84526 L 36.98848 2.84526 L 42.67902 -2.84526 L 48.36955 2.84526 L 54.06009 -2.84526 L 59.75063 2.84526 L 65.44116 -2.84526 L 71.1317 2.84526 L 76.82224 -2.84526 L 82.51277 2.84526 L 88.20331 -2.84526 L 93.89384 2.84526 L 99.58438 -2.84526 L 105.27492 2.84526 L 110.96545 -2.84526 L 113.81073 0.0 L 113.81097 0.0  
+" fill="none"/>
+ 
+<path d=" 
+M 0.0 28.45274 L 113.81097 28.45274  
+" fill="none"/>
+ 
+<g transform="translate(56.70547,28.45274)">
+ 
+<g stroke-dasharray="none" stroke-dashoffset="0.0">
+ <g stroke-linecap="round">
+ <g stroke-linejoin="round">
+ <path d=" M -2.07999 2.39998 C -1.69998 0.95998 -0.85318 0.28 0.0 0.0 C -0.85318 -0.28 -1.69998 -0.95998 -2.07999 -2.39998  " fill="none"/>
+ </g>
+ </g>
+ </g>
+  
+</g>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+</g>
+</g>
+</g>
+<g fill="rgb(0,0,0)">
+</g>
+</svg>
+
+</section>
+<section>
+<h2>libs-fit-intersections.tex</h2>
+<p>Status: not approved.</p>
+<pre>\usetikzlibrary{fit, intersections, backgrounds, calc}
+\begin{tikzpicture}[show background rectangle]
+  \path[name path=l1] (0,0) -- (3,2);
+  \path[name path=l2] (0,2) -- (3,0);
+  \draw (0,0) -- (3,2);
+  \draw (0,2) -- (3,0);
+  \path[name intersections={of=l1 and l2, by=x}];
+  \fill (x) circle (2pt);
+  \node[draw, fit={(0,0) (3,2)}, inner sep=3mm] {};
+\end{tikzpicture}
+</pre>
+<p>Glyph paths: 0. All paths: 5. Text elements: 0. Font-family attributes: 0.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -73 113.423 85.077" width="113.423pt" height="85.077pt">
+<g fill="rgb(0,0,0)">
+</g>
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g stroke-miterlimit="10" transform="translate(-58.8081,-2.1152)scale(0.996264,-0.996264)">
+<g stroke="#000" fill="#000">
+ 
+<g stroke-width="0.4">
+ 
+<path d=" 
+M -13.04135 -13.04135 M -13.04135 -13.04135 L -13.04135 69.94684 L 98.39957 69.94684 L 98.39957 -13.04135 Z M 98.39957 69.94684  
+" fill="none"/>
+ 
+<path d=" 
+M 0.0 0.0 L 85.35823 56.90549  
+" fill="none"/>
+ 
+<path d=" 
+M 0.0 56.90549 L 85.35823 0.0  
+" fill="none"/>
+ 
+<path d=" 
+M 42.6804 28.4536 M 44.6804 28.4536 C 44.6804 29.55818 43.78499 30.4536 42.6804 30.4536 C 41.57582 30.4536 40.6804 29.55818 40.6804 28.4536 C 40.6804 27.34901 41.57582 26.4536 42.6804 26.4536 C 43.78499 26.4536 44.6804 27.34901 44.6804 28.4536 Z M 42.6804 28.4536  
+" stroke="none"/>
+ 
+<path d=" 
+M -8.53581 -8.53581 h 102.42984 v 73.97711 h -102.42984 Z  
+" fill="none"/>
+ 
+<g transform="translate(0.0,28.45274)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-58.8081,-2.1152)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+<g stroke-width="0.4">
+ 
+</g>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+</g>
+</g>
+</g>
+<g fill="rgb(0,0,0)">
+</g>
+</svg>
+
+</section>
+<section>
+<h2>libs-logic-gates.tex</h2>
+<p>Status: not approved.</p>
+<pre>\usetikzlibrary{shapes.gates.logic.US, positioning}
+\begin{tikzpicture}[node distance=12mm]
+  \node[and gate US, draw, logic gate inputs=nn] (g) {};
+  \node[or gate US, draw, right=of g, logic gate inputs=nn] (h) {};
+  \draw (g.output) -- (h.input 1);
+\end{tikzpicture}
+</pre>
+<p>Glyph paths: 0. All paths: 3. Text elements: 0. Font-family attributes: 0.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -73 72.421 16.745" width="72.421pt" height="16.745pt">
+<g fill="rgb(0,0,0)">
+</g>
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g stroke-miterlimit="10" transform="translate(-63.4322,-64.6277)scale(0.996264,-0.996264)">
+<g stroke="#000" fill="#000">
+ 
+<g stroke-width="0.4">
+ 
+<path d=" 
+M 2.39995 7.19998 C 6.37643 7.19998 9.59993 3.97649 9.59993 0.0 C 9.59993 -3.97649 6.37643 -7.19998 2.39995 -7.19998 L -8.3999 -7.19998 L -8.3999 7.19998 Z  
+" fill="none"/>
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-63.4322,-64.6277)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+</g> 
+</g>
+ 
+</g>
+<path d=" 
+M 49.41402 7.19998 C 54.55801 7.19998 59.31279 4.45483 61.88478 0.0 C 59.31279 -4.45483 54.55801 -7.19998 49.41402 -7.19998 L 42.21404 -7.19998 C 43.47755 -5.01149 44.14323 -2.52705 44.14323 0.0 C 44.14323 2.52705 43.47755 5.01149 42.21404 7.19998 Z  
+" fill="none"/>
+ 
+<g transform="translate(50.61394,0.0)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-63.4322,-64.6277)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+<path d=" 
+M 9.79993 0.0 L 43.73814 2.4  
+" fill="none"/>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+</g>
+</g>
+</g>
+<g fill="rgb(0,0,0)">
+</g>
+</svg>
+
+</section>
+<section>
+<h2>libs-positioning-shapes.tex</h2>
+<p>Status: not approved.</p>
+<pre>\usetikzlibrary{positioning, shapes.geometric}
+\begin{tikzpicture}[node distance=8mm, every node/.style={draw}]
+  \node (a) {A};
+  \node[diamond, right=of a] (b) {B};
+  \node[ellipse, below=of b] (c) {C};
+  \draw[-&gt;] (a) -- (b);
+  \draw[-&gt;] (b) -- (c);
+\end{tikzpicture}
+</pre>
+<p>Glyph paths: 3. All paths: 10. Text elements: 0. Font-family attributes: 0.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -73 66.651 71.558" width="66.651pt" height="71.558pt">
+<g fill="rgb(0,0,0)">
+</g>
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g stroke-miterlimit="10" transform="translate(-64.7442,-58.3099)scale(0.996264,-0.996264)">
+<g stroke="#000" fill="#000">
+ 
+<g stroke-width="0.4">
+ 
+<path d=" 
+M -7.08298 -6.74963 h 14.16595 v 13.49927 h -14.16595 Z  
+" fill="none"/>
+ 
+<g transform="translate(-3.75,-3.41666)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-64.7442,-58.3099)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+<path transform="translate(-64.744 -58.31) scale(0.009963 -0.009963)" d="M 398 696 C 393 709 391 716 375 716 C 359 716 356 710 351 696 L 144 98 C 126 47 86 32 32 31 L 32 0 C 55 1 98 3 134 3 C 165 3 217 1 249 0 L 249 31 C 199 31 174 56 174 82 C 174 85 175 95 176 97 L 222 228 L 469 228 L 522 75 C 523 71 525 65 525 61 C 525 31 469 31 442 31 L 442 0 C 478 3 548 3 586 3 C 629 3 675 2 717 0 L 717 31 L 699 31 C 639 31 625 38 614 71 Z M 345 584 L 458 259 L 233 259 Z"/>
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+<path d=" 
+M 57.41089 0.0 L 43.86945 13.54144 L 30.328 0.0 L 43.86945 -13.54144 Z  
+" fill="none"/>
+ 
+<g transform="translate(40.32777,-3.41666)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-64.7442,-58.3099)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+<path transform="translate(-64.744 -58.31) scale(0.009963 -0.009963)" d="M 222 366 L 222 612 C 222 645 224 652 271 652 L 395 652 C 492 652 527 567 527 514 C 527 450 478 366 367 366 Z M 458 357 C 555 376 624 440 624 514 C 624 601 532 683 402 683 L 36 683 L 36 652 L 60 652 C 137 652 139 641 139 605 L 139 78 C 139 42 137 31 60 31 L 36 31 L 36 0 L 428 0 C 561 0 651 89 651 183 C 651 270 569 345 458 357 Z M 396 31 L 271 31 C 224 31 222 38 222 71 L 222 344 L 410 344 C 509 344 551 251 551 184 C 551 113 499 31 396 31 Z"/>
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+<path d=" 
+M 53.68988 -46.3319 C 53.68988 -41.06004 49.29318 -36.78647 43.86945 -36.78647 C 38.44571 -36.78647 34.04901 -41.06004 34.04901 -46.3319 C 34.04901 -51.60374 38.44571 -55.87732 43.86945 -55.87732 C 49.29318 -55.87732 53.68988 -51.60374 53.68988 -46.3319 Z M 43.86945 -46.3319  
+" fill="none"/>
+ 
+<g transform="translate(40.25833,-49.74855)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-64.7442,-58.3099)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+<path transform="translate(-64.744 -58.31) scale(0.009963 -0.009963)" d="M 56 342 C 56 135 218 -22 404 -22 C 567 -22 665 117 665 233 C 665 243 665 250 652 250 C 641 250 641 244 640 234 C 632 91 525 9 416 9 C 355 9 159 43 159 341 C 159 640 354 674 415 674 C 524 674 613 583 633 437 C 635 423 635 420 649 420 C 665 420 665 423 665 444 L 665 681 C 665 698 665 705 654 705 C 650 705 646 705 638 693 L 588 619 C 551 655 500 705 404 705 C 217 705 56 546 56 342 Z"/>
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+<path d=" 
+M 7.28297 0.0 L 29.64368 0.0  
+" fill="none"/>
+ 
+<g transform="translate(29.84367,0.0)">
+ 
+<g stroke-dasharray="none" stroke-dashoffset="0.0">
+ <g stroke-linecap="round">
+ <g stroke-linejoin="round">
+ <path d=" M -2.07999 2.39998 C -1.69998 0.95998 -0.85318 0.28 0.0 0.0 C -0.85318 -0.28 -1.69998 -0.95998 -2.07999 -2.39998  " fill="none"/>
+ </g>
+ </g>
+ </g>
+  
+</g>
+ 
+<path d=" 
+M 43.86945 -13.82567 L 43.86945 -36.18648  
+" fill="none"/>
+ 
+<g transform="matrix(0.0,-1.0,1.0,0.0,43.86945,-36.38647)">
+ 
+<g stroke-dasharray="none" stroke-dashoffset="0.0">
+ <g stroke-linecap="round">
+ <g stroke-linejoin="round">
+ <path d=" M -2.07999 2.39998 C -1.69998 0.95998 -0.85318 0.28 0.0 0.0 C -0.85318 -0.28 -1.69998 -0.95998 -2.07999 -2.39998  " fill="none"/>
+ </g>
+ </g>
+ </g>
+  
+</g>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+</g>
+</g>
+</g>
+<g fill="rgb(0,0,0)">
+</g>
+</svg>
+
+</section>
+<section>
 <h2>mhchem-reaction.tex</h2>
 <p>Status: approved.</p>
 <pre>\ce{2H2 + O2 -&gt; 2H2O}
@@ -476,6 +792,104 @@ M 85.35823 85.35823 L 113.81097 85.35823
 <path transform="translate(2.941 -65.192) scale(0.009963 -0.009963)" d="M 613 605 C 613 641 615 652 692 652 L 716 652 L 716 683 C 681 680 607 680 569 680 C 531 680 456 680 421 683 L 421 652 L 445 652 C 522 652 524 641 524 605 L 524 371 L 225 371 L 225 605 C 225 641 227 652 304 652 L 328 652 L 328 683 C 293 680 219 680 181 680 C 143 680 68 680 33 683 L 33 652 L 57 652 C 134 652 136 641 136 605 L 136 78 C 136 42 134 31 57 31 L 33 31 L 33 0 C 68 3 142 3 180 3 C 218 3 293 3 328 0 L 328 31 L 304 31 C 227 31 225 42 225 78 L 225 340 L 524 340 L 524 78 C 524 42 522 31 445 31 L 421 31 L 421 0 C 456 3 530 3 568 3 C 606 3 681 3 716 0 L 716 31 L 692 31 C 615 31 613 42 613 78 Z"/>
 <path transform="translate(10.413 -63.698) scale(0.006974 -0.006974)" d="M 505 182 L 471 182 C 468 160 458 101 445 91 C 437 85 360 85 346 85 L 162 85 C 267 178 302 206 362 253 C 436 312 505 374 505 469 C 505 590 399 664 271 664 C 147 664 63 577 63 485 C 63 434 106 429 116 429 C 140 429 169 446 169 482 C 169 500 162 535 110 535 C 141 606 209 628 256 628 C 356 628 408 550 408 469 C 408 382 346 313 314 277 L 73 39 C 63 30 63 28 63 0 L 475 0 Z"/>
 <path transform="translate(14.882 -65.192) scale(0.009963 -0.009963)" d="M 721 339 C 721 543 570 705 388 705 C 209 705 56 545 56 339 C 56 134 210 -22 388 -22 C 570 -22 721 137 721 339 Z M 389 4 C 293 4 159 92 159 353 C 159 612 305 680 388 680 C 475 680 618 609 618 353 C 618 88 481 4 389 4 Z"/>
+</g>
+</g>
+<g fill="rgb(0,0,0)">
+</g>
+</svg>
+
+</section>
+<section>
+<h2>preamble-bare.tex</h2>
+<p>Status: not approved.</p>
+<pre>% A bare source with preamble statements before the picture.
+\usepackage{amsmath}
+\usetikzlibrary{calc, positioning}
+\tikzset{box/.style={draw, minimum width=8mm}} % a style
+\definecolor{accent}{rgb}{0.8,0.2,0.1}
+\newcommand{\lab}[1]{$\mathbf{#1}$}
+\begin{tikzpicture}
+  \node[box] (a) {\lab{x}};
+  \node[box, right=of a, fill=accent!30] (b) {\lab{y}};
+  \draw[-&gt;] (a) -- (b);
+\end{tikzpicture}
+</pre>
+<p>Glyph paths: 2. All paths: 6. Text elements: 0. Font-family attributes: 0.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -73 76.498 15.405" width="76.498pt" height="15.405pt">
+<g fill="rgb(0,0,0)">
+</g>
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g stroke-miterlimit="10" transform="translate(-60.4622,-65.2977)scale(0.996264,-0.996264)">
+<g stroke="#000" fill="#000">
+ 
+<g stroke-width="0.4">
+ 
+<path d=" 
+M -11.38109 -5.55519 h 22.76218 v 11.11038 h -22.76218 Z  
+" fill="none"/>
+ 
+<g transform="translate(-3.0347,-2.22221)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-60.4622,-65.2977)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+<path transform="translate(-60.462 -65.298) scale(0.009963 -0.009963)" d="M 346 246 L 463 376 C 476 390 482 397 565 397 L 565 444 C 530 442 478 441 473 441 C 448 441 398 443 370 444 L 370 397 C 384 397 396 395 408 388 C 404 382 404 380 400 376 L 316 282 L 218 397 L 258 397 L 258 444 C 232 443 169 441 137 441 C 105 441 60 443 27 444 L 27 397 L 98 397 L 254 213 L 123 66 C 106 47 70 47 22 47 L 22 0 C 57 2 109 3 114 3 C 139 3 197 1 217 0 L 217 47 C 199 47 180 52 180 58 C 180 59 180 60 187 68 L 284 177 L 394 47 L 355 47 L 355 0 C 381 1 442 3 475 3 C 507 3 552 1 585 0 L 585 47 L 514 47 Z"/>
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+<g fill="#f0c2ba">
+ 
+<g fill="#f0c2ba">
+ 
+<path d=" 
+M 40.23383 -6.52742 h 22.76218 v 13.05484 h -22.76218 Z  
+" />
+ 
+</g>
+ 
+<g transform="translate(48.50035,-1.25)">
+ 
+<g stroke="none" transform="scale(-1.00375,1.00375)translate(-60.4622,-65.2977)scale(-1,-1)">
+<g fill="#000">
+ 
+<g stroke="none"> 
+<path transform="translate(-60.462 -65.298) scale(0.009963 -0.009963)" d="M 506 376 C 513 390 516 397 580 397 L 580 444 C 556 442 526 441 501 441 C 476 441 431 443 410 444 L 410 397 C 412 397 457 397 457 385 C 457 384 453 374 452 373 L 337 127 L 210 397 L 264 397 L 264 444 C 231 442 141 441 140 441 C 112 441 67 443 26 444 L 26 397 L 90 397 L 277 0 L 254 -48 C 232 -96 200 -164 129 -164 C 115 -164 113 -163 105 -160 C 114 -156 137 -142 137 -107 C 137 -74 113 -50 79 -50 C 51 -50 22 -69 22 -108 C 22 -159 69 -200 129 -200 C 206 -200 264 -138 291 -81 Z"/>
+</g> 
+</g>
+ 
+</g>
+</g>
+ 
+</g>
+ 
+<path d=" 
+M 11.58109 0.0 L 39.63383 0.0  
+" fill="none"/>
+ 
+<g transform="translate(39.83383,0.0)">
+ 
+<g stroke-dasharray="none" stroke-dashoffset="0.0">
+ <g stroke-linecap="round">
+ <g stroke-linejoin="round">
+ <path d=" M -2.07999 2.39998 C -1.69998 0.95998 -0.85318 0.28 0.0 0.0 C -0.85318 -0.28 -1.69998 -0.95998 -2.07999 -2.39998  " fill="none"/>
+ </g>
+ </g>
+ </g>
+  
+</g>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+</g>
 </g>
 </g>
 <g fill="rgb(0,0,0)">
@@ -793,6 +1207,65 @@ M -12.14722 -16.99306 L 11.0528 -16.99306
  
 </g>
 </g>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+ 
+</g>
+</g>
+</g>
+</g>
+<g fill="rgb(0,0,0)">
+</g>
+</svg>
+
+</section>
+<section>
+<h2>xcolor-tables.tex</h2>
+<p>Status: not approved.</p>
+<pre>\usepackage[dvipsnames, svgnames, x11names]{xcolor}
+\begin{tikzpicture}
+  \fill[Apricot] (0,0) rectangle (1,1);
+  \fill[DarkSeaGreen] (1,0) rectangle (2,1);
+  \fill[Gold1] (2,0) rectangle (3,1);
+\end{tikzpicture}
+</pre>
+<p>Glyph paths: 0. All paths: 3. Text elements: 0. Font-family attributes: 0.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -73 87.039 30.346" width="87.039pt" height="30.346pt">
+<g fill="rgb(0,0,0)">
+</g>
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g fill="rgb(0,0,0)">
+<g stroke-miterlimit="10" transform="translate(-72,-43.6536)scale(0.996264,-0.996264)">
+<g stroke="#000" fill="#000">
+ 
+<g stroke-width="0.4">
+ 
+<g stroke="#ffae7a" fill="#ffae7a">
+ 
+<path d=" 
+M 0.0 0.0 M 0.0 0.0 L 0.0 28.45274 L 28.45274 28.45274 L 28.45274 0.0 Z M 28.45274 28.45274  
+" stroke="none"/>
+ 
+</g>
+ 
+<g stroke="#8fbc8f" fill="#8fbc8f">
+ 
+<path d=" 
+M 28.45274 0.0 M 28.45274 0.0 L 28.45274 28.45274 L 56.90549 28.45274 L 56.90549 0.0 Z M 56.90549 28.45274  
+" stroke="none"/>
+ 
+</g>
+ 
+<g stroke="#ffd800" fill="#ffd800">
+ 
+<path d=" 
+M 56.90549 0.0 M 56.90549 0.0 L 56.90549 28.45274 L 85.35823 28.45274 L 85.35823 0.0 Z M 85.35823 28.45274  
+" stroke="none"/>
  
 </g>
  

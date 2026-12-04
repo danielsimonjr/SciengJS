@@ -1,0 +1,10 @@
+\usetikzlibrary{fit, intersections, backgrounds, calc}
+\begin{tikzpicture}[show background rectangle]
+  \path[name path=l1] (0,0) -- (3,2);
+  \path[name path=l2] (0,2) -- (3,0);
+  \draw (0,0) -- (3,2);
+  \draw (0,2) -- (3,0);
+  \path[name intersections={of=l1 and l2, by=x}];
+  \fill (x) circle (2pt);
+  \node[draw, fit={(0,0) (3,2)}, inner sep=3mm] {};
+\end{tikzpicture}
