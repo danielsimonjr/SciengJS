@@ -397,8 +397,75 @@ function checkProfile(value: unknown, path: string, walk: Walk): Measured {
   }
 }
 
-/** Checks one 3D node and its subtree, and returns its measure. `shrink` is the product of the smallest scale factors above the node. */
+/** The node types with one 3D child and no other child. A chain of these nodes is checked in a loop, not by recursion. */
+const UNARY_TYPES = ["translate", "rotate", "scale", "mirror"];
+
+/** What is checked of a node with one child before the child, and how the measure of the node follows from the measure of its child. */
+interface UnaryStep {
+  child: unknown;
+  shrink: number;
+  finish: (child: Measured) => Measured;
+}
+
+/** Checks the number fields of a translate, rotate, scale or mirror node. `shrink` is the product of the scale factors above the node. */
+function unaryStep(value: Json, type: string, path: string, shrink: number): UnaryStep {
+  switch (type) {
+    case "translate": {
+      const offset = vector(required(value, "offset", path), 3, `${path}.offset`, coordinate);
+      return { child: required(value, "child", path), shrink, finish: (child) => ({ ...child, reach: checkReach(child.reach + Math.hypot(...offset), path) }) };
+    }
+    case "rotate": {
+      vector(required(value, "angles", path), 3, `${path}.angles`);
+      return { child: required(value, "child", path), shrink, finish: (child) => child };
+    }
+    case "scale": {
+      const factor = required(value, "factor", path);
+      const factors = typeof factor === "number" ? [positive(factor, `${path}.factor`)] : vector(factor, 3, `${path}.factor`, positive);
+      const smallest = Math.min(...factors);
+      const largest = Math.max(...factors);
+      return {
+        child: required(value, "child", path),
+        shrink: shrink * smallest,
+        finish: (child) => ({ ...child, reach: checkReach(child.reach * largest, path), grain: child.grain * smallest }),
+      };
+    }
+    default: {
+      const n = vector(required(value, "normal", path), 3, `${path}.normal`);
+      const length = Math.hypot(...n);
+      if (length === 0) fail(`${path}.normal`, "must not be the zero vector");
+      if (length < MIN_NORMAL || length > MAX_NORMAL) fail(`${path}.normal`, `must have a length from ${MIN_NORMAL} to ${MAX_NORMAL}`);
+      return { child: required(value, "child", path), shrink, finish: (child) => child };
+    }
+  }
+}
+
+/**
+ * Checks one 3D node and its subtree, and returns its measure. `shrink` is the product of the smallest scale factors
+ * above the node. A chain of nodes with one child, for example 10000 nested translations, is walked in a loop, so the
+ * depth of such a chain does not use the call stack.
+ */
 function checkSolid(value: unknown, path: string, walk: Walk, shrink: number): Measured {
+  const finishes: UnaryStep["finish"][] = [];
+  let node = value;
+  let nodePath = path;
+  let nodeShrink = shrink;
+  for (;;) {
+    const checked = checkHeader(node, nodePath, walk);
+    if (!UNARY_TYPES.includes(checked.type)) {
+      let measured = checkSolidBody(checked.value, checked.type, nodePath, walk, nodeShrink);
+      for (let i = finishes.length - 1; i >= 0; i--) measured = finishes[i]!(measured);
+      return measured;
+    }
+    const step = unaryStep(checked.value, checked.type, nodePath, nodeShrink);
+    finishes.push(step.finish);
+    node = step.child;
+    nodePath = `${nodePath}.child`;
+    nodeShrink = step.shrink;
+  }
+}
+
+/** Checks the type, the keys and the style of a 3D node, and counts the node. */
+function checkHeader(value: unknown, path: string, walk: Walk): { value: Json; type: string } {
   if (!isObject(value)) return fail(path, "must be an object");
   const type = value.type;
   if (typeof type !== "string" || !Object.hasOwn(NODE_KEYS, type)) return fail(`${path}.type`, "is not a node type");
@@ -406,7 +473,11 @@ function checkSolid(value: unknown, path: string, walk: Walk, shrink: number): M
   countNode(walk);
   checkKeys(value, type as CadNode["type"], path);
   checkStyle(value, path);
-  const childOf = (childShrink = shrink): Measured => checkSolid(required(value, "child", path), `${path}.child`, walk, childShrink);
+  return { value, type };
+}
+
+/** Checks a 3D node that is not a chain link: a primitive, an extrude, a revolve or a boolean operation. */
+function checkSolidBody(value: Json, type: string, path: string, walk: Walk, shrink: number): Measured {
   /** The measure of a primitive: its reach and its grain, checked against the limits. */
   const primitive = (reach: number, grain: number): Measured => {
     checkGrain(grain, shrink, path);
@@ -494,28 +565,8 @@ function checkSolid(value: unknown, path: string, walk: Walk, shrink: number): M
       const measured = children.map((c, i) => checkSolid(c, `${path}.children[${i}]`, walk, shrink));
       return { edges: 0, reach: checkReach(Math.max(...measured.map((m) => m.reach)), path), grain: Math.min(...measured.map((m) => m.grain)) };
     }
-    case "translate": {
-      const offset = vector(required(value, "offset", path), 3, `${path}.offset`, coordinate);
-      const child = childOf();
-      return { ...child, reach: checkReach(child.reach + Math.hypot(...offset), path) };
-    }
-    case "rotate": {
-      vector(required(value, "angles", path), 3, `${path}.angles`);
-      return childOf();
-    }
-    case "scale": {
-      const factor = required(value, "factor", path);
-      const factors = typeof factor === "number" ? [positive(factor, `${path}.factor`)] : vector(factor, 3, `${path}.factor`, positive);
-      const child = childOf(shrink * Math.min(...factors));
-      return { ...child, reach: checkReach(child.reach * Math.max(...factors), path), grain: child.grain * Math.min(...factors) };
-    }
-    default: {
-      const n = vector(required(value, "normal", path), 3, `${path}.normal`);
-      const length = Math.hypot(...n);
-      if (length === 0) fail(`${path}.normal`, "must not be the zero vector");
-      if (length < MIN_NORMAL || length > MAX_NORMAL) fail(`${path}.normal`, `must have a length from ${MIN_NORMAL} to ${MAX_NORMAL}`);
-      return childOf();
-    }
+    default:
+      return fail(`${path}.type`, "is not a node type");
   }
 }
 
