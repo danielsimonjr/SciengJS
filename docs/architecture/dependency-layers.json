@@ -604,6 +604,7 @@
           "scriptJson",
           "scriptData",
           "plotlyPageHtml",
+          "SVG_PAGE_POLICY",
           "svgPageHtml",
           "mermaidPageHtml"
         ],
@@ -613,6 +614,9 @@
           "plotlyPageHtml",
           "svgPageHtml",
           "mermaidPageHtml"
+        ],
+        "constants": [
+          "SVG_PAGE_POLICY"
         ]
       },
       "src/browser/pinned.ts": {
@@ -656,8 +660,43 @@
           "THREE_MAIN_URL"
         ]
       },
+      "src/browser/processes.ts": {
+        "description": "Every running process with its command line. Windows reads the process table through PowerShell. Other systems",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "child_process",
+            "imports": [
+              "spawnSync"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "listProcesses",
+          "listCommandLines",
+          "holdsFolder",
+          "isRunning",
+          "processesHoldingFolder",
+          "processesHolding",
+          "killProcessTrees"
+        ],
+        "interfaces": [
+          "ProcessEntry"
+        ],
+        "functions": [
+          "listProcesses",
+          "listCommandLines",
+          "holdsFolder",
+          "isRunning",
+          "processesHoldingFolder",
+          "processesHolding",
+          "killProcessTrees"
+        ]
+      },
       "src/browser/profile.ts": {
-        "description": "Removes the profile. A held file is retried until the deadline, a Date.now() time. Any other error, or a deadline with t",
+        "description": "Sets the folder that holds each new profile of this thread. The render worker sets the job folder of the parent,",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -691,10 +730,12 @@
         "workspaceDependencies": [],
         "exports": [
           "PROFILE_PREFIX",
+          "setProfileRoot",
           "makeProfile",
           "removeProfile"
         ],
         "functions": [
+          "setProfileRoot",
           "makeProfile",
           "removeProfile"
         ],
@@ -801,7 +842,8 @@
           {
             "file": "./input.ts",
             "imports": [
-              "MAX_DEVICE_PIXELS"
+              "MAX_DEVICE_PIXELS",
+              "MAX_SIDE"
             ]
           },
           {
@@ -822,6 +864,7 @@
         "workspaceDependencies": [],
         "exports": [
           "PAGE_URL",
+          "REMOVE_PEER_INTERFACES",
           "capturePage",
           "killTree",
           "renderHtmlPage"
@@ -836,7 +879,8 @@
           "renderHtmlPage"
         ],
         "constants": [
-          "PAGE_URL"
+          "PAGE_URL",
+          "REMOVE_PEER_INTERFACES"
         ]
       }
     },
@@ -2089,7 +2133,8 @@
             "file": "../browser/page.ts",
             "imports": [
               "mermaidPageHtml",
-              "svgPageHtml"
+              "svgPageHtml",
+              "SVG_PAGE_POLICY"
             ]
           },
           {
@@ -5793,6 +5838,12 @@
               "WorkerMessage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "setProfileRoot"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -5848,9 +5899,24 @@
             ]
           },
           {
+            "module": "fs",
+            "imports": [
+              "mkdtempSync",
+              "readdirSync",
+              "rmdirSync"
+            ]
+          },
+          {
+            "module": "os",
+            "imports": [
+              "tmpdir"
+            ]
+          },
+          {
             "module": "path",
             "imports": [
-              "extname"
+              "extname",
+              "join"
             ]
           },
           {
@@ -5861,6 +5927,19 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "../browser/processes.ts",
+            "imports": [
+              "killProcessTrees",
+              "processesHoldingFolder"
+            ]
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "removeProfile"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -5879,6 +5958,8 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "JOB_PREFIX",
+          "reapJob",
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
@@ -5888,9 +5969,13 @@
           "WorkerLimits"
         ],
         "functions": [
+          "reapJob",
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
+        ],
+        "constants": [
+          "JOB_PREFIX"
         ]
       }
     },
@@ -6128,6 +6213,7 @@
         "src/browser/input.ts",
         "src/browser/page.ts",
         "src/browser/pinned.ts",
+        "src/browser/processes.ts",
         "src/browser/profile.ts",
         "src/browser/proxy.ts",
         "src/browser/render.ts"

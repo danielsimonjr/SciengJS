@@ -25,7 +25,11 @@ export function forcedBrowserFlags(input: FlagInputs): string[] {
     `--proxy-server=http://127.0.0.1:${input.proxyPort}`,
     "--proxy-bypass-list=<-loopback>",
     "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+    // WebRTC sends no UDP datagram. The tested build reads the first name; an older build reads the second.
+    "--webrtc-ip-handling-policy=disable_non_proxied_udp",
     "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+    // No QUIC: no HTTP/3 and no WebTransport session uses UDP.
+    "--disable-quic",
     // The browser makes no request of its own: no background service, no component update, no sync, no ping.
     "--disable-background-networking",
     "--disable-component-update",

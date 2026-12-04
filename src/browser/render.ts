@@ -5,7 +5,7 @@ import { RenderError } from "../errors.ts";
 import { CdpConnection, connectCdp } from "./cdp.ts";
 import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
-import { MAX_DEVICE_PIXELS } from "./input.ts";
+import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
 import { makeProfile, removeProfile } from "./profile.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
 
@@ -40,6 +40,8 @@ interface HtmlPageBase {
   browser: string;
   /** The time limit of the render, in milliseconds. */
   timeoutMs: number;
+  /** The Content-Security-Policy that the client sends as a response header of the page. A page the engine builds from its own SVG has one. */
+  policy?: string;
   /** Called with the profile folder of this render once the folder exists. A test uses it to find leaks. */
   onProfile?: (profile: string) => void;
   /** The exact pinned URLs that the client fulfils from memory. Every other request is refused. */
@@ -55,6 +57,11 @@ interface HtmlPageBase {
    * when internal is true, else with E_INPUT.
    */
   awaitReady?: boolean;
+  /**
+   * The page is an engine page with one diagram in the element sciengjs-diagram. A pdf then gets the page size of
+   * the diagram box. The fact comes from the caller as data: a user page that holds the same id keeps its pages.
+   */
+  fitToDiagram?: boolean;
 }
 
 /**
@@ -156,6 +163,15 @@ async function withDeadline<T>(work: Promise<T>, deadline: number, message: stri
   }
 }
 
+/**
+ * The script that runs before each document of a page, a frame in another process or a pop-up. It removes the
+ * WebRTC interfaces and WebTransport. The launch flags are the first layer; this script is the second.
+ */
+export const REMOVE_PEER_INTERFACES =
+  "(() => { for (const name of Object.getOwnPropertyNames(globalThis)) { " +
+  'if (/^(webkit)?RTC[A-Za-z]*$/.test(name) || name === "WebTransport" || name === "WebTransportError") { ' +
+  "try { delete globalThis[name]; } catch {} } } })();";
+
 /** The request interception of one page. It answers the page and the icon, and refuses every other request. */
 class Interceptor {
   readonly blocked: string[] = [];
@@ -169,6 +185,7 @@ class Interceptor {
     private readonly cdp: CdpConnection,
     private readonly html: string,
     private readonly pinned: ReadonlyMap<string, PinnedBytes>,
+    private readonly policy: string | undefined,
   ) {}
 
   record = (err: unknown): void => {
@@ -187,6 +204,9 @@ class Interceptor {
     cdp.on("Fetch.requestPaused", sessionId, (params) => this.paused(sessionId, params));
     cdp.on("Target.attachedToTarget", sessionId, (params) => this.attached(params));
     if (type !== "worker") await cdp.send("Fetch.enable", { patterns: [{ urlPattern: "*" }] }, sessionId);
+    if (type === "page" || type === "iframe") {
+      await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: REMOVE_PEER_INTERFACES, runImmediately: true }, sessionId);
+    }
     await cdp.send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true }, sessionId);
   }
 
@@ -235,7 +255,10 @@ class Interceptor {
           {
             requestId: paused.requestId,
             responseCode: 200,
-            responseHeaders: [{ name: "Content-Type", value: "text/html; charset=utf-8" }],
+            responseHeaders: [
+              { name: "Content-Type", value: "text/html; charset=utf-8" },
+              ...(this.policy === undefined ? [] : [{ name: "Content-Security-Policy", value: this.policy }]),
+            ],
             body: Buffer.from(this.html, "utf8").toString("base64"),
           },
           sessionId,
@@ -275,8 +298,13 @@ class Interceptor {
  * the navigation, so a load event of an earlier document does not count.
  */
 export async function capturePage(cdp: CdpConnection, req: HtmlPageRequest, deadline: number): Promise<HtmlPageResult> {
-  const step: CaptureStep = { name: "Target.setAutoAttach", at: Date.now(), faults: [] };
-  return withDeadline(capture(cdp, req, step), deadline, () => {
+  const step: CaptureStep = { name: "Target.setAutoAttach", at: Date.now(), faults: [], away: () => undefined };
+  const away = new Promise<never>((_, reject) => {
+    step.away = reject;
+  });
+  // A capture that ends first leaves the promise pending. A capture that fails first must not leave a rejection unhandled.
+  away.catch(() => undefined);
+  return withDeadline(Promise.race([capture(cdp, req, step), away]), deadline, () => {
     const seconds = ((Date.now() - step.at) / 1000).toFixed(1);
     const fault = step.faults[0];
     const cause = fault === undefined ? "" : `; the browser rejected a page request: ${fault.message}`;
@@ -292,6 +320,21 @@ interface CaptureStep {
   name: string;
   at: number;
   faults: Error[];
+  /** Ends the capture at once with the error of a page that navigates away. */
+  away: (err: RenderError) => void;
+}
+
+/** The reason of a navigation that the page asks for, in the words of a message. */
+function navigationCause(reason: string): string {
+  if (reason === "metaTagRefresh" || reason === "httpHeaderRefresh") return "a refresh";
+  if (reason.startsWith("formSubmission")) return "a form submit";
+  if (reason === "reload") return "a reload";
+  return "a script or a link";
+}
+
+/** True when the URL is the page itself or a fragment of it: a navigation inside the document. */
+function samePage(url: string): boolean {
+  return url === PAGE_URL || url.startsWith(PAGE_URL + "#");
 }
 
 async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureStep): Promise<HtmlPageResult> {
@@ -299,7 +342,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
     step.name = name;
     step.at = Date.now();
   };
-  const guard = new Interceptor(cdp, req.html, req.pinned ?? new Map());
+  const guard = new Interceptor(cdp, req.html, req.pinned ?? new Map(), req.policy);
   step.faults = guard.faults;
   // A new page that the page opens (window.open) is a new target of the browser. The browser-level auto-attach
   // pauses it until it is guarded. A target of the browser itself (for example a built-in extension) is not a
@@ -319,6 +362,28 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   enter("the guard of the page session");
   const s = await guard.sessionOf(target.targetId);
 
+  // The document under capture is the first document of the page. A navigation of the main frame away from it is
+  // refused: the capture rejects at once with E_INPUT and names the cause. A navigation inside the document (a
+  // fragment, pushState) stays. The client's own Page.navigate is not a navigation of the page.
+  let navigated = false;
+  const awayFrom = (cause: string, url: string): void => {
+    step.away(new RenderError("E_INPUT", `the page navigated away from the document under capture by ${cause} to ${url.slice(0, 200)}; a page must not navigate`));
+  };
+  cdp.on("Page.frameRequestedNavigation", s, (params) => {
+    const event = params as { frameId: string; reason: string; url: string };
+    if (event.frameId !== target.targetId) return;
+    if (event.reason !== "reload" && samePage(event.url)) return;
+    awayFrom(navigationCause(event.reason), event.url);
+  });
+  cdp.on("Page.frameNavigated", s, (params) => {
+    const event = params as { frame: { id: string; parentId?: string; url: string; loaderId: string }; type?: string };
+    if (event.frame.parentId !== undefined || event.frame.id !== target.targetId) return;
+    if (!navigated) {
+      if (event.frame.url === PAGE_URL) navigated = true;
+      return;
+    }
+    awayFrom("a new document", event.frame.url);
+  });
   const loads = new Set<string>();
   let onLoad: (() => void) | undefined;
   cdp.on("Page.lifecycleEvent", s, (params) => {
@@ -373,7 +438,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
       bytes = await drawDiagram(cdp, s, req);
     }
   } else if (req.format === "pdf") {
-    await fitPageToDiagram(cdp, s);
+    if (req.fitToDiagram === true) await fitPageToDiagram(cdp, s);
     bytes = await printPdf(cdp, s);
   } else if (req.format === "png" && req.selector !== undefined) {
     const shot = await screenshotElement(cdp, s, req.selector, req.scale);
@@ -457,6 +522,9 @@ async function drawDiagram(cdp: CdpConnection, s: string, req: HtmlPageRequest):
     await fitPageToDiagram(cdp, s);
     return printPdf(cdp, s);
   }
+  if (Math.round(box.width * req.scale) < 1 || Math.round(box.height * req.scale) < 1) {
+    throw new RenderError("E_INPUT", `the png of the diagram would have no pixel at scale ${req.scale}`);
+  }
   if (box.width * req.scale * (box.height * req.scale) > MAX_DEVICE_PIXELS) {
     throw new RenderError("E_INPUT", `the png must not have more than ${MAX_DEVICE_PIXELS} device pixels`);
   }
@@ -484,6 +552,9 @@ async function drawDiagram(cdp: CdpConnection, s: string, req: HtmlPageRequest):
 async function fitPageToDiagram(cdp: CdpConnection, s: string): Promise<void> {
   const box = await diagramBox(cdp, s);
   if (box === undefined) return;
+  if (box.width > MAX_SIDE || box.height > MAX_SIDE) {
+    throw new RenderError("E_LIMIT", `the diagram is ${box.width} by ${box.height} CSS pixels; a pdf page side must not be more than ${MAX_SIDE}`);
+  }
   const css = `@page { size: ${box.width}px ${box.height}px; margin: 0 }`;
   await cdp.send(
     "Runtime.evaluate",
@@ -543,18 +614,13 @@ export function killTree(
 }
 
 /**
- * Asks the browser to close, then waits for its exit. A browser still running at the deadline is killed with its
- * process tree. The tree kill also runs after a clean close, so that no helper process stays.
+ * Kills the browser with its process tree while the browser process is still alive, then waits for its exit. The
+ * profile is thrown away, so the browser gets no clean close. A clean close first would let the browser exit
+ * before the kill, and on Windows the tree kill then has no live root and leaves the helper processes.
  */
 async function stopBrowser(cdp: CdpConnection | undefined, child: ChildProcess, deadline: number): Promise<void> {
-  if (cdp !== undefined) {
-    // The exit wait below decides whether the browser stopped. A failed close request is not an error by itself.
-    await cdp.send("Browser.close", {}, undefined, deadline).catch(() => undefined);
-    cdp.close();
-  }
-  const closed = await waitForExit(child, deadline);
+  cdp?.close();
   killTree(child);
-  if (closed) return;
   // The kill is sure to end the process, but its exit event needs a moment. The wait gets a short floor.
   if (!(await waitForExit(child, Math.max(deadline, Date.now() + 1000)))) {
     throw new RenderError("E_INTERNAL", "the browser did not stop after it was killed");
