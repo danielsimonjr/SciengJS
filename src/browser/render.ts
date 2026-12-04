@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { RenderError } from "../errors.ts";
 import { CdpConnection, connectCdp } from "./cdp.ts";
+import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
 import { MAX_DEVICE_PIXELS } from "./input.ts";
 import { makeProfile, removeProfile } from "./profile.ts";
@@ -56,9 +57,13 @@ interface HtmlPageBase {
   awaitReady?: boolean;
 }
 
-/** One page to draw. A png has a size and a device scale. A pdf has neither. An svg needs awaitDone. */
+/**
+ * One page to draw. A png has a size and a device scale. A png with no awaitDone can also have a selector. The png
+ * then shows the box of the first element that the selector matches, and not the page. A pdf has neither.
+ * An svg needs awaitDone.
+ */
 export type HtmlPageRequest =
-  | (HtmlPageBase & { format: "png"; width: number; height: number; scale: number })
+  | (HtmlPageBase & { format: "png"; width: number; height: number; scale: number; selector?: string })
   | (HtmlPageBase & { format: "pdf" })
   | (HtmlPageBase & { format: "svg"; awaitDone: true })
   | (HtmlPageBase & { format: "dom" });
@@ -68,6 +73,8 @@ export interface HtmlPageResult {
   bytes: Uint8Array;
   /** Each URL that the page asked for and the client refused, in order. */
   blocked: string[];
+  /** The warnings of the capture itself. Only a png of one element gives them. */
+  warnings?: string[];
 }
 
 /** The report of a page that sets window.__sciengDone. */
@@ -351,6 +358,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
 
   enter("the output of the page");
   let bytes: Uint8Array;
+  let warnings: string[] | undefined;
   if (req.awaitReady === true) {
     const done = await awaitDoneReport(cdp, s);
     if (!done.ok) throw new RenderError(done.internal === true ? "E_INTERNAL" : "E_INPUT", done.message);
@@ -367,6 +375,10 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   } else if (req.format === "pdf") {
     await fitPageToDiagram(cdp, s);
     bytes = await printPdf(cdp, s);
+  } else if (req.format === "png" && req.selector !== undefined) {
+    const shot = await screenshotElement(cdp, s, req.selector, req.scale);
+    bytes = shot.bytes;
+    warnings = shot.warnings;
   } else if (req.format === "png") {
     const data = (await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }, s)) as { data: string };
     bytes = Buffer.from(data.data, "base64");
@@ -382,7 +394,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   if (guard.faults.length > 0) {
     throw new RenderError("E_INTERNAL", `the browser rejected a page request: ${guard.faults[0]?.message ?? "unknown"}`);
   }
-  return { bytes, blocked: guard.blocked };
+  return { bytes, blocked: guard.blocked, warnings };
 }
 
 /** Waits until the page sets window.__sciengDone. The wait is one promise that the browser resolves. */
@@ -398,6 +410,30 @@ async function awaitDoneReport(cdp: CdpConnection, s: string): Promise<DoneRepor
     throw new RenderError("E_INTERNAL", "the page did not report a result");
   }
   return value;
+}
+
+/**
+ * Captures the box of the first element of a selector. The selector goes to the page as the argument of a function call
+ * (ELEMENT_FINDER), never as script text. The box is checked before the capture, and the device scale of the page
+ * (set at the start of the capture) gives the pixel size.
+ */
+async function screenshotElement(cdp: CdpConnection, s: string, selector: string, scale: number): Promise<{ bytes: Uint8Array; warnings: string[] }> {
+  const root = (await cdp.send("Runtime.evaluate", { expression: "document" }, s)) as { result?: { objectId?: string } };
+  const objectId = root.result?.objectId;
+  if (objectId === undefined) throw new RenderError("E_INTERNAL", "the page has no document object");
+  const reply = (await cdp.send(
+    "Runtime.callFunctionOn",
+    { objectId, functionDeclaration: ELEMENT_FINDER, arguments: [{ value: selector }], returnByValue: true },
+    s,
+  )) as { result?: { value?: unknown }; exceptionDetails?: unknown };
+  if (reply.exceptionDetails !== undefined) throw new RenderError("E_INTERNAL", "the page did not report the element");
+  const { clip, warnings } = checkElementReport(selector, reply.result?.value, scale);
+  const data = (await cdp.send(
+    "Page.captureScreenshot",
+    { format: "png", captureBeyondViewport: true, clip: { ...clip, scale: 1 } },
+    s,
+  )) as { data: string };
+  return { bytes: Buffer.from(data.data, "base64"), warnings };
 }
 
 /** Reads the box of the first SVG of the diagram element, or undefined when the page has no diagram. */

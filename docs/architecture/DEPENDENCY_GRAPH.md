@@ -44,7 +44,7 @@ This document provides a comprehensive dependency graph of all files, components
 The codebase is organized into the following modules:
 
 - **root**: 8 files
-- **browser**: 11 files
+- **browser**: 12 files
 - **graph**: 7 files
 - **html**: 6 files
 - **entry**: 1 file
@@ -209,7 +209,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/backend-png.ts` - backend-png module
+### `src/browser/backend-png.ts` - Renders html to png: a screenshot of the page in the headless browser, or of one element when the option selector is
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -234,6 +234,21 @@ The codebase is organized into the following modules:
 - Classes: `CdpConnection`
 - Interfaces: `CdpSocket`
 - Functions: `connectCdp`
+
+---
+
+### `src/browser/element.ts` - The function that the client runs in the page to find the element of a selector. The selector is the argument of
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
+
+**Exports:**
+- Interfaces: `ElementClip`, `ElementCheck`
+- Functions: `checkElementReport`
+- Constants: `ELEMENT_FINDER`
 
 ---
 
@@ -276,7 +291,13 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `PngOptions`
 - Functions: `parsePngOptions`, `parsePdfOptions`, `htmlSource`, `browserPathOf`, `blockedWarnings`
-- Constants: `DEFAULT_WIDTH`, `DEFAULT_HEIGHT`, `DEFAULT_SCALE`, `MAX_SIDE`, `MAX_SCALE`, `MAX_DEVICE_PIXELS`, `MAX_BLOCKED_WARNINGS`, `MAX_WARNING_URL_CHARS`
+- Constants:
+
+  ```text
+  DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_SCALE, MAX_SIDE, MAX_SCALE, MAX_DEVICE_PIXELS,
+  MAX_SELECTOR_CHARS, MAX_BLOCKED_WARNINGS, MAX_WARNING_URL_CHARS
+  ```
+
 
 ---
 
@@ -352,6 +373,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `./cdp.ts` | `CdpConnection, connectCdp` | Import |
+| `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
 | `./input.ts` | `MAX_DEVICE_PIXELS` | Import |
 | `./profile.ts` | `makeProfile, removeProfile` | Import |
@@ -2068,15 +2090,15 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 56 files |
+| `src/errors` | 0 files | 57 files |
 | `src/worker/protocol` | 2 files | 34 files |
 | `src/graph/text` | 0 files | 17 files |
 | `src/mermaid/browser` | 6 files | 9 files |
+| `src/browser/render` | 7 files | 7 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/browser/render` | 6 files | 7 files |
 | `src/mesh/cad-build` | 6 files | 7 files |
+| `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
-| `src/browser/input` | 1 file | 10 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/tex/index` | 11 files | 0 files |
 | `src/mermaid/common` | 2 files | 8 files |
@@ -2137,14 +2159,14 @@ graph TD
         N8[backend-pdf]
         N9[backend-png]
         N10[cdp]
-        N11[flags]
-        N12[index]
-        N13[input]
-        N14[page]
-        N15[pinned]
-        N16[profile]
-        N17[proxy]
-        N18[...1 more]
+        N11[element]
+        N12[flags]
+        N13[index]
+        N14[input]
+        N15[page]
+        N16[pinned]
+        N17[profile]
+        N18[...2 more]
     end
 
     subgraph Graph
@@ -2276,15 +2298,16 @@ graph TD
 
     N0 --> N3
     N8 --> N92
-    N8 --> N13
+    N8 --> N14
     N9 --> N92
-    N9 --> N13
+    N9 --> N14
     N10 --> N3
-    N12 --> N10
-    N12 --> N11
-    N12 --> N17
-    N13 --> N3
-    N16 --> N3
+    N11 --> N3
+    N11 --> N14
+    N13 --> N10
+    N13 --> N12
+    N14 --> N3
+    N17 --> N3
     N1 --> N3
     N1 --> N7
     N1 --> N0
@@ -2316,7 +2339,7 @@ graph TD
     N24 --> N22
     N26 --> N92
     N26 --> N3
-    N26 --> N13
+    N26 --> N14
     N26 --> N31
     N26 --> N28
     N28 --> N29
@@ -2348,7 +2371,6 @@ graph TD
     N39 --> N25
     N39 --> N44
     N39 --> N42
-    N39 --> N46
 ```
 
 ---
@@ -2358,17 +2380,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 314 |
+| Total Source Files | 317 |
 | Subsystems | 17 |
-| Total Lines of Code | 37991 |
-| Total Exports | 787 |
+| Total Lines of Code | 38435 |
+| Total Exports | 792 |
 | Total Re-exports | 186 |
 | Total Classes | 7 |
-| Total Interfaces | 162 |
-| Total Functions | 317 |
+| Total Interfaces | 164 |
+| Total Functions | 318 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 106 |
+| Type-only Imports | 108 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

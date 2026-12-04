@@ -366,7 +366,7 @@
         ]
       },
       "src/browser/backend-png.ts": {
-        "description": "backend-png module",
+        "description": "Renders html to png: a screenshot of the page in the headless browser, or of one element when the option selector is",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -427,6 +427,41 @@
         ],
         "functions": [
           "connectCdp"
+        ]
+      },
+      "src/browser/element.ts": {
+        "description": "The function that the client runs in the page to find the element of a selector. The selector is the argument of",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./input.ts",
+            "imports": [
+              "MAX_DEVICE_PIXELS",
+              "MAX_SIDE"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ELEMENT_FINDER",
+          "checkElementReport"
+        ],
+        "interfaces": [
+          "ElementClip",
+          "ElementCheck"
+        ],
+        "functions": [
+          "checkElementReport"
+        ],
+        "constants": [
+          "ELEMENT_FINDER"
         ]
       },
       "src/browser/flags.ts": {
@@ -531,6 +566,7 @@
           "MAX_SIDE",
           "MAX_SCALE",
           "MAX_DEVICE_PIXELS",
+          "MAX_SELECTOR_CHARS",
           "MAX_BLOCKED_WARNINGS",
           "MAX_WARNING_URL_CHARS",
           "parsePngOptions",
@@ -556,6 +592,7 @@
           "MAX_SIDE",
           "MAX_SCALE",
           "MAX_DEVICE_PIXELS",
+          "MAX_SELECTOR_CHARS",
           "MAX_BLOCKED_WARNINGS",
           "MAX_WARNING_URL_CHARS"
         ]
@@ -749,6 +786,13 @@
             "imports": [
               "CdpConnection",
               "connectCdp"
+            ]
+          },
+          {
+            "file": "./element.ts",
+            "imports": [
+              "checkElementReport",
+              "ELEMENT_FINDER"
             ]
           },
           {
@@ -5789,6 +5833,7 @@
         "src/browser/backend-pdf.ts",
         "src/browser/backend-png.ts",
         "src/browser/cdp.ts",
+        "src/browser/element.ts",
         "src/browser/flags.ts",
         "src/browser/index.ts",
         "src/browser/input.ts",

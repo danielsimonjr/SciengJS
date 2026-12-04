@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 120,
-    "totalTestFiles": 114,
-    "testedCount": 86,
+    "totalSourceFiles": 121,
+    "totalTestFiles": 116,
+    "testedCount": 87,
     "untestedCount": 34,
-    "coveragePercent": "71.7",
+    "coveragePercent": "71.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 120,
-      "testedActive": 86,
+      "activeFiles": 121,
+      "testedActive": 87,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "71.7",
+      "percent": "71.9",
       "breakdown": {
         "active_untested": 34
       }
@@ -58,6 +58,7 @@
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
     "src/browser/cdp.ts",
+    "src/browser/element.ts",
     "src/browser/flags.ts",
     "src/browser/input.ts",
     "src/browser/page.ts",
@@ -146,14 +147,19 @@
       "test/unit/assets.test.ts"
     ],
     "src/browser/backend-pdf.ts": [
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
     "src/browser/backend-png.ts": [
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
     "src/browser/cdp.ts": [
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-cdp.test.ts"
+    ],
+    "src/browser/element.ts": [
+      "test/unit/browser-element.test.ts"
     ],
     "src/browser/flags.ts": [
       "test/unit/browser-flags.test.ts"
@@ -161,6 +167,7 @@
     "src/browser/index.ts": [],
     "src/browser/input.ts": [
       "test/integration/plot-pdf.test.ts",
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-input.test.ts",
       "test/unit/plot-pdf.test.ts"
     ],
@@ -190,6 +197,7 @@
       "test/unit/browser-kill-tree.test.ts"
     ],
     "src/config.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -224,6 +232,7 @@
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -292,6 +301,7 @@
       "test/unit/html-md-render.test.ts"
     ],
     "src/index.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -571,6 +581,7 @@
     ],
     "src/tex/wasm.ts": [],
     "src/types.ts": [
+      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -592,6 +603,7 @@
     ],
     "src/worker/entry.ts": [],
     "src/worker/protocol.ts": [
+      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/graph-png.test.ts",
@@ -617,6 +629,12 @@
     "trials/t4-browser/measure.mjs": []
   },
   "testToSourceMap": {
+    "test/integration/browser-element.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
     "test/integration/browser-render.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -705,6 +723,13 @@
     ],
     "test/unit/browser-cdp.test.ts": [
       "src/browser/cdp.ts"
+    ],
+    "test/unit/browser-element.test.ts": [
+      "src/browser/backend-pdf.ts",
+      "src/browser/backend-png.ts",
+      "src/browser/element.ts",
+      "src/browser/input.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/browser-flags.test.ts": [
       "src/browser/flags.ts"

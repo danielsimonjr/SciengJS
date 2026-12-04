@@ -8,37 +8,37 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 314
+**Total files**: 317
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 113 | A `src`-area file that is an entry root. |
+| `build-entry` | 114 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 157 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 159 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 36 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **314** | |
+| **Total** | **317** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 121 |
-| `tests` | 157 |
+| `src` | 122 |
+| `tests` | 159 |
 | `tools` | 36 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 200 |
-| `@danielsimonjr/sciengjs` | 114 |
+| `(root)` | 202 |
+| `@danielsimonjr/sciengjs` | 115 |
 
 ## All files
 
@@ -48,16 +48,17 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 107 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
-| `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
+| `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 23 |
 | `src/browser/cdp.ts` | @danielsimonjr/sciengjs | src | build-entry | 220 |
+| `src/browser/element.ts` | @danielsimonjr/sciengjs | src | build-entry | 93 |
 | `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 38 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
-| `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
+| `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 122 |
 | `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 71 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 35 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 581 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 617 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 251 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 128 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 58 |
@@ -165,6 +166,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-mermaid.ts` | (root) | tests | test | 45 |
 | `test/corpus/regenerate-sysml.ts` | (root) | tests | test | 46 |
 | `test/corpus/regenerate-tikz.ts` | (root) | tests | test | 49 |
+| `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
 | `test/integration/browser-render.test.ts` | (root) | tests | test | 170 |
 | `test/integration/gallery.test.ts` | (root) | tests | test | 93 |
 | `test/integration/mermaid-browser-capture.test.ts` | (root) | tests | test | 111 |
@@ -223,6 +225,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/assets.test.ts` | (root) | tests | test | 131 |
 | `test/unit/browser-capture.test.ts` | (root) | tests | test | 134 |
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
+| `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
 | `test/unit/browser-flags.test.ts` | (root) | tests | test | 32 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 109 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |

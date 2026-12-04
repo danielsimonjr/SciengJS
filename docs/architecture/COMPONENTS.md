@@ -562,7 +562,7 @@ export function forcedBrowserFlags(input: FlagInputs): string[];
 
 ## `src/browser/input.ts`
 
-Purpose: the option parsers of the html stage. The functions parse the options of html to PNG and html to PDF. The module holds the default and limit constants, such as `DEFAULT_WIDTH` and `MAX_SIDE`. It also holds the type `PngOptions`.
+Purpose: the option parsers of the html stage. The functions parse the options of html to PNG and html to PDF. The options of html to PNG are `width`, `height`, `scale` and `selector`. The option `selector` is text of 1 to `MAX_SELECTOR_CHARS` (512) characters. The module holds the default and limit constants, such as `DEFAULT_WIDTH` and `MAX_SIDE`. It also holds the type `PngOptions`.
 
 ```ts
 export function parsePngOptions(options: Record<string, unknown>): PngOptions;
@@ -570,6 +570,15 @@ export function parsePdfOptions(options: Record<string, unknown>): void;
 export function htmlSource(source: string | Uint8Array): string;
 export function browserPathOf(browser: string | undefined): string;
 export function blockedWarnings(blocked: readonly string[]): string[];
+```
+
+## `src/browser/element.ts`
+
+Purpose: the screenshot of one element. The constant `ELEMENT_FINDER` is the text of the function that the client runs in the page. The selector is the argument of that call, so it never becomes script text. The function `checkElementReport` checks the report of the page and returns the box to capture. No match rejects with `E_INPUT`. A selector that is not CSS rejects with `E_INPUT`. A box with no size rejects with `E_INPUT`. A box left of or above the page also rejects with `E_INPUT`. A box over `MAX_SIDE` or over `MAX_DEVICE_PIXELS` at the scale rejects with `E_LIMIT`. More than one match gives one warning.
+
+```ts
+export const ELEMENT_FINDER: string;
+export function checkElementReport(selector: string, report: unknown, scale: number): ElementCheck;
 ```
 
 ## `src/browser/page.ts`
@@ -618,7 +627,7 @@ The constant `PAGE_URL` holds the address of the loaded page. The client answers
 
 ## `src/browser/backend-png.ts`
 
-Purpose: the html to PNG backend. The backend parses the options `width`, `height` and `scale`. Then it takes a screenshot of the page in the headless browser.
+Purpose: the html to PNG backend. The backend parses the options `width`, `height`, `scale` and `selector`. Then it takes a screenshot of the page in the headless browser. With the option `selector`, the screenshot shows the box of the first element that matches.
 
 ```ts
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput>;

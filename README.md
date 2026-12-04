@@ -277,6 +277,28 @@ const { figure } = bode({ num: [10], den: [1, 1, 0] });
 const { bytes } = await render({ type: "plot", source: JSON.stringify(figure), format: "html" }, {});
 ```
 
+## HTML
+
+The `html` input is an HTML document. The `png` and `pdf` outputs use the browser stage, so the render needs `SCIENG_BROWSER`. The page can load no other resource. The browser stage refuses each request that is not the page, and each refused URL gives a warning.
+
+The `png` output takes the options `width` and `height`. They set the viewport in CSS pixels (800 by 600 by default, at most 16384). The option `scale` sets the device scale (1 by default, at most 8). The option `selector` takes a CSS selector of 1 to 512 characters. The png then shows the box of the first element that matches, at the option `scale`, and not the page.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = '<div id="card" style="width:120px;height:80px;background:#c00"></div>';
+const { bytes } = await render({ type: "html", source, format: "png", options: { selector: "#card", scale: 2 } }, {});
+// A png of 240 by 160 pixels.
+```
+
+The `selector` option follows these rules:
+
+- No match rejects with `E_INPUT`, and so does a selector that is not CSS. An element with no size rejects with `E_INPUT`, and so does an element that starts left of or above the page. Each message names the selector.
+- A box with a side over 16384 CSS pixels rejects with `E_LIMIT`. A box over 67108864 device pixels at the scale also rejects with `E_LIMIT`. The check runs before the capture.
+- More than one match gives a warning, and the png shows the first match.
+- The selector reaches the page as data, never as script text. A selector with quotes or a closing script tag runs no code.
+- The `pdf` output takes no option.
+
 ## CAD
 
 A CAD document is a CSG model in JSON. The engine reads the document as data. The engine runs no code from the document. The node types are:
