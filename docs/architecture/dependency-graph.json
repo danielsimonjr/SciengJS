@@ -1069,7 +1069,7 @@
           "isRunning",
           "processesHoldingFolder",
           "processesHolding",
-          "killProcessTree"
+          "killProcessTrees"
         ]
       },
       "src/browser/profile.ts": {
@@ -5418,7 +5418,7 @@
           {
             "file": "src/browser/processes.ts",
             "imports": [
-              "killProcessTree",
+              "killProcessTrees",
               "processesHoldingFolder"
             ],
             "typeOnly": false
@@ -11586,7 +11586,7 @@
     "totalTypeScriptFiles": 353,
     "totalSourceFiles": 353,
     "totalModules": 3,
-    "totalLinesOfCode": 44509,
+    "totalLinesOfCode": 44514,
     "totalExports": 855,
     "entryRoots": 119,
     "reachableFiles": 120,

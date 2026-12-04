@@ -110,7 +110,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 102
+      "loc": 105
     },
     {
       "file": "src/browser/profile.ts",
@@ -873,7 +873,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 230
+      "loc": 232
     },
     {
       "file": "test/corpus/gallery.ts",

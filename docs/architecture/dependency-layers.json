@@ -680,7 +680,7 @@
           "isRunning",
           "processesHoldingFolder",
           "processesHolding",
-          "killProcessTree"
+          "killProcessTrees"
         ],
         "interfaces": [
           "ProcessEntry"
@@ -692,7 +692,7 @@
           "isRunning",
           "processesHoldingFolder",
           "processesHolding",
-          "killProcessTree"
+          "killProcessTrees"
         ]
       },
       "src/browser/profile.ts": {
@@ -5926,7 +5926,7 @@
           {
             "file": "../browser/processes.ts",
             "imports": [
-              "killProcessTree",
+              "killProcessTrees",
               "processesHoldingFolder"
             ]
           },

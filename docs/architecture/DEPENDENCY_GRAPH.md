@@ -334,7 +334,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ProcessEntry`
-- Functions: `listProcesses`, `listCommandLines`, `holdsFolder`, `isRunning`, `processesHoldingFolder`, `processesHolding`, `killProcessTree`
+- Functions: `listProcesses`, `listCommandLines`, `holdsFolder`, `isRunning`, `processesHoldingFolder`, `processesHolding`, `killProcessTrees`
 
 ---
 
@@ -2092,7 +2092,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/processes.ts` | `killProcessTree, processesHoldingFolder` | Import |
+| `../browser/processes.ts` | `killProcessTrees, processesHoldingFolder` | Import |
 | `../browser/profile.ts` | `removeProfile` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
@@ -2490,7 +2490,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 353 |
 | Subsystems | 18 |
-| Total Lines of Code | 44509 |
+| Total Lines of Code | 44514 |
 | Total Exports | 855 |
 | Total Re-exports | 196 |
 | Total Classes | 7 |

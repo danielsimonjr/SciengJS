@@ -56,7 +56,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 125 |
 | `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 83 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
-| `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
+| `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 46 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 683 |
@@ -165,7 +165,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 2 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 33 |
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 68 |
-| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 230 |
+| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 232 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
 | `test/corpus/regenerate-dot.ts` | (root) | tests | test | 24 |
 | `test/corpus/regenerate-mermaid.ts` | (root) | tests | test | 45 |
