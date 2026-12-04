@@ -14,7 +14,7 @@
    5. The source size is within `maxSourceBytes`. Otherwise the render rejects with `E_LIMIT`. Heap exhaustion of the render worker also rejects with `E_LIMIT`.
    6. The registry has a backend for the pair. Otherwise the render rejects with `E_UNSUPPORTED`.
    7. The browser path exists when the stage needs a browser. Otherwise the render rejects with `E_STAGE_MISSING`.
-5. When the registry entry has a `preload`, the main thread runs it and puts the result in `settings.texCore`. Only the tikz entries have a preload. A `RenderError` of the preload goes to the worker in `settings.texCoreError`. Any other failure gives no value, and the worker loads the data itself. The time of the preload counts against the time limit: the worker gets the time that is left, and no time left gives `E_TIMEOUT`.
+5. When the registry entry has a `preload`, the main thread runs it and puts the result in `settings.texCore`. Only the tikz entries have a preload. A `RenderError` of the preload goes to the worker in `settings.texCoreError`. Any other failure gives no value, and the worker loads the data itself. The time of the preload counts against the time limit. The worker gets the time that is left. No time left gives `E_TIMEOUT`.
 6. `runInWorker` in `src/worker/run.ts` starts a worker. The worker runs `src/worker/entry.ts`.
 7. The entry imports the backend module that the registry names. It calls `render` on that module and posts one message.
 8. The main thread settles on the first of: the message, a worker error, a worker exit, or the time limit. It then terminates the worker.
@@ -41,10 +41,10 @@
 ## The SVG sanitiser
 
 1. A stage builds SVG text. It escapes each text that comes from the source with `escapeXml` or `xmlSafe` of `src/svg/safe.ts`. A character that XML 1.0 forbids becomes U+FFFD.
-2. The functions `dotToSvg` of `src/graph/dot.ts`, the sequence render of `src/mermaid/render.ts`, the browser route of `src/mermaid/backend-svg.ts`, the plotter of `src/plot/plotter.ts` and `renderTex` of `src/tex/render.ts` pass the SVG text through `sanitizeSvg`. The sysml stage reaches it through `dotToSvg`.
+2. Five render paths pass the SVG text through `sanitizeSvg`. The paths are `dotToSvg` of `src/graph/dot.ts` and the sequence render of `src/mermaid/render.ts`. The other paths are the browser route of `src/mermaid/backend-svg.ts`, the plotter of `src/plot/plotter.ts` and `renderTex` of `src/tex/render.ts`. The sysml stage reaches `sanitizeSvg` through `dotToSvg`.
 3. `sanitizeSvg` reads the text as strict XML 1.0. A text that is not well-formed rejects with `E_INPUT`. A root other than `svg` and a DOCTYPE with an internal subset also reject.
 4. It keeps the elements, attributes, links, resource references and CSS of its allow-lists. A link is http, https, mailto, a fragment or a relative path. A resource reference is a fragment, or a png, jpeg, gif or webp data URL on an `image` element. A CSS `url()` names a fragment.
-5. It removes anything else and adds one warning for each removal. This covers an element outside the list with its content, an `on*` attribute, an unsafe `style`, and a processing instruction other than the XML declaration.
+5. `sanitizeSvg` removes anything else and adds one warning for each removal. The removed parts include an element outside the list, with its content, and an `on*` attribute. The sanitiser also removes an unsafe `style` and a processing instruction other than the XML declaration.
 6. A clean SVG comes out with the same bytes.
 
 The math stage and the mesh drawing do not call `sanitizeSvg`.
@@ -55,17 +55,17 @@ The math stage and the mesh drawing do not call `sanitizeSvg`.
 2. The preload loads the core bundle once for the process. `loadBundleBytes` in `src/tex/bundles.ts` reads the bundle from `<cacheDir>/tex-bundles/` and checks its sha256 on every load. A file with a wrong hash is deleted, and the load goes on to the download.
 3. A download needs `allowNetwork` to be other than `none`. Otherwise the render rejects with `E_STAGE_MISSING`. The URL is `texBundleUrl` and the file name. It uses `https:`, `http:` or `file:`.
 4. The download stops past the size that `src/tex/bundles.json` pins for the bundle. A size or sha256 that differs from the pin rejects with `E_INTEGRITY`, and nothing is stored. The file is written to a temporary name and then renamed.
-5. `renderTikzSvg` in `src/tex/stage.ts` calls `detectBundles` of `src/tex/detect.ts`. The function scans the source for packages and libraries and gives the extra bundles. A package that is in no bundle, a rejected library and a GPL-only package reject with `E_UNSUPPORTED` and the source line.
-6. The stage loads the extra bundles and wraps a bare source: the document class `standalone` with the option `dvisvgm`, the packages that the format does not hold, and the document body after the preamble lines.
+5. `renderTikzSvg` in `src/tex/stage.ts` calls `detectBundles` of `src/tex/detect.ts`. The function scans the source for packages and libraries and gives the extra bundles. A package in no bundle gives `E_UNSUPPORTED` with the source line. A rejected library and a GPL-only package give the same error.
+6. The stage loads the extra bundles. The stage then wraps a bare source. The wrapper has the document class `standalone` with the option `dvisvgm`. The wrapper also adds the packages that the format does not hold. The document body follows the preamble lines.
 7. `renderTex` in `src/tex/render.ts` runs the WASM engine on the format `scieng.fmt` in a copy of the file tree. The host checks the clock every 256 file calls and caps the output at 64 MiB. A file name that leaves the tree fails to open and is recorded.
 8. A run with no DVI file rejects with `E_INPUT` and the first error line of the log. Otherwise `dviToSvg` of `src/tex/dvi.ts` draws each glyph as a path and each rule as a rectangle. It reads the `dvisvgm` specials of `src/tex/specials.ts`.
 9. The SVG goes through `sanitizeSvg`. The png backend renders it through resvg. The pdf backend prints it through the browser stage.
 
 ## The browser stage
 
-1. A pair whose stage is `browser` needs `browser` in the configuration. Otherwise the render rejects with `E_STAGE_MISSING`. The Mermaid types other than class, state and sequence, and the option `browser` of html to md, reach the same stage at run time.
+1. A pair whose stage is `browser` needs `browser` in the configuration. Otherwise the render rejects with `E_STAGE_MISSING`. The Mermaid types other than class, state and sequence reach the same stage at run time. The option `browser` of html to md reaches the same stage too.
 2. `renderHtmlPage` in `src/browser/render.ts` starts a refusing proxy on a loopback port. The proxy answers 403 to each request and records the host.
-3. It makes a new profile folder with the prefix `sciengjs-browser-` and starts the browser with the flags of `src/browser/flags.ts`. The flags send all traffic to the proxy and turn off sync, updates and pings. The flags never include `--no-sandbox`.
+3. `renderHtmlPage` makes a new profile folder with the prefix `sciengjs-browser-` and starts the browser with the flags of `src/browser/flags.ts`. The flags send all traffic to the proxy and turn off sync, updates and pings. The flags never include `--no-sandbox`.
 4. It waits for the `DevToolsActivePort` file, then connects the client of `src/browser/cdp.ts`. The page work gets 0.8 of the time limit. The cleanup gets the rest.
 5. The interceptor answers the request for the page itself and the requests for the pinned assets. The page is `http://sciengjs-page.invalid/`. A pinned asset is the Mermaid build or a Three.js module file. The engine reads each pinned asset from the assets folder and checks its sha256 before the interceptor serves it. The interceptor fails every other request and records its URL as a warning.
 6. The capture depends on the format. A png is a screenshot of the page, or of the first element that matches the option `selector`. A pdf is the printed page. The page size is fitted to the drawing.

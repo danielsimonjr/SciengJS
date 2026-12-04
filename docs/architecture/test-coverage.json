@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 125,
-    "totalTestFiles": 134,
-    "testedCount": 92,
+    "totalSourceFiles": 127,
+    "totalTestFiles": 144,
+    "testedCount": 94,
     "untestedCount": 33,
-    "coveragePercent": "73.6",
+    "coveragePercent": "74.0",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 125,
-      "testedActive": 92,
+      "activeFiles": 127,
+      "testedActive": 94,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "73.6",
+      "percent": "74.0",
       "breakdown": {
         "active_untested": 33
       }
@@ -62,6 +62,7 @@
     "src/browser/input.ts",
     "src/browser/page.ts",
     "src/browser/pinned.ts",
+    "src/browser/processes.ts",
     "src/browser/profile.ts",
     "src/browser/proxy.ts",
     "src/browser/render.ts",
@@ -136,6 +137,7 @@
     "src/tex/host.ts",
     "src/tex/preamble.ts",
     "src/tex/render.ts",
+    "src/tex/scan-work.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
     "src/tex/tfm.ts",
@@ -176,6 +178,7 @@
       "test/unit/plot-pdf.test.ts"
     ],
     "src/browser/page.ts": [
+      "test/integration/browser-svg-page-policy.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/unit/browser-page.test.ts"
     ],
@@ -188,7 +191,12 @@
       "test/unit/plot-html.test.ts",
       "test/unit/three-pinned.test.ts"
     ],
+    "src/browser/processes.ts": [
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-render.test.ts"
+    ],
     "src/browser/profile.ts": [
+      "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-render.test.ts"
     ],
     "src/browser/proxy.ts": [
@@ -202,7 +210,10 @@
       "test/unit/browser-kill-tree.test.ts"
     ],
     "src/config.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -212,6 +223,7 @@
       "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
+      "test/scripts/release-requirements.test.mjs",
       "test/unit/assets.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/config-assets.test.ts",
@@ -244,7 +256,10 @@
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -320,7 +335,10 @@
       "test/unit/html-md-render.test.ts"
     ],
     "src/index.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -359,6 +377,7 @@
     "src/mermaid/backend-png.ts": [],
     "src/mermaid/backend-svg.ts": [],
     "src/mermaid/browser.ts": [
+      "test/integration/browser-svg-page-policy.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/unit/browser-pinned.test.ts"
     ],
@@ -527,6 +546,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/pairs.ts": [
+      "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
@@ -588,6 +608,7 @@
     ],
     "src/svg/safe.ts": [
       "test/unit/mermaid-xml.test.ts",
+      "test/unit/svg-animation.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/tex-svg-sanitize.test.ts"
     ],
@@ -645,6 +666,10 @@
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/run.ts": [],
+    "src/tex/scan-work.ts": [
+      "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
+    ],
     "src/tex/specials.ts": [
       "test/unit/tex-specials.test.ts"
     ],
@@ -665,7 +690,10 @@
     ],
     "src/tex/wasm.ts": [],
     "src/types.ts": [
+      "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -675,6 +703,7 @@
       "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
+      "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -711,6 +740,7 @@
       "test/unit/plot-pdf.test.ts"
     ],
     "src/worker/run.ts": [
+      "test/integration/browser-lifetime.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -723,7 +753,28 @@
     "trials/t4-browser/measure.mjs": []
   },
   "testToSourceMap": {
+    "test/integration/browser-egress.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
     "test/integration/browser-element.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/browser-lifetime.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/browser/profile.ts",
+      "src/browser/processes.ts",
+      "src/worker/run.ts"
+    ],
+    "test/integration/browser-navigation.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/config.ts",
@@ -735,7 +786,12 @@
       "src/config.ts",
       "src/types.ts",
       "src/browser/render.ts",
-      "src/browser/profile.ts"
+      "src/browser/profile.ts",
+      "src/browser/processes.ts"
+    ],
+    "test/integration/browser-svg-page-policy.test.ts": [
+      "src/browser/page.ts",
+      "src/mermaid/browser.ts"
     ],
     "test/integration/gallery.test.ts": [],
     "test/integration/mermaid-browser-capture.test.ts": [
@@ -818,6 +874,16 @@
     ],
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
+    "test/scripts/docs-truth.test.mjs": [
+      "src/types.ts",
+      "src/pairs.ts"
+    ],
+    "test/scripts/release-guard.test.mjs": [],
+    "test/scripts/release-procedure.test.mjs": [],
+    "test/scripts/release-requirements.test.mjs": [
+      "src/config.ts"
+    ],
+    "test/scripts/temp-leaks.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
@@ -1216,6 +1282,9 @@
       "src/types.ts"
     ],
     "test/unit/review-page.test.ts": [],
+    "test/unit/svg-animation.test.ts": [
+      "src/svg/safe.ts"
+    ],
     "test/unit/svg-compare.test.ts": [],
     "test/unit/svg-output-safety.test.ts": [
       "src/index.ts",
@@ -1255,6 +1324,7 @@
       "src/errors.ts",
       "src/registry.ts",
       "src/tex/bundles.ts",
+      "src/tex/scan-work.ts",
       "src/tex/stage.ts"
     ],
     "test/unit/tex-detect-scale.test.ts": [
@@ -1263,7 +1333,8 @@
       "src/config.ts",
       "src/types.ts",
       "src/tex/detect.ts",
-      "src/tex/preamble.ts"
+      "src/tex/preamble.ts",
+      "src/tex/scan-work.ts"
     ],
     "test/unit/tex-detect.test.ts": [
       "src/tex/detect.ts"

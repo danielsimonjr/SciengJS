@@ -101,15 +101,23 @@ describe("THIRD_PARTY_NOTICES.md", () => {
   });
 
   test("it names each package of the Mermaid licence file under the licence that the file gives", () => {
-    const entries = [...read("assets/licenses/mermaid-bundle.txt").matchAll(/^==== (\S+)@(\S+) \((.*)\) ====$/gm)]
-      .map((m) => ({ name: m[1], version: m[2], licence: m[3].replace(/^\((.*)\)$/, "$1") }));
+    const licenceFile = read("assets/licenses/mermaid-bundle.txt");
+    const headers = [...licenceFile.matchAll(/^==== (\S+)@(\S+) \((.*)\) ====$/gm)];
+    /** The licence of an entry. An entry marked "see the text" gets the licence that its own text names. */
+    const licenceOf = (m, index) => {
+      if (m[3] !== "see the text") return m[3].replace(/^\((.*)\)$/, "$1");
+      const text = licenceFile.slice(m.index + m[0].length, headers[index + 1]?.index ?? licenceFile.length);
+      return /MIT License|Permission is hereby granted, free of charge/.test(text) ? "MIT" : m[3];
+    };
+    const entries = headers.map((m, i) => ({ name: m[1], version: m[2], licence: licenceOf(m, i) }));
     expect(entries.length).toBeGreaterThan(50);
     const mermaid = section(notices, "### Mermaid (MIT)");
     const bullets = mermaid.split("\n").filter((l) => l.startsWith("- "));
     const missing = entries.filter((e) => {
-      const line = bullets.find((l) => l.startsWith(`- ${e.licence}:`));
-      if (line === undefined) return true;
-      return !line.includes(`\`${e.name}\``) && !(e.name.startsWith("d3-") && line.includes("`d3-*`"));
+      if (e.name === "mermaid") return !mermaid.includes(`\`mermaid\` ${e.version}`);
+      const lines = bullets.filter((l) => l.startsWith(`- ${e.licence}:`));
+      if (lines.length === 0) return true;
+      return !lines.some((line) => line.includes(`\`${e.name}\``) || (e.name.startsWith("d3-") && line.includes("`d3-*`")));
     });
     expect(missing.map((e) => `${e.name}@${e.version} (${e.licence})`)).toEqual([]);
     expect(mermaid).toContain(`holds the licence text of each of the ${entries.length} packages`);

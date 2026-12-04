@@ -6,7 +6,9 @@ test("the forced flags route every connection through the refusing proxy and sto
   expect(flags).toContain("--proxy-server=http://127.0.0.1:12345");
   expect(flags).toContain("--proxy-bypass-list=<-loopback>");
   expect(flags).toContain("--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1");
+  expect(flags).toContain("--webrtc-ip-handling-policy=disable_non_proxied_udp");
   expect(flags).toContain("--force-webrtc-ip-handling-policy=disable_non_proxied_udp");
+  expect(flags).toContain("--disable-quic");
 });
 
 test("the flags start a headless browser on the given profile and never disable the sandbox", () => {

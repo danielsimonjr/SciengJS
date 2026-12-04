@@ -2,7 +2,7 @@ import { blockedWarnings, browserPathOf } from "../browser/input.ts";
 import { createHash } from "node:crypto";
 import { MERMAID_CDN_URL, MERMAID_FILE, MERMAID_SHA256 } from "../browser/pinned.ts";
 import { RenderError } from "../errors.ts";
-import { mermaidPageHtml, svgPageHtml } from "../browser/page.ts";
+import { mermaidPageHtml, svgPageHtml, SVG_PAGE_POLICY } from "../browser/page.ts";
 import { renderHtmlPage, type HtmlFormat, type HtmlPageRequest, type PinnedBytes } from "../browser/render.ts";
 import { readAsset } from "../assets.ts";
 
@@ -56,7 +56,14 @@ export async function drawMermaidInBrowser(
 /** Draws the SVG of a native Mermaid diagram to pdf in the browser. */
 export async function drawSvgToPdf(svg: string, settings: BrowserSettings): Promise<BrowserDraw> {
   const browser = browserPathOf(settings.browser);
-  const out = await renderHtmlPage({ html: svgPageHtml(svg), format: "pdf", browser, timeoutMs: settings.timeoutMs });
+  const out = await renderHtmlPage({
+    html: svgPageHtml(svg),
+    policy: SVG_PAGE_POLICY,
+    fitToDiagram: true,
+    format: "pdf",
+    browser,
+    timeoutMs: settings.timeoutMs,
+  });
   return { bytes: out.bytes, warnings: blockedWarnings(out.blocked) };
 }
 

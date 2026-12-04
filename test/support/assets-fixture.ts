@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -45,6 +45,37 @@ export function makeScratch(prefix: string): string {
 /** Removes a temporary root. */
 export function removeScratch(root: string): void {
   rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}
+
+/** A temporary folder that holds the pinned Mermaid file, as the build copies it. A test file calls create in beforeAll and remove in afterAll. */
+export interface MermaidAssets {
+  /** The URL of the assets folder, with a trailing slash. Empty before create. */
+  readonly url: string;
+  create(): void;
+  remove(): void;
+}
+
+/** Makes the holder of a temporary assets folder with the pinned Mermaid file. The folder name starts with prefix. */
+export function mermaidAssets(prefix: string): MermaidAssets {
+  let root = "";
+  let url = "";
+  return {
+    get url() {
+      return url;
+    },
+    create() {
+      root = makeScratch(prefix);
+      const folder = join(root, "assets");
+      mkdirSync(folder, { recursive: true });
+      copyFileSync(createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"), join(folder, "mermaid.min.js"));
+      url = pathToFileURL(folder).href + "/";
+    },
+    remove() {
+      if (root !== "") removeScratch(root);
+      root = "";
+      url = "";
+    },
+  };
 }
 
 /** Creates a folder under root with the given files, and returns its URL with a trailing slash. */

@@ -2,14 +2,11 @@
  * Every pdf that the browser stage prints from one SVG has one page. The test counts the page objects of the pdf
  * and reads the media box of the page. A cad drawing gives one A4 landscape page.
  */
-import { describe, expect, test } from "bun:test";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync } from "node:fs";
-import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { render } from "../../src/index.ts";
 import type { RenderRequest } from "../../src/index.ts";
+import { mermaidAssets } from "../support/assets-fixture.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -41,19 +38,13 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
 ];
 
-/** A folder that holds the pinned Mermaid file, as the build copies it. A checkout with no build has no assets folder. */
-function assetsWithMermaid(): string {
-  const folder = join(mkdtempSync(join(tmpdir(), "sciengjs-pdf-assets-")), "assets");
-  mkdirSync(folder, { recursive: true });
-  copyFileSync(createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"), join(folder, "mermaid.min.js"));
-  return pathToFileURL(folder).href + "/";
-}
-
 describe.skipIf(!haveBrowser)("pdf of one SVG", () => {
-  const assetsUrl = haveBrowser ? assetsWithMermaid() : "";
+  const assets = mermaidAssets("sciengjs-pdf-assets-");
+  beforeAll(() => assets.create());
+  afterAll(() => assets.remove());
   for (const c of CASES) {
     test(`${c.name} to pdf gives one page`, async () => {
-      const out = await render(c.request, { browser: browserPath, assetsUrl });
+      const out = await render(c.request, { browser: browserPath, assetsUrl: assets.url });
       const pages = pagesOf(out.bytes);
       expect(pages.count).toBe(1);
       expect(pages.boxes.length).toBe(1);

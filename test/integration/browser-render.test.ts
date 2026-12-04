@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Socket } from "node:net";
 import { join } from "node:path";
@@ -7,6 +6,7 @@ import { tmpdir } from "node:os";
 import { render } from "../../src/index.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
 import { PROFILE_PREFIX } from "../../src/browser/profile.ts";
+import { processesHolding as processesOf } from "../../src/browser/processes.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -38,17 +38,6 @@ c.putImageData(img, 0, 0);
 function pngSize(bytes: Uint8Array): { width: number; height: number } {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   return { width: view.getUint32(16), height: view.getUint32(20) };
-}
-
-/** The command lines of the live processes that name the profile. The profile path attributes a process to this render. */
-function processesOf(profile: string): string[] {
-  if (process.platform === "win32") {
-    const script = "Get-CimInstance Win32_Process | ForEach-Object { $_.CommandLine } | Where-Object { $_ }";
-    const out = execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], { encoding: "utf8" });
-    return out.split(/\r?\n/).filter((line) => line.includes(profile) && !line.includes("Get-CimInstance"));
-  }
-  const out = execFileSync("ps", ["-eo", "args"], { encoding: "utf8" });
-  return out.split("\n").filter((line) => line.includes(profile));
 }
 
 function profilesLeft(): string[] {
@@ -98,27 +87,7 @@ describe.skipIf(!haveBrowser)("browser stage", () => {
     expect(profilesLeft()).toEqual(before);
   }, 60000);
 
-  test("a hung page rejects with E_TIMEOUT and leaves no browser process and no profile", async () => {
-    let profile = "";
-    const started = Date.now();
-    let error: unknown;
-    try {
-      await renderHtmlPage({
-        html: "<!DOCTYPE html><script>for(;;){}</script>",
-        format: "png", width: 100, height: 100, scale: 1,
-        browser: browserPath, timeoutMs: 10000,
-        onProfile: (dir) => { profile = dir; },
-      });
-    } catch (err) {
-      error = err;
-    }
-    expect(error).toMatchObject({ code: "E_TIMEOUT" });
-    expect((error as Error).message).toContain("did not load in time");
-    expect(Date.now() - started).toBeLessThan(15000);
-    expect(profile.startsWith(join(tmpdir(), PROFILE_PREFIX))).toBe(true);
-    expect(existsSync(profile)).toBe(false);
-    expect(processesOf(profile)).toEqual([]);
-  }, 60000);
+  // The hung-page and flood cases run through the public render and the real worker: test/integration/browser-lifetime.test.ts.
 
   test("a page cannot reach a local server by fetch, WebSocket, frame or window.open", async () => {
     const connections: Socket[] = [];

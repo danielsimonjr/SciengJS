@@ -1,0 +1,132 @@
+{
+  "mutants": [
+    {
+      "id": "am-1",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"d\", \"points\", \"x\", \"y\", \"x1\", \"y1\", \"x2\", \"y2\", \"cx\", \"cy\", \"r\", \"rx\", \"ry\", \"fx\", \"fy\",",
+      "replacement": "\"d\", \"points\", \"x\", \"y\", \"x1\", \"y1\", \"x2\", \"y2\", \"fx\", \"fy\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-2",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"d\", \"points\", \"x\", \"y\", \"x1\", \"y1\", \"x2\", \"y2\", \"cx\", \"cy\", \"r\", \"rx\", \"ry\", \"fx\", \"fy\",",
+      "replacement": "\"d\", \"x\", \"y\", \"x1\", \"y1\", \"x2\", \"y2\", \"cx\", \"cy\", \"r\", \"rx\", \"ry\", \"fx\", \"fy\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-3",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"clip-path\", \"clip-rule\", \"mask\", \"filter\", \"marker-start\", \"marker-mid\", \"marker-end\",\n  \"stop-color\"",
+      "replacement": "\"clip-rule\", \"marker-start\", \"marker-end\",\n  \"stop-color\"",
+      "equivalent": null
+    },
+    {
+      "id": "am-4",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"stop-color\", \"stop-opacity\", \"flood-color\", \"flood-opacity\", \"font-family\"",
+      "replacement": "\"font-family\"",
+      "equivalent": null
+    },
+    {
+      "id": "am-5",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"href\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-6",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"xlink:href\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-7",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"style\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-8",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"class\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-9",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"id\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-10",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"onbegin\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-11",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"k2\", \"k3\", \"k4\", \"radius\",",
+      "replacement": "\"k2\", \"k3\", \"k4\", \"radius\", \"attributeName\",",
+      "equivalent": null
+    },
+    {
+      "id": "am-12",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "ANIMATED_ATTRIBUTES.has(value) ? \"keep\" : \"element\"",
+      "replacement": "ANIMATED_ATTRIBUTES.has(value.trim()) ? \"keep\" : \"element\"",
+      "equivalent": null
+    },
+    {
+      "id": "am-13",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "ANIMATED_ATTRIBUTES.has(value) ? \"keep\" : \"element\"",
+      "replacement": "ANIMATED_ATTRIBUTES.has(value.toLowerCase()) ? \"keep\" : \"element\"",
+      "equivalent": null
+    },
+    {
+      "id": "am-14",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "ANIMATED_ATTRIBUTES.has(value) ? \"keep\" : \"element\"",
+      "replacement": "ANIMATED_ATTRIBUTES.has(value) ? \"keep\" : \"drop\"",
+      "equivalent": null
+    },
+    {
+      "id": "am-15",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "if (value.includes(\"\\\\\") || /url\\s*\\(/i.test(value) || /@import",
+      "replacement": "if (value.includes(\"\\\\\") || /@import",
+      "equivalent": null
+    },
+    {
+      "id": "am-16",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-animation.test.ts",
+      "original": "\"baseline-shift\", \"letter-spacing\", \"word-spacing\",\n]);",
+      "replacement": "\"baseline-shift\", \"letter-spacing\",\n]);",
+      "equivalent": null
+    }
+  ]
+}

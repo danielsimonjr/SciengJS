@@ -8,58 +8,61 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 345
+**Total files**: 363
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 119 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
+| `build-entry` | 120 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
-| `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 180 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 39 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 194 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 41 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **345** | |
+| **Total** | **363** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 126 |
-| `tests` | 180 |
-| `tools` | 39 |
+| `src` | 128 |
+| `tests` | 194 |
+| `tools` | 41 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 226 |
-| `@danielsimonjr/sciengjs` | 119 |
+| `(root)` | 242 |
+| `@danielsimonjr/sciengjs` | 121 |
 
 ## All files
 
 | File | Package | Area | Disposition | Lines |
 | --- | --- | --- | --- | --: |
+| `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 99 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 41 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 107 |
+| `scripts/release-guard.mjs` | (root) | tools | tool | 706 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 23 |
 | `src/browser/cdp.ts` | @danielsimonjr/sciengjs | src | build-entry | 220 |
 | `src/browser/element.ts` | @danielsimonjr/sciengjs | src | build-entry | 93 |
-| `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 38 |
+| `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 42 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
-| `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 122 |
-| `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 71 |
+| `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 125 |
+| `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 83 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
-| `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 35 |
+| `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
+| `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 46 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 617 |
-| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 251 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 683 |
+| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 259 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 150 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 58 |
 | `src/graph/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
@@ -85,7 +88,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mermaid/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 21 |
 | `src/mermaid/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 28 |
 | `src/mermaid/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
-| `src/mermaid/browser.ts` | @danielsimonjr/sciengjs | src | build-entry | 75 |
+| `src/mermaid/browser.ts` | @danielsimonjr/sciengjs | src | build-entry | 82 |
 | `src/mermaid/class.ts` | @danielsimonjr/sciengjs | src | build-entry | 252 |
 | `src/mermaid/common.ts` | @danielsimonjr/sciengjs | src | build-entry | 158 |
 | `src/mermaid/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 29 |
@@ -112,7 +115,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/glb.ts` | @danielsimonjr/sciengjs | src | build-entry | 206 |
 | `src/mesh/holes.ts` | @danielsimonjr/sciengjs | src | build-entry | 172 |
 | `src/mesh/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
-| `src/mesh/occt-import-js.d.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
+| `src/mesh/occt-import-js.d.ts` | @danielsimonjr/sciengjs | src | orphan | 9 |
 | `src/mesh/part-frame.ts` | @danielsimonjr/sciengjs | src | build-entry | 144 |
 | `src/mesh/pinned-three.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
 | `src/mesh/read.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
@@ -134,7 +137,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/raster/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
 | `src/raster/warnings.ts` | @danielsimonjr/sciengjs | src | build-entry | 181 |
 | `src/registry.ts` | @danielsimonjr/sciengjs | src | build-entry | 86 |
-| `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 399 |
+| `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 416 |
 | `src/sysml/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/sysml/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
@@ -147,13 +150,14 @@ This report lists each source file that the map census finds, with a disposition
 | `src/tex/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/tex/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/tex/bundles.ts` | @danielsimonjr/sciengjs | src | build-entry | 243 |
-| `src/tex/detect.ts` | @danielsimonjr/sciengjs | src | build-entry | 482 |
+| `src/tex/detect.ts` | @danielsimonjr/sciengjs | src | build-entry | 492 |
 | `src/tex/dvi.ts` | @danielsimonjr/sciengjs | src | build-entry | 319 |
 | `src/tex/host.ts` | @danielsimonjr/sciengjs | src | build-entry | 338 |
 | `src/tex/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
-| `src/tex/preamble.ts` | @danielsimonjr/sciengjs | src | build-entry | 223 |
+| `src/tex/preamble.ts` | @danielsimonjr/sciengjs | src | build-entry | 227 |
 | `src/tex/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
 | `src/tex/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 93 |
+| `src/tex/scan-work.ts` | @danielsimonjr/sciengjs | src | build-entry | 32 |
 | `src/tex/specials.ts` | @danielsimonjr/sciengjs | src | build-entry | 166 |
 | `src/tex/stage.ts` | @danielsimonjr/sciengjs | src | build-entry | 140 |
 | `src/tex/tfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 38 |
@@ -162,24 +166,28 @@ This report lists each source file that the map census finds, with a disposition
 | `src/tex/wasm.ts` | @danielsimonjr/sciengjs | src | build-entry | 26 |
 | `src/types.ts` | @danielsimonjr/sciengjs | src | build-entry | 71 |
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 2 |
-| `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 31 |
-| `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 66 |
-| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 183 |
+| `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 33 |
+| `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 68 |
+| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 232 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
 | `test/corpus/regenerate-dot.ts` | (root) | tests | test | 24 |
 | `test/corpus/regenerate-mermaid.ts` | (root) | tests | test | 45 |
 | `test/corpus/regenerate-sysml.ts` | (root) | tests | test | 46 |
 | `test/corpus/regenerate-tikz.ts` | (root) | tests | test | 49 |
+| `test/integration/browser-egress.test.ts` | (root) | tests | test | 123 |
 | `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
-| `test/integration/browser-render.test.ts` | (root) | tests | test | 170 |
+| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 97 |
+| `test/integration/browser-navigation.test.ts` | (root) | tests | test | 55 |
+| `test/integration/browser-render.test.ts` | (root) | tests | test | 139 |
+| `test/integration/browser-svg-page-policy.test.ts` | (root) | tests | test | 39 |
 | `test/integration/gallery.test.ts` | (root) | tests | test | 93 |
-| `test/integration/mermaid-browser-capture.test.ts` | (root) | tests | test | 111 |
-| `test/integration/mermaid-browser.test.ts` | (root) | tests | test | 85 |
+| `test/integration/mermaid-browser-capture.test.ts` | (root) | tests | test | 107 |
+| `test/integration/mermaid-browser.test.ts` | (root) | tests | test | 74 |
 | `test/integration/mesh-viewer.test.ts` | (root) | tests | test | 162 |
 | `test/integration/page-checker.test.ts` | (root) | tests | test | 124 |
-| `test/integration/pdf-pages.test.ts` | (root) | tests | test | 70 |
+| `test/integration/pdf-pages.test.ts` | (root) | tests | test | 61 |
 | `test/integration/plot-pdf.test.ts` | (root) | tests | test | 139 |
-| `test/integration/svg-output-safety-browser.test.ts` | (root) | tests | test | 114 |
+| `test/integration/svg-output-safety-browser.test.ts` | (root) | tests | test | 106 |
 | `test/integration/tex-libraries.test.ts` | (root) | tests | test | 174 |
 | `test/integration/tex-render.test.ts` | (root) | tests | test | 61 |
 | `test/integration/tex-special-markup.test.ts` | (root) | tests | test | 93 |
@@ -188,11 +196,13 @@ This report lists each source file that the map census finds, with a disposition
 | `test/integration/viewer-watch.test.ts` | (root) | tests | test | 141 |
 | `test/mutation/run-mutants.mjs` | (root) | tests | test | 254 |
 | `test/mutation/run-mutants.test.ts` | (root) | tests | test | 309 |
+| `test/node/backends/browser-oom.mjs` | (root) | tests | test | 17 |
 | `test/node/backends/heap.mjs` | (root) | tests | test | 5 |
 | `test/node/backends/loop.mjs` | (root) | tests | test | 6 |
 | `test/node/backends/ok.mjs` | (root) | tests | test | 4 |
 | `test/node/backends/tex-source.mjs` | (root) | tests | test | 35 |
 | `test/node/browser-gates.mjs` | (root) | tests | test | 153 |
+| `test/node/browser-lifetime.node.mjs` | (root) | tests | test | 34 |
 | `test/node/browser-probe.mjs` | (root) | tests | test | 204 |
 | `test/node/browser-probe.node.mjs` | (root) | tests | test | 73 |
 | `test/node/eval-render.node.mjs` | (root) | tests | test | 17 |
@@ -203,30 +213,37 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/tex-timeout.node.mjs` | (root) | tests | test | 48 |
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
 | `test/node/worker.node.mjs` | (root) | tests | test | 45 |
+| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 174 |
+| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 745 |
+| `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 111 |
+| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 115 |
+| `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 100 |
 | `test/smoke/smoke.mjs` | (root) | tests | test | 242 |
-| `test/support/assets-fixture.ts` | (root) | tests | test | 100 |
+| `test/support/assets-fixture.ts` | (root) | tests | test | 131 |
 | `test/support/bun-scan.ts` | (root) | tests | test | 62 |
 | `test/support/edge-parts.ts` | (root) | tests | test | 62 |
 | `test/support/gallery.ts` | (root) | tests | test | 198 |
 | `test/support/glb-reader.ts` | (root) | tests | test | 172 |
 | `test/support/network-guard.ts` | (root) | tests | test | 44 |
+| `test/support/network-spy.mjs` | (root) | tests | test | 37 |
 | `test/support/page-checker.ts` | (root) | tests | test | 414 |
 | `test/support/pdf-inspect.ts` | (root) | tests | test | 100 |
 | `test/support/png-decode.ts` | (root) | tests | test | 114 |
-| `test/support/process-list.ts` | (root) | tests | test | 34 |
+| `test/support/process-list.ts` | (root) | tests | test | 2 |
 | `test/support/rejections.ts` | (root) | tests | test | 51 |
 | `test/support/review-page.ts` | (root) | tests | test | 48 |
 | `test/support/settings.ts` | (root) | tests | test | 24 |
+| `test/support/stubs/stub-browser-crash.ts` | (root) | tests | test | 19 |
 | `test/support/stubs/stub-dot.ts` | (root) | tests | test | 26 |
 | `test/support/stubs/stub-echo.ts` | (root) | tests | test | 5 |
 | `test/support/stubs/stub-foreign-error.ts` | (root) | tests | test | 14 |
 | `test/support/svg-compare.ts` | (root) | tests | test | 74 |
-| `test/support/svg-invariant.ts` | (root) | tests | test | 131 |
+| `test/support/svg-invariant.ts` | (root) | tests | test | 141 |
 | `test/support/sysml-corpus.ts` | (root) | tests | test | 11 |
 | `test/support/test-registry.ts` | (root) | tests | test | 33 |
 | `test/support/tex-engine.ts` | (root) | tests | test | 56 |
 | `test/support/tex-fixtures.ts` | (root) | tests | test | 216 |
-| `test/support/tikz-corpus.ts` | (root) | tests | test | 39 |
+| `test/support/tikz-corpus.ts` | (root) | tests | test | 51 |
 | `test/support/xml-wellformed.ts` | (root) | tests | test | 45 |
 | `test/tex-tools/etrip-gate.test.mjs` | (root) | tests | test | 149 |
 | `test/tex-tools/library-table.test.mjs` | (root) | tests | test | 97 |
@@ -237,12 +254,12 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-capture.test.ts` | (root) | tests | test | 134 |
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
-| `test/unit/browser-flags.test.ts` | (root) | tests | test | 32 |
-| `test/unit/browser-input.test.ts` | (root) | tests | test | 109 |
+| `test/unit/browser-flags.test.ts` | (root) | tests | test | 34 |
+| `test/unit/browser-input.test.ts` | (root) | tests | test | 117 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
 | `test/unit/browser-page.test.ts` | (root) | tests | test | 46 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
-| `test/unit/browser-pinned.test.ts` | (root) | tests | test | 66 |
+| `test/unit/browser-pinned.test.ts` | (root) | tests | test | 70 |
 | `test/unit/browser-proxy.test.ts` | (root) | tests | test | 51 |
 | `test/unit/browser-stage.test.ts` | (root) | tests | test | 64 |
 | `test/unit/cad-build.test.ts` | (root) | tests | test | 252 |
@@ -316,6 +333,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 98 |
 | `test/unit/render.test.ts` | (root) | tests | test | 174 |
 | `test/unit/review-page.test.ts` | (root) | tests | test | 61 |
+| `test/unit/svg-animation.test.ts` | (root) | tests | test | 256 |
 | `test/unit/svg-compare.test.ts` | (root) | tests | test | 74 |
 | `test/unit/svg-output-safety.test.ts` | (root) | tests | test | 201 |
 | `test/unit/svg-sanitize.test.ts` | (root) | tests | test | 203 |
@@ -326,8 +344,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/teardown.test.ts` | (root) | tests | test | 33 |
 | `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 273 |
 | `test/unit/tex-bundles.test.ts` | (root) | tests | test | 179 |
-| `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 116 |
-| `test/unit/tex-detect-scale.test.ts` | (root) | tests | test | 117 |
+| `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 129 |
+| `test/unit/tex-detect-scale.test.ts` | (root) | tests | test | 217 |
 | `test/unit/tex-detect.test.ts` | (root) | tests | test | 309 |
 | `test/unit/tex-dvi.test.ts` | (root) | tests | test | 229 |
 | `test/unit/tex-host-names.test.ts` | (root) | tests | test | 28 |
