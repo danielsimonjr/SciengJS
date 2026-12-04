@@ -353,7 +353,9 @@ The `pdf` output is a one-page third-angle drawing of the model on A4 landscape 
 - The drawing has three views: the front view, the top view and the right view. The front view is at the bottom left. The top view is directly above the front view. The right view is directly to the right of the front view. The gap between two views is 15 millimetres.
 - The front view shows the X axis to the right and the Z axis up. The top view shows the X axis to the right and the Y axis up. The right view shows the Y axis to the right and the Z axis up.
 - Each closed contour of a view is one closed path. A hole is a path of its own.
-- Each view shows only the silhouette of the model: the outline and the through holes of the projection. The drawing does not show an edge inside the outline. So a blind hole, a pocket or a step inside the outline of a view is not visible in that view. The drawing has no hidden line.
+- Each view shows the outline and the through holes of the projection. It also shows the feature edges of the model. A feature edge is an open border, or an edge where two faces meet at an angle of more than 30 degrees. In a view across the axis of a round hole, the silhouette edges of the hole are feature edges.
+- A visible feature edge is a solid line. An edge that a nearer face covers is a hidden line, drawn dashed and thinner. So a blind hole, a pocket or a step inside the outline of a view shows as a hidden line.
+- The edge pass cuts each feature edge into at most 32 pieces. A piece that lies on a piece already drawn is not drawn again, and a visible piece wins over a hidden piece. The test is geometric: two edges on one line cover each other, also when their end points differ. The pass is linear in the number of pieces.
 - The drawing has three dimensions, in millimetres: the width (X), the depth (Y) and the height (Z).
 - The width is under the front view. The depth is right of the top view. The height is right of the right view.
 - A title block at the bottom right gives the title, the scale, the unit (mm) and the projection (third angle). The title block is 90 by 24 millimetres.
@@ -364,7 +366,7 @@ The `pdf` output is a one-page third-angle drawing of the model on A4 landscape 
 - The option `title` is a string of 1 to 80 characters. The default is the name of the model, or `model`. Any other option rejects with `E_INPUT`.
 - The render prints the drawing through the browser stage. The pdf has one page. A model with a colour gives a warning, because the pdf holds no colour.
 - A drawing with no contour rejects with `E_INPUT`. An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
-- The drawing has no hidden line, no section view, no cone symbol and no dimension of a single feature.
+- The drawing has no section view, no cone symbol and no dimension of a single feature.
 
 The `md` output is a report of the design for manufacture (DFM) of the model:
 
