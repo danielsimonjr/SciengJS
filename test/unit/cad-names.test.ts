@@ -122,8 +122,10 @@ describe("the name of a face group", () => {
   });
 
   test("the size bound counts a name once for each material, not once for each face", async () => {
-    const mesh = await built(doc({ type: "cube", size: 1, name: '"'.repeat(256), color: RED }));
+    // The cube is a child of the root, so its name is a face name. The name of the root is not.
+    const mesh = await built(doc({ type: "union", children: [{ type: "cube", size: 1, name: '"'.repeat(256), color: RED }] }));
     expect(mesh.faces).toHaveLength(1);
+    expect(mesh.faces[0]!.name).toBe('"'.repeat(256));
     const twice = { ...mesh, faces: [...mesh.faces, ...mesh.faces] };
     // The second face adds the bytes of one colour entry, and no bytes of the name: 256 characters of 6 bytes each.
     expect(threemfByteLength([twice]) - threemfByteLength([mesh])).toBeLessThan(256 * 6);

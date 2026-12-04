@@ -60,8 +60,8 @@
    "id": "edg-8",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (kept.some((k) => onSegment(mid, k.seg))) continue;",
-   "replacement": "if (false) continue;",
+   "original": "return onSegment(mid, k.seg);",
+   "replacement": "return false;",
    "equivalent": null
   },
   {

@@ -108,16 +108,16 @@
    "id": "cad-14",
    "file": "src/mesh/cad-document.ts",
    "test": "test/unit/cad-document.test.ts",
-   "original": "      return 4;\n",
-   "replacement": "      return 3;\n",
+   "original": "return { edges: 4, reach: Math.hypot(...size), grain: Math.min(...size) };",
+   "replacement": "return { edges: 3, reach: Math.hypot(...size), grain: Math.min(...size) };",
    "equivalent": null
   },
   {
    "id": "cad-15",
    "file": "src/mesh/cad-document.ts",
    "test": "test/unit/cad-document.test.ts",
-   "original": "      return points.length;",
-   "replacement": "      return points.length - 1;",
+   "original": "return { edges: points.length, reach: reachOfPoints(checked), grain: Infinity };",
+   "replacement": "return { edges: points.length - 1, reach: reachOfPoints(checked), grain: Infinity };",
    "equivalent": null
   },
   {
@@ -164,16 +164,16 @@
    "id": "cad-21",
    "file": "src/mesh/cad-document.ts",
    "test": "test/unit/cad-document.test.ts",
-   "original": "2 * edges * (divisions + 1) + 2 * edges",
-   "replacement": "2 * edges * divisions + 2 * edges",
+   "original": "2 * profile.edges * (divisions + 1) + 2 * profile.edges",
+   "replacement": "2 * profile.edges * divisions + 2 * profile.edges",
    "equivalent": null
   },
   {
    "id": "cad-22",
    "file": "src/mesh/cad-document.ts",
    "test": "test/unit/cad-document.test.ts",
-   "original": "2 * edges * segments + 2 * edges",
-   "replacement": "2 * edges * segments",
+   "original": "2 * profile.edges * segments + 2 * profile.edges",
+   "replacement": "2 * profile.edges * segments",
    "equivalent": null
   },
   {
@@ -196,8 +196,8 @@
    "id": "cad-25",
    "file": "src/mesh/cad-document.ts",
    "test": "test/unit/cad-document.test.ts",
-   "original": "if (n.every((c) => c === 0))",
-   "replacement": "if (n.some((c) => c === 0))",
+   "original": "if (length === 0) fail(",
+   "replacement": "if (length !== 0) fail(",
    "equivalent": null
   },
   {
