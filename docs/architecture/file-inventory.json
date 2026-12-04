@@ -1930,7 +1930,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 250
+      "loc": 256
     },
     {
       "file": "test/unit/svg-compare.test.ts",

@@ -316,7 +316,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 98 |
 | `test/unit/render.test.ts` | (root) | tests | test | 174 |
 | `test/unit/review-page.test.ts` | (root) | tests | test | 61 |
-| `test/unit/svg-animation.test.ts` | (root) | tests | test | 250 |
+| `test/unit/svg-animation.test.ts` | (root) | tests | test | 256 |
 | `test/unit/svg-compare.test.ts` | (root) | tests | test | 74 |
 | `test/unit/svg-output-safety.test.ts` | (root) | tests | test | 201 |
 | `test/unit/svg-sanitize.test.ts` | (root) | tests | test | 203 |
