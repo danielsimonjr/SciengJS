@@ -1,11 +1,11 @@
 {
-  "totalFiles": 369,
+  "totalFiles": 370,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 121,
     "test-only": 0,
     "orphan": 8,
-    "test": 199,
+    "test": 200,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 129,
-    "tests": 199
+    "tests": 200
   },
   "byPackage": {
-    "(root)": 247,
+    "(root)": 248,
     "@danielsimonjr/sciengjs": 122
   },
   "files": [
@@ -1210,6 +1210,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 45
+    },
+    {
+      "file": "test/scripts/docs-truth.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 174
     },
     {
       "file": "test/scripts/release-guard.test.mjs",

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 128,
-    "totalTestFiles": 146,
+    "totalTestFiles": 147,
     "testedCount": 95,
     "untestedCount": 33,
     "coveragePercent": "74.2",
@@ -560,6 +560,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/pairs.ts": [
+      "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
@@ -717,6 +718,7 @@
       "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
+      "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/gallery-page.test.ts",
@@ -888,6 +890,10 @@
     ],
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
+    "test/scripts/docs-truth.test.mjs": [
+      "src/types.ts",
+      "src/pairs.ts"
+    ],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
     "test/scripts/release-requirements.test.mjs": [
