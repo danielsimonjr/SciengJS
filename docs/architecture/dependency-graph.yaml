@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 322
+  totalFiles: 325
   totalModules: 3
-  totalExports: 809
+  totalExports: 814
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -622,6 +622,24 @@ modules:
         - CdpSocket
         - CdpConnection
         - connectCdp
+    src/browser/element.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/browser/input.ts
+          imports:
+            - MAX_DEVICE_PIXELS
+            - MAX_SIDE
+          typeOnly: false
+      exports:
+        - ELEMENT_FINDER
+        - ElementClip
+        - ElementCheck
+        - checkElementReport
     src/browser/flags.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -681,6 +699,7 @@ modules:
         - MAX_SIDE
         - MAX_SCALE
         - MAX_DEVICE_PIXELS
+        - MAX_SELECTOR_CHARS
         - MAX_BLOCKED_WARNINGS
         - MAX_WARNING_URL_CHARS
         - PngOptions
@@ -759,6 +778,11 @@ modules:
           imports:
             - CdpConnection
             - connectCdp
+          typeOnly: false
+        - file: src/browser/element.ts
+          imports:
+            - checkElementReport
+            - ELEMENT_FINDER
           typeOnly: false
         - file: src/browser/flags.ts
           imports:
@@ -3710,6 +3734,30 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
+    test/integration/browser-element.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - RenderRequest
+          typeOnly: true
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
+            - DecodedPng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+      exports: []
     test/integration/browser-render.test.ts:
       externalDependencies:
         - bun:test
@@ -4648,6 +4696,50 @@ modules:
             - CdpConnection
             - connectCdp
             - CdpSocket
+          typeOnly: false
+      exports: []
+    test/unit/browser-element.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/backend-pdf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/browser/backend-png.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/browser/element.ts
+          imports:
+            - checkElementReport
+            - ELEMENT_FINDER
+          typeOnly: false
+        - file: src/browser/input.ts
+          imports:
+            - MAX_DEVICE_PIXELS
+            - MAX_SELECTOR_CHARS
+            - MAX_SIDE
+            - parsePdfOptions
+            - parsePngOptions
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+            - rejection
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
           typeOnly: false
       exports: []
     test/unit/browser-flags.test.ts:
@@ -6784,32 +6876,32 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 322
-  totalSourceFiles: 322
+  totalTypeScriptFiles: 325
+  totalSourceFiles: 325
   totalModules: 3
-  totalLinesOfCode: 39451
-  totalExports: 809
-  entryRoots: 114
-  reachableFiles: 115
+  totalLinesOfCode: 39895
+  totalExports: 814
+  entryRoots: 115
+  reachableFiles: 116
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 106
+  totalTypeOnlyImports: 108
   noImporterFileCount: 8
-  unusedExportsCount: 58
+  unusedExportsCount: 60
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 163
-  totalFunctions: 327
+  totalInterfaces: 165
+  totalFunctions: 328
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 84
+  totalConstants: 86
   totalReExports: 193
 reachability:
   roots:
@@ -6828,6 +6920,7 @@ reachability:
     - src/browser/backend-pdf.ts
     - src/browser/backend-png.ts
     - src/browser/cdp.ts
+    - src/browser/element.ts
     - src/browser/flags.ts
     - src/browser/input.ts
     - src/browser/page.ts
@@ -6927,7 +7020,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 115
+  reachableCount: 116
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

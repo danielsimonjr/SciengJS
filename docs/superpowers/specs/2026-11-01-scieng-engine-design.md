@@ -381,6 +381,12 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
 ### HTML
 
 - HTML to PNG and HTML to PDF use the browser stage, with the network block of that stage.
+- HTML to PNG takes the options `width`, `height` and `scale`, and the option `selector`. The option `selector` is a CSS selector of 1 to 512 characters. The PNG then shows the box of the first element that matches the selector, at the device scale `scale`, and not the page.
+  - The selector goes to the page as the argument of a function call. The engine never writes it into script text.
+  - A selector with no match rejects with `E_INPUT`. A selector that is not CSS rejects with `E_INPUT`. An element with no size rejects with `E_INPUT`. An element that starts left of or above the page rejects with `E_INPUT`. Each message names the selector.
+  - More than one match gives a warning, and the PNG shows the first match.
+  - A side of the box over 16384 CSS pixels, or a box over 67108864 device pixels at the scale, rejects with `E_LIMIT`. The engine checks the box before the capture.
+  - HTML to PDF takes no option.
 - HTML to Markdown:
   - `parse5` parses the document. The option `browser: true` first loads the page in the browser stage. The converter then reads the DOM after the page scripts run.
   - The output is GitHub Flavored Markdown: headings, lists, task lists, tables, fenced code with its language, footnotes, links and images.

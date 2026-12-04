@@ -1,11 +1,11 @@
 {
-  "totalFiles": 322,
+  "totalFiles": 325,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 115,
+    "build-entry": 116,
     "test-only": 0,
     "orphan": 7,
-    "test": 161,
+    "test": 163,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 122,
-    "tests": 161
+    "src": 123,
+    "tests": 163
   },
   "byPackage": {
-    "(root)": 207,
-    "@danielsimonjr/sciengjs": 115
+    "(root)": 209,
+    "@danielsimonjr/sciengjs": 116
   },
   "files": [
     {
@@ -54,7 +54,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 19
+      "loc": 23
     },
     {
       "file": "src/browser/cdp.ts",
@@ -62,6 +62,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 220
+    },
+    {
+      "file": "src/browser/element.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 93
     },
     {
       "file": "src/browser/flags.ts",
@@ -82,7 +89,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 109
+      "loc": 122
     },
     {
       "file": "src/browser/page.ts",
@@ -117,7 +124,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 581
+      "loc": 617
     },
     {
       "file": "src/config.ts",
@@ -876,6 +883,13 @@
       "loc": 49
     },
     {
+      "file": "test/integration/browser-element.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 154
+    },
+    {
       "file": "test/integration/browser-render.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1294,6 +1308,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 157
+    },
+    {
+      "file": "test/unit/browser-element.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 144
     },
     {
       "file": "test/unit/browser-flags.test.ts",
