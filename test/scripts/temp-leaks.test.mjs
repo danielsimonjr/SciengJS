@@ -1,7 +1,7 @@
 // Tests of scripts/check-temp-leaks.mjs: a run that leaves a new project folder in the temporary folder fails.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { listEntries, loadPrefixes, newEntries } from "../../scripts/check-temp-leaks.mjs";
@@ -74,6 +74,20 @@ describe("check-temp-leaks", () => {
 describe("the helpers", () => {
   test("the shipped prefix file holds the prefixes of the engine folders", () => {
     expect(loadPrefixes(CONFIG)).toEqual(expect.arrayContaining(["sciengjs-", "scieng-"]));
+  });
+  test("each temporary folder that src makes has a prefix that the checker watches", () => {
+    const watched = loadPrefixes(CONFIG);
+    const found = [];
+    const srcRoot = join(import.meta.dir, "..", "..", "src");
+    for (const entry of readdirSync(srcRoot, { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".ts")) continue;
+      const text = readFileSync(join(entry.parentPath ?? entry.path, entry.name), "utf8");
+      if (!text.includes("mkdtempSync(")) continue;
+      for (const match of text.matchAll(/const [A-Z_]*PREFIX = "([^"]+)"/g)) found.push(match[1]);
+    }
+    expect(found.length).toBeGreaterThanOrEqual(2);
+    expect(found.filter((prefix) => !watched.some((w) => prefix.startsWith(w)))).toEqual([]);
+    expect(found).toContain("sciengjs-job-");
   });
   test("a prefix file with no list fails", () => {
     writeFileSync(join(root, "bad.json"), "{}");
