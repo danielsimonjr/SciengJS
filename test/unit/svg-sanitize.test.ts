@@ -18,7 +18,7 @@ function code(fn: () => unknown): string {
 
 describe("escapeXml", () => {
   test("escapes the five markup characters and replaces each forbidden character", () => {
-    expect(escapeXml(`a&b<c>d"e'f\u0001g\ud800`)).toBe("a&amp;b&lt;c&gt;d&quot;e&apos;f�g�");
+    expect(escapeXml(`a&b<c>d"e'f\u0001g\ud800`)).toBe("a&amp;b&lt;c&gt;d&quot;e&apos;f\ufffdg\ufffd");
     expect(escapeXml("plain \u{1f600}")).toBe("plain \u{1f600}");
   });
 });
@@ -106,6 +106,16 @@ describe("sanitizeSvg: removals", () => {
     expect(sanitizeSvg(wrap("<script><?pi x?></script><g/>")).svg).toBe(wrap("<g/>"));
   });
 
+  test("decodes a hexadecimal reference before the URL check", () => {
+    const r = sanitizeSvg(wrap('<a href="&#x6a;avascript:x"/>'));
+    expect(r.svg).toBe(wrap("<a/>"));
+  });
+
+  test("removes a style element whose attribute was also removed, with no repeated text", () => {
+    const r = sanitizeSvg(wrap("<style onload=\"x\">@import 'a';</style><g/>"));
+    expect(r.svg).toBe(wrap("<g/>"));
+  });
+
   test("gives one warning for many equal removals", () => {
     const r = sanitizeSvg(wrap('<g onload="a"/><g onload="b"/>'));
     expect(r.warnings).toEqual(["an attribute onload of g was removed"]);
@@ -113,9 +123,9 @@ describe("sanitizeSvg: removals", () => {
   });
 
   test("replaces each forbidden character with U+FFFD and warns once", () => {
-    const r = sanitizeSvg(wrap("<text id=\"a\u0001\">x\u0000y￿z\ud800</text>"));
+    const r = sanitizeSvg(wrap("<text id=\"a\u0001\">x\u0000y\uffffz\ud800</text>"));
     expect(r.warnings[0]).toBe(FORBIDDEN_CHAR_WARNING);
-    expect(r.svg).not.toMatch(/[\u0000\u0001￿\ud800]/);
+    expect(r.svg).not.toMatch(/[\u0000\u0001\uffff\ud800]/);
   });
 });
 
@@ -143,6 +153,9 @@ describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT",
     ["a comment that holds --", "<svg><!-- a -- b --></svg>"],
     ["an unclosed processing instruction", "<svg><?pi x</svg>"],
     ["a DOCTYPE with an internal subset", '<!DOCTYPE svg [<!ENTITY x "y">]><svg/>'],
+    ["a DOCTYPE with an empty internal subset", "<!DOCTYPE svg []><svg/>"],
+    ["a root svg in another namespace", '<svg xmlns="urn:x"/>'],
+    ["an element with no end tag at the end", "<svg><g>"],
     ["an unclosed DOCTYPE", "<!DOCTYPE svg"],
     ["a DOCTYPE after the root", "<svg/><!DOCTYPE svg>"],
     ["text outside the root", "x<svg/>"],
@@ -178,8 +191,8 @@ describe("cssSafe", () => {
 
 describe("xmlSafe", () => {
   test("keeps the edges of each allowed range", () => {
-    const kept = "\t\n\r ퟿�\u{10000}\u{10ffff}";
+    const kept = "\t\n\r ퟿\ufffd\u{10000}\u{10ffff}";
     expect(xmlSafe(kept)).toBe(kept);
-    expect(xmlSafe("\u001f￾")).toBe("��");
+    expect(xmlSafe("\u001f\ufffe")).toBe("\ufffd\ufffd");
   });
 });

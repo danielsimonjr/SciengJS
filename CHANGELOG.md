@@ -17,6 +17,8 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 ### Fixed
 
 - A TeX error in a `tikz` source gave a line number that was 2 or more higher than the line in the source. The wrapper added lines. The wrapper adds no line break now, so the line of an error is the line of the source. A `\documentclass` in a comment no longer makes the source a full document.
+=======
+- `dot` to `svg` wrote characters that XML 1.0 forbids (for example U+0001), and `dot` to `png` then failed with `E_INPUT`. Each such character now becomes U+FFFD with a warning, as in the Mermaid and plot stages.
 - The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
 - The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
 - The wall check and the gap check of the `md` report give the same verdict when the part is turned or moved. The checks cut the sections in a frame that comes from the flat faces of the part. Before, three parts failed when turned. A 10 mm cube with a 3 mm hole turned by [20, 30, 40] failed the wall check. A cup with a 2 mm rim and a slot turned 30 degrees failed the wall check. A pocketed cylinder turned 10 degrees about X failed the gap check. A real 0.5 mm wall, a 0.3 mm slot and a 0.3 mm fin still fail in each position. The section positions of a turned part are on the frame axes.
@@ -26,6 +28,9 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Security
 
+- `dot` to `svg` and `pdf`: a DOT `fontname`, `labelfontname` or HTML-like `FACE` value could close its SVG attribute and write elements, event handlers and a `<script>` into the SVG. In `dot` to `pdf` the script ran in the browser stage. Affected: all versions since 0.1.0 (Graphviz writes a font name with no escape). The graph stage now removes a font name that holds a character other than a letter, a digit, a space or `, . _ + -`, with a warning.
+- `mermaid` to `svg` through the browser stage kept remote references in node labels: `<img src>`, CSS `url()`, `<form action>` and `<video>` sources. Affected: all versions since 0.3.0. A `dot` hyperlink kept a `javascript:` URL. Affected: all versions since 0.1.0.
+- One text escape (`escapeXml`) and one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) now cover the SVG of the graph, Mermaid, SysML and plot stages. The sanitiser reads the SVG as strict XML 1.0, keeps only allow-listed elements, attributes, URLs and CSS, and rejects markup that is not well-formed with `E_INPUT`. A clean SVG keeps its bytes.
 - The lockfile moves `glob` from 14.0.3 to 14.0.6 and `minimatch` from 11.0.4 to 11.0.8. Both come in through `@mathjax/src`, `mj-context-menu` and `rimraf`. This clears the high advisory GHSA-cf2h-pxjq-68xw and the advisories GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-qxr8-q827-836c. No range in `package.json` changes.
 - One low advisory remains: KaTeX GHSA-238p-pmpm-9mq7. `mermaid` 11.17.2, a dev dependency, requires `katex` `^0.16.47`, and the fix is in 0.18.2.
 

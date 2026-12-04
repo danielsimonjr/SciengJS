@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 123,
-    "totalTestFiles": 121,
-    "testedCount": 89,
+    "totalSourceFiles": 121,
+    "totalTestFiles": 117,
+    "testedCount": 87,
     "untestedCount": 34,
-    "coveragePercent": "72.4",
+    "coveragePercent": "71.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 123,
-      "testedActive": 89,
+      "activeFiles": 121,
+      "testedActive": 87,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "72.4",
+      "percent": "71.9",
       "breakdown": {
         "active_untested": 34
       }
@@ -58,7 +58,6 @@
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
     "src/browser/cdp.ts",
-    "src/browser/element.ts",
     "src/browser/flags.ts",
     "src/browser/input.ts",
     "src/browser/page.ts",
@@ -107,7 +106,6 @@
     "src/mesh/edges.ts",
     "src/mesh/glb.ts",
     "src/mesh/index.ts",
-    "src/mesh/part-frame.ts",
     "src/mesh/pinned-three.ts",
     "src/mesh/read.ts",
     "src/mesh/stl.ts",
@@ -123,6 +121,7 @@
     "src/raster/index.ts",
     "src/raster/warnings.ts",
     "src/registry.ts",
+    "src/svg/safe.ts",
     "src/sysml/parse.ts",
     "src/sysml/render.ts",
     "src/sysml/tokens.ts",
@@ -132,7 +131,6 @@
     "src/tex/detect.ts",
     "src/tex/dvi.ts",
     "src/tex/host.ts",
-    "src/tex/preamble.ts",
     "src/tex/render.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
@@ -149,19 +147,14 @@
       "test/unit/assets.test.ts"
     ],
     "src/browser/backend-pdf.ts": [
-      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
     "src/browser/backend-png.ts": [
-      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
     "src/browser/cdp.ts": [
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-cdp.test.ts"
-    ],
-    "src/browser/element.ts": [
-      "test/unit/browser-element.test.ts"
     ],
     "src/browser/flags.ts": [
       "test/unit/browser-flags.test.ts"
@@ -169,7 +162,6 @@
     "src/browser/index.ts": [],
     "src/browser/input.ts": [
       "test/integration/plot-pdf.test.ts",
-      "test/unit/browser-element.test.ts",
       "test/unit/browser-input.test.ts",
       "test/unit/plot-pdf.test.ts"
     ],
@@ -199,13 +191,13 @@
       "test/unit/browser-kill-tree.test.ts"
     ],
     "src/config.ts": [
-      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
+      "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/assets.test.ts",
       "test/unit/config-assets.test.ts",
@@ -215,7 +207,8 @@
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-large.test.ts",
-      "test/unit/render.test.ts"
+      "test/unit/render.test.ts",
+      "test/unit/svg-output-safety.test.ts"
     ],
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
@@ -234,13 +227,13 @@
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
-      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
+      "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/browser-capture.test.ts",
       "test/unit/cad-document.test.ts",
@@ -257,6 +250,8 @@
       "test/unit/plot-svg.test.ts",
       "test/unit/plot-ticks.test.ts",
       "test/unit/render.test.ts",
+      "test/unit/svg-output-safety.test.ts",
+      "test/unit/svg-sanitize.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -282,8 +277,7 @@
     ],
     "src/graph/index.ts": [],
     "src/graph/text.ts": [
-      "test/unit/graph-svg-backend.test.ts",
-      "test/unit/mermaid-xml.test.ts"
+      "test/unit/graph-svg-backend.test.ts"
     ],
     "src/html/backend-md.ts": [],
     "src/html/convert.ts": [
@@ -303,18 +297,19 @@
       "test/unit/html-md-render.test.ts"
     ],
     "src/index.ts": [
-      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
+      "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
-      "test/unit/mermaid-route-lenient.test.ts"
+      "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/svg-output-safety.test.ts"
     ],
     "src/math/backend-pdf.ts": [
       "test/unit/math-backends.test.ts"
@@ -374,7 +369,6 @@
       "test/unit/mesh-3mf.test.ts"
     ],
     "src/mesh/backend-dfm.ts": [
-      "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/mesh/backend-dxf.ts": [
@@ -439,9 +433,6 @@
     "src/mesh/index.ts": [
       "test/integration/mesh-viewer.test.ts"
     ],
-    "src/mesh/part-frame.ts": [
-      "test/unit/mesh-dfm-orientation.test.ts"
-    ],
     "src/mesh/pinned-three.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-viewer.test.ts"
@@ -502,7 +493,8 @@
     "src/raster/index.ts": [
       "test/unit/graph-network.test.ts",
       "test/unit/mermaid-xml.test.ts",
-      "test/unit/raster.test.ts"
+      "test/unit/raster.test.ts",
+      "test/unit/svg-output-safety.test.ts"
     ],
     "src/raster/warnings.ts": [
       "test/unit/raster-warnings.test.ts"
@@ -524,6 +516,10 @@
       "test/unit/plot-registry.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
+    ],
+    "src/svg/safe.ts": [
+      "test/unit/mermaid-xml.test.ts",
+      "test/unit/svg-sanitize.test.ts"
     ],
     "src/sysml/backend-pdf.ts": [],
     "src/sysml/backend-png.ts": [],
@@ -549,16 +545,11 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/bundles.ts": [
-      "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundles.test.ts",
-      "test/unit/tex-core-preload.test.ts",
-      "test/unit/tex-libraries.test.ts"
+      "test/unit/tex-core-preload.test.ts"
     ],
     "src/tex/detect.ts": [
-      "test/integration/tex-libraries.test.ts",
-      "test/unit/tex-detect.test.ts",
-      "test/unit/tex-libraries.test.ts",
-      "test/unit/tex-preamble.test.ts"
+      "test/unit/tex-detect.test.ts"
     ],
     "src/tex/dvi.ts": [
       "test/unit/tex-dvi.test.ts"
@@ -568,9 +559,6 @@
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/index.ts": [],
-    "src/tex/preamble.ts": [
-      "test/unit/tex-preamble.test.ts"
-    ],
     "src/tex/render.ts": [
       "test/integration/tex-render.test.ts",
       "test/unit/tex-limits.test.ts"
@@ -581,7 +569,6 @@
     ],
     "src/tex/stage.ts": [
       "test/unit/tex-core-preload.test.ts",
-      "test/unit/tex-preamble.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/tfm.ts": [
@@ -596,13 +583,13 @@
     ],
     "src/tex/wasm.ts": [],
     "src/types.ts": [
-      "test/integration/browser-element.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
+      "test/integration/svg-output-safety-browser.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -610,7 +597,8 @@
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dxf.test.ts",
-      "test/unit/render.test.ts"
+      "test/unit/render.test.ts",
+      "test/unit/svg-output-safety.test.ts"
     ],
     "src/version.ts": [
       "test/unit/config-assets.test.ts",
@@ -618,14 +606,12 @@
     ],
     "src/worker/entry.ts": [],
     "src/worker/protocol.ts": [
-      "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
       "test/unit/mesh-3mf.test.ts",
-      "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
@@ -645,12 +631,6 @@
     "trials/t4-browser/measure.mjs": []
   },
   "testToSourceMap": {
-    "test/integration/browser-element.test.ts": [
-      "src/index.ts",
-      "src/errors.ts",
-      "src/config.ts",
-      "src/types.ts"
-    ],
     "test/integration/browser-render.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -712,9 +692,11 @@
       "src/config.ts",
       "src/types.ts"
     ],
-    "test/integration/tex-libraries.test.ts": [
-      "src/tex/bundles.ts",
-      "src/tex/detect.ts"
+    "test/integration/svg-output-safety-browser.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts"
     ],
     "test/integration/tex-render.test.ts": [
       "src/tex/render.ts"
@@ -729,7 +711,6 @@
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
-    "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
     "test/tex-tools/tangle.test.mjs": [],
     "test/tex-tools/trip-gate.test.mjs": [],
@@ -744,13 +725,6 @@
     ],
     "test/unit/browser-cdp.test.ts": [
       "src/browser/cdp.ts"
-    ],
-    "test/unit/browser-element.test.ts": [
-      "src/browser/backend-pdf.ts",
-      "src/browser/backend-png.ts",
-      "src/browser/element.ts",
-      "src/browser/input.ts",
-      "src/worker/protocol.ts"
     ],
     "test/unit/browser-flags.test.ts": [
       "src/browser/flags.ts"
@@ -932,7 +906,7 @@
     "test/unit/mermaid-xml.test.ts": [
       "src/graph/dot.ts",
       "src/mermaid/class.ts",
-      "src/graph/text.ts",
+      "src/svg/safe.ts",
       "src/mermaid/common.ts",
       "src/mermaid/render.ts",
       "src/mermaid/sequence.ts",
@@ -948,11 +922,6 @@
       "src/types.ts",
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
-    ],
-    "test/unit/mesh-dfm-orientation.test.ts": [
-      "src/mesh/backend-dfm.ts",
-      "src/worker/protocol.ts",
-      "src/mesh/part-frame.ts"
     ],
     "test/unit/mesh-dfm.test.ts": [
       "src/mesh/backend-dfm.ts",
@@ -1069,6 +1038,17 @@
     ],
     "test/unit/review-page.test.ts": [],
     "test/unit/svg-compare.test.ts": [],
+    "test/unit/svg-output-safety.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/raster/index.ts"
+    ],
+    "test/unit/svg-sanitize.test.ts": [
+      "src/errors.ts",
+      "src/svg/safe.ts"
+    ],
     "test/unit/sysml-backends.test.ts": [],
     "test/unit/sysml-corpus.test.ts": [
       "src/sysml/render.ts"
@@ -1103,18 +1083,9 @@
       "src/tex/host.ts",
       "src/tex/vfs.ts"
     ],
-    "test/unit/tex-libraries.test.ts": [
-      "src/tex/bundles.ts",
-      "src/tex/detect.ts"
-    ],
     "test/unit/tex-limits.test.ts": [
       "src/tex/host.ts",
       "src/tex/render.ts"
-    ],
-    "test/unit/tex-preamble.test.ts": [
-      "src/tex/detect.ts",
-      "src/tex/preamble.ts",
-      "src/tex/stage.ts"
     ],
     "test/unit/tex-specials.test.ts": [
       "src/tex/specials.ts"

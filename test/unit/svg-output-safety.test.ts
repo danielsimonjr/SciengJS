@@ -26,7 +26,7 @@ const PAYLOADS: readonly string[] = [
   "]]><script>alert(1)</script><![CDATA[",
   "<![CDATA[x]]>",
   "a\u0000b\u0001c\u0008d\u000bE\u000cf\u000eg\u001fh",
-  "x￾y￿z",
+  "x\ufffey\uffffz",
   "x\ud800y\udc00z",
   "javascript:alert(1)",
   " JaVaScRiPt:alert(1)",
@@ -136,11 +136,11 @@ describe("the reviewer payloads", () => {
   });
 
   test("F15: a DOT label with characters that XML forbids gives a valid SVG with U+FFFD, and a png", async () => {
-    const source = 'digraph { a [label="a\u0001b\u0008c\u000bd￾e"] }';
+    const source = 'digraph { a [label="a\u0001b\u0008c\u000bd\ufffee"] }';
     const out = await render({ type: "dot", format: "svg", source });
     const svg = dec.decode(out.bytes);
-    expect(svg).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/);
-    expect(svg).toContain("a�b�c�d�e");
+    expect(svg).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/);
+    expect(svg).toContain("a\ufffdb\ufffdc\ufffdd\ufffde");
     expect(out.warnings).toContain("each character outside the XML 1.0 range is shown as U+FFFD");
     const png = await render({ type: "dot", format: "png", source });
     expect([...png.bytes.slice(1, 4)]).toEqual([0x50, 0x4e, 0x47]);

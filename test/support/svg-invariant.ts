@@ -72,7 +72,7 @@ export function invariantFaults(svg: string): string[] {
     for (const a of m[3]!.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
       const attr = a[1]!;
       const value = decodeRefs(a[2] ?? a[3] ?? "");
-      const url = value.replace(/[\u0000- \u007f]/g, "").toLowerCase();
+      const url = value.replace(/[\u0000-\u0020\u007f]/g, "").toLowerCase();
       if (/^on/i.test(attr)) faults.push(`event handler ${attr} on ${name}`);
       if (/^(?:href|xlink:href|src|action|formaction|poster|data)$/.test(attr)) {
         if (name === "a") {

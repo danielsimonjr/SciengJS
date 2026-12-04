@@ -139,8 +139,7 @@ function decode(text: string, offset: number): string {
 
 /** The text of a URL as a browser reads its scheme: no ASCII whitespace or control character, lower case. */
 function normalUrl(value: string): string {
-  // eslint-disable-next-line no-control-regex
-  return value.replace(/[\u0000- \u007f]/g, "").toLowerCase();
+  return value.replace(/[\u0000-\u0020\u007f]/g, "").toLowerCase();
 }
 
 /** True when a hyperlink URL is a fragment, a relative path, or names an allowed scheme. */

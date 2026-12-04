@@ -150,4 +150,14 @@ describe("stripImageAttributes: font names", () => {
     expect(r.source).not.toContain("q&quot;");
     expect(r.source.length).toBe(src.length);
   });
+
+  test("blanks exactly the FACE attribute, and reads a lower-case face", () => {
+    const r = stripImageAttributes('a [label=<<FONT face="&quot;">x</FONT>>]');
+    expect(r.source).toBe("a [label=<<FONT " + " ".repeat('face="&quot;"'.length) + ">x</FONT>>]");
+  });
+
+  test("decodes an HTML-string font name before the check", () => {
+    const src = "a [fontname=<Times&#32;New>]";
+    expect(stripImageAttributes(src).removed).toEqual([]);
+  });
 });

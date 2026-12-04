@@ -77,8 +77,6 @@
     "graph": [
       "DotSvgResult",
       "dotToSvg",
-      "dropImageElements",
-      "dropStylesheetInstructions",
       "escapeDot",
       "escapeRecord",
       "readScale",
@@ -86,8 +84,7 @@
       "renderPng",
       "sourceText",
       "stripImageAttributes",
-      "svgDocumentToPng",
-      "xmlSafe"
+      "svgDocumentToPng"
     ],
     "html": [
       "convertHtml",
@@ -298,6 +295,13 @@
       "readAsset",
       "registryKey",
       "renderWithRegistry"
+    ],
+    "svg": [
+      "FORBIDDEN_CHAR_WARNING",
+      "cssSafe",
+      "escapeXml",
+      "sanitizeSvg",
+      "xmlSafe"
     ],
     "sysml": [
       "Attribute",

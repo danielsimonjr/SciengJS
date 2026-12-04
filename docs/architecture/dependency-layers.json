@@ -1003,7 +1003,7 @@
         ]
       },
       "src/graph/dot.ts": {
-        "description": "dot module",
+        "description": "Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1014,11 +1014,17 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "sanitizeSvg",
+              "xmlSafe"
+            ]
+          },
+          {
             "file": "./image.ts",
             "imports": [
-              "stripImageAttributes",
-              "dropImageElements",
-              "dropStylesheetInstructions"
+              "stripImageAttributes"
             ]
           }
         ],
@@ -1034,24 +1040,20 @@
         ]
       },
       "src/graph/image.ts": {
-        "description": "DOT identifiers take every byte from 0x80 upward, so every non-ASCII character counts as a letter.",
+        "description": "The attribute keys of a font name. Graphviz writes a font name into the SVG with no escape, so the scanner removes",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
-          "stripImageAttributes",
-          "dropImageElements",
-          "dropStylesheetInstructions"
+          "stripImageAttributes"
         ],
         "interfaces": [
           "ImageRemoval",
           "StripResult"
         ],
         "functions": [
-          "stripImageAttributes",
-          "dropImageElements",
-          "dropStylesheetInstructions"
+          "stripImageAttributes"
         ]
       },
       "src/graph/index.ts": {
@@ -1086,20 +1088,25 @@
         ]
       },
       "src/graph/text.ts": {
-        "description": "Replaces each code point that XML 1.0 forbids with U+FFFD.",
+        "description": "text module",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "xmlSafe"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "sourceText",
-          "xmlSafe",
           "escapeDot",
           "escapeRecord"
         ],
         "functions": [
           "sourceText",
-          "xmlSafe",
           "escapeDot",
           "escapeRecord"
         ]
@@ -2032,6 +2039,12 @@
             "imports": [
               "renderMermaidSvg"
             ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -2176,8 +2189,9 @@
             ]
           },
           {
-            "file": "../graph/text.ts",
+            "file": "../svg/safe.ts",
             "imports": [
+              "FORBIDDEN_CHAR_WARNING",
               "xmlSafe"
             ]
           }
@@ -2342,6 +2356,12 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
             "file": "./class.ts",
             "imports": [
               "classToDot",
@@ -2391,9 +2411,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
+            "file": "../svg/safe.ts",
             "imports": [
-              "xmlSafe"
+              "escapeXml"
             ]
           },
           {
@@ -2467,7 +2487,7 @@
           {
             "file": "../graph/text.ts",
             "imports": [
-              "xmlSafe"
+              "escapeDot"
             ]
           },
           {
@@ -4159,6 +4179,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "sanitizeSvg"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -4307,6 +4334,41 @@
         "functions": [
           "fontCovers",
           "rasterWarnings"
+        ]
+      }
+    },
+    "svg": {
+      "src/svg/safe.ts": {
+        "description": "The SVG output safety of the engine: one text escape and one output sanitiser.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FORBIDDEN_CHAR_WARNING",
+          "xmlSafe",
+          "escapeXml",
+          "cssSafe",
+          "sanitizeSvg"
+        ],
+        "interfaces": [
+          "SanitizeResult"
+        ],
+        "functions": [
+          "xmlSafe",
+          "escapeXml",
+          "cssSafe",
+          "sanitizeSvg"
+        ],
+        "constants": [
+          "FORBIDDEN_CHAR_WARNING"
         ]
       }
     },
@@ -6047,6 +6109,12 @@
       "files": [
         "src/raster/index.ts",
         "src/raster/warnings.ts"
+      ]
+    },
+    {
+      "name": "Svg",
+      "files": [
+        "src/svg/safe.ts"
       ]
     },
     {

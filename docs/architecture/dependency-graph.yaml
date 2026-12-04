@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 327
+  totalFiles: 319
   totalModules: 3
-  totalExports: 817
+  totalExports: 791
 modules:
   tools:
     scripts/mermaid-licenses.mjs:
@@ -178,17 +178,6 @@ modules:
             - COMPARISONS
           typeOnly: false
       exports: []
-    tools/tex/library-table.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - hasPrefix
-        - librariesOf
-        - buildLibraryTable
     tools/tex/linediff.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -219,23 +208,6 @@ modules:
       internalDependencies: []
       exports:
         - addedPrimitives
-    tools/tex/readme-libraries.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:url
-      internalDependencies:
-        - file: src/tex/detect.ts
-          imports:
-            - COLOR_TABLES
-            - knownLibraries
-            - knownPackages
-            - libraryBundles
-          typeOnly: false
-      exports:
-        - LIBRARY_BLOCK_START
-        - LIBRARY_BLOCK_END
-        - libraryMarkdown
     tools/tex/record-bundle-files.ts:
       externalDependencies: []
       nodeDependencies:
@@ -253,29 +225,6 @@ modules:
         - file: tools/tex/bundle-tree.mjs
           imports:
             - collectTree
-          typeOnly: false
-      exports: []
-    tools/tex/record-library-files.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/render.ts
-          imports:
-            - renderTex
-          typeOnly: false
-        - file: src/tex/vfs.ts
-          imports:
-            - TexTree
-          typeOnly: false
-        - file: tools/tex/bundle-tree.mjs
-          imports:
-            - collectTree
-          typeOnly: false
-        - file: tools/tex/library-table.mjs
-          imports:
-            - librariesOf
           typeOnly: false
       exports: []
     tools/tex/render.mjs:
@@ -622,24 +571,6 @@ modules:
         - CdpSocket
         - CdpConnection
         - connectCdp
-    src/browser/element.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/errors.ts
-          imports:
-            - RenderError
-          typeOnly: false
-        - file: src/browser/input.ts
-          imports:
-            - MAX_DEVICE_PIXELS
-            - MAX_SIDE
-          typeOnly: false
-      exports:
-        - ELEMENT_FINDER
-        - ElementClip
-        - ElementCheck
-        - checkElementReport
     src/browser/flags.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -699,7 +630,6 @@ modules:
         - MAX_SIDE
         - MAX_SCALE
         - MAX_DEVICE_PIXELS
-        - MAX_SELECTOR_CHARS
         - MAX_BLOCKED_WARNINGS
         - MAX_WARNING_URL_CHARS
         - PngOptions
@@ -778,11 +708,6 @@ modules:
           imports:
             - CdpConnection
             - connectCdp
-          typeOnly: false
-        - file: src/browser/element.ts
-          imports:
-            - checkElementReport
-            - ELEMENT_FINDER
           typeOnly: false
         - file: src/browser/flags.ts
           imports:
@@ -991,11 +916,15 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - sanitizeSvg
+            - xmlSafe
+          typeOnly: false
         - file: src/graph/image.ts
           imports:
             - stripImageAttributes
-            - dropImageElements
-            - dropStylesheetInstructions
           typeOnly: false
       exports:
         - DotSvgResult
@@ -1008,8 +937,6 @@ modules:
         - ImageRemoval
         - StripResult
         - stripImageAttributes
-        - dropImageElements
-        - dropStylesheetInstructions
     src/graph/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1028,10 +955,13 @@ modules:
     src/graph/text.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - xmlSafe
+          typeOnly: false
       exports:
         - sourceText
-        - xmlSafe
         - escapeDot
         - escapeRecord
     src/html/backend-md.ts:
@@ -1469,6 +1399,10 @@ modules:
           imports:
             - renderMermaidSvg
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
       exports:
         - render
     src/mermaid/browser.ts:
@@ -1551,8 +1485,9 @@ modules:
             - inputError
             - RenderError
           typeOnly: false
-        - file: src/graph/text.ts
+        - file: src/svg/safe.ts
           imports:
+            - FORBIDDEN_CHAR_WARNING
             - xmlSafe
           typeOnly: false
       exports:
@@ -1649,6 +1584,10 @@ modules:
           imports:
             - dotToSvg
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
         - file: src/mermaid/class.ts
           imports:
             - classToDot
@@ -1678,9 +1617,9 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
+        - file: src/svg/safe.ts
           imports:
-            - xmlSafe
+            - escapeXml
           typeOnly: false
         - file: src/mermaid/sequence.ts
           imports:
@@ -1726,7 +1665,7 @@ modules:
           typeOnly: false
         - file: src/graph/text.ts
           imports:
-            - xmlSafe
+            - escapeDot
           typeOnly: false
         - file: src/mermaid/common.ts
           imports:
@@ -2031,11 +1970,6 @@ modules:
           imports:
             - WallProjection
           typeOnly: true
-        - file: src/mesh/part-frame.ts
-          imports:
-            - PART_WORLD
-            - partAxes
-          typeOnly: false
       exports:
         - loadManifold
         - CadBuildResult
@@ -2359,18 +2293,6 @@ modules:
       nodeDependencies: []
       internalDependencies: []
       exports: []
-    src/mesh/part-frame.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/mesh/edges.ts
-          imports:
-            - EdgeMesh
-          typeOnly: true
-      exports:
-        - PartAxes
-        - PART_WORLD
-        - partAxes
     src/mesh/pinned-three.ts:
       externalDependencies: []
       nodeDependencies:
@@ -2707,6 +2629,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+            - sanitizeSvg
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -2800,6 +2727,21 @@ modules:
         - Registry
         - DEFAULT_REGISTRY
         - registryKey
+    src/svg/safe.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - FORBIDDEN_CHAR_WARNING
+        - xmlSafe
+        - escapeXml
+        - SanitizeResult
+        - cssSafe
+        - sanitizeSvg
     src/sysml/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3141,12 +3083,6 @@ modules:
       exports:
         - BundleName
         - Detection
-        - COLOR_TABLES
-        - LibraryKind
-        - knownPackages
-        - knownLibraries
-        - libraryBundles
-        - sanitize
         - detectBundles
     src/tex/dvi.ts:
       externalDependencies: []
@@ -3273,19 +3209,9 @@ modules:
           typeOnly: false
         - file: src/tex/detect.ts
           imports:
-            - COLOR_TABLES
             - detectBundles
-            - knownLibraries
-            - libraryBundles
             - BundleName
             - Detection
-            - LibraryKind
-          typeOnly: false
-        - file: src/tex/preamble.ts
-          imports:
-            - preambleCommands
-            - splitPreamble
-            - PreambleSplit
           typeOnly: false
         - file: src/tex/stage.ts
           imports:
@@ -3334,27 +3260,12 @@ modules:
         - unpackBundle
         - BundleEntry
         - BundleSettings
-        - COLOR_TABLES
         - detectBundles
-        - knownLibraries
-        - libraryBundles
         - BundleName
         - Detection
-        - LibraryKind
-        - preambleCommands
-        - splitPreamble
-        - PreambleSplit
         - renderTikzSvg
         - wrapSource
         - TikzSvg
-    src/tex/preamble.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - preambleCommands
-        - PreambleSplit
-        - splitPreamble
     src/tex/render.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3453,12 +3364,7 @@ modules:
         - file: src/tex/detect.ts
           imports:
             - detectBundles
-            - sanitize
             - BundleName
-          typeOnly: false
-        - file: src/tex/preamble.ts
-          imports:
-            - splitPreamble
           typeOnly: false
         - file: src/tex/render.ts
           imports:
@@ -3751,30 +3657,6 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
-    test/integration/browser-element.test.ts:
-      externalDependencies:
-        - bun:test
-      nodeDependencies:
-        - node:fs
-      internalDependencies:
-        - file: src/index.ts
-          imports:
-            - render
-          typeOnly: false
-        - file: src/index.ts
-          imports:
-            - RenderRequest
-          typeOnly: true
-        - file: test/support/png-decode.ts
-          imports:
-            - decodePng
-            - DecodedPng
-          typeOnly: false
-        - file: test/support/rejections.ts
-          imports:
-            - rejectionOf
-          typeOnly: false
-      exports: []
     test/integration/browser-render.test.ts:
       externalDependencies:
         - bun:test
@@ -3979,30 +3861,30 @@ modules:
             - withoutDates
           typeOnly: false
       exports: []
-    test/integration/tex-libraries.test.ts:
+    test/integration/svg-output-safety-browser.test.ts:
       externalDependencies:
         - bun:test
       nodeDependencies:
         - node:fs
+        - node:http
+        - node:module
+        - node:net
         - node:os
         - node:path
         - node:url
       internalDependencies:
-        - file: src/tex/bundles.ts
+        - file: src/index.ts
           imports:
-            - findBundle
+            - render
           typeOnly: false
-        - file: src/tex/detect.ts
+        - file: test/support/pdf-inspect.ts
           imports:
-            - knownLibraries
+            - inspectPdf
+            - pathOperatorCount
           typeOnly: false
-        - file: test/support/rejections.ts
+        - file: test/support/svg-invariant.ts
           imports:
-            - rejectionOf
-          typeOnly: false
-        - file: test/support/tikz-corpus.ts
-          imports:
-            - renderTikzSvg
+            - invariantFaults
           typeOnly: false
       exports: []
     test/integration/tex-render.test.ts:
@@ -4490,6 +4372,12 @@ modules:
         - normalizeSvg
         - SvgComparison
         - compareSvg
+    test/support/svg-invariant.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - invariantFaults
     test/support/sysml-corpus.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4601,18 +4489,6 @@ modules:
             - dropEchoText
           typeOnly: false
       exports: []
-    test/tex-tools/library-table.test.mjs:
-      externalDependencies:
-        - bun:test
-      nodeDependencies: []
-      internalDependencies:
-        - file: tools/tex/library-table.mjs
-          imports:
-            - buildLibraryTable
-            - hasPrefix
-            - librariesOf
-          typeOnly: false
-      exports: []
     test/tex-tools/primitives.test.mjs:
       externalDependencies:
         - bun:test
@@ -4713,50 +4589,6 @@ modules:
             - CdpConnection
             - connectCdp
             - CdpSocket
-          typeOnly: false
-      exports: []
-    test/unit/browser-element.test.ts:
-      externalDependencies:
-        - bun:test
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/browser/backend-pdf.ts
-          imports:
-            - render
-          typeOnly: false
-        - file: src/browser/backend-png.ts
-          imports:
-            - render
-          typeOnly: false
-        - file: src/browser/element.ts
-          imports:
-            - checkElementReport
-            - ELEMENT_FINDER
-          typeOnly: false
-        - file: src/browser/input.ts
-          imports:
-            - MAX_DEVICE_PIXELS
-            - MAX_SELECTOR_CHARS
-            - MAX_SIDE
-            - parsePdfOptions
-            - parsePngOptions
-          typeOnly: false
-        - file: src/worker/protocol.ts
-          imports:
-            - WorkerJob
-          typeOnly: true
-        - file: test/support/rejections.ts
-          imports:
-            - rejectionOf
-            - rejection
-          typeOnly: false
-        - file: test/support/settings.ts
-          imports:
-            - testSettings
-          typeOnly: false
-        - file: test/support/test-registry.ts
-          imports:
-            - renderIsolated
           typeOnly: false
       exports: []
     test/unit/browser-flags.test.ts:
@@ -5116,8 +4948,6 @@ modules:
       internalDependencies:
         - file: src/graph/image.ts
           imports:
-            - dropImageElements
-            - dropStylesheetInstructions
             - stripImageAttributes
           typeOnly: false
       exports: []
@@ -5673,7 +5503,7 @@ modules:
             - parseClassDiagram
             - ClassModel
           typeOnly: false
-        - file: src/graph/text.ts
+        - file: src/svg/safe.ts
           imports:
             - xmlSafe
           typeOnly: false
@@ -5752,28 +5582,6 @@ modules:
         - file: src/mesh/backend-glb.ts
           imports:
             - '*'
-          typeOnly: false
-      exports: []
-    test/unit/mesh-dfm-orientation.test.ts:
-      externalDependencies:
-        - bun:test
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/mesh/backend-dfm.ts
-          imports:
-            - render
-          typeOnly: false
-        - file: src/worker/protocol.ts
-          imports:
-            - WorkerJob
-          typeOnly: true
-        - file: test/support/settings.ts
-          imports:
-            - testSettings
-          typeOnly: false
-        - file: src/mesh/part-frame.ts
-          imports:
-            - partAxes
           typeOnly: false
       exports: []
     test/unit/mesh-dfm.test.ts:
@@ -6458,6 +6266,55 @@ modules:
             - normalizeSvg
           typeOnly: false
       exports: []
+    test/unit/svg-output-safety.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/raster/index.ts
+          imports:
+            - svgToPng
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/svg-invariant.ts
+          imports:
+            - invariantFaults
+          typeOnly: false
+      exports: []
+    test/unit/svg-sanitize.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - cssSafe
+            - escapeXml
+            - FORBIDDEN_CHAR_WARNING
+            - sanitizeSvg
+            - xmlSafe
+          typeOnly: false
+      exports: []
     test/unit/sysml-backends.test.ts:
       externalDependencies:
         - bun:test
@@ -6672,36 +6529,6 @@ modules:
             - TexTree
           typeOnly: false
       exports: []
-    test/unit/tex-libraries.test.ts:
-      externalDependencies:
-        - bun:test
-      nodeDependencies:
-        - node:fs
-        - node:url
-      internalDependencies:
-        - file: src/tex/bundles.ts
-          imports:
-            - BUNDLES
-          typeOnly: false
-        - file: src/tex/detect.ts
-          imports:
-            - COLOR_TABLES
-            - detectBundles
-            - knownLibraries
-            - libraryBundles
-          typeOnly: false
-        - file: test/support/rejections.ts
-          imports:
-            - rejection
-            - returned
-          typeOnly: false
-        - file: tools/tex/readme-libraries.ts
-          imports:
-            - libraryMarkdown
-            - LIBRARY_BLOCK_END
-            - LIBRARY_BLOCK_START
-          typeOnly: false
-      exports: []
     test/unit/tex-limits.test.ts:
       externalDependencies:
         - bun:test
@@ -6724,25 +6551,6 @@ modules:
         - file: test/support/tex-engine.ts
           imports:
             - texBuildOrSkip
-          typeOnly: false
-      exports: []
-    test/unit/tex-preamble.test.ts:
-      externalDependencies:
-        - bun:test
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/tex/detect.ts
-          imports:
-            - sanitize
-          typeOnly: false
-        - file: src/tex/preamble.ts
-          imports:
-            - preambleCommands
-            - splitPreamble
-          typeOnly: false
-        - file: src/tex/stage.ts
-          imports:
-            - wrapSource
           typeOnly: false
       exports: []
     test/unit/tex-specials.test.ts:
@@ -6915,33 +6723,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 327
-  totalSourceFiles: 327
+  totalTypeScriptFiles: 319
+  totalSourceFiles: 319
   totalModules: 3
-  totalLinesOfCode: 40341
-  totalExports: 817
-  entryRoots: 116
-  reachableFiles: 116
+  totalLinesOfCode: 38834
+  totalExports: 791
+  entryRoots: 114
+  reachableFiles: 114
   dormantFiles: 8
   orphanedFiles: 8
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 110
+  totalTypeOnlyImports: 106
   noImporterFileCount: 8
-  unusedExportsCount: 60
+  unusedExportsCount: 58
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 7
-  totalInterfaces: 165
-  totalFunctions: 329
+  totalInterfaces: 163
+  totalFunctions: 319
   totalTypeGuards: 6
   totalEnums: 0
-  totalConstants: 87
-  totalReExports: 193
+  totalConstants: 82
+  totalReExports: 186
 reachability:
   roots:
     - src/index.ts
@@ -6959,7 +6767,6 @@ reachability:
     - src/browser/backend-pdf.ts
     - src/browser/backend-png.ts
     - src/browser/cdp.ts
-    - src/browser/element.ts
     - src/browser/flags.ts
     - src/browser/input.ts
     - src/browser/page.ts
@@ -7013,7 +6820,6 @@ reachability:
     - src/mesh/edges.ts
     - src/mesh/glb.ts
     - src/mesh/holes.ts
-    - src/mesh/part-frame.ts
     - src/mesh/pinned-three.ts
     - src/mesh/read.ts
     - src/mesh/stl.ts
@@ -7032,6 +6838,7 @@ reachability:
     - src/plot/ticks.ts
     - src/raster/warnings.ts
     - src/registry.ts
+    - src/svg/safe.ts
     - src/sysml/backend-pdf.ts
     - src/sysml/backend-png.ts
     - src/sysml/backend-svg.ts
@@ -7046,7 +6853,6 @@ reachability:
     - src/tex/detect.ts
     - src/tex/dvi.ts
     - src/tex/host.ts
-    - src/tex/preamble.ts
     - src/tex/render.ts
     - src/tex/run.ts
     - src/tex/specials.ts
@@ -7060,7 +6866,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 116
+  reachableCount: 114
   dormantCount: 8
   orphaned:
     - src/mesh/occt-import-js.d.ts
