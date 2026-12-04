@@ -56,7 +56,7 @@ The codebase is organized into the following modules:
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
-- **tex**: 17 files
+- **tex**: 18 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -1843,6 +1843,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `./scan-work.ts` | `count, countRead, indexFrom` | Import |
 
 **Exports:**
 - Interfaces: `Detection`
@@ -1921,6 +1922,11 @@ The codebase is organized into the following modules:
 
 ### `src/tex/preamble.ts` - The preamble of a bare TikZ source.
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./scan-work.ts` | `count, countRead` | Import |
+
 **Exports:**
 - Interfaces: `PreambleSplit`
 - Functions: `preambleCommands`, `splitPreamble`
@@ -1959,6 +1965,15 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `EngineSymbols`, `RunOptions`, `RunResult`
 - Functions: `runProgram`
+
+---
+
+### `src/tex/scan-work.ts` - The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the
+
+**Exports:**
+- Classes: `ScanLimitError`
+- Functions: `count`, `countRead`, `indexFrom`
+- Constants: `scanWork`
 
 ---
 
@@ -2356,7 +2371,7 @@ graph TD
         N88[index]
         N89[preamble]
         N90[render]
-        N91[...7 more]
+        N91[...8 more]
     end
 
     subgraph Worker
@@ -2468,14 +2483,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 346 |
+| Total Source Files | 347 |
 | Subsystems | 18 |
-| Total Lines of Code | 44208 |
-| Total Exports | 842 |
+| Total Lines of Code | 44356 |
+| Total Exports | 847 |
 | Total Re-exports | 193 |
-| Total Classes | 7 |
+| Total Classes | 8 |
 | Total Interfaces | 169 |
-| Total Functions | 342 |
+| Total Functions | 345 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
 | Type-only Imports | 122 |

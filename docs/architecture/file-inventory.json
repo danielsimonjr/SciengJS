@@ -1,8 +1,8 @@
 {
-  "totalFiles": 346,
+  "totalFiles": 347,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 118,
+    "build-entry": 119,
     "test-only": 0,
     "orphan": 8,
     "test": 181,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 126,
+    "src": 127,
     "tests": 181
   },
   "byPackage": {
     "(root)": 227,
-    "@danielsimonjr/sciengjs": 119
+    "@danielsimonjr/sciengjs": 120
   },
   "files": [
     {
@@ -747,7 +747,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 482
+      "loc": 492
     },
     {
       "file": "src/tex/dvi.ts",
@@ -775,7 +775,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 223
+      "loc": 227
     },
     {
       "file": "src/tex/render.ts",
@@ -790,6 +790,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 93
+    },
+    {
+      "file": "src/tex/scan-work.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 32
     },
     {
       "file": "src/tex/specials.ts",
@@ -2007,14 +2014,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 116
+      "loc": 118
     },
     {
       "file": "test/unit/tex-detect-scale.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 217
     },
     {
       "file": "test/unit/tex-detect.test.ts",

@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 125,
+    "totalSourceFiles": 126,
     "totalTestFiles": 135,
-    "testedCount": 92,
+    "testedCount": 93,
     "untestedCount": 33,
-    "coveragePercent": "73.6",
+    "coveragePercent": "73.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 125,
-      "testedActive": 92,
+      "activeFiles": 126,
+      "testedActive": 93,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "73.6",
+      "percent": "73.8",
       "breakdown": {
         "active_untested": 33
       }
@@ -136,6 +136,7 @@
     "src/tex/host.ts",
     "src/tex/preamble.ts",
     "src/tex/render.ts",
+    "src/tex/scan-work.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
     "src/tex/tfm.ts",
@@ -646,6 +647,10 @@
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/run.ts": [],
+    "src/tex/scan-work.ts": [
+      "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
+    ],
     "src/tex/specials.ts": [
       "test/unit/tex-specials.test.ts"
     ],
@@ -1259,6 +1264,7 @@
       "src/errors.ts",
       "src/registry.ts",
       "src/tex/bundles.ts",
+      "src/tex/scan-work.ts",
       "src/tex/stage.ts"
     ],
     "test/unit/tex-detect-scale.test.ts": [
@@ -1267,7 +1273,8 @@
       "src/config.ts",
       "src/types.ts",
       "src/tex/detect.ts",
-      "src/tex/preamble.ts"
+      "src/tex/preamble.ts",
+      "src/tex/scan-work.ts"
     ],
     "test/unit/tex-detect.test.ts": [
       "src/tex/detect.ts"
