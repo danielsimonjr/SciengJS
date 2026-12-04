@@ -79,12 +79,14 @@ describe("the release procedure", () => {
   });
 
   test("it is the only description of the publish steps", () => {
-    expect(outside).not.toMatch(/npm publish/);
-    expect(read("CONTRIBUTING.md")).not.toMatch(/npm publish/);
-    expect(read("AGENTS.md")).not.toMatch(/npm publish/);
-    const row = read("todo.md").split("\n").find((line) => line.includes("I12 release assets"));
-    expect(row).toMatch(/release procedure/);
-    expect(row).not.toMatch(/npm publish/);
+    // The commands of the procedure appear in no other place. The test compares a boolean, so a failure does not print a whole file.
+    const commands = /--access public|--ignore-scripts|gh run download|npm pack/;
+    for (const [name, text] of [["the build plan outside the section", outside], ["CONTRIBUTING.md", read("CONTRIBUTING.md")], ["AGENTS.md", read("AGENTS.md")]]) {
+      expect([name, commands.test(text)]).toEqual([name, false]);
+    }
+    const row = read("todo.md").split("\n").find((line) => line.includes("I12 release assets")) ?? "";
+    expect(/release procedure/.test(row)).toBe(true);
+    expect(/npm publish|tex-build artifact/.test(row)).toBe(false);
   });
 
   test("the plan points at the procedure from the release step", () => {

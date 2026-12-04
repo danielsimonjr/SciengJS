@@ -392,6 +392,10 @@ describe("checkTarball", () => {
   test("another version in the tarball fails", () => {
     expect(run(tarOf("1.0.0")).map((p) => p.code)).toEqual(["tarball-version"]);
   });
+  test("a pin list that tsc wrote with another layout is the same list", () => {
+    const reformatted = Buffer.from(JSON.stringify(JSON.parse(pins.toString()), null, 4));
+    expect(run(tarOf("2.0.0", reformatted))).toEqual([]);
+  });
   test("a pin list that differs from src/tex/bundles.json fails", () => {
     expect(run(tarOf("2.0.0", Buffer.from("[]"))).map((p) => p.code)).toEqual(["tarball-pins"]);
   });
@@ -435,6 +439,20 @@ describe("runGuard", () => {
     const text = lines.join("\n");
     for (const word of ["git", "build", "pack", "changelog", "registry", "bundles"]) expect(text).toContain(word);
     expect(io.calls.some((c) => c[0] === "fetch")).toBe(true);
+  });
+
+  test("a pin list that tsc wrote with another layout passes", async () => {
+    const base = fakeIo();
+    const io = fakeIo({ readText: (path) => (path === "dist/tex/bundles.json" ? JSON.stringify(JSON.parse(base.readText(path)), null, 4) : base.readText(path)) });
+    expect((await guard(io)).ok).toBe(true);
+  });
+
+  test("a list of many problems of one check shows the first lines and the count", async () => {
+    const many = Array.from({ length: 40 }, (_, i) => ({ path: `src/f${i}.ts`, mtimeMs: 1 }));
+    const { lines } = await guard(fakeIo({ listFiles: (folder) => (folder === "src" ? many : []) }), ["--build-only"]);
+    const build = lines.filter((line) => line.startsWith("FAIL  build"));
+    expect(build.length).toBeLessThan(20);
+    expect(build.at(-1)).toMatch(/and \d+ more problems/);
   });
 
   test("a local problem is reported and the network is not asked", async () => {

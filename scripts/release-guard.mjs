@@ -36,6 +36,7 @@ const USAGE = "usage: node scripts/release-guard.mjs [<tarball>] [--build-only] 
 const PACKAGE_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const BUNDLE_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const MAX_LINES_PER_CHECK = 12;
 const REQUIRED_KEYS = [
   "procedure",
   "sourceFolder",
@@ -56,6 +57,15 @@ const posix = (value) => value.split(path.sep).join("/");
 const trimDot = (value) => value.replace(/^\.\//, "");
 const firstLine = (text) => String(text).trim().split("\n")[0].slice(0, 200);
 const problem = (code, message, extra = {}) => ({ code, message, ...extra });
+
+/** True when two texts hold the same JSON value. tsc writes a JSON file with its own layout, so the text can differ. */
+function sameJson(a, b) {
+  try {
+    return JSON.stringify(JSON.parse(String(a))) === JSON.stringify(JSON.parse(String(b)));
+  } catch {
+    return String(a) === String(b);
+  }
+}
 
 /**
  * Reads the requirements file. A missing file, a file that is not JSON and a file with a missing key throw an
@@ -117,7 +127,7 @@ export function entryFilesOf(pkg) {
 export function checkPackList({ packed, pkg, requirements, sourceExists }) {
   const problems = [];
   const have = new Set(packed);
-  const required = [...new Set([...requirements.requiredFiles, ...entryFilesOf(pkg)])];
+  const required = [...new Set([...entryFilesOf(pkg), ...requirements.requiredFiles])];
   for (const file of required) {
     if (!have.has(file)) problems.push(problem("missing", `${file} is not in the tarball`, { path: file }));
   }
@@ -393,7 +403,7 @@ export function checkTarball({ tarEntries, packed, pkg, sourcePins, shippedPinsP
     }
   }
   const pins = tarEntries.find((entry) => entry.path === shippedPinsPath);
-  if (pins && !Buffer.from(sourcePins).equals(pins.data)) {
+  if (pins && !sameJson(sourcePins, pins.data.toString("utf8"))) {
     problems.push(problem("tarball-pins", `${shippedPinsPath} in the tarball differs from the pin list of the source`));
   }
   return problems;
@@ -422,7 +432,10 @@ function parseArgs(argv) {
 
 /** The lines of one named check: one line for success, or one line for each problem. */
 function report(name, problems, okText) {
-  return problems.length === 0 ? [`ok    ${name}: ${okText}`] : problems.map((entry) => `FAIL  ${name}: ${entry.message}`);
+  if (problems.length === 0) return [`ok    ${name}: ${okText}`];
+  const shown = problems.slice(0, MAX_LINES_PER_CHECK).map((entry) => `FAIL  ${name}: ${entry.message}`);
+  if (problems.length > MAX_LINES_PER_CHECK) shown.push(`FAIL  ${name}: and ${problems.length - MAX_LINES_PER_CHECK} more problems of this check`);
+  return shown;
 }
 
 /** Compares a tarball with the registry entry of the published version. */
@@ -513,7 +526,7 @@ export async function runGuard({ argv, requirements, io }) {
   };
   const sourcePins = readOrNull(requirements.bundlePins);
   const shippedPins = packed.includes(requirements.shippedBundlePins) ? readOrNull(requirements.shippedBundlePins) : undefined;
-  if (sourcePins !== null && shippedPins != null && shippedPins !== sourcePins) {
+  if (sourcePins !== null && shippedPins != null && !sameJson(shippedPins, sourcePins)) {
     packProblems.push(problem("pins-stale", `${requirements.shippedBundlePins} differs from ${requirements.bundlePins}; run \`bun run build\``));
   }
   add("pack", packProblems, `${packed.length} files: each required file is there and no forbidden file`);
