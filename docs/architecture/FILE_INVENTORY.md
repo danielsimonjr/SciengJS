@@ -8,36 +8,36 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 345
+**Total files**: 346
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 119 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
+| `build-entry` | 118 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
-| `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 180 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 181 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 39 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **345** | |
+| **Total** | **346** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 126 |
-| `tests` | 180 |
+| `tests` | 181 |
 | `tools` | 39 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 226 |
+| `(root)` | 227 |
 | `@danielsimonjr/sciengjs` | 119 |
 
 ## All files
@@ -112,7 +112,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/glb.ts` | @danielsimonjr/sciengjs | src | build-entry | 206 |
 | `src/mesh/holes.ts` | @danielsimonjr/sciengjs | src | build-entry | 172 |
 | `src/mesh/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
-| `src/mesh/occt-import-js.d.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
+| `src/mesh/occt-import-js.d.ts` | @danielsimonjr/sciengjs | src | orphan | 9 |
 | `src/mesh/part-frame.ts` | @danielsimonjr/sciengjs | src | build-entry | 144 |
 | `src/mesh/pinned-three.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
 | `src/mesh/read.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
@@ -134,7 +134,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/raster/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
 | `src/raster/warnings.ts` | @danielsimonjr/sciengjs | src | build-entry | 181 |
 | `src/registry.ts` | @danielsimonjr/sciengjs | src | build-entry | 86 |
-| `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 399 |
+| `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 416 |
 | `src/sysml/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/sysml/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
@@ -221,7 +221,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/stubs/stub-echo.ts` | (root) | tests | test | 5 |
 | `test/support/stubs/stub-foreign-error.ts` | (root) | tests | test | 14 |
 | `test/support/svg-compare.ts` | (root) | tests | test | 74 |
-| `test/support/svg-invariant.ts` | (root) | tests | test | 131 |
+| `test/support/svg-invariant.ts` | (root) | tests | test | 141 |
 | `test/support/sysml-corpus.ts` | (root) | tests | test | 11 |
 | `test/support/test-registry.ts` | (root) | tests | test | 33 |
 | `test/support/tex-engine.ts` | (root) | tests | test | 56 |
@@ -316,6 +316,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 98 |
 | `test/unit/render.test.ts` | (root) | tests | test | 174 |
 | `test/unit/review-page.test.ts` | (root) | tests | test | 61 |
+| `test/unit/svg-animation.test.ts` | (root) | tests | test | 250 |
 | `test/unit/svg-compare.test.ts` | (root) | tests | test | 74 |
 | `test/unit/svg-output-safety.test.ts` | (root) | tests | test | 201 |
 | `test/unit/svg-sanitize.test.ts` | (root) | tests | test | 203 |

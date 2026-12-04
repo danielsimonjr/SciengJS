@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 345,
+    "totalFiles": 346,
     "totalModules": 3,
-    "totalExports": 840
+    "totalExports": 842
   },
   "modules": {
     "tools": {
@@ -4234,6 +4234,8 @@
           "xmlSafe",
           "holdsForbiddenChar",
           "escapeXml",
+          "ANIMATED_ATTRIBUTES",
+          "SVG_ATTRIBUTES",
           "SanitizeResult",
           "cssSafe",
           "sanitizeSvg"
@@ -10399,6 +10401,31 @@
         ],
         "exports": []
       },
+      "test/unit/svg-animation.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "ANIMATED_ATTRIBUTES",
+              "sanitizeSvg",
+              "SVG_ATTRIBUTES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-invariant.ts",
+            "imports": [
+              "invariantFaults"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/svg-compare.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -11348,15 +11375,15 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 345,
-    "totalSourceFiles": 345,
+    "totalTypeScriptFiles": 346,
+    "totalSourceFiles": 346,
     "totalModules": 3,
-    "totalLinesOfCode": 43925,
-    "totalExports": 840,
+    "totalLinesOfCode": 44202,
+    "totalExports": 842,
     "entryRoots": 118,
-    "reachableFiles": 119,
-    "dormantFiles": 7,
-    "orphanedFiles": 7,
+    "reachableFiles": 118,
+    "dormantFiles": 8,
+    "orphanedFiles": 8,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
@@ -11373,7 +11400,7 @@
     "totalFunctions": 342,
     "totalTypeGuards": 6,
     "totalEnums": 0,
-    "totalConstants": 93,
+    "totalConstants": 95,
     "totalReExports": 193
   },
   "reachability": {
@@ -11497,9 +11524,10 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 119,
-    "dormantCount": 7,
+    "reachableCount": 118,
+    "dormantCount": 8,
     "orphaned": [
+      "src/mesh/occt-import-js.d.ts",
       "trials/t1-graph/compare-layout.mjs",
       "trials/t1-graph/make-sources.mjs",
       "trials/t1-graph/measure.mjs",

@@ -307,7 +307,9 @@
       "stripByteOrderMark"
     ],
     "svg": [
+      "ANIMATED_ATTRIBUTES",
       "FORBIDDEN_CHAR_WARNING",
+      "SVG_ATTRIBUTES",
       "cssSafe",
       "escapeXml",
       "holdsForbiddenChar",
