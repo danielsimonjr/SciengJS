@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -27,8 +27,20 @@ export function svgCounts(svg: string): { glyphs: number; paths: number; text: n
   };
 }
 
-/** Makes the render configuration for the bundles in `bundleDir`, with a cache folder of its own. */
-export function texConfig(bundleDir: string, cacheDir = mkdtempSync(path.join(tmpdir(), "scieng-tikz-cache-"))): Partial<SciengConfig> {
+let sharedCache: string | undefined;
+
+/** The cache folder that the callers of texConfig share. The process removes it when it exits. */
+function sharedCacheDir(): string {
+  if (sharedCache === undefined) {
+    const folder = mkdtempSync(path.join(tmpdir(), "scieng-tikz-cache-"));
+    sharedCache = folder;
+    process.once("exit", () => rmSync(folder, { recursive: true, force: true }));
+  }
+  return sharedCache;
+}
+
+/** Makes the render configuration for the bundles in `bundleDir`. The default cache folder is one folder for the process, removed at exit. */
+export function texConfig(bundleDir: string, cacheDir = sharedCacheDir()): Partial<SciengConfig> {
   return { cacheDir, texBundleUrl: pathToFileURL(bundleDir).href + "/", allowNetwork: "tex-bundles", timeoutMs: 120000 };
 }
 
