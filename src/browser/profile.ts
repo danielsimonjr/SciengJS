@@ -10,9 +10,20 @@ export const PROFILE_PREFIX = "sciengjs-browser-";
 const HOLD_CODES = new Set(["EBUSY", "EPERM", "ENOTEMPTY"]);
 const RETRY_MS = 250;
 
-/** Creates a new empty profile folder in the temporary folder of the system. */
+/** The folder that holds the profiles of this thread, or undefined for the temporary folder of the system. */
+let profileRoot: string | undefined;
+
+/**
+ * Sets the folder that holds each new profile of this thread. The render worker sets the job folder of the parent,
+ * so that the parent finds and removes every browser process and profile of the job on every exit path.
+ */
+export function setProfileRoot(folder: string | undefined): void {
+  profileRoot = folder;
+}
+
+/** Creates a new empty profile folder in the profile root, else in the temporary folder of the system. */
 export function makeProfile(): string {
-  return mkdtempSync(join(tmpdir(), PROFILE_PREFIX));
+  return mkdtempSync(join(profileRoot ?? tmpdir(), PROFILE_PREFIX));
 }
 
 /**

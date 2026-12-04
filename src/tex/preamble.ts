@@ -17,6 +17,8 @@
  * break, so a line number of TeX is a line number of the source.
  */
 
+import { count, countRead } from "./scan-work.ts";
+
 /** The shape letters: `O` one optional argument in brackets, `M` one argument in braces, `N` a control sequence name (bare or in braces), `S` an optional star, `P` a TikZ style assignment (`{name}=[options]`), `D` a macro definition (`\def`), `L` a `\let` assignment. */
 const SHAPES: Readonly<Record<string, string>> = {
   usepackage: "OM",
@@ -79,6 +81,7 @@ const isLetter = (c: string | undefined): boolean => c !== undefined && /[A-Za-z
 function skipSpace(text: string, from: number): number {
   let i = from;
   while (i < text.length && isSpace(text[i])) i += 1;
+  countRead(from, i + 1);
   return i;
 }
 
@@ -89,6 +92,7 @@ function skipSpace(text: string, from: number): number {
 function endOfGroup(text: string, from: number, open: "{" | "["): number {
   let depth = 0;
   for (let i = from; i < text.length; i += 1) {
+    count(1);
     const c = text[i];
     if (c === "\\") {
       i += 1;

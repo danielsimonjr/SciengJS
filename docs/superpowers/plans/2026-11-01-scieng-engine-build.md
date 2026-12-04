@@ -44,7 +44,7 @@ Each increment runs the steps below in order. The skills named in brackets hold 
 6. **Review** (relay review phase). A fresh reviewer receives the brief, the diff and the gate output. Each finding is fixed and checked again, or rejected with evidence.
 7. **Sweep** (spawning-agents). After the final return of each agent, the lead runs the sweep against its baseline. The increment is not done until `Clean=True`, or until the lead records the reason for an override.
 8. **Verify** (rfl, honesty). The lead checks each load-bearing claim of the report by a second method. Examples: CI by the head SHA, and the test counts from the test summary.
-9. **Release.** The lead merges and tags. The release machine publishes the engine with `npm publish`. CI holds no publish job. Then the lead checks the registry with `npm view @danielsimonjr/sciengjs version` and a clean install. An **A** increment deploys the plugin with the release steps in the `AGENTS.md` of scieng-mcp and checks the plugin cache file by file.
+9. **Release.** The lead merges and tags. The release machine follows the release procedure below this list. CI holds no publish job. An **A** increment deploys the plugin with the release steps in the `AGENTS.md` of scieng-mcp and checks the plugin cache file by file.
 
 ### Gates common to every increment
 
@@ -54,6 +54,28 @@ Each increment runs the steps below in order. The skills named in brackets hold 
 - The CHANGELOG has an entry. The repository `todo.md` has the five-axis line.
 - A new parser or a new numeric routine has a mutation audit with a baseline. The report counts only mutants that a test assertion killed.
 - No `Bun.` call exists in `src/`.
+
+### The release procedure
+
+The release machine runs the steps below, in order. Replace `X.Y.Z` with the new version. Stop at the first step that fails. CI holds no publish job.
+
+1. Run `bun install --frozen-lockfile`. Run `bun run clean`.
+2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke` and `bun run test:node`.
+3. Run `repo-tools check . --docs=docs/architecture` and `repo-tools docs check src`.
+4. Set `version` in `package.json`. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`. Put an empty `## [Unreleased]` above it.
+5. Run `bun run build`. Run `repo-tools map .` to write the reports again. Commit the changes in a release pull request.
+6. Wait for every CI job of the pull request to pass. Merge the pull request.
+7. Make the annotated tag `vX.Y.Z` on the merge commit. Push the tag.
+8. Wait for the `tex` workflow run on the tag commit. Download its `tex-build` artifact with `gh run download`. The artifact stays for 14 days.
+9. Run `node tools/tex/check-bundles.mjs <artifact-folder>/bundles.json src/tex/bundles.json`. The command compares the size and the sha256 of each file with the pin. Stop when one file differs.
+10. Make the GitHub release `vX.Y.Z` with the notes of the CHANGELOG section. Upload every `.sctb` file that `src/tex/bundles.json` names, not only the first four.
+11. Run `bun run build`. Run `npm pack` to make the tarball.
+12. Run `bun run check:release <tarball>`. The command stops the release when a check fails. It reads the pin list as the package ships it. It also reads the release URL of the version for each bundle.
+13. Run `npm publish <tarball> --ignore-scripts --access public`.
+14. Run `bun run check:published <tarball>`. The command checks that the registry shasum equals the shasum of the local tarball.
+15. Make an empty folder. Run `npm install @danielsimonjr/sciengjs@X.Y.Z` in it. Render one `dot` input to `svg` and one `tikz` input to `svg`. The `tikz` render downloads the core bundle from the release URL.
+
+The command `npm publish <tarball>` runs no lifecycle script, so step 12 is the guard. The script `prepublishOnly` runs the same guard when someone runs `npm publish` in the package folder. The data of the guard is in `scripts/release-requirements.json`. It holds the required files and the forbidden files. The guard reads the release URL from the function `defaultTexBundleUrl` of the built `dist/config.js`. The engine uses the same function for its default `texBundleUrl`, so the URL is written once, in `src/config.ts`. The package ships no source map, because the package ships no source.
 
 ## Increments
 

@@ -2,11 +2,24 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 349
+  totalFiles: 365
   totalModules: 3
-  totalExports: 846
+  totalExports: 884
 modules:
   tools:
+    scripts/check-temp-leaks.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - loadPrefixes
+        - listEntries
+        - newEntries
     scripts/mermaid-licenses.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -24,6 +37,29 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    scripts/release-guard.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - loadRequirements
+        - entryFilesOf
+        - checkPackList
+        - checkBuild
+        - checkChangelog
+        - checkVersionNotPublished
+        - defaultFetchAsset
+        - checkBundles
+        - readTarEntries
+        - checkTarball
+        - runGuard
+        - readBundleUrl
     tools/tex/add-bundle-package.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -716,6 +752,7 @@ modules:
         - scriptJson
         - scriptData
         - plotlyPageHtml
+        - SVG_PAGE_POLICY
         - svgPageHtml
         - mermaidPageHtml
     src/browser/pinned.ts:
@@ -738,6 +775,20 @@ modules:
         - ThreeModule
         - THREE_MODULES
         - THREE_MAIN_URL
+    src/browser/processes.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+      internalDependencies: []
+      exports:
+        - ProcessEntry
+        - listProcesses
+        - listCommandLines
+        - holdsFolder
+        - isRunning
+        - processesHoldingFolder
+        - processesHolding
+        - killProcessTrees
     src/browser/profile.ts:
       externalDependencies: []
       nodeDependencies:
@@ -751,6 +802,7 @@ modules:
           typeOnly: false
       exports:
         - PROFILE_PREFIX
+        - setProfileRoot
         - makeProfile
         - removeProfile
     src/browser/proxy.ts:
@@ -791,6 +843,7 @@ modules:
         - file: src/browser/input.ts
           imports:
             - MAX_DEVICE_PIXELS
+            - MAX_SIDE
           typeOnly: false
         - file: src/browser/profile.ts
           imports:
@@ -808,6 +861,7 @@ modules:
         - PinnedBytes
         - HtmlPageRequest
         - HtmlPageResult
+        - REMOVE_PEER_INTERFACES
         - capturePage
         - killTree
         - renderHtmlPage
@@ -835,6 +889,7 @@ modules:
         - SciengConfig
         - ConfigDeps
         - DEFAULT_ASSETS_URL
+        - defaultTexBundleUrl
         - loadConfig
     src/core.ts:
       externalDependencies: []
@@ -1506,6 +1561,7 @@ modules:
           imports:
             - mermaidPageHtml
             - svgPageHtml
+            - SVG_PAGE_POLICY
           typeOnly: false
         - file: src/browser/render.ts
           imports:
@@ -3243,6 +3299,12 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/tex/scan-work.ts
+          imports:
+            - count
+            - countRead
+            - indexFrom
+          typeOnly: false
       exports:
         - BundleName
         - Detection
@@ -3456,7 +3518,12 @@ modules:
     src/tex/preamble.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/tex/scan-work.ts
+          imports:
+            - count
+            - countRead
+          typeOnly: false
       exports:
         - preambleCommands
         - PreambleSplit
@@ -3530,6 +3597,16 @@ modules:
         - RunOptions
         - RunResult
         - runProgram
+    src/tex/scan-work.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - scanWork
+        - ScanLimitError
+        - count
+        - countRead
+        - indexFrom
     src/tex/specials.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3663,6 +3740,10 @@ modules:
             - WorkerJob
             - WorkerMessage
           typeOnly: true
+        - file: src/browser/profile.ts
+          imports:
+            - setProfileRoot
+          typeOnly: false
       exports: []
     src/worker/protocol.ts:
       externalDependencies: []
@@ -3691,10 +3772,21 @@ modules:
     src/worker/run.ts:
       externalDependencies: []
       nodeDependencies:
+        - node:fs
+        - node:os
         - node:path
         - node:url
         - node:worker_threads
       internalDependencies:
+        - file: src/browser/processes.ts
+          imports:
+            - killProcessTrees
+            - processesHoldingFolder
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - removeProfile
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -3708,6 +3800,8 @@ modules:
       exports:
         - WorkerExit
         - WorkerLimits
+        - JOB_PREFIX
+        - reapJob
         - workerExecArgv
         - constructWorker
         - runInWorker
@@ -3865,6 +3959,19 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
+    test/integration/browser-egress.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:dgram
+        - node:fs
+        - node:net
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+      exports: []
     test/integration/browser-element.test.ts:
       externalDependencies:
         - bun:test
@@ -3889,11 +3996,52 @@ modules:
             - rejectionOf
           typeOnly: false
       exports: []
+    test/integration/browser-lifetime.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - PROFILE_PREFIX
+          typeOnly: false
+        - file: src/browser/processes.ts
+          imports:
+            - isRunning
+            - listProcesses
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - JOB_PREFIX
+            - runInWorker
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/integration/browser-navigation.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+      exports: []
     test/integration/browser-render.test.ts:
       externalDependencies:
         - bun:test
       nodeDependencies:
-        - node:child_process
         - node:fs
         - node:net
         - node:os
@@ -3910,6 +4058,35 @@ modules:
         - file: src/browser/profile.ts
           imports:
             - PROFILE_PREFIX
+          typeOnly: false
+        - file: src/browser/processes.ts
+          imports:
+            - processesHolding
+          typeOnly: false
+      exports: []
+    test/integration/browser-svg-page-policy.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/browser/page.ts
+          imports:
+            - svgPageHtml
+            - SVG_PAGE_POLICY
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - inspectPdf
+            - pathOperatorCount
           typeOnly: false
       exports: []
     test/integration/gallery.test.ts:
@@ -3935,10 +4112,6 @@ modules:
         - bun:test
       nodeDependencies:
         - node:fs
-        - node:module
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
@@ -3960,20 +4133,24 @@ modules:
           imports:
             - pinnedMermaid
           typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
+          typeOnly: false
       exports: []
     test/integration/mermaid-browser.test.ts:
       externalDependencies:
         - bun:test
       nodeDependencies:
         - node:fs
-        - node:module
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
             - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
           typeOnly: false
       exports: []
     test/integration/mesh-viewer.test.ts:
@@ -4052,10 +4229,6 @@ modules:
         - bun:test
       nodeDependencies:
         - node:fs
-        - node:module
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
@@ -4065,6 +4238,10 @@ modules:
           imports:
             - RenderRequest
           typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
+          typeOnly: false
       exports: []
     test/integration/plot-pdf.test.ts:
       externalDependencies:
@@ -4099,15 +4276,15 @@ modules:
       nodeDependencies:
         - node:fs
         - node:http
-        - node:module
         - node:net
-        - node:os
-        - node:path
-        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
             - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
           typeOnly: false
         - file: test/support/pdf-inspect.ts
           imports:
@@ -4258,6 +4435,12 @@ modules:
         - node:path
       internalDependencies: []
       exports: []
+    test/node/backends/browser-oom.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - render
     test/node/backends/heap.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -4300,6 +4483,17 @@ modules:
             - noSandboxAmong
             - rendererCount
           typeOnly: false
+      exports: []
+    test/node/browser-lifetime.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:os
+        - node:path
+        - node:test
+        - node:url
+      internalDependencies: []
       exports: []
     test/node/browser-probe.mjs:
       externalDependencies: []
@@ -4435,6 +4629,61 @@ modules:
             - staleReferences
           typeOnly: false
       exports: []
+    test/scripts/release-guard.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:http
+        - node:os
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies:
+        - file: scripts/release-guard.mjs
+          imports:
+            - checkBuild
+            - checkBundles
+            - checkChangelog
+            - checkPackList
+            - checkTarball
+            - checkVersionNotPublished
+            - defaultFetchAsset
+            - entryFilesOf
+            - loadRequirements
+            - readBundleUrl
+            - readTarEntries
+            - runGuard
+          typeOnly: false
+      exports: []
+    test/scripts/release-procedure.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    test/scripts/release-requirements.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: scripts/release-guard.mjs
+          imports:
+            - entryFilesOf
+            - loadRequirements
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
     test/scripts/repo-tools-pin.test.mjs:
       externalDependencies:
         - bun:test
@@ -4443,6 +4692,22 @@ modules:
         - node:fs
         - node:path
       internalDependencies: []
+      exports: []
+    test/scripts/temp-leaks.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/check-temp-leaks.mjs
+          imports:
+            - listEntries
+            - loadPrefixes
+            - newEntries
+          typeOnly: false
       exports: []
     test/smoke/smoke.mjs:
       externalDependencies: []
@@ -4476,6 +4741,8 @@ modules:
         - wasmWithCustomSection
         - makeScratch
         - removeScratch
+        - MermaidAssets
+        - mermaidAssets
         - makeAssetsFolder
         - makeThreeAssetsFolder
         - wasmImportingMissingFunction
@@ -4584,6 +4851,17 @@ modules:
       exports:
         - Restore
         - blockNetwork
+    test/support/network-spy.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:dns
+        - node:fs
+        - node:module
+        - node:net
+        - node:path
+      internalDependencies: []
+      exports: []
     test/support/page-checker.ts:
       externalDependencies: []
       nodeDependencies:
@@ -4637,12 +4915,17 @@ modules:
         - countOpaquePixels
     test/support/process-list.ts:
       externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-      internalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/processes.ts
+          imports:
+            - holdsFolder
+            - listCommandLines
+            - processesHolding
+          typeOnly: false
       exports:
-        - listCommandLines
         - holdsFolder
+        - listCommandLines
         - processesHolding
     test/support/rejections.ts:
       externalDependencies:
@@ -4682,6 +4965,20 @@ modules:
           typeOnly: true
       exports:
         - testSettings
+    test/support/stubs/stub-browser-crash.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/render.ts
+          imports:
+            - renderHtmlPage
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+      exports:
+        - render
     test/support/stubs/stub-dot.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7247,6 +7544,10 @@ modules:
             - texCoreFiles
             - unpackBundle
           typeOnly: false
+        - file: src/tex/scan-work.ts
+          imports:
+            - scanWork
+          typeOnly: false
         - file: src/tex/stage.ts
           imports:
             - loadCore
@@ -7282,6 +7583,14 @@ modules:
         - file: src/tex/preamble.ts
           imports:
             - splitPreamble
+          typeOnly: false
+        - file: src/tex/scan-work.ts
+          imports:
+            - count
+            - countRead
+            - indexFrom
+            - ScanLimitError
+            - scanWork
           typeOnly: false
       exports: []
     test/unit/tex-detect.test.ts:
@@ -7595,33 +7904,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 349
-  totalSourceFiles: 349
+  totalTypeScriptFiles: 365
+  totalSourceFiles: 365
   totalModules: 3
-  totalLinesOfCode: 44449
-  totalExports: 846
-  entryRoots: 118
-  reachableFiles: 119
+  totalLinesOfCode: 47136
+  totalExports: 884
+  entryRoots: 120
+  reachableFiles: 121
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 122
+  totalTypeOnlyImports: 123
   noImporterFileCount: 8
-  unusedExportsCount: 64
+  unusedExportsCount: 67
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
-  totalClasses: 7
-  totalInterfaces: 169
-  totalFunctions: 346
-  totalTypeGuards: 6
+  totalClasses: 8
+  totalInterfaces: 171
+  totalFunctions: 374
+  totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 95
-  totalReExports: 193
+  totalConstants: 99
+  totalReExports: 196
 reachability:
   roots:
     - src/index.ts
@@ -7644,6 +7953,7 @@ reachability:
     - src/browser/input.ts
     - src/browser/page.ts
     - src/browser/pinned.ts
+    - src/browser/processes.ts
     - src/browser/profile.ts
     - src/browser/proxy.ts
     - src/browser/render.ts
@@ -7731,6 +8041,7 @@ reachability:
     - src/tex/preamble.ts
     - src/tex/render.ts
     - src/tex/run.ts
+    - src/tex/scan-work.ts
     - src/tex/specials.ts
     - src/tex/stage.ts
     - src/tex/tfm.ts
@@ -7742,7 +8053,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 119
+  reachableCount: 121
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

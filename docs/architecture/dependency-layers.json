@@ -60,7 +60,7 @@
         ]
       },
       "src/config.ts": {
-        "description": "Resolves the configuration. Precedence: call option, then environment, then file, then default.",
+        "description": "The release URL that holds the TeX bundles of one engine version. The engine uses it as the default of `texBundleUrl`,",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -105,6 +105,7 @@
         "workspaceDependencies": [],
         "exports": [
           "DEFAULT_ASSETS_URL",
+          "defaultTexBundleUrl",
           "loadConfig"
         ],
         "interfaces": [
@@ -112,6 +113,7 @@
           "ConfigDeps"
         ],
         "functions": [
+          "defaultTexBundleUrl",
           "loadConfig"
         ],
         "constants": [
@@ -604,6 +606,7 @@
           "scriptJson",
           "scriptData",
           "plotlyPageHtml",
+          "SVG_PAGE_POLICY",
           "svgPageHtml",
           "mermaidPageHtml"
         ],
@@ -613,6 +616,9 @@
           "plotlyPageHtml",
           "svgPageHtml",
           "mermaidPageHtml"
+        ],
+        "constants": [
+          "SVG_PAGE_POLICY"
         ]
       },
       "src/browser/pinned.ts": {
@@ -656,8 +662,43 @@
           "THREE_MAIN_URL"
         ]
       },
+      "src/browser/processes.ts": {
+        "description": "Every running process with its command line. Windows reads the process table through PowerShell. Other systems",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "child_process",
+            "imports": [
+              "spawnSync"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "listProcesses",
+          "listCommandLines",
+          "holdsFolder",
+          "isRunning",
+          "processesHoldingFolder",
+          "processesHolding",
+          "killProcessTrees"
+        ],
+        "interfaces": [
+          "ProcessEntry"
+        ],
+        "functions": [
+          "listProcesses",
+          "listCommandLines",
+          "holdsFolder",
+          "isRunning",
+          "processesHoldingFolder",
+          "processesHolding",
+          "killProcessTrees"
+        ]
+      },
       "src/browser/profile.ts": {
-        "description": "Removes the profile. A held file is retried until the deadline, a Date.now() time. Any other error, or a deadline with t",
+        "description": "Sets the folder that holds each new profile of this thread. The render worker sets the job folder of the parent,",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -691,10 +732,12 @@
         "workspaceDependencies": [],
         "exports": [
           "PROFILE_PREFIX",
+          "setProfileRoot",
           "makeProfile",
           "removeProfile"
         ],
         "functions": [
+          "setProfileRoot",
           "makeProfile",
           "removeProfile"
         ],
@@ -801,7 +844,8 @@
           {
             "file": "./input.ts",
             "imports": [
-              "MAX_DEVICE_PIXELS"
+              "MAX_DEVICE_PIXELS",
+              "MAX_SIDE"
             ]
           },
           {
@@ -822,6 +866,7 @@
         "workspaceDependencies": [],
         "exports": [
           "PAGE_URL",
+          "REMOVE_PEER_INTERFACES",
           "capturePage",
           "killTree",
           "renderHtmlPage"
@@ -836,7 +881,8 @@
           "renderHtmlPage"
         ],
         "constants": [
-          "PAGE_URL"
+          "PAGE_URL",
+          "REMOVE_PEER_INTERFACES"
         ]
       }
     },
@@ -2089,7 +2135,8 @@
             "file": "../browser/page.ts",
             "imports": [
               "mermaidPageHtml",
-              "svgPageHtml"
+              "svgPageHtml",
+              "SVG_PAGE_POLICY"
             ]
           },
           {
@@ -5095,6 +5142,14 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "./scan-work.ts",
+            "imports": [
+              "count",
+              "countRead",
+              "indexFrom"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -5461,7 +5516,15 @@
         "description": "The preamble of a bare TikZ source.",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./scan-work.ts",
+            "imports": [
+              "count",
+              "countRead"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "preambleCommands",
@@ -5587,6 +5650,31 @@
         ],
         "functions": [
           "runProgram"
+        ]
+      },
+      "src/tex/scan-work.ts": {
+        "description": "The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "scanWork",
+          "ScanLimitError",
+          "count",
+          "countRead",
+          "indexFrom"
+        ],
+        "classes": [
+          "ScanLimitError"
+        ],
+        "functions": [
+          "count",
+          "countRead",
+          "indexFrom"
+        ],
+        "constants": [
+          "scanWork"
         ]
       },
       "src/tex/specials.ts": {
@@ -5793,6 +5881,12 @@
               "WorkerMessage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "setProfileRoot"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -5848,9 +5942,24 @@
             ]
           },
           {
+            "module": "fs",
+            "imports": [
+              "mkdtempSync",
+              "readdirSync",
+              "rmdirSync"
+            ]
+          },
+          {
+            "module": "os",
+            "imports": [
+              "tmpdir"
+            ]
+          },
+          {
             "module": "path",
             "imports": [
-              "extname"
+              "extname",
+              "join"
             ]
           },
           {
@@ -5861,6 +5970,19 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "../browser/processes.ts",
+            "imports": [
+              "killProcessTrees",
+              "processesHoldingFolder"
+            ]
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "removeProfile"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -5879,6 +6001,8 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "JOB_PREFIX",
+          "reapJob",
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
@@ -5888,9 +6012,13 @@
           "WorkerLimits"
         ],
         "functions": [
+          "reapJob",
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
+        ],
+        "constants": [
+          "JOB_PREFIX"
         ]
       }
     },
@@ -6128,6 +6256,7 @@
         "src/browser/input.ts",
         "src/browser/page.ts",
         "src/browser/pinned.ts",
+        "src/browser/processes.ts",
         "src/browser/profile.ts",
         "src/browser/proxy.ts",
         "src/browser/render.ts"
@@ -6276,6 +6405,7 @@
         "src/tex/preamble.ts",
         "src/tex/render.ts",
         "src/tex/run.ts",
+        "src/tex/scan-work.ts",
         "src/tex/specials.ts",
         "src/tex/stage.ts",
         "src/tex/tfm.ts",
