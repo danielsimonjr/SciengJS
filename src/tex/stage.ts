@@ -134,7 +134,7 @@ export async function renderTikzSvg(
     timeoutMs: settings.timeoutMs,
     ...(margin === undefined ? {} : { margin }),
   });
-  const warnings: string[] = [];
+  const warnings: string[] = [...result.warnings];
   if (result.missing.length > 0) warnings.push(`${result.missing.length} glyph(s) have no outline in the bundled fonts`);
   return { svg: result.svg, warnings };
 }

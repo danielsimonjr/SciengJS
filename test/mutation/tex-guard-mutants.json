@@ -1,187 +1,35 @@
 {
   "mutants": [
     {
-      "id": "sg-1",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (depth === 0 && element === \"svg\" && raw === SVG_NS) return;",
-      "replacement": "if (element === \"svg\" && raw === SVG_NS) return;",
+      "id": "sf-1",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/tex-svg-sanitize.test.ts",
+      "original": "if (name === \"attributeName\") return ANIMATED_ATTRIBUTES.has(value) ? \"keep\" : \"element\";",
+      "replacement": "",
       "equivalent": null
     },
     {
-      "id": "sg-2",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (name === \"xmlns:xlink\" && raw === XLINK_NS) return;",
-      "replacement": "if (name === \"xmlns:xlink\") return;",
+      "id": "sf-2",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/tex-svg-sanitize.test.ts",
+      "original": "if (value.includes(\"\\\\\") || /url",
+      "replacement": "if (/url",
       "equivalent": null
     },
     {
-      "id": "sg-3",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (/\\\\|\\/\\*/.test(value)) throw",
-      "replacement": "if (/\\/\\*/.test(value)) throw",
+      "id": "sf-3",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/tex-svg-sanitize.test.ts",
+      "original": "\"animate\", \"animateTransform\", \"animateMotion\",\n]);",
+      "replacement": "]);",
       "equivalent": null
     },
     {
-      "id": "sg-4",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (!/^#[^\\s#]*$/.test(value))",
-      "replacement": "if (!/#[^\\s#]*$/.test(value))",
-      "equivalent": null
-    },
-    {
-      "id": "sg-5",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (name === \"style\") return checkStyle(value);",
-      "replacement": "if (name === \"style\") return;",
-      "equivalent": null
-    },
-    {
-      "id": "sg-6",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (name === \"attributeName\" && !ANIMATABLE.has(value))",
-      "replacement": "if (name === \"attributeName\" && false)",
-      "equivalent": null
-    },
-    {
-      "id": "sg-7",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (!localUrls(value)) throw fail(\"E_UNSUPPORTED\", `the attribute ${name}",
-      "replacement": "if (false) throw fail(\"E_UNSUPPORTED\", `the attribute ${name}",
-      "equivalent": null
-    },
-    {
-      "id": "sg-8",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (value[m.index + m[0].length] !== \"#\") return false;",
-      "replacement": "if (value[m.index + m[0].length] === \"/\") return false;",
-      "equivalent": null
-    },
-    {
-      "id": "sg-10",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (colon < 0 || !STYLE_PROPERTIES.has(prop))",
-      "replacement": "if (colon < 0)",
-      "equivalent": null
-    },
-    {
-      "id": "sg-11",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (!isSpace(c)) throw fail(\"E_INPUT\", `text",
-      "replacement": "if (false) throw fail(\"E_INPUT\", `text",
-      "equivalent": null
-    },
-    {
-      "id": "sg-12",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (next === \"!\" || next === \"?\")",
-      "replacement": "if (next === \"?\")",
-      "equivalent": null
-    },
-    {
-      "id": "sg-13",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (rootDone) throw fail(\"E_INPUT\", \"an element after",
-      "replacement": "if (false) throw fail(\"E_INPUT\", \"an element after",
-      "equivalent": null
-    },
-    {
-      "id": "sg-14",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (open !== m[0]) throw",
-      "replacement": "if (open === undefined) throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-15",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (!ALLOWED_ELEMENTS.has(element)) throw",
-      "replacement": "if (element === \"script\") throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-16",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (stack.length === 0 && element !== \"svg\") throw",
-      "replacement": "if (false) throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-17",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (j === before) throw",
-      "replacement": "if (false) throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-18",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (raw.includes(\"<\")) throw",
-      "replacement": "if (false) throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-19",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (seen.has(a[0])) throw",
-      "replacement": "if (false) throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-20",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (stack.length > 0) throw fail",
-      "replacement": "if (false) throw fail",
-      "equivalent": null
-    },
-    {
-      "id": "sg-21",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (!rootDone) throw fail",
-      "replacement": "if (false) throw fail",
-      "equivalent": null
-    },
-    {
-      "id": "sg-22",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (Object.hasOwn(ENTITIES, body)) return ENTITIES[body]!;",
-      "replacement": "if (Object.hasOwn(ENTITIES, body)) return \"\";",
-      "equivalent": null
-    },
-    {
-      "id": "sg-23",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (!Number.isInteger(code) || code > 0x10ffff) throw",
-      "replacement": "if (false) throw",
-      "equivalent": null
-    },
-    {
-      "id": "sg-24",
-      "file": "src/tex/svg-guard.ts",
-      "test": "test/unit/tex-svg-guard.test.ts",
-      "original": "if (stack.length === 0) rootDone = true;\n      i = j + 1;",
-      "replacement": "i = j + 1;",
+      "id": "sf-4",
+      "file": "src/tex/render.ts",
+      "test": "test/integration/tex-special-markup.test.ts",
+      "original": "const clean = sanitizeSvg(converted.svg);",
+      "replacement": "const clean = { svg: converted.svg, warnings: [] as string[] };",
       "equivalent": null
     },
     {

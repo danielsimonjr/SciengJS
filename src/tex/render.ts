@@ -2,7 +2,7 @@ import { isRenderError, RenderError } from "../errors.ts";
 import { dviToSvg, type DviSvg } from "./dvi.ts";
 import { runProgram, type EngineSymbols } from "./run.ts";
 import { createSpecials, SPECIAL_UNIT_PER_PT } from "./specials.ts";
-import { checkTexSvg } from "./svg-guard.ts";
+import { sanitizeSvg } from "../svg/safe.ts";
 import type { TexTree } from "./vfs.ts";
 import type { WasmModule } from "./wasm.ts";
 
@@ -56,6 +56,8 @@ export interface RenderTexResult extends Omit<DviSvg, "svg"> {
   dvi: Uint8Array;
   /** The first words of the specials that the converter did not handle. */
   ignoredSpecials: string[];
+  /** The warnings of the output sanitiser: one for each kind of item that it removed. */
+  warnings: string[];
   /** The time of the TeX run in milliseconds. */
   texMs: number;
   /** The time of the DVI to SVG conversion in milliseconds. */
@@ -123,10 +125,11 @@ export async function renderTex(o: RenderTexOptions): Promise<RenderTexResult> {
     if (isRenderError(e)) throw e;
     throw new RenderError("E_INTERNAL", `the DVI conversion failed: ${e instanceof Error ? e.message : String(e)}`);
   }
-  // The specials write text into the SVG. Only the drawing markup of the allow-list may leave the stage.
-  checkTexSvg(converted.svg);
+  // A special writes text into the SVG, and the DVI does not tell the specials of the pgf driver from those of the
+  // source. The shared sanitiser reads the whole SVG and keeps only the items of its allow-list.
+  const clean = sanitizeSvg(converted.svg);
   const svgMs = performance.now() - t1;
-  return { ...converted, log, terminal: r.terminal, refused: r.refused, dvi, ignoredSpecials: specials.ignored(), texMs, svgMs };
+  return { ...converted, svg: clean.svg, warnings: clean.warnings, log, terminal: r.terminal, refused: r.refused, dvi, ignoredSpecials: specials.ignored(), texMs, svgMs };
 }
 
 /** TeX reads bytes. A source string goes in as its UTF-8 bytes. */
