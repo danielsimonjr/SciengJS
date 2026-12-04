@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 307,
+    "totalFiles": 310,
     "totalModules": 3,
-    "totalExports": 771
+    "totalExports": 778
   },
   "modules": {
     "tools": {
@@ -600,6 +600,30 @@
           "sleb",
           "f64bytes",
           "ModuleBuilder"
+        ]
+      },
+      "tools/viewer/watch.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:events",
+          "node:fs",
+          "node:fs/promises",
+          "node:http",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render",
+              "InputType"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "watchViewer"
         ]
       },
       "trials/t3-tex/tools/build-format.cjs": {
@@ -2795,7 +2819,8 @@
               "CadDocument",
               "ProfileNode",
               "Rgb",
-              "SolidNode"
+              "SolidNode",
+              "Vec3"
             ],
             "typeOnly": true
           },
@@ -2825,6 +2850,7 @@
           {
             "file": "src/mesh/edges.ts",
             "imports": [
+              "EdgeMesh",
               "ViewEdges"
             ],
             "typeOnly": true
@@ -2840,6 +2866,22 @@
             "file": "src/mesh/holes.ts",
             "imports": [
               "Hole"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/wall-clearance.ts",
+            "imports": [
+              "curvedNotchProfiles",
+              "possibleWallIntervals",
+              "intersectsWallIntervals"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/wall-clearance.ts",
+            "imports": [
+              "WallProjection"
             ],
             "typeOnly": true
           }
@@ -3050,6 +3092,7 @@
           "FEATURE_ANGLE",
           "EDGE_PIECES",
           "FeatureEdge",
+          "triangleNormal",
           "featureEdges",
           "viewEdges"
         ]
@@ -3415,6 +3458,41 @@
         "exports": [
           "ViewerOptions",
           "viewerPageHtml"
+        ]
+      },
+      "src/mesh/wall-clearance.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "SolidNode",
+              "Vec3"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "triangleNormal"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "WallProjection",
+          "possibleWallIntervals",
+          "intersectsWallIntervals",
+          "CurvedNotchProfiles",
+          "curvedNotchProfiles"
         ]
       },
       "src/pairs.ts": {
@@ -5479,6 +5557,29 @@
             "imports": [
               "render",
               "SciengConfig"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/viewer-watch.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs/promises",
+          "node:http",
+          "node:os",
+          "node:path",
+          "node:timers/promises",
+          "node:vm"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/viewer/watch.ts",
+            "imports": [
+              "watchViewer"
             ],
             "typeOnly": false
           }
@@ -7935,6 +8036,28 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "SolidNode"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/wall-clearance.ts",
+            "imports": [
+              "curvedNotchProfiles",
+              "intersectsWallIntervals"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/wall-clearance.ts",
+            "imports": [
+              "WallProjection"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "src/pairs.ts",
             "imports": [
               "findPair"
@@ -9556,29 +9679,29 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 307,
-    "totalSourceFiles": 307,
+    "totalTypeScriptFiles": 310,
+    "totalSourceFiles": 310,
     "totalModules": 3,
-    "totalLinesOfCode": 36812,
-    "totalExports": 771,
-    "entryRoots": 111,
-    "reachableFiles": 111,
+    "totalLinesOfCode": 37590,
+    "totalExports": 778,
+    "entryRoots": 112,
+    "reachableFiles": 112,
     "dormantFiles": 8,
     "orphanedFiles": 8,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 97,
+    "totalTypeOnlyImports": 102,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 56,
+    "unusedExportsCount": 57,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
-    "totalInterfaces": 158,
-    "totalFunctions": 306,
+    "totalInterfaces": 160,
+    "totalFunctions": 311,
     "totalTypeGuards": 6,
     "totalEnums": 0,
     "totalConstants": 81,
@@ -9660,6 +9783,7 @@
       "src/mesh/threemf.ts",
       "src/mesh/viewer-script.ts",
       "src/mesh/viewer.ts",
+      "src/mesh/wall-clearance.ts",
       "src/pairs.ts",
       "src/plot/backend-html.ts",
       "src/plot/backend-png.ts",
@@ -9698,7 +9822,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 111,
+    "reachableCount": 112,
     "dormantCount": 8,
     "orphaned": [
       "src/mesh/occt-import-js.d.ts",

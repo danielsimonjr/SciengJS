@@ -4,6 +4,15 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- A viewer tool opens a CAD, STEP, IGES or BREP model at a local address. The viewer reloads after each successful render of the saved file. Run `bun tools/viewer/watch.ts <model-file>`.
+
+### Fixed
+
+- The wall check uses profiles across straight cylinders cut from the top. The profiles filter false thin regions at turned notches when each profile and floor is thick enough.
+- The minimum wall check filters false thin regions at notches in turned CAD models with orthogonal faces. The report includes the area of each region that the check classifies as thin.
+
 ### Security
 
 - The lockfile moves `glob` from 14.0.3 to 14.0.6 and `minimatch` from 11.0.4 to 11.0.8. Both come in through `@mathjax/src`, `mj-context-menu` and `rimraf`. This clears the high advisory GHSA-cf2h-pxjq-68xw and the advisories GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-qxr8-q827-836c. No range in `package.json` changes.

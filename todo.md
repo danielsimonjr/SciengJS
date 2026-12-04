@@ -1,5 +1,10 @@
 # TODO
 
+- [x] Check turned notches in straight cylinders. The wall check tests the profiles only when a section shows a thin region. The check uses at most 33 profiles. Tests cover several rotations, thin floors and thin ribs. The check bounds the number of cuts and adds no dependency. Three new gap tests catch three legacy mutations by assertion.
+
+- [x] Reload the CAD viewer after a save. Speed uses a 250 ms file check and a 500 ms page check. Stability uses one render at a time. The page keeps the last successful render after an error. Five tests and a Chrome draw check cover the tool. The server uses only the loopback address and checks the host and port. The tool reuses the engine HTML render and adds no dependency.
+- [x] Correct thin-wall results at orthogonal notches in turned models. The clearance check runs when a section has a thin region. Tests cover several rotations and a translation. A fin below the wall limit still fails the wall check. The check bounds the number of face planes and adds no dependency. The report counts each thin region separately. The mutation audit kills all 14 new cases by assertion.
+
 - [x] fixture gallery (dev tool): one HTML page that renders every corpus fixture (dot, mermaid, tikz, plot, sysml, step, iges, brep, cad, html) through the public render, with images as data URIs, the error text of each rejection and the skip reasons; a CLI `test/corpus/gallery.ts --out <folder>`; one review-page module shared by the three regenerators (refactor first). The default `repo-tools clones` scans src and trials, not test; the counts below come from `repo-tools clones --src=test`.
 - [x] step, iges and brep files to dxf in the mesh stage (idea of the text-to-cad row): design spec change (own commit), then the solid of each file, welded and unioned, as closed R12 POLYLINE contours on layer 0 (outline or the section at z), E_INPUT for a mesh that is not a closed solid, E_LIMIT before the build. Adapter (scieng-mcp) is a separate PR.
 - Build the engine. Follow the increments of `docs/superpowers/plans/2026-11-01-scieng-engine-build.md`. The first item is the trial builds.

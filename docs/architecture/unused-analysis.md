@@ -10,9 +10,9 @@
 - **Dormant files**: 8
   - **Orphaned (reachable from nothing)**: 8
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 56
+- **Potentially unused exports**: 57
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 50
+  - **Referenced in their own module**: 51
   - **Not classified**: 0
 
 ## Caveats
@@ -101,6 +101,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/index.ts`: `cad`
 - `src/mesh/stl.ts`: `stlFacetCount`
 - `src/mesh/viewer.ts`: `ViewerOptions`
+- `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/pairs.ts`: `PairSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`

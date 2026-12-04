@@ -2870,7 +2870,8 @@
               "CadDocument",
               "ProfileNode",
               "Rgb",
-              "SolidNode"
+              "SolidNode",
+              "Vec3"
             ],
             "typeOnly": true
           },
@@ -2898,6 +2899,7 @@
           {
             "file": "./edges.ts",
             "imports": [
+              "EdgeMesh",
               "ViewEdges"
             ],
             "typeOnly": true
@@ -2912,6 +2914,21 @@
             "file": "./holes.ts",
             "imports": [
               "Hole"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./wall-clearance.ts",
+            "imports": [
+              "curvedNotchProfiles",
+              "possibleWallIntervals",
+              "intersectsWallIntervals"
+            ]
+          },
+          {
+            "file": "./wall-clearance.ts",
+            "imports": [
+              "WallProjection"
             ],
             "typeOnly": true
           }
@@ -3189,6 +3206,7 @@
           "VIEWS",
           "FEATURE_ANGLE",
           "EDGE_PIECES",
+          "triangleNormal",
           "featureEdges",
           "viewEdges"
         ],
@@ -3198,6 +3216,7 @@
           "FeatureEdge"
         ],
         "functions": [
+          "triangleNormal",
           "featureEdges",
           "viewEdges"
         ],
@@ -3664,6 +3683,49 @@
         ],
         "functions": [
           "viewerPageHtml"
+        ]
+      },
+      "src/mesh/wall-clearance.ts": {
+        "description": "The possible thin-wall intervals of a solid with three common orthogonal face directions. A lower and upper face",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./cad-document.ts",
+            "imports": [
+              "SolidNode",
+              "Vec3"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./edges.ts",
+            "imports": [
+              "triangleNormal"
+            ]
+          },
+          {
+            "file": "./edges.ts",
+            "imports": [
+              "EdgeMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "possibleWallIntervals",
+          "intersectsWallIntervals",
+          "curvedNotchProfiles"
+        ],
+        "interfaces": [
+          "WallProjection",
+          "CurvedNotchProfiles"
+        ],
+        "functions": [
+          "possibleWallIntervals",
+          "intersectsWallIntervals",
+          "curvedNotchProfiles"
         ]
       }
     },
@@ -5755,7 +5817,8 @@
         "src/mesh/stl.ts",
         "src/mesh/threemf.ts",
         "src/mesh/viewer-script.ts",
-        "src/mesh/viewer.ts"
+        "src/mesh/viewer.ts",
+        "src/mesh/wall-clearance.ts"
       ]
     },
     {
