@@ -10,7 +10,7 @@ sciengjs turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-Release 0.9.0 holds ten input types. They are **Graphviz DOT**, **Mermaid** (every diagram type) and **LaTeX math** (to SVG, PNG and PDF). They also include **Plotly plots** (to SVG, PNG, PDF and HTML) and **HTML** (to PNG, PDF and Markdown). The CAD files **STEP**, **IGES** and **BREP** go to GLB, to a viewer page in HTML, to PNG and to DXF. The DXF drawing takes the option `z` only, and its coordinates are in millimeters. A **CAD document** (a CSG model in JSON) goes to GLB, STL, HTML and PNG. A **SysML v2** source in a textual subset goes to SVG, PNG and PDF. A **TikZ** picture goes to SVG, PNG and PDF through the tex stage. The `tikz` input type includes circuitikz, tikz-cd and chemfig. The first render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 11 input types, 9 output formats and 42 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. The other input types are **SysML v2** (a textual subset) and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -22,7 +22,7 @@ Release 0.9.0 holds ten input types. They are **Graphviz DOT**, **Mermaid** (eve
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF | The browser stage |
 | STEP, IGES, BREP | GLB, HTML, PNG, DXF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d` |
-| CAD document | GLB, STL, 3MF, HTML, PNG | The engine's own reader; the solid operations through `manifold-3d` (WASM) |
+| CAD document | GLB, STL, 3MF, HTML, PNG, DXF, MD, PDF | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the PDF is a third-angle drawing through the browser stage |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
 
@@ -34,6 +34,24 @@ Release 0.9.0 holds ten input types. They are **Graphviz DOT**, **Mermaid** (eve
 - **Pinned runtime dependencies** only: `@viz-js/viz`, `@resvg/resvg-wasm`, `@mathjax/src`, `parse5`, `occt-import-js` and `manifold-3d`. No native module and no Python.
 
 Each later release adds one input type. The [Roadmap](#roadmap) lists them.
+
+## Supported pairs
+
+The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports the same list and tells which pairs are ready on this host.
+
+| Input type | Output formats |
+|---|---|
+| `dot` | `svg`, `png`, `pdf` |
+| `mermaid` | `svg`, `png`, `pdf` |
+| `math` | `svg`, `png`, `pdf` |
+| `tikz` | `svg`, `png`, `pdf` |
+| `plot` | `svg`, `png`, `pdf`, `html` |
+| `sysml` | `svg`, `png`, `pdf` |
+| `step` | `html`, `png`, `glb`, `dxf` |
+| `iges` | `html`, `png`, `glb`, `dxf` |
+| `brep` | `html`, `png`, `glb`, `dxf` |
+| `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `pdf` |
+| `html` | `png`, `pdf`, `md` |
 
 ## Install
 

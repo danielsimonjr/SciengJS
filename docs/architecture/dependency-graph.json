@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 366,
+    "totalFiles": 367,
     "totalModules": 3,
     "totalExports": 886
   },
@@ -6726,6 +6726,33 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/scripts/docs-truth.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "OUTPUT_FORMATS",
+              "INPUT_TYPES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/scripts/release-guard.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -11958,10 +11985,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 366,
-    "totalSourceFiles": 366,
+    "totalTypeScriptFiles": 367,
+    "totalSourceFiles": 367,
     "totalModules": 3,
-    "totalLinesOfCode": 47412,
+    "totalLinesOfCode": 47586,
     "totalExports": 886,
     "entryRoots": 120,
     "reachableFiles": 120,

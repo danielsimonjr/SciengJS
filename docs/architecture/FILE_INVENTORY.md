@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 366
+**Total files**: 367
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 120 | A `src`-area file that is an entry root. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 8 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 197 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 198 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 41 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **366** | |
+| **Total** | **367** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 128 |
-| `tests` | 197 |
+| `tests` | 198 |
 | `tools` | 41 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 245 |
+| `(root)` | 246 |
 | `@danielsimonjr/sciengjs` | 121 |
 
 ## All files
@@ -213,6 +213,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/tex-timeout.node.mjs` | (root) | tests | test | 48 |
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
 | `test/node/worker.node.mjs` | (root) | tests | test | 45 |
+| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 174 |
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 745 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 111 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 115 |
