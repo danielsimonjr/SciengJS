@@ -394,6 +394,7 @@
       "renderTikzSvg",
       "runProgram",
       "sanitize",
+      "seeker",
       "splitPreamble",
       "texCoreFiles",
       "treeName",

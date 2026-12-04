@@ -30,8 +30,11 @@ async function wasmModule(bytes: Uint8Array): Promise<object> {
  * Loads the core bundle once per process. The loaded value is reused while the pinned hash is the same. When the
  * parent process gives the files in `settings.texCore`, the worker uses them, reads no bundle file and keeps no copy.
  */
-export async function loadCore(settings: BundleSettings & { texCore?: ReadonlyMap<string, Uint8Array> }): Promise<LoadedCore> {
+export async function loadCore(
+  settings: BundleSettings & Pick<BackendSettings, "texCore" | "texCoreError">,
+): Promise<LoadedCore> {
   if (settings.texCore !== undefined) return coreOf(settings.texCore);
+  if (settings.texCoreError !== undefined) throw new RenderError(settings.texCoreError.code, settings.texCoreError.message);
   const entry = findBundle("core");
   if (loadedCore?.sha256 === entry.sha256) return loadedCore.value;
   const value = await coreOf(unpackBundle(await loadBundleBytes(entry, settings)));
@@ -99,7 +102,7 @@ export interface TikzSvg {
 export async function renderTikzSvg(
   source: string,
   options: Record<string, unknown>,
-  settings: Pick<BackendSettings, "cacheDir" | "texBundleUrl" | "allowNetwork" | "timeoutMs" | "texCore">,
+  settings: Pick<BackendSettings, "cacheDir" | "texBundleUrl" | "allowNetwork" | "timeoutMs" | "texCore" | "texCoreError">,
 ): Promise<TikzSvg> {
   const detected = detectBundles(source);
   const bundleSettings: BundleSettings = {
@@ -108,7 +111,11 @@ export async function renderTikzSvg(
     allowNetwork: settings.allowNetwork,
     timeoutMs: settings.timeoutMs,
   };
-  const base = await loadCore({ ...bundleSettings, ...(settings.texCore === undefined ? {} : { texCore: settings.texCore }) });
+  const base = await loadCore({
+    ...bundleSettings,
+    ...(settings.texCore === undefined ? {} : { texCore: settings.texCore }),
+    ...(settings.texCoreError === undefined ? {} : { texCoreError: settings.texCoreError }),
+  });
   const extra = detected.bundles.filter((b): b is Exclude<BundleName, "core"> => b !== "core");
   const tree = base.tree.fork();
   for (const files of (await loadBundles(extra, bundleSettings)).values()) {
@@ -127,7 +134,7 @@ export async function renderTikzSvg(
     timeoutMs: settings.timeoutMs,
     ...(margin === undefined ? {} : { margin }),
   });
-  const warnings: string[] = [];
+  const warnings: string[] = [...result.warnings];
   if (result.missing.length > 0) warnings.push(`${result.missing.length} glyph(s) have no outline in the bundled fonts`);
   return { svg: result.svg, warnings };
 }

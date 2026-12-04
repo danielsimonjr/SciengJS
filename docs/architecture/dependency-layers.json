@@ -134,6 +134,7 @@
           {
             "file": "./errors.ts",
             "imports": [
+              "isRenderError",
               "RenderError"
             ]
           },
@@ -268,12 +269,6 @@
             "imports": [
               "texCoreFiles",
               "BundleSettings"
-            ]
-          },
-          {
-            "file": "./tex/detect.ts",
-            "imports": [
-              "detectBundles"
             ]
           }
         ],
@@ -5011,6 +5006,7 @@
               "readFile",
               "rename",
               "rm",
+              "stat",
               "writeFile"
             ]
           },
@@ -5103,6 +5099,7 @@
           "knownPackages",
           "knownLibraries",
           "libraryBundles",
+          "seeker",
           "sanitize",
           "detectBundles"
         ],
@@ -5113,6 +5110,7 @@
           "knownPackages",
           "knownLibraries",
           "libraryBundles",
+          "seeker",
           "sanitize",
           "detectBundles"
         ],
@@ -5507,6 +5505,12 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
             "file": "./vfs.ts",
             "imports": [
               "TexTree"
@@ -5791,7 +5795,7 @@
         "exports": []
       },
       "src/worker/protocol.ts": {
-        "description": "Type definitions (3 interfaces, 1 type aliases)",
+        "description": "The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5799,6 +5803,13 @@
             "file": "../config.ts",
             "imports": [
               "NetworkPolicy"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderErrorCode"
             ],
             "typeOnly": true
           },

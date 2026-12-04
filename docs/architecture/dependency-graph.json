@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 341,
+    "totalFiles": 345,
     "totalModules": 3,
-    "totalExports": 839
+    "totalExports": 840
   },
   "modules": {
     "tools": {
@@ -1216,6 +1216,7 @@
           {
             "file": "src/errors.ts",
             "imports": [
+              "isRenderError",
               "RenderError"
             ],
             "typeOnly": false
@@ -4207,13 +4208,6 @@
               "BundleSettings"
             ],
             "typeOnly": false
-          },
-          {
-            "file": "src/tex/detect.ts",
-            "imports": [
-              "detectBundles"
-            ],
-            "typeOnly": false
           }
         ],
         "exports": [
@@ -4773,6 +4767,7 @@
           "knownPackages",
           "knownLibraries",
           "libraryBundles",
+          "seeker",
           "sanitize",
           "detectBundles"
         ]
@@ -5089,6 +5084,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/tex/vfs.ts",
             "imports": [
               "TexTree"
@@ -5346,6 +5348,13 @@
             "file": "src/config.ts",
             "imports": [
               "NetworkPolicy"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderErrorCode"
             ],
             "typeOnly": true
           },
@@ -6084,6 +6093,47 @@
             "file": "test/support/rejections.ts",
             "imports": [
               "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/tex-special-markup.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:http",
+          "node:net"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-invariant.ts",
+            "imports": [
+              "invariantFaults"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/tikz-corpus.ts",
+            "imports": [
+              "BUNDLE_DIR_VAR",
+              "texConfig"
             ],
             "typeOnly": false
           }
@@ -10599,6 +10649,64 @@
         ],
         "exports": []
       },
+      "test/unit/tex-bundle-download.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs",
+          "node:http",
+          "node:net",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "Registry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/bundles.ts",
+            "imports": [
+              "findBundle",
+              "loadBundleBytes",
+              "texCoreFiles",
+              "unpackBundle",
+              "BundleEntry",
+              "BundleSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/tex-bundles.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -10673,7 +10781,10 @@
           {
             "file": "src/tex/bundles.ts",
             "imports": [
-              "texCoreFiles"
+              "findBundle",
+              "loadBundleBytes",
+              "texCoreFiles",
+              "unpackBundle"
             ],
             "typeOnly": false
           },
@@ -10696,6 +10807,42 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/tex-detect-scale.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "detectBundles",
+              "sanitize",
+              "seeker"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/preamble.ts",
+            "imports": [
+              "splitPreamble"
             ],
             "typeOnly": false
           }
@@ -10910,6 +11057,36 @@
             "imports": [
               "createSpecials",
               "SPECIAL_UNIT_PER_PT"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/tex-svg-sanitize.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-invariant.ts",
+            "imports": [
+              "invariantFaults"
             ],
             "typeOnly": false
           }
@@ -11171,11 +11348,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 341,
-    "totalSourceFiles": 341,
+    "totalTypeScriptFiles": 345,
+    "totalSourceFiles": 345,
     "totalModules": 3,
-    "totalLinesOfCode": 43117,
-    "totalExports": 839,
+    "totalLinesOfCode": 43925,
+    "totalExports": 840,
     "entryRoots": 118,
     "reachableFiles": 119,
     "dormantFiles": 7,
@@ -11183,7 +11360,7 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 121,
+    "totalTypeOnlyImports": 122,
     "noImporterFileCount": 8,
     "unusedExportsCount": 64,
     "circularDepsTruncated": false,
@@ -11193,7 +11370,7 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 7,
     "totalInterfaces": 169,
-    "totalFunctions": 341,
+    "totalFunctions": 342,
     "totalTypeGuards": 6,
     "totalEnums": 0,
     "totalConstants": 93,

@@ -1,5 +1,5 @@
 import { loadConfig, type ConfigDeps, type SciengConfig } from "./config.ts";
-import { RenderError } from "./errors.ts";
+import { isRenderError, RenderError } from "./errors.ts";
 import { PAIRS, findPair } from "./pairs.ts";
 import { registryKey, type Registry } from "./registry.ts";
 import { runInWorker } from "./worker/run.ts";
@@ -91,10 +91,20 @@ export async function renderWithRegistry(
     cacheDir: cfg.cacheDir,
     texBundleUrl: cfg.texBundleUrl,
   };
-  // A failed preload does not fail the render. The worker then loads the data itself and reports its own error,
-  // so the error codes and their order stay the same as without a preload.
-  const preloaded = entry.preload === undefined ? undefined : await entry.preload(settings, source).catch(() => undefined);
-  if (preloaded !== undefined) settings.texCore = preloaded;
+  // A failed preload does not fail the render here. The worker gets the error and reports it at the step where it
+  // loads the core bundle, so the error codes and their order stay the same as without a preload, and the worker does
+  // not download the bundle again. The time of the preload counts against timeoutMs.
+  const started = performance.now();
+  if (entry.preload !== undefined) {
+    try {
+      const preloaded = await entry.preload(settings, source);
+      if (preloaded !== undefined) settings.texCore = preloaded;
+    } catch (e) {
+      if (isRenderError(e)) settings.texCoreError = { code: e.code, message: e.message };
+    }
+  }
+  const remainingMs = Math.floor(cfg.timeoutMs - (performance.now() - started));
+  if (remainingMs <= 0) throw new RenderError("E_TIMEOUT", `render did not finish within ${cfg.timeoutMs} ms`);
 
   const out = await runInWorker(
     {
@@ -108,7 +118,7 @@ export async function renderWithRegistry(
         settings,
       },
     },
-    { timeoutMs: cfg.timeoutMs, maxMemoryMb: cfg.maxMemoryMb },
+    { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb },
   );
 
   return {

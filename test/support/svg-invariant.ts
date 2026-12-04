@@ -8,6 +8,7 @@ const SVG_ELEMENTS = new Set([
   "text", "tspan", "textPath", "marker", "linearGradient", "radialGradient", "stop", "clipPath", "mask", "pattern",
   "symbol", "use", "image", "style", "foreignObject", "switch", "filter", "feDropShadow", "feGaussianBlur", "feOffset",
   "feFlood", "feComposite", "feMerge", "feMergeNode", "feBlend", "feColorMatrix", "feMorphology",
+  "animate", "animateTransform", "animateMotion",
 ]);
 const HTML_ELEMENTS = new Set([
   "div", "span", "p", "br", "b", "i", "em", "strong", "u", "s", "sub", "sup", "small", "code", "pre", "ul", "ol",
@@ -74,6 +75,8 @@ export function invariantFaults(svg: string): string[] {
       const value = decodeRefs(a[2] ?? a[3] ?? "");
       const url = value.replace(/[\u0000-\u0020\u007f]/g, "").toLowerCase();
       if (/^on/i.test(attr)) faults.push(`event handler ${attr} on ${name}`);
+      if (attr === "attributeName" && /^(?:href|xlink:href|style|on.*|src|class|id)$/i.test(value)) faults.push(`animation of ${value} on ${name}`);
+      if (value.includes("\\") && attr !== "d") faults.push(`escape in ${attr} of ${name}`);
       if (/^(?:href|xlink:href|src|action|formaction|poster|data)$/.test(attr)) {
         if (name === "a") {
           const scheme = /^([a-z][a-z0-9+.-]*):/.exec(url);

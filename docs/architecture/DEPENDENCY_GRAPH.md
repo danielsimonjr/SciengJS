@@ -118,7 +118,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./config.ts` | `loadConfig, ConfigDeps, SciengConfig` | Import |
-| `./errors.ts` | `RenderError` | Import |
+| `./errors.ts` | `isRenderError, RenderError` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
 | `./registry.ts` | `registryKey, Registry` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
@@ -167,7 +167,6 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./tex/bundles.ts` | `texCoreFiles, BundleSettings` | Import |
-| `./tex/detect.ts` | `detectBundles` | Import |
 
 **Exports:**
 - Interfaces: `BackendEntry`
@@ -1819,7 +1818,7 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `crypto` | `createHash, randomBytes` |
-| `fs/promises` | `mkdir, readFile, rename, rm, writeFile` |
+| `fs/promises` | `mkdir, readFile, rename, rm, stat, writeFile` |
 | `path` | `default` |
 | `url` | `fileURLToPath` |
 | `zlib` | `inflateRawSync` |
@@ -1848,7 +1847,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `Detection`
 - Types: `BundleName`, `LibraryKind`
-- Functions: `knownPackages`, `knownLibraries`, `libraryBundles`, `sanitize`, `detectBundles`
+- Functions: `knownPackages`, `knownLibraries`, `libraryBundles`, `seeker`, `sanitize`, `detectBundles`
 - Constants: `COLOR_TABLES`
 
 ---
@@ -1937,6 +1936,7 @@ The codebase is organized into the following modules:
 | `./dvi.ts` | `dviToSvg, DviSvg` | Import |
 | `./run.ts` | `runProgram, EngineSymbols` | Import |
 | `./specials.ts` | `createSpecials, SPECIAL_UNIT_PER_PT` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `./vfs.ts` | `TexTree` | Import (type-only) |
 | `./wasm.ts` | `WasmModule` | Import (type-only) |
 
@@ -2048,12 +2048,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/worker/protocol.ts` - Type definitions (3 interfaces, 1 type aliases)
+### `src/worker/protocol.ts` - The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
+| `../errors.ts` | `RenderErrorCode` | Import (type-only) |
 | `../types.ts` | `InputType, OutputFormat, RenderAsset, RenderOptions` | Import (type-only) |
 
 **Exports:**
@@ -2173,8 +2174,8 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 60 files |
-| `src/worker/protocol` | 2 files | 34 files |
+| `src/errors` | 0 files | 61 files |
+| `src/worker/protocol` | 3 files | 34 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/browser/render` | 7 files | 7 files |
@@ -2185,16 +2186,16 @@ The codebase is organized into the following modules:
 | `src/tex/index` | 12 files | 0 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
+| `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/mermaid/common` | 2 files | 8 files |
-| `src/svg/safe` | 1 file | 9 files |
 | `src/config` | 3 files | 6 files |
 | `src/graph/dot` | 3 files | 6 files |
+| `src/tex/render` | 7 files | 2 files |
 | `src/core` | 7 files | 1 file |
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
-| `src/tex/render` | 6 files | 2 files |
 | `src/mesh/finite` | 1 file | 6 files |
 | `src/mesh/read` | 1 file | 6 files |
 | `src/mesh/threemf` | 4 files | 3 files |
@@ -2467,17 +2468,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 341 |
+| Total Source Files | 345 |
 | Subsystems | 18 |
-| Total Lines of Code | 43117 |
-| Total Exports | 839 |
+| Total Lines of Code | 43925 |
+| Total Exports | 840 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
 | Total Interfaces | 169 |
-| Total Functions | 341 |
+| Total Functions | 342 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
-| Type-only Imports | 121 |
+| Type-only Imports | 122 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |
