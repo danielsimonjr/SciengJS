@@ -1,11 +1,11 @@
 {
-  "totalFiles": 327,
+  "totalFiles": 332,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 116,
+    "build-entry": 117,
     "test-only": 0,
     "orphan": 8,
-    "test": 164,
+    "test": 168,
     "tool": 39,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 39,
-    "src": 124,
-    "tests": 164
+    "src": 125,
+    "tests": 168
   },
   "byPackage": {
-    "(root)": 210,
-    "@danielsimonjr/sciengjs": 117
+    "(root)": 214,
+    "@danielsimonjr/sciengjs": 118
   },
   "files": [
     {
@@ -180,7 +180,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 330
+      "loc": 286
     },
     {
       "file": "src/graph/index.ts",
@@ -194,7 +194,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 27
+      "loc": 17
     },
     {
       "file": "src/html/backend-md.ts",
@@ -306,7 +306,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 20
+      "loc": 22
     },
     {
       "file": "src/mermaid/browser.ts",
@@ -341,14 +341,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 30
+      "loc": 31
     },
     {
       "file": "src/mermaid/sequence-layout.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 324
+      "loc": 314
     },
     {
       "file": "src/mermaid/sequence.ts",
@@ -362,7 +362,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 178
+      "loc": 174
     },
     {
       "file": "src/mesh/backend-3mf.ts",
@@ -607,7 +607,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 573
+      "loc": 568
     },
     {
       "file": "src/plot/reader.ts",
@@ -645,6 +645,13 @@
       "loc": 91
     },
     {
+      "file": "src/svg/safe.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 386
+    },
+    {
       "file": "src/sysml/backend-pdf.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -677,14 +684,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 599
+      "loc": 600
     },
     {
       "file": "src/sysml/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 17
+      "loc": 19
     },
     {
       "file": "src/sysml/tokens.ts",
@@ -953,6 +960,13 @@
       "loc": 139
     },
     {
+      "file": "test/integration/svg-output-safety-browser.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 114
+    },
+    {
       "file": "test/integration/tex-libraries.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1219,6 +1233,13 @@
       "loc": 74
     },
     {
+      "file": "test/support/svg-invariant.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 128
+    },
+    {
       "file": "test/support/sysml-corpus.ts",
       "package": "(root)",
       "area": "tests",
@@ -1447,7 +1468,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 203
+      "loc": 163
     },
     {
       "file": "test/unit/graph-large.test.ts",
@@ -1840,6 +1861,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 74
+    },
+    {
+      "file": "test/unit/svg-output-safety.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 201
+    },
+    {
+      "file": "test/unit/svg-sanitize.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 203
     },
     {
       "file": "test/unit/sysml-backends.test.ts",

@@ -1,3 +1,4 @@
+import { escapeXml, FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg } from "../svg/safe.ts";
 import { RenderError } from "../errors.ts";
 import { readPlotFigure } from "./reader.ts";
 import { MAX_TICKS, linearTicks, logTicks, paddedRange } from "./ticks.ts";
@@ -93,15 +94,6 @@ function str(value: unknown, fallback: string): string {
   return typeof value === "string" ? value : fallback;
 }
 
-function esc(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
 /** Formats a number with fixed decimals and drops the sign of a zero. */
 function fmt(value: number, decimals: number): string {
   const text = value.toFixed(decimals);
@@ -140,11 +132,11 @@ function frac(scale: Scale, value: number): number {
 }
 
 function text(x: number, y: number, content: string, style: Style, anchor: string, extra = ""): string {
-  return `<text x="${fmt(x, 2)}" y="${fmt(y, 2)}" text-anchor="${anchor}" font-family="sans-serif" font-size="${style.size}" fill="${esc(style.color)}"${extra}>${esc(content)}</text>`;
+  return `<text x="${fmt(x, 2)}" y="${fmt(y, 2)}" text-anchor="${anchor}" font-family="sans-serif" font-size="${style.size}" fill="${escapeXml(style.color)}"${extra}>${escapeXml(content)}</text>`;
 }
 
 function line(x1: number, y1: number, x2: number, y2: number, stroke: string, width: number, extra = ""): string {
-  return `<line x1="${fmt(x1, 2)}" y1="${fmt(y1, 2)}" x2="${fmt(x2, 2)}" y2="${fmt(y2, 2)}" stroke="${esc(stroke)}" stroke-width="${width}"${extra}/>`;
+  return `<line x1="${fmt(x1, 2)}" y1="${fmt(y1, 2)}" x2="${fmt(x2, 2)}" y2="${fmt(y2, 2)}" stroke="${escapeXml(stroke)}" stroke-width="${width}"${extra}/>`;
 }
 
 /** Reads an array of finite numbers, or returns undefined when the key is absent. */
@@ -253,10 +245,10 @@ function labelSvg(x: number, y: number, label: string, position: string, radius:
 
 /** Returns the SVG of one marker at a point. Unknown symbols draw a circle. */
 function markerSvg(symbol: string, x: number, y: number, r: number, color: string): string {
-  const fill = esc(color);
-  const d = (points: string) => `<path d="${points}" data-marker="${symbol}" fill="${fill}"/>`;
+  const fill = escapeXml(color);
+  const d = (points: string) => `<path d="${points}" data-marker="${escapeXml(symbol)}" fill="${fill}"/>`;
   const stroked = (points: string) =>
-    `<path d="${points}" data-marker="${symbol}" fill="none" stroke="${fill}" stroke-width="2"/>`;
+    `<path d="${points}" data-marker="${escapeXml(symbol)}" fill="none" stroke="${fill}" stroke-width="2"/>`;
   const p = (dx: number, dy: number) => `${fmt(x + dx, 2)} ${fmt(y + dy, 2)}`;
   switch (symbol) {
     case "square":
@@ -291,10 +283,11 @@ function traceSvg(trace: Trace, ctx: Context): string {
 
   if (modes.includes("lines") && points.length > 0) {
     const d = points.map((p, j) => `${j === 0 ? "M" : "L"}${fmt(p[0], 2)} ${fmt(p[1], 2)}`).join(" ");
-    const dash = DASH[str(lineCfg.dash, "solid")] ?? "";
+    const dashName = str(lineCfg.dash, "solid");
+    const dash = Object.hasOwn(DASH, dashName) ? DASH[dashName]! : "";
     const dashAttr = dash === "" ? "" : ` stroke-dasharray="${dash}"`;
     parts.push(
-      `<path d="${d}" fill="none" stroke="${esc(str(lineCfg.color, defaultColor(trace.index)))}" stroke-width="${num(lineCfg.width, 2)}"${dashAttr}/>`,
+      `<path d="${d}" fill="none" stroke="${escapeXml(str(lineCfg.color, defaultColor(trace.index)))}" stroke-width="${num(lineCfg.width, 2)}"${dashAttr}/>`,
     );
   }
   if (modes.includes("markers")) {
@@ -347,7 +340,7 @@ function shapeSvg(shape: Rec, index: number, ctx: Context): string {
   const width = num(lineCfg.width, 2);
   if (shape.type === "rect") {
     const fill = str(shape.fillcolor, "none");
-    return `<rect x="${fmt(Math.min(x0, x1), 2)}" y="${fmt(Math.min(y0, y1), 2)}" width="${fmt(Math.abs(x1 - x0), 2)}" height="${fmt(Math.abs(y1 - y0), 2)}" fill="${esc(fill)}" stroke="${esc(stroke)}" stroke-width="${width}"/>`;
+    return `<rect x="${fmt(Math.min(x0, x1), 2)}" y="${fmt(Math.min(y0, y1), 2)}" width="${fmt(Math.abs(x1 - x0), 2)}" height="${fmt(Math.abs(y1 - y0), 2)}" fill="${escapeXml(fill)}" stroke="${escapeXml(stroke)}" stroke-width="${width}"/>`;
   }
   return line(x0, y0, x1, y1, stroke, width);
 }
@@ -451,6 +444,7 @@ export interface PlotSvg {
 /** Reads a Plotly figure subset and returns standalone SVG text with the warnings of the reader and the figure size. */
 export function plotToSvg(source: string | object, options?: { lenient?: boolean }): PlotSvg {
   const { figure, warnings } = readPlotFigure(source, options);
+  if (holdsForbiddenChar(figure)) warnings.push(FORBIDDEN_CHAR_WARNING);
   const layout = figure.layout;
   const data = figure.data;
   const width = num(layout.width, 700);
@@ -537,7 +531,7 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
     .join("");
   // Plotly draws shapes below the traces, so the order is: backgrounds and axes, shapes, traces.
   const frames = panels
-    .map((p) => `<rect x="${fmt(p.x0, 2)}" y="${fmt(p.y0, 2)}" width="${fmt(p.x1 - p.x0, 2)}" height="${fmt(p.y1 - p.y0, 2)}" fill="${esc(plotBg)}"/>` + axesSvg(p, ctx))
+    .map((p) => `<rect x="${fmt(p.x0, 2)}" y="${fmt(p.y0, 2)}" width="${fmt(p.x1 - p.x0, 2)}" height="${fmt(p.y1 - p.y0, 2)}" fill="${escapeXml(plotBg)}"/>` + axesSvg(p, ctx))
     .join("");
   const shapes = Array.isArray(layout.shapes)
     ? (layout.shapes as Rec[]).map((shape, index) => shapeSvg(shape, index, ctx)).join("")
@@ -563,11 +557,12 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
     `<defs>${defs}</defs>`,
-    `<rect x="0" y="0" width="${width}" height="${height}" fill="${esc(paper)}"/>`,
+    `<rect x="0" y="0" width="${width}" height="${height}" fill="${escapeXml(paper)}"/>`,
     body,
     title,
     legend,
     "</svg>",
   ].join("\n");
-  return { svg, warnings, width, height };
+  const clean = sanitizeSvg(svg);
+  return { svg: clean.svg, warnings: [...warnings, ...clean.warnings.filter((w) => !warnings.includes(w))], width, height };
 }

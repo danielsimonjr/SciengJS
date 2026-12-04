@@ -1,5 +1,5 @@
 import { inputError, RenderError } from "../errors.ts";
-import { xmlSafe } from "../graph/text.ts";
+import { FORBIDDEN_CHAR_WARNING, xmlSafe } from "../svg/safe.ts";
 
 /** The three Mermaid diagram kinds that the native layouts draw. */
 export type DiagramKind = "class" | "state" | "sequence";
@@ -125,7 +125,7 @@ function scanContent(source: string, ctx: Context): ContentLine[] {
     }
     if (text.startsWith("%%")) continue;
     if (xmlSafe(text) !== text) {
-      ctx.warnings.push(`line ${number}: each character outside the XML 1.0 range is shown as U+FFFD`);
+      ctx.warnings.push(`line ${number}: ${FORBIDDEN_CHAR_WARNING}`);
     }
     content.push({ number, text });
   }

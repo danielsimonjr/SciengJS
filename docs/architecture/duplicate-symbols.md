@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 1 |
+| **TRUE_DUPLICATE** (actionable) | 2 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 1 |
+| _Total flagged names_ | 2 |
 
 ## Summary — types (interface/type/enum)
 
@@ -40,6 +40,7 @@ A name is listed here when two or more distinct files across the monorepo define
 | Name | Category | Defining files (package, public?, sub-tag) | Canonical hint |
 | --- | --- | --- | --- |
 | `render` | function | `src/browser/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/browser/backend-png.ts` (unknown, public, PLAIN)<br>`src/graph/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/graph/backend-png.ts` (unknown, public, PLAIN)<br>`src/graph/backend-svg.ts` (unknown, public, PLAIN)<br>`src/html/backend-md.ts` (unknown, public, PLAIN)<br>`src/index.ts` (unknown, public, PLAIN)<br>`src/math/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/math/backend-png.ts` (unknown, public, PLAIN)<br>`src/math/backend-svg.ts` (unknown, public, PLAIN)<br>`src/mermaid/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/mermaid/backend-png.ts` (unknown, public, PLAIN)<br>`src/mermaid/backend-svg.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-3mf.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-dfm.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-dxf.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-glb.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-html.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-png.ts` (unknown, public, PLAIN)<br>`src/mesh/backend-stl.ts` (unknown, public, PLAIN)<br>`src/plot/backend-html.ts` (unknown, public, PLAIN)<br>`src/plot/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/plot/backend-png.ts` (unknown, public, PLAIN)<br>`src/plot/backend-svg.ts` (unknown, public, PLAIN)<br>`src/sysml/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/sysml/backend-png.ts` (unknown, public, PLAIN)<br>`src/sysml/backend-svg.ts` (unknown, public, PLAIN)<br>`src/tex/backend-pdf.ts` (unknown, public, PLAIN)<br>`src/tex/backend-png.ts` (unknown, public, PLAIN)<br>`src/tex/backend-svg.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `escapeXml` | function | `src/mesh/threemf.ts` (unknown, public, PLAIN)<br>`src/svg/safe.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 
 ### DISPATCH_VARIANT — distinct public typed-dispatch surfaces
 

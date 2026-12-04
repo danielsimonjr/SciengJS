@@ -24,17 +24,18 @@ This document provides a comprehensive dependency graph of all files, components
 10. [Mesh Dependencies](#mesh-dependencies)
 11. [Plot Dependencies](#plot-dependencies)
 12. [Raster Dependencies](#raster-dependencies)
-13. [Sysml Dependencies](#sysml-dependencies)
-14. [Tex Dependencies](#tex-dependencies)
-15. [Worker Dependencies](#worker-dependencies)
-16. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-17. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-18. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-19. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-20. [Dependency Matrix](#dependency-matrix)
-21. [Circular Dependency Analysis](#circular-dependency-analysis)
-22. [Visual Dependency Graph](#visual-dependency-graph)
-23. [Summary Statistics](#summary-statistics)
+13. [Svg Dependencies](#svg-dependencies)
+14. [Sysml Dependencies](#sysml-dependencies)
+15. [Tex Dependencies](#tex-dependencies)
+16. [Worker Dependencies](#worker-dependencies)
+17. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+18. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+19. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+20. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+21. [Dependency Matrix](#dependency-matrix)
+22. [Circular Dependency Analysis](#circular-dependency-analysis)
+23. [Visual Dependency Graph](#visual-dependency-graph)
+24. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -53,6 +54,7 @@ The codebase is organized into the following modules:
 - **mesh**: 27 files
 - **plot**: 9 files
 - **raster**: 2 files
+- **svg**: 1 file
 - **sysml**: 8 files
 - **tex**: 17 files
 - **worker**: 3 files
@@ -445,13 +447,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/graph/dot.ts` - dot module
+### `src/graph/dot.ts` - Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
-| `./image.ts` | `stripImageAttributes, dropImageElements, dropStylesheetInstructions` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe` | Import |
+| `./image.ts` | `stripImageAttributes` | Import |
 
 **Exports:**
 - Interfaces: `DotSvgResult`
@@ -459,11 +462,11 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/graph/image.ts` - DOT identifiers take every byte from 0x80 upward, so every non-ASCII character counts as a letter.
+### `src/graph/image.ts` - The attribute keys of a font name. Graphviz writes a font name into the SVG with no escape, so the scanner removes
 
 **Exports:**
 - Interfaces: `ImageRemoval`, `StripResult`
-- Functions: `stripImageAttributes`, `dropImageElements`, `dropStylesheetInstructions`
+- Functions: `stripImageAttributes`
 
 ---
 
@@ -480,10 +483,15 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/graph/text.ts` - Replaces each code point that XML 1.0 forbids with U+FFFD.
+### `src/graph/text.ts` - text module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `xmlSafe` | Import |
 
 **Exports:**
-- Functions: `sourceText`, `xmlSafe`, `escapeDot`, `escapeRecord`
+- Functions: `sourceText`, `escapeDot`, `escapeRecord`
 
 ---
 
@@ -810,6 +818,7 @@ The codebase is organized into the following modules:
 | `./common.ts` | `readLenient, routesToBrowser` | Import |
 | `./browser.ts` | `drawMermaidInBrowser` | Import |
 | `./render.ts` | `renderMermaidSvg` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -862,7 +871,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `inputError, RenderError` | Import |
-| `../graph/text.ts` | `xmlSafe` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
 
 **Exports:**
 - Interfaces: `ContentLine`, `Context`, `Source`
@@ -902,6 +911,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/dot.ts` | `dotToSvg` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `./class.ts` | `classToDot, parseClassDiagram` | Import |
 | `./common.ts` | `prepare` | Import |
 | `./sequence.ts` | `parseSequenceDiagram` | Import |
@@ -919,7 +929,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/text.ts` | `xmlSafe` | Import |
+| `../svg/safe.ts` | `escapeXml` | Import |
 | `./sequence.ts` | `BlockEvent, Branch, MessageEvent, SeqEvent, SequenceModel` | Import (type-only) |
 
 **Exports:**
@@ -948,7 +958,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `inputError` | Import |
-| `../graph/text.ts` | `xmlSafe` | Import |
+| `../graph/text.ts` | `escapeDot` | Import |
 | `./common.ts` | `outside, ContentLine, Source` | Import |
 
 **Exports:**
@@ -1501,6 +1511,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../svg/safe.ts` | `escapeXml, FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
 | `./ticks.ts` | `MAX_TICKS, linearTicks, logTicks, paddedRange` | Import |
@@ -1567,6 +1578,24 @@ The codebase is organized into the following modules:
 **Exports:**
 - Types: `CoverageTest`
 - Functions: `fontCovers`, `rasterWarnings`
+
+---
+
+<a id="svg-dependencies"></a>
+
+## Svg Dependencies
+
+### `src/svg/safe.ts` - The SVG output safety of the engine: one text escape and one output sanitiser.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Interfaces: `SanitizeResult`
+- Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `cssSafe`, `sanitizeSvg`
+- Constants: `FORBIDDEN_CHAR_WARNING`
 
 ---
 
@@ -1649,6 +1678,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `inputError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
+| `../svg/safe.ts` | `xmlSafe` | Import |
 
 **Exports:**
 - Interfaces:
@@ -1668,6 +1698,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/dot.ts` | `dotToSvg` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `./parse.ts` | `parseSysml` | Import |
 | `./views.ts` | `readSysmlOptions, sysmlToDot` | Import |
 
@@ -2117,9 +2148,9 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 57 files |
+| `src/errors` | 0 files | 58 files |
 | `src/worker/protocol` | 2 files | 34 files |
-| `src/graph/text` | 0 files | 17 files |
+| `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/browser/render` | 7 files | 7 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
@@ -2127,21 +2158,23 @@ The codebase is organized into the following modules:
 | `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/mermaid/common` | 2 files | 8 files |
-| `src/mermaid/render` | 6 files | 4 files |
+| `src/svg/safe` | 1 file | 9 files |
 | `src/config` | 3 files | 6 files |
+| `src/graph/dot` | 3 files | 6 files |
 | `src/core` | 7 files | 1 file |
-| `src/graph/dot` | 2 files | 6 files |
 | `src/mermaid/backend-png` | 8 files | 0 files |
+| `src/plot/plotter` | 4 files | 4 files |
+| `src/sysml/render` | 4 files | 4 files |
 | `src/tex/render` | 6 files | 2 files |
 | `src/mesh/read` | 1 file | 6 files |
-| `src/plot/plotter` | 3 files | 4 files |
-| `src/sysml/render` | 3 files | 4 files |
 | `src/assets` | 1 file | 5 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/math/tex` | 2 files | 4 files |
+| `src/mermaid/backend-svg` | 6 files | 0 files |
 | `src/mermaid/index` | 6 files | 0 files |
 | `src/mesh/backend-pdf` | 6 files | 0 files |
 | `src/mesh/backend-png` | 6 files | 0 files |
@@ -2150,13 +2183,11 @@ The codebase is organized into the following modules:
 | `src/plot/backend-pdf` | 6 files | 0 files |
 | `src/plot/backend-svg` | 3 files | 3 files |
 | `src/sysml/backend-png` | 6 files | 0 files |
+| `src/sysml/parse` | 3 files | 3 files |
 | `src/tex/backend-png` | 6 files | 0 files |
 | `src/tex/bundles` | 3 files | 3 files |
 | `src/tex/run` | 4 files | 2 files |
 | `src/tex/vfs` | 1 file | 5 files |
-| `src/graph/backend-pdf` | 5 files | 0 files |
-| `src/html/md` | 4 files | 1 file |
-| `src/index` | 5 files | 0 files |
 
 ---
 
@@ -2273,60 +2304,64 @@ graph TD
         N71[warnings]
     end
 
+    subgraph Svg
+        N72[safe]
+    end
+
     subgraph Sysml
-        N72[backend-pdf]
-        N73[backend-png]
-        N74[backend-svg]
-        N75[index]
-        N76[parse]
-        N77[render]
-        N78[tokens]
-        N79[views]
+        N73[backend-pdf]
+        N74[backend-png]
+        N75[backend-svg]
+        N76[index]
+        N77[parse]
+        N78[render]
+        N79[tokens]
+        N80[views]
     end
 
     subgraph Tex
-        N80[backend-pdf]
-        N81[backend-png]
-        N82[backend-svg]
-        N83[bundles]
-        N84[detect]
-        N85[dvi]
-        N86[host]
-        N87[index]
-        N88[preamble]
-        N89[render]
-        N90[...7 more]
+        N81[backend-pdf]
+        N82[backend-png]
+        N83[backend-svg]
+        N84[bundles]
+        N85[detect]
+        N86[dvi]
+        N87[host]
+        N88[index]
+        N89[preamble]
+        N90[render]
+        N91[...7 more]
     end
 
     subgraph Worker
-        N91[entry]
-        N92[protocol]
-        N93[run]
+        N92[entry]
+        N93[protocol]
+        N94[run]
     end
 
     subgraph Trials/t1-graph
-        N94[compare-layout.mjs]
-        N95[make-sources.mjs]
-        N96[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N95[compare-layout.mjs]
+        N96[make-sources.mjs]
         N97[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N98[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N98[index.cjs]
+        N99[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N99[pinned.js]
-        N100[measure.mjs]
+        N100[pinned.js]
+        N101[measure.mjs]
     end
 
     N0 --> N3
-    N8 --> N92
+    N8 --> N93
     N8 --> N14
-    N9 --> N92
+    N9 --> N93
     N9 --> N14
     N10 --> N3
     N11 --> N3
@@ -2342,29 +2377,31 @@ graph TD
     N2 --> N3
     N2 --> N4
     N2 --> N5
+    N2 --> N94
     N2 --> N93
-    N2 --> N92
     N2 --> N6
     N19 --> N3
-    N19 --> N92
+    N19 --> N93
     N19 --> N42
     N19 --> N22
     N19 --> N25
     N20 --> N3
     N20 --> N0
-    N20 --> N92
+    N20 --> N93
     N20 --> N22
     N20 --> N25
     N20 --> N70
     N20 --> N71
     N21 --> N3
-    N21 --> N92
+    N21 --> N93
     N21 --> N22
     N21 --> N25
     N22 --> N3
+    N22 --> N72
     N22 --> N23
     N24 --> N22
-    N26 --> N92
+    N25 --> N72
+    N26 --> N93
     N26 --> N3
     N26 --> N14
     N26 --> N31
@@ -2382,22 +2419,20 @@ graph TD
     N32 --> N3
     N33 --> N3
     N33 --> N42
-    N33 --> N92
+    N33 --> N93
     N33 --> N38
     N34 --> N3
     N34 --> N20
-    N34 --> N92
+    N34 --> N93
     N34 --> N38
     N35 --> N3
-    N35 --> N92
+    N35 --> N93
     N35 --> N38
     N37 --> N38
     N38 --> N3
     N38 --> N36
-    N39 --> N92
+    N39 --> N93
     N39 --> N25
-    N39 --> N44
-    N39 --> N42
 ```
 
 ---
@@ -2407,14 +2442,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 327 |
-| Subsystems | 17 |
-| Total Lines of Code | 40341 |
-| Total Exports | 817 |
+| Total Source Files | 332 |
+| Subsystems | 18 |
+| Total Lines of Code | 41266 |
+| Total Exports | 823 |
 | Total Re-exports | 193 |
 | Total Classes | 7 |
-| Total Interfaces | 165 |
-| Total Functions | 329 |
+| Total Interfaces | 166 |
+| Total Functions | 332 |
 | Total Type Guards | 6 |
 | Total Enums | 0 |
 | Type-only Imports | 110 |
