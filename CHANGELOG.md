@@ -4,6 +4,23 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Changed
+
+- BEHAVIOUR CHANGE: `render` checks the options of each pair against one table (`src/options.ts`) before it starts a worker. The type of `options` follows the pair. An option name that the pair does not list is a compile error in an object literal, and it rejects with `E_INPUT` at run time. A value that the option does not allow rejects with `E_INPUT`. The message names the option and what the option allows, for example `mermaid to svg takes no option scale; the options are lenient`.
+- BEHAVIOUR CHANGE: the `tikz` stage ignored an unknown option name. It now rejects each name except `margin` (all three formats) and `scale` (`png` only).
+- BEHAVIOUR CHANGE: a key that a pair lists and whose value is `undefined` now counts as absent in every pair. Before, `html` to `png` rejected `width`, `height`, `scale` and `selector` with the value `undefined`, and `html` to `md` rejected `browser` and `downloadImages` with that value. A key that a pair does not list rejects also when its value is `undefined`.
+- BEHAVIOUR CHANGE: the option check runs after the pair check. It runs before the source check, the size limit and the check of the browser stage. A request with a bad option now rejects with `E_INPUT` for the option. Before, a source of the wrong kind, a source over `maxSourceBytes` or a missing browser could reject first.
+- BEHAVIOUR CHANGE: the option `root` of `sysml` rejects an empty string at the check.
+- The typed options of each pair are these. The README lists each option with its allowed values, and a test compares that list with the table.
+  - `scale`: the `png` output of `dot`, `mermaid`, `math`, `tikz`, `plot`, `sysml`, `html`, `cad`, `step`, `iges` and `brep`.
+  - `lenient`: `mermaid`, `plot` and `sysml`. `margin`: `tikz`. `view` and `root`: `sysml`.
+  - `linearUnit`: `step` and `iges` to `html`, `png` and `glb`. `z`: `step`, `iges`, `brep` and `cad` to `dxf`.
+  - `title`: `cad` to `pdf`. `overhang`, `minWall` and `minGap`: `cad` to `md`.
+  - `width` and `height`: the `png` output of `html`, `step`, `iges`, `brep` and `cad`. `selector`: `html` to `png`.
+  - `browser` and `downloadImages`: `html` to `md`.
+- The call `render` has the type parameters `T` and `F` for the pair. A caller that passes an options variable of the type `Record<string, unknown>` must give the options as a literal or cast them. A request with a wide type, and a pair that this release does not support, keep the open option type.
+- The check of a configuration number and the check of a render option share one range helper (`src/range.ts`). The messages of the configuration do not change.
+
 ### Added
 
 - The configuration key `maxDrawingFacets` (`SCIENG_MAX_DRAWING_FACETS`, default 100000, a whole number from 1) caps the triangles of a solid for the pdf drawing of a CAD model. This changes the behaviour. A solid with more than 100000 triangles now rejects with `E_LIMIT`. The message names the key, the triangles and the limit. The check runs after the solid is built and before the views are drawn. The drawing costs time in step with the triangles, and for some shapes faster. A twisted extrusion with 206800 triangles took 80.6 s. One with 102400 triangles took 34.2 s. One with 20500 triangles took 3.3 s. The default `timeoutMs` is 60 s. The limit is for the pdf drawing only. The largest model of the test corpus has 8772 triangles. The key does not change `maxCadFacets`.
