@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "sl-1",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "(text|foreignObject)",
+      "replacement": "(text)",
+      "equivalent": null
+    },
+    {
+      "id": "sl-2",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "\\b[^>]*>([\\s\\S]*?)<\\/\\1>",
+      "replacement": "\\b[^>]*>([\\s\\S]*?)<\\/text>",
+      "equivalent": null
+    },
+    {
+      "id": "sl-3",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "match[2]!.split(/<[^>]*>/)",
+      "replacement": "match[2]!.replace(/<[^>]*>/g, \"\").split(\"\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "sl-4",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "replace(/\\s+/g, \" \")",
+      "replacement": "replace(/\\s+/g, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "sl-5",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "if (label !== \"\") labels.add(label);",
+      "replacement": "labels.add(label);",
+      "equivalent": null
+    },
+    {
+      "id": "sl-6",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "return [...labels].sort();",
+      "replacement": "return [...labels];",
+      "equivalent": null
+    },
+    {
+      "id": "sl-7",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": ".replace(/&lt;/g, \"<\")",
+      "replacement": ".replace(/&lt;/g, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "sl-8",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": ".replace(/&quot;/g, '\"')",
+      "replacement": ".replace(/&quot;/g, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "sl-9",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": ".replace(/&#39;|&apos;/g, \"'\")",
+      "replacement": ".replace(/&#39;/g, \"'\")",
+      "equivalent": null
+    },
+    {
+      "id": "sl-10",
+      "file": "test/support/svg-labels.ts",
+      "test": "test/unit/svg-labels.test.ts",
+      "original": "    .replace(/&amp;/g, \"&\");",
+      "replacement": "    ;",
+      "equivalent": null
+    }
+  ]
+}

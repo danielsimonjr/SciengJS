@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, test, setDefaultTimeout } from "bun:test";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,6 +11,10 @@ import { pinnedThree } from "../../src/mesh/pinned-three.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { readGlb } from "../support/glb-reader.ts";
+import { LIMITS } from "../support/limits.ts";
+
+// The limit of each test of this file, in milliseconds. Each render builds a solid in a fresh worker. The longest test took 1.0 s alone and 48.6 s beside 48 busy loops on 12 cores. The bun default of 5 s is less than the loaded time.
+setDefaultTimeout(LIMITS.heavyFileDefaultMs);
 
 const CORPUS = fileURLToPath(new URL("../corpus/mesh/", import.meta.url));
 // The build fills assets/, and the tests can run before the build. So the tests copy the pinned files from the installed package.

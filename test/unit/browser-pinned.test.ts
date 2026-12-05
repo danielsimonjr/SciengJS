@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { MERMAID_CDN_URL, MERMAID_FILE, MERMAID_VERSION, PINNED_ASSETS } from "../../src/browser/pinned.ts";
+import { MERMAID_CDN_URL, MERMAID_FILE, MERMAID_VERSION, PINNED_ASSETS, PLOTLY_CDN_URL, THREE_MODULES } from "../../src/browser/pinned.ts";
 
 const ROOT = join(import.meta.dir, "..", "..");
 
@@ -68,3 +68,32 @@ test("the notices name every runtime dependency of the pinned Mermaid build, and
   expect(notices).toContain("assets/licenses/mermaid-bundle.txt");
   expect(notices).toContain("MPL-2.0 OR Apache-2.0");
 });
+
+const SPEC = join(ROOT, "docs", "superpowers", "specs", "2026-11-01-scieng-engine-design.md");
+
+/** The package name in the jsDelivr URL of a pinned build: `mermaid` for .../npm/mermaid@11.17.2/... */
+const packageOf = (url: string): string => /\/npm\/([^@/]+)@/.exec(url)![1]!;
+
+test("the design names the libraries of the asset list that the client fulfils: Mermaid and Three.js", () => {
+  const named = /The list holds the (.+?) builds\./.exec(readFileSync(SPEC, "utf8"));
+  expect(named).not.toBeNull();
+  const inSpec = named![1]!.split(/,\s*|\s+and\s+/).map((name) => name.toLowerCase().replace(/\.js$/, "")).sort();
+  const inCode = [...new Set([...PINNED_ASSETS.map((a) => a.url), ...THREE_MODULES.map((m) => m.url)].map(packageOf))].sort();
+  expect(inSpec).toEqual(inCode);
+});
+
+test("the pages of the engine name only the CDN builds of Mermaid, Plotly and Three.js, and the list holds no Plotly file", () => {
+  const found = new Set<string>();
+  const src = join(ROOT, "src");
+  for (const file of readdirSync(src, { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".ts")) continue;
+    const text = readFileSync(join(src, file), "utf8");
+    for (const m of text.matchAll(/https?:\/\/(?:cdn\.jsdelivr\.net\/npm\/([^@/\s"'`]+)@|(?:unpkg\.com|cdnjs\.cloudflare\.com)\/)/g)) found.add(m[1] ?? m[0]);
+  }
+  expect([...found].sort()).toEqual(["mermaid", "plotly.js-dist-min", "three"]);
+  expect(PINNED_ASSETS.map((a) => a.url)).not.toContain(PLOTLY_CDN_URL);
+  expect(THREE_MODULES.map((m) => m.url)).not.toContain(PLOTLY_CDN_URL);
+  const spec = readFileSync(SPEC, "utf8");
+  expect(spec).toContain("the list holds no Plotly file");
+  expect(spec).toContain("No engine page names a KaTeX build or a WaveDrom build.");
+}, 60000);

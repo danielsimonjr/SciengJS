@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { EventEmitter } from "node:events";
 import type { Worker } from "node:worker_threads";
-import { runInWorker } from "../../src/worker/run.ts";
+import { DEFAULT_REAP_WAIT_MS, DEFAULT_TERMINATE_WAIT_MS, runInWorker } from "../../src/worker/run.ts";
 import { RenderError } from "../../src/errors.ts";
 import { TEST_REGISTRY } from "../support/test-registry.ts";
 import { testSettings } from "../support/settings.ts";
@@ -93,5 +93,14 @@ describe("runInWorker", () => {
       (err: RenderError) => `${err.code}: ${err.message}`,
     );
     expect(result).toBe("E_STAGE_MISSING: the foreign stage is missing");
+  });
+});
+
+describe("the default wait for a worker to stop", () => {
+  // Under Bun at 48 busy loops on 12 cores, Worker.terminate took up to 2.5 s for a small worker, and more than 5 s for
+  // the workers of the SVG payload matrix. A wait of 5 s then turned a good result into E_INTERNAL.
+  test("is the reap wait, so a loaded host does not turn a result into E_INTERNAL", () => {
+    expect(DEFAULT_TERMINATE_WAIT_MS).toBe(DEFAULT_REAP_WAIT_MS);
+    expect(DEFAULT_TERMINATE_WAIT_MS).toBeGreaterThanOrEqual(30000);
   });
 });
