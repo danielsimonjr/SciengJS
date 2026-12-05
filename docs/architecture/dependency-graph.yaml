@@ -4683,6 +4683,8 @@ modules:
       nodeDependencies:
         - node:assert/strict
         - node:child_process
+        - node:fs
+        - node:os
         - node:path
         - node:test
         - node:url
@@ -8368,7 +8370,7 @@ statistics:
   totalTypeScriptFiles: 386
   totalSourceFiles: 386
   totalModules: 3
-  totalLinesOfCode: 50128
+  totalLinesOfCode: 50139
   totalExports: 919
   entryRoots: 123
   reachableFiles: 124
