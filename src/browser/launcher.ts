@@ -1,6 +1,7 @@
 import { spawn, type ChildProcess, type SpawnOptions } from "node:child_process";
 import { EventEmitter } from "node:events";
 import type { MessagePort } from "node:worker_threads";
+import { startTimer } from "../timer.ts";
 
 /**
  * The part of a started browser process that the render reads: its id, its exit and its start error. A `ChildProcess`
@@ -136,7 +137,7 @@ export async function waitForExits(children: readonly ChildProcess[], deadline: 
     open.map(
       (child) =>
         new Promise<void>((resolve) => {
-          const timer = setTimeout(resolve, Math.max(0, deadline - Date.now()));
+          const timer = startTimer(resolve, Math.max(0, Math.ceil(deadline - Date.now())));
           child.once("exit", () => {
             clearTimeout(timer);
             resolve();
