@@ -1,11 +1,12 @@
 import { RenderError } from "../errors.ts";
+import { LINEAR_UNITS } from "../options.ts";
 import { checkFileUnit } from "./file-unit.ts";
 
 /** The CAD input formats that occt-import-js reads. */
 export type CadFormat = "step" | "iges" | "brep";
 
 /** The output units of the STEP and IGES readers, from the list of occt-import-js. The default is millimeter. */
-export const LINEAR_UNITS = ["millimeter", "centimeter", "meter", "inch", "foot"] as const;
+export { LINEAR_UNITS };
 
 /** An output unit of the STEP and IGES readers. */
 export type LinearUnit = (typeof LINEAR_UNITS)[number];

@@ -1,5 +1,6 @@
 import { loadConfig, type ConfigDeps, type SciengConfig } from "./config.ts";
 import { isRenderError, RenderError } from "./errors.ts";
+import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
 import { registryKey, type Registry } from "./registry.ts";
 import { runInWorker } from "./worker/run.ts";
@@ -104,6 +105,7 @@ async function renderChecked(
   if (pair === undefined) {
     throw new RenderError("E_UNSUPPORTED", `${req.type} to ${req.format} is not a supported pair`);
   }
+  checkOptions(req.type, req.format, req.options ?? {});
 
   const isBinary = (BINARY_INPUT_TYPES as readonly string[]).includes(req.type);
   if (isBinary && typeof req.source === "string") {
