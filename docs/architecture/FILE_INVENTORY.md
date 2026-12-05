@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 462
+**Total files**: 464
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 135 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 276 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 278 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 44 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **462** | |
+| **Total** | **464** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 142 |
-| `tests` | 276 |
+| `tests` | 278 |
 | `tools` | 44 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 327 |
+| `(root)` | 329 |
 | `@danielsimonjr/sciengjs` | 135 |
 
 ## All files
@@ -237,7 +237,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/heap-floor.node.mjs` | (root) | tests | test | 41 |
 | `test/node/math.node.mjs` | (root) | tests | test | 32 |
 | `test/node/mesh.node.mjs` | (root) | tests | test | 36 |
-| `test/node/tex-render-time.mjs` | (root) | tests | test | 86 |
+| `test/node/tex-render-time.mjs` | (root) | tests | test | 126 |
 | `test/node/tex-timeout.node.mjs` | (root) | tests | test | 48 |
 | `test/node/wasm-limit.node.mjs` | (root) | tests | test | 37 |
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
@@ -293,6 +293,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/test-registry.ts` | (root) | tests | test | 33 |
 | `test/support/tex-engine.ts` | (root) | tests | test | 56 |
 | `test/support/tex-fixtures.ts` | (root) | tests | test | 216 |
+| `test/support/tex-render-gate.mjs` | (root) | tests | test | 67 |
 | `test/support/tikz-corpus.ts` | (root) | tests | test | 51 |
 | `test/support/wasm-growth-child.mjs` | (root) | tests | test | 40 |
 | `test/support/workflow-policy.mjs` | (root) | tests | test | 170 |
@@ -448,6 +449,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/tex-libraries.test.ts` | (root) | tests | test | 253 |
 | `test/unit/tex-limits.test.ts` | (root) | tests | test | 100 |
 | `test/unit/tex-preamble.test.ts` | (root) | tests | test | 289 |
+| `test/unit/tex-render-gate.test.ts` | (root) | tests | test | 115 |
 | `test/unit/tex-specials.test.ts` | (root) | tests | test | 128 |
 | `test/unit/tex-svg-sanitize.test.ts` | (root) | tests | test | 105 |
 | `test/unit/tex-tfm.test.ts` | (root) | tests | test | 55 |
