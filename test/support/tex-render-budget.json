@@ -1,14 +1,17 @@
 {
   "sample": "circuit-divider.tex",
+  "refSource": "\\begin{tikzpicture}\\node {a};\\end{tikzpicture}",
   "warmRuns": 20,
+  "loadRuns": 3,
+  "kernelIterations": 30000000,
   "marginRatio": 1.5,
-  "marginMs": 50,
+  "calibration": "Each ratio compares two times that one job measures in turn (see test/support/tex-render-gate.mjs). A row holds the calibrated ratio of a runtime, and the limit is the ratio times (1 + marginRatio). Run test/node/tex-render-time.mjs with SCIENG_TEX_TIME_REPORT=1 on a runtime to read its four ratios. The win32 rows are the median of 10 runs on a build host, 4 idle and 6 with six copies of the gate at the same time (Node), and of 3 idle runs (Bun). The load ratio is the least stable: a busy host slows the read of a file more than it slows the kernel. A row with the source copied waits for the ratios of the first run of its runner, which the log of the gate prints before the verdict.",
   "runtimes": {
-    "linux-node": { "warmTexMs": 245.6, "warmSvgMs": 5.7 },
-    "win32-node": { "warmTexMs": 143.5, "warmSvgMs": 3.9 },
-    "darwin-node": { "warmTexMs": 330.9, "warmSvgMs": 7.5 },
-    "linux-bun": { "warmTexMs": 168.7, "warmSvgMs": 3.4 },
-    "win32-bun": { "warmTexMs": 185.9, "warmSvgMs": 4.3 },
-    "darwin-bun": { "warmTexMs": 271.3, "warmSvgMs": 3.9 }
+    "win32-node": { "pictureRatio": 1.5, "engineRatio": 8, "svgRatio": 0.05, "loadRatio": 5, "source": "measured on the build host" },
+    "win32-bun": { "pictureRatio": 1.65, "engineRatio": 5.5, "svgRatio": 0.03, "loadRatio": 3.5, "source": "measured on the build host" },
+    "linux-node": { "pictureRatio": 1.5, "engineRatio": 8, "svgRatio": 0.05, "loadRatio": 5, "source": "copied from win32-node" },
+    "darwin-node": { "pictureRatio": 1.5, "engineRatio": 8, "svgRatio": 0.05, "loadRatio": 5, "source": "copied from win32-node" },
+    "linux-bun": { "pictureRatio": 1.65, "engineRatio": 5.5, "svgRatio": 0.03, "loadRatio": 3.5, "source": "copied from win32-bun" },
+    "darwin-bun": { "pictureRatio": 1.65, "engineRatio": 5.5, "svgRatio": 0.03, "loadRatio": 3.5, "source": "copied from win32-bun" }
   }
 }

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 442,
+  "totalFiles": 444,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 256,
+    "test": 258,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 44,
     "src": 142,
-    "tests": 256
+    "tests": 258
   },
   "byPackage": {
-    "(root)": 307,
+    "(root)": 309,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -1342,7 +1342,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 86
+      "loc": 126
     },
     {
       "file": "test/node/tex-timeout.node.mjs",
@@ -1693,6 +1693,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 216
+    },
+    {
+      "file": "test/support/tex-render-gate.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 65
     },
     {
       "file": "test/support/tikz-corpus.ts",
@@ -2708,6 +2715,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 289
+    },
+    {
+      "file": "test/unit/tex-render-gate.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 104
     },
     {
       "file": "test/unit/tex-specials.test.ts",

@@ -1,0 +1,148 @@
+{
+  "mutants": [
+    {
+      "id": "rg-1",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "if (got[name] > limit) {",
+      "replacement": "if (got[name] >= limit) {",
+      "equivalent": null
+    },
+    {
+      "id": "rg-2",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "if (got[name] > limit) {",
+      "replacement": "if (got[name] < limit) {",
+      "equivalent": null
+    },
+    {
+      "id": "rg-3",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const factor = 1 + budget.marginRatio;",
+      "replacement": "const factor = budget.marginRatio;",
+      "equivalent": null
+    },
+    {
+      "id": "rg-4",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const factor = 1 + budget.marginRatio;",
+      "replacement": "const factor = 1 - budget.marginRatio;",
+      "equivalent": null
+    },
+    {
+      "id": "rg-5",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "picture: median(m.circuitTex) / ref,",
+      "replacement": "picture: median(m.circuitTex) * ref,",
+      "equivalent": null
+    },
+    {
+      "id": "rg-6",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "engine: ref / kernel,",
+      "replacement": "engine: kernel / ref,",
+      "equivalent": null
+    },
+    {
+      "id": "rg-7",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "svg: median(m.circuitSvg) / ref,",
+      "replacement": "svg: median(m.circuitSvg) / kernel,",
+      "equivalent": null
+    },
+    {
+      "id": "rg-8",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "load: median(m.load) / kernel }",
+      "replacement": "load: median(m.load) / ref }",
+      "equivalent": null
+    },
+    {
+      "id": "rg-9",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const s = [...xs].sort((a, b) => a - b);",
+      "replacement": "const s = [...xs].sort();",
+      "equivalent": null
+    },
+    {
+      "id": "rg-10",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const s = [...xs].sort((a, b) => a - b);",
+      "replacement": "const s = xs.sort((a, b) => a - b);",
+      "equivalent": null
+    },
+    {
+      "id": "rg-11",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;",
+      "replacement": "return n % 2 ? s[(n - 1) / 2] : s[n / 2];",
+      "equivalent": null
+    },
+    {
+      "id": "rg-12",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;",
+      "replacement": "return n % 2 ? s[(n + 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "rg-13",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "if (xs.length === 0) throw new Error(\"median: no value\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rg-14",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "if (typeof calibrated !== \"number\") {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "rg-15",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "so the gate cannot judge`);\n      continue;",
+      "replacement": "so the gate cannot judge`);",
+      "equivalent": null
+    },
+    {
+      "id": "rg-16",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const NAMES = [\"picture\", \"engine\", \"svg\", \"load\"];",
+      "replacement": "const NAMES = [\"picture\", \"engine\", \"svg\"];",
+      "equivalent": null
+    },
+    {
+      "id": "rg-17",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "lines.push(`${name} ratio ${got[name].toFixed(2)} (limit",
+      "replacement": "lines.push(`${name} ratio ${got[name].toFixed(1)} (limit",
+      "equivalent": null
+    },
+    {
+      "id": "rg-18",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "(calibrated ${calibrated}, margin ratio ${budget.marginRatio})`);",
+      "replacement": "(calibrated ${calibrated})`);",
+      "equivalent": null
+    }
+  ]
+}
