@@ -82,6 +82,17 @@ describe("the verdict", () => {
     expect(judge(over, row, budget).problems).toHaveLength(1);
   });
 
+  test("a check with its own margin uses it, and the other checks keep the general margin", () => {
+    const own = { marginRatio: 1.5, margins: { load: 3 } };
+    const near = { ...idle, load: idle.load.map((x) => x * 3.9) };
+    const out = judge(near, row, own);
+    expect(out.problems).toEqual([]);
+    expect(out.lines[3]).toBe("load ratio 31.20 (limit 32.00 = 8 * 4)");
+    expect(judge(near, row, budget).problems).toHaveLength(1);
+    const wide = { ...idle, circuitTex: idle.circuitTex.map((x) => x * 3) };
+    expect(judge(wide, row, own).problems).toHaveLength(1);
+  });
+
   test("the report lines show every ratio with its limit, and a failed check says how far it is over", () => {
     const slow = { ...idle, circuitTex: idle.circuitTex.map((x) => x * 4) };
     const out = judge(slow, row, budget);

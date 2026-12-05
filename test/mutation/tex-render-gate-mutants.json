@@ -20,16 +20,40 @@
       "id": "rg-3",
       "file": "test/support/tex-render-gate.mjs",
       "test": "test/unit/tex-render-gate.test.ts",
-      "original": "const factor = 1 + budget.marginRatio;",
-      "replacement": "const factor = budget.marginRatio;",
+      "original": "const factor = 1 + margin;",
+      "replacement": "const factor = margin;",
       "equivalent": null
     },
     {
       "id": "rg-4",
       "file": "test/support/tex-render-gate.mjs",
       "test": "test/unit/tex-render-gate.test.ts",
-      "original": "const factor = 1 + budget.marginRatio;",
-      "replacement": "const factor = 1 - budget.marginRatio;",
+      "original": "const factor = 1 + margin;",
+      "replacement": "const factor = 1 - margin;",
+      "equivalent": null
+    },
+    {
+      "id": "rg-19",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const margin = budget.margins?.[name] ?? budget.marginRatio;",
+      "replacement": "const margin = budget.marginRatio;",
+      "equivalent": null
+    },
+    {
+      "id": "rg-20",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const margin = budget.margins?.[name] ?? budget.marginRatio;",
+      "replacement": "const margin = budget.margins?.picture ?? budget.marginRatio;",
+      "equivalent": null
+    },
+    {
+      "id": "rg-21",
+      "file": "test/support/tex-render-gate.mjs",
+      "test": "test/unit/tex-render-gate.test.ts",
+      "original": "const margin = budget.margins?.[name] ?? budget.marginRatio;",
+      "replacement": "const margin = budget.margins?.[name] ?? 0;",
       "equivalent": null
     },
     {
@@ -140,7 +164,7 @@
       "id": "rg-18",
       "file": "test/support/tex-render-gate.mjs",
       "test": "test/unit/tex-render-gate.test.ts",
-      "original": "(calibrated ${calibrated}, margin ratio ${budget.marginRatio})`);",
+      "original": "(calibrated ${calibrated}, margin ratio ${margin})`);",
       "replacement": "(calibrated ${calibrated})`);",
       "equivalent": null
     }

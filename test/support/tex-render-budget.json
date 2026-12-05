@@ -5,13 +5,14 @@
   "loadRuns": 3,
   "kernelIterations": 30000000,
   "marginRatio": 1.5,
-  "calibration": "Each ratio compares two times that one job measures in turn (see test/support/tex-render-gate.mjs). A row holds the calibrated ratio of a runtime, and the limit is the ratio times (1 + marginRatio). Run test/node/tex-render-time.mjs with SCIENG_TEX_TIME_REPORT=1 on a runtime to read its four ratios. The win32 rows are the median of 10 runs on a build host, 4 idle and 6 with six copies of the gate at the same time (Node), and of 3 idle runs (Bun). The load ratio is the least stable: a busy host slows the read of a file more than it slows the kernel. A row with the source copied waits for the ratios of the first run of its runner, which the log of the gate prints before the verdict.",
+  "margins": { "load": 3 },
+  "calibration": "Each ratio compares two times that one job measures in turn (see test/support/tex-render-gate.mjs). A row holds the calibrated ratio of a runtime, and the limit is the ratio times (1 + margin). The margin is marginRatio, and margins gives a wider margin to a check: the load ratio, because a busy host slows the read of a file up to 2.3 times more than it slows the kernel (Windows with Node, six copies of the gate at once: 5.8 to 8.6 against 2.8 to 4.0 idle). Every row was measured on its own runner, in the job render-time of the workflow tex, one run of 20 warm rounds and 3 loads each (CI run 47531573743, commit 314425e). Run test/node/tex-render-time.mjs with SCIENG_TEX_TIME_REPORT=1 to read the four ratios of a runtime. Measured values of that run: linux-node 1.398, 4.527, 0.0349, 2.313; linux-bun 1.622, 1.997, 0.0327, 1.545; darwin-node 1.605, 3.221, 0.0328, 1.455; darwin-bun 1.556, 2.493, 0.0243, 1.089; win32-node 1.471, 3.865, 0.0458, 3.271; win32-bun 1.510, 2.049, 0.0371, 1.600 (picture, engine, svg, load). A row is the measured value, rounded to three digits.",
   "runtimes": {
-    "win32-node": { "pictureRatio": 1.5, "engineRatio": 8, "svgRatio": 0.05, "loadRatio": 5, "source": "measured on the build host" },
-    "win32-bun": { "pictureRatio": 1.65, "engineRatio": 5.5, "svgRatio": 0.03, "loadRatio": 3.5, "source": "measured on the build host" },
-    "linux-node": { "pictureRatio": 1.5, "engineRatio": 8, "svgRatio": 0.05, "loadRatio": 5, "source": "copied from win32-node" },
-    "darwin-node": { "pictureRatio": 1.5, "engineRatio": 8, "svgRatio": 0.05, "loadRatio": 5, "source": "copied from win32-node" },
-    "linux-bun": { "pictureRatio": 1.65, "engineRatio": 5.5, "svgRatio": 0.03, "loadRatio": 3.5, "source": "copied from win32-bun" },
-    "darwin-bun": { "pictureRatio": 1.65, "engineRatio": 5.5, "svgRatio": 0.03, "loadRatio": 3.5, "source": "copied from win32-bun" }
+    "linux-node": { "pictureRatio": 1.4, "engineRatio": 4.53, "svgRatio": 0.0349, "loadRatio": 2.31, "source": "measured on the runner" },
+    "linux-bun": { "pictureRatio": 1.62, "engineRatio": 2.0, "svgRatio": 0.0327, "loadRatio": 1.55, "source": "measured on the runner" },
+    "darwin-node": { "pictureRatio": 1.61, "engineRatio": 3.22, "svgRatio": 0.0328, "loadRatio": 1.46, "source": "measured on the runner" },
+    "darwin-bun": { "pictureRatio": 1.56, "engineRatio": 2.49, "svgRatio": 0.0243, "loadRatio": 1.09, "source": "measured on the runner" },
+    "win32-node": { "pictureRatio": 1.47, "engineRatio": 3.87, "svgRatio": 0.0458, "loadRatio": 3.27, "source": "measured on the runner" },
+    "win32-bun": { "pictureRatio": 1.51, "engineRatio": 2.05, "svgRatio": 0.0371, "loadRatio": 1.6, "source": "measured on the runner" }
   }
 }

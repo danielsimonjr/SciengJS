@@ -38,7 +38,8 @@ const NAMES = ["picture", "engine", "svg", "load"];
 
 /**
  * Judge one measurement against the row of the budget file for this runtime.
- * The limit of a check is the calibrated ratio of the row times (1 + marginRatio). A value equal to the limit passes.
+ * The limit of a check is the calibrated ratio of the row times (1 + margin). The margin is budget.margins[name] when the budget
+ * has one for the check, and budget.marginRatio otherwise. A value equal to the limit passes.
  * @param {{ kernel: number[], ref: number[], circuitTex: number[], circuitSvg: number[], load: number[] }} measured
  * @param {Record<string, number>} row The calibrated ratios: pictureRatio, engineRatio, svgRatio, loadRatio.
  * @param {{ marginRatio: number }} budget
@@ -54,11 +55,12 @@ export function judge(measured, row, budget) {
       problems.push(`${name}: the budget row has no ratio, so the gate cannot judge`);
       continue;
     }
-    const factor = 1 + budget.marginRatio;
+    const margin = budget.margins?.[name] ?? budget.marginRatio;
+    const factor = 1 + margin;
     const limit = calibrated * factor;
     lines.push(`${name} ratio ${got[name].toFixed(2)} (limit ${limit.toFixed(2)} = ${calibrated} * ${factor})`);
     if (got[name] > limit) {
-      problems.push(`${name} ratio ${got[name].toFixed(2)} is over the limit ${limit.toFixed(2)} (calibrated ${calibrated}, margin ratio ${budget.marginRatio})`);
+      problems.push(`${name} ratio ${got[name].toFixed(2)} is over the limit ${limit.toFixed(2)} (calibrated ${calibrated}, margin ratio ${margin})`);
     }
   }
   return { lines, problems };
