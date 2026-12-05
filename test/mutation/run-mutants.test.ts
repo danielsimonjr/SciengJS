@@ -141,7 +141,8 @@ describe("run-mutants restores the source when the run is interrupted", () => {
         const second = startRunner(root);
         const { code } = await second.exited;
         expect(second.output()).toContain("restored 1 file(s)");
-        expect(code).toBe(0);
+        // The slow test passes with the mutant applied, so the mutant survives and the run exits 1. The test is about the restore.
+        expect(code).toBe(1);
         expect(readFileSync(source).equals(original)).toBe(true);
         expect(existsSync(source + BACKUP_SUFFIX)).toBe(false);
       } finally {
@@ -199,7 +200,7 @@ function reportOfProbe(root: string, extraArgs: string[] = []): string {
     encoding: "utf8",
     timeout: WAIT_MS * 2,
   });
-  if (run.status !== 0) throw new Error(`the runner exited with ${run.status}: ${run.stderr}`);
+  if (run.status !== 0 && run.status !== 1) throw new Error(`the runner exited with ${run.status}: ${run.stderr}`);
   return readFileSync(report, "utf8");
 }
 

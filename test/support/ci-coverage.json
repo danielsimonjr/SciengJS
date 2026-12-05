@@ -37,6 +37,11 @@
       "reason": "the test sets the variable for a child process that it starts, and needs no bundle"
     },
     {
+      "path": "test/scripts/mutation-ci.test.mjs",
+      "env": "SCIENG_TEX_BUNDLE_DIR",
+      "reason": "the test holds the name as pattern text and reads no variable"
+    },
+    {
       "path": "test/scripts/ci-coverage.test.mjs",
       "env": "SCIENG_TEX_BUNDLE_DIR",
       "reason": "the test holds the name as fixture text and reads no variable"
