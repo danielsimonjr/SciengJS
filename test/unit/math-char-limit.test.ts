@@ -11,7 +11,7 @@ import { render as pdfBackend } from "../../src/math/backend-pdf.ts";
 import { scanWork } from "../../src/scan-work.ts";
 import { testSettings } from "../support/settings.ts";
 
-const DEFAULT_CAP = 4000;
+const DEFAULT_CAP = 8000;
 
 /** A cheap math source of exactly `n` characters: one letter, then blanks. */
 function cheap(n: number): string {
