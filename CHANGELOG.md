@@ -6,6 +6,8 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Changed
 
+- The sysml, tikz and native Mermaid PNG backends call one function, `renderSvgStageToPng` of `src/graph/backend-png.ts`. The function reads and checks the option `scale`, draws the SVG and rasterizes it. The browser route of Mermaid calls `readCappedScale`. The behavior does not change.
+- The two loaders of a TeX build in the tests share one `addFolder` (`test/support/tex-folder.ts`). Two Node child tests share `spawnWithOwnTemp` (`test/support/own-temp-child.mjs`). Two parsers of the browser probe share `jsonRows`.
 - BEHAVIOUR CHANGE: `render` checks the options of each pair against one table (`src/options.ts`) before it starts a worker. The type of `options` follows the pair. An option name that the pair does not list is a compile error in an object literal, and it rejects with `E_INPUT` at run time. A value that the option does not allow rejects with `E_INPUT`. The message names the option and what the option allows, for example `mermaid to svg takes no option scale; the options are lenient`.
 - BEHAVIOUR CHANGE: the `tikz` stage ignored an unknown option name. It now rejects each name except `margin` (all three formats) and `scale` (`png` only).
 - BEHAVIOUR CHANGE: a key that a pair lists and whose value is `undefined` now counts as absent in every pair. Before, `html` to `png` rejected `width`, `height`, `scale` and `selector` with the value `undefined`, and `html` to `md` rejected `browser` and `downloadImages` with that value. A key that a pair does not list rejects also when its value is `undefined`.
