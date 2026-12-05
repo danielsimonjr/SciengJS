@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..", "..");
@@ -31,6 +31,22 @@ describe("the components that mermaid.min.js embeds", () => {
         expect([a.id, typeof a.reachability === "string" && a.reachability.length > 40]).toEqual([a.id, true]);
       }
     }
+  });
+
+  test("an advisory that the embedded version does not pass has the verdict not reachable, and a test file that pins it", () => {
+    for (const c of data.components) {
+      const version = embedded(c)[0];
+      for (const a of c.advisories.filter((x) => compare(version, x.fixedIn) < 0)) {
+        expect([a.id, a.verdict]).toEqual([a.id, "not reachable"]);
+        expect([a.id, typeof a.pinnedBy === "string" && existsSync(join(root, a.pinnedBy))]).toEqual([a.id, true]);
+      }
+    }
+  });
+
+  test("the advisory identifiers are unique and have the GHSA form", () => {
+    const ids = data.components.flatMap((c) => c.advisories.map((a) => a.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect([id, /^GHSA(-[a-z0-9]{4}){3}$/.test(id)]).toEqual([id, true]);
   });
 
   test("an advisory entry names a fixed version", () => {
