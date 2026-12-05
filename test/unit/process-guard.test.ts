@@ -19,14 +19,15 @@ describe("isRecordedBrowser: the id of a record still belongs to the browser of 
     rmSync(jobDir, { recursive: true, force: true });
   }, 30000);
 
-  test("a process of another image or of another job folder is not the browser", async () => {
+  test("a process of the recorded image that names another job folder is not the browser, on every system", async () => {
     const { jobDir, profile } = makeJobFolder();
     const child = startStandIn(profile);
     await settle();
     const other = mkdtempSync(join(tmpdir(), "scieng-other-job-"));
-    // Windows tells the image only, and other systems tell the command line only, so each system has one wrong value.
-    const wrong = process.platform === "win32" ? { record: { pid: child.pid!, image: "other.exe" }, folder: jobDir } : { record: { pid: child.pid!, image: STAND_IN_IMAGE }, folder: other };
-    expect(isRecordedBrowser(wrong.record, wrong.folder)).toBe(false);
+    // A reused id can name a process of the same image (another browser of the user), so the image alone proves nothing.
+    expect(isRecordedBrowser({ pid: child.pid!, image: STAND_IN_IMAGE }, other)).toBe(false);
+    // A folder whose name extends the job folder is another folder.
+    expect(isRecordedBrowser({ pid: child.pid!, image: STAND_IN_IMAGE }, jobDir.slice(0, -1))).toBe(false);
     rmSync(jobDir, { recursive: true, force: true });
     rmSync(other, { recursive: true, force: true });
   }, 30000);
@@ -42,12 +43,14 @@ describe("isRecordedBrowser: the id of a record still belongs to the browser of 
     rmSync(jobDir, { recursive: true, force: true });
   }, 30000);
 
-  test("a check that cannot run gives undefined, so that the caller kills", () => {
+  test("a check that cannot run gives undefined, so that the caller selects by the job folder", () => {
     const saved = process.env.PATH;
     const empty = mkdtempSync(join(tmpdir(), "scieng-no-tools-"));
     process.env.PATH = empty;
     try {
-      expect(isRecordedBrowser({ pid: process.pid, image: STAND_IN_IMAGE }, empty)).toBeUndefined();
+      // Linux reads /proc and needs no tool, so its check still runs: this process does not name the folder.
+      const expected = process.platform === "linux" ? false : undefined;
+      expect(isRecordedBrowser({ pid: process.pid, image: STAND_IN_IMAGE }, empty)).toBe(expected);
     } finally {
       process.env.PATH = saved;
       rmSync(empty, { recursive: true, force: true });

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { RenderError } from "../../src/errors.ts";
-import { setProfileRoot } from "../../src/browser/profile.ts";
+import { JOB_PREFIX, setProfileRoot } from "../../src/browser/profile.ts";
 import { renderHtmlPage, type HtmlPageRequest } from "../../src/browser/render.ts";
 import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 
@@ -39,6 +39,16 @@ function requestWithNoBrowser(): { request: HtmlPageRequest; profile: () => stri
   return { request, profile: () => profile };
 }
 
+/**
+ * Removes the job folder that holds the profile, and only a folder of the job prefix: a profile in any other folder (the
+ * temporary folder of the system) goes alone, so that a wrong path never removes a shared folder.
+ */
+function removeOwnJob(profile: string): void {
+  if (profile === "") return;
+  const folder = basename(dirname(profile)).startsWith(JOB_PREFIX) ? dirname(profile) : profile;
+  rmSync(folder, { recursive: true, force: true });
+}
+
 /** The error that the promise rejects with. */
 async function rejectionOf(work: Promise<unknown>): Promise<RenderError> {
   try {
@@ -63,9 +73,38 @@ describe("a failure of the cleanup of renderHtmlPage never replaces the error of
     const err = await rejectionOf(renderHtmlPage(request, { removeProfile: failingRemoval }));
     expect(err.code).toBe("E_STAGE_MISSING");
     expect((err.cause as Error).message).toBe(REMOVAL_FAILURE);
-    // The test seam replaced the removal, so the real profile is still there. The test removes it.
-    cleanups.push(() => rmSync(profile(), { recursive: true, force: true }));
-    expect(existsSync(profile())).toBe(true);
+    // The seam replaced the removal of the profile, but the render owns its job folder and its reap removes the folder.
+    cleanups.push(() => removeOwnJob(profile()));
+    expect(basename(dirname(profile())).startsWith(JOB_PREFIX)).toBe(true);
+    expect(existsSync(dirname(profile()))).toBe(false);
+  }, 30000);
+
+  test("a direct caller gets a reap of its own job folder, and a reap problem is reported with the path of the folder", async () => {
+    const { request, profile } = requestWithNoBrowser();
+    const reaped: string[] = [];
+    const err = await rejectionOf(
+      renderHtmlPage(request, {
+        reapJob: async (folder) => {
+          reaped.push(folder);
+          return ["the folder is held"];
+        },
+      }),
+    );
+    cleanups.push(() => removeOwnJob(profile()));
+    expect(err.code).toBe("E_STAGE_MISSING");
+    expect(reaped).toEqual([dirname(profile())]);
+    expect(err.cause).toBeInstanceOf(Error);
+    expect((err.cause as Error).message).toBe(`cleanup of the job folder ${dirname(profile())} failed: the folder is held`);
+  }, 30000);
+
+  test("a render in a worker leaves the reap to the parent", async () => {
+    const jobDir = mkdtempSync(join(tmpdir(), "sciengjs-job-"));
+    cleanups.push(() => rmSync(jobDir, { recursive: true, force: true }));
+    setProfileRoot(jobDir);
+    const { request } = requestWithNoBrowser();
+    const reaped: string[] = [];
+    await rejectionOf(renderHtmlPage(request, { reapJob: async (folder) => (reaped.push(folder), []) }));
+    expect(reaped).toEqual([]);
   }, 30000);
 
   test("the same holds in a worker, which has a profile root", async () => {

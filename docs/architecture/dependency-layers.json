@@ -799,6 +799,65 @@
           "MAX_WARNING_URL_CHARS"
         ]
       },
+      "src/browser/launcher.ts": {
+        "description": "The part of a started browser process that the render reads: its id, its exit and its start error. A `ChildProcess`",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "child_process",
+            "imports": [
+              "spawn",
+              "ChildProcess",
+              "SpawnOptions"
+            ]
+          },
+          {
+            "module": "events",
+            "imports": [
+              "EventEmitter"
+            ]
+          },
+          {
+            "module": "worker_threads",
+            "imports": [
+              "MessagePort"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "startTimer"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "spawnHere",
+          "setBrowserLauncher",
+          "launchBrowser",
+          "isLaunchRequest",
+          "parentLauncher",
+          "serveLaunch",
+          "waitForExits"
+        ],
+        "interfaces": [
+          "BrowserProcess",
+          "LaunchRequest"
+        ],
+        "functions": [
+          "setBrowserLauncher",
+          "launchBrowser",
+          "isLaunchRequest",
+          "parentLauncher",
+          "serveLaunch",
+          "waitForExits"
+        ],
+        "constants": [
+          "spawnHere"
+        ]
+      },
       "src/browser/page.ts": {
         "description": "A page that loads the pinned Plotly build with its Subresource Integrity value and draws one figure.",
         "externalDependencies": [],
@@ -866,7 +925,7 @@
         ]
       },
       "src/browser/processes.ts": {
-        "description": "Every running process with its command line. Windows reads the process table through PowerShell. Other systems",
+        "description": "The longest run of the check of one process id, in milliseconds. A check that takes longer counts as not run. Windows",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -976,9 +1035,11 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "JOB_PREFIX",
           "PROFILE_PREFIX",
           "setProfileRoot",
           "hasProfileRoot",
+          "makeOwnJobFolder",
           "makeProfile",
           "recordBrowser",
           "forgetBrowser",
@@ -992,6 +1053,7 @@
         "functions": [
           "setProfileRoot",
           "hasProfileRoot",
+          "makeOwnJobFolder",
           "makeProfile",
           "recordBrowser",
           "forgetBrowser",
@@ -999,6 +1061,7 @@
           "removeProfile"
         ],
         "constants": [
+          "JOB_PREFIX",
           "PROFILE_PREFIX"
         ]
       },
@@ -1045,16 +1108,69 @@
           "startRefusingProxy"
         ]
       },
+      "src/browser/reap.ts": {
+        "description": "Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readdirSync",
+              "rmdirSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "sleep"
+            ]
+          },
+          {
+            "file": "./processes.ts",
+            "imports": [
+              "isRecordedBrowser",
+              "killProcessTrees",
+              "processesHoldingFolder",
+              "waitForGroupsGone",
+              "ProcessEntry"
+            ]
+          },
+          {
+            "file": "./profile.ts",
+            "imports": [
+              "readBrowserRecords",
+              "removeProfile",
+              "BrowserRecord"
+            ]
+          },
+          {
+            "file": "../worker/thrown.ts",
+            "imports": [
+              "describeThrown"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "reapJob"
+        ],
+        "interfaces": [
+          "ReapDeps"
+        ],
+        "functions": [
+          "reapJob"
+        ]
+      },
       "src/browser/render.ts": {
-        "description": "The share of the render time that the page work may use. The rest is the budget for stopping the browser",
+        "description": "The most refused URLs that one render keeps. A page can send requests without end, so the record keeps the first ones",
         "externalDependencies": [],
         "nodeDependencies": [
           {
             "module": "child_process",
             "imports": [
-              "spawn",
-              "spawnSync",
-              "ChildProcess"
+              "spawnSync"
             ]
           },
           {
@@ -1121,13 +1237,34 @@
             ]
           },
           {
+            "file": "./launcher.ts",
+            "imports": [
+              "launchBrowser",
+              "BrowserProcess"
+            ]
+          },
+          {
+            "file": "./processes.ts",
+            "imports": [
+              "groupHasLiveProcess",
+              "waitForGroupsGone"
+            ]
+          },
+          {
             "file": "./profile.ts",
             "imports": [
               "forgetBrowser",
               "hasProfileRoot",
+              "makeOwnJobFolder",
               "makeProfile",
               "recordBrowser",
               "removeProfile"
+            ]
+          },
+          {
+            "file": "./reap.ts",
+            "imports": [
+              "reapJob"
             ]
           },
           {
@@ -1140,11 +1277,14 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "MAX_BLOCKED_URLS",
+          "MAX_BLOCKED_URL_CHARS",
           "PAGE_URL",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
           "waitForExit",
           "killTree",
+          "browserEnv",
           "renderHtmlPage"
         ],
         "interfaces": [
@@ -1156,9 +1296,12 @@
           "capturePage",
           "waitForExit",
           "killTree",
+          "browserEnv",
           "renderHtmlPage"
         ],
         "constants": [
+          "MAX_BLOCKED_URLS",
+          "MAX_BLOCKED_URL_CHARS",
           "PAGE_URL",
           "REMOVE_PEER_INTERFACES"
         ]
@@ -6413,6 +6556,13 @@
             ]
           },
           {
+            "file": "../browser/launcher.ts",
+            "imports": [
+              "parentLauncher",
+              "setBrowserLauncher"
+            ]
+          },
+          {
             "file": "../nesting.ts",
             "imports": [
               "stackOverflowError"
@@ -6488,7 +6638,6 @@
             "module": "fs",
             "imports": [
               "mkdtempSync",
-              "readdirSync",
               "rmdirSync"
             ]
           },
@@ -6510,27 +6659,15 @@
             "imports": [
               "fileURLToPath"
             ]
+          },
+          {
+            "module": "child_process",
+            "imports": [
+              "ChildProcess"
+            ]
           }
         ],
         "internalDependencies": [
-          {
-            "file": "../browser/processes.ts",
-            "imports": [
-              "isRecordedBrowser",
-              "killProcessTrees",
-              "processesHoldingFolder",
-              "waitForGroupsGone",
-              "ProcessEntry"
-            ]
-          },
-          {
-            "file": "../browser/profile.ts",
-            "imports": [
-              "readBrowserRecords",
-              "removeProfile",
-              "BrowserRecord"
-            ]
-          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -6542,7 +6679,6 @@
             "file": "../timer.ts",
             "imports": [
               "checkDelay",
-              "sleep",
               "startTimer"
             ]
           },
@@ -6560,29 +6696,66 @@
             "imports": [
               "describeThrown"
             ]
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "JOB_PREFIX"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "../browser/reap.ts",
+            "imports": [
+              "reapJob",
+              "ReapDeps"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "../browser/reap.ts",
+            "imports": [
+              "reapJob",
+              "ReapDeps"
+            ]
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "JOB_PREFIX"
+            ]
+          },
+          {
+            "file": "../browser/launcher.ts",
+            "imports": [
+              "isLaunchRequest",
+              "serveLaunch",
+              "waitForExits"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "JOB_PREFIX",
           "reapJob",
+          "ReapDeps",
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
+        ],
+        "reExported": [
+          "JOB_PREFIX",
+          "reapJob",
+          "ReapDeps"
         ],
         "interfaces": [
           "WorkerExit",
-          "WorkerLimits",
-          "ReapDeps"
+          "WorkerLimits"
         ],
         "functions": [
-          "reapJob",
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
-        ],
-        "constants": [
-          "JOB_PREFIX"
         ]
       },
       "src/worker/thrown.ts": {
@@ -6868,11 +7041,13 @@
         "src/browser/flags.ts",
         "src/browser/index.ts",
         "src/browser/input.ts",
+        "src/browser/launcher.ts",
         "src/browser/page.ts",
         "src/browser/pinned.ts",
         "src/browser/processes.ts",
         "src/browser/profile.ts",
         "src/browser/proxy.ts",
+        "src/browser/reap.ts",
         "src/browser/render.ts"
       ]
     },
