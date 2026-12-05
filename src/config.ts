@@ -4,6 +4,7 @@ import path from "node:path";
 import { RenderError } from "./errors.ts";
 import { ENGINE_VERSION } from "./version.ts";
 import { checkAssetsUrl } from "./assets.ts";
+import { inRange } from "./range.ts";
 import { MAX_TIMER_MS } from "./timer.ts";
 
 /** The network uses that a render may make. The design lists these three network values only. */
@@ -187,7 +188,7 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
     case "maxChemChars":
     case "maxMathChars": {
       const [low, high] = NUMBER_RANGES[key];
-      if (typeof value !== "number" || !Number.isInteger(value) || value < low || value > high) {
+      if (!inRange(value, { min: low, max: high, integer: true })) {
         return fail(`must be a whole number from ${low} to ${high}, got ${String(value)}`);
       }
       return value;

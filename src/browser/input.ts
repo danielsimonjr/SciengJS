@@ -112,14 +112,16 @@ function escapeControls(text: string): string {
 /**
  * One warning for each request that the page made and the client refused, up to MAX_BLOCKED_WARNINGS. A URL is cut
  * to MAX_WARNING_URL_CHARS and its control characters are escaped. One last warning counts the requests over the cap.
+ * `total` is the number of refused requests, which is more than the URLs of a record that reached its own cap.
  */
-export function blockedWarnings(blocked: readonly string[]): string[] {
+export function blockedWarnings(blocked: readonly string[], total: number = blocked.length): string[] {
   const warnings = blocked.slice(0, MAX_BLOCKED_WARNINGS).map((url) => {
     const cut = url.length > MAX_WARNING_URL_CHARS ? `${url.slice(0, MAX_WARNING_URL_CHARS)}...` : url;
     return `the page requested ${escapeControls(cut)}; the browser stage refused the request`;
   });
-  if (blocked.length > MAX_BLOCKED_WARNINGS) {
-    warnings.push(`the browser stage refused ${blocked.length - MAX_BLOCKED_WARNINGS} more requests`);
+  const shown = Math.min(blocked.length, MAX_BLOCKED_WARNINGS);
+  if (total > shown) {
+    warnings.push(`the browser stage refused ${total - shown} more requests`);
   }
   return warnings;
 }

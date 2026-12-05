@@ -52,7 +52,7 @@ export async function drawMermaidInBrowser(
         ? { ...base, format: "pdf" }
         : { ...base, format: "svg" };
   const out = await renderHtmlPage(request);
-  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked), backend: MERMAID_BROWSER_BACKEND };
+  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked, out.blockedCount), backend: MERMAID_BROWSER_BACKEND };
 }
 
 /** Draws the SVG of a native Mermaid diagram to pdf in the browser. */
@@ -67,7 +67,7 @@ export async function drawSvgToPdf(svg: string, settings: BrowserSettings): Prom
     timeoutMs: settings.timeoutMs,
     profileRemoveMs: settings.profileRemoveMs,
   });
-  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked) };
+  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked, out.blockedCount) };
 }
 
 /**

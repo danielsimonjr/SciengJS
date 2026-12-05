@@ -50,7 +50,7 @@ test("a mermaid png scale over the html png limit rejects with E_INPUT on both r
   for (const source of ["classDiagram\nclass A", "gantt\ntitle T"]) {
     await expect(renderIsolated({ type: "mermaid", source, format: "png", options: { scale: 9 } }, NONE)).rejects.toMatchObject({
       code: "E_INPUT",
-      message: "option scale must not be more than 8",
+      message: "option scale must be a finite number greater than 0 and not more than 8",
     });
   }
 });

@@ -4,6 +4,9 @@ import { join } from "node:path";
 import { RenderError } from "../errors.ts";
 import { sleep } from "../timer.ts";
 
+/** The prefix of the job folder of each render. A browser profile of the job goes in it. */
+export const JOB_PREFIX = "sciengjs-job-";
+
 /** The prefix of every profile folder that a render creates. A test looks for it to find leaks. */
 export const PROFILE_PREFIX = "sciengjs-browser-";
 
@@ -27,9 +30,18 @@ export function hasProfileRoot(): boolean {
   return profileRoot !== undefined;
 }
 
-/** Creates a new empty profile folder in the profile root, else in the temporary folder of the system. */
-export function makeProfile(): string {
-  return mkdtempSync(join(profileRoot ?? tmpdir(), PROFILE_PREFIX));
+/**
+ * Creates the job folder of a render that has no parent to reap it: a direct caller of `renderHtmlPage`. The render owns
+ * the folder and reaps it before it returns. The folder is passed on each call, so that two renders of one thread never
+ * share it.
+ */
+export function makeOwnJobFolder(): string {
+  return mkdtempSync(join(tmpdir(), JOB_PREFIX));
+}
+
+/** Creates a new empty profile folder in `root`, else in the profile root, else in the temporary folder of the system. */
+export function makeProfile(root: string | undefined = profileRoot): string {
+  return mkdtempSync(join(root ?? tmpdir(), PROFILE_PREFIX));
 }
 
 /** The id of a browser that a job started, with the image name of its executable, as the worker records it. */
@@ -49,18 +61,18 @@ const recordName = (pid: number): string => `browser-${pid}.pid`;
 
 /**
  * Writes the id of a browser that this worker started into the profile root, which is the job folder of the parent.
- * The parent reaps by these ids, so that a reap needs no listing of the processes of the machine. With no profile root
- * there is no parent that reaps, and nothing is written.
+ * The parent reaps by these ids, so that a reap needs no listing of the processes of the machine. `root` is the job
+ * folder, by default the profile root. With no folder there is no reap, and nothing is written.
  */
-export function recordBrowser(pid: number, image: string): void {
-  if (profileRoot === undefined) return;
-  writeFileSync(join(profileRoot, recordName(pid)), JSON.stringify({ pid, image }));
+export function recordBrowser(pid: number, image: string, root: string | undefined = profileRoot): void {
+  if (root === undefined) return;
+  writeFileSync(join(root, recordName(pid)), JSON.stringify({ pid, image }));
 }
 
 /** Removes the record of a browser after the worker saw the browser exit. A missing record is fine. */
-export function forgetBrowser(pid: number): void {
-  if (profileRoot === undefined) return;
-  rmSync(join(profileRoot, recordName(pid)), { force: true });
+export function forgetBrowser(pid: number, root: string | undefined = profileRoot): void {
+  if (root === undefined) return;
+  rmSync(join(root, recordName(pid)), { force: true });
 }
 
 /**

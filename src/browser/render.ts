@@ -1,4 +1,4 @@
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { DEFAULT_PROFILE_REMOVE_MS } from "../config.ts";
@@ -8,8 +8,19 @@ import { CdpConnection, connectCdp } from "./cdp.ts";
 import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
 import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
-import { forgetBrowser, hasProfileRoot, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
+import { launchBrowser, type BrowserProcess } from "./launcher.ts";
+import { groupHasLiveProcess, waitForGroupsGone } from "./processes.ts";
+import { forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
+import { reapJob } from "./reap.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
+
+/**
+ * The most refused URLs that one render keeps. A page can send requests without end, so the record keeps the first ones
+ * and counts the rest. Each kept URL is cut to MAX_BLOCKED_URL_CHARS, so the record holds at most about 2 MB.
+ */
+export const MAX_BLOCKED_URLS = 1000;
+/** The most characters of one kept refused URL. */
+export const MAX_BLOCKED_URL_CHARS = 2048;
 
 /** The address of the page that the client loads. The client answers it from memory, so it names no host. */
 export const PAGE_URL = "http://sciengjs-page.invalid/";
@@ -86,8 +97,10 @@ export type HtmlPageRequest =
 /** The bytes that the browser drew, and the requests that it asked for and the client refused. */
 export interface HtmlPageResult {
   bytes: Uint8Array;
-  /** Each URL that the page asked for and the client refused, in order. */
+  /** The first MAX_BLOCKED_URLS URLs that the page asked for and the client refused, in order. */
   blocked: string[];
+  /** The number of requests that the client refused, also those beyond MAX_BLOCKED_URLS. */
+  blockedCount: number;
   /** The warnings of the capture itself. Only a png of one element gives them. */
   warnings?: string[];
 }
@@ -113,7 +126,7 @@ interface LaunchState {
 }
 
 
-function watchChild(child: ChildProcess, browser: string): LaunchState {
+function watchChild(child: BrowserProcess, browser: string): LaunchState {
   const state: LaunchState = { browser, exited: false, code: null, signal: null };
   child.once("error", (err) => {
     state.error = err;
@@ -182,6 +195,7 @@ export const REMOVE_PEER_INTERFACES =
 /** The request interception of one page. It answers the page and the icon, and refuses every other request. */
 class Interceptor {
   readonly blocked: string[] = [];
+  blockedCount = 0;
   readonly faults: Error[] = [];
   private readonly guarded = new Set<string>();
   private readonly sessions = new Map<string, string>();
@@ -294,7 +308,8 @@ class Interceptor {
         .catch(this.record);
       return;
     }
-    this.blocked.push(paused.request.url);
+    this.blockedCount++;
+    if (this.blocked.length < MAX_BLOCKED_URLS) this.blocked.push(paused.request.url.slice(0, MAX_BLOCKED_URL_CHARS));
     cdp.send("Fetch.failRequest", { requestId: paused.requestId, errorReason: "BlockedByClient" }, sessionId).catch(this.record);
   }
 }
@@ -466,7 +481,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   if (guard.faults.length > 0) {
     throw new RenderError("E_INTERNAL", `the browser rejected a page request: ${guard.faults[0]?.message ?? "unknown"}`);
   }
-  return { bytes, blocked: guard.blocked, warnings };
+  return { bytes, blocked: guard.blocked, blockedCount: guard.blockedCount, warnings };
 }
 
 /** Waits until the page sets window.__sciengDone. The wait is one promise that the browser resolves. */
@@ -575,7 +590,7 @@ async function printPdf(cdp: CdpConnection, s: string): Promise<Uint8Array> {
   return Buffer.from(data.data, "base64");
 }
 
-function hasExited(child: ChildProcess): boolean {
+function hasExited(child: BrowserProcess): boolean {
   return child.exitCode !== null || child.signalCode !== null;
 }
 
@@ -598,7 +613,7 @@ function processGone(pid: number | undefined): boolean {
 }
 
 /** True when the browser has exited, by its exit event or by the answer of the system. */
-function hasEnded(child: ChildProcess): boolean {
+function hasEnded(child: BrowserProcess): boolean {
   return hasExited(child) || processGone(child.pid);
 }
 
@@ -606,7 +621,7 @@ function hasEnded(child: ChildProcess): boolean {
  * Waits for the browser to exit, by its exit event or by the answer of the system, whichever comes first. Returns false
  * when it is still running at the deadline.
  */
-export async function waitForExit(child: ChildProcess, deadline: number): Promise<boolean> {
+export async function waitForExit(child: BrowserProcess, deadline: number): Promise<boolean> {
   if (hasEnded(child)) return true;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const exited = new Promise<boolean>((resolve) => {
@@ -634,7 +649,7 @@ export async function waitForExit(child: ChildProcess, deadline: number): Promis
  * `deps` holds the platform and the kill function, so that tests drive the POSIX branch on every platform.
  */
 export function killTree(
-  child: ChildProcess,
+  child: BrowserProcess,
   deps: { windows: boolean; kill: (pid: number, signal: NodeJS.Signals) => boolean } = { windows: IS_WINDOWS, kill: process.kill.bind(process) },
 ): void {
   const pid = child.pid;
@@ -660,17 +675,33 @@ export function killTree(
  * false when the browser is still running at the deadline: a loaded machine can need longer to end a killed process,
  * so the caller decides what follows.
  */
-async function stopBrowser(cdp: CdpConnection | undefined, child: ChildProcess, deadline: number): Promise<boolean> {
+async function stopBrowser(cdp: CdpConnection | undefined, child: BrowserProcess, deadline: number): Promise<boolean> {
   cdp?.close();
   killTree(child);
   // The kill is sure to end the process, but its exit event needs a moment. The wait gets a short floor.
-  return await waitForExit(child, Math.max(deadline, Date.now() + 1000));
+  const end = Math.max(deadline, Date.now() + 1000);
+  if (!(await waitForExit(child, end))) return false;
+  // The group of the browser holds its helpers, also the crash handler, whose command line names the job folder. The stop
+  // ends when no process of the group runs, so that no helper outlives the render.
+  if (IS_WINDOWS || child.pid === undefined) return true;
+  return (await waitForGroupsGone([child.pid], end)).length === 0;
+}
+
+/**
+ * The environment of the browser. Chrome on macOS and Linux keeps its crash database in the folder that
+ * BREAKPAD_DUMP_LOCATION names, else in the folder of the user account. The variable puts it in the profile, so that the
+ * crash handler writes nothing outside the job folder. Windows keeps the database in the profile already.
+ */
+export function browserEnv(profile: string, base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, "Crashpad") };
 }
 
 /** The calls of `renderHtmlPage` that a test replaces. */
 export interface RenderDeps {
   /** Removes the profile folder of the browser, with the retry window in milliseconds. */
   removeProfile: (profile: string, windowMs: number) => Promise<void>;
+  /** Reaps the own job folder of a direct caller, with the wait in milliseconds, and returns the problems. */
+  reapJob: (folder: string, waitMs: number) => Promise<string[]>;
 }
 
 /**
@@ -695,8 +726,9 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
   const cleanupBudgetMs = req.timeoutMs - pageBudgetMs;
   const deadline = Date.now() + pageBudgetMs;
   let proxy: RefusingProxy | undefined;
+  let ownJob: string | undefined;
   let profile: string | undefined;
-  let child: ChildProcess | undefined;
+  let child: BrowserProcess | undefined;
   let state: LaunchState | undefined;
   let cdp: CdpConnection | undefined;
   let result: HtmlPageResult | undefined;
@@ -704,14 +736,17 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
   let primary: unknown;
   try {
     proxy = await startRefusingProxy();
-    profile = makeProfile();
+    // A direct caller has no parent that reaps. The render then owns a job folder of its own and reaps it below.
+    if (!hasProfileRoot()) ownJob = makeOwnJobFolder();
+    profile = makeProfile(ownJob);
     req.onProfile?.(profile);
     try {
-      child = spawn(req.browser, [...forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port }), "about:blank"], {
+      child = await launchBrowser(req.browser, [...forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port }), "about:blank"], {
         stdio: "ignore",
         windowsHide: true,
         // On POSIX the browser leads a new process group, so that the cleanup can kill the whole tree.
         detached: !IS_WINDOWS,
+        env: browserEnv(profile),
       });
     } catch (err) {
       // Bun and Node on Windows throw at the spawn call for a file that cannot run.
@@ -719,7 +754,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     }
     if (child.pid !== undefined) {
       try {
-        recordBrowser(child.pid, basename(req.browser));
+        recordBrowser(child.pid, basename(req.browser), ownJob);
       } catch (err) {
         throw new RenderError("E_INTERNAL", `cannot record the browser id in the job folder: ${(err as Error).message}`);
       }
@@ -760,7 +795,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     await step(async () => {
       stopped = await stopBrowser(cdp, started, cleanupDeadline);
       // The browser has exited, so the parent has nothing left to kill by this id.
-      if (stopped && started.pid !== undefined) forgetBrowser(started.pid);
+      if (stopped && started.pid !== undefined) forgetBrowser(started.pid, ownJob);
     });
   }
   await step(async () => {
@@ -773,7 +808,19 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     // The removal retried for its own window. A browser that exited in that time is gone. Else the cleanup failed.
     await step(async () => {
       if (!hasEnded(started)) throw new RenderError("E_INTERNAL", "the browser did not stop after it was killed");
-      if (started.pid !== undefined) forgetBrowser(started.pid);
+      if (!IS_WINDOWS && started.pid !== undefined && groupHasLiveProcess(started.pid)) {
+        throw new RenderError("E_INTERNAL", "a helper process of the browser still runs after the browser was killed");
+      }
+      if (started.pid !== undefined) forgetBrowser(started.pid, ownJob);
+    });
+  }
+  if (ownJob !== undefined) {
+    // The own job folder of a direct caller gets the reap of a worker job: a browser that did not stop is killed by its
+    // recorded id, and the folder goes. A problem of that reap is a failure of the cleanup, with the path of the folder.
+    const job = ownJob;
+    await step(async () => {
+      const problems = await (deps.reapJob ?? reapJob)(job, profileRemoveMs);
+      if (problems.length > 0) throw new RenderError("E_INTERNAL", `cleanup of the job folder ${job} failed: ${problems.join("; ")}`);
     });
   }
   if (failed) throw cleanupFailed ? withCleanupFailure(primary, cleanupFailure) : primary;
