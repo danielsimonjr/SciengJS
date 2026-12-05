@@ -1,6 +1,7 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
+import { DEFAULT_PROFILE_REMOVE_MS } from "../config.ts";
 import { RenderError, withCleanupFailure } from "../errors.ts";
 import { sleep, startTimer } from "../timer.ts";
 import { CdpConnection, connectCdp } from "./cdp.ts";
@@ -43,9 +44,10 @@ interface HtmlPageBase {
   timeoutMs: number;
   /**
    * The longest wait to remove the profile folder after the browser was killed, in milliseconds. The window starts when
-   * the removal starts, and it does not shrink with the time that the page work used.
+   * the removal starts, and it does not shrink with the time that the page work used. A caller that gives no value gets
+   * `DEFAULT_PROFILE_REMOVE_MS`. A value that is not a finite number of 0 or more rejects with E_CONFIG.
    */
-  profileRemoveMs: number;
+  profileRemoveMs?: number;
   /** The Content-Security-Policy that the client sends as a response header of the page. A page the engine builds from its own SVG has one. */
   policy?: string;
   /** Called with the profile folder of this render once the folder exists. A test uses it to find leaks. */
@@ -684,9 +686,10 @@ export interface RenderDeps {
  * removal of the profile, to make it fail on purpose.
  */
 export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderDeps> = {}): Promise<HtmlPageResult> {
-  // A missing window is a fault of the caller. It fails before any process or folder exists, and it never retries for ever.
-  if (!Number.isFinite(req.profileRemoveMs) || req.profileRemoveMs < 0) {
-    throw new RenderError("E_CONFIG", `profileRemoveMs must be a number of milliseconds, got ${String(req.profileRemoveMs)}`);
+  // A bad window fails before any process or folder exists, and it never retries for ever.
+  const profileRemoveMs = req.profileRemoveMs ?? DEFAULT_PROFILE_REMOVE_MS;
+  if (!Number.isFinite(profileRemoveMs) || profileRemoveMs < 0) {
+    throw new RenderError("E_CONFIG", `profileRemoveMs must be a number of milliseconds, got ${String(profileRemoveMs)}`);
   }
   const pageBudgetMs = Math.floor(req.timeoutMs * PAGE_SHARE);
   const cleanupBudgetMs = req.timeoutMs - pageBudgetMs;
@@ -764,7 +767,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     await proxy?.close();
   });
   await step(async () => {
-    if (profile !== undefined) await (deps.removeProfile ?? removeProfile)(profile, req.profileRemoveMs);
+    if (profile !== undefined) await (deps.removeProfile ?? removeProfile)(profile, profileRemoveMs);
   });
   if (mustStop && !stopped) {
     // The removal retried for its own window. A browser that exited in that time is gone. Else the cleanup failed.

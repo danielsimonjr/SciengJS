@@ -109,6 +109,9 @@ export function defaultTexBundleUrl(engineVersion: string): string {
   return `${RELEASE_URL_BASE}/v${engineVersion}/`;
 }
 
+/** The default of `profileRemoveMs`, in milliseconds. The browser stage uses it for a caller that gives no value. */
+export const DEFAULT_PROFILE_REMOVE_MS = 15000;
+
 /** The defaults that need no platform folder. This file is the only place that holds the defaults. */
 function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" | "cacheDir" | "rasterFont">> {
   return {
@@ -119,7 +122,7 @@ function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" 
     allowNetwork: "tex-bundles",
     assetsUrl: DEFAULT_ASSETS_URL,
     imageTimeoutMs: 15000,
-    profileRemoveMs: 15000,
+    profileRemoveMs: DEFAULT_PROFILE_REMOVE_MS,
     maxImageBytes: 10485760,
     maxCadNodes: 10000,
     maxCadFacets: 2000000,
