@@ -249,7 +249,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 100 |
-| `test/scripts/workflow-policy.test.mjs` | (root) | tests | test | 216 |
+| `test/scripts/workflow-policy.test.mjs` | (root) | tests | test | 227 |
 | `test/smoke/smoke.mjs` | (root) | tests | test | 244 |
 | `test/support/assets-fixture.ts` | (root) | tests | test | 131 |
 | `test/support/bun-scan.ts` | (root) | tests | test | 62 |

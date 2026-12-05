@@ -215,4 +215,4 @@ The gate test for the proxy refusal is the namespace run plus the socket samplin
 - `trials/t4-browser/config.json`: the pinned URL, the forced flags, the sampler commands, the viewports and the timeouts.
 - `trials/t4-browser/page.html`: the test page template, with the noise canvas.
 - `trials/t4-browser/assets/pinned.js`: the local copy of the pinned asset.
-- `.github/workflows/trial-t4.yml`: the CI workflow, with the Ubuntu namespace and the negative control.
+- The workflow file `trial-t4.yml` (removed from `main`): the CI workflow, with the Ubuntu namespace and the negative control.
