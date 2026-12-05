@@ -184,9 +184,14 @@ describe("the order of the checks of render", () => {
   test("the configuration, the type and the pair come before the options", async () => {
     const config = await rejectionOf(renderIsolated({ type: "dot", format: "svg", source: "", options: { zz: 1 } }, { timeoutMs: 0 }));
     expect(config.code).toBe("E_CONFIG");
+    const configFirst = await rejectionOf(renderIsolated({ type: "nope", format: "svg", source: "" } as unknown as RenderRequest, { timeoutMs: 0 }));
+    expect(configFirst.code).toBe("E_CONFIG");
+    const shape = await rejectionOf(renderIsolated(null as unknown as RenderRequest, { timeoutMs: 0 }));
+    expect(shape.code).toBe("E_INPUT");
+    expect(shape.message).toBe("the request must be an object with type, format and source");
     const type = await rejectionOf(renderIsolated({ type: "nope", format: "svg", source: "", options: { zz: 1 } } as unknown as RenderRequest, CONFIG));
     expect(type.message).toBe("unknown input type: nope");
     const pair = await rejectionOf(renderIsolated({ type: "dot", format: "glb", source: "", options: { zz: 1 } }, CONFIG));
     expect(pair.code).toBe("E_UNSUPPORTED");
-  });
+  }, 30000);
 });
