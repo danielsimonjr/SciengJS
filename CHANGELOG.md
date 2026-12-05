@@ -6,6 +6,10 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Added
 
+- `HtmlPageResult.blockedCount` counts every request that the browser stage refused. The field is additive.
+- The browser gates prove two ends of a worker on each system: its time limit and its crash. Each end leaves no zombie and no process of the job folder. A third gate proves that the crash handler keeps its database in the job folder, with uploads off.
+- The egress tests aim each route also at an address of a network interface that is not loopback, with a positive control. A dedicated worker from http and from a blob is a new route.
+
 - A test fails in three cases (`test/scripts/workflow-policy.test.mjs`; the rules are in `test/support/workflow-policy.mjs`). A checkout leaves the token in the git configuration. An action is not pinned by a full commit SHA with a version comment. A job installs a package from outside the lockfile. The checkouts of the test, smoke and browser-gate jobs of `ci.yml` now set `persist-credentials: false`.
 - `.github/dependabot.yml` proposes a weekly update of each pinned action (the SHA and its version comment together) and of each package of `bun.lock`. A new release waits 7 days before it is proposed.
 - `@danielsimonjr/repo-tools` 2.11.0 is a development dependency with an exact version, and `bun.lock` holds its hash. The architecture job installs it with `bun install --frozen-lockfile`. It no longer runs `npm install --global`. The scripts `docs:map`, `docs:check` and `docs:comments` run the tool, and a failed drift check prints `bun run docs:map` as the repair.
@@ -37,6 +41,12 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 - The release steps are one numbered list, "The release procedure", in `docs/superpowers/plans/2026-11-01-scieng-engine-build.md`. A test checks that the list names each script of `package.json`, names no script that does not exist, and keeps each sentence to 20 words or fewer.
 
 ### Fixed
+
+- Behaviour change: a worker asks its parent to start each browser, and the render settles after the parent read the exit of each browser. Before, a time limit or a crash of the worker left a zombie browser on Linux and macOS. CI measured it under Bun and Node.
+- Behaviour change: a direct caller of `renderHtmlPage` gets a job folder of its own and the reap of a worker job, moved to `src/browser/reap.ts`. A `sciengjs-browser-*` folder no longer stays in the temporary folder when the removal of a profile fails.
+- Behaviour change: the guard of a recorded browser id reads the command line on each system and requires the job folder. Windows compared the image name only, so a reused id of another `chrome.exe` passed. A check that cannot run no longer kills the bare id.
+- Behaviour change: the crash handler of the browser keeps its database in the profile on macOS and Linux (`BREAKPAD_DUMP_LOCATION`). Before, it wrote to the folder of the user account.
+- Behaviour change: `HtmlPageResult.blocked` keeps the first 1000 refused addresses, each cut to 2048 characters. A page that sent requests without end grew the list without a bound.
 
 - A render cannot grow the process past `maxMemoryMb` through WebAssembly memory (design invariant I2). The heap limit of a worker does not count WebAssembly memory: a Graphviz graph of 300 nodes with 150 edges each grew the process to about 2.1 GB under a limit of 64 MB, then failed with `E_INTERNAL "[object Object]"`. The worker now refuses each growth of its WebAssembly memories past the limit and rejects with `E_LIMIT` that names the limit; the same graph now ends with `E_LIMIT` and a peak process RSS of 169 MB to 190 MB. A thrown value that is not an `Error` (an object, a string, a number, `undefined`, an Emscripten `ExitStatus`) gives a message that names its kind and its content, at both places where an error crosses the worker boundary.
 - The native Mermaid parsers read each line in linear time (design invariant I4). A message line with a long run of blanks, as in `A->>` plus 40000 blanks plus `x`, took about 5 s of worker time and then rejected; the expression split the run of blanks in each possible way. A line whose rest held a CR, U+2028 or U+2029 after a run of blanks had the same cost in eight more expressions: the sequence note, participant, block, branch and unsupported-block lines, the class relation and the state transition. One forward reader (`src/mermaid/line-reader.ts`) now reads these lines and counts its steps through `src/scan-work.ts`. A test proves the count at two sizes 8 times apart for each shape. Each line parses as before: 22000 generated lines give the same model and warnings, and the Mermaid corpus gives the same bytes.

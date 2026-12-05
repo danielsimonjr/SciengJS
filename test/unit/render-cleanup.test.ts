@@ -39,6 +39,16 @@ function requestWithNoBrowser(): { request: HtmlPageRequest; profile: () => stri
   return { request, profile: () => profile };
 }
 
+/**
+ * Removes the job folder that holds the profile, and only a folder of the job prefix: a profile in any other folder (the
+ * temporary folder of the system) goes alone, so that a wrong path never removes a shared folder.
+ */
+function removeOwnJob(profile: string): void {
+  if (profile === "") return;
+  const folder = basename(dirname(profile)).startsWith(JOB_PREFIX) ? dirname(profile) : profile;
+  rmSync(folder, { recursive: true, force: true });
+}
+
 /** The error that the promise rejects with. */
 async function rejectionOf(work: Promise<unknown>): Promise<RenderError> {
   try {
@@ -64,7 +74,7 @@ describe("a failure of the cleanup of renderHtmlPage never replaces the error of
     expect(err.code).toBe("E_STAGE_MISSING");
     expect((err.cause as Error).message).toBe(REMOVAL_FAILURE);
     // The seam replaced the removal of the profile, but the render owns its job folder and its reap removes the folder.
-    cleanups.push(() => rmSync(dirname(profile()), { recursive: true, force: true }));
+    cleanups.push(() => removeOwnJob(profile()));
     expect(basename(dirname(profile())).startsWith(JOB_PREFIX)).toBe(true);
     expect(existsSync(dirname(profile()))).toBe(false);
   }, 30000);
@@ -80,7 +90,7 @@ describe("a failure of the cleanup of renderHtmlPage never replaces the error of
         },
       }),
     );
-    cleanups.push(() => rmSync(dirname(profile()), { recursive: true, force: true }));
+    cleanups.push(() => removeOwnJob(profile()));
     expect(err.code).toBe("E_STAGE_MISSING");
     expect(reaped).toEqual([dirname(profile())]);
     expect((err.cause as Error).message).toBe(`cleanup of the job folder ${dirname(profile())} failed: the folder is held`);
