@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 139,
-    "totalTestFiles": 186,
-    "testedCount": 103,
+    "totalSourceFiles": 141,
+    "totalTestFiles": 197,
+    "testedCount": 105,
     "untestedCount": 36,
-    "coveragePercent": "74.1",
+    "coveragePercent": "74.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 139,
-      "testedActive": 103,
+      "activeFiles": 141,
+      "testedActive": 105,
       "activeUntested": 36,
       "excludedTotal": 0,
-      "percent": "74.1",
+      "percent": "74.5",
       "breakdown": {
         "active_untested": 36
       }
@@ -93,6 +93,7 @@
     "src/mermaid/browser.ts",
     "src/mermaid/class.ts",
     "src/mermaid/common.ts",
+    "src/mermaid/diagrams.ts",
     "src/mermaid/render.ts",
     "src/mermaid/sequence-layout.ts",
     "src/mermaid/sequence.ts",
@@ -119,6 +120,7 @@
     "src/mesh/part-frame.ts",
     "src/mesh/pinned-three.ts",
     "src/mesh/read.ts",
+    "src/mesh/section-index.ts",
     "src/mesh/stl.ts",
     "src/mesh/threemf.ts",
     "src/mesh/viewer.ts",
@@ -219,6 +221,7 @@
       "test/unit/browser-profile.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/profile-singleton.test.ts",
       "test/unit/reap-job.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts",
@@ -259,6 +262,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -281,6 +285,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -291,10 +296,12 @@
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
+      "test/unit/mesh-corpus.test.ts",
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
@@ -306,7 +313,6 @@
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/tex-bundle-download.test.ts",
-      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
@@ -316,6 +322,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -341,6 +348,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
@@ -355,7 +363,6 @@
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
-      "test/unit/tex-bundle-service.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/worker-reap.test.ts",
@@ -418,6 +425,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -435,6 +443,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -477,6 +486,8 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
+      "test/integration/mermaid-browser-corpus.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
@@ -487,6 +498,9 @@
       "test/unit/mermaid-state.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/nesting.test.ts"
+    ],
+    "src/mermaid/diagrams.ts": [
+      "test/unit/capability-routes.test.ts"
     ],
     "src/mermaid/index.ts": [],
     "src/mermaid/line-reader.ts": [],
@@ -516,12 +530,15 @@
     ],
     "src/mesh/backend-dfm.ts": [
       "test/unit/cad-names.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-finite.test.ts"
     ],
     "src/mesh/backend-dxf.ts": [
       "test/unit/cad-names.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-dxf.test.ts"
     ],
     "src/mesh/backend-glb.ts": [
@@ -538,6 +555,7 @@
       "test/unit/mesh-finite.test.ts"
     ],
     "src/mesh/backend-pdf.ts": [
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts"
     ],
     "src/mesh/backend-png.ts": [
@@ -557,12 +575,14 @@
       "test/unit/cad-names.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cad-walk-order.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-holes.test.ts",
-      "test/unit/mesh-png-order.test.ts"
+      "test/unit/mesh-png-order.test.ts",
+      "test/unit/mesh-section-index.test.ts"
     ],
     "src/mesh/cad-builder.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -577,6 +597,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cad-walk-order.test.ts",
       "test/unit/mesh-dfm.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-finite.test.ts",
@@ -634,6 +655,9 @@
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-units.test.ts"
     ],
+    "src/mesh/section-index.ts": [
+      "test/unit/mesh-section-index.test.ts"
+    ],
     "src/mesh/stl.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-finite.test.ts"
@@ -664,6 +688,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -681,6 +706,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-table.test.ts",
@@ -690,6 +716,7 @@
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
+      "test/unit/corpus-coverage.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
@@ -697,6 +724,7 @@
       "test/unit/options-render.test.ts",
       "test/unit/options-table.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/stage-network.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/plot/backend-html.ts": [],
@@ -736,10 +764,12 @@
     "src/registry.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
+      "test/unit/mesh-corpus.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-glb.test.ts",
@@ -750,14 +780,16 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/render-bom.test.ts",
+      "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
-      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/scan-work.ts": [
       "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-section-index.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
@@ -798,16 +830,12 @@
     "src/tex/bundles.ts": [
       "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundle-download.test.ts",
-      "test/unit/tex-bundle-service.test.ts",
-      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-bundles.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-libraries.test.ts"
     ],
     "src/tex/detect.ts": [
       "test/integration/tex-libraries.test.ts",
-      "test/unit/tex-bundle-service.test.ts",
-      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/tex-detect.test.ts",
       "test/unit/tex-libraries.test.ts",
@@ -834,7 +862,6 @@
       "test/unit/tex-specials.test.ts"
     ],
     "src/tex/stage.ts": [
-      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-preamble.test.ts",
       "test/unit/tex-wiring.test.ts"
@@ -860,6 +887,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -871,6 +899,8 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/capability-routes.test.ts",
+      "test/unit/corpus-coverage.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -880,6 +910,7 @@
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -903,14 +934,18 @@
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/stage-network.test.ts",
       "test/unit/worker-reap.test.ts"
     ],
     "src/worker/run.ts": [
@@ -994,6 +1029,14 @@
       "src/browser/pinned.ts",
       "src/browser/render.ts",
       "src/mermaid/browser.ts"
+    ],
+    "test/integration/mermaid-browser-corpus.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/options.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/mermaid/common.ts"
     ],
     "test/integration/mermaid-browser.test.ts": [
       "src/index.ts",
@@ -1219,6 +1262,13 @@
       "src/mesh/cad-build.ts",
       "src/mesh/cad-document.ts"
     ],
+    "test/unit/capability-routes.test.ts": [
+      "src/core.ts",
+      "src/registry.ts",
+      "src/mermaid/diagrams.ts",
+      "src/mermaid/common.ts",
+      "src/types.ts"
+    ],
     "test/unit/cleanup-failure.test.ts": [
       "src/errors.ts"
     ],
@@ -1229,6 +1279,10 @@
     ],
     "test/unit/config.test.ts": [
       "src/config.ts"
+    ],
+    "test/unit/corpus-coverage.test.ts": [
+      "src/pairs.ts",
+      "src/types.ts"
     ],
     "test/unit/error-column.test.ts": [
       "src/errors.ts",
@@ -1344,6 +1398,7 @@
       "src/types.ts",
       "src/math/tex.ts"
     ],
+    "test/unit/math-corpus.test.ts": [],
     "test/unit/math-registry.test.ts": [
       "src/core.ts",
       "src/registry.ts"
@@ -1424,6 +1479,19 @@
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
     ],
+    "test/unit/mesh-corpus.test.ts": [
+      "src/core.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/mesh-dfm-cost.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/scan-work.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-dfm-curved.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/mesh-dfm-orientation.test.ts": [
       "src/mesh/backend-dfm.ts",
       "src/worker/protocol.ts",
@@ -1434,6 +1502,18 @@
       "src/mesh/cad-document.ts",
       "src/mesh/wall-clearance.ts",
       "src/pairs.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-drawing-limit.test.ts": [
+      "src/config.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/options.ts",
+      "src/types.ts",
+      "src/mesh/backend-dxf.ts",
+      "src/mesh/backend-pdf.ts",
+      "src/mesh/cad-build.ts",
+      "src/mesh/cad-document.ts",
       "src/worker/protocol.ts"
     ],
     "test/unit/mesh-drawing.test.ts": [
@@ -1508,6 +1588,11 @@
       "src/mesh/backend-png.ts",
       "src/mesh/cad-build.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-section-index.test.ts": [
+      "src/mesh/cad-build.ts",
+      "src/mesh/section-index.ts",
+      "src/scan-work.ts"
     ],
     "test/unit/mesh-unit-scan.test.ts": [
       "src/errors.ts",
@@ -1620,6 +1705,9 @@
       "src/browser/processes.ts"
     ],
     "test/unit/process-list.test.ts": [],
+    "test/unit/profile-singleton.test.ts": [
+      "src/browser/profile.ts"
+    ],
     "test/unit/raster-init.test.ts": [],
     "test/unit/raster-warnings.test.ts": [
       "src/raster/warnings.ts",
@@ -1635,6 +1723,7 @@
       "src/worker/run.ts",
       "src/browser/reap.ts"
     ],
+    "test/unit/remove-temp-folder.test.ts": [],
     "test/unit/render-bom.test.ts": [
       "src/core.ts",
       "src/registry.ts",
@@ -1656,10 +1745,16 @@
       "src/types.ts"
     ],
     "test/unit/review-page.test.ts": [],
+    "test/unit/stage-network.test.ts": [
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/svg-animation.test.ts": [
       "src/svg/safe.ts"
     ],
     "test/unit/svg-compare.test.ts": [],
+    "test/unit/svg-labels.test.ts": [],
     "test/unit/svg-output-safety.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -1693,18 +1788,6 @@
       "src/core.ts",
       "src/registry.ts",
       "src/tex/bundles.ts"
-    ],
-    "test/unit/tex-bundle-service.test.ts": [
-      "src/errors.ts",
-      "src/tex/bundles.ts",
-      "src/tex/detect.ts"
-    ],
-    "test/unit/tex-bundle-wiring.test.ts": [
-      "src/core.ts",
-      "src/registry.ts",
-      "src/tex/bundles.ts",
-      "src/tex/stage.ts",
-      "src/tex/detect.ts"
     ],
     "test/unit/tex-bundles.test.ts": [
       "src/tex/bundles.ts"

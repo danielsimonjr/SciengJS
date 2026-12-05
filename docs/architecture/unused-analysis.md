@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 75
+- **Potentially unused exports**: 72
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 69
+  - **Referenced in their own module**: 66
   - **Not classified**: 0
 
 ## Caveats
@@ -97,8 +97,7 @@ No other file imports these names, but their own module uses them.
 - `src/math/source.ts`: `checkMathChars`
 - `src/mermaid/backend-pdf.ts`: `render`
 - `src/mermaid/backend-png.ts`: `render`
-- `src/mermaid/common.ts`: `Context`, `DiagramKind`
-- `src/mesh/cad-build.ts`: `loadManifold`
+- `src/mermaid/common.ts`: `Context`
 - `src/mesh/cad-document.ts`: `CadNode`, `MAX_NAME`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
@@ -109,7 +108,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/options.ts`: `BooleanSpec`, `EnumSpec`, `NumberSpec`, `StringSpec`
-- `src/pairs.ts`: `PairSpec`
+- `src/pairs.ts`: `RouteSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`
@@ -120,7 +119,6 @@ No other file imports these names, but their own module uses them.
 - `src/sysml/backend-png.ts`: `render`
 - `src/sysml/backend-svg.ts`: `render`
 - `src/sysml/parse.ts`: `Specializable`
-- `src/tex/bundles.ts`: `BundleFiles`
 - `src/tex/stage.ts`: `LoadedCore`
 - `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`

@@ -14,6 +14,7 @@ import { MAX_TIMER_MS, checkDelay } from "../../src/timer.ts";
 import { JOB_PREFIX, runInWorker } from "../../src/worker/run.ts";
 import { renderWithRegistry } from "../../src/core.ts";
 import { rejection, rejectionOf, resolved } from "../support/rejections.ts";
+import { withPrivateTmp } from "../support/private-tmp.ts";
 
 const ISOLATED: Partial<ConfigDeps> = { env: {}, platform: "linux", homedir: "/home/u", readFile: async () => { throw Object.assign(new Error("ENOENT"), { code: "ENOENT" }); } };
 const DOT = { type: "dot", format: "svg", source: "digraph{a->b}" } as const;
@@ -33,6 +34,7 @@ describe("the range of each number key, from each source", () => {
     ["maxCadFacets", 1, Number.MAX_SAFE_INTEGER],
     ["maxChemChars", 1, Number.MAX_SAFE_INTEGER],
     ["maxMathChars", 1, Number.MAX_SAFE_INTEGER],
+    ["maxDrawingFacets", 1, Number.MAX_SAFE_INTEGER],
   ];
   for (const [key, low, high] of cases) {
     test(`${key} takes ${low} and ${high}, and refuses ${low - 1} and ${high + 1} with a message that names the bound`, async () => {
@@ -100,14 +102,16 @@ describe("the shape of the request, through the public render", () => {
   ];
   for (const [name, make] of bad) {
     test(`${name} rejects with E_INPUT, never throws synchronously, and leaves no job folder`, async () => {
-      const before = readdirSync(tmpdir()).filter((n) => n.startsWith(JOB_PREFIX)).length;
-      let promise: Promise<unknown> | undefined;
-      expect(() => {
-        promise = render(make() as never, { timeoutMs: 20000 });
-      }).not.toThrow();
-      const err = await rejectionOf(promise!);
-      expect(err.code).toBe("E_INPUT");
-      expect(readdirSync(tmpdir()).filter((n) => n.startsWith(JOB_PREFIX)).length).toBeLessThanOrEqual(before);
+      // A private temporary folder holds only the job folders of this call, so a parallel render cannot change the count.
+      await withPrivateTmp(async (folder) => {
+        let promise: Promise<unknown> | undefined;
+        expect(() => {
+          promise = render(make() as never, { timeoutMs: 20000 });
+        }).not.toThrow();
+        const err = await rejectionOf(promise!);
+        expect(err.code).toBe("E_INPUT");
+        expect(readdirSync(folder).filter((n) => n.startsWith(JOB_PREFIX))).toEqual([]);
+      });
     });
   }
 
@@ -165,17 +169,17 @@ describe("the last net of the render", () => {
   });
 
   test("a worker that cannot start rejects with E_INTERNAL and leaves no job folder", async () => {
-    const jobs = (): number => readdirSync(tmpdir()).filter((n) => n.startsWith(JOB_PREFIX)).length;
-    const before = jobs();
-    const job = { moduleUrl: "file:///none.js", backend: "none", request: { type: "dot", format: "svg", source: "", options: {}, settings: {} } };
-    let promise: Promise<unknown> | undefined;
-    expect(() => {
-      promise = runInWorker(job as never, { timeoutMs: 1000, maxMemoryMb: 64, createWorker: () => { throw new Error("no worker"); } });
-    }).not.toThrow();
-    const err = await rejectionOf(promise!);
-    expect(err.code).toBe("E_INTERNAL");
-    expect(err.message).toContain("no worker");
-    expect(jobs()).toBeLessThanOrEqual(before);
+    await withPrivateTmp(async (folder) => {
+      const job = { moduleUrl: "file:///none.js", backend: "none", request: { type: "dot", format: "svg", source: "", options: {}, settings: {} } };
+      let promise: Promise<unknown> | undefined;
+      expect(() => {
+        promise = runInWorker(job as never, { timeoutMs: 1000, maxMemoryMb: 64, createWorker: () => { throw new Error("no worker"); } });
+      }).not.toThrow();
+      const err = await rejectionOf(promise!);
+      expect(err.code).toBe("E_INTERNAL");
+      expect(err.message).toContain("no worker");
+      expect(readdirSync(folder).filter((n) => n.startsWith(JOB_PREFIX))).toEqual([]);
+    });
   });
 });
 

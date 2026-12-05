@@ -333,10 +333,17 @@
         ]
       },
       "src/pairs.ts": {
-        "description": "pairs module",
+        "description": "One route of a pair: the part of its inputs that one stage draws. The inputs of a route are the Mermaid header words",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./mermaid/diagrams.ts",
+            "imports": [
+              "BROWSER_HEADERS",
+              "NATIVE_HEADERS"
+            ]
+          },
           {
             "file": "./types.ts",
             "imports": [
@@ -352,6 +359,7 @@
           "findPair"
         ],
         "interfaces": [
+          "RouteSpec",
           "PairSpec"
         ],
         "functions": [
@@ -432,6 +440,8 @@
           "scanWork",
           "ScanLimitError",
           "count",
+          "countSteps",
+          "countSection",
           "countRead",
           "countCopy",
           "indexFrom"
@@ -441,6 +451,8 @@
         ],
         "functions": [
           "count",
+          "countSteps",
+          "countSection",
           "countRead",
           "countCopy",
           "indexFrom"
@@ -503,6 +515,7 @@
           "TypedRenderRequest",
           "RenderAsset",
           "RenderResult",
+          "CapabilityRoute",
           "Capability"
         ],
         "constants": [
@@ -1004,6 +1017,7 @@
               "mkdtempSync",
               "readdirSync",
               "readFileSync",
+              "readlinkSync",
               "rmSync",
               "writeFileSync"
             ]
@@ -1017,6 +1031,8 @@
           {
             "module": "path",
             "imports": [
+              "dirname",
+              "isAbsolute",
               "join"
             ]
           }
@@ -1046,6 +1062,7 @@
           "recordBrowser",
           "forgetBrowser",
           "readBrowserRecords",
+          "singletonFolder",
           "removeProfile"
         ],
         "interfaces": [
@@ -1060,6 +1077,7 @@
           "recordBrowser",
           "forgetBrowser",
           "readBrowserRecords",
+          "singletonFolder",
           "removeProfile"
         ],
         "constants": [
@@ -1111,7 +1129,7 @@
         ]
       },
       "src/browser/reap.ts": {
-        "description": "Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.",
+        "description": "Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -1266,7 +1284,8 @@
           {
             "file": "./reap.ts",
             "imports": [
-              "reapJob"
+              "reapJob",
+              "ReapDeps"
             ]
           },
           {
@@ -1883,7 +1902,7 @@
     },
     "entry": {
       "src/index.ts": {
-        "description": "Package entry point for src (re-exports 20 symbols)",
+        "description": "Package entry point for src (re-exports 21 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1960,7 +1979,8 @@
               "TypedRenderRequest",
               "RenderResult",
               "RenderAsset",
-              "Capability"
+              "Capability",
+              "CapabilityRoute"
             ],
             "reExport": true
           }
@@ -1987,6 +2007,7 @@
           "RenderResult",
           "RenderAsset",
           "Capability",
+          "CapabilityRoute",
           "render",
           "capabilities"
         ],
@@ -2010,7 +2031,8 @@
           "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
-          "Capability"
+          "Capability",
+          "CapabilityRoute"
         ],
         "functions": [
           "render",
@@ -2807,10 +2829,19 @@
               "FORBIDDEN_CHAR_WARNING",
               "xmlSafe"
             ]
+          },
+          {
+            "file": "./diagrams.ts",
+            "imports": [
+              "BROWSER_HEADERS",
+              "NATIVE_HEADERS",
+              "DiagramKind"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "DiagramKind",
           "readLenient",
           "outside",
           "prepare",
@@ -2826,6 +2857,21 @@
           "outside",
           "prepare",
           "routesToBrowser"
+        ]
+      },
+      "src/mermaid/diagrams.ts": {
+        "description": "The header words that the native layouts draw, with the kind of each. This table and `BROWSER_HEADERS` are the one",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "NATIVE_HEADERS",
+          "BROWSER_HEADERS"
+        ],
+        "constants": [
+          "NATIVE_HEADERS",
+          "BROWSER_HEADERS"
         ]
       },
       "src/mermaid/index.ts": {
@@ -3691,6 +3737,28 @@
               "PART_WORLD",
               "partAxes"
             ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "countSection",
+              "countSteps"
+            ]
+          },
+          {
+            "file": "./section-index.ts",
+            "imports": [
+              "BoxIndex",
+              "PartEdges",
+              "boxOfPolygons"
+            ]
+          },
+          {
+            "file": "./section-index.ts",
+            "imports": [
+              "Box"
+            ],
+            "typeOnly": true
           }
         ],
         "workspaceDependencies": [],
@@ -4469,6 +4537,35 @@
         ],
         "functions": [
           "readCad"
+        ]
+      },
+      "src/mesh/section-index.ts": {
+        "description": "A grid over a list of boxes. A query gives the index of each box that meets the query box, in ascending order. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "countSteps"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "boxOfPolygons",
+          "BoxIndex",
+          "PartEdges"
+        ],
+        "classes": [
+          "BoxIndex",
+          "PartEdges"
+        ],
+        "interfaces": [
+          "Box"
+        ],
+        "functions": [
+          "boxOfPolygons"
         ]
       },
       "src/mesh/stl.ts": {
@@ -6754,6 +6851,8 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS",
           "JOB_PREFIX",
           "reapJob",
           "ReapDeps",
@@ -6774,6 +6873,10 @@
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
+        ],
+        "constants": [
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS"
         ]
       },
       "src/worker/thrown.ts": {
@@ -7120,6 +7223,7 @@
         "src/mermaid/browser.ts",
         "src/mermaid/class.ts",
         "src/mermaid/common.ts",
+        "src/mermaid/diagrams.ts",
         "src/mermaid/index.ts",
         "src/mermaid/line-reader.ts",
         "src/mermaid/render.ts",
@@ -7155,6 +7259,7 @@
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
         "src/mesh/read.ts",
+        "src/mesh/section-index.ts",
         "src/mesh/stl.ts",
         "src/mesh/threemf.ts",
         "src/mesh/viewer-script.ts",

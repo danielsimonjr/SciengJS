@@ -50,8 +50,8 @@ The codebase is organized into the following modules:
 - **html**: 7 files
 - **entry**: 1 file
 - **math**: 7 files
-- **mermaid**: 12 files
-- **mesh**: 29 files
+- **mermaid**: 13 files
+- **mesh**: 30 files
 - **plot**: 9 files
 - **raster**: 2 files
 - **svg**: 1 file
@@ -175,15 +175,16 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/pairs.ts` - pairs module
+### `src/pairs.ts` - One route of a pair: the part of its inputs that one stage draws. The inputs of a route are the Mermaid header words
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./mermaid/diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS` | Import |
 | `./types.ts` | `InputType, OutputFormat` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `PairSpec`
+- Interfaces: `RouteSpec`, `PairSpec`
 - Functions: `findPair`
 - Constants: `PAIRS`
 
@@ -208,7 +209,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./tex/bundles.ts` | `serveBundles, texCoreFiles, BundleService, BundleSettings` | Import |
+| `./tex/bundles.ts` | `texCoreFiles, BundleSettings` | Import |
 
 **Exports:**
 - Interfaces: `BackendEntry`
@@ -222,7 +223,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `ScanLimitError`
-- Functions: `count`, `countRead`, `countCopy`, `indexFrom`
+- Functions: `count`, `countSteps`, `countSection`, `countRead`, `countCopy`, `indexFrom`
 - Constants: `scanWork`
 
 ---
@@ -248,7 +249,7 @@ The codebase is organized into the following modules:
 | `./options.ts` | `OptionsFor` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `RenderRequest`, `TypedRenderRequest`, `RenderAsset`, `RenderResult`, `Capability`
+- Interfaces: `RenderRequest`, `TypedRenderRequest`, `RenderAsset`, `RenderResult`, `CapabilityRoute`, `Capability`
 - Types: `InputType`, `OutputFormat`, `RenderOptions`
 - Constants: `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`
 
@@ -449,9 +450,9 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `fs` | `mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync` |
+| `fs` | `mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, writeFileSync` |
 | `os` | `tmpdir` |
-| `path` | `join` |
+| `path` | `dirname, isAbsolute, join` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -461,7 +462,13 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `BrowserRecord`, `UnreadableRecord`
-- Functions: `setProfileRoot`, `hasProfileRoot`, `makeOwnJobFolder`, `makeProfile`, `recordBrowser`, `forgetBrowser`, `readBrowserRecords`, `removeProfile`
+- Functions:
+
+  ```text
+  setProfileRoot, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, forgetBrowser,
+  readBrowserRecords, singletonFolder, removeProfile
+  ```
+
 - Constants: `JOB_PREFIX`, `PROFILE_PREFIX`
 
 ---
@@ -482,7 +489,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/reap.ts` - Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.
+### `src/browser/reap.ts` - Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -525,7 +532,7 @@ The codebase is organized into the following modules:
 | `./launcher.ts` | `launchBrowser, BrowserProcess` | Import |
 | `./processes.ts` | `groupHasLiveProcess, waitForGroupsGone` | Import |
 | `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
-| `./reap.ts` | `reapJob` | Import |
+| `./reap.ts` | `reapJob, ReapDeps` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
@@ -771,7 +778,7 @@ The codebase is organized into the following modules:
 
 ## Entry Dependencies
 
-### `src/index.ts` - Package entry point for src (re-exports 20 symbols)
+### `src/index.ts` - Package entry point for src (re-exports 21 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -783,7 +790,7 @@ The codebase is organized into the following modules:
 | `./errors.ts` | `RenderError, RENDER_ERROR_CODES, RenderErrorCode` | Re-export |
 | `./options.ts` | `OptionsFor, OptionsOf, PairKey` | Re-export (type-only) |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
-| `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, Capability` | Re-export |
+| `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, Capability, CapabilityRoute` | Re-export |
 
 **Exports:**
 - Functions: `render`, `capabilities`
@@ -793,7 +800,7 @@ The codebase is organized into the following modules:
   RenderError, RENDER_ERROR_CODES, RenderErrorCode, OptionsFor, OptionsOf, PairKey, loadConfig,
   SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType,
   OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset,
-  Capability
+  Capability, CapabilityRoute
   ```
 
 
@@ -1061,11 +1068,19 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
+| `./diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS, DiagramKind` | Import |
 
 **Exports:**
 - Interfaces: `ContentLine`, `Context`, `Source`
-- Types: `DiagramKind`
 - Functions: `readLenient`, `outside`, `prepare`, `routesToBrowser`
+
+---
+
+### `src/mermaid/diagrams.ts` - The header words that the native layouts draw, with the kind of each. This table and `BROWSER_HEADERS` are the one
+
+**Exports:**
+- Types: `DiagramKind`
+- Constants: `NATIVE_HEADERS`, `BROWSER_HEADERS`
 
 ---
 
@@ -1325,6 +1340,9 @@ The codebase is organized into the following modules:
 | `./wall-clearance.ts` | `curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals` | Import |
 | `./wall-clearance.ts` | `WallProjection` | Import (type-only) |
 | `./part-frame.ts` | `PART_WORLD, partAxes` | Import |
+| `../scan-work.ts` | `countSection, countSteps` | Import |
+| `./section-index.ts` | `BoxIndex, PartEdges, boxOfPolygons` | Import |
+| `./section-index.ts` | `Box` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1574,6 +1592,20 @@ The codebase is organized into the following modules:
 - Interfaces: `CadFace`, `CadMesh`
 - Types: `CadFormat`, `LinearUnit`
 - Functions: `readCad`
+
+---
+
+### `src/mesh/section-index.ts` - A grid over a list of boxes. A query gives the index of each box that meets the query box, in ascending order. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../scan-work.ts` | `countSteps` | Import |
+
+**Exports:**
+- Classes: `BoxIndex`, `PartEdges`
+- Interfaces: `Box`
+- Functions: `boxOfPolygons`
 
 ---
 
@@ -2052,20 +2084,13 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
-| `../errors.ts` | `isRenderError, RENDER_ERROR_CODES, RenderError, RenderErrorCode` | Import |
+| `../errors.ts` | `RenderError` | Import |
 | `../timer.ts` | `timeoutSignal` | Import |
 | `./detect.ts` | `BundleName` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `BundleEntry`, `BundleSettings`, `BundleService`
-- Types: `BundlePort`, `BundleLoader`, `BundleFiles`
-- Functions:
-
-  ```text
-  cachePath, bundleUrl, findBundle, loadBundleBytes, unpackBundle, texBundleFiles, texCoreFiles,
-  serveBundles, requestBundles, loadBundles
-  ```
-
+- Interfaces: `BundleEntry`, `BundleSettings`
+- Functions: `cachePath`, `bundleUrl`, `findBundle`, `loadBundleBytes`, `unpackBundle`, `texCoreFiles`, `loadBundles`
 - Constants: `BUNDLES`, `CACHE_SUBFOLDER`
 
 ---
@@ -2217,7 +2242,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
-| `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, requestBundles, unpackBundle, BundlePort, BundleSettings` | Import |
+| `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleSettings` | Import |
 | `./detect.ts` | `detectBundles, sanitize, BundleName` | Import |
 | `./preamble.ts` | `splitPreamble` | Import |
 | `./render.ts` | `renderTex, RenderTexResult, TexEngine` | Import |
@@ -2225,7 +2250,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `LoadedCore`, `TikzSvg`
-- Functions: `loadCore`, `wrapSource`, `loadExtra`, `renderTikzSvg`
+- Functions: `loadCore`, `wrapSource`, `renderTikzSvg`
 
 ---
 
@@ -2335,6 +2360,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
 - Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
+- Constants: `DEFAULT_REAP_WAIT_MS`, `DEFAULT_TERMINATE_WAIT_MS`
 - Re-exports: `JOB_PREFIX`, `reapJob`, `ReapDeps`
 
 ---
@@ -2449,19 +2475,19 @@ The codebase is organized into the following modules:
 | `src/worker/protocol` | 3 files | 35 files |
 | `src/browser/render` | 12 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
+| `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/mesh/cad-build` | 7 files | 7 files |
 | `src/browser/input` | 1 file | 12 files |
 | `src/config` | 5 files | 7 files |
 | `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/mermaid/common` | 3 files | 8 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
-| `src/mermaid/common` | 2 files | 8 files |
 | `src/options` | 4 files | 6 files |
 | `src/core` | 8 files | 1 file |
 | `src/graph/dot` | 3 files | 6 files |
@@ -2469,6 +2495,7 @@ The codebase is organized into the following modules:
 | `src/tex/render` | 7 files | 2 files |
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/plot/plotter` | 4 files | 4 files |
+| `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/worker/run` | 7 files | 1 file |
 | `src/browser/profile` | 2 files | 5 files |
@@ -2484,7 +2511,6 @@ The codebase is organized into the following modules:
 | `src/browser/reap` | 4 files | 2 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/index` | 6 files | 0 files |
-| `src/math/source` | 3 files | 3 files |
 
 ---
 
@@ -2579,11 +2605,11 @@ graph TD
         N47[browser]
         N48[class]
         N49[common]
-        N50[index]
-        N51[line-reader]
-        N52[render]
-        N53[sequence-layout]
-        N54[...2 more]
+        N50[diagrams]
+        N51[index]
+        N52[line-reader]
+        N53[render]
+        N54[...3 more]
     end
 
     subgraph Mesh
@@ -2597,7 +2623,7 @@ graph TD
         N62[backend-stl]
         N63[cad-build]
         N64[cad-builder]
-        N65[...19 more]
+        N65[...20 more]
     end
 
     subgraph Plot
@@ -2757,17 +2783,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 438 |
+| Total Source Files | 457 |
 | Subsystems | 18 |
-| Total Lines of Code | 57122 |
-| Total Exports | 1035 |
-| Total Re-exports | 203 |
-| Total Classes | 9 |
-| Total Interfaces | 190 |
-| Total Functions | 458 |
+| Total Lines of Code | 58789 |
+| Total Exports | 1051 |
+| Total Re-exports | 204 |
+| Total Classes | 11 |
+| Total Interfaces | 194 |
+| Total Functions | 463 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
-| Type-only Imports | 135 |
+| Type-only Imports | 141 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
