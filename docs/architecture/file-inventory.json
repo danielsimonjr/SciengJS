@@ -124,7 +124,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 149
+      "loc": 151
     },
     {
       "file": "src/browser/page.ts",
@@ -173,7 +173,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 830
+      "loc": 835
     },
     {
       "file": "src/config.ts",
@@ -229,7 +229,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 286
+      "loc": 290
     },
     {
       "file": "src/graph/index.ts",
@@ -411,7 +411,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 113
+      "loc": 118
     },
     {
       "file": "src/mermaid/render.ts",
@@ -810,7 +810,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 649
+      "loc": 660
     },
     {
       "file": "src/sysml/render.ts",

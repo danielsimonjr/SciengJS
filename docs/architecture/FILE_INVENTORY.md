@@ -58,14 +58,14 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 42 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
 | `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 127 |
-| `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 149 |
+| `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 151 |
 | `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 83 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
 | `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 250 |
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 131 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 830 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 835 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 321 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 220 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
@@ -73,7 +73,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/graph/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 81 |
 | `src/graph/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 14 |
 | `src/graph/dot.ts` | @danielsimonjr/sciengjs | src | build-entry | 66 |
-| `src/graph/image.ts` | @danielsimonjr/sciengjs | src | build-entry | 286 |
+| `src/graph/image.ts` | @danielsimonjr/sciengjs | src | build-entry | 290 |
 | `src/graph/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 3 |
 | `src/graph/text.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/html/address.ts` | @danielsimonjr/sciengjs | src | build-entry | 107 |
@@ -99,7 +99,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mermaid/common.ts` | @danielsimonjr/sciengjs | src | build-entry | 155 |
 | `src/mermaid/diagrams.ts` | @danielsimonjr/sciengjs | src | build-entry | 21 |
 | `src/mermaid/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 29 |
-| `src/mermaid/line-reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 113 |
+| `src/mermaid/line-reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 118 |
 | `src/mermaid/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 31 |
 | `src/mermaid/sequence-layout.ts` | @danielsimonjr/sciengjs | src | build-entry | 314 |
 | `src/mermaid/sequence.ts` | @danielsimonjr/sciengjs | src | build-entry | 331 |
@@ -156,7 +156,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/sysml/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/sysml/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
-| `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 649 |
+| `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 660 |
 | `src/sysml/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/sysml/tokens.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/sysml/views.ts` | @danielsimonjr/sciengjs | src | build-entry | 197 |
