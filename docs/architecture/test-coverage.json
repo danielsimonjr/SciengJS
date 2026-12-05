@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 189,
+    "totalTestFiles": 190,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -1120,6 +1120,7 @@
       "src/config.ts"
     ],
     "test/scripts/repo-tools-pin.test.mjs": [],
+    "test/scripts/sync-pins.test.mjs": [],
     "test/scripts/temp-leaks.test.mjs": [],
     "test/scripts/workflow-policy.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
