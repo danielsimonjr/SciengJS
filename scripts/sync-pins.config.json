@@ -1,0 +1,24 @@
+{
+  "lockfile": "bun.lock",
+  "assetRoot": "node_modules",
+  "notices": [
+    {
+      "file": "THIRD_PARTY_NOTICES.md",
+      "packages": ["occt-import-js", "manifold-3d", "@resvg/resvg-wasm", "parse5", "entities", "three", "mermaid", "plotly.js-dist-min"]
+    }
+  ],
+  "texts": [
+    { "file": "README.md", "package": "plotly.js-dist-min", "pattern": "Plotly (\\d+\\.\\d+\\.\\d+), the pinned build" }
+  ],
+  "constants": [
+    { "file": "src/browser/pinned.ts", "name": "MERMAID_VERSION", "package": "mermaid", "kind": "version" },
+    { "file": "src/browser/pinned.ts", "name": "MERMAID_SHA256", "package": "mermaid", "kind": "sha256", "asset": "dist/mermaid.min.js" },
+    { "file": "src/browser/pinned.ts", "name": "PLOTLY_VERSION", "package": "plotly.js-dist-min", "kind": "version" },
+    { "file": "src/browser/pinned.ts", "name": "PLOTLY_SHA256", "package": "plotly.js-dist-min", "kind": "sha256", "asset": "plotly.min.js" },
+    { "file": "src/browser/pinned.ts", "name": "PLOTLY_SRI", "package": "plotly.js-dist-min", "kind": "sri", "asset": "plotly.min.js" },
+    { "file": "src/browser/pinned.ts", "name": "THREE_VERSION", "package": "three", "kind": "version" }
+  ],
+  "lines": [
+    { "file": "src/browser/pinned.ts", "package": "three", "match": "\\bpath: \"([^\"]+)\"" }
+  ]
+}

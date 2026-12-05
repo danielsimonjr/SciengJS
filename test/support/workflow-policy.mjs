@@ -163,8 +163,9 @@ export function dependabotUpdates(text) {
       updates.at(-1).groups[m[1]] = group;
     } else if (inGroups && group !== null && (m = /^\s*patterns:\s*(.+)$/.exec(line)) !== null) group.patterns = list(m[1]);
     else if (inGroups && group !== null && (m = /^\s*update-types:\s*(.+)$/.exec(line)) !== null) group.updateTypes = list(m[1]);
-    else if (inIgnore && (m = /^\s*- dependency-name:\s*(.+)$/.exec(line)) !== null) updates.at(-1).ignore.push({ name: value(m[1]), updateTypes: [] });
+    else if (inIgnore && (m = /^\s*- dependency-name:\s*(.+)$/.exec(line)) !== null) updates.at(-1).ignore.push({ name: value(m[1]), updateTypes: [], versions: [] });
     else if (inIgnore && updates.at(-1).ignore.length > 0 && (m = /^\s*update-types:\s*(.+)$/.exec(line)) !== null) updates.at(-1).ignore.at(-1).updateTypes = list(m[1]);
+    else if (inIgnore && updates.at(-1).ignore.length > 0 && (m = /^\s*versions:\s*(.+)$/.exec(line)) !== null) updates.at(-1).ignore.at(-1).versions = list(m[1]);
   }
   return updates;
 }

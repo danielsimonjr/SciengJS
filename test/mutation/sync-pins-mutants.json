@@ -1,0 +1,22 @@
+{
+  "mutants": [
+    { "id": "sp-1", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (rest === null || (rest[1] !== \"}\" && rest[1] !== \"]\")) out += ch;", "replacement": "out += ch;", "equivalent": null },
+    { "id": "sp-2", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (ch === \"\\\\\") {", "replacement": "if (false) {", "equivalent": null },
+    { "id": "sp-3", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (!/^(@[^/]+\\/)?[^/]+$/.test(key)) continue;", "replacement": "if (false) continue;", "equivalent": null },
+    { "id": "sp-4", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "spec.slice(0, at) !== key", "replacement": "false", "equivalent": null },
+    { "id": "sp-5", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "spec.lastIndexOf(\"@\")", "replacement": "spec.indexOf(\"@\")", "equivalent": null },
+    { "id": "sp-6", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (value !== m[1]) changes.push(", "replacement": "if (true) changes.push(", "equivalent": null },
+    { "id": "sp-7", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (count === 0) throw", "replacement": "if (false) throw", "equivalent": null },
+    { "id": "sp-8", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (installed.version !== version(name)) {", "replacement": "if (false) {", "equivalent": null },
+    { "id": "sp-9", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "digest(\"base64\")", "replacement": "digest(\"hex\")", "equivalent": null },
+    { "id": "sp-10", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "[\"sri\", sriOf(bytes)]", "replacement": "[\"sri\", sha256Hex(bytes)]", "equivalent": null },
+    { "id": "sp-11", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (found === 0) throw", "replacement": "if (false) throw", "equivalent": null },
+    { "id": "sp-12", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "join(HERE, \"..\")", "replacement": "join(HERE, \"..\", \"..\")", "equivalent": null },
+    { "id": "sp-13", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "env.SYNC_PINS_CONFIG ?? ", "replacement": "", "equivalent": null },
+    { "id": "sp-14", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (check) {", "replacement": "if (false) {", "equivalent": null },
+    { "id": "sp-15", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "console.error(`sync-pins: ${error.message}`);\n    return 2;", "replacement": "console.error(`sync-pins: ${error.message}`);\n    return 1;", "equivalent": null },
+    { "id": "sp-16", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "kind === \"version\" ? s.version(name) : kind === \"sha256\" ? sha256Hex(s.asset(name, asset)) : sriOf(s.asset(name, asset))", "replacement": "kind === \"version\" ? s.version(name) : kind === \"sha256\" ? sriOf(s.asset(name, asset)) : sha256Hex(s.asset(name, asset))", "equivalent": null },
+    { "id": "sp-17", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "const regex = new RegExp(`\\`${escapeRegExp(name)}\\` (${SEMVER})`, \"gd\");", "replacement": "const regex = new RegExp(`${escapeRegExp(name)} (${SEMVER})`, \"gd\");", "equivalent": null },
+    { "id": "sp-18", "file": "scripts/sync-pins.mjs", "test": "test/scripts/sync-pins.test.mjs", "original": "if (!(error instanceof PinError)) throw error;", "replacement": "if (false) throw error;", "equivalent": "The guard rethrows an error of the tool itself. Each error of an input (config, lockfile, installed file, pattern, write) is a problem of the tool, so no input reaches the guard." }
+  ]
+}

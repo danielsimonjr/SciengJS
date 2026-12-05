@@ -60,7 +60,7 @@ Each increment runs the steps below in order. The skills named in brackets hold 
 The release machine runs the steps below, in order. Replace `X.Y.Z` with the new version. Stop at the first step that fails. CI holds no publish job.
 
 1. Run `bun install --frozen-lockfile`. Run `bun run clean`.
-2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke`, `bun run test:node` and `bun run check:audit`.
+2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke`, `bun run test:node` and `bun run check:audit`. Run `bun run pins:sync --check`. The command fails when a pinned version differs from the lockfile.
 3. Run `bun run docs:check` and `bun run docs:comments`. They run `repo-tools check` and `repo-tools docs check` from the lockfile.
 4. Set `version` in `package.json`. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`. Put an empty `## [Unreleased]` above it.
 5. Run `bun run build`. Run `bun run docs:map` to write the reports again. Commit the changes in a release pull request.
