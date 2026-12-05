@@ -11,6 +11,6 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     }
   }
   const scale = readScale(request.options);
-  const svg = await mathToSvg(String(request.source), { display: true });
+  const svg = await mathToSvg(String(request.source), { display: true, maxChemChars: request.settings.maxChemChars });
   return svgDocumentToPng(svg, request, scale);
 }

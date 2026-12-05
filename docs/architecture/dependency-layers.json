@@ -2145,6 +2145,7 @@
           "rejectFontFallback",
           "exToPx",
           "standaloneSvg",
+          "chemArgumentChars",
           "checkTexNesting",
           "mathToSvg"
         ],
@@ -2156,6 +2157,7 @@
           "rejectFontFallback",
           "exToPx",
           "standaloneSvg",
+          "chemArgumentChars",
           "checkTexNesting",
           "mathToSvg"
         ],
@@ -2413,7 +2415,7 @@
         ]
       },
       "src/mermaid/class.ts": {
-        "description": "class module",
+        "description": "Reads `A [ \"n\" ] arrow [ \"m\" ] B [ : label ]`, with one or more spaces around the arrow. Each run of spaces has one",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2436,6 +2438,13 @@
               "outside",
               "ContentLine",
               "Source"
+            ]
+          },
+          {
+            "file": "./line-reader.ts",
+            "imports": [
+              "LineReader",
+              "readLabel"
             ]
           }
         ],
@@ -2623,6 +2632,32 @@
           "MermaidSvg"
         ]
       },
+      "src/mermaid/line-reader.ts": {
+        "description": "A forward-only reader of one content line. Each method reads characters from the position `at` and never moves",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LineReader",
+          "readKeywordLine",
+          "readLabel"
+        ],
+        "classes": [
+          "LineReader"
+        ],
+        "functions": [
+          "readKeywordLine",
+          "readLabel"
+        ]
+      },
       "src/mermaid/render.ts": {
         "description": "Renders one Mermaid source to SVG. A class or state diagram goes through DOT and the graph stage.",
         "externalDependencies": [],
@@ -2716,7 +2751,7 @@
         ]
       },
       "src/mermaid/sequence.ts": {
-        "description": "sequence module",
+        "description": "Reads `ID [blanks] arrow [blanks] [+|-] [blanks] ID [blanks] : text`. Each run of blanks has one reader, so no",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2738,6 +2773,14 @@
             "imports": [
               "outside",
               "Source"
+            ]
+          },
+          {
+            "file": "./line-reader.ts",
+            "imports": [
+              "LineReader",
+              "readKeywordLine",
+              "readLabel"
             ]
           }
         ],
@@ -2782,6 +2825,13 @@
               "outside",
               "ContentLine",
               "Source"
+            ]
+          },
+          {
+            "file": "./line-reader.ts",
+            "imports": [
+              "LineReader",
+              "readLabel"
             ]
           }
         ],
@@ -6614,6 +6664,7 @@
         "src/mermaid/class.ts",
         "src/mermaid/common.ts",
         "src/mermaid/index.ts",
+        "src/mermaid/line-reader.ts",
         "src/mermaid/render.ts",
         "src/mermaid/sequence-layout.ts",
         "src/mermaid/sequence.ts",

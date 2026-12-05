@@ -1,6 +1,7 @@
 import { inputError } from "../errors.ts";
 import { escapeDot } from "../graph/text.ts";
 import { outside, type ContentLine, type Source } from "./common.ts";
+import { LineReader, readLabel } from "./line-reader.ts";
 
 /** One declared state of a stateDiagram-v2. */
 export interface StateDef {
@@ -25,12 +26,10 @@ export interface StateModel {
 }
 
 const IDENT = "[A-Za-z_][A-Za-z0-9_]*";
-const MARKER = `(\\[\\*\\]|${IDENT})`;
 const RESERVED_WORDS = new Set<string>(["state", "note", "direction", "classDef", "class", "style"]);
 
 const DIRECTION_LINE = /^direction[ \t]+(TB|BT|LR|RL)$/;
 const COMPOSITE_OPENER = new RegExp(`^state[ \\t]+(?:${IDENT})[ \\t]?\\{$`);
-const TRANSITION_LINE = new RegExp(`^${MARKER}[ \\t]+-->[ \\t]+${MARKER}(?:[ \\t]+:[ \\t]+(.+))?$`);
 const QUOTED_STATE_LINE = new RegExp(`^state[ \\t]+"([^"]+)"[ \\t]+as[ \\t]+(${IDENT})$`);
 const NAMED_STATE_LINE = new RegExp(`^state[ \\t]+(${IDENT})$`);
 const BARE_STATE_LINE = new RegExp(`^${IDENT}$`);
@@ -41,16 +40,22 @@ interface ParsedTransition {
   label: string | undefined;
 }
 
+/** Reads a state marker: `[*]` or an identifier. */
+function readMarker(r: LineReader): string | undefined {
+  return r.literal("[*]") ? "[*]" : r.id(false);
+}
+
+/** Reads `A --> B [ : label ]`, with blanks around the arrow and the colon. Each run of blanks has one reader. */
 function readTransition(text: string): ParsedTransition | null {
-  const match = TRANSITION_LINE.exec(text);
-  if (match === null) {
-    return null;
-  }
-  const raw = match[3];
-  if (raw !== undefined && raw.trim().length === 0) {
-    return null;
-  }
-  return { from: match[1], to: match[2], label: raw === undefined ? undefined : raw.trim() };
+  const r = new LineReader(text);
+  const from = readMarker(r);
+  if (from === undefined || r.blanks() === 0 || !r.literal("-->") || r.blanks() === 0) return null;
+  const to = readMarker(r);
+  if (to === undefined) return null;
+  if (r.atEnd()) return { from, to, label: undefined };
+  const raw = readLabel(r, 1);
+  if (raw === undefined || raw.trim().length === 0) return null;
+  return { from, to, label: raw.trim() };
 }
 
 function declareState(states: Map<string, StateDef>, id: string, line: ContentLine, label?: string): void {

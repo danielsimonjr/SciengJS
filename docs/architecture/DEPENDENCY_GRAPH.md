@@ -50,7 +50,7 @@ The codebase is organized into the following modules:
 - **html**: 7 files
 - **entry**: 1 file
 - **math**: 6 files
-- **mermaid**: 11 files
+- **mermaid**: 12 files
 - **mesh**: 29 files
 - **plot**: 9 files
 - **raster**: 2 files
@@ -848,7 +848,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `MathOptions`
-- Functions: `stripRequires`, `rejectFontFallback`, `exToPx`, `standaloneSvg`, `checkTexNesting`, `mathToSvg`
+- Functions: `stripRequires`, `rejectFontFallback`, `exToPx`, `standaloneSvg`, `chemArgumentChars`, `checkTexNesting`, `mathToSvg`
 - Constants: `MATH_PACKAGES`
 
 ---
@@ -933,7 +933,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mermaid/class.ts` - class module
+### `src/mermaid/class.ts` - Reads `A [ "n" ] arrow [ "m" ] B [ : label ]`, with one or more spaces around the arrow. Each run of spaces has one
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -941,6 +941,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `inputError` | Import |
 | `../graph/text.ts` | `escapeDot, escapeRecord` | Import |
 | `./common.ts` | `outside, ContentLine, Source` | Import |
+| `./line-reader.ts` | `LineReader, readLabel` | Import |
 
 **Exports:**
 - Interfaces: `ClassArrow`, `ClassDef`, `ClassRelation`, `ClassModel`
@@ -989,6 +990,19 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mermaid/line-reader.ts` - A forward-only reader of one content line. Each method reads characters from the position `at` and never moves
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../scan-work.ts` | `count` | Import |
+
+**Exports:**
+- Classes: `LineReader`
+- Functions: `readKeywordLine`, `readLabel`
+
+---
+
 ### `src/mermaid/render.ts` - Renders one Mermaid source to SVG. A class or state diagram goes through DOT and the graph stage.
 
 **Internal Dependencies:**
@@ -1021,7 +1035,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mermaid/sequence.ts` - sequence module
+### `src/mermaid/sequence.ts` - Reads `ID [blanks] arrow [blanks] [+|-] [blanks] ID [blanks] : text`. Each run of blanks has one reader, so no
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1029,6 +1043,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `inputError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./common.ts` | `outside, Source` | Import |
+| `./line-reader.ts` | `LineReader, readKeywordLine, readLabel` | Import |
 
 **Exports:**
 - Interfaces: `Participant`, `MessageEvent`, `NoteEvent`, `ActivateEvent`, `DeactivateEvent`, `Branch`, `BlockEvent`, `SequenceModel`
@@ -1045,6 +1060,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `inputError` | Import |
 | `../graph/text.ts` | `escapeDot` | Import |
 | `./common.ts` | `outside, ContentLine, Source` | Import |
+| `./line-reader.ts` | `LineReader, readLabel` | Import |
 
 **Exports:**
 - Interfaces: `StateDef`, `StateTransition`, `StateModel`
@@ -2317,6 +2333,7 @@ The codebase is organized into the following modules:
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/timer` | 1 file | 7 files |
+| `src/mermaid/sequence` | 4 files | 3 files |
 | `src/mesh/finite` | 1 file | 6 files |
 | `src/mesh/threemf` | 4 files | 3 files |
 | `src/sysml/parse` | 4 files | 3 files |
@@ -2325,13 +2342,12 @@ The codebase is organized into the following modules:
 | `src/browser/profile` | 2 files | 4 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/mermaid/backend-svg` | 6 files | 0 files |
+| `src/mermaid/class` | 4 files | 2 files |
 | `src/mermaid/index` | 6 files | 0 files |
-| `src/mermaid/sequence` | 3 files | 3 files |
+| `src/mermaid/state` | 4 files | 2 files |
 | `src/mesh/backend-dfm` | 6 files | 0 files |
 | `src/mesh/backend-pdf` | 6 files | 0 files |
 | `src/mesh/backend-png` | 6 files | 0 files |
-| `src/mesh/cad-document` | 1 file | 5 files |
-| `src/mesh/drawing` | 4 files | 2 files |
 
 ---
 
@@ -2415,10 +2431,10 @@ graph TD
         N47[class]
         N48[common]
         N49[index]
-        N50[render]
-        N51[sequence-layout]
-        N52[sequence]
-        N53[...1 more]
+        N50[line-reader]
+        N51[render]
+        N52[sequence-layout]
+        N53[...2 more]
     end
 
     subgraph Mesh
@@ -2590,14 +2606,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 399 |
+| Total Source Files | 403 |
 | Subsystems | 18 |
-| Total Lines of Code | 51720 |
-| Total Exports | 948 |
+| Total Lines of Code | 52261 |
+| Total Exports | 952 |
 | Total Re-exports | 196 |
-| Total Classes | 8 |
+| Total Classes | 9 |
 | Total Interfaces | 178 |
-| Total Functions | 411 |
+| Total Functions | 414 |
 | Total Type Guards | 8 |
 | Total Enums | 0 |
 | Type-only Imports | 126 |

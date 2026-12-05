@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 131,
-    "totalTestFiles": 166,
+    "totalSourceFiles": 132,
+    "totalTestFiles": 169,
     "testedCount": 98,
-    "untestedCount": 33,
-    "coveragePercent": "74.8",
+    "untestedCount": 34,
+    "coveragePercent": "74.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 131,
+      "activeFiles": 132,
       "testedActive": 98,
-      "activeUntested": 33,
+      "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "74.8",
+      "percent": "74.2",
       "breakdown": {
-        "active_untested": 33
+        "active_untested": 34
       }
     }
   },
@@ -28,6 +28,7 @@
     "src/mermaid/backend-png.ts",
     "src/mermaid/backend-svg.ts",
     "src/mermaid/index.ts",
+    "src/mermaid/line-reader.ts",
     "src/mesh/holes.ts",
     "src/mesh/viewer-script.ts",
     "src/plot/backend-html.ts",
@@ -198,6 +199,7 @@
     "src/browser/processes.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/zz-diag-tree.test.ts",
       "test/unit/process-guard.test.ts"
     ],
     "src/browser/profile.ts": [
@@ -246,6 +248,8 @@
       "test/unit/heap-floor-bun.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-chem-limit.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
@@ -301,6 +305,8 @@
       "test/unit/graph-png.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-chem-limit.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
@@ -391,6 +397,8 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-chem-limit.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -412,6 +420,7 @@
     ],
     "src/math/tex.ts": [
       "test/unit/math-backends.test.ts",
+      "test/unit/math-chem-limit.test.ts",
       "test/unit/math-svg.test.ts",
       "test/unit/nesting.test.ts"
     ],
@@ -425,11 +434,13 @@
     ],
     "src/mermaid/class.ts": [
       "test/unit/mermaid-class.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-routing-scan.test.ts",
       "test/unit/mermaid-routing.test.ts",
       "test/unit/mermaid-sequence.test.ts",
@@ -438,6 +449,7 @@
       "test/unit/nesting.test.ts"
     ],
     "src/mermaid/index.ts": [],
+    "src/mermaid/line-reader.ts": [],
     "src/mermaid/render.ts": [
       "test/unit/mermaid-corpus.test.ts",
       "test/unit/mermaid-xml.test.ts"
@@ -447,11 +459,13 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/sequence.ts": [
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-sequence.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/nesting.test.ts"
     ],
     "src/mermaid/state.ts": [
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-state.test.ts",
       "test/unit/mermaid-xml.test.ts"
     ],
@@ -666,6 +680,7 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/scan-work.ts": [
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
@@ -753,6 +768,8 @@
     ],
     "src/tex/wasm.ts": [],
     "src/timer.ts": [
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/zz-diag-tree.test.ts",
       "test/unit/options-contract.test.ts"
     ],
     "src/types.ts": [
@@ -776,6 +793,8 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-chem-limit.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dxf.test.ts",
@@ -813,6 +832,7 @@
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
+      "test/integration/zz-diag-tree.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
@@ -848,6 +868,7 @@
       "src/types.ts",
       "src/browser/profile.ts",
       "src/browser/processes.ts",
+      "src/timer.ts",
       "src/worker/run.ts"
     ],
     "test/integration/browser-navigation.test.ts": [
@@ -956,6 +977,11 @@
       "src/types.ts"
     ],
     "test/integration/viewer-watch.test.ts": [],
+    "test/integration/zz-diag-tree.test.ts": [
+      "src/browser/processes.ts",
+      "src/timer.ts",
+      "src/worker/run.ts"
+    ],
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
@@ -1178,6 +1204,13 @@
       "src/math/tex.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/math-chem-limit.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/math/tex.ts"
+    ],
     "test/unit/math-registry.test.ts": [
       "src/core.ts",
       "src/registry.ts"
@@ -1196,6 +1229,17 @@
     ],
     "test/unit/mermaid-corpus.test.ts": [
       "src/mermaid/render.ts"
+    ],
+    "test/unit/mermaid-linear-scan.test.ts": [
+      "src/mermaid/common.ts",
+      "src/mermaid/sequence.ts",
+      "src/mermaid/class.ts",
+      "src/mermaid/state.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/scan-work.ts"
     ],
     "test/unit/mermaid-network.test.ts": [],
     "test/unit/mermaid-registry.test.ts": [
@@ -1614,6 +1658,10 @@
     },
     {
       "file": "src/mermaid/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/mermaid/line-reader.ts",
       "category": null
     },
     {

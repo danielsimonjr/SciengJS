@@ -1,6 +1,7 @@
 import { inputError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { outside, type Source } from "./common.ts";
+import { LineReader, readKeywordLine, readLabel } from "./line-reader.ts";
 
 /** Describes one participant of a sequence diagram. */
 export interface Participant {
@@ -72,15 +73,16 @@ export interface SequenceModel {
 
 /** One participant id: a letter or an underscore, then letters, digits and underscores, with hyphens between them. */
 const ID_SOURCE = "[A-Za-z_][A-Za-z0-9_]*(?:-[A-Za-z0-9_]+)*";
-const PARTICIPANT_RE = new RegExp(`^(?:participant|actor)[ \\t]+(${ID_SOURCE})(?:[ \\t]+as[ \\t]+(.+))?$`);
 const ACTIVATION_RE = new RegExp(`^(activate|deactivate)[ \\t]+(${ID_SOURCE})$`);
-const NOTE_RE = new RegExp(`^Note[ \\t]+(left of|right of|over)[ \\t]+(${ID_SOURCE})(?:[ \\t]*,[ \\t]*(${ID_SOURCE}))?[ \\t]*:[ \\t]*(.+)$`);
-const BLOCK_RE = /^(loop|alt|par)(?:[ \t]+(.*))?$/;
-const BRANCH_RE = /^(else|and)(?:[ \t]+(.*))?$/;
 const END_RE = /^end$/;
-const UNSUPPORTED_BLOCK_RE = /^(opt|critical|break|rect)(?:[ \t]+(.*))?$/;
-const MESSAGE_RE = new RegExp(`^(${ID_SOURCE})[ \\t]*(-->>|->>|-->|->)[ \\t]*([+-]?)[ \\t]*(${ID_SOURCE})[ \\t]*:[ \\t]*(.*)$`);
-const ANY_BLOCK_OPENER_RE = /^(?:loop|alt|par|opt|critical|break|rect)(?:[ \t]+.*)?$/;
+const SUPPORTED_BLOCKS = ["loop", "alt", "par"] as const;
+const BRANCH_WORDS = ["else", "and"] as const;
+const UNSUPPORTED_BLOCKS = ["opt", "critical", "break", "rect"] as const;
+const ANY_BLOCK = [...SUPPORTED_BLOCKS, ...UNSUPPORTED_BLOCKS];
+const NOTE_PLACES = ["left of", "right of", "over"] as const;
+const PARTICIPANT_WORDS = ["participant", "actor"] as const;
+/** The arrows of a message, a longer arrow before its prefix. */
+const ARROWS = ["-->>", "->>", "-->", "->"] as const;
 
 /** Parses the lines of a sequence diagram into its participants and events. */
 export function parseSequenceDiagram(src: Source): SequenceModel {
@@ -113,15 +115,14 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
     const text = row.text;
 
     if (skipDepth > 0) {
-      if (ANY_BLOCK_OPENER_RE.test(text)) skipDepth += 1;
+      if (readKeywordLine(text, ANY_BLOCK) !== undefined) skipDepth += 1;
       else if (text === "end") skipDepth -= 1;
       continue;
     }
 
-    let m = PARTICIPANT_RE.exec(text);
-    if (m) {
-      const id = m[1]!;
-      const alias: string | undefined = m[2];
+    const p = readParticipant(text);
+    if (p) {
+      const { id, alias } = p;
       const existing = byId.get(id);
       if (existing) {
         if (alias !== undefined) existing.label = alias.trim();
@@ -133,7 +134,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       continue;
     }
 
-    m = ACTIVATION_RE.exec(text);
+    let m = ACTIVATION_RE.exec(text);
     if (m) {
       const id = m[2]!;
       if (m[1] === "activate") {
@@ -149,33 +150,32 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       continue;
     }
 
-    m = NOTE_RE.exec(text);
-    if (m) {
-      const where = m[1]!;
-      const second: string | undefined = m[3];
+    const note = readNote(text);
+    if (note) {
+      const { where, second } = note;
       if (where !== "over" && second !== undefined) {
         outside(src, line, text, "a note on the left or right names one participant");
         continue;
       }
-      const ids: string[] = [m[2]!];
+      const ids: string[] = [note.first];
       if (second !== undefined) ids.push(second);
       for (const id of ids) ensure(id, line);
       container().push({
         kind: "note",
         position: where === "left of" ? "left" : where === "right of" ? "right" : "over",
         ids,
-        text: m[4]!.trim(),
+        text: note.body.trim(),
         line,
       });
       continue;
     }
 
-    m = BLOCK_RE.exec(text);
-    if (m) {
-      const label = (m[2] ?? "").trim();
+    const opener = readKeywordLine(text, SUPPORTED_BLOCKS);
+    if (opener) {
+      const label = opener.rest.trim();
       const block: BlockEvent = {
         kind: "block",
-        type: m[1]! as BlockEvent["type"],
+        type: opener.word,
         line,
         branches: [{ label, line, events: [] }],
       };
@@ -185,16 +185,16 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       continue;
     }
 
-    m = BRANCH_RE.exec(text);
-    if (m) {
-      const word = m[1]!;
+    const branch = readKeywordLine(text, BRANCH_WORDS);
+    if (branch) {
+      const word = branch.word;
       const needed = word === "else" ? "alt" : "par";
       const top = blocks[blocks.length - 1];
       if (!top || top.type !== needed) {
         outside(src, line, text, word + " has no open " + needed + " block");
         continue;
       }
-      top.branches.push({ label: (m[2] ?? "").trim(), line, events: [] });
+      top.branches.push({ label: branch.rest.trim(), line, events: [] });
       continue;
     }
 
@@ -208,19 +208,16 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       continue;
     }
 
-    if (UNSUPPORTED_BLOCK_RE.test(text)) {
+    if (readKeywordLine(text, UNSUPPORTED_BLOCKS) !== undefined) {
       outside(src, line, text, "a block is outside the supported grammar");
       skipDepth = 1;
       continue;
     }
 
-    m = MESSAGE_RE.exec(text);
-    if (m) {
-      const from = m[1]!;
-      const token = m[2]!;
-      const marker: string | undefined = m[3];
-      const to = m[4]!;
-      const body = m[5]!.trim();
+    const message = readMessage(text);
+    if (message) {
+      const { from, token, marker, to } = message;
+      const body = message.body.trim();
       if (body === "") {
         outside(src, line, text, "a message has no text");
         continue;
@@ -275,4 +272,57 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
   }
 
   return { participants, events: rootEvents };
+}
+
+/** Reads `participant ID [as label]` or `actor ID [as label]`. Returns the id and the label text, if any. */
+function readParticipant(text: string): { id: string; alias: string | undefined } | undefined {
+  const r = new LineReader(text);
+  if (r.oneOf(PARTICIPANT_WORDS) === undefined || r.blanks() === 0) return undefined;
+  const id = r.id(true);
+  if (id === undefined) return undefined;
+  if (r.atEnd()) return { id, alias: undefined };
+  if (r.blanks() === 0 || !r.literal("as") || r.blanks() === 0) return undefined;
+  const alias = r.rest();
+  return alias === undefined || alias === "" ? undefined : { id, alias };
+}
+
+/** Reads `Note left of|right of|over ID[, ID] : text`. */
+function readNote(text: string): { where: (typeof NOTE_PLACES)[number]; first: string; second: string | undefined; body: string } | undefined {
+  const r = new LineReader(text);
+  if (!r.literal("Note") || r.blanks() === 0) return undefined;
+  const where = r.oneOf(NOTE_PLACES);
+  if (where === undefined || r.blanks() === 0) return undefined;
+  const first = r.id(true);
+  if (first === undefined) return undefined;
+  r.blanks();
+  let second: string | undefined;
+  if (r.literal(",")) {
+    r.blanks();
+    second = r.id(true);
+    if (second === undefined) return undefined;
+  }
+  const body = readLabel(r, 0);
+  return body === undefined ? undefined : { where, first, second, body };
+}
+
+/**
+ * Reads `ID [blanks] arrow [blanks] [+|-] [blanks] ID [blanks] : text`. Each run of blanks has one reader, so no
+ * run can split in more than one way. The text can be empty.
+ */
+function readMessage(text: string): { from: string; token: string; marker: string; to: string; body: string } | undefined {
+  const r = new LineReader(text);
+  const from = r.id(true);
+  if (from === undefined) return undefined;
+  r.blanks();
+  const token = r.oneOf(ARROWS);
+  if (token === undefined) return undefined;
+  r.blanks();
+  const marker = r.oneOf(["+", "-"]) ?? "";
+  if (marker !== "") r.blanks();
+  const to = r.id(true);
+  if (to === undefined) return undefined;
+  r.blanks();
+  if (!r.literal(":")) return undefined;
+  const body = r.rest();
+  return body === undefined ? undefined : { from, token, marker, to, body };
 }

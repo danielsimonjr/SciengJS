@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 399
+  totalFiles: 403
   totalModules: 3
-  totalExports: 948
+  totalExports: 952
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -1518,6 +1518,7 @@ modules:
         - rejectFontFallback
         - exToPx
         - standaloneSvg
+        - chemArgumentChars
         - checkTexNesting
         - mathToSvg
     src/mermaid/backend-pdf.ts:
@@ -1687,6 +1688,11 @@ modules:
             - ContentLine
             - Source
           typeOnly: false
+        - file: src/mermaid/line-reader.ts
+          imports:
+            - LineReader
+            - readLabel
+          typeOnly: false
       exports:
         - Marker
         - ClassArrow
@@ -1795,6 +1801,18 @@ modules:
         - layoutSequence
         - renderMermaidSvg
         - MermaidSvg
+    src/mermaid/line-reader.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/scan-work.ts
+          imports:
+            - count
+          typeOnly: false
+      exports:
+        - LineReader
+        - readKeywordLine
+        - readLabel
     src/mermaid/render.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1868,6 +1886,12 @@ modules:
             - outside
             - Source
           typeOnly: false
+        - file: src/mermaid/line-reader.ts
+          imports:
+            - LineReader
+            - readKeywordLine
+            - readLabel
+          typeOnly: false
       exports:
         - Participant
         - MessageEvent
@@ -1896,6 +1920,11 @@ modules:
             - outside
             - ContentLine
             - Source
+          typeOnly: false
+        - file: src/mermaid/line-reader.ts
+          imports:
+            - LineReader
+            - readLabel
           typeOnly: false
       exports:
         - StateDef
@@ -4186,6 +4215,10 @@ modules:
             - isRunning
             - listProcesses
           typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - sleep
+          typeOnly: false
         - file: src/worker/run.ts
           imports:
             - JOB_PREFIX
@@ -4631,6 +4664,30 @@ modules:
         - file: tools/viewer/watch.ts
           imports:
             - watchViewer
+          typeOnly: false
+      exports: []
+    test/integration/zz-diag-tree.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+      internalDependencies:
+        - file: src/browser/processes.ts
+          imports:
+            - killProcessTrees
+          typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - sleep
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - runInWorker
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
           typeOnly: false
       exports: []
     test/mutation/run-mutants.mjs:
@@ -6566,6 +6623,29 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/math-chem-limit.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - loadConfig
+          typeOnly: false
+        - file: src/math/tex.ts
+          imports:
+            - checkTexNesting
+            - chemArgumentChars
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
     test/unit/math-registry.test.ts:
       externalDependencies:
         - bun:test
@@ -6669,6 +6749,36 @@ modules:
         - file: test/support/svg-compare.ts
           imports:
             - compareSvg
+          typeOnly: false
+      exports: []
+    test/unit/mermaid-linear-scan.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mermaid/common.ts
+          imports:
+            - prepare
+          typeOnly: false
+        - file: src/mermaid/sequence.ts
+          imports:
+            - parseSequenceDiagram
+          typeOnly: false
+        - file: src/mermaid/class.ts
+          imports:
+            - parseClassDiagram
+          typeOnly: false
+        - file: src/mermaid/state.ts
+          imports:
+            - parseStateDiagram
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - scanWork
           typeOnly: false
       exports: []
     test/unit/mermaid-network.test.ts:
@@ -8766,13 +8876,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 399
-  totalSourceFiles: 399
+  totalTypeScriptFiles: 403
+  totalSourceFiles: 403
   totalModules: 3
-  totalLinesOfCode: 51720
-  totalExports: 948
-  entryRoots: 124
-  reachableFiles: 125
+  totalLinesOfCode: 52261
+  totalExports: 952
+  entryRoots: 125
+  reachableFiles: 126
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
@@ -8786,9 +8896,9 @@ statistics:
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
-  totalClasses: 8
+  totalClasses: 9
   totalInterfaces: 178
-  totalFunctions: 411
+  totalFunctions: 414
   totalTypeGuards: 8
   totalEnums: 0
   totalConstants: 116
@@ -8845,6 +8955,7 @@ reachability:
     - src/mermaid/browser.ts
     - src/mermaid/class.ts
     - src/mermaid/common.ts
+    - src/mermaid/line-reader.ts
     - src/mermaid/render.ts
     - src/mermaid/sequence-layout.ts
     - src/mermaid/sequence.ts
@@ -8919,7 +9030,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 125
+  reachableCount: 126
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

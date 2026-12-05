@@ -9,7 +9,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
   if (names.length > 0) {
     throw new RenderError("E_INPUT", "math to pdf takes no options; got " + names.join(", "));
   }
-  const svg = await mathToSvg(String(request.source), { display: true });
+  const svg = await mathToSvg(String(request.source), { display: true, maxChemChars: request.settings.maxChemChars });
   const draw = await drawSvgToPdf(svg, request.settings);
   return { bytes: draw.bytes, warnings: draw.warnings, backend: "math/mathjax+browser/chromium" };
 }

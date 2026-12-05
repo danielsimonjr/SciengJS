@@ -8,6 +8,6 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
   if (names.length > 0) {
     throw new RenderError("E_INPUT", "math to svg takes no options; got " + names.join(", "));
   }
-  const svg = await mathToSvg(String(request.source), { display: true });
+  const svg = await mathToSvg(String(request.source), { display: true, maxChemChars: request.settings.maxChemChars });
   return { bytes: new TextEncoder().encode(svg), warnings: [] };
 }
