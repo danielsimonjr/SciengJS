@@ -83,7 +83,7 @@ export function parseStateDiagram(src: Source): StateModel {
     const directionMatch = DIRECTION_LINE.exec(text);
     if (directionMatch !== null) {
       if (sawDirection) {
-        outside(src, line.number, text, "a second direction line is outside the supported grammar");
+        outside(src, line, "a second direction line is outside the supported grammar");
         continue;
       }
       direction = directionMatch[1] as StateModel["direction"];
@@ -92,7 +92,7 @@ export function parseStateDiagram(src: Source): StateModel {
     }
 
     if (COMPOSITE_OPENER.test(text)) {
-      outside(src, line.number, text, "a composite state is outside the supported grammar");
+      outside(src, line, "a composite state is outside the supported grammar");
       let depth = 1;
       let cursor = index + 1;
       while (cursor < src.lines.length && depth > 0) {
@@ -112,7 +112,7 @@ export function parseStateDiagram(src: Source): StateModel {
     const transition = readTransition(text);
     if (transition !== null) {
       if (transition.from === "[*]" && transition.to === "[*]") {
-        outside(src, line.number, text, "a start marker cannot also be an end marker");
+        outside(src, line, "a start marker cannot also be an end marker");
         continue;
       }
       transitions.push({ from: transition.from, to: transition.to, label: transition.label, line: line.number });
@@ -142,11 +142,11 @@ export function parseStateDiagram(src: Source): StateModel {
       continue;
     }
 
-    outside(src, line.number, text, "a construct is outside the supported grammar");
+    outside(src, line, "a construct is outside the supported grammar");
   }
 
   if (states.size === 0 && transitions.length === 0) {
-    throw inputError(src.headerLine, "the diagram holds no state or transition");
+    throw inputError(src.headerLine, "the diagram holds no state or transition", src.headerColumn);
   }
 
   return { direction, states: [...states.values()], transitions };

@@ -19,7 +19,7 @@ const NUMBER = /[0-9]+(?:\.[0-9]+)?/y;
 
 /**
  * Splits a SysML source into tokens. The function skips comments and white space. An unclosed comment, an unclosed string
- * and a character outside the token set reject with E_INPUT and the line.
+ * and a character outside the token set reject with E_INPUT, the line and the column where the comment, the string or the character starts.
  */
 export function tokenize(source: string): Token[] {
   const tokens: Token[] = [];
@@ -46,7 +46,7 @@ export function tokenize(source: string): Token[] {
     }
     if (source.startsWith("/*", at)) {
       const end = source.indexOf("*/", at + 2);
-      if (end < 0) throw inputError(line, "the comment is not closed by */");
+      if (end < 0) throw inputError(line, "the comment is not closed by */", at - lineStart + 1);
       for (let k = at; k < end; k += 1) {
         if (source[k] === "\n") {
           line += 1;
@@ -62,7 +62,7 @@ export function tokenize(source: string): Token[] {
       let k = at + 1;
       for (;;) {
         const c = source[k];
-        if (c === undefined || c === "\n") throw inputError(line, "the string is not closed by a double quote");
+        if (c === undefined || c === "\n") throw inputError(line, "the string is not closed by a double quote", column);
         if (c === '"') break;
         if (c === "\\" && (source[k + 1] === '"' || source[k + 1] === "\\")) {
           text += source[k + 1];
@@ -90,7 +90,7 @@ export function tokenize(source: string): Token[] {
     }
     const symbol = SYMBOLS.find((s) => source.startsWith(s, at));
     if (symbol === undefined) {
-      throw inputError(line, `the character "${String.fromCodePoint(source.codePointAt(at)!)}" is outside the subset`);
+      throw inputError(line, `the character "${String.fromCodePoint(source.codePointAt(at)!)}" is outside the subset`, column);
     }
     tokens.push({ kind: "symbol", value: symbol, line, column });
     at += symbol.length;

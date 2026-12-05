@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 135,
-    "totalTestFiles": 171,
+    "totalTestFiles": 172,
     "testedCount": 99,
     "untestedCount": 36,
     "coveragePercent": "73.3",
@@ -303,6 +303,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cleanup-failure.test.ts",
       "test/unit/config-assets.test.ts",
+      "test/unit/error-column.test.ts",
       "test/unit/errors.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/graph-dot.test.ts",
@@ -448,6 +449,7 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
+      "test/unit/error-column.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -799,6 +801,7 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -1124,6 +1127,11 @@
     ],
     "test/unit/config.test.ts": [
       "src/config.ts"
+    ],
+    "test/unit/error-column.test.ts": [
+      "src/errors.ts",
+      "src/mermaid/common.ts",
+      "src/types.ts"
     ],
     "test/unit/errors.test.ts": [
       "src/errors.ts"
