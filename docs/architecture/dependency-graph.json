@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 478,
+    "totalFiles": 480,
     "totalModules": 3,
-    "totalExports": 1089
+    "totalExports": 1098
   },
   "modules": {
     "tools": {
@@ -27,6 +27,27 @@
           "parseOptions",
           "runSoak",
           "makeBrowserMeasure",
+          "main"
+        ]
+      },
+      "scripts/build-changelog.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "KINDS",
+          "NO_ENTRY",
+          "FragmentError",
+          "parseFragment",
+          "readFragments",
+          "mergeUnreleased",
+          "isExemptAuthor",
+          "checkChange",
           "main"
         ]
       },
@@ -7992,6 +8013,40 @@
         ],
         "exports": []
       },
+      "test/scripts/build-changelog.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/build-changelog.mjs",
+            "imports": [
+              "KINDS",
+              "checkChange",
+              "main",
+              "mergeUnreleased",
+              "parseFragment",
+              "readFragments"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/workflow-policy.mjs",
+            "imports": [
+              "stepsOf",
+              "usesOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/scripts/ci-coverage.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -15703,11 +15758,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 478,
-    "totalSourceFiles": 478,
+    "totalTypeScriptFiles": 480,
+    "totalSourceFiles": 480,
     "totalModules": 3,
-    "totalLinesOfCode": 61547,
-    "totalExports": 1089,
+    "totalLinesOfCode": 62190,
+    "totalExports": 1098,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -15723,12 +15778,12 @@
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
-    "totalClasses": 12,
+    "totalClasses": 13,
     "totalInterfaces": 196,
-    "totalFunctions": 492,
-    "totalTypeGuards": 9,
+    "totalFunctions": 498,
+    "totalTypeGuards": 10,
     "totalEnums": 0,
-    "totalConstants": 135,
+    "totalConstants": 137,
     "totalReExports": 204
   },
   "reachability": {

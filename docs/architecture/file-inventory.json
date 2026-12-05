@@ -1,23 +1,23 @@
 {
-  "totalFiles": 478,
+  "totalFiles": 480,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 289,
-    "tool": 47,
+    "test": 290,
+    "tool": 48,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 47,
+    "tools": 48,
     "src": 142,
-    "tests": 289
+    "tests": 290
   },
   "byPackage": {
-    "(root)": 343,
+    "(root)": 345,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -27,6 +27,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 250
+    },
+    {
+      "file": "scripts/build-changelog.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 220
     },
     {
       "file": "scripts/check-audit.mjs",
@@ -1441,6 +1448,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 204
+    },
+    {
+      "file": "test/scripts/build-changelog.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 423
     },
     {
       "file": "test/scripts/ci-coverage.test.mjs",
