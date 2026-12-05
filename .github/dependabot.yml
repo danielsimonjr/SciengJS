@@ -3,6 +3,10 @@
 # Dependabot reads that comment and moves the SHA and the comment together.
 # The package pins (exact versions in package.json) move the same way: a bump that changes
 # an approved output fails the corpus gates, and a reviewer decides.
+#
+# The load on the CI stays small. Each ecosystem has one group for the minor and patch updates, so they
+# arrive as one pull request. A major update is a pull request of its own. At most two pull requests of an
+# ecosystem are open at one time. A test (test/scripts/workflow-policy.test.mjs) checks this shape.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -11,6 +15,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 2
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     commit-message:
       prefix: "chore(ci)"
 
@@ -20,5 +29,16 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 2
+    groups:
+      packages-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    # A major version of Mermaid changes the embedded build: the pinned version, the SHA-256 of the asset,
+    # the notices, the embedded floors and the browser captures all change with it. A person moves to a new
+    # major with a reviewed change set, so Dependabot does not propose it.
+    ignore:
+      - dependency-name: mermaid
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"

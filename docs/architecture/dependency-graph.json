@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 431,
+    "totalFiles": 435,
     "totalModules": 3,
-    "totalExports": 1022
+    "totalExports": 1025
   },
   "modules": {
     "tools": {
@@ -50,6 +50,21 @@
         ],
         "internalDependencies": [],
         "exports": []
+      },
+      "scripts/mutation-plan.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "needsOf",
+          "matrixOf",
+          "main"
+        ]
       },
       "scripts/prepare-build.mjs": {
         "externalDependencies": [],
@@ -7237,6 +7252,19 @@
         ],
         "exports": []
       },
+      "test/mutation/run-mutants-policy.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
       "test/mutation/run-mutants.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -7627,6 +7655,49 @@
           "node:path"
         ],
         "internalDependencies": [],
+        "exports": []
+      },
+      "test/scripts/mutation-ci.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/workflow-policy.mjs",
+            "imports": [
+              "stepsOf",
+              "usesOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/mutation-plan.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/mutation-plan.mjs",
+            "imports": [
+              "matrixOf",
+              "needsOf"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/scripts/package-scripts.test.mjs": {
@@ -14198,11 +14269,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 431,
-    "totalSourceFiles": 431,
+    "totalTypeScriptFiles": 435,
+    "totalSourceFiles": 435,
     "totalModules": 3,
-    "totalLinesOfCode": 55594,
-    "totalExports": 1022,
+    "totalLinesOfCode": 56304,
+    "totalExports": 1025,
     "entryRoots": 132,
     "reachableFiles": 133,
     "dormantFiles": 7,
@@ -14220,7 +14291,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 9,
     "totalInterfaces": 189,
-    "totalFunctions": 449,
+    "totalFunctions": 452,
     "totalTypeGuards": 9,
     "totalEnums": 0,
     "totalConstants": 126,
