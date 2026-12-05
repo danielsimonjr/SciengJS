@@ -11,6 +11,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     format: "pdf",
     browser,
     timeoutMs: request.settings.timeoutMs,
+    profileRemoveMs: request.settings.profileRemoveMs,
   });
   return { bytes: out.bytes, warnings: blockedWarnings(out.blocked) };
 }

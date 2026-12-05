@@ -6,6 +6,7 @@ import { MERMAID_CDN_URL } from "../../src/browser/pinned.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
 import { pinnedMermaid } from "../../src/mermaid/browser.ts";
 import { mermaidAssets } from "../support/assets-fixture.ts";
+import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -85,7 +86,7 @@ describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser s
       "window.__sciengDone = { ok: true, svg: String(window.x) };",
     );
     expect(html).toContain("String(window.x)");
-    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, pinned: pinnedMermaid(assets.url) });
+    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, pinned: pinnedMermaid(assets.url) });
     expect(text(out.bytes)).toBe("undefined");
   }, 120000);
 
@@ -94,14 +95,14 @@ describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser s
     const html =
       `<!DOCTYPE html><html><body><script src="${other}"></script>` +
       "<script>window.__sciengDone = { ok: true, svg: typeof mermaid };</script></body></html>";
-    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, pinned: pinnedMermaid(assets.url) });
+    const out = await renderHtmlPage({ html, format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, pinned: pinnedMermaid(assets.url) });
     expect(text(out.bytes)).toBe("undefined");
     expect(out.blocked).toEqual([other]);
   }, 120000);
 
   test("a page whose pinned build is refused rejects with E_INTERNAL, not E_INPUT", async () => {
     await expect(
-      renderHtmlPage({ html: mermaidPageHtml("flowchart LR\nA --> B", MERMAID_CDN_URL), format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000 }),
+      renderHtmlPage({ html: mermaidPageHtml("flowchart LR\nA --> B", MERMAID_CDN_URL), format: "svg", awaitDone: true, browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS }),
     ).rejects.toMatchObject({ code: "E_INTERNAL" });
   }, 120000);
 });

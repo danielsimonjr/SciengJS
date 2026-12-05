@@ -5,6 +5,7 @@ import { mermaidPageHtml } from "../../src/browser/page.ts";
 import { MERMAID_CDN_URL } from "../../src/browser/pinned.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
 import { pinnedMermaid } from "../../src/mermaid/browser.ts";
+import { TEST_PROFILE_REMOVE_MS } from "./settings.ts";
 
 /** The line of the page that reports a render that worked. */
 const OK_REPORT = "window.__sciengDone = { ok: true, svg: out };";
@@ -71,7 +72,7 @@ export async function probePage(
     `window.__sciengDone = { ok: false, message: JSON.stringify({ error: String((err && err.message) || err), state: JSON.parse(${STATE_EXPRESSION}) }) };`,
   );
   html = edit(html);
-  const request = { html, browser, timeoutMs: 90000, pinned: pinnedMermaid(assetsUrl), awaitDone: true as const, format: "svg" as const };
+  const request = { html, browser, timeoutMs: 90000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, pinned: pinnedMermaid(assetsUrl), awaitDone: true as const, format: "svg" as const };
   try {
     const out = await renderHtmlPage(request);
     return { ok: true, state: JSON.parse(new TextDecoder().decode(out.bytes)) as PageState };

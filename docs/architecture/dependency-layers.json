@@ -60,7 +60,7 @@
         ]
       },
       "src/config.ts": {
-        "description": "The release URL that holds the TeX bundles of one engine version. The engine uses it as the default of `texBundleUrl`,",
+        "description": "The longest wait to remove the profile folder of one browser, in milliseconds. A browser that was killed can hold a",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -112,6 +112,7 @@
         "exports": [
           "DEFAULT_ASSETS_URL",
           "defaultTexBundleUrl",
+          "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
           "loadConfig"
         ],
@@ -125,6 +126,7 @@
         ],
         "constants": [
           "DEFAULT_ASSETS_URL",
+          "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB"
         ]
       },
@@ -213,6 +215,7 @@
           "RENDER_ERROR_CODES",
           "RenderError",
           "isRenderError",
+          "withCleanupFailure",
           "inputError"
         ],
         "classes": [
@@ -223,6 +226,7 @@
         ],
         "functions": [
           "isRenderError",
+          "withCleanupFailure",
           "inputError"
         ],
         "constants": [
@@ -770,9 +774,30 @@
             "imports": [
               "spawnSync"
             ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readdirSync",
+              "readFileSync"
+            ]
           }
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "sleep"
+            ]
+          },
+          {
+            "file": "./profile.ts",
+            "imports": [
+              "BrowserRecord"
+            ],
+            "typeOnly": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "listProcesses",
@@ -781,10 +806,17 @@
           "isRunning",
           "processesHoldingFolder",
           "processesHolding",
-          "killProcessTrees"
+          "isRecordedBrowser",
+          "killProcessTrees",
+          "parseProcStat",
+          "liveInGroup",
+          "groupHasLiveProcess",
+          "waitForGroupsGone"
         ],
         "interfaces": [
-          "ProcessEntry"
+          "ProcessEntry",
+          "ProcStat",
+          "ProcTable"
         ],
         "functions": [
           "listProcesses",
@@ -793,7 +825,12 @@
           "isRunning",
           "processesHoldingFolder",
           "processesHolding",
-          "killProcessTrees"
+          "isRecordedBrowser",
+          "killProcessTrees",
+          "parseProcStat",
+          "liveInGroup",
+          "groupHasLiveProcess",
+          "waitForGroupsGone"
         ]
       },
       "src/browser/profile.ts": {
@@ -804,7 +841,10 @@
             "module": "fs",
             "imports": [
               "mkdtempSync",
-              "rmSync"
+              "readdirSync",
+              "readFileSync",
+              "rmSync",
+              "writeFileSync"
             ]
           },
           {
@@ -838,12 +878,24 @@
         "exports": [
           "PROFILE_PREFIX",
           "setProfileRoot",
+          "hasProfileRoot",
           "makeProfile",
+          "recordBrowser",
+          "forgetBrowser",
+          "readBrowserRecords",
           "removeProfile"
+        ],
+        "interfaces": [
+          "BrowserRecord",
+          "UnreadableRecord"
         ],
         "functions": [
           "setProfileRoot",
+          "hasProfileRoot",
           "makeProfile",
+          "recordBrowser",
+          "forgetBrowser",
+          "readBrowserRecords",
           "removeProfile"
         ],
         "constants": [
@@ -915,15 +967,23 @@
           {
             "module": "path",
             "imports": [
+              "basename",
               "join"
             ]
           }
         ],
         "internalDependencies": [
           {
+            "file": "../config.ts",
+            "imports": [
+              "DEFAULT_PROFILE_REMOVE_MS"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "withCleanupFailure"
             ]
           },
           {
@@ -963,7 +1023,10 @@
           {
             "file": "./profile.ts",
             "imports": [
+              "forgetBrowser",
+              "hasProfileRoot",
               "makeProfile",
+              "recordBrowser",
               "removeProfile"
             ]
           },
@@ -980,15 +1043,18 @@
           "PAGE_URL",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
+          "waitForExit",
           "killTree",
           "renderHtmlPage"
         ],
         "interfaces": [
           "PinnedBytes",
-          "HtmlPageResult"
+          "HtmlPageResult",
+          "RenderDeps"
         ],
         "functions": [
           "capturePage",
+          "waitForExit",
           "killTree",
           "renderHtmlPage"
         ],
@@ -6277,20 +6343,26 @@
           {
             "file": "../browser/processes.ts",
             "imports": [
+              "isRecordedBrowser",
               "killProcessTrees",
-              "processesHoldingFolder"
+              "processesHoldingFolder",
+              "waitForGroupsGone",
+              "ProcessEntry"
             ]
           },
           {
             "file": "../browser/profile.ts",
             "imports": [
-              "removeProfile"
+              "readBrowserRecords",
+              "removeProfile",
+              "BrowserRecord"
             ]
           },
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "withCleanupFailure"
             ]
           },
           {
@@ -6327,7 +6399,8 @@
         ],
         "interfaces": [
           "WorkerExit",
-          "WorkerLimits"
+          "WorkerLimits",
+          "ReapDeps"
         ],
         "functions": [
           "reapJob",

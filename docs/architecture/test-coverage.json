@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 134,
-    "totalTestFiles": 161,
+    "totalTestFiles": 170,
     "testedCount": 99,
     "untestedCount": 35,
     "coveragePercent": "73.9",
@@ -200,11 +200,17 @@
     ],
     "src/browser/processes.ts": [
       "test/integration/browser-lifetime.test.ts",
-      "test/integration/browser-render.test.ts"
+      "test/integration/browser-render.test.ts",
+      "test/unit/process-group.test.ts",
+      "test/unit/process-guard.test.ts"
     ],
     "src/browser/profile.ts": [
       "test/integration/browser-lifetime.test.ts",
-      "test/integration/browser-render.test.ts"
+      "test/integration/browser-render.test.ts",
+      "test/unit/browser-profile.test.ts",
+      "test/unit/reap-job.test.ts",
+      "test/unit/render-cleanup.test.ts",
+      "test/unit/render-page-config.test.ts"
     ],
     "src/browser/proxy.ts": [
       "test/unit/browser-proxy.test.ts"
@@ -214,7 +220,10 @@
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/unit/browser-capture.test.ts",
-      "test/unit/browser-kill-tree.test.ts"
+      "test/unit/browser-kill-tree.test.ts",
+      "test/unit/browser-wait-exit.test.ts",
+      "test/unit/render-cleanup.test.ts",
+      "test/unit/render-page-config.test.ts"
     ],
     "src/config.ts": [
       "test/integration/browser-egress.test.ts",
@@ -290,6 +299,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-document.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/cleanup-failure.test.ts",
       "test/unit/config-assets.test.ts",
       "test/unit/errors.test.ts",
       "test/unit/gallery-page.test.ts",
@@ -309,11 +319,14 @@
       "test/unit/plot-reader.test.ts",
       "test/unit/plot-svg.test.ts",
       "test/unit/plot-ticks.test.ts",
+      "test/unit/reap-job.test.ts",
+      "test/unit/render-cleanup.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
+      "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts"
     ],
     "src/graph/backend-pdf.ts": [],
@@ -813,14 +826,17 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
-      "test/unit/plot-pdf.test.ts"
+      "test/unit/plot-pdf.test.ts",
+      "test/unit/worker-reap.test.ts"
     ],
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/reap-job.test.ts",
       "test/unit/worker-exec-argv.test.ts",
+      "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
       "test/unit/worker-wasm-limit.test.ts"
     ],
@@ -1024,6 +1040,9 @@
       "src/browser/pinned.ts",
       "src/mermaid/browser.ts"
     ],
+    "test/unit/browser-profile.test.ts": [
+      "src/browser/profile.ts"
+    ],
     "test/unit/browser-proxy.test.ts": [
       "src/browser/proxy.ts"
     ],
@@ -1033,6 +1052,9 @@
       "src/browser/backend-png.ts",
       "src/browser/backend-pdf.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/browser-wait-exit.test.ts": [
+      "src/browser/render.ts"
     ],
     "test/unit/cad-build.test.ts": [
       "src/mesh/cad-build.ts",
@@ -1081,6 +1103,9 @@
     "test/unit/cad-walk-order.test.ts": [
       "src/mesh/cad-build.ts",
       "src/mesh/cad-document.ts"
+    ],
+    "test/unit/cleanup-failure.test.ts": [
+      "src/errors.ts"
     ],
     "test/unit/config-assets.test.ts": [
       "src/config.ts",
@@ -1435,6 +1460,12 @@
       "src/errors.ts",
       "src/plot/ticks.ts"
     ],
+    "test/unit/process-group.test.ts": [
+      "src/browser/processes.ts"
+    ],
+    "test/unit/process-guard.test.ts": [
+      "src/browser/processes.ts"
+    ],
     "test/unit/process-list.test.ts": [],
     "test/unit/raster-init.test.ts": [],
     "test/unit/raster-warnings.test.ts": [
@@ -1445,10 +1476,24 @@
       "src/raster/index.ts"
     ],
     "test/unit/readme-mermaid.test.ts": [],
+    "test/unit/reap-job.test.ts": [
+      "src/errors.ts",
+      "src/browser/profile.ts",
+      "src/worker/run.ts"
+    ],
     "test/unit/render-bom.test.ts": [
       "src/core.ts",
       "src/registry.ts",
       "src/types.ts"
+    ],
+    "test/unit/render-cleanup.test.ts": [
+      "src/errors.ts",
+      "src/browser/profile.ts",
+      "src/browser/render.ts"
+    ],
+    "test/unit/render-page-config.test.ts": [
+      "src/browser/profile.ts",
+      "src/browser/render.ts"
     ],
     "test/unit/render.test.ts": [
       "src/core.ts",
@@ -1564,6 +1609,11 @@
     ],
     "test/unit/worker-exec-argv.test.ts": [
       "src/worker/run.ts"
+    ],
+    "test/unit/worker-reap.test.ts": [
+      "src/errors.ts",
+      "src/worker/run.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/worker-run.test.ts": [
       "src/worker/run.ts",

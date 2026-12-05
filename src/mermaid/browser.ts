@@ -15,6 +15,7 @@ export const MERMAID_NATIVE_PDF_BACKEND = "mermaid/native+browser/chromium";
 export interface BrowserSettings {
   browser: string | undefined;
   timeoutMs: number;
+  profileRemoveMs: number;
   assetsUrl: string;
 }
 
@@ -39,6 +40,7 @@ export async function drawMermaidInBrowser(
     html: mermaidPageHtml(source, MERMAID_CDN_URL),
     browser,
     timeoutMs: settings.timeoutMs,
+    profileRemoveMs: settings.profileRemoveMs,
     pinned: pinnedMermaid(settings.assetsUrl),
     awaitDone: true as const,
   };
@@ -63,6 +65,7 @@ export async function drawSvgToPdf(svg: string, settings: BrowserSettings): Prom
     format: "pdf",
     browser,
     timeoutMs: settings.timeoutMs,
+    profileRemoveMs: settings.profileRemoveMs,
   });
   return { bytes: out.bytes, warnings: blockedWarnings(out.blocked) };
 }
