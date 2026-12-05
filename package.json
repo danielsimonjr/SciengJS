@@ -103,7 +103,7 @@
   "devDependencies": {
     "@danielsimonjr/repo-tools": "2.11.0",
     "@types/bun": "^1.4.4",
-    "@types/node": "^22",
+    "@types/node": "^26",
     "mermaid": "11.17.2",
     "plotly.js-dist-min": "4.3.1",
     "three": "0.187.0",
