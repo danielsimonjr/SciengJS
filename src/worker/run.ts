@@ -34,10 +34,14 @@ export interface WorkerLimits {
   createWorker?: (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker;
 }
 
-/** The default longest wait for a worker to stop. It is the only place where this value is set. */
-const DEFAULT_TERMINATE_WAIT_MS = 5000;
 /** The default longest wait to reap a job. It is the only place where this value is set. */
-const DEFAULT_REAP_WAIT_MS = 30000;
+export const DEFAULT_REAP_WAIT_MS = 30000;
+/**
+ * The default longest wait for a worker to stop. It is the only place where this value is set. Under Bun at 48 busy loops on
+ * 12 cores, `Worker.terminate` took up to 2.5 s for a small worker and more than 5 s for a worker after a large render. The
+ * wait is the reap wait, so a loaded host does not turn a result into `E_INTERNAL`.
+ */
+export const DEFAULT_TERMINATE_WAIT_MS = DEFAULT_REAP_WAIT_MS;
 export { JOB_PREFIX } from "../browser/profile.ts";
 export { reapJob, type ReapDeps } from "../browser/reap.ts";
 import { reapJob, type ReapDeps } from "../browser/reap.ts";
