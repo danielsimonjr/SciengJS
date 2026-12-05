@@ -1,11 +1,11 @@
 {
-  "totalFiles": 438,
+  "totalFiles": 442,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 133,
+    "build-entry": 134,
     "test-only": 0,
     "orphan": 7,
-    "test": 254,
+    "test": 257,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 44,
-    "src": 140,
-    "tests": 254
+    "src": 141,
+    "tests": 257
   },
   "byPackage": {
-    "(root)": 305,
-    "@danielsimonjr/sciengjs": 133
+    "(root)": 308,
+    "@danielsimonjr/sciengjs": 134
   },
   "files": [
     {
@@ -495,7 +495,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 949
+      "loc": 984
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -601,6 +601,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 116
+    },
+    {
+      "file": "src/mesh/section-index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 226
     },
     {
       "file": "src/mesh/stl.ts",
@@ -754,7 +761,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 39
+      "loc": 51
     },
     {
       "file": "src/svg/safe.ts",
@@ -2220,18 +2227,32 @@
       "loc": 200
     },
     {
+      "file": "test/unit/mesh-dfm-cost.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "test/unit/mesh-dfm-curved.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 89
+    },
+    {
       "file": "test/unit/mesh-dfm-orientation.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 229
+      "loc": 235
     },
     {
       "file": "test/unit/mesh-dfm.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 666
+      "loc": 681
     },
     {
       "file": "test/unit/mesh-drawing.test.ts",
@@ -2302,6 +2323,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 87
+    },
+    {
+      "file": "test/unit/mesh-section-index.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 174
     },
     {
       "file": "test/unit/mesh-unit-scan.test.ts",
