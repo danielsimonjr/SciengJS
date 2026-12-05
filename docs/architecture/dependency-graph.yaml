@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 435
+  totalFiles: 441
   totalModules: 3
-  totalExports: 1026
+  totalExports: 1036
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -85,6 +85,19 @@ modules:
         - checkTarball
         - runGuard
         - readBundleUrl
+    scripts/sync-pins.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - stripTrailingCommas
+        - lockfileVersions
+        - plan
+        - main
     tools/options-readme.ts:
       externalDependencies: []
       nodeDependencies:
@@ -2414,6 +2427,21 @@ modules:
             - PART_WORLD
             - partAxes
           typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - countSection
+            - countSteps
+          typeOnly: false
+        - file: src/mesh/section-index.ts
+          imports:
+            - BoxIndex
+            - PartEdges
+            - boxOfPolygons
+          typeOnly: false
+        - file: src/mesh/section-index.ts
+          imports:
+            - Box
+          typeOnly: true
       exports:
         - loadManifold
         - CadBuildResult
@@ -2846,6 +2874,19 @@ modules:
         - CadFace
         - CadMesh
         - readCad
+    src/mesh/section-index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/scan-work.ts
+          imports:
+            - countSteps
+          typeOnly: false
+      exports:
+        - Box
+        - boxOfPolygons
+        - BoxIndex
+        - PartEdges
     src/mesh/stl.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3322,6 +3363,8 @@ modules:
         - scanWork
         - ScanLimitError
         - count
+        - countSteps
+        - countSection
         - countRead
         - countCopy
         - indexFrom
@@ -5354,6 +5397,22 @@ modules:
         - node:fs
         - node:path
       internalDependencies: []
+      exports: []
+    test/scripts/sync-pins.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/sync-pins.mjs
+          imports:
+            - lockfileVersions
+            - stripTrailingCommas
+          typeOnly: false
       exports: []
     test/scripts/temp-leaks.test.mjs:
       externalDependencies:
@@ -7509,6 +7568,46 @@ modules:
             - '*'
           typeOnly: false
       exports: []
+    test/unit/mesh-dfm-cost.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/backend-dfm.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - scanWork
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/mesh-dfm-curved.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/backend-dfm.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/mesh-dfm-orientation.test.ts:
       externalDependencies:
         - bun:test
@@ -7956,6 +8055,30 @@ modules:
         - file: test/support/settings.ts
           imports:
             - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/mesh-section-index.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/cad-build.ts
+          imports:
+            - loadManifold
+          typeOnly: false
+        - file: src/mesh/section-index.ts
+          imports:
+            - BoxIndex
+            - PartEdges
+            - boxOfPolygons
+          typeOnly: false
+        - file: src/mesh/section-index.ts
+          imports:
+            - Box
+          typeOnly: true
+        - file: src/scan-work.ts
+          imports:
+            - scanWork
           typeOnly: false
       exports: []
     test/unit/mesh-unit-scan.test.ts:
@@ -9479,29 +9602,29 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 435
-  totalSourceFiles: 435
+  totalTypeScriptFiles: 441
+  totalSourceFiles: 441
   totalModules: 3
-  totalLinesOfCode: 56475
-  totalExports: 1026
-  entryRoots: 132
-  reachableFiles: 133
+  totalLinesOfCode: 57651
+  totalExports: 1036
+  entryRoots: 133
+  reachableFiles: 134
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 133
+  totalTypeOnlyImports: 137
   noImporterFileCount: 8
-  unusedExportsCount: 74
+  unusedExportsCount: 73
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
-  totalClasses: 9
-  totalInterfaces: 189
-  totalFunctions: 453
+  totalClasses: 11
+  totalInterfaces: 190
+  totalFunctions: 460
   totalTypeGuards: 9
   totalEnums: 0
   totalConstants: 126
@@ -9588,6 +9711,7 @@ reachability:
     - src/mesh/part-frame.ts
     - src/mesh/pinned-three.ts
     - src/mesh/read.ts
+    - src/mesh/section-index.ts
     - src/mesh/stl.ts
     - src/mesh/threemf.ts
     - src/mesh/viewer-script.ts
@@ -9640,7 +9764,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 133
+  reachableCount: 134
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

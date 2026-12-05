@@ -1,24 +1,24 @@
 {
-  "totalFiles": 435,
+  "totalFiles": 441,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 133,
+    "build-entry": 134,
     "test-only": 0,
     "orphan": 7,
-    "test": 251,
-    "tool": 44,
+    "test": 255,
+    "tool": 45,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 44,
-    "src": 140,
-    "tests": 251
+    "tools": 45,
+    "src": 141,
+    "tests": 255
   },
   "byPackage": {
-    "(root)": 302,
-    "@danielsimonjr/sciengjs": 133
+    "(root)": 307,
+    "@danielsimonjr/sciengjs": 134
   },
   "files": [
     {
@@ -62,6 +62,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 742
+    },
+    {
+      "file": "scripts/sync-pins.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 248
     },
     {
       "file": "src/assets.ts",
@@ -495,7 +502,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 949
+      "loc": 984
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -601,6 +608,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 116
+    },
+    {
+      "file": "src/mesh/section-index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 226
     },
     {
       "file": "src/mesh/stl.ts",
@@ -754,7 +768,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 39
+      "loc": 51
     },
     {
       "file": "src/svg/safe.ts",
@@ -1436,6 +1450,13 @@
       "loc": 53
     },
     {
+      "file": "test/scripts/sync-pins.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 263
+    },
+    {
       "file": "test/scripts/temp-leaks.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1447,7 +1468,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 216
+      "loc": 230
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1699,7 +1720,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 170
+      "loc": 171
     },
     {
       "file": "test/support/xml-wellformed.ts",
@@ -2206,18 +2227,32 @@
       "loc": 200
     },
     {
+      "file": "test/unit/mesh-dfm-cost.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "test/unit/mesh-dfm-curved.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 89
+    },
+    {
       "file": "test/unit/mesh-dfm-orientation.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 229
+      "loc": 235
     },
     {
       "file": "test/unit/mesh-dfm.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 666
+      "loc": 681
     },
     {
       "file": "test/unit/mesh-drawing.test.ts",
@@ -2288,6 +2323,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 83
+    },
+    {
+      "file": "test/unit/mesh-section-index.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 174
     },
     {
       "file": "test/unit/mesh-unit-scan.test.ts",
