@@ -1,0 +1,108 @@
+# The mutation audit. Each list of test/mutation holds mutants: a small change of the source that a test must fail on.
+# Two parts, because the lists together take hours.
+#   lists-valid  Every pull request and every push to main. It reads each list and runs no test. It fails when the
+#                original text of a mutant no longer occurs exactly once in its file, or when an entry is malformed.
+#                A source change that moves a mutated line fails here, in seconds.
+#   lists        Every week and on request. One job for each list, named by `scripts/mutation-plan.mjs`. A job
+#                runs its mutants and fails on a survivor, on a timeout, on an invalid mutant and on a mutant that no
+#                test run can reach (a skipped test). A list that needs the TeX bundles says so in its key `needs`.
+# No secret, no publish. Every action is pinned to a commit.
+name: mutation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 2 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lists-valid:
+    name: mutant lists are valid
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Check each mutant list and run no test
+        run: node test/mutation/run-mutants.mjs --validate --config=test/mutation
+  plan:
+    name: plan the lists
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Name one job for each list
+        id: plan
+        run: echo "matrix=$(node scripts/mutation-plan.mjs)" >> "$GITHUB_OUTPUT"
+  lists:
+    name: mutants (${{ matrix.name }})
+    needs: plan
+    runs-on: ubuntu-latest
+    # The longest list took about two hours in the estimate from the time of each test file. The build of the TeX bundles adds time.
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      # The browser tests run here. A test that skips makes its mutant "not run", and "not run" fails the job.
+      SCIENG_BROWSER: /usr/bin/google-chrome
+      LIST: ${{ matrix.list }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Cache the pinned TeX downloads
+        if: contains(matrix.needs, 'tex-bundles')
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tex-build/src
+          key: tex-src-${{ runner.os }}-${{ hashFiles('tools/tex/config.json') }}
+      # The same commands as the job "tex build" of tex.yml. The bundles are a build product that no commit holds.
+      - name: Build the TeX bundles
+        if: contains(matrix.needs, 'tex-bundles')
+        run: |
+          set -euo pipefail
+          mkdir -p .tex-build
+          node tools/tex/build.mjs .tex-build/src .tex-build/out
+          node tools/tex/bundles.mjs fetch .tex-build/src
+          node tools/tex/bundles.mjs pack .tex-build/src .tex-build .tex-build/bundles
+          echo "SCIENG_TEX_BUNDLE_DIR=$GITHUB_WORKSPACE/.tex-build/bundles" >> "$GITHUB_ENV"
+      - name: Run the mutants of the list
+        run: node test/mutation/run-mutants.mjs --config="$LIST" --report="$RUNNER_TEMP/mutation-report.md"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report-${{ matrix.name }}
+          path: ${{ runner.temp }}/mutation-report.md
+          if-no-files-found: ignore
+          retention-days: 30

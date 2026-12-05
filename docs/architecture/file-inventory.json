@@ -1,23 +1,23 @@
 {
-  "totalFiles": 442,
+  "totalFiles": 446,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 133,
     "test-only": 0,
     "orphan": 7,
-    "test": 259,
-    "tool": 43,
+    "test": 262,
+    "tool": 44,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 43,
+    "tools": 44,
     "src": 140,
-    "tests": 259
+    "tests": 262
   },
   "byPackage": {
-    "(root)": 309,
+    "(root)": 313,
     "@danielsimonjr/sciengjs": 133
   },
   "files": [
@@ -41,6 +41,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 41
+    },
+    {
+      "file": "scripts/mutation-plan.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 81
     },
     {
       "file": "scripts/prepare-build.mjs",
@@ -607,7 +614,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 203
+      "loc": 224
     },
     {
       "file": "src/mesh/viewer-script.ts",
@@ -621,7 +628,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 52
+      "loc": 60
     },
     {
       "file": "src/mesh/wall-clearance.ts",
@@ -1195,21 +1202,28 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 141
+      "loc": 196
+    },
+    {
+      "file": "test/mutation/run-mutants-policy.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 210
     },
     {
       "file": "test/mutation/run-mutants.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 254
+      "loc": 409
     },
     {
       "file": "test/mutation/run-mutants.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 309
+      "loc": 310
     },
     {
       "file": "test/node/backends/browser-hang.mjs",
@@ -1401,6 +1415,20 @@
       "loc": 63
     },
     {
+      "file": "test/scripts/mutation-ci.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "test/scripts/mutation-plan.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
       "file": "test/scripts/package-scripts.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1447,7 +1475,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 169
+      "loc": 216
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1713,7 +1741,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 140
+      "loc": 170
     },
     {
       "file": "test/support/xml-wellformed.ts",
@@ -2231,7 +2259,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 144
+      "loc": 200
     },
     {
       "file": "test/unit/mesh-corpus.test.ts",
@@ -2343,7 +2371,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 131
+      "loc": 149
     },
     {
       "file": "test/unit/nesting-scan.test.ts",
@@ -3022,7 +3050,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 130
+      "loc": 143
     },
     {
       "file": "trials/t1-graph/compare-layout.mjs",

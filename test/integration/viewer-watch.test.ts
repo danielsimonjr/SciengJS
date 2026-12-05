@@ -139,3 +139,58 @@ test.each(["red_cube_blue_cylinder.step", "cube-10x10mm.igs", "cylinder1.brep"])
   },
   10000,
 );
+
+/** The status and the body of one real request to the viewer on its loopback address. */
+function answerOf(url: string, path: string, headers: Record<string, string>): Promise<{ status: number | undefined; body: string }> {
+  return new Promise((resolve, reject) => {
+    const req = request(new URL(path, url), { headers }, (response) => {
+      const chunks: Buffer[] = [];
+      response.on("data", (chunk: Buffer) => chunks.push(chunk));
+      response.on("end", () => resolve({ status: response.statusCode, body: Buffer.concat(chunks).toString("utf8") }));
+    });
+    req.on("error", reject).end();
+  });
+}
+
+test("the viewer answers only a request whose Host and Origin are its own loopback address", async () => {
+  const scratch = await mkdtemp(join(tmpdir(), "scieng-viewer-watch-"));
+  const path = join(scratch, "model.json");
+  try {
+    await putCube(path, 2);
+    const viewer = await watchViewer(path, () => {});
+    try {
+      const own = new URL(viewer.url);
+      const origin = own.origin;
+      const cases: [string, Record<string, string>, number][] = [
+        ["no Origin and no fetch metadata (a typed address, curl)", {}, 200],
+        ["the own Origin", { origin }, 200],
+        ["a foreign Origin", { origin: "http://evil.example" }, 403],
+        ["the Origin of another loopback port", { origin: "http://127.0.0.1:1" }, 403],
+        ["the Origin localhost with the own port", { origin: `http://localhost:${own.port}` }, 403],
+        ["the own address with https", { origin: `https://${own.host}` }, 403],
+        ["the Origin null of a sandboxed page", { origin: "null" }, 403],
+        ["fetch metadata same-origin", { "sec-fetch-site": "same-origin" }, 200],
+        ["fetch metadata none (the address bar)", { "sec-fetch-site": "none" }, 200],
+        ["fetch metadata same-site", { "sec-fetch-site": "same-site" }, 403],
+        ["fetch metadata cross-site", { "sec-fetch-site": "cross-site" }, 403],
+        ["fetch metadata with an unknown value", { "sec-fetch-site": "other" }, 403],
+        ["the own Origin with cross-site fetch metadata", { origin, "sec-fetch-site": "cross-site" }, 403],
+        ["a foreign Origin with same-origin fetch metadata", { origin: "http://evil.example", "sec-fetch-site": "same-origin" }, 403],
+        ["a foreign Host with the own Origin", { host: "foreign.example", origin }, 403],
+      ];
+      for (const urlPath of ["/", "/revision"]) {
+        for (const [name, headers, status] of cases) {
+          const answer = await answerOf(viewer.url, urlPath, headers);
+          expect([urlPath, name, answer.status]).toEqual([urlPath, name, status]);
+          // A refused request gets no page and no revision.
+          if (status === 403) expect(answer.body).toBe("");
+          else expect(answer.body.length).toBeGreaterThan(0);
+        }
+      }
+    } finally {
+      await viewer.close();
+    }
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
+  }
+}, 15000);

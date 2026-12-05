@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 139,
-    "totalTestFiles": 187,
+    "totalTestFiles": 190,
     "testedCount": 103,
     "untestedCount": 36,
     "coveragePercent": "74.1",
@@ -1094,6 +1094,7 @@
       "src/types.ts"
     ],
     "test/integration/viewer-watch.test.ts": [],
+    "test/mutation/run-mutants-policy.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/audit-gate.test.mjs": [],
     "test/scripts/ci-coverage.test.mjs": [],
@@ -1102,6 +1103,8 @@
       "src/pairs.ts"
     ],
     "test/scripts/embedded-versions.test.mjs": [],
+    "test/scripts/mutation-ci.test.mjs": [],
+    "test/scripts/mutation-plan.test.mjs": [],
     "test/scripts/package-scripts.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
