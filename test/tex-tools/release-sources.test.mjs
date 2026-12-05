@@ -59,10 +59,11 @@ describe("the pins of the release sources", () => {
     }
   });
 
-  test("the archive of xcolor.dtx is not the archive of the name tables, and it has its own pin", () => {
+  test("the archive of xcolor.dtx is not the archive of the name tables (xcolor.tar.xz has no .dtx), and it has its own pin", () => {
     const [xcolor] = config.releaseSources;
     expect(xcolor.archive).toBe("xcolor.source");
-    const tables = config.bundlePackages.files.find((entry) => entry.name === "xcolor");
+    const tables = config.packages.files.find((entry) => entry.name === "xcolor");
+    expect(tables).toBeDefined();
     const source = config.bundlePackages.files.find((entry) => entry.name === "xcolor.source");
     expect(/^[0-9a-f]{64}$/.test(source.sha256)).toBe(true);
     expect(source.sha256).not.toBe(tables.sha256);
