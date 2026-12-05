@@ -114,23 +114,53 @@ describe("an install that no lockfile checks", () => {
 });
 
 describe("the Dependabot reader", () => {
-  test("it reads the ecosystem, the directory and the interval of each block", () => {
-    const text = [
-      "version: 2",
-      "updates:",
-      '  - package-ecosystem: "github-actions"',
-      '    directory: "/"',
-      "    schedule:",
-      '      interval: "weekly"',
-      "  - package-ecosystem: bun # the lockfile is bun.lock",
-      "    directory: /",
-      "    schedule:",
-      "      interval: daily",
-    ].join("\n");
-    expect(dependabotUpdates(text)).toEqual([
-      { ecosystem: "github-actions", directory: "/", interval: "weekly" },
-      { ecosystem: "bun", directory: "/", interval: "daily" },
+  const text = [
+    "version: 2",
+    "updates:",
+    '  - package-ecosystem: "github-actions"',
+    '    directory: "/"',
+    "    schedule:",
+    '      interval: "weekly"',
+    "    open-pull-requests-limit: 2",
+    "    groups:",
+    "      all-minor:",
+    '        patterns: ["*"]',
+    '        update-types: ["minor", "patch"]',
+    "      tools:",
+    "        patterns: [a, b]",
+    "  - package-ecosystem: bun # the lockfile is bun.lock",
+    "    directory: /",
+    "    schedule:",
+    "      interval: daily",
+    "    ignore:",
+    "      - dependency-name: mermaid",
+    '        update-types: ["version-update:semver-major"]',
+    "      - dependency-name: other",
+    "    commit-message:",
+    '      prefix: "x"',
+  ].join("\n");
+
+  test("it reads the ecosystem, the directory, the interval and the limit of each block", () => {
+    expect(dependabotUpdates(text).map((u) => [u.ecosystem, u.directory, u.interval, u.limit])).toEqual([
+      ["github-actions", "/", "weekly", 2],
+      ["bun", "/", "daily", null],
     ]);
+  });
+
+  test("it reads each group with its patterns and update types", () => {
+    expect(dependabotUpdates(text)[0].groups).toEqual({
+      "all-minor": { patterns: ["*"], updateTypes: ["minor", "patch"] },
+      tools: { patterns: ["a", "b"], updateTypes: [] },
+    });
+    expect(dependabotUpdates(text)[1].groups).toEqual({});
+  });
+
+  test("it reads each ignore rule, and a group of one block does not leak into the next", () => {
+    expect(dependabotUpdates(text)[1].ignore).toEqual([
+      { name: "mermaid", updateTypes: ["version-update:semver-major"] },
+      { name: "other", updateTypes: [] },
+    ]);
+    expect(dependabotUpdates(text)[0].ignore).toEqual([]);
   });
 });
 
@@ -159,6 +189,23 @@ describe("the Dependabot file", () => {
 
   test("it exists", () => {
     expect(existsSync(path)).toBe(true);
+  });
+
+  test("each ecosystem has a low limit of open pull requests", () => {
+    for (const u of updates()) expect([u.ecosystem, u.limit !== null && u.limit >= 1 && u.limit <= 2]).toEqual([u.ecosystem, true]);
+  });
+
+  test("each ecosystem has one group for the minor and patch updates, and no group takes a major update", () => {
+    for (const u of updates()) {
+      const groups = Object.values(u.groups);
+      expect([u.ecosystem, groups.length]).toEqual([u.ecosystem, 1]);
+      expect([u.ecosystem, groups[0].patterns, groups[0].updateTypes]).toEqual([u.ecosystem, ["*"], ["minor", "patch"]]);
+    }
+  });
+
+  test("an ignore rule blocks a major update only, so a minor and a patch update still arrive", () => {
+    for (const u of updates()) for (const rule of u.ignore) expect([rule.name, rule.updateTypes]).toEqual([rule.name, ["version-update:semver-major"]]);
+    expect(updates().find((u) => u.ecosystem === "bun").ignore.map((rule) => rule.name)).toContain("mermaid");
   });
 
   test("it updates the workflow pins and the packages of the lockfile each week", () => {

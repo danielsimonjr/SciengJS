@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { unwatchFile, watchFile } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { createServer } from "node:http";
+import { createServer, type IncomingHttpHeaders } from "node:http";
 import { extname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { render, type InputType } from "../../src/index.ts";
@@ -16,6 +16,19 @@ const INPUT_TYPES = new Map<string, InputType>([
   [".igs", "iges"],
   [".brep", "brep"],
 ]);
+
+/**
+ * True when a request comes from the viewer address and from a page of that address. The Host is the address of the
+ * server, so a name that points to the loopback address by DNS rebinding does not pass. An Origin header must be the
+ * origin of the server. The fetch metadata of a browser says where the request comes from: a request of the page
+ * itself is same-origin, and the address bar gives none. A request from another site, or from another port of the
+ * loopback address, never reaches the page or the revision. A request with neither header (curl) passes.
+ */
+function isOwnRequest(headers: IncomingHttpHeaders, host: string): boolean {
+  const site = headers["sec-fetch-site"];
+  const originAllowed = headers.origin === undefined || headers.origin === `http://${host}`;
+  return headers.host === host && originAllowed && (site === undefined || site === "same-origin" || site === "none");
+}
 
 function reloadScript(pageRevision: number): string {
   return `<script data-scieng-reload>
@@ -48,7 +61,7 @@ export async function watchViewer(file: string, reportError: (error: unknown) =>
   const server = createServer((request, response) => {
     response.setHeader("Cache-Control", "no-store");
     response.setHeader("Cross-Origin-Resource-Policy", "same-origin");
-    if (request.headers.host !== host) {
+    if (!isOwnRequest(request.headers, host)) {
       response.writeHead(403).end();
     } else if (request.method !== "GET") {
       response.writeHead(405, { Allow: "GET" }).end();
