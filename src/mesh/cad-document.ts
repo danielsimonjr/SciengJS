@@ -166,6 +166,7 @@ export interface CheckedCadDocument {
 export const DEFAULT_SEGMENTS = 32;
 /** The range of a segments value. */
 export const MIN_SEGMENTS = 3;
+/** The largest segments value of a CAD document. */
 export const MAX_SEGMENTS = 1024;
 
 type Json = Record<string, unknown>;
@@ -439,28 +440,86 @@ function unaryStep(value: Json, type: string, path: string, shrink: number): Una
   }
 }
 
+/** The node types with a `children` list: the boolean operations. */
+const BOOLEAN_TYPES = ["union", "difference", "intersection"];
+
+/** A boolean node whose children are being checked, with the chain of one-child nodes above it. */
+interface BooleanFrame {
+  path: string;
+  /** The product of the smallest scale factors above the node. Each child starts with this value. */
+  shrink: number;
+  /** The `finish` functions of the chain of one-child nodes that ends at this node, outermost first. */
+  finishes: UnaryStep["finish"][];
+  children: unknown[];
+  /** The measures of the children that are checked. */
+  measured: Measured[];
+}
+
+/** The measure of a node from the measure of its chain of one-child nodes: the innermost finish runs first. */
+function finishChain(finishes: UnaryStep["finish"][], measured: Measured): Measured {
+  let result = measured;
+  for (let i = finishes.length - 1; i >= 0; i--) result = finishes[i]!(result);
+  return result;
+}
+
+/** The measure of a boolean node from the measures of all its children. */
+function joinChildren(frame: BooleanFrame): Measured {
+  let reach = 0;
+  let grain = Infinity;
+  for (const m of frame.measured) {
+    reach = Math.max(reach, m.reach);
+    grain = Math.min(grain, m.grain);
+  }
+  return { edges: 0, reach: checkReach(reach, frame.path), grain };
+}
+
 /**
  * Checks one 3D node and its subtree, and returns its measure. `shrink` is the product of the smallest scale factors
- * above the node. A chain of nodes with one child, for example 10000 nested translations, is walked in a loop, so the
- * depth of such a chain does not use the call stack.
+ * above the node. The walk keeps its own stack of boolean nodes and a loop for each chain of nodes with one child, so
+ * the depth of a document, for example 10000 nested translations or 5000 nested unions, never uses the call stack.
+ * The nodes are counted and checked in document order, the parent before its children and the first child first.
  */
 function checkSolid(value: unknown, path: string, walk: Walk, shrink: number): Measured {
-  const finishes: UnaryStep["finish"][] = [];
+  const frames: BooleanFrame[] = [];
+  let finishes: UnaryStep["finish"][] = [];
   let node = value;
   let nodePath = path;
   let nodeShrink = shrink;
   for (;;) {
     const checked = checkHeader(node, nodePath, walk);
-    if (!UNARY_TYPES.includes(checked.type)) {
-      let measured = checkSolidBody(checked.value, checked.type, nodePath, walk, nodeShrink);
-      for (let i = finishes.length - 1; i >= 0; i--) measured = finishes[i]!(measured);
-      return measured;
+    if (UNARY_TYPES.includes(checked.type)) {
+      const step = unaryStep(checked.value, checked.type, nodePath, nodeShrink);
+      finishes.push(step.finish);
+      node = step.child;
+      nodePath = `${nodePath}.child`;
+      nodeShrink = step.shrink;
+      continue;
     }
-    const step = unaryStep(checked.value, checked.type, nodePath, nodeShrink);
-    finishes.push(step.finish);
-    node = step.child;
-    nodePath = `${nodePath}.child`;
-    nodeShrink = step.shrink;
+    if (BOOLEAN_TYPES.includes(checked.type)) {
+      const children = list(required(checked.value, "children", nodePath), `${nodePath}.children`, 1);
+      frames.push({ path: nodePath, shrink: nodeShrink, finishes, children, measured: [] });
+      finishes = [];
+      node = children[0];
+      nodePath = `${nodePath}.children[0]`;
+      continue;
+    }
+    let measured = finishChain(finishes, checkSolidBody(checked.value, checked.type, nodePath, walk, nodeShrink));
+    // Return the measure up the stack, until a boolean node has a child that is not checked.
+    for (;;) {
+      const frame = frames[frames.length - 1];
+      if (frame === undefined) return measured;
+      frame.measured.push(measured);
+      const next = frame.measured.length;
+      if (next < frame.children.length) {
+        finishes = [];
+        node = frame.children[next];
+        nodePath = `${frame.path}.children[${next}]`;
+        nodeShrink = frame.shrink;
+        break;
+      }
+      frames.pop();
+      measured = finishChain(frame.finishes, joinChildren(frame));
+    }
   }
 }
 
@@ -476,7 +535,7 @@ function checkHeader(value: unknown, path: string, walk: Walk): { value: Json; t
   return { value, type };
 }
 
-/** Checks a 3D node that is not a chain link: a primitive, an extrude, a revolve or a boolean operation. */
+/** Checks a 3D node that has no 3D child: a primitive, an extrude or a revolve. The walk of checkSolid handles the other nodes. */
 function checkSolidBody(value: Json, type: string, path: string, walk: Walk, shrink: number): Measured {
   /** The measure of a primitive: its reach and its grain, checked against the limits. */
   const primitive = (reach: number, grain: number): Measured => {
@@ -557,13 +616,6 @@ function checkSolidBody(value: Json, type: string, path: string, walk: Walk, shr
       const profile = checkProfile(required(value, "child", path), `${path}.child`, walk);
       addFacets(walk, 2 * profile.edges * segments + 2 * profile.edges);
       return primitive(profile.reach, profile.grain);
-    }
-    case "union":
-    case "difference":
-    case "intersection": {
-      const children = list(required(value, "children", path), `${path}.children`, 1);
-      const measured = children.map((c, i) => checkSolid(c, `${path}.children[${i}]`, walk, shrink));
-      return { edges: 0, reach: checkReach(Math.max(...measured.map((m) => m.reach)), path), grain: Math.min(...measured.map((m) => m.grain)) };
     }
     default:
       return fail(`${path}.type`, "is not a node type");

@@ -11,8 +11,9 @@ import { render as renderStl } from "../../src/mesh/backend-stl.ts";
 import { render as render3mf } from "../../src/mesh/backend-3mf.ts";
 import { render as renderDxf } from "../../src/mesh/backend-dxf.ts";
 import { buildCad, drawCadViews } from "../../src/mesh/cad-build.ts";
-import { checkCadDocument } from "../../src/mesh/cad-document.ts";
+import { checkCadDocument, type SolidNode } from "../../src/mesh/cad-document.ts";
 import { writeCadDrawingSvg } from "../../src/mesh/drawing.ts";
+import { curvedNotchProfiles } from "../../src/mesh/wall-clearance.ts";
 import { threemfByteLength, write3mf } from "../../src/mesh/threemf.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { readGlb } from "../support/glb-reader.ts";
@@ -215,6 +216,28 @@ describe("the outputs", () => {
   test("md: the report does not change with the face names, and it holds no face name", async () => {
     const named = (await renderDfm(request(HOUSING, "md"))).bytes;
     expect(same(named, (await renderDfm(request(UNNAMED, "md"))).bytes)).toBe(true);
+    expect(text(named)).not.toContain("zz-");
+  });
+
+  test("md: the wall check of a turned notch reads no name, so a name on any node leaves the report unchanged", async () => {
+    // A thin curved wall makes the wall check build the stock again from the node under the turn, which is not the root. Its names go nowhere.
+    const turned = (names: boolean) => ({ ...doc({
+      type: "rotate",
+      angles: [10, 40, 32],
+      ...(names ? { name: "zz-root" } : {}),
+      child: {
+        type: "difference",
+        ...(names ? { name: "zz-stock", color: RED } : {}),
+        children: [
+          { type: "cylinder", radius: 10, height: 5, ...(names ? { name: "zz-body" } : {}) },
+          { type: "translate", offset: [0, 0, 2], ...(names ? { name: "zz-move" } : {}), child: { type: "cylinder", radius: 9.21, height: 4, ...(names ? { name: "zz-cut", color: BLUE } : {}) } },
+        ],
+      },
+    }), segments: 64 });
+    expect(curvedNotchProfiles(turned(false).model as SolidNode, 0.8)).not.toBeNull();
+    const named = (await renderDfm(request(turned(true), "md"))).bytes;
+    expect(text(named)).toContain("31 of 96 sections have a thin region");
+    expect(same(named, (await renderDfm(request(turned(false), "md"))).bytes)).toBe(true);
     expect(text(named)).not.toContain("zz-");
   });
 

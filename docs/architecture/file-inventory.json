@@ -1,11 +1,11 @@
 {
-  "totalFiles": 362,
+  "totalFiles": 370,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 120,
+    "build-entry": 121,
     "test-only": 0,
-    "orphan": 8,
-    "test": 193,
+    "orphan": 7,
+    "test": 201,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 128,
-    "tests": 193
+    "tests": 201
   },
   "byPackage": {
-    "(root)": 241,
+    "(root)": 249,
     "@danielsimonjr/sciengjs": 121
   },
   "files": [
@@ -40,7 +40,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 107
+      "loc": 110
     },
     {
       "file": "scripts/release-guard.mjs",
@@ -446,7 +446,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 884
+      "loc": 949
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -460,7 +460,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 595
+      "loc": 647
     },
     {
       "file": "src/mesh/dfm.ts",
@@ -502,7 +502,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 206
+      "loc": 207
     },
     {
       "file": "src/mesh/holes.ts",
@@ -522,7 +522,7 @@
       "file": "src/mesh/occt-import-js.d.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 9
     },
     {
@@ -873,7 +873,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 2
+      "loc": 3
     },
     {
       "file": "src/worker/entry.ts",
@@ -1205,6 +1205,20 @@
       "loc": 45
     },
     {
+      "file": "test/scripts/ci-coverage.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 107
+    },
+    {
+      "file": "test/scripts/docs-truth.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 174
+    },
+    {
       "file": "test/scripts/release-guard.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1223,7 +1237,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 115
+      "loc": 117
+    },
+    {
+      "file": "test/scripts/repo-tools-pin.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 53
     },
     {
       "file": "test/scripts/temp-leaks.test.mjs",
@@ -1237,7 +1258,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 242
+      "loc": 244
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -1252,6 +1273,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 62
+    },
+    {
+      "file": "test/support/cad-deep.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
+    },
+    {
+      "file": "test/support/cad-small-stack.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 36
+    },
+    {
+      "file": "test/support/ci-coverage.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 75
     },
     {
       "file": "test/support/edge-parts.ts",
@@ -1548,6 +1590,13 @@
       "loc": 252
     },
     {
+      "file": "test/unit/cad-deep-nesting.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
+    },
+    {
       "file": "test/unit/cad-document.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1559,7 +1608,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 227
+      "loc": 250
     },
     {
       "file": "test/unit/cad-numeric-contract.test.ts",
@@ -1567,6 +1616,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 484
+    },
+    {
+      "file": "test/unit/cad-walk-order.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 79
     },
     {
       "file": "test/unit/config-assets.test.ts",

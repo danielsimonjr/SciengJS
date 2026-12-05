@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -12,6 +12,8 @@ const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 // The smoke test checks the package with no browser stage, so a browser path of the caller does not reach the checks.
 const env = { ...process.env };
 delete env.SCIENG_BROWSER;
+// The checks run in a temporary folder, so a relative bundle folder of the caller must be absolute for them.
+if (env.SCIENG_TEX_BUNDLE_DIR) env.SCIENG_TEX_BUNDLE_DIR = resolve(env.SCIENG_TEX_BUNDLE_DIR);
 
 const work = mkdtempSync(join(tmpdir(), "sciengjs-smoke-"));
 
