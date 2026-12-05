@@ -143,6 +143,7 @@ Each render takes an optional configuration as its second argument. An environme
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` (the DOT path makes no request) |
 | `maxCadNodes` | `SCIENG_MAX_CAD_NODES` | 10000 |
 | `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 |
+| `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 (the sum of the `\ce` and `\pu` argument lengths of one math source) |
 
 `SCIENG_CONFIG` names a JSON configuration file. `loadConfig` returns the resolved configuration.
 

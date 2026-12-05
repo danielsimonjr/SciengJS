@@ -464,6 +464,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 | the size limit of the body of one remote image |
 | `maxCadNodes` | `SCIENG_MAX_CAD_NODES` | 10000 | the node limit of one CAD document |
 | `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 | the facet (triangle) limit of one CAD model, estimated before and checked after the solid operations |
+| `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
 | `rasterFont` | `SCIENG_RASTER_FONT` | none (the bundled font of the raster stage) | the path of a TrueType or OpenType font for the raster stage |
 | `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, resolved from `dist/config.js` | the `file:` URL of the folder that holds `fonts/` and the resvg WASM file `index_bg.wasm`. The build copies the WASM file into that folder. A value without a trailing slash gets a trailing slash. A value that is not a `file:` URL rejects with `E_CONFIG`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. On Windows, such a URL names a network share. A value with a query or a fragment rejects with `E_CONFIG`. A value with an encoded slash or backslash in its path rejects with `E_CONFIG`. A value that the operating system cannot open as a folder path rejects the render with `E_CONFIG`. A missing or unusable file under the folder rejects the render with `E_STAGE_MISSING`. |
 
@@ -494,6 +495,18 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - HTML: a scan of the tags before the HTML parser, because the parser takes a time that grows with the square of the depth. The scan counts each start tag of an element that adds a level. It skips void elements, elements that the parser closes by itself, comments and the text of `script`, `style` and similar elements. After the parser, a check of the tree finds the exact depth. The elements `html`, `head` and `body` add no level.
 - The walk that lists the descendants of an element uses an explicit stack and one array, so its work is linear.
 - A full call stack in the render worker maps to `E_LIMIT` at the worker boundary, not to `E_INTERNAL`. The worker reads it from a `RangeError` with the text "Maximum call stack size exceeded".
+### Linear scans of a source (invariant I4)
+
+- No stage scans its source in more than linear time for the line shapes and the chemistry arguments below.
+- Mermaid: the class, state and sequence parsers read each content line with one forward reader (`src/mermaid/line-reader.ts`). Each run of blanks has one reader, so no run can split in more than one way. The reader reads each character once and adds it to the step count of `src/scan-work.ts`.
+  - The reader reads these lines: a sequence message, a note, a participant or an actor, a block opener, a branch, a block that the grammar does not support, a class relation and a state transition.
+  - The rest of a line keeps the rule of the old expressions: a rest that holds CR, LF, U+2028 or U+2029 does not match.
+  - A test counts the steps of each line shape at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
+  - The other expressions of `src/mermaid` and `src/sysml` have no two quantifiers next to each other that can match the same characters. Each is anchored, so one start position is tried.
+- Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
+  - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
+  - The math packages hold no command that defines a macro, so no other command name reaches mhchem.
+
 ## Runtime
 
 - The release target is Node 22 LTS or later. Node 22 has the built-in `WebSocket` that the browser client uses.
