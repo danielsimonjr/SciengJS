@@ -438,6 +438,8 @@
           "scanWork",
           "ScanLimitError",
           "count",
+          "countSteps",
+          "countSection",
           "countRead",
           "countCopy",
           "indexFrom"
@@ -447,6 +449,8 @@
         ],
         "functions": [
           "count",
+          "countSteps",
+          "countSection",
           "countRead",
           "countCopy",
           "indexFrom"
@@ -3725,6 +3729,28 @@
               "PART_WORLD",
               "partAxes"
             ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "countSection",
+              "countSteps"
+            ]
+          },
+          {
+            "file": "./section-index.ts",
+            "imports": [
+              "BoxIndex",
+              "PartEdges",
+              "boxOfPolygons"
+            ]
+          },
+          {
+            "file": "./section-index.ts",
+            "imports": [
+              "Box"
+            ],
+            "typeOnly": true
           }
         ],
         "workspaceDependencies": [],
@@ -4503,6 +4529,35 @@
         ],
         "functions": [
           "readCad"
+        ]
+      },
+      "src/mesh/section-index.ts": {
+        "description": "A grid over a list of boxes. A query gives the index of each box that meets the query box, in ascending order. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "countSteps"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "boxOfPolygons",
+          "BoxIndex",
+          "PartEdges"
+        ],
+        "classes": [
+          "BoxIndex",
+          "PartEdges"
+        ],
+        "interfaces": [
+          "Box"
+        ],
+        "functions": [
+          "boxOfPolygons"
         ]
       },
       "src/mesh/stl.ts": {
@@ -7176,6 +7231,7 @@
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
         "src/mesh/read.ts",
+        "src/mesh/section-index.ts",
         "src/mesh/stl.ts",
         "src/mesh/threemf.ts",
         "src/mesh/viewer-script.ts",
