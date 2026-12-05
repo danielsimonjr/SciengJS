@@ -349,7 +349,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/math-backends.test.ts` | (root) | tests | test | 131 |
 | `test/unit/math-char-limit.test.ts` | (root) | tests | test | 72 |
 | `test/unit/math-chem-limit.test.ts` | (root) | tests | test | 85 |
-| `test/unit/math-corpus.test.ts` | (root) | tests | test | 47 |
+| `test/unit/math-corpus.test.ts` | (root) | tests | test | 48 |
 | `test/unit/math-registry.test.ts` | (root) | tests | test | 34 |
 | `test/unit/math-svg.test.ts` | (root) | tests | test | 134 |
 | `test/unit/mermaid-browser-route.test.ts` | (root) | tests | test | 22 |

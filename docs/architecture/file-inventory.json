@@ -2161,7 +2161,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 47
+      "loc": 48
     },
     {
       "file": "test/unit/math-registry.test.ts",
