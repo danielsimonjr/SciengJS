@@ -9,9 +9,12 @@ import { expect, test } from "bun:test";
 const TSC = fileURLToPath(new URL("../../node_modules/typescript/bin/tsc", import.meta.url));
 const PROJECT = fileURLToPath(new URL("../types/tsconfig.json", import.meta.url));
 
+// The compiler needs about five seconds on a slow machine, so the test sets its own limit, above the default of bun test.
+const COMPILE_LIMIT_MS = 180000;
+
 test("the type checks of the options compile: each unknown name and each wrong value is a compile error", () => {
-  const run = spawnSync(process.execPath, [TSC, "--noEmit", "-p", PROJECT], { encoding: "utf8", timeout: 180000 });
+  const run = spawnSync(process.execPath, [TSC, "--noEmit", "-p", PROJECT], { encoding: "utf8", timeout: COMPILE_LIMIT_MS });
   expect(run.error).toBeUndefined();
   expect(run.stdout).toBe("");
   expect(run.status).toBe(0);
-});
+}, COMPILE_LIMIT_MS + 10000);
