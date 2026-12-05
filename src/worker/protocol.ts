@@ -43,11 +43,19 @@ export interface BackendSettings {
    * step where it loads the core bundle, so it does not download the bundle a second time.
    */
   texCoreError?: { code: RenderErrorCode; message: string };
+  /**
+   * The port of the bundle service of the parent (`serveBundles`). The worker asks it for the extra TeX bundles of a source,
+   * so that the parent loads each bundle once for all workers. Only a tex render has it. The port moves to the worker
+   * with the job (`WorkerJob.ports`).
+   */
+  texBundles?: InstanceType<typeof MessagePort>;
 }
 
 /** What the worker receives: one render request and the backend module that serves it. */
 export interface WorkerJob {
   moduleUrl: string;
+  /** The ports of the request that move to the worker with the job. A port that the worker uses must be in this list. */
+  ports?: readonly InstanceType<typeof MessagePort>[];
   /** The job folder of the parent. A browser profile of the job goes in it, so that the parent can reap it. */
   jobDir?: string;
   /** The memory limit of the render, in megabytes. The worker bounds its WebAssembly memory with it. */
