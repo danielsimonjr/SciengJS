@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 378
+  totalFiles: 379
   totalModules: 3
-  totalExports: 905
+  totalExports: 907
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -140,6 +140,8 @@ modules:
         - MAGIC
         - packBundle
         - unpackBundle
+        - RELEASE_SOURCES_LIST
+        - packReleaseSources
     tools/tex/check-bundles.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -5307,6 +5309,21 @@ modules:
             - addedPrimitives
           typeOnly: false
       exports: []
+    test/tex-tools/release-sources.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: tools/tex/bundles.mjs
+          imports:
+            - packReleaseSources
+          typeOnly: false
+      exports: []
     test/tex-tools/tangle.test.mjs:
       externalDependencies:
         - bun:test
@@ -8184,11 +8201,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 378
-  totalSourceFiles: 378
+  totalTypeScriptFiles: 379
+  totalSourceFiles: 379
   totalModules: 3
-  totalLinesOfCode: 49114
-  totalExports: 905
+  totalLinesOfCode: 49450
+  totalExports: 907
   entryRoots: 121
   reachableFiles: 122
   dormantFiles: 7
@@ -8206,10 +8223,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 8
   totalInterfaces: 173
-  totalFunctions: 383
+  totalFunctions: 384
   totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 106
+  totalConstants: 107
   totalReExports: 196
 reachability:
   roots:

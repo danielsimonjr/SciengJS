@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 128 |
-| Total Test Files | 152 |
+| Total Test Files | 153 |
 | Source Files with Tests | 95 |
 | Source Files without Tests | 33 |
 | Coverage (raw, direct-import) | **74.2%** |
@@ -235,6 +235,7 @@ The following 33 source files are not directly imported by any test file:
 | `tex-tools/etrip-gate.test.mjs` | 0 files |
 | `tex-tools/library-table.test.mjs` | 0 files |
 | `tex-tools/primitives.test.mjs` | 0 files |
+| `tex-tools/release-sources.test.mjs` | 0 files |
 | `tex-tools/tangle.test.mjs` | 0 files |
 | `tex-tools/trip-gate.test.mjs` | 0 files |
 | `unit/assets.test.ts` | 2 files |

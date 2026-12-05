@@ -1,11 +1,11 @@
 {
-  "totalFiles": 378,
+  "totalFiles": 379,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 122,
     "test-only": 0,
     "orphan": 7,
-    "test": 208,
+    "test": 209,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 129,
-    "tests": 208
+    "tests": 209
   },
   "byPackage": {
-    "(root)": 256,
+    "(root)": 257,
     "@danielsimonjr/sciengjs": 122
   },
   "files": [
@@ -47,7 +47,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 706
+      "loc": 742
     },
     {
       "file": "src/assets.ts",
@@ -1230,7 +1230,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 174
+      "loc": 179
     },
     {
       "file": "test/scripts/embedded-versions.test.mjs",
@@ -1244,21 +1244,21 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 745
+      "loc": 811
     },
     {
       "file": "test/scripts/release-procedure.test.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 111
+      "loc": 120
     },
     {
       "file": "test/scripts/release-requirements.test.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 125
     },
     {
       "file": "test/scripts/repo-tools-pin.test.mjs",
@@ -1525,6 +1525,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 22
+    },
+    {
+      "file": "test/tex-tools/release-sources.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
     },
     {
       "file": "test/tex-tools/tangle.test.mjs",
@@ -2392,14 +2399,14 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 121
+      "loc": 155
     },
     {
       "file": "tools/tex/check-bundles.mjs",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 24
+      "loc": 45
     },
     {
       "file": "tools/tex/check-format.mjs",

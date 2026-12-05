@@ -278,11 +278,23 @@
         "sha256": "c89b36e43004be908e8aef9151eaf504179364de1a884f9190c091cafd477777"
       },
       {
+        "name": "xcolor.source",
+        "sha256": "e24ae91a4e921cf11a02804b4f2c7fcab76eea8a6232bbef067d3be0e679708d"
+      },
+      {
         "name": "xstring",
         "sha256": "855a0283c99ca80da89cfeb2ea7467f9746f6c8ed135d9d6e516973ff6a42ed6"
       }
     ]
   },
+  "releaseSources": [
+    {
+      "name": "xcolor",
+      "file": "xcolor.dtx",
+      "archive": "xcolor.source",
+      "path": "source/latex/xcolor/xcolor.dtx"
+    }
+  ],
   "bundles": {
     "samples": "samples",
     "outputs": [

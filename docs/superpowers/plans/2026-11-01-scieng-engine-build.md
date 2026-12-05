@@ -67,10 +67,10 @@ The release machine runs the steps below, in order. Replace `X.Y.Z` with the new
 6. Wait for every CI job of the pull request to pass. Merge the pull request.
 7. Make the annotated tag `vX.Y.Z` on the merge commit. Push the tag.
 8. Wait for the `tex` workflow run on the tag commit. Download its `tex-build` artifact with `gh run download`. The artifact stays for 14 days.
-9. Run `node tools/tex/check-bundles.mjs <artifact-folder>/bundles.json src/tex/bundles.json`. The command compares the size and the sha256 of each file with the pin. Stop when one file differs.
-10. Make the GitHub release `vX.Y.Z` with the notes of the CHANGELOG section. Upload every `.sctb` file that `src/tex/bundles.json` names, not only the first four.
+9. Run `node tools/tex/check-bundles.mjs <artifact-folder>/bundles.json src/tex/bundles.json <artifact-folder>/release-sources.json src/tex/release-sources.json`. The command compares the size and the sha256 of each file with the pin. Stop when one file differs.
+10. Make the GitHub release `vX.Y.Z` with the notes of the CHANGELOG section. Upload every `.sctb` file that `src/tex/bundles.json` names, not only the first four. Upload every file that `src/tex/release-sources.json` names. The file `xcolor.dtx` is the source of the xcolor name tables.
 11. Run `bun run build`. Run `npm pack` to make the tarball.
-12. Run `bun run check:release <tarball>`. The command stops the release when a check fails. It reads the pin list as the package ships it. It also reads the release URL of the version for each bundle.
+12. Run `bun run check:release <tarball>`. The command stops the release when a check fails. It reads the pin list as the package ships it. It also reads the release URL of the version for each bundle and each release source.
 13. Run `npm publish <tarball> --ignore-scripts --access public`.
 14. Run `bun run check:published <tarball>`. The command checks that the registry shasum equals the shasum of the local tarball.
 15. Make an empty folder. Run `npm install @danielsimonjr/sciengjs@X.Y.Z` in it. Render one `dot` input to `svg` and one `tikz` input to `svg`. The `tikz` render downloads the core bundle from the release URL.

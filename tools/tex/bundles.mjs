@@ -3,7 +3,10 @@
 //       Download the bundlePackages of config.json (each sha256 is checked) and extract them into <sources>/texmf-bundles.
 //   node bundles.mjs pack <sources-dir> <build-dir> <out-dir> [bundles.json]
 //       Write one file per bundle into <out-dir> and the list of the bundles (name, file, sha256, bytes) into
-//       bundles.json (default <out-dir>/bundles.json).
+//       bundles.json (default <out-dir>/bundles.json). Also copy each release source of config.json (releaseSources)
+//       into <out-dir>, unchanged, and write its list (same entries) into release-sources.json of <out-dir>.
+//       A release source is a file that a release carries beside the bundles, so that a generated file and its source
+//       are in one distribution. It is not a bundle: the engine does not load it.
 //
 // Container (format SCTB1), the same bytes on every OS:
 //   file    = "SCTB1\0\0\0" (8 bytes) + raw deflate (level 9, node:zlib) of the body
@@ -64,6 +67,33 @@ export function unpackBundle(bytes) {
 
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
+/** The name of the list of the release sources in the output folder. The pin list in the repository has the same name. */
+export const RELEASE_SOURCES_LIST = 'release-sources.json';
+
+/**
+ * Copy the release sources from the extracted archives into the output folder, byte for byte, and list them.
+ * A source that the archive does not hold, or two sources with one file name, throw.
+ * @param {string} srcDir The sources folder of the build. The archives of bundlePackages are extracted into <srcDir>/texmf-bundles.
+ * @param {{ name: string, file: string, path: string, archive?: string }[]} sources The releaseSources of config.json.
+ * @param {string} outDir
+ * @returns {{ name: string, file: string, sha256: string, bytes: number }[]}
+ */
+export function packReleaseSources(srcDir, sources, outDir) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const list = [];
+  const files = new Set();
+  for (const s of sources) {
+    if (files.has(s.file)) throw new Error(`release source ${s.name}: the file name ${s.file} is used twice`);
+    files.add(s.file);
+    const from = path.join(srcDir, 'texmf-bundles', ...s.path.split('/'));
+    if (!fs.existsSync(from)) throw new Error(`release source ${s.name}: no file ${s.path} in the archive ${s.archive ?? ''}`);
+    const bytes = fs.readFileSync(from);
+    fs.writeFileSync(path.join(outDir, s.file), bytes);
+    list.push({ name: s.name, file: s.file, sha256: sha(bytes), bytes: bytes.length });
+  }
+  return list;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, ...args] = process.argv.slice(2);
   if (cmd === 'fetch' && args.length === 1) await fetchCmd(path.resolve(args[0]));
@@ -118,4 +148,8 @@ function packCmd(srcDir, buildDir, outDir, listFile) {
   const target = listFile ?? path.join(outDir, 'bundles.json');
   fs.writeFileSync(target, JSON.stringify(list, null, 2) + '\n');
   console.log(JSON.stringify(list));
+  if (!Array.isArray(config.releaseSources)) throw new Error('config.json has no releaseSources list');
+  const sources = packReleaseSources(srcDir, config.releaseSources, outDir);
+  fs.writeFileSync(path.join(outDir, RELEASE_SOURCES_LIST), JSON.stringify(sources, null, 2) + '\n');
+  console.log(JSON.stringify(sources));
 }

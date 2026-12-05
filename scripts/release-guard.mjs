@@ -14,6 +14,8 @@
 // Network checks:
 //   registry  the version is not on the registry. A failed lookup fails the guard.
 //   bundles   each TeX bundle of the list is at the release URL of the version, with the pinned size and sha256.
+//   sources   each release source (a file that the release carries beside the bundles, such as xcolor.dtx) is at the
+//             same release URL, with the pinned size and sha256.
 //
 // Usage: node scripts/release-guard.mjs [<tarball>] [--build-only] [--bundle-url <url>] [--root <dir>] [--requirements <file>]
 //        node scripts/release-guard.mjs --after-publish <tarball>
@@ -45,6 +47,7 @@ const REQUIRED_KEYS = [
   "mtimeToleranceMs",
   "changelog",
   "bundlePins",
+  "sourcePins",
   "shippedBundlePins",
   "bundleUrlModule",
   "bundleUrlExport",
@@ -286,20 +289,30 @@ export async function defaultFetchAsset(url, { maxBytes, timeoutMs }) {
   return { status: 200, bytes, sha256: hash.digest("hex") };
 }
 
+/** The words of the two kinds of release asset in a message: the code prefix and the name. */
+const ASSET_KINDS = {
+  bundle: { noun: "TeX bundle", list: "TeX bundles" },
+  source: { noun: "release source", list: "release sources" },
+};
+
 /**
  * Checks that each TeX bundle of the pin list is at the release URL, with the pinned size and sha256.
+ * The same check serves the release sources: a source is a file that the release carries beside the bundles.
  *
  * @param {object} options
  * @param {unknown} options.pins The parsed list: { file, sha256, bytes } entries.
+ * @param {"bundle" | "source"} [options.kind] The kind of the pin list. It sets the problem codes and the words of the messages.
  * @param {string} options.baseUrl The release URL. `{version}` stands for the version.
  * @param {string} [options.version]
  * @param {(url: string, options: { maxBytes: number, timeoutMs: number }) => Promise<{ status: number, bytes: number, sha256: string }>} options.fetchAsset
  * @param {number} [options.timeoutMs]
  */
-export async function checkBundles({ pins, baseUrl, version, fetchAsset, timeoutMs = 180000 }) {
-  if (!Array.isArray(pins) || pins.length === 0) return [problem("bundle-pins", "the list of TeX bundles is not a list, or it is empty")];
+export async function checkBundles({ pins, baseUrl, version, fetchAsset, timeoutMs = 180000, kind = "bundle" }) {
+  const words = ASSET_KINDS[kind];
+  if (words === undefined) throw new Error(`unknown kind of release asset: ${kind}`);
+  if (!Array.isArray(pins) || pins.length === 0) return [problem(`${kind}-pins`, `the list of ${words.list} is not a list, or it is empty`)];
   const bad = pins.filter((pin) => !(BUNDLE_FILE.test(String(pin?.file)) && /^[0-9a-f]{64}$/.test(String(pin?.sha256)) && Number.isInteger(pin?.bytes) && pin.bytes > 0));
-  if (bad.length > 0) return bad.map((pin) => problem("bundle-pins", `the list of TeX bundles holds a bad entry: ${JSON.stringify(pin).slice(0, 120)}`));
+  if (bad.length > 0) return bad.map((pin) => problem(`${kind}-pins`, `the list of ${words.list} holds a bad entry: ${JSON.stringify(pin).slice(0, 120)}`));
   const base = (version === undefined ? baseUrl : baseUrl.replaceAll("{version}", version)).replace(/\/?$/, "/");
   const problems = [];
   for (const pin of pins) {
@@ -308,15 +321,15 @@ export async function checkBundles({ pins, baseUrl, version, fetchAsset, timeout
     try {
       got = await fetchAsset(url, { maxBytes: pin.bytes, timeoutMs });
     } catch (error) {
-      problems.push(problem("bundle-unreadable", `${pin.file} cannot be read at ${url}: ${firstLine(error?.message ?? error)}`, { path: pin.file }));
+      problems.push(problem(`${kind}-unreadable`, `${pin.file} cannot be read at ${url}: ${firstLine(error?.message ?? error)}`, { path: pin.file }));
       continue;
     }
     if (got.status !== 200) {
-      problems.push(problem("bundle-missing", `${pin.file} is not at ${url} (HTTP ${got.status}); upload it to the release`, { path: pin.file }));
+      problems.push(problem(`${kind}-missing`, `${pin.file} (${words.noun}) is not at ${url} (HTTP ${got.status}); upload it to the release`, { path: pin.file }));
     } else if (got.bytes !== pin.bytes) {
-      problems.push(problem("bundle-size", `${pin.file} at ${url} has ${got.bytes} bytes; the pin says ${pin.bytes}`, { path: pin.file }));
+      problems.push(problem(`${kind}-size`, `${pin.file} at ${url} has ${got.bytes} bytes; the pin says ${pin.bytes}`, { path: pin.file }));
     } else if (got.sha256 !== pin.sha256) {
-      problems.push(problem("bundle-sha256", `${pin.file} at ${url} has sha256 ${got.sha256}; the pin says ${pin.sha256}`, { path: pin.file }));
+      problems.push(problem(`${kind}-sha256`, `${pin.file} at ${url} has sha256 ${got.sha256}; the pin says ${pin.sha256}`, { path: pin.file }));
     }
   }
   return problems;
@@ -589,7 +602,30 @@ export async function runGuard({ argv, requirements, io }) {
     timeoutMs: requirements.fetchTimeoutMs,
   });
   lines.push(...report("bundles", bundles, `${pins?.length ?? 0} TeX bundles are at the release URL with the pinned size and sha256`));
-  const failed = registry.length + bundles.length > 0;
+  // The release sources are at the same release URL as the bundles.
+  let sourcePinList;
+  const sourceProblems = [];
+  try {
+    sourcePinList = JSON.parse(io.readText(requirements.sourcePins));
+  } catch (error) {
+    sourceProblems.push(problem("source-pins", `cannot read the pins of the release sources in ${requirements.sourcePins}: ${firstLine(error?.message ?? error)}`));
+  }
+  let releaseSources = sourceProblems;
+  if (sourceProblems.length === 0) {
+    releaseSources =
+      urlProblems.length > 0
+        ? [problem("source-url", "the release sources were not checked: the release URL is not known")]
+        : await checkBundles({
+            pins: sourcePinList,
+            baseUrl: args.bundleUrl ?? bundleUrl,
+            version: pkg.version,
+            fetchAsset: io.fetchAsset,
+            timeoutMs: requirements.fetchTimeoutMs,
+            kind: "source",
+          });
+  }
+  lines.push(...report("sources", releaseSources, `${sourcePinList?.length ?? 0} release sources are at the release URL with the pinned size and sha256`));
+  const failed = registry.length + bundles.length + releaseSources.length > 0;
   return { ok: !failed, lines: failed ? [...lines, footer] : lines };
 }
 
