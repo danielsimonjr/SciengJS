@@ -1,0 +1,92 @@
+{
+ "mutants": [
+  {
+   "id": "dl-1",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "    if (triangles > maxDrawingFacets) {",
+   "replacement": "    if (triangles >= maxDrawingFacets) {",
+   "equivalent": null
+  },
+  {
+   "id": "dl-2",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "    if (triangles > maxDrawingFacets) {",
+   "replacement": "    if (triangles > maxDrawingFacets + 1) {",
+   "equivalent": null
+  },
+  {
+   "id": "dl-3",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "    const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);\n    }\n",
+   "replacement": "    const triangles = solid.numTri();\n",
+   "equivalent": null
+  },
+  {
+   "id": "dl-4",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": " (maxDrawingFacets, the limit of the pdf drawing)",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "dl-5",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "the limit is ${maxDrawingFacets} (",
+   "replacement": "the limit is ${maxDrawingFacets - 1} (",
+   "equivalent": null
+  },
+  {
+   "id": "dl-6",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "    const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);\n    }\n    const { min, max } = solid.boundingBox();\n    const top = contoursWithArea(build.keep(solid.project()).toPolygons());\n    const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());\n    const turned = build.keep(solid.rotate([0, 0, -90]));\n    const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());\n    const colored = [...build.colors.values()].some((c) => c !== null);\n    const mesh = positionsOf(solid);\n    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };\n    return { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };\n",
+   "replacement": "    const { min, max } = solid.boundingBox();\n    const top = contoursWithArea(build.keep(solid.project()).toPolygons());\n    const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());\n    const turned = build.keep(solid.rotate([0, 0, -90]));\n    const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());\n    const colored = [...build.colors.values()].some((c) => c !== null);\n    const mesh = positionsOf(solid);\n    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };\n    const result = { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };\n        const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);\n    }\n    return result;\n",
+   "equivalent": null
+  },
+  {
+   "id": "dl-7",
+   "file": "src/mesh/backend-pdf.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "request.settings.maxCadFacets, request.settings.maxDrawingFacets);",
+   "replacement": "request.settings.maxCadFacets);",
+   "equivalent": null
+  },
+  {
+   "id": "dl-8",
+   "file": "src/config.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "  maxDrawingFacets: [1, Number.MAX_SAFE_INTEGER],\n",
+   "replacement": "  maxDrawingFacets: [0, Number.MAX_SAFE_INTEGER],\n",
+   "equivalent": null
+  },
+  {
+   "id": "dl-9",
+   "file": "src/config.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "    maxDrawingFacets: 100000,\n",
+   "replacement": "    maxDrawingFacets: 100001,\n",
+   "equivalent": null
+  },
+  {
+   "id": "dl-10",
+   "file": "src/config.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "  maxDrawingFacets: \"SCIENG_MAX_DRAWING_FACETS\",\n",
+   "replacement": "  maxDrawingFacets: \"SCIENG_MAX_DRAWING_FACET\",\n",
+   "equivalent": null
+  },
+  {
+   "id": "dl-11",
+   "file": "src/core.ts",
+   "test": "test/unit/mesh-drawing-limit.test.ts",
+   "original": "    maxDrawingFacets: cfg.maxDrawingFacets,\n",
+   "replacement": "",
+   "equivalent": null
+  }
+ ]
+}
