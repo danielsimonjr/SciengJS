@@ -27,6 +27,8 @@ const STRUCTURE: Record<string, { glyphs: number; paths: number }> = {
   "libs-logic-gates.tex": { glyphs: 0, paths: 3 },
   // A, B, C: 3 glyphs. 3 node outlines and 2 arrows of 2 paths each: 7 drawing paths.
   "libs-positioning-shapes.tex": { glyphs: 3, paths: 10 },
+  // B, o, x: 3 glyphs. 1 node outline. The rdf statement puts about, property and resource on the group, and the sanitiser removes them.
+  "libs-rdf.tex": { glyphs: 3, paths: 4 },
   // 2 H 2 + O 2 -> 2 H 2 O: 10 characters and an arrow of 3 glyphs; no drawing path.
   "mhchem-reaction.tex": { glyphs: 13, paths: 13 },
   // x, y: 2 glyphs. 2 node outlines and 1 arrow of 2 paths: 4 drawing paths.
@@ -72,6 +74,7 @@ describe("TikZ corpus", () => {
       expect({ glyphs: counts.glyphs, paths: counts.paths }).toEqual(want);
       const expected = readFileSync(join(CORPUS, entry.source.replace(/\.tex$/, ".expected.svg")), "utf8");
       expect(svg === expected).toBe(true);
-    });
+      // The limit is the time limit of the render (120000 ms): a guard against a hang. No test asserts a time. The first render of a bundle loads it.
+    }, 120000);
   }
 });

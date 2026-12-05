@@ -1,0 +1,92 @@
+{
+  "mutants": [
+    {
+      "id": "hf-1",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "Math.max(3, longestBacktickRun(content) + 1)",
+      "replacement": "Math.max(3, longestBacktickRun(content))",
+      "equivalent": null
+    },
+    {
+      "id": "hf-2",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "Math.max(3, longestBacktickRun(content) + 1)",
+      "replacement": "Math.max(2, longestBacktickRun(content) + 1)",
+      "equivalent": null
+    },
+    {
+      "id": "hf-3",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "Math.max(3, longestBacktickRun(content) + 1)",
+      "replacement": "Math.max(3, longestBacktickRun(content) + 2)",
+      "equivalent": null
+    },
+    {
+      "id": "hf-4",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "let longest = 0;",
+      "replacement": "let longest = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-5",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "text.matchAll(/`+/g)",
+      "replacement": "text.matchAll(/`/g)",
+      "equivalent": null
+    },
+    {
+      "id": "hf-6",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "Math.max(longest, run[0].length)",
+      "replacement": "Math.max(longest, run[0].length - 1)",
+      "equivalent": null
+    },
+    {
+      "id": "hf-7",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "Math.max(longest, run[0].length)",
+      "replacement": "run[0].length",
+      "equivalent": null
+    },
+    {
+      "id": "hf-8",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return `${fence}${language}\\n${content}\\n${fence}`;",
+      "replacement": "return `${fence}\\n${content}\\n${fence}`;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-9",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return `${fence}${language}\\n${content}\\n${fence}`;",
+      "replacement": "return `${fence}${language}\\n${content}\\n${fence}${fence}`;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-10",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const fence = \"`\".repeat(longestBacktickRun(text) + 1);",
+      "replacement": "const fence = \"`\".repeat(longestBacktickRun(text));",
+      "equivalent": null
+    },
+    {
+      "id": "hf-11",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const fence = \"`\".repeat(longestBacktickRun(text) + 1);",
+      "replacement": "const fence = \"`\".repeat(longestBacktickRun(text) + 2);",
+      "equivalent": null
+    }
+  ]
+}

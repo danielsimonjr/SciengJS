@@ -182,7 +182,13 @@ class Parser {
   private readonly names = new Map<string, Kind>();
   private readonly rawSatisfies: RawSatisfy[] = [];
 
-  constructor(private readonly tokens: Token[], private readonly lenient: boolean) {}
+  private readonly tokens: Token[];
+  private readonly lenient: boolean;
+
+  constructor(tokens: Token[], lenient: boolean) {
+    this.tokens = tokens;
+    this.lenient = lenient;
+  }
 
   run(): SysmlModel {
     this.members("package", undefined, undefined);
@@ -520,7 +526,12 @@ class Resolver {
   private readonly partDefs = new Map<string, PartDef>();
   private readonly requirementAddresses = new Set<string>();
 
-  constructor(private readonly model: SysmlModel, private readonly names: Map<string, Kind>) {
+  private readonly model: SysmlModel;
+  private readonly names: Map<string, Kind>;
+
+  constructor(model: SysmlModel, names: Map<string, Kind>) {
+    this.model = model;
+    this.names = names;
     for (const def of model.partDefs) this.partDefs.set(def.name, def);
     const walk = (list: Requirement[]): void => {
       for (const r of list) {

@@ -4,10 +4,11 @@
  * `out/fmt/scieng.fmt` (the format), and `src/texmf/tex` and `src/texmf/fonts` (the macro, TFM and PFB files).
  * A test that needs the build skips with a printed reason when the variable is not set.
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { TexEngine } from "../../src/tex/render.ts";
 import { TexTree } from "../../src/tex/vfs.ts";
+import { addFolder } from "./tex-folder.ts";
 
 /** The name of the environment variable that gives the build folder. */
 export const BUILD_DIR_VAR = "SCIENG_TEX_BUILD_DIR";
@@ -18,14 +19,6 @@ export interface TexBuild {
   format: { name: string; bytes: Uint8Array };
   /** A tree with the macro, TFM and PFB files. Files read on first use. */
   tree: TexTree;
-}
-
-function addFolder(tree: TexTree, dir: string): void {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) addFolder(tree, p);
-    else tree.add(e.name, () => new Uint8Array(readFileSync(p)));
-  }
 }
 
 /** Loads the build in the folder. */

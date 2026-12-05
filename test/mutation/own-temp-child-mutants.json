@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "own-temp-child-1",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "rmSync(temp, { recursive: true, force: true });",
+      "replacement": "void temp;",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-2",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "rmSync(temp, { recursive: true, force: true });",
+      "replacement": "rmSync(temp, { recursive: false, force: true });",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-3",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "TMP: temp, TEMP: temp, TMPDIR: temp",
+      "replacement": "TEMP: temp, TMPDIR: temp",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-4",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "TMP: temp, TEMP: temp, TMPDIR: temp",
+      "replacement": "TMP: temp, TMPDIR: temp",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-5",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "TMP: temp, TEMP: temp, TMPDIR: temp",
+      "replacement": "TMP: temp, TEMP: temp",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-6",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "env: { ...process.env, TMP",
+      "replacement": "env: { TMP",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-7",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "mkdtempSync(join(tmpdir(), prefix))",
+      "replacement": "mkdtempSync(join(tmpdir(), \"x-\"))",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-8",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "return JSON.parse(text.trim().split(\"\\n\").pop());",
+      "replacement": "return JSON.parse(text.trim().split(\"\\n\")[0]);",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-9",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "return JSON.parse(text.trim().split(\"\\n\").pop());",
+      "replacement": "return JSON.parse(text.split(\"\\n\").pop());",
+      "equivalent": null
+    },
+    {
+      "id": "own-temp-child-10",
+      "file": "test/support/own-temp-child.mjs",
+      "test": "test/scripts/own-temp-child.test.mjs",
+      "original": "  } finally {\n    rmSync(temp, { recursive: true, force: true });\n  }",
+      "replacement": "  } catch (err) {\n    throw err;\n  }",
+      "equivalent": null
+    }
+  ]
+}

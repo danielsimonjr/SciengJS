@@ -60,13 +60,13 @@ Each increment runs the steps below in order. The skills named in brackets hold 
 The release machine runs the steps below, in order. Replace `X.Y.Z` with the new version. Stop at the first step that fails. CI holds no publish job.
 
 1. Run `bun install --frozen-lockfile`. Run `bun run clean`.
-2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke`, `bun run test:node` and `bun run check:audit`.
+2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke`, `bun run test:node` and `bun run check:audit`. Run `bun run pins:sync --check`. The command fails when a pinned version differs from the lockfile.
 3. Run `bun run docs:check` and `bun run docs:comments`. They run `repo-tools check` and `repo-tools docs check` from the lockfile.
 4. Set `version` in `package.json`. Run `bun run changelog:build`: the command moves the fragments of `changes/` into `## [Unreleased]` and removes them. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`. Put an empty `## [Unreleased]` above it.
 5. Run `bun run build`. Run `bun run docs:map` to write the reports again. Commit the changes in a release pull request.
 6. Wait for every CI job of the pull request to pass. Merge the pull request.
 7. Make the annotated tag `vX.Y.Z` on the merge commit with `git tag -a`. The release guard refuses a lightweight tag. Push the tag.
-8. Wait for the `tex` workflow run on the tag commit. Download its `tex-build` artifact with `gh run download`. The artifact stays for 14 days.
+8. Wait for the `tex` workflow run on the tag commit. Download its `tex-build` artifact with `gh run download`. The artifact stays for 14 days. When the artifact has expired, run `gh workflow run tex.yml --ref vX.Y.Z`. Download the artifact of that run.
 9. Run `node tools/tex/check-bundles.mjs <artifact-folder>/bundles.json src/tex/bundles.json <artifact-folder>/release-sources.json src/tex/release-sources.json`. The command compares the size and the sha256 of each file with the pin. Stop when one file differs.
 10. Make the GitHub release `vX.Y.Z` with the notes of the CHANGELOG section. Upload every `.sctb` file that `src/tex/bundles.json` names, not only the first four. Upload every file that `src/tex/release-sources.json` names. The file `xcolor.dtx` is the source of the xcolor name tables.
 11. Run `bun run build`. Run `npm pack` to make the tarball.

@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "readme-config-1",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "    timeoutMs: 60000,",
+      "replacement": "    timeoutMs: 30000,",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-2",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "    maxImageBytes: 10485760,",
+      "replacement": "    maxImageBytes: 5242880,",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-3",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "    imageTimeoutMs: 15000,",
+      "replacement": "    imageTimeoutMs: 10000,",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-4",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "    maxDrawingFacets: 100000,",
+      "replacement": "    maxDrawingFacets: 50000,",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-5",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "    maxMemoryMb: 2048,",
+      "replacement": "    maxMemoryMb: 1024,",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-6",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "    allowNetwork: \"tex-bundles\",",
+      "replacement": "    allowNetwork: \"none\",",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-7",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "  browser: \"SCIENG_BROWSER\",",
+      "replacement": "  browser: \"SCIENG_CHROME\",",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-8",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "  cacheDir: \"SCIENG_CACHE_DIR\",",
+      "replacement": "  cacheDir: \"SCIENG_CACHE\",",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-9",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "  maxMathChars: \"SCIENG_MAX_MATH_CHARS\",",
+      "replacement": "  maxMathChars: \"SCIENG_MAX_MATH_CHARS\",\n  extraKey: \"SCIENG_EXTRA_KEY\",",
+      "equivalent": null
+    },
+    {
+      "id": "readme-config-10",
+      "file": "src/config.ts",
+      "test": "test/unit/readme-config.test.ts",
+      "original": "  configFile: \"SCIENG_CONFIG\",",
+      "replacement": "  configFile: \"SCIENG_CONFIG_FILE\",",
+      "equivalent": null
+    }
+  ]
+}

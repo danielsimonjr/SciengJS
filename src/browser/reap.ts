@@ -5,6 +5,8 @@ import { readBrowserRecords, removeProfile, type BrowserRecord } from "./profile
 import { describeThrown } from "../worker/thrown.ts";
 
 const REAP_POLL_MS = 200;
+/** The poll step of the sweep that waits for the processes that name a job folder. */
+const SWEEP_POLL_MS = REAP_POLL_MS;
 
 /** The calls that the reap of a job makes. A test gives its own. */
 export interface ReapDeps {
@@ -18,6 +20,13 @@ export interface ReapDeps {
   isRecordedBrowser: (record: BrowserRecord, folder: string) => boolean | undefined;
   /** Removes a folder, with the retry window in milliseconds. */
   removeFolder: (folder: string, windowMs: number) => Promise<void>;
+  /**
+   * Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.
+   * A helper such as the crash handler can leave the process group of its browser, and a group wait cannot see it. The
+   * caller sets it on a system with process groups when a browser started; on Windows a listing costs seconds and the tree
+   * kill already reaches each helper.
+   */
+  mustSweep: boolean;
 }
 
 const DEFAULT_REAP_DEPS: ReapDeps = {
@@ -26,6 +35,7 @@ const DEFAULT_REAP_DEPS: ReapDeps = {
   waitForGroups: waitForGroupsGone,
   isRecordedBrowser,
   removeFolder: removeProfile,
+  mustSweep: false,
 };
 
 /**
@@ -41,12 +51,13 @@ const DEFAULT_REAP_DEPS: ReapDeps = {
  */
 export async function reapJob(jobDir: string, waitMs: number, deps: Partial<ReapDeps> = {}): Promise<string[]> {
   const call: ReapDeps = { ...DEFAULT_REAP_DEPS, ...deps };
+  const deadline = Date.now() + waitMs;
   if (readdirSync(jobDir).length === 0) {
+    const problems = call.mustSweep ? await sweepHolding(jobDir, deadline, call) : [];
     rmdirSync(jobDir);
-    return [];
+    return problems;
   }
   const problems: string[] = [];
-  const deadline = Date.now() + waitMs;
   const sweepAt = Date.now() + waitMs / 2;
   try {
     const { records, unreadable } = readBrowserRecords(jobDir);
@@ -68,6 +79,7 @@ export async function reapJob(jobDir: string, waitMs: number, deps: Partial<Reap
       const alive = await call.waitForGroups(ids, deadline);
       if (alive.length > 0) problems.push(`the process groups ${alive.join(", ")} still hold a running process after the kill`);
     }
+    if (call.mustSweep) problems.push(...(await sweepHolding(jobDir, deadline, call)));
   } catch (err) {
     problems.push(`cannot kill the recorded browsers of the job folder ${jobDir}: ${messageOf(err)}`);
   }
@@ -94,6 +106,30 @@ export async function reapJob(jobDir: string, waitMs: number, deps: Partial<Reap
       }
     }
     await sleep(REAP_POLL_MS);
+  }
+}
+
+/**
+ * Lists the processes that name the job folder, kills each one once with its tree, and lists again until none runs or the
+ * deadline passes. It returns the problems: a failed listing, or the ids that still run at the deadline.
+ */
+async function sweepHolding(jobDir: string, deadline: number, call: ReapDeps): Promise<string[]> {
+  const killed = new Set<number>();
+  for (;;) {
+    let held: number[];
+    try {
+      held = call.listHolding(jobDir).map((entry) => entry.pid);
+    } catch (err) {
+      return [`cannot find the processes that hold the job folder ${jobDir}: ${messageOf(err)}`];
+    }
+    if (held.length === 0) return [];
+    if (Date.now() >= deadline) return [`the processes that name the job folder ${jobDir} still run after the kill: ${held.join(", ")}`];
+    const fresh = held.filter((pid) => !killed.has(pid));
+    if (fresh.length > 0) {
+      call.killTrees(fresh);
+      for (const pid of fresh) killed.add(pid);
+    }
+    await sleep(SWEEP_POLL_MS);
   }
 }
 

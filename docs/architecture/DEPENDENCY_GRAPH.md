@@ -110,7 +110,7 @@ The codebase is organized into the following modules:
 - Interfaces: `SciengConfig`, `ConfigDeps`
 - Types: `NetworkPolicy`
 - Functions: `defaultTexBundleUrl`, `loadConfig`
-- Constants: `DEFAULT_ASSETS_URL`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`
+- Constants: `DEFAULT_ASSETS_URL`, `ENV`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`
 
 ---
 
@@ -209,7 +209,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./tex/bundles.ts` | `texCoreFiles, BundleSettings` | Import |
+| `./tex/bundles.ts` | `serveBundles, texCoreFiles, BundleService, BundleSettings` | Import |
 
 **Exports:**
 - Interfaces: `BackendEntry`
@@ -450,9 +450,9 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `fs` | `mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync` |
+| `fs` | `mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, writeFileSync` |
 | `os` | `tmpdir` |
-| `path` | `join` |
+| `path` | `dirname, isAbsolute, join` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -462,7 +462,13 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `BrowserRecord`, `UnreadableRecord`
-- Functions: `setProfileRoot`, `hasProfileRoot`, `makeOwnJobFolder`, `makeProfile`, `recordBrowser`, `forgetBrowser`, `readBrowserRecords`, `removeProfile`
+- Functions:
+
+  ```text
+  setProfileRoot, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, forgetBrowser,
+  readBrowserRecords, singletonFolder, removeProfile
+  ```
+
 - Constants: `JOB_PREFIX`, `PROFILE_PREFIX`
 
 ---
@@ -483,7 +489,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/reap.ts` - Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.
+### `src/browser/reap.ts` - Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -526,7 +532,7 @@ The codebase is organized into the following modules:
 | `./launcher.ts` | `launchBrowser, BrowserProcess` | Import |
 | `./processes.ts` | `groupHasLiveProcess, waitForGroupsGone` | Import |
 | `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
-| `./reap.ts` | `reapJob` | Import |
+| `./reap.ts` | `reapJob, ReapDeps` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
@@ -567,6 +573,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../browser/input.ts` | `MAX_SCALE` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../assets.ts` | `bundledFontPathIn` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
@@ -576,7 +583,7 @@ The codebase is organized into the following modules:
 | `../raster/warnings.ts` | `rasterWarnings` | Import |
 
 **Exports:**
-- Functions: `readScale`, `render`, `renderPng`, `svgDocumentToPng`
+- Functions: `readScale`, `readCappedScale`, `render`, `renderPng`, `svgDocumentToPng`, `renderSvgStageToPng`
 
 ---
 
@@ -983,9 +990,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `MAX_SCALE` | Import |
-| `../errors.ts` | `RenderError` | Import |
-| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/backend-png.ts` | `readCappedScale, renderSvgStageToPng` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `../graph/text.ts` | `sourceText` | Import |
 | `./common.ts` | `readLenient, routesToBrowser` | Import |
@@ -1896,9 +1901,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `MAX_SCALE` | Import |
-| `../errors.ts` | `RenderError` | Import |
-| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./render.ts` | `renderSysmlSvg` | Import |
@@ -2037,9 +2040,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `MAX_SCALE` | Import |
-| `../errors.ts` | `RenderError` | Import |
-| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./stage.ts` | `renderTikzSvg` | Import |
@@ -2078,13 +2079,20 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `isRenderError, RENDER_ERROR_CODES, RenderError, RenderErrorCode` | Import |
 | `../timer.ts` | `timeoutSignal` | Import |
 | `./detect.ts` | `BundleName` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `BundleEntry`, `BundleSettings`
-- Functions: `cachePath`, `bundleUrl`, `findBundle`, `loadBundleBytes`, `unpackBundle`, `texCoreFiles`, `loadBundles`
+- Interfaces: `BundleEntry`, `BundleSettings`, `BundleService`
+- Types: `BundlePort`, `BundleLoader`, `BundleFiles`
+- Functions:
+
+  ```text
+  cachePath, bundleUrl, findBundle, loadBundleBytes, unpackBundle, texBundleFiles, texCoreFiles,
+  serveBundles, requestBundles, loadBundles
+  ```
+
 - Constants: `BUNDLES`, `CACHE_SUBFOLDER`
 
 ---
@@ -2200,7 +2208,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `TexEngine`, `RenderTexOptions`, `RenderTexResult`
-- Functions: `renderTex`
+- Functions: `firstTexError`, `fontNotLoadable`, `renderTex`
 
 ---
 
@@ -2236,7 +2244,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
-| `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleSettings` | Import |
+| `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, requestBundles, unpackBundle, BundlePort, BundleSettings` | Import |
 | `./detect.ts` | `detectBundles, sanitize, BundleName` | Import |
 | `./preamble.ts` | `splitPreamble` | Import |
 | `./render.ts` | `renderTex, RenderTexResult, TexEngine` | Import |
@@ -2244,7 +2252,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `LoadedCore`, `TikzSvg`
-- Functions: `loadCore`, `wrapSource`, `renderTikzSvg`
+- Functions: `loadCore`, `wrapSource`, `loadExtra`, `renderTikzSvg`
 
 ---
 
@@ -2354,6 +2362,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
 - Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
+- Constants: `DEFAULT_REAP_WAIT_MS`, `DEFAULT_TERMINATE_WAIT_MS`
 - Re-exports: `JOB_PREFIX`, `reapJob`, `ReapDeps`
 
 ---
@@ -2464,17 +2473,17 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 66 files |
+| `src/errors` | 0 files | 63 files |
 | `src/worker/protocol` | 3 files | 35 files |
 | `src/browser/render` | 12 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/browser/input` | 1 file | 12 files |
+| `src/graph/backend-png` | 8 files | 5 files |
 | `src/config` | 5 files | 7 files |
-| `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/browser/input` | 1 file | 10 files |
 | `src/mermaid/common` | 3 files | 8 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
@@ -2486,7 +2495,6 @@ The codebase is organized into the following modules:
 | `src/graph/dot` | 3 files | 6 files |
 | `src/mesh/read` | 3 files | 6 files |
 | `src/tex/render` | 7 files | 2 files |
-| `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
@@ -2504,6 +2512,7 @@ The codebase is organized into the following modules:
 | `src/browser/reap` | 4 files | 2 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/index` | 6 files | 0 files |
+| `src/math/source` | 3 files | 3 files |
 
 ---
 
@@ -2718,6 +2727,7 @@ graph TD
     N22 --> N47
     N22 --> N25
     N22 --> N28
+    N23 --> N17
     N23 --> N3
     N23 --> N0
     N23 --> N98
@@ -2766,7 +2776,6 @@ graph TD
     N41 --> N43
     N42 --> N3
     N42 --> N98
-    N42 --> N43
 ```
 
 ---
@@ -2776,17 +2785,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 444 |
+| Total Source Files | 477 |
 | Subsystems | 18 |
-| Total Lines of Code | 58152 |
-| Total Exports | 1046 |
+| Total Lines of Code | 61924 |
+| Total Exports | 1095 |
 | Total Re-exports | 204 |
-| Total Classes | 12 |
-| Total Interfaces | 192 |
-| Total Functions | 461 |
+| Total Classes | 13 |
+| Total Interfaces | 196 |
+| Total Functions | 495 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
-| Type-only Imports | 139 |
+| Type-only Imports | 145 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
