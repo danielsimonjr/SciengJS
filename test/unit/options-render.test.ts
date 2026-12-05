@@ -114,9 +114,11 @@ describe("a value that the option allows", () => {
     expect(new TextDecoder().decode(out.bytes)).toContain("<svg");
   });
 
-  test("a DOT graph renders to png with the scale 2", async () => {
-    const out = await renderIsolated({ type: "dot", format: "png", source: "digraph { a -> b }", options: { scale: 2 } }, CONFIG);
-    expect(Array.from(out.bytes.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47]);
+  test("a DOT graph renders to svg with an empty bag and with no bag", async () => {
+    for (const options of [{}, undefined]) {
+      const out = await renderIsolated({ type: "dot", format: "svg", source: "digraph { a -> b }", options }, CONFIG);
+      expect(new TextDecoder().decode(out.bytes)).toContain("<svg");
+    }
   });
 });
 

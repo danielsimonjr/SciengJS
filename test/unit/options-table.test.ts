@@ -192,6 +192,8 @@ describe("the range helper of the configuration", () => {
     expect(describeNumber({ min: 0, minExclusive: true, max: 90, maxExclusive: true })).toBe("a finite number greater than 0 and less than 90");
     expect(describeNumber({ min: 0 })).toBe("a finite number of at least 0");
     expect(describeNumber({})).toBe("a finite number");
+    expect(describeNumber({ integer: true, min: 1, max: 9, maxExclusive: true })).toBe("a whole number of at least 1 and less than 9");
+    expect(describeNumber({ integer: true, min: 0, minExclusive: true, max: 9 })).toBe("a whole number greater than 0 and not more than 9");
   });
 });
 
