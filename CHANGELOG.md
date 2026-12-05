@@ -23,6 +23,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Added
 
+- The `bdd` view of `sysml` shows the attributes of the whole base chain of a part def after its own attributes, nearest base first. Each inherited row ends with `(from Base)` and has a lighter colour. A redefined attribute shows once, as the nearest one. Each node of the view is now one kind of table node, so a node looks the same with or without inherited rows. The SVG of each `bdd` view changes. A cycle of specialization already rejected with `E_INPUT` and still does.
 - A test fails in three cases (`test/scripts/workflow-policy.test.mjs`; the rules are in `test/support/workflow-policy.mjs`). A checkout leaves the token in the git configuration. An action is not pinned by a full commit SHA with a version comment. A job installs a package from outside the lockfile. The checkouts of the test, smoke and browser-gate jobs of `ci.yml` now set `persist-credentials: false`.
 - `.github/dependabot.yml` proposes a weekly update of each pinned action (the SHA and its version comment together) and of each package of `bun.lock`. A new release waits 7 days before it is proposed.
 - `@danielsimonjr/repo-tools` 2.11.0 is a development dependency with an exact version, and `bun.lock` holds its hash. The architecture job installs it with `bun install --frozen-lockfile`. It no longer runs `npm install --global`. The scripts `docs:map`, `docs:check` and `docs:comments` run the tool, and a failed drift check prints `bun run docs:map` as the repair.

@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 425,
+    "totalFiles": 426,
     "totalModules": 3,
     "totalExports": 1003
   },
@@ -13043,6 +13043,36 @@
         ],
         "exports": []
       },
+      "test/unit/sysml-bdd-inherited.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/sysml/render.ts",
+            "imports": [
+              "renderSysmlSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/sysml-corpus.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -13982,10 +14012,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 425,
-    "totalSourceFiles": 425,
+    "totalTypeScriptFiles": 426,
+    "totalSourceFiles": 426,
     "totalModules": 3,
-    "totalLinesOfCode": 54756,
+    "totalLinesOfCode": 54968,
     "totalExports": 1003,
     "entryRoots": 130,
     "reachableFiles": 131,

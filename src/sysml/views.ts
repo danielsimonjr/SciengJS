@@ -67,14 +67,55 @@ function defHead(kind: string, name: string): string {
   return `${kind}\\n${escapeRecord(name)}`;
 }
 
+/** The colour of an inherited attribute row: lighter than the black of an own row. */
+const INHERITED_COLOR = "gray50";
+
+/** The text of a label that Graphviz reads as HTML: the three characters that start markup or an entity. */
+function htmlText(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/**
+ * The attributes that a part def inherits from its base chain, nearest base first. An attribute whose name the part
+ * def or a nearer base declares is skipped, so a redefined attribute shows once, as the nearest one.
+ */
+function inheritedAttributes(model: SysmlModel, def: PartDef): { attribute: Attribute; from: string }[] {
+  const shown = new Set(def.attributes.map((a) => a.name));
+  const out: { attribute: Attribute; from: string }[] = [];
+  for (const base of chain(model, def).slice(1)) {
+    for (const attribute of base.attributes) {
+      if (shown.has(attribute.name)) continue;
+      shown.add(attribute.name);
+      out.push({ attribute, from: base.name });
+    }
+  }
+  return out;
+}
+
+/**
+ * The one node of the bdd view: an HTML-like label with the kind and the name, then one left-aligned cell for each
+ * non-empty list of rows. A part def, a port def and an interface def use this node, with or without inherited rows, so
+ * that every node of a diagram has the same padding and alignment. A row of inherited text is lighter.
+ */
+function bddNode(kind: string, name: string, own: string[], inherited: string[], ports: string[]): string {
+  const rows = (lines: string[], color?: string): string =>
+    lines.map((l) => (color === undefined ? htmlText(l) : `<FONT COLOR="${color}">${htmlText(l)}</FONT>`) + '<BR ALIGN="LEFT"/>').join("");
+  const cells = [`<TR><TD>${kind}<BR/>${htmlText(name)}</TD></TR>`];
+  const attributes = rows(own) + rows(inherited, INHERITED_COLOR);
+  if (attributes !== "") cells.push(`<HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">${attributes}</TD></TR>`);
+  if (ports.length > 0) cells.push(`<HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">${rows(ports)}</TD></TR>`);
+  return `  ${q(name)} [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">${cells.join("")}</TABLE>>];`;
+}
+
 function bdd(model: SysmlModel, out: string[]): void {
-  out.push("  rankdir=TB;", "  node [shape=record];");
+  out.push("  rankdir=TB;", "  node [shape=none, margin=0];");
   for (const def of model.partDefs) {
-    const label = record(defHead("part def", def.name), def.attributes.map(attributeText), def.ports.map((p) => `port ${p.name} : ${p.type}`));
-    out.push(`  ${q(def.name)} [label="${label}"];`);
+    const ports = def.ports.map((p) => `port ${p.name} : ${p.type}`);
+    const inherited = inheritedAttributes(model, def).map((i) => `${attributeText(i.attribute)} (from ${i.from})`);
+    out.push(bddNode("part def", def.name, def.attributes.map(attributeText), inherited, ports));
   }
   const plain = (kind: string, def: PlainDef): void => {
-    out.push(`  ${q(def.name)} [label="${record(defHead(kind, def.name), def.attributes.map(attributeText))}"];`);
+    out.push(bddNode(kind, def.name, def.attributes.map(attributeText), [], []));
   };
   for (const def of model.portDefs) plain("port def", def);
   for (const def of model.interfaceDefs) plain("interface def", def);
