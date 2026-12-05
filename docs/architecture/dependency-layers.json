@@ -6178,6 +6178,19 @@
             "imports": [
               "stackOverflowError"
             ]
+          },
+          {
+            "file": "./thrown.ts",
+            "imports": [
+              "describeThrown"
+            ]
+          },
+          {
+            "file": "./wasm-limit.ts",
+            "imports": [
+              "installWasmLimit",
+              "WasmLimit"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -6296,6 +6309,12 @@
               "WorkerMessage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./thrown.ts",
+            "imports": [
+              "describeThrown"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -6318,6 +6337,39 @@
         ],
         "constants": [
           "JOB_PREFIX"
+        ]
+      },
+      "src/worker/thrown.ts": {
+        "description": "Describes any thrown value as a readable text. An Error gives its message (or its name when the message is empty).",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_THROWN_TEXT",
+          "describeThrown"
+        ],
+        "functions": [
+          "describeThrown"
+        ],
+        "constants": [
+          "MAX_THROWN_TEXT"
+        ]
+      },
+      "src/worker/wasm-limit.ts": {
+        "description": "The WebAssembly memory bound of a render worker. The heap limit of a worker (`resourceLimits`) does not count",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "installWasmLimit"
+        ],
+        "interfaces": [
+          "WasmLimit"
+        ],
+        "functions": [
+          "installWasmLimit"
         ]
       }
     },
@@ -6723,7 +6775,9 @@
       "files": [
         "src/worker/entry.ts",
         "src/worker/protocol.ts",
-        "src/worker/run.ts"
+        "src/worker/run.ts",
+        "src/worker/thrown.ts",
+        "src/worker/wasm-limit.ts"
       ]
     },
     {

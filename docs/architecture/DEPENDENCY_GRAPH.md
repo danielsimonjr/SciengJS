@@ -57,7 +57,7 @@ The codebase is organized into the following modules:
 - **svg**: 1 file
 - **sysml**: 8 files
 - **tex**: 17 files
-- **worker**: 3 files
+- **worker**: 5 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
@@ -2166,6 +2166,8 @@ The codebase is organized into the following modules:
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 | `../browser/profile.ts` | `setProfileRoot` | Import |
 | `../nesting.ts` | `stackOverflowError` | Import |
+| `./thrown.ts` | `describeThrown` | Import |
+| `./wasm-limit.ts` | `installWasmLimit, WasmLimit` | Import |
 
 ---
 
@@ -2203,11 +2205,28 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../timer.ts` | `checkDelay, sleep, startTimer` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
+| `./thrown.ts` | `describeThrown` | Import |
 
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
 - Functions: `reapJob`, `workerExecArgv`, `constructWorker`, `runInWorker`
 - Constants: `JOB_PREFIX`
+
+---
+
+### `src/worker/thrown.ts` - Describes any thrown value as a readable text. An Error gives its message (or its name when the message is empty).
+
+**Exports:**
+- Functions: `describeThrown`
+- Constants: `MAX_THROWN_TEXT`
+
+---
+
+### `src/worker/wasm-limit.ts` - The WebAssembly memory bound of a render worker. The heap limit of a worker (`resourceLimits`) does not count
+
+**Exports:**
+- Interfaces: `WasmLimit`
+- Functions: `installWasmLimit`
 
 ---
 
@@ -2331,6 +2350,7 @@ The codebase is organized into the following modules:
 | `src/mesh/threemf` | 4 files | 3 files |
 | `src/sysml/parse` | 4 files | 3 files |
 | `src/tex/bundles` | 4 files | 3 files |
+| `src/worker/run` | 6 files | 1 file |
 | `src/assets` | 1 file | 5 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/mermaid/backend-svg` | 6 files | 0 files |
@@ -2340,7 +2360,6 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-dfm` | 6 files | 0 files |
 | `src/mesh/backend-pdf` | 6 files | 0 files |
 | `src/mesh/backend-png` | 6 files | 0 files |
-| `src/mesh/cad-document` | 1 file | 5 files |
 
 ---
 
@@ -2494,25 +2513,27 @@ graph TD
         N96[entry]
         N97[protocol]
         N98[run]
+        N99[thrown]
+        N100[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N99[compare-layout.mjs]
-        N100[make-sources.mjs]
-        N101[measure.mjs]
+        N101[compare-layout.mjs]
+        N102[make-sources.mjs]
+        N103[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N102[measure.mjs]
+        N104[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N103[index.cjs]
+        N105[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N104[pinned.js]
-        N105[measure.mjs]
+        N106[pinned.js]
+        N107[measure.mjs]
     end
 
     N0 --> N3
@@ -2599,14 +2620,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 393 |
+| Total Source Files | 400 |
 | Subsystems | 18 |
-| Total Lines of Code | 50984 |
-| Total Exports | 930 |
+| Total Lines of Code | 51343 |
+| Total Exports | 936 |
 | Total Re-exports | 196 |
 | Total Classes | 9 |
-| Total Interfaces | 174 |
-| Total Functions | 399 |
+| Total Interfaces | 175 |
+| Total Functions | 403 |
 | Total Type Guards | 7 |
 | Total Enums | 0 |
 | Type-only Imports | 124 |
