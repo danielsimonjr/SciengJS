@@ -330,7 +330,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
 #### SysML views and options
 
 - `view`: `bdd` (the default), `ibd` or `requirements`. `root`: the name of a `part def`. `ibd` needs `root`. `root` with another view rejects. `lenient`: true or false.
-- `bdd` draws each `part def`, `port def` and `interface def` as a record node. The node shows the kind in ASCII (`part def`), the name, the attributes and the ports. A part usage draws a composition edge from its owner to its type. The edge has a filled diamond at the owner, and the name and the multiplicity at the type. `:>` draws an edge with an empty triangle at the base. Requirements are not in `bdd`.
+- `bdd` draws each `part def`, `port def` and `interface def` as one kind of node: a table with a border. A node has the same padding and the same alignment, with or without inherited attributes. The node shows the kind in ASCII (`part def`), the name, the attributes and the ports. A `part def` with a base also shows the attributes of its whole base chain after its own attributes, nearest base first. Each inherited attribute ends with `(from Base)`, where `Base` is the base that declares it, and has a lighter colour. An attribute that the node or a nearer base declares with the same name shows once, as the nearest one. A cycle of specialization rejects with `E_INPUT` that names the part def. A part usage draws a composition edge from its owner to its type. The edge has a filled diamond at the owner, and the name and the multiplicity at the type. `:>` draws an edge with an empty triangle at the base. Requirements are not in `bdd`.
 - `ibd` draws the root as a cluster, with the parts, ports and connections of the root and of its bases. Each part usage of the root is a record node with one field for each port of its type. Each port of the root is a node on the cluster. Each `connect` and `interface` is an edge between the two ports. An interface edge has the label `name : Def`.
 - `requirements` draws each requirement definition and each requirement usage as a record node with its attributes. A usage inside a requirement draws a containment edge from the owner. `: Def` draws a dashed edge to the definition. `:>` draws an edge with an empty triangle. Each `satisfy` draws a dashed edge from a node of its path to the requirement, with the label `<<satisfy>>`. Each path that a `satisfy` names is a node of this view: a `part def` as a record, and `Def.part` as `part : Type`.
 
@@ -506,6 +506,32 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Each timer of `src` goes through `src/timer.ts`. The helper refuses a delay that is not a whole number from 0 to 2^31-1. A test scans `src` for each timer call outside the helper.
 - A `png` scale that gives a side of less than 1 pixel rejects with `E_INPUT`, and the message names the option `scale`.
 
+
+#### The options of a render
+
+- One table in `src/options.ts` lists the options of each pair of input type and output format. Each option has a kind (`boolean`, `number`, `string` or `enum`), its range or its allowed values, and one line of documentation. The table is the one source of three things. The three are the TypeScript type of `options` for the pair, the check that `render` runs, and the option tables of the README. A test compares the option tables of the README with the table.
+- `render` checks the options after it finds the pair and before it starts a worker. These cases reject with `E_INPUT`:
+  - a key that the table does not list for the pair;
+  - a value of the wrong kind;
+  - a number outside its range;
+  - a string of the wrong length;
+  - an enum value that is not allowed.
+- The message names the option and what the option allows.
+- A key with the value `undefined` counts as absent. A key that the table does not list rejects also when its value is `undefined`.
+- A pair that the table lists with no option takes no option.
+- The checks of `render` run in a fixed order, and the first check that fails gives the error:
+  - the shape of the request (`E_INPUT`);
+  - the configuration (`E_CONFIG`);
+  - the input type and the output format (`E_INPUT`);
+  - the pair (`E_UNSUPPORTED`);
+  - the options (`E_INPUT`);
+  - the kind of the source, text or bytes (`E_INPUT`);
+  - the size of the source (`E_LIMIT`);
+  - the backend of the pair (`E_UNSUPPORTED`) and the browser stage (`E_STAGE_MISSING`).
+- A request with a bad option and a source over the size limit gives the error of the option.
+- The check of a number uses the range helper of the configuration (`src/range.ts`). Options and configuration values are two sets of names: a bad configuration value rejects with `E_CONFIG`, and a bad option rejects with `E_INPUT`.
+- The type of `options` follows the pair. An unknown key in an object literal is a compile error, and the run-time check rejects the same key with `E_INPUT`. A pair that this release does not support keeps an open option type, because the pair rejects with `E_UNSUPPORTED` before the options.
+- A rule that spans several options stays in the backend and rejects with `E_INPUT`. Two examples are `ibd` that needs `root`, and the pixel count of a `png` from `width`, `height` and `scale`.
 
 ### Nesting and the call stack (invariant I3)
 

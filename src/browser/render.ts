@@ -9,6 +9,7 @@ import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
 import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
 import { launchBrowser, type BrowserProcess } from "./launcher.ts";
+import { groupHasLiveProcess, waitForGroupsGone } from "./processes.ts";
 import { forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
 import { reapJob } from "./reap.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
@@ -678,7 +679,12 @@ async function stopBrowser(cdp: CdpConnection | undefined, child: BrowserProcess
   cdp?.close();
   killTree(child);
   // The kill is sure to end the process, but its exit event needs a moment. The wait gets a short floor.
-  return await waitForExit(child, Math.max(deadline, Date.now() + 1000));
+  const end = Math.max(deadline, Date.now() + 1000);
+  if (!(await waitForExit(child, end))) return false;
+  // The group of the browser holds its helpers, also the crash handler, whose command line names the job folder. The stop
+  // ends when no process of the group runs, so that no helper outlives the render.
+  if (IS_WINDOWS || child.pid === undefined) return true;
+  return (await waitForGroupsGone([child.pid], end)).length === 0;
 }
 
 /**
@@ -802,6 +808,9 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     // The removal retried for its own window. A browser that exited in that time is gone. Else the cleanup failed.
     await step(async () => {
       if (!hasEnded(started)) throw new RenderError("E_INTERNAL", "the browser did not stop after it was killed");
+      if (!IS_WINDOWS && started.pid !== undefined && groupHasLiveProcess(started.pid)) {
+        throw new RenderError("E_INTERNAL", "a helper process of the browser still runs after the browser was killed");
+      }
       if (started.pid !== undefined) forgetBrowser(started.pid, ownJob);
     });
   }

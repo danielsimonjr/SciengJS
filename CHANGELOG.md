@@ -4,12 +4,29 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+### Changed
+
+- BEHAVIOUR CHANGE: `render` checks the options of each pair against one table (`src/options.ts`) before it starts a worker. The type of `options` follows the pair. An option name that the pair does not list is a compile error in an object literal, and it rejects with `E_INPUT` at run time. A value that the option does not allow rejects with `E_INPUT`. The message names the option and what the option allows, for example `mermaid to svg takes no option scale; the options are lenient`.
+- BEHAVIOUR CHANGE: the `tikz` stage ignored an unknown option name. It now rejects each name except `margin` (all three formats) and `scale` (`png` only).
+- BEHAVIOUR CHANGE: a key that a pair lists and whose value is `undefined` now counts as absent in every pair. Before, `html` to `png` rejected `width`, `height`, `scale` and `selector` with the value `undefined`, and `html` to `md` rejected `browser` and `downloadImages` with that value. A key that a pair does not list rejects also when its value is `undefined`.
+- BEHAVIOUR CHANGE: the option check runs after the pair check. It runs before the source check, the size limit and the check of the browser stage. A request with a bad option now rejects with `E_INPUT` for the option. Before, a source of the wrong kind, a source over `maxSourceBytes` or a missing browser could reject first.
+- BEHAVIOUR CHANGE: the option `root` of `sysml` rejects an empty string at the check.
+- The typed options of each pair are these. The README lists each option with its allowed values, and a test compares that list with the table.
+  - `scale`: the `png` output of `dot`, `mermaid`, `math`, `tikz`, `plot`, `sysml`, `html`, `cad`, `step`, `iges` and `brep`.
+  - `lenient`: `mermaid`, `plot` and `sysml`. `margin`: `tikz`. `view` and `root`: `sysml`.
+  - `linearUnit`: `step` and `iges` to `html`, `png` and `glb`. `z`: `step`, `iges`, `brep` and `cad` to `dxf`.
+  - `title`: `cad` to `pdf`. `overhang`, `minWall` and `minGap`: `cad` to `md`.
+  - `width` and `height`: the `png` output of `html`, `step`, `iges`, `brep` and `cad`. `selector`: `html` to `png`.
+  - `browser` and `downloadImages`: `html` to `md`.
+- The call `render` has the type parameters `T` and `F` for the pair. A caller that passes an options variable of the type `Record<string, unknown>` must give the options as a literal or cast them. A request with a wide type, and a pair that this release does not support, keep the open option type.
+- The check of a configuration number and the check of a render option share one range helper (`src/range.ts`). The messages of the configuration do not change.
+
 ### Added
 
 - `HtmlPageResult.blockedCount` counts every request that the browser stage refused. The field is additive.
 - The browser gates prove two ends of a worker on each system: its time limit and its crash. Each end leaves no zombie and no process of the job folder. A third gate proves that the crash handler keeps its database in the job folder, with uploads off.
 - The egress tests aim each route also at an address of a network interface that is not loopback, with a positive control. A dedicated worker from http and from a blob is a new route.
-
+- The `bdd` view of `sysml` shows the attributes of the whole base chain of a part def after its own attributes, nearest base first. Each inherited row ends with `(from Base)` and has a lighter colour. A redefined attribute shows once, as the nearest one. Each node of the view is now one kind of table node, so a node looks the same with or without inherited rows. The SVG of each `bdd` view changes. A cycle of specialization already rejected with `E_INPUT` and still does.
 - A test fails in three cases (`test/scripts/workflow-policy.test.mjs`; the rules are in `test/support/workflow-policy.mjs`). A checkout leaves the token in the git configuration. An action is not pinned by a full commit SHA with a version comment. A job installs a package from outside the lockfile. The checkouts of the test, smoke and browser-gate jobs of `ci.yml` now set `persist-credentials: false`.
 - `.github/dependabot.yml` proposes a weekly update of each pinned action (the SHA and its version comment together) and of each package of `bun.lock`. A new release waits 7 days before it is proposed.
 - `@danielsimonjr/repo-tools` 2.11.0 is a development dependency with an exact version, and `bun.lock` holds its hash. The architecture job installs it with `bun install --frozen-lockfile`. It no longer runs `npm install --global`. The scripts `docs:map`, `docs:check` and `docs:comments` run the tool, and a failed drift check prints `bun run docs:map` as the repair.
@@ -43,7 +60,6 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 ### Fixed
 
 - Tests that failed under load: the job folder tests of `options-contract` and the profile test of `browser-render` count in a private temporary folder (`test/support/private-tmp.ts`), so a parallel render cannot change the count. The flag scan reads the files that git tracks. Each test that renders or scans has a limit from a measurement beside 48 busy loops on 12 cores. The screenshot test and the step png test give the render a limit below the test limit.
-
 - Behaviour change: a worker asks its parent to start each browser, and the render settles after the parent read the exit of each browser. Before, a time limit or a crash of the worker left a zombie browser on Linux and macOS. CI measured it under Bun and Node.
 - Behaviour change: a direct caller of `renderHtmlPage` gets a job folder of its own and the reap of a worker job, moved to `src/browser/reap.ts`. A `sciengjs-browser-*` folder no longer stays in the temporary folder when the removal of a profile fails.
 - Behaviour change: the guard of a recorded browser id reads the command line on each system and requires the job folder. Windows compared the image name only, so a reused id of another `chrome.exe` passed. A check that cannot run no longer kills the bare id.

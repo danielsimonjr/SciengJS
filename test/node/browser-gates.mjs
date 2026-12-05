@@ -232,7 +232,10 @@ function crashpadHandlers() {
   const uploads = [...settings.values()].filter((entry) => entry.uploadsEnabled || entry.lastUpload !== 0);
   const userAfter = userCrashFolders.map(stamp);
   const userChanged = userCrashFolders.filter((_, i) => userBefore[i] !== userAfter[i]);
-  gate("crashpad-stays-in-job", outside.length === 0 && uploads.length === 0 && userChanged.length === 0, {
+  // The handler is a helper of the browser: it ends with the render.
+  const stillRunning = crashpadHandlers().filter((entry) => entry.commandLine.includes(profileDir));
+  gate("crashpad-stays-in-job", outside.length === 0 && uploads.length === 0 && userChanged.length === 0 && stillRunning.length === 0, {
+    stillRunning: stillRunning.length,
     profileDir,
     outside: outside.map((entry) => entry.database),
     handlers: list,
