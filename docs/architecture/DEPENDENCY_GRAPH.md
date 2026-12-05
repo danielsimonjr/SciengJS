@@ -109,7 +109,7 @@ The codebase is organized into the following modules:
 - Interfaces: `SciengConfig`, `ConfigDeps`
 - Types: `NetworkPolicy`
 - Functions: `defaultTexBundleUrl`, `loadConfig`
-- Constants: `DEFAULT_ASSETS_URL`, `MIN_MAX_MEMORY_MB`
+- Constants: `DEFAULT_ASSETS_URL`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`
 
 ---
 
@@ -430,6 +430,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../config.ts` | `DEFAULT_PROFILE_REMOVE_MS` | Import |
 | `../errors.ts` | `RenderError, withCleanupFailure` | Import |
 | `../timer.ts` | `sleep, startTimer` | Import |
 | `./cdp.ts` | `CdpConnection, connectCdp` | Import |
@@ -2293,19 +2294,19 @@ The codebase is organized into the following modules:
 |------|--------------|------------|
 | `src/errors` | 0 files | 64 files |
 | `src/worker/protocol` | 3 files | 34 files |
+| `src/browser/render` | 9 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
-| `src/browser/render` | 8 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
 | `src/mesh/cad-build` | 7 files | 7 files |
 | `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/config` | 4 files | 7 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
-| `src/config` | 4 files | 6 files |
 | `src/mermaid/common` | 2 files | 8 files |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/tex/render` | 7 files | 2 files |
@@ -2591,12 +2592,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 399 |
 | Subsystems | 18 |
-| Total Lines of Code | 51648 |
-| Total Exports | 946 |
+| Total Lines of Code | 51675 |
+| Total Exports | 948 |
 | Total Re-exports | 196 |
 | Total Classes | 8 |
 | Total Interfaces | 178 |
-| Total Functions | 410 |
+| Total Functions | 411 |
 | Total Type Guards | 8 |
 | Total Enums | 0 |
 | Type-only Imports | 126 |

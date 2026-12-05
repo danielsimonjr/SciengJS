@@ -145,14 +145,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 780
+      "loc": 783
     },
     {
       "file": "src/config.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 296
+      "loc": 299
     },
     {
       "file": "src/core.ts",
@@ -1440,7 +1440,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 85
+      "loc": 100
     },
     {
       "file": "test/support/rejections.ts",
@@ -2210,7 +2210,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 58
+      "loc": 56
     },
     {
       "file": "test/unit/process-list.test.ts",
@@ -2252,7 +2252,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 182
+      "loc": 180
     },
     {
       "file": "test/unit/render-bom.test.ts",
@@ -2273,7 +2273,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 19
+      "loc": 29
     },
     {
       "file": "test/unit/render.test.ts",

@@ -112,6 +112,7 @@
         "exports": [
           "DEFAULT_ASSETS_URL",
           "defaultTexBundleUrl",
+          "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
           "loadConfig"
         ],
@@ -125,6 +126,7 @@
         ],
         "constants": [
           "DEFAULT_ASSETS_URL",
+          "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB"
         ]
       },
@@ -948,6 +950,12 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "../config.ts",
+            "imports": [
+              "DEFAULT_PROFILE_REMOVE_MS"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [

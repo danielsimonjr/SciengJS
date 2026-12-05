@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 399,
     "totalModules": 3,
-    "totalExports": 946
+    "totalExports": 948
   },
   "modules": {
     "tools": {
@@ -1190,6 +1190,13 @@
         ],
         "internalDependencies": [
           {
+            "file": "src/config.ts",
+            "imports": [
+              "DEFAULT_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/errors.ts",
             "imports": [
               "RenderError",
@@ -1313,6 +1320,7 @@
           "ConfigDeps",
           "DEFAULT_ASSETS_URL",
           "defaultTexBundleUrl",
+          "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
           "loadConfig"
         ]
@@ -7649,7 +7657,8 @@
           {
             "file": "src/browser/profile.ts",
             "imports": [
-              "PROFILE_PREFIX"
+              "PROFILE_PREFIX",
+              "removeProfile"
             ],
             "typeOnly": false
           },
@@ -7666,6 +7675,7 @@
           "makeJobFolder",
           "startStandIn",
           "stopStandIns",
+          "cleanupFixtures",
           "waitForExit",
           "writeRecord",
           "withoutListingTool",
@@ -11736,10 +11746,10 @@
           {
             "file": "test/support/reap.ts",
             "imports": [
+              "cleanupFixtures",
               "makeJobFolder",
               "startStandIn",
               "STAND_IN_IMAGE",
-              "stopStandIns",
               "waitForExit"
             ],
             "typeOnly": false
@@ -11926,11 +11936,11 @@
           {
             "file": "test/support/reap.ts",
             "imports": [
+              "cleanupFixtures",
               "exists",
               "makeJobFolder",
               "startStandIn",
               "STAND_IN_IMAGE",
-              "stopStandIns",
               "waitForExit",
               "withoutListingTool",
               "writeRecord"
@@ -13189,8 +13199,8 @@
     "totalTypeScriptFiles": 399,
     "totalSourceFiles": 399,
     "totalModules": 3,
-    "totalLinesOfCode": 51648,
-    "totalExports": 946,
+    "totalLinesOfCode": 51675,
+    "totalExports": 948,
     "entryRoots": 124,
     "reachableFiles": 125,
     "dormantFiles": 7,
@@ -13208,10 +13218,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
     "totalInterfaces": 178,
-    "totalFunctions": 410,
+    "totalFunctions": 411,
     "totalTypeGuards": 8,
     "totalEnums": 0,
-    "totalConstants": 115,
+    "totalConstants": 116,
     "totalReExports": 196
   },
   "reachability": {
