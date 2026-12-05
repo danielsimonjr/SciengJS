@@ -161,20 +161,29 @@ async function renderChecked(
   const remainingMs = Math.floor(cfg.timeoutMs - (performance.now() - started));
   if (remainingMs <= 0) throw new RenderError("E_TIMEOUT", `render did not finish within ${cfg.timeoutMs} ms`);
 
-  const out = await runInWorker(
-    {
-      moduleUrl: entry.moduleUrl,
-      backend: entry.backend,
-      request: {
-        type: req.type,
-        format: req.format,
-        source,
-        options: (req.options ?? {}) as RenderOptions,
-        settings,
+  // The service of the parent gives the worker the extra bundles of its source. It ends with the render, whatever the result.
+  const service = entry.serve?.(settings);
+  if (service !== undefined) settings.texBundles = service.port;
+  let out: Awaited<ReturnType<typeof runInWorker>>;
+  try {
+    out = await runInWorker(
+      {
+        moduleUrl: entry.moduleUrl,
+        backend: entry.backend,
+        ...(service === undefined ? {} : { ports: [service.port] }),
+        request: {
+          type: req.type,
+          format: req.format,
+          source,
+          options: (req.options ?? {}) as RenderOptions,
+          settings,
+        },
       },
-    },
-    { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb },
-  );
+      { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb },
+    );
+  } finally {
+    service?.close();
+  }
 
   return {
     bytes: out.bytes,

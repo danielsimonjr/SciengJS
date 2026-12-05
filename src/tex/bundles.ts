@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import type { NetworkPolicy } from "../config.ts";
-import { RenderError } from "../errors.ts";
+import { isRenderError, RENDER_ERROR_CODES, RenderError, type RenderErrorCode } from "../errors.ts";
 import { timeoutSignal } from "../timer.ts";
 import list from "./bundles.json" with { type: "json" };
 import type { BundleName } from "./detect.ts";
@@ -131,7 +131,9 @@ async function download(url: string, settings: BundleSettings, entry: BundleEntr
  * A download is allowed only when `allowNetwork` has `tex-bundles`. The download stops at the pinned size, and its size
  * and hash are checked in memory. Only a body that matches its pin goes to a temporary file in the cache folder, and a
  * rename then puts it in place. A wrong body rejects with `E_INTEGRITY` and writes no file. A bundle that is not cached,
- * with the download not allowed, rejects with `E_STAGE_MISSING`. Two loads of one bundle at the same time share one load.
+ * with the download not allowed, rejects with `E_STAGE_MISSING`. Two loads of one bundle at the same time in one thread share
+ * one load. A render worker is a thread of its own, so it does not share with the other workers: it asks the bundle service
+ * of the parent (`serveBundles`), which loads for all workers.
  */
 export function loadBundleBytes(entry: BundleEntry, settings: BundleSettings): Promise<Uint8Array> {
   const key = `${cachePath(entry, settings)}\0${entry.sha256}\0${bundleUrl(entry, settings)}`;
@@ -204,29 +206,161 @@ export function unpackBundle(bytes: Uint8Array): Map<string, Uint8Array> {
   return out;
 }
 
-/** The files of the core bundle in this process, by the pinned hash and the loader. A rejected load is not kept. */
-let coreFiles: { sha256: string; load: unknown; files: Promise<ReadonlyMap<string, Uint8Array>> } | undefined;
+/**
+ * A port of the global `MessageChannel`. This folder imports no worker module (a test checks it), so the type comes from the global.
+ * The port has the standard event API (`addEventListener`, `start`, `close`), which Node and Bun both give.
+ */
+export type BundlePort = InstanceType<typeof MessagePort>;
 
-const loadCoreFiles = async (settings: BundleSettings): Promise<ReadonlyMap<string, Uint8Array>> =>
-  unpackBundle(await loadBundleBytes(findBundle("core"), settings));
+/** Loads the checked files of one bundle. The default reads the cache or downloads, then unpacks. A test replaces it. */
+export type BundleLoader = (settings: BundleSettings, name: BundleName) => Promise<ReadonlyMap<string, Uint8Array>>;
+
+const loadBundleFiles: BundleLoader = async (settings, name) => unpackBundle(await loadBundleBytes(findBundle(name), settings));
+
+/** The files of each bundle in this process, kept while the pinned hash, the loader and the source stay the same. A rejected load is not kept. */
+const processFiles = new Map<BundleName, { sha256: string; load: BundleLoader; source: string; files: Promise<ReadonlyMap<string, Uint8Array>> }>();
+
+/**
+ * Returns the files of a bundle. The process loads, checks and unpacks each bundle once, also when many renders ask for it
+ * at the same time. The files stay while the source (the bundle URL and the cache folder) stays the same. A call with
+ * another source loads from that source and checks its file against the pin. A load that rejects is not kept, so a later
+ * call tries again. `load` is a parameter so that tests replace it.
+ */
+export function texBundleFiles(
+  name: BundleName,
+  settings: BundleSettings,
+  load: BundleLoader = loadBundleFiles,
+): Promise<ReadonlyMap<string, Uint8Array>> {
+  const sha256 = findBundle(name).sha256;
+  const source = JSON.stringify([settings.texBundleUrl, settings.cacheDir]);
+  const kept = processFiles.get(name);
+  if (kept?.sha256 === sha256 && kept.load === load && kept.source === source) return kept.files;
+  const files = load(settings, name);
+  processFiles.set(name, { sha256, load, source, files });
+  files.catch(() => {
+    if (processFiles.get(name)?.files === files) processFiles.delete(name);
+  });
+  return files;
+}
 
 /**
  * Returns the files of the core bundle. The parent process loads, checks and unpacks the bundle once. Each render
- * worker then gets a copy of the files, so a fresh worker does not read, hash and inflate the bundle again. A load
- * that rejects is not kept, so a later render tries again. `load` is a parameter so that tests replace it.
+ * worker then gets a copy of the files, so a fresh worker does not read, hash and inflate the bundle again.
  */
-export function texCoreFiles(
+export function texCoreFiles(settings: BundleSettings, load: BundleLoader = loadBundleFiles): Promise<ReadonlyMap<string, Uint8Array>> {
+  return texBundleFiles("core", settings, load);
+}
+
+/** The files of the bundles that a request names, by bundle name, in the order of the names. */
+export type BundleFiles = Map<BundleName, ReadonlyMap<string, Uint8Array>>;
+
+/** One request of a render worker to the service: the bundles that its source needs besides the core bundle. */
+interface BundleRequest {
+  id: number;
+  names: readonly BundleName[];
+}
+
+/** The one answer of the service: the files, or the code and the message of the error. */
+interface BundleReply {
+  id?: number;
+  files?: BundleFiles;
+  error?: { code: RenderErrorCode; message: string };
+}
+
+/** The service of one render job: the port of the worker, and the call that ends the service. */
+export interface BundleService {
+  /** The port for the render worker. It moves to the worker with the job. */
+  port: BundlePort;
+  /** Ends the service. The parent calls it when the render is over, whatever its result. */
+  close(): void;
+}
+
+/** The request of a message, or `undefined` for a message of a wrong shape. A name that is not a bundle is a wrong shape. */
+function readRequest(message: unknown): BundleRequest | undefined {
+  if (typeof message !== "object" || message === null) return undefined;
+  const { id, names } = message as { id?: unknown; names?: unknown };
+  if (typeof id !== "number" || !Array.isArray(names)) return undefined;
+  const known = BUNDLES.map((b) => b.name) as string[];
+  if (!names.every((n) => typeof n === "string" && known.includes(n))) return undefined;
+  return { id, names: names as BundleName[] };
+}
+
+/** The error of a failed load, in the form that goes over the port. Any thrown value that is not a render error is internal. */
+function replyError(id: number | undefined, err: unknown): BundleReply {
+  return isRenderError(err)
+    ? { id, error: { code: err.code, message: err.message } }
+    : { id, error: { code: "E_INTERNAL", message: `the TeX bundle service failed: ${err instanceof Error ? err.message : String(err)}` } };
+}
+
+/**
+ * Opens the bundle service of one render job in the parent process. A render worker has its own copy of this module, and
+ * so its own list of loads that run. The worker sends the names of the extra bundles to the service instead, and the
+ * service loads each bundle once for all workers of the process (see `texBundleFiles`). A cold cache is then filled by
+ * one download, and a warm cache is read, hashed and unpacked once. The worker names only a bundle of the list: the
+ * folder, the URL and the time limit come from the settings of the parent. A load that fails answers with the code and the
+ * message of its error. `load` and `channel` are parameters so that tests replace them.
+ */
+export function serveBundles(
   settings: BundleSettings,
-  load: (settings: BundleSettings) => Promise<ReadonlyMap<string, Uint8Array>> = loadCoreFiles,
-): Promise<ReadonlyMap<string, Uint8Array>> {
-  const sha256 = findBundle("core").sha256;
-  if (coreFiles?.sha256 === sha256 && coreFiles.load === load) return coreFiles.files;
-  const files = load(settings);
-  coreFiles = { sha256, load, files };
-  files.catch(() => {
-    if (coreFiles?.files === files) coreFiles = undefined;
+  load: BundleLoader = loadBundleFiles,
+  channel: InstanceType<typeof MessageChannel> = new MessageChannel(),
+): BundleService {
+  const { port1, port2 } = channel;
+  const answer = async (message: unknown): Promise<BundleReply> => {
+    const id = (message as { id?: unknown } | null)?.id;
+    const replyId = typeof id === "number" ? id : undefined;
+    // Whatever goes wrong in the parent answers the worker with an error. The worker never waits for a reply that does not come.
+    try {
+      const request = readRequest(message);
+      if (request === undefined) throw new RenderError("E_INTERNAL", "a request of the TeX bundle service has a wrong shape");
+      const loaded = await Promise.all(request.names.map((name) => texBundleFiles(name, settings, load)));
+      return { id: request.id, files: new Map(request.names.map((name, i) => [name, loaded[i]!] as const)) };
+    } catch (err) {
+      return replyError(replyId, err);
+    }
+  };
+  // A reply that comes after the close goes nowhere: a message to a closed port is dropped without an error.
+  port1.addEventListener("message", (event: Event) => void answer((event as unknown as { data: unknown }).data).then((reply) => port1.postMessage(reply)));
+  port1.start();
+  return { port: port2, close: () => port1.close() };
+}
+
+let lastRequestId = 0;
+
+/**
+ * Asks the service of the parent for extra bundles. The answer holds the files of each named bundle. An error of the
+ * parent keeps its code. A service that ends before it answers rejects with `E_INTERNAL`.
+ */
+export function requestBundles(port: BundlePort, names: readonly BundleName[]): Promise<BundleFiles> {
+  lastRequestId += 1;
+  const id = lastRequestId;
+  return new Promise<BundleFiles>((resolve, reject) => {
+    const done = (): void => {
+      port.removeEventListener("message", onMessage);
+      port.removeEventListener("close", onClose);
+    };
+    const onMessage = (event: Event): void => {
+      const reply = (event as unknown as { data: BundleReply | null }).data;
+      if (reply?.id !== id) return;
+      done();
+      if (reply.error !== undefined) {
+        const code = (RENDER_ERROR_CODES as readonly string[]).includes(reply.error.code) ? reply.error.code : "E_INTERNAL";
+        reject(new RenderError(code, reply.error.message));
+      } else if (reply.files === undefined) {
+        reject(new RenderError("E_INTERNAL", "an answer of the TeX bundle service holds no files"));
+      } else {
+        resolve(reply.files);
+      }
+    };
+    const onClose = (): void => {
+      done();
+      reject(new RenderError("E_INTERNAL", "the TeX bundle service ended before it answered"));
+    };
+    port.addEventListener("message", onMessage);
+    port.addEventListener("close", onClose);
+    port.start();
+    port.postMessage({ id, names } satisfies BundleRequest);
   });
-  return files;
 }
 
 /** Loads the named bundles and returns the files of each, in the order of the names. A name twice loads once. */

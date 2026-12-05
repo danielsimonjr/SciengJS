@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 435,
+    "totalFiles": 438,
     "totalModules": 3,
-    "totalExports": 1026
+    "totalExports": 1035
   },
   "modules": {
     "tools": {
@@ -4818,7 +4818,9 @@
           {
             "file": "src/tex/bundles.ts",
             "imports": [
+              "serveBundles",
               "texCoreFiles",
+              "BundleService",
               "BundleSettings"
             ],
             "typeOnly": false
@@ -5366,7 +5368,10 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "isRenderError",
+              "RENDER_ERROR_CODES",
+              "RenderError",
+              "RenderErrorCode"
             ],
             "typeOnly": false
           },
@@ -5395,7 +5400,14 @@
           "findBundle",
           "loadBundleBytes",
           "unpackBundle",
+          "BundlePort",
+          "BundleLoader",
+          "texBundleFiles",
           "texCoreFiles",
+          "BundleFiles",
+          "BundleService",
+          "serveBundles",
+          "requestBundles",
           "loadBundles"
         ]
       },
@@ -5861,7 +5873,9 @@
               "findBundle",
               "loadBundleBytes",
               "loadBundles",
+              "requestBundles",
               "unpackBundle",
+              "BundlePort",
               "BundleSettings"
             ],
             "typeOnly": false
@@ -5904,6 +5918,7 @@
           "loadCore",
           "wrapSource",
           "TikzSvg",
+          "loadExtra",
           "renderTikzSvg"
         ]
       },
@@ -7214,6 +7229,8 @@
         ],
         "nodeDependencies": [
           "node:fs",
+          "node:http",
+          "node:net",
           "node:os",
           "node:path",
           "node:url"
@@ -8364,6 +8381,22 @@
               "WorkerJob"
             ],
             "typeOnly": true
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "test/support/stubs/stub-bundles.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tex/bundles.ts",
+            "imports": [
+              "requestBundles"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -13510,6 +13543,130 @@
         ],
         "exports": []
       },
+      "test/unit/tex-bundle-service.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:worker_threads"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/bundles.ts",
+            "imports": [
+              "requestBundles",
+              "serveBundles",
+              "texBundleFiles",
+              "BundleLoader"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "BundleName"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/tex-bundle-wiring.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:http",
+          "node:net",
+          "node:os",
+          "node:path",
+          "node:url",
+          "node:worker_threads"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "Registry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/bundles.ts",
+            "imports": [
+              "serveBundles",
+              "BundleLoader",
+              "BundleService"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/stage.ts",
+            "imports": [
+              "loadExtra"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "BundleName"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/tex-bundles.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -14271,11 +14428,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 435,
-    "totalSourceFiles": 435,
+    "totalTypeScriptFiles": 438,
+    "totalSourceFiles": 438,
     "totalModules": 3,
-    "totalLinesOfCode": 56475,
-    "totalExports": 1026,
+    "totalLinesOfCode": 57122,
+    "totalExports": 1035,
     "entryRoots": 132,
     "reachableFiles": 133,
     "dormantFiles": 7,
@@ -14283,17 +14440,17 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 133,
+    "totalTypeOnlyImports": 135,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 74,
+    "unusedExportsCount": 75,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 9,
-    "totalInterfaces": 189,
-    "totalFunctions": 453,
+    "totalInterfaces": 190,
+    "totalFunctions": 458,
     "totalTypeGuards": 9,
     "totalEnums": 0,
     "totalConstants": 126,

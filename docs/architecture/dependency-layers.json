@@ -400,7 +400,9 @@
           {
             "file": "./tex/bundles.ts",
             "imports": [
+              "serveBundles",
               "texCoreFiles",
+              "BundleService",
               "BundleSettings"
             ]
           }
@@ -5779,7 +5781,10 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "isRenderError",
+              "RENDER_ERROR_CODES",
+              "RenderError",
+              "RenderErrorCode"
             ]
           },
           {
@@ -5805,12 +5810,16 @@
           "findBundle",
           "loadBundleBytes",
           "unpackBundle",
+          "texBundleFiles",
           "texCoreFiles",
+          "serveBundles",
+          "requestBundles",
           "loadBundles"
         ],
         "interfaces": [
           "BundleEntry",
-          "BundleSettings"
+          "BundleSettings",
+          "BundleService"
         ],
         "functions": [
           "cachePath",
@@ -5818,7 +5827,10 @@
           "findBundle",
           "loadBundleBytes",
           "unpackBundle",
+          "texBundleFiles",
           "texCoreFiles",
+          "serveBundles",
+          "requestBundles",
           "loadBundles"
         ],
         "constants": [
@@ -6392,7 +6404,9 @@
               "findBundle",
               "loadBundleBytes",
               "loadBundles",
+              "requestBundles",
               "unpackBundle",
+              "BundlePort",
               "BundleSettings"
             ]
           },
@@ -6429,6 +6443,7 @@
         "exports": [
           "loadCore",
           "wrapSource",
+          "loadExtra",
           "renderTikzSvg"
         ],
         "interfaces": [
@@ -6438,6 +6453,7 @@
         "functions": [
           "loadCore",
           "wrapSource",
+          "loadExtra",
           "renderTikzSvg"
         ]
       },

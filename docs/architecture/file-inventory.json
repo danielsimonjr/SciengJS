@@ -1,11 +1,11 @@
 {
-  "totalFiles": 435,
+  "totalFiles": 438,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 133,
     "test-only": 0,
     "orphan": 7,
-    "test": 251,
+    "test": 254,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 44,
     "src": 140,
-    "tests": 251
+    "tests": 254
   },
   "byPackage": {
-    "(root)": 302,
+    "(root)": 305,
     "@danielsimonjr/sciengjs": 133
   },
   "files": [
@@ -187,7 +187,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 205
+      "loc": 214
     },
     {
       "file": "src/errors.ts",
@@ -747,7 +747,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 86
+      "loc": 94
     },
     {
       "file": "src/scan-work.ts",
@@ -845,7 +845,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 244
+      "loc": 378
     },
     {
       "file": "src/tex/detect.ts",
@@ -908,7 +908,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 140
+      "loc": 153
     },
     {
       "file": "src/tex/tfm.ts",
@@ -971,7 +971,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 76
+      "loc": 84
     },
     {
       "file": "src/worker/run.ts",
@@ -1167,7 +1167,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 35
+      "loc": 75
     },
     {
       "file": "test/integration/viewer-watch.test.ts",
@@ -1609,6 +1609,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 20
+    },
+    {
+      "file": "test/support/stubs/stub-bundles.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 22
     },
     {
       "file": "test/support/stubs/stub-dot.ts",
@@ -2598,6 +2605,20 @@
       "loc": 273
     },
     {
+      "file": "test/unit/tex-bundle-service.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 274
+    },
+    {
+      "file": "test/unit/tex-bundle-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 152
+    },
+    {
       "file": "test/unit/tex-bundles.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2616,7 +2637,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 217
+      "loc": 204
     },
     {
       "file": "test/unit/tex-detect.test.ts",

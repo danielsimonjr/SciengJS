@@ -208,7 +208,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./tex/bundles.ts` | `texCoreFiles, BundleSettings` | Import |
+| `./tex/bundles.ts` | `serveBundles, texCoreFiles, BundleService, BundleSettings` | Import |
 
 **Exports:**
 - Interfaces: `BackendEntry`
@@ -2052,13 +2052,20 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `isRenderError, RENDER_ERROR_CODES, RenderError, RenderErrorCode` | Import |
 | `../timer.ts` | `timeoutSignal` | Import |
 | `./detect.ts` | `BundleName` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `BundleEntry`, `BundleSettings`
-- Functions: `cachePath`, `bundleUrl`, `findBundle`, `loadBundleBytes`, `unpackBundle`, `texCoreFiles`, `loadBundles`
+- Interfaces: `BundleEntry`, `BundleSettings`, `BundleService`
+- Types: `BundlePort`, `BundleLoader`, `BundleFiles`
+- Functions:
+
+  ```text
+  cachePath, bundleUrl, findBundle, loadBundleBytes, unpackBundle, texBundleFiles, texCoreFiles,
+  serveBundles, requestBundles, loadBundles
+  ```
+
 - Constants: `BUNDLES`, `CACHE_SUBFOLDER`
 
 ---
@@ -2210,7 +2217,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
-| `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, unpackBundle, BundleSettings` | Import |
+| `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, requestBundles, unpackBundle, BundlePort, BundleSettings` | Import |
 | `./detect.ts` | `detectBundles, sanitize, BundleName` | Import |
 | `./preamble.ts` | `splitPreamble` | Import |
 | `./render.ts` | `renderTex, RenderTexResult, TexEngine` | Import |
@@ -2218,7 +2225,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `LoadedCore`, `TikzSvg`
-- Functions: `loadCore`, `wrapSource`, `renderTikzSvg`
+- Functions: `loadCore`, `wrapSource`, `loadExtra`, `renderTikzSvg`
 
 ---
 
@@ -2750,17 +2757,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 435 |
+| Total Source Files | 438 |
 | Subsystems | 18 |
-| Total Lines of Code | 56475 |
-| Total Exports | 1026 |
+| Total Lines of Code | 57122 |
+| Total Exports | 1035 |
 | Total Re-exports | 203 |
 | Total Classes | 9 |
-| Total Interfaces | 189 |
-| Total Functions | 453 |
+| Total Interfaces | 190 |
+| Total Functions | 458 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
-| Type-only Imports | 133 |
+| Type-only Imports | 135 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
