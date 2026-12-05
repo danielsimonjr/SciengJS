@@ -84,8 +84,8 @@
       "id": "ne-11",
       "file": "src/sysml/parse.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "      if (depth > MAX_NESTING) throw nestingError(\"SysML source\", token.line);",
-      "replacement": "      if (depth > MAX_NESTING + 1) throw nestingError(\"SysML source\", token.line);",
+      "original": "      if (depth > MAX_NESTING) throw nestingError(\"SysML source\", token.line, token.column);",
+      "replacement": "      if (depth > MAX_NESTING + 1) throw nestingError(\"SysML source\", token.line, token.column);",
       "equivalent": null
     },
     {

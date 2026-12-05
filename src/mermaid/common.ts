@@ -4,9 +4,13 @@ import { FORBIDDEN_CHAR_WARNING, xmlSafe } from "../svg/safe.ts";
 /** The three Mermaid diagram kinds that the native layouts draw. */
 export type DiagramKind = "class" | "state" | "sequence";
 
-/** One content line of a source: its one-based number and its trimmed text. */
+/**
+ * One content line of a source: its one-based number, the one-based column of the first character of its text in the
+ * source line (in UTF-16 code units, after the white space that `trim` removes), and its trimmed text.
+ */
 export interface ContentLine {
   readonly number: number;
+  readonly column: number;
   readonly text: string;
 }
 
@@ -20,6 +24,8 @@ export interface Context {
 export interface Source extends Context {
   readonly kind: DiagramKind;
   readonly headerLine: number;
+  /** The column of the header on its line, as the column of a content line. */
+  readonly headerColumn: number;
   readonly lines: ContentLine[];
 }
 
@@ -59,14 +65,15 @@ export function readLenient(options: Record<string, unknown>, extra: readonly st
 }
 
 /**
- * Handles a construct that the grammar does not accept. Without lenient it rejects with E_INPUT on its line.
- * With lenient it records a warning on its line and returns, so that the caller can skip the construct.
+ * Handles a construct that the grammar does not accept. Without lenient it rejects with E_INPUT on the line and at the
+ * column of the construct. With lenient it records a warning on its line and returns, so that the caller can skip the
+ * construct.
  */
-export function outside(ctx: Context, line: number, text: string, why: string): void {
+export function outside(ctx: Context, row: ContentLine, why: string): void {
   if (!ctx.lenient) {
-    throw inputError(line, `${why}: "${text}"`);
+    throw inputError(row.number, `${why}: "${row.text}"`, row.column);
   }
-  ctx.warnings.push(`line ${line}: skipped the unsupported construct "${text}"`);
+  ctx.warnings.push(`line ${row.number}: skipped the unsupported construct "${row.text}"`);
 }
 
 /**
@@ -108,26 +115,28 @@ function scanContent(source: string, ctx: Context): ContentLine[] {
 
   for (let index = 0; index < raw.length; index += 1) {
     const number = index + 1;
-    const text = (raw[index] ?? "").trim();
+    const full = raw[index] ?? "";
+    const text = full.trim();
+    const column = full.length - full.trimStart().length + 1;
     if (text === "") continue;
     if (content.length === 0 && text === "---") {
       const close = raw.findIndex((line, at) => at > index && line.trim() === "---");
       if (close < 0) {
-        throw inputError(number, "the front matter is not closed by a line of three dashes");
+        throw inputError(number, "the front matter is not closed by a line of three dashes", column);
       }
-      outside(ctx, number, text, "the front matter is outside the supported grammar");
+      outside(ctx, { number, column, text }, "the front matter is outside the supported grammar");
       index = close;
       continue;
     }
     if (text.startsWith("%%{")) {
-      outside(ctx, number, text, "a directive is outside the supported grammar");
+      outside(ctx, { number, column, text }, "a directive is outside the supported grammar");
       continue;
     }
     if (text.startsWith("%%")) continue;
     if (xmlSafe(text) !== text) {
       ctx.warnings.push(`line ${number}: ${FORBIDDEN_CHAR_WARNING}`);
     }
-    content.push({ number, text });
+    content.push({ number, column, text });
   }
   return content;
 }
@@ -141,18 +150,18 @@ function headerOf(content: ContentLine[], ctx: Context): Source {
   const word = head.text.split(/\s+/)[0] ?? "";
   const kind = HEADERS.get(head.text);
   if (kind !== undefined) {
-    return { kind, headerLine: head.number, lines: content.slice(1), lenient: ctx.lenient, warnings: ctx.warnings };
+    return { kind, headerLine: head.number, headerColumn: head.column, lines: content.slice(1), lenient: ctx.lenient, warnings: ctx.warnings };
   }
   if (OTHER_TYPES.has(word)) {
     throw new RenderError(
       "E_UNSUPPORTED",
       `line ${head.number}: ${word} diagrams need the browser stage; ` +
         "the native layouts draw classDiagram, stateDiagram-v2 and sequenceDiagram",
-      { line: head.number },
+      { line: head.number, column: head.column },
     );
   }
   if (HEADERS.has(word)) {
-    throw inputError(head.number, `the header ${word} takes no other text on its line`);
+    throw inputError(head.number, `the header ${word} takes no other text on its line`, head.column);
   }
-  throw inputError(head.number, `"${head.text}" does not name a Mermaid diagram type that this release draws`);
+  throw inputError(head.number, `"${head.text}" does not name a Mermaid diagram type that this release draws`, head.column);
 }

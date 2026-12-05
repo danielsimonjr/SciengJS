@@ -129,6 +129,8 @@ try {
 | `E_INTEGRITY` | a downloaded file does not have its expected hash |
 | `E_INTERNAL` | a defect in the engine. Please report the defect |
 
+An error can also carry `line` and `column`. Both are one-based. The column counts UTF-16 code units of the source line. A stage sets the column only when it knows the position. SysML, the native Mermaid layouts and the TeX package check set it. DOT and the TeX engine give the line only.
+
 ## Configuration
 
 Each render takes an optional configuration as its second argument. An environment variable or a configuration file can also set each value.

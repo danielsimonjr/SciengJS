@@ -1,7 +1,18 @@
-import { inputError } from "../errors.ts";
+import { inputError, type RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { tokenize, type Token } from "./tokens.ts";
 import { xmlSafe } from "../svg/safe.ts";
+
+/** The position of a token: its one-based line and its one-based column in UTF-16 code units. A `Token` is a `Pos`. */
+interface Pos {
+  readonly line: number;
+  readonly column: number;
+}
+
+/** The E_INPUT error of a failure at a position. The message holds the line, and the error holds the line and the column. */
+function reject(at: Pos, message: string): RenderError {
+  return inputError(at.line, message, at.column);
+}
 
 /** An attribute: its name, its type name, its literal value as written, and its line. */
 export interface Attribute {
@@ -17,6 +28,8 @@ export interface PartUsage {
   type: string;
   multiplicity: string | undefined;
   line: number;
+  /** The one-based column of the first token of the statement, in UTF-16 code units. */
+  column: number;
 }
 
 /** A port usage inside a part def. */
@@ -24,6 +37,7 @@ export interface PortUsage {
   name: string;
   type: string;
   line: number;
+  column: number;
 }
 
 /** One end of a connection: a port of a part usage, or a port of the enclosing definition when `part` is undefined. */
@@ -39,6 +53,7 @@ export interface Connection {
   from: End;
   to: End;
   line: number;
+  column: number;
 }
 
 /** A part def with its members. */
@@ -50,6 +65,7 @@ export interface PartDef {
   ports: PortUsage[];
   connections: Connection[];
   line: number;
+  column: number;
 }
 
 /** A port def or an interface def. */
@@ -67,6 +83,7 @@ export interface Requirement {
   attributes: Attribute[];
   children: Requirement[];
   line: number;
+  column: number;
 }
 
 /** A requirement def. */
@@ -76,6 +93,7 @@ export interface RequirementDef {
   attributes: Attribute[];
   children: Requirement[];
   line: number;
+  column: number;
 }
 
 /** A `satisfy` relation. The path is a part def name or `Def.part`, after resolution. */
@@ -107,6 +125,7 @@ interface RawSatisfy {
   path: string[];
   owner: string | undefined;
   line: number;
+  column: number;
 }
 
 /** The statements that each place allows. */
@@ -148,7 +167,7 @@ function checkNesting(tokens: readonly Token[]): void {
     if (token.kind !== "symbol") continue;
     if (token.value === "{") {
       depth += 1;
-      if (depth > MAX_NESTING) throw nestingError("SysML source", token.line);
+      if (depth > MAX_NESTING) throw nestingError("SysML source", token.line, token.column);
     } else if (token.value === "}") {
       depth -= 1;
     }
@@ -193,7 +212,7 @@ class Parser {
   private symbol(value: string): Token {
     const token = this.next(`"${value}"`);
     if (token.kind !== "symbol" || token.value !== value) {
-      throw inputError(token.line, `expected "${value}", found "${token.value}"`);
+      throw reject(token, `expected "${value}", found "${token.value}"`);
     }
     return token;
   }
@@ -203,10 +222,22 @@ class Parser {
     return token !== undefined && token.kind === "symbol" && token.value === value;
   }
 
-  private name(what = "a name"): string {
+  /** Reads a name and returns its token, so that a failure about the name gives its position. */
+  private nameToken(what = "a name"): Token {
     const token = this.next(what);
-    if (token.kind !== "name") throw inputError(token.line, `expected ${what}, found "${token.value}"`);
-    return token.value;
+    if (token.kind !== "name") throw reject(token, `expected ${what}, found "${token.value}"`);
+    return token;
+  }
+
+  private name(what = "a name"): string {
+    return this.nameToken(what).value;
+  }
+
+  /** The error of a token that is not the expected one, or of the end of the source. The end has a line and no column. */
+  private unexpected(expected: string, endLine: number): RenderError {
+    const token = this.peek();
+    const message = `expected ${expected}, found ${token === undefined ? "the end of the source" : `"${token.value}"`}`;
+    return token === undefined ? inputError(endLine, message) : reject(token, message);
   }
 
   private isWord(value: string, offset = 0): boolean {
@@ -224,12 +255,12 @@ class Parser {
     return parts;
   }
 
-  /** Reads members until `}` when `open` is a line, or until the end of the source. */
-  private members(place: Place, owner: unknown, open: number | undefined): void {
+  /** Reads members until `}` when `open` is the position of the open brace, or until the end of the source. */
+  private members(place: Place, owner: unknown, open: Pos | undefined): void {
     for (;;) {
       const token = this.peek();
       if (token === undefined) {
-        if (open !== undefined) throw inputError(open, "the block is not closed by }");
+        if (open !== undefined) throw reject(open, "the block is not closed by }");
         return;
       }
       if (open !== undefined && token.kind === "symbol" && token.value === "}") {
@@ -247,55 +278,54 @@ class Parser {
       return;
     }
     const open = this.symbol("{");
-    this.members(place, owner, open.line);
+    this.members(place, owner, open);
   }
 
-  private define(name: string, kind: Kind, line: number): void {
-    if (this.names.has(name)) throw inputError(line, `${name} is defined twice`);
+  private define(name: string, kind: Kind, at: Pos): void {
+    if (this.names.has(name)) throw reject(at, `${name} is defined twice`);
     this.names.set(name, kind);
   }
 
   private statement(place: Place, owner: unknown): void {
     const token = this.peek()!;
-    if (token.kind !== "name") throw inputError(token.line, `unexpected "${token.value}"`);
-    const line = token.line;
+    if (token.kind !== "name") throw reject(token, `unexpected "${token.value}"`);
     if (!KEYWORDS.has(token.value)) {
-      if (!this.lenient) throw inputError(line, `the keyword "${token.value}" is outside the subset`);
+      if (!this.lenient) throw reject(token, `the keyword "${token.value}" is outside the subset`);
       this.skip(token);
       return;
     }
     const isDef = this.isWord("def", 1) && token.value !== "attribute" && token.value !== "connect" && token.value !== "satisfy" && token.value !== "package";
     const statement = isDef ? `${token.value} def` : token.value;
     if (!ALLOWED[statement]!.includes(place)) {
-      throw inputError(line, `${statement} is not allowed in ${place === "package" ? "a package" : `a ${place}`}`);
+      throw reject(token, `${statement} is not allowed in ${place === "package" ? "a package" : `a ${place}`}`);
     }
     this.pos += isDef ? 2 : 1;
     switch (statement) {
       case "package":
         this.name();
-        this.members("package", undefined, this.symbol("{").line);
+        this.members("package", undefined, this.symbol("{"));
         return;
       case "part def":
-        return this.partDef(line);
+        return this.partDef(token);
       case "port def":
       case "interface def":
-        return this.plainDef(statement, line);
+        return this.plainDef(statement, token);
       case "requirement def":
-        return this.requirementDef(line);
+        return this.requirementDef(token);
       case "requirement":
-        return this.requirement(owner as Owner | undefined, line);
+        return this.requirement(owner as Owner | undefined, token);
       case "satisfy":
-        return this.satisfy(owner as PartDef | undefined, line);
+        return this.satisfy(owner as PartDef | undefined, token);
       case "attribute":
-        return this.attribute(owner as Owner, line);
+        return this.attribute(owner as Owner, token);
       case "part":
-        return this.partUsage(owner as PartDef, line);
+        return this.partUsage(owner as PartDef, token);
       case "port":
-        return this.portUsage(owner as PartDef, line);
+        return this.portUsage(owner as PartDef, token);
       case "interface":
-        return this.interfaceUsage(owner as PartDef, line);
+        return this.interfaceUsage(owner as PartDef, token);
       default:
-        return this.connect(owner as PartDef, line);
+        return this.connect(owner as PartDef, token);
     }
   }
 
@@ -305,7 +335,7 @@ class Parser {
     for (;;) {
       const token = this.peek();
       if (token === undefined || (depth === 0 && token.kind === "symbol" && token.value === "}")) {
-        throw inputError(start.line, `the statement "${start.value}" is not closed`);
+        throw reject(start, `the statement "${start.value}" is not closed`);
       }
       this.pos += 1;
       if (token.kind !== "symbol") continue;
@@ -324,32 +354,36 @@ class Parser {
     return this.name("a base name");
   }
 
-  private partDef(line: number): void {
-    const name = this.name();
-    this.define(name, "part def", line);
-    const def: PartDef = { name, base: this.base(), attributes: [], parts: [], ports: [], connections: [], line };
+  private partDef(at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
+    this.define(name, "part def", nameAt);
+    const def: PartDef = { name, base: this.base(), attributes: [], parts: [], ports: [], connections: [], line: at.line, column: at.column };
     this.model.partDefs.push(def);
     this.bodyOrEnd("part def", def);
   }
 
-  private plainDef(kind: "port def" | "interface def", line: number): void {
-    const name = this.name();
-    this.define(name, kind, line);
-    const def: PlainDef = { name, attributes: [], line };
+  private plainDef(kind: "port def" | "interface def", at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
+    this.define(name, kind, nameAt);
+    const def: PlainDef = { name, attributes: [], line: at.line };
     (kind === "port def" ? this.model.portDefs : this.model.interfaceDefs).push(def);
     this.bodyOrEnd(kind, def);
   }
 
-  private requirementDef(line: number): void {
-    const name = this.name();
-    this.define(name, "requirement def", line);
-    const def: RequirementDef = { name, base: this.base(), attributes: [], children: [], line };
+  private requirementDef(at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
+    this.define(name, "requirement def", nameAt);
+    const def: RequirementDef = { name, base: this.base(), attributes: [], children: [], line: at.line, column: at.column };
     this.model.requirementDefs.push(def);
     this.bodyOrEnd("requirement", def);
   }
 
-  private requirement(owner: Owner | undefined, line: number): void {
-    const name = this.name();
+  private requirement(owner: Owner | undefined, at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
     let def: string | undefined;
     if (this.isSymbol(":")) {
       this.pos += 1;
@@ -357,33 +391,31 @@ class Parser {
     }
     const ownerAddress = owner === undefined ? undefined : "address" in owner ? owner.address : owner.name;
     const usage: Requirement = {
-      name, address: ownerAddress === undefined ? name : `${ownerAddress}.${name}`, def, attributes: [], children: [], line,
+      name, address: ownerAddress === undefined ? name : `${ownerAddress}.${name}`, def, attributes: [], children: [], line: at.line, column: at.column,
     };
     if (owner === undefined) {
-      this.define(name, "requirement", line);
+      this.define(name, "requirement", nameAt);
       this.model.requirements.push(usage);
     } else {
-      claimFeature(owner, name, line);
+      claimFeature(owner, name, nameAt);
       (owner as RequirementDef).children.push(usage);
     }
     this.bodyOrEnd("requirement", usage);
   }
 
-  private satisfy(owner: PartDef | undefined, line: number): void {
+  private satisfy(owner: PartDef | undefined, at: Pos): void {
     const requirement = this.path();
-    if (!this.isWord("by")) {
-      const token = this.peek();
-      throw inputError(token?.line ?? line, `expected "by", found ${token === undefined ? "the end of the source" : `"${token.value}"`}`);
-    }
+    if (!this.isWord("by")) throw this.unexpected(`"by"`, at.line);
     this.pos += 1;
     const path = this.path();
     this.symbol(";");
-    this.rawSatisfies.push({ requirement, path, owner: owner?.name, line });
+    this.rawSatisfies.push({ requirement, path, owner: owner?.name, line: at.line, column: at.column });
   }
 
-  private attribute(owner: Owner, line: number): void {
-    const name = this.name();
-    claimFeature(owner, name, line);
+  private attribute(owner: Owner, at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
+    claimFeature(owner, name, nameAt);
     let type: string | undefined;
     let value: string | undefined;
     if (this.isSymbol(":")) {
@@ -393,11 +425,11 @@ class Parser {
     if (this.isSymbol("=")) {
       this.pos += 1;
       const literal = this.next("a literal");
-      if (literal.kind === "symbol") throw inputError(literal.line, `expected a literal, found "${literal.value}"`);
+      if (literal.kind === "symbol") throw reject(literal, `expected a literal, found "${literal.value}"`);
       value = literal.kind === "string" ? JSON.stringify(xmlSafe(literal.value)) : literal.value;
     }
     this.symbol(";");
-    owner.attributes.push({ name, type, value, line });
+    owner.attributes.push({ name, type, value, line: at.line });
   }
 
   private typed(what: string): string {
@@ -405,9 +437,10 @@ class Parser {
     return this.name(what);
   }
 
-  private partUsage(owner: PartDef, line: number): void {
-    const name = this.name();
-    claimFeature(owner, name, line);
+  private partUsage(owner: PartDef, at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
+    claimFeature(owner, name, nameAt);
     const type = this.typed("a part def name");
     let multiplicity: string | undefined;
     if (this.isSymbol("[")) {
@@ -420,21 +453,22 @@ class Parser {
       this.symbol("]");
     }
     this.symbol(";");
-    owner.parts.push({ name, type, multiplicity, line });
+    owner.parts.push({ name, type, multiplicity, line: at.line, column: at.column });
   }
 
   private number(): string {
     const token = this.next("a number");
-    if (token.kind !== "number") throw inputError(token.line, `expected a number, found "${token.value}"`);
+    if (token.kind !== "number") throw reject(token, `expected a number, found "${token.value}"`);
     return token.value;
   }
 
-  private portUsage(owner: PartDef, line: number): void {
-    const name = this.name();
-    claimFeature(owner, name, line);
+  private portUsage(owner: PartDef, at: Pos): void {
+    const nameAt = this.nameToken();
+    const name = nameAt.value;
+    claimFeature(owner, name, nameAt);
     const type = this.typed("a port def name");
     this.symbol(";");
-    owner.ports.push({ name, type, line });
+    owner.ports.push({ name, type, line: at.line, column: at.column });
   }
 
   private end(): End {
@@ -446,29 +480,23 @@ class Parser {
 
   private ends(): { from: End; to: End } {
     const from = this.end();
-    if (!this.isWord("to")) {
-      const token = this.peek();
-      throw inputError(token?.line ?? this.lastLine(), `expected "to", found ${token === undefined ? "the end of the source" : `"${token.value}"`}`);
-    }
+    if (!this.isWord("to")) throw this.unexpected(`"to"`, this.lastLine());
     this.pos += 1;
     const to = this.end();
     this.symbol(";");
     return { from, to };
   }
 
-  private connect(owner: PartDef, line: number): void {
-    owner.connections.push({ name: undefined, def: undefined, ...this.ends(), line });
+  private connect(owner: PartDef, at: Pos): void {
+    owner.connections.push({ name: undefined, def: undefined, ...this.ends(), line: at.line, column: at.column });
   }
 
-  private interfaceUsage(owner: PartDef, line: number): void {
+  private interfaceUsage(owner: PartDef, at: Pos): void {
     const name = this.name();
     const def = this.typed("an interface def name");
-    if (!this.isWord("connect")) {
-      const token = this.peek();
-      throw inputError(token?.line ?? line, `expected "connect", found ${token === undefined ? "the end of the source" : `"${token.value}"`}`);
-    }
+    if (!this.isWord("connect")) throw this.unexpected(`"connect"`, at.line);
     this.pos += 1;
-    owner.connections.push({ name, def, ...this.ends(), line });
+    owner.connections.push({ name, def, ...this.ends(), line: at.line, column: at.column });
   }
 }
 
@@ -477,13 +505,13 @@ type Owner = PartDef | PlainDef | RequirementDef | Requirement;
 /** The feature names of each owner, so that a name inside one owner is defined once. */
 const features = new WeakMap<object, Set<string>>();
 
-function claimFeature(owner: object, name: string, line: number): void {
+function claimFeature(owner: object, name: string, at: Pos): void {
   let set = features.get(owner);
   if (set === undefined) {
     set = new Set();
     features.set(owner, set);
   }
-  if (set.has(name)) throw inputError(line, `${name} is defined twice`);
+  if (set.has(name)) throw reject(at, `${name} is defined twice`);
   set.add(name);
 }
 
@@ -507,8 +535,8 @@ class Resolver {
     walk(model.requirements);
   }
 
-  private expect(name: string, kind: Kind, line: number): void {
-    if (this.names.get(name) !== kind) throw inputError(line, `${name} names no ${kind}`);
+  private expect(name: string, kind: Kind, at: Pos): void {
+    if (this.names.get(name) !== kind) throw reject(at, `${name} names no ${kind}`);
   }
 
   private chain(def: PartDef): PartDef[] {
@@ -530,27 +558,27 @@ class Resolver {
   resolve(raw: RawSatisfy[]): void {
     const m = this.model;
     for (const def of m.partDefs) {
-      if (def.base !== undefined) this.expect(def.base, "part def", def.line);
+      if (def.base !== undefined) this.expect(def.base, "part def", def);
     }
     for (const def of m.requirementDefs) {
-      if (def.base !== undefined) this.expect(def.base, "requirement def", def.line);
+      if (def.base !== undefined) this.expect(def.base, "requirement def", def);
     }
     this.noCycle(m.partDefs);
     this.noCycle(m.requirementDefs);
     for (const def of m.partDefs) {
-      for (const part of def.parts) this.expect(part.type, "part def", part.line);
-      for (const port of def.ports) this.expect(port.type, "port def", port.line);
+      for (const part of def.parts) this.expect(part.type, "part def", part);
+      for (const port of def.ports) this.expect(port.type, "port def", port);
     }
     for (const def of m.partDefs) {
       for (const c of def.connections) {
-        if (c.def !== undefined) this.expect(c.def, "interface def", c.line);
-        this.end(def, c.from, c.line);
-        this.end(def, c.to, c.line);
+        if (c.def !== undefined) this.expect(c.def, "interface def", c);
+        this.end(def, c.from, c);
+        this.end(def, c.to, c);
       }
     }
     const usages = (list: Requirement[]): void => {
       for (const r of list) {
-        if (r.def !== undefined) this.expect(r.def, "requirement def", r.line);
+        if (r.def !== undefined) this.expect(r.def, "requirement def", r);
         usages(r.children);
       }
     };
@@ -563,38 +591,38 @@ class Resolver {
     for (const def of defs) {
       const chain = baseChain(defs, def);
       const last = chain[chain.length - 1]!;
-      if (chain.some((d) => d.name === last.base)) throw inputError(def.line, `the specialization of ${def.name} is a cycle`);
+      if (chain.some((d) => d.name === last.base)) throw reject(def, `the specialization of ${def.name} is a cycle`);
     }
   }
 
-  private end(def: PartDef, end: End, line: number): void {
+  private end(def: PartDef, end: End, at: Pos): void {
     if (end.part === undefined) {
-      if (!this.hasPort(def, end.port)) throw inputError(line, `${end.port} names no port of ${def.name}`);
+      if (!this.hasPort(def, end.port)) throw reject(at, `${end.port} names no port of ${def.name}`);
       return;
     }
     const part = this.partOf(def, end.part);
-    if (part === undefined) throw inputError(line, `${end.part} names no part of ${def.name}`);
+    if (part === undefined) throw reject(at, `${end.part} names no part of ${def.name}`);
     if (!this.hasPort(this.partDefs.get(part.type)!, end.port)) {
-      throw inputError(line, `${end.port} names no port of ${end.part}`);
+      throw reject(at, `${end.port} names no port of ${end.part}`);
     }
   }
 
   private satisfy(raw: RawSatisfy): Satisfy {
     const requirement = raw.requirement.join(".");
-    if (!this.requirementAddresses.has(requirement)) throw inputError(raw.line, `${requirement} names no requirement`);
+    if (!this.requirementAddresses.has(requirement)) throw reject(raw, `${requirement} names no requirement`);
     const [first, second, ...rest] = raw.path;
-    if (rest.length > 0) throw inputError(raw.line, `the path ${raw.path.join(".")} has more than two names`);
+    if (rest.length > 0) throw reject(raw, `the path ${raw.path.join(".")} has more than two names`);
     if (second === undefined) {
       const owner = raw.owner === undefined ? undefined : this.partDefs.get(raw.owner);
       if (owner !== undefined && this.partOf(owner, first!) !== undefined) {
         return { requirement, path: `${owner.name}.${first}`, line: raw.line };
       }
-      this.expect(first!, "part def", raw.line);
+      this.expect(first!, "part def", raw);
       return { requirement, path: first!, line: raw.line };
     }
-    this.expect(first!, "part def", raw.line);
+    this.expect(first!, "part def", raw);
     if (this.partOf(this.partDefs.get(first!)!, second) === undefined) {
-      throw inputError(raw.line, `${second} names no part of ${first}`);
+      throw reject(raw, `${second} names no part of ${first}`);
     }
     return { requirement, path: `${first}.${second}`, line: raw.line };
   }
@@ -605,6 +633,7 @@ export interface Specializable {
   name: string;
   base: string | undefined;
   line: number;
+  column: number;
 }
 
 /**

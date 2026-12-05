@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 415
+  totalFiles: 416
   totalModules: 3
   totalExports: 975
 modules:
@@ -3287,6 +3287,7 @@ modules:
         - file: src/errors.ts
           imports:
             - inputError
+            - RenderError
           typeOnly: false
         - file: src/nesting.ts
           imports:
@@ -6301,6 +6302,32 @@ modules:
             - resolved
           typeOnly: false
       exports: []
+    test/unit/error-column.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - prepare
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+          typeOnly: true
+      exports: []
     test/unit/errors.test.ts:
       externalDependencies:
         - bun:test
@@ -9023,10 +9050,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 415
-  totalSourceFiles: 415
+  totalTypeScriptFiles: 416
+  totalSourceFiles: 416
   totalModules: 3
-  totalLinesOfCode: 53505
+  totalLinesOfCode: 53787
   totalExports: 975
   entryRoots: 127
   reachableFiles: 128
@@ -9035,7 +9062,7 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 126
+  totalTypeOnlyImports: 127
   noImporterFileCount: 8
   unusedExportsCount: 70
   circularDepsTruncated: false

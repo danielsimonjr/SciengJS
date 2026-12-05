@@ -401,38 +401,52 @@ function rejectionOf(name: string): { prefix: string; reason: string } | undefin
 }
 
 /** Checks one library name against the table. Returns the entry, or throws `E_UNSUPPORTED` with the line. */
-function checkLibrary(kind: LibraryKind, name: string, line: number): LibraryEntry {
+function checkLibrary(kind: LibraryKind, name: string, at: Position): LibraryEntry {
   const label = kind === "tikz" ? "TikZ library" : "pgf library";
   const rule = rejectionOf(name);
   if (rule !== undefined) {
-    throw new RenderError("E_UNSUPPORTED", `The ${label} "${name}" is not available: ${rule.reason}.`, { line });
+    throw new RenderError("E_UNSUPPORTED", `The ${label} "${name}" is not available: ${rule.reason}.`, at);
   }
   const entry = lookup(kind, name);
   if (entry === undefined) {
     throw new RenderError(
       "E_UNSUPPORTED",
       `The ${label} "${name}" is not in any bundle. The bundles hold the libraries of the pinned PGF release and the libraries of the bundled packages.`,
-      { line },
+      at,
     );
   }
   return entry;
 }
 
+/** A position in the source: the one-based line, and the one-based column in UTF-16 code units of that line. */
+interface Position {
+  line: number;
+  column: number;
+}
+
 /**
- * Returns a function that gives the line of a position. The positions come in order, so the function counts the line
- * breaks from the last position only.
+ * Returns a function that gives the line and the column of an index. The indexes come in order, so the function counts
+ * the line breaks from the last index only. The scan text has the length of the source, so an index of the scan text
+ * is an index of the source.
  */
-function lineCounter(text: string): (index: number) => number {
+function positionCounter(text: string): (index: number) => Position {
   let at = 0;
   let line = 1;
+  let lineStart = 0;
   return (index) => {
     if (index < at) {
       at = 0;
       line = 1;
+      lineStart = 0;
     }
     countRead(at, index);
-    for (; at < index; at += 1) if (text[at] === "\n") line += 1;
-    return line;
+    for (; at < index; at += 1) {
+      if (text[at] === "\n") {
+        line += 1;
+        lineStart = at + 1;
+      }
+    }
+    return { line, column: index - lineStart + 1 };
   };
 }
 
@@ -440,7 +454,7 @@ function lineCounter(text: string): (index: number) => number {
  * Scans a TeX source and names the bundles that it needs.
  * Throws E_UNSUPPORTED for a package with the GPL as its only licence, for a package that no bundle holds,
  * for a TikZ or pgf library that no bundle holds or that needs LuaTeX or a second program, and for a `fontenc`
- * option other than OT1. The error names the package or library and the line of the source.
+ * option other than OT1. The error names the package or library, the line of the source and the column of its command.
  */
 export function detectBundles(source: string): Detection {
   const text = sanitize(source);
@@ -449,10 +463,10 @@ export function detectBundles(source: string): Detection {
   const bundles = new Set<BundleName>(["core"]);
   const packages = new Set<string>();
   const libraries = new Set<string>();
-  const lineOf = lineCounter(text);
+  const positionOf = positionCounter(text);
   for (const { name, index, encoding, library } of findings) {
     if (library !== undefined) {
-      const entry = checkLibrary(library, name, lineOf(index));
+      const entry = checkLibrary(library, name, positionOf(index));
       for (const bundle of entry.bundles) bundles.add(bundle);
       libraries.add(library === "pgf" ? `pgf:${entry.name}` : entry.name);
       continue;
@@ -461,7 +475,7 @@ export function detectBundles(source: string): Detection {
       throw new RenderError(
         "E_UNSUPPORTED",
         `Font encoding "${encoding}" is not available: only the OT1 encoding is bundled, and the Latin Modern fonts that T1 needs are in no bundle. Use the OT1 encoding or remove the fontenc option.`,
-        { line: lineOf(index) },
+        positionOf(index),
       );
     }
     const replacement = Object.hasOwn(GPL_REPLACEMENTS, name) ? GPL_REPLACEMENTS[name] : undefined;
@@ -470,13 +484,11 @@ export function detectBundles(source: string): Detection {
       throw new RenderError(
         "E_UNSUPPORTED",
         `TeX package "${name}" has the GPL as its only licence, so no bundle holds it. Replacement: ${replacement}.`,
-        { line: lineOf(index) },
+        positionOf(index),
       );
     }
     if (bundle === undefined) {
-      throw new RenderError("E_UNSUPPORTED", `TeX package "${name}" is not in any bundle.`, {
-        line: lineOf(index),
-      });
+      throw new RenderError("E_UNSUPPORTED", `TeX package "${name}" is not in any bundle.`, positionOf(index));
     }
     bundles.add(bundle);
     packages.add(name);
