@@ -1,0 +1,20 @@
+{
+  "mutants": [
+    { "id": "bs-1", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "Math.ceil((p / 100) * sorted.length)", "replacement": "Math.floor((p / 100) * sorted.length)", "equivalent": null },
+    { "id": "bs-2", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (sorted.length === 0) return null;", "replacement": "if (false) return null;", "equivalent": null },
+    { "id": "bs-3", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "const ok = records.filter((r) => r.ok);", "replacement": "const ok = records;", "equivalent": null },
+    { "id": "bs-4", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "failed: records.length - ok.length,", "replacement": "failed: 0,", "equivalent": null },
+    { "id": "bs-5", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": ".sort((a, b) => a - b)", "replacement": ".sort()", "equivalent": null },
+    { "id": "bs-6", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": ".replace(/\\|/g, \"/\")", "replacement": "", "equivalent": null },
+    { "id": "bs-7", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "value < minimum", "replacement": "value < 0", "equivalent": null },
+    { "id": "bs-8", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "!Number.isInteger(value) || ", "replacement": "", "equivalent": null },
+    { "id": "bs-9", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "given[name] ?? env[variable]", "replacement": "env[variable] ?? given[name]", "equivalent": null },
+    { "id": "bs-10", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "index <= starts", "replacement": "index < starts", "equivalent": null },
+    { "id": "bs-11", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "step: error.step ?? \"unknown\"", "replacement": "step: \"unknown\"", "equivalent": null },
+    { "id": "bs-12", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "...(error.times ?? {})", "replacement": "", "equivalent": null },
+    { "id": "bs-13", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "return summary.failed === 0 ? 0 : 1;", "replacement": "return 0;", "equivalent": null },
+    { "id": "bs-14", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (!existsSync(options.browser))", "replacement": "if (false)", "equivalent": null },
+    { "id": "bs-15", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "starts: 200,", "replacement": "starts: 20,", "equivalent": null },
+    { "id": "bs-16", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (!record.ok) console.log(", "replacement": "if (false) console.log(", "equivalent": "The line only prints a failed start to the log. The record and the summary hold the same text, and a test does not read the log." }
+  ]
+}

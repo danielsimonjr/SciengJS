@@ -6,6 +6,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Changed
 
+- The workflow `browser-soak.yml` starts the browser 200 times for each runtime on Windows, one start after the other, once each week and on demand. It records the time from the spawn to the DevTools port file and from the port file to the open socket of each start. The summary of the job and an artifact hold the numbers. The command is `scripts/browser-soak.mjs`. It changes no limit of the engine and needs no secret.
 - BEHAVIOUR CHANGE: `render` checks the options of each pair against one table (`src/options.ts`) before it starts a worker. The type of `options` follows the pair. An option name that the pair does not list is a compile error in an object literal, and it rejects with `E_INPUT` at run time. A value that the option does not allow rejects with `E_INPUT`. The message names the option and what the option allows, for example `mermaid to svg takes no option scale; the options are lenient`.
 - BEHAVIOUR CHANGE: the `tikz` stage ignored an unknown option name. It now rejects each name except `margin` (all three formats) and `scale` (`png` only).
 - BEHAVIOUR CHANGE: a key that a pair lists and whose value is `undefined` now counts as absent in every pair. Before, `html` to `png` rejected `width`, `height`, `scale` and `selector` with the value `undefined`, and `html` to `md` rejected `browser` and `downloadImages` with that value. A key that a pair does not list rejects also when its value is `undefined`.
