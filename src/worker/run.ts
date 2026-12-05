@@ -202,7 +202,7 @@ export function constructWorker(
 function createDefaultWorker(entry: URL, data: WorkerJob, maxMemoryMb: number): Worker {
   return constructWorker(
     (options) => new Worker(entry, options),
-    { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb } },
+    { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb }, ...(data.ports === undefined ? {} : { transferList: [...data.ports] }) },
     process.execArgv,
   );
 }
