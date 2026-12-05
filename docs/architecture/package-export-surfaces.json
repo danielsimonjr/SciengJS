@@ -474,6 +474,8 @@
       "detectBundles",
       "dviToSvg",
       "findBundle",
+      "firstTexError",
+      "fontNotLoadable",
       "instantiate",
       "knownLibraries",
       "knownPackages",

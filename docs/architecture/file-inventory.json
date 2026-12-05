@@ -1,11 +1,11 @@
 {
-  "totalFiles": 460,
+  "totalFiles": 462,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 274,
+    "test": 276,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 44,
     "src": 142,
-    "tests": 274
+    "tests": 276
   },
   "byPackage": {
-    "(root)": 325,
+    "(root)": 327,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -901,7 +901,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 164
     },
     {
       "file": "src/tex/run.ts",
@@ -1177,6 +1177,13 @@
       "loc": 106
     },
     {
+      "file": "test/integration/tex-font-rdf.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 82
+    },
+    {
       "file": "test/integration/tex-libraries.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1202,7 +1209,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 77
+      "loc": 80
     },
     {
       "file": "test/integration/tikz-render.test.ts",
@@ -2806,6 +2813,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 229
+    },
+    {
+      "file": "test/unit/tex-font-missing.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 81
     },
     {
       "file": "test/unit/tex-host-names.test.ts",
