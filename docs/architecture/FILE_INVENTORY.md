@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 442
+**Total files**: 443
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 135 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 256 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 257 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 44 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **442** | |
+| **Total** | **443** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 142 |
-| `tests` | 256 |
+| `tests` | 257 |
 | `tools` | 44 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 307 |
+| `(root)` | 308 |
 | `@danielsimonjr/sciengjs` | 135 |
 
 ## All files
@@ -66,7 +66,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 830 |
-| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 321 |
+| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 322 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 220 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
 | `src/graph/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
@@ -401,6 +401,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/raster-init.test.ts` | (root) | tests | test | 41 |
 | `test/unit/raster-warnings.test.ts` | (root) | tests | test | 153 |
 | `test/unit/raster.test.ts` | (root) | tests | test | 118 |
+| `test/unit/readme-config.test.ts` | (root) | tests | test | 83 |
 | `test/unit/readme-mermaid.test.ts` | (root) | tests | test | 21 |
 | `test/unit/reap-job.test.ts` | (root) | tests | test | 272 |
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 98 |

@@ -110,7 +110,7 @@ The codebase is organized into the following modules:
 - Interfaces: `SciengConfig`, `ConfigDeps`
 - Types: `NetworkPolicy`
 - Functions: `defaultTexBundleUrl`, `loadConfig`
-- Constants: `DEFAULT_ASSETS_URL`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`
+- Constants: `DEFAULT_ASSETS_URL`, `ENV`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`
 
 ---
 
@@ -2776,10 +2776,10 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 442 |
+| Total Source Files | 443 |
 | Subsystems | 18 |
-| Total Lines of Code | 57526 |
-| Total Exports | 1038 |
+| Total Lines of Code | 57610 |
+| Total Exports | 1039 |
 | Total Re-exports | 204 |
 | Total Classes | 11 |
 | Total Interfaces | 192 |

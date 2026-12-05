@@ -11,8 +11,8 @@ import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 
 const README = readFileSync(fileURLToPath(new URL("../../README.md", import.meta.url)), "utf8");
 
-/** Variables that the README names and that the engine does not read: they belong to the test setup. */
-const TEST_VARIABLES = ["SCIENG_TEX_BUNDLE_DIR"];
+/** The README section for a contributor. It names variables of the test setup, which the engine does not read. */
+const CONTRIBUTOR_SECTION = "\n## Development\n";
 
 interface Row {
   key: string;
@@ -53,9 +53,13 @@ describe("the configuration table of the README", () => {
     expect(configSection()).toContain(`\`${ENV.configFile}\``);
   });
 
-  test("names no SCIENG variable that the engine does not read, in any section", () => {
-    const known = new Set<string>([...Object.values(ENV), ...TEST_VARIABLES]);
-    const named = new Set(README.match(/SCIENG_[A-Z0-9_]+/g) ?? []);
+  test("names no SCIENG variable that the engine does not read, outside the section for a contributor", () => {
+    const known = new Set<string>(Object.values(ENV));
+    const start = README.indexOf(CONTRIBUTOR_SECTION);
+    expect(start).toBeGreaterThan(-1);
+    const end = README.indexOf("\n## ", start + 1);
+    const engineText = README.slice(0, start) + (end < 0 ? "" : README.slice(end));
+    const named = new Set(engineText.match(/SCIENG_[A-Z0-9_]+/g) ?? []);
     expect([...named].filter((name) => !known.has(name)).sort()).toEqual([]);
   });
 

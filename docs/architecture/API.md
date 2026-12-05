@@ -31,6 +31,10 @@ The PNG render draws text with the bundled font, Liberation Serif Regular 2.1.5.
 
 The default `timeoutMs` is 60000. On one development host, the graph stage renders a 100-node seeded random graph in 0.79 s to 1.21 s warm. It renders a 200-node seeded random graph in 3.3 s to 6.6 s warm. The random graphs have two edges per node, drawn from a fixed seed. The times come from five runs. The trial graph `large200.dot` has 200 nodes and 399 edges. It takes 40 s to 44 s per warm render on the same host. The trial report T1 measured it at 12 s to 51 s per warm render, and at 153 s in one local run. Layout time depends on the graph, not only on the node count. A large graph can therefore pass `timeoutMs`. Such a render rejects with `E_TIMEOUT`. The caller raises `timeoutMs` for that graph.
 
+### STEP size and `timeoutMs`
+
+The sample `linkrods.step` has 1793282 bytes and 8772 triangles. It renders to GLB in 7.2 s to 7.6 s in three runs through the public `render` and a real worker. The host is a laptop with an Intel Core i7-8850H and 12 logical cores, and the default `timeoutMs` is 60000. The largest STEP file that fits in the default is not measured. A render that passes `timeoutMs` ends with `E_TIMEOUT`. At `timeoutMs` 500, 1000 and 2000 the same file ended after 568 ms, 1060 ms and 2060 ms.
+
 ### Options of the Mermaid stage
 
 | Pair | Option | Type | Default | Meaning |

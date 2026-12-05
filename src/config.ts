@@ -57,7 +57,8 @@ export interface ConfigDeps {
 /** The assets folder of the package, resolved relative to this file. */
 export const DEFAULT_ASSETS_URL = new URL("../assets/", import.meta.url).href;
 
-const ENV = {
+/** The environment variable that sets each configuration key. `configFile` names the JSON configuration file. */
+export const ENV = {
   configFile: "SCIENG_CONFIG",
   browser: "SCIENG_BROWSER",
   cacheDir: "SCIENG_CACHE_DIR",

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 442,
+    "totalFiles": 443,
     "totalModules": 3,
-    "totalExports": 1038
+    "totalExports": 1039
   },
   "modules": {
     "tools": {
@@ -1499,6 +1499,7 @@
           "SciengConfig",
           "ConfigDeps",
           "DEFAULT_ASSETS_URL",
+          "ENV",
           "defaultTexBundleUrl",
           "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
@@ -13197,6 +13198,33 @@
         ],
         "exports": []
       },
+      "test/unit/readme-config.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/config.ts",
+            "imports": [
+              "ENV",
+              "loadConfig"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/readme-mermaid.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -14579,11 +14607,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 442,
-    "totalSourceFiles": 442,
+    "totalTypeScriptFiles": 443,
+    "totalSourceFiles": 443,
     "totalModules": 3,
-    "totalLinesOfCode": 57526,
-    "totalExports": 1038,
+    "totalLinesOfCode": 57610,
+    "totalExports": 1039,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -14604,7 +14632,7 @@
     "totalFunctions": 456,
     "totalTypeGuards": 9,
     "totalEnums": 0,
-    "totalConstants": 128,
+    "totalConstants": 129,
     "totalReExports": 204
   },
   "reachability": {

@@ -169,11 +169,16 @@ Each render takes an optional configuration as its second argument. An environme
 
 | Key | Environment variable | Default |
 |---|---|---|
+| `browser` | `SCIENG_BROWSER` | not set. The path of Chrome or Chromium. The browser stage needs it. |
+| `cacheDir` | `SCIENG_CACHE_DIR` | the `scieng` folder in the cache folder of the platform: `%LOCALAPPDATA%` on Windows, `~/Library/Caches` on macOS, `$XDG_CACHE_HOME` or `~/.cache` on Linux. The downloaded TeX bundles are kept there. |
+| `texBundleUrl` | `SCIENG_TEX_BUNDLE_URL` | the download folder of the release that matches the engine version, on GitHub. The TeX bundles load from there on first use. |
 | `timeoutMs` | `SCIENG_TIMEOUT_MS` | 60000 |
 | `maxSourceBytes` | `SCIENG_MAX_SOURCE_BYTES` | 10485760 (10 MiB) |
 | `maxMemoryMb` | `SCIENG_MAX_MEMORY_MB` | 2048 |
 | `rasterFont` | `SCIENG_RASTER_FONT` | the bundled Liberation Serif |
 | `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, which holds the font and `index_bg.wasm`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
+| `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 (the time limit of one remote image download, over all its redirects) |
+| `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 (the size limit of the body of one remote image, in bytes) |
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` (the DOT path makes no request) |
 | `maxCadNodes` | `SCIENG_MAX_CAD_NODES` | 10000 |
 | `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 |
@@ -183,6 +188,8 @@ Each render takes an optional configuration as its second argument. An environme
 | `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 (the triangles of a solid for the pdf drawing of a CAD model) |
 
 `SCIENG_CONFIG` names a JSON configuration file. `loadConfig` returns the resolved configuration.
+
+The default `timeoutMs` of 60 s covers a STEP part of 1.7 MiB with a wide margin. The sample `linkrods.step` has 1793282 bytes and 8772 triangles. It renders to GLB in 7.2 s to 7.6 s in three runs. The host is a laptop with an Intel Core i7-8850H and 12 logical cores. The render time grows with the size of the file. This measure does not give the largest file that fits. A render that passes `timeoutMs` ends with `E_TIMEOUT`. At `timeoutMs` 2000, the same file ends with the message "render did not finish within 1999 ms". The section "Graph size and `timeoutMs`" of [API.md](docs/architecture/API.md) gives the figures of the graph stage.
 
 ```js
 await render({ type: "dot", source, format: "png" }, { timeoutMs: 10000, maxMemoryMb: 512 });
@@ -501,7 +508,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8 |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 
-The [roadmap file](docs/ROADMAP.md) lists the work that is planned and not started.
+The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 
 ## Use from an agent
 
