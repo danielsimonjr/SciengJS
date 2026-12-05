@@ -364,7 +364,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/options-contract.test.ts` | (root) | tests | test | 186 |
 | `test/unit/options-render.test.ts` | (root) | tests | test | 188 |
 | `test/unit/options-table.test.ts` | (root) | tests | test | 214 |
-| `test/unit/options-types-gate.test.ts` | (root) | tests | test | 17 |
+| `test/unit/options-types-gate.test.ts` | (root) | tests | test | 20 |
 | `test/unit/page-checker-io.test.ts` | (root) | tests | test | 148 |
 | `test/unit/plot-control.test.ts` | (root) | tests | test | 361 |
 | `test/unit/plot-corpus.test.ts` | (root) | tests | test | 32 |

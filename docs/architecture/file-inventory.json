@@ -2266,7 +2266,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 17
+      "loc": 20
     },
     {
       "file": "test/unit/page-checker-io.test.ts",
