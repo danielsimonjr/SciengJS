@@ -16,6 +16,14 @@ function escapeHtmlText(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/**
+ * The JSON text of a value for the body of a script element. Each < becomes the six characters backslash, u, 0, 0, 3 and
+ * c, so that no text of the value can close the element or open a comment. A JSON reader returns the same value.
+ */
+export function jsonForScript(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 /** The pinned module with a path inside the three package. */
 function moduleOf(path: string): { url: string; sri: string } {
   const found = THREE_MODULES.find((m) => m.path === path);
@@ -34,7 +42,7 @@ export function viewerPageHtml(glb: Uint8Array, options: ViewerOptions = {}): st
   const loader = moduleOf("examples/jsm/loaders/GLTFLoader.js");
   const integrity: Record<string, string> = {};
   for (const m of THREE_MODULES) integrity[m.url] = m.sri;
-  const importMap = JSON.stringify({ imports: { three: THREE_MAIN_URL }, integrity }).replace(/</g, "\u003c");
+  const importMap = jsonForScript({ imports: { three: THREE_MAIN_URL }, integrity });
   const preload = THREE_MODULES.map(
     (m) => `<link rel="modulepreload" href="${m.url}" integrity="${m.sri}" crossorigin="anonymous">`,
   ).join("");

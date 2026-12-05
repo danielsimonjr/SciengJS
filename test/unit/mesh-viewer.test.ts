@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderWithRegistry } from "../../src/core.ts";
 import { DEFAULT_REGISTRY } from "../../src/registry.ts";
 import { THREE_MAIN_URL, THREE_MODULES } from "../../src/browser/pinned.ts";
-import { viewerPageHtml } from "../../src/mesh/viewer.ts";
+import { jsonForScript, viewerPageHtml } from "../../src/mesh/viewer.ts";
 import { pinnedThree } from "../../src/mesh/pinned-three.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
@@ -37,6 +37,24 @@ function embeddedGlb(html: string): Uint8Array {
   expect(match).not.toBeNull();
   return new Uint8Array(Buffer.from(match![1]!, "base64"));
 }
+
+describe("the JSON of a script element", () => {
+  test("escapes each < as the six characters backslash, u, 0, 0, 3, c, and the JSON still reads back as the value", () => {
+    const value = { imports: { three: "https://x.test/a</script><script>alert(1)</script>.js" }, "<": ["<!--", "<"] };
+    const text = jsonForScript(value);
+    expect(text).not.toContain("<");
+    expect(text).toContain(String.fromCharCode(92) + "u003c/script>");
+    expect(text.split(String.fromCharCode(92) + "u003c").length - 1).toBe(6);
+    expect(JSON.parse(text)).toEqual(value);
+  });
+
+  test("the import map of a page is written with it", async () => {
+    const html = viewerPageHtml(new Uint8Array([1, 2, 3]));
+    const map = /<script type="importmap">([\s\S]*?)<\/script>/.exec(html)![1]!;
+    expect(map).toBe(jsonForScript(JSON.parse(map)));
+    expect(JSON.parse(map).imports.three).toBe(THREE_MAIN_URL);
+  });
+});
 
 describe("mesh to html", () => {
   test("the registry holds the html and png pairs of step, iges and brep, and each module file exists", () => {

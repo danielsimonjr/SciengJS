@@ -34,7 +34,63 @@ const parts = (bytes: Uint8Array): Record<string, string> => {
   return Object.fromEntries(Object.entries(files).map(([name, data]) => [name, new TextDecoder().decode(data)]));
 };
 
+/**
+ * A reader of the mesh of a 3MF model that does not use the writer: the positions of the vertices and the triangles
+ * as index triples, read from the XML text.
+ */
+function readMesh(model: string): { positions: string[]; triangles: number[][] } {
+  const positions = [...model.matchAll(/<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"\/>/g)].map((m) => `${m[1]} ${m[2]} ${m[3]}`);
+  const triangles = [...model.matchAll(/<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"/g)].map((m) => [Number(m[1]), Number(m[2]), Number(m[3])]);
+  return { positions, triangles };
+}
+
+/**
+ * The checks of a strict consumer for a closed solid: no vertex is listed twice, no triangle repeats a vertex, and each
+ * directed edge is used once and its reverse once, so that each edge is shared by two triangles that turn the same way.
+ */
+function expectClosedWelded(model: string): { vertices: number; edges: number; triangles: number } {
+  const { positions, triangles } = readMesh(model);
+  expect(new Set(positions).size).toBe(positions.length);
+  const directed = new Map<string, number>();
+  for (const [a, b, c] of triangles as [number, number, number][]) {
+    expect(new Set([a, b, c]).size).toBe(3);
+    for (const [from, to] of [[a, b], [b, c], [c, a]] as const) directed.set(`${from}>${to}`, (directed.get(`${from}>${to}`) ?? 0) + 1);
+  }
+  for (const [edge, count] of directed) {
+    expect(count).toBe(1);
+    const [from, to] = edge.split(">");
+    expect(directed.get(`${to}>${from}`)).toBe(1);
+  }
+  return { vertices: positions.length, edges: directed.size / 2, triangles: triangles.length };
+}
+
 describe("cad to 3mf", () => {
+  test("a cube has 8 vertices and 12 triangles, and each edge is shared by two triangles", async () => {
+    const model = parts((await render3mf(request({ version: 1, model: { type: "cube", size: 10 } }))).bytes)["3D/3dmodel.model"]!;
+    const count = expectClosedWelded(model);
+    expect(count).toEqual({ vertices: 8, edges: 18, triangles: 12 });
+  });
+
+  test("a cylinder, a sphere and a plate with a hole are closed solids with the Euler number of their genus", async () => {
+    const cases: [string, unknown, number][] = [
+      ["cylinder", { type: "cylinder", radius: 5, height: 10 }, 2],
+      ["sphere", { type: "sphere", radius: 5 }, 2],
+      ["plate with a hole", { type: "difference", children: [{ type: "cube", size: [20, 20, 4] }, { type: "translate", offset: [10, 10, -1], child: { type: "cylinder", radius: 3, height: 6 } }] }, 0],
+    ];
+    for (const [name, node, euler] of cases) {
+      const model = parts((await render3mf(request({ version: 1, segments: 16, model: node }))).bytes)["3D/3dmodel.model"]!;
+      const { vertices, edges, triangles } = expectClosedWelded(model);
+      expect([name, vertices - edges + triangles]).toEqual([name, euler]);
+    }
+  });
+
+  test("the triangles keep the colour of their face after the weld", async () => {
+    const model = parts((await render3mf(request(COLOURED))).bytes)["3D/3dmodel.model"]!;
+    expectClosedWelded(model);
+    const pids = new Set([...model.matchAll(/ p1="(\d+)"/g)].map((m) => m[1]));
+    expect(pids.size).toBeGreaterThanOrEqual(2);
+  });
+
   test("the design lists the pair and the format", () => {
     expect(OUTPUT_FORMATS).toContain("3mf");
     expect(findPair("cad", "3mf")).toEqual({ type: "cad", format: "3mf", stage: "mesh" });
