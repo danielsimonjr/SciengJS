@@ -65,7 +65,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 131 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 830 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 832 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 314 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 205 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
@@ -298,7 +298,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-capture.test.ts` | (root) | tests | test | 134 |
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
-| `test/unit/browser-env.test.ts` | (root) | tests | test | 8 |
+| `test/unit/browser-env.test.ts` | (root) | tests | test | 16 |
 | `test/unit/browser-flags.test.ts` | (root) | tests | test | 34 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
