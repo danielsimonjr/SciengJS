@@ -12,6 +12,7 @@ export async function render(request) {
     format: "png", width: 100, height: 100, scale: 1,
     browser: request.settings.browser,
     timeoutMs: 120000,
+    profileRemoveMs: request.settings.profileRemoveMs,
   });
   throw new Error("the hung page ended");
 }

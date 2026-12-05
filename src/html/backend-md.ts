@@ -32,7 +32,13 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
   const warnings: string[] = [];
   if (options.browser) {
     const browser = browserPathOf(request.settings.browser);
-    const dom = await renderHtmlPage({ html, format: "dom", browser, timeoutMs: request.settings.timeoutMs });
+    const dom = await renderHtmlPage({
+      html,
+      format: "dom",
+      browser,
+      timeoutMs: request.settings.timeoutMs,
+      profileRemoveMs: request.settings.profileRemoveMs,
+    });
     html = new TextDecoder().decode(dom.bytes);
     warnings.push(...blockedWarnings(dom.blocked));
   }

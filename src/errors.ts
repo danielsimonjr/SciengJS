@@ -59,6 +59,19 @@ export function isRenderError(value: unknown): value is RenderError {
 }
 
 /**
+ * Adds the failure of a cleanup to the error of a render, so that the cleanup cannot replace the error. The error keeps
+ * its code and its message, and the failure becomes its `cause`. A render with no error gives the failure itself. A thrown
+ * value that is not an object, and an error that has a cause already, stay as they are.
+ */
+export function withCleanupFailure(primary: unknown, failure: unknown): unknown {
+  if (primary === undefined) return failure;
+  if (typeof primary !== "object" || primary === null) return primary;
+  const holder = primary as { cause?: unknown };
+  if (holder.cause === undefined) holder.cause = failure;
+  return primary;
+}
+
+/**
  * An input error that names its source line. The message starts with the line. A stage that knows the column gives it
  * as the third argument. The text of the message does not change with the column.
  */

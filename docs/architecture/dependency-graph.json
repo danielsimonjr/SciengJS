@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 400,
+    "totalFiles": 410,
     "totalModules": 3,
-    "totalExports": 936
+    "totalExports": 964
   },
   "modules": {
     "tools": {
@@ -1109,9 +1109,25 @@
       "src/browser/processes.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
-          "node:child_process"
+          "node:child_process",
+          "node:fs"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/timer.ts",
+            "imports": [
+              "sleep"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "BrowserRecord"
+            ],
+            "typeOnly": true
+          }
+        ],
         "exports": [
           "ProcessEntry",
           "listProcesses",
@@ -1120,7 +1136,14 @@
           "isRunning",
           "processesHoldingFolder",
           "processesHolding",
-          "killProcessTrees"
+          "isRecordedBrowser",
+          "killProcessTrees",
+          "ProcStat",
+          "parseProcStat",
+          "ProcTable",
+          "liveInGroup",
+          "groupHasLiveProcess",
+          "waitForGroupsGone"
         ]
       },
       "src/browser/profile.ts": {
@@ -1149,7 +1172,13 @@
         "exports": [
           "PROFILE_PREFIX",
           "setProfileRoot",
+          "hasProfileRoot",
           "makeProfile",
+          "BrowserRecord",
+          "UnreadableRecord",
+          "recordBrowser",
+          "forgetBrowser",
+          "readBrowserRecords",
           "removeProfile"
         ]
       },
@@ -1175,9 +1204,17 @@
         ],
         "internalDependencies": [
           {
+            "file": "src/config.ts",
+            "imports": [
+              "DEFAULT_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "withCleanupFailure"
             ],
             "typeOnly": false
           },
@@ -1223,7 +1260,10 @@
           {
             "file": "src/browser/profile.ts",
             "imports": [
+              "forgetBrowser",
+              "hasProfileRoot",
               "makeProfile",
+              "recordBrowser",
               "removeProfile"
             ],
             "typeOnly": false
@@ -1245,7 +1285,9 @@
           "HtmlPageResult",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
+          "waitForExit",
           "killTree",
+          "RenderDeps",
           "renderHtmlPage"
         ]
       },
@@ -1292,6 +1334,7 @@
           "ConfigDeps",
           "DEFAULT_ASSETS_URL",
           "defaultTexBundleUrl",
+          "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
           "loadConfig"
         ]
@@ -1379,6 +1422,7 @@
           "RenderErrorPosition",
           "RenderError",
           "isRenderError",
+          "withCleanupFailure",
           "inputError"
         ]
       },
@@ -5756,22 +5800,28 @@
           {
             "file": "src/browser/processes.ts",
             "imports": [
+              "isRecordedBrowser",
               "killProcessTrees",
-              "processesHoldingFolder"
+              "processesHoldingFolder",
+              "waitForGroupsGone",
+              "ProcessEntry"
             ],
             "typeOnly": false
           },
           {
             "file": "src/browser/profile.ts",
             "imports": [
-              "removeProfile"
+              "readBrowserRecords",
+              "removeProfile",
+              "BrowserRecord"
             ],
             "typeOnly": false
           },
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "withCleanupFailure"
             ],
             "typeOnly": false
           },
@@ -5805,6 +5855,7 @@
           "WorkerExit",
           "WorkerLimits",
           "JOB_PREFIX",
+          "ReapDeps",
           "reapJob",
           "workerExecArgv",
           "constructWorker",
@@ -6191,6 +6242,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/browser/render.ts",
             "imports": [
               "renderHtmlPage"
@@ -6200,7 +6258,9 @@
           {
             "file": "src/browser/profile.ts",
             "imports": [
-              "PROFILE_PREFIX"
+              "PROFILE_PREFIX",
+              "removeProfile",
+              "setProfileRoot"
             ],
             "typeOnly": false
           },
@@ -6208,6 +6268,13 @@
             "file": "src/browser/processes.ts",
             "imports": [
               "processesHolding"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
           }
@@ -6327,6 +6394,13 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "mermaidAssets"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
           }
@@ -6488,6 +6562,13 @@
             "file": "test/support/glb-reader.ts",
             "imports": [
               "readGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
           }
@@ -7562,6 +7643,13 @@
               "pinnedMermaid"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -7686,6 +7774,50 @@
           "processesHolding"
         ]
       },
+      "test/support/reap.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "PROFILE_PREFIX",
+              "removeProfile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "JOB_PREFIX"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "STAND_IN_IMAGE",
+          "makeJobFolder",
+          "startStandIn",
+          "stopStandIns",
+          "cleanupFixtures",
+          "waitForExit",
+          "writeRecord",
+          "withoutListingTool",
+          "exists"
+        ]
+      },
       "test/support/rejections.ts": {
         "externalDependencies": [
           "bun:test"
@@ -7740,6 +7872,7 @@
           }
         ],
         "exports": [
+          "TEST_PROFILE_REMOVE_MS",
           "testSettings"
         ]
       },
@@ -8417,6 +8550,37 @@
         ],
         "exports": []
       },
+      "test/unit/browser-profile.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "forgetBrowser",
+              "readBrowserRecords",
+              "recordBrowser",
+              "removeProfile",
+              "setProfileRoot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/browser-proxy.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -8488,6 +8652,25 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/browser-wait-exit.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:events"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "waitForExit"
             ],
             "typeOnly": false
           }
@@ -8863,6 +9046,23 @@
             "file": "test/support/rejections.ts",
             "imports": [
               "rejection"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cleanup-failure.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError",
+              "withCleanupFailure"
             ],
             "typeOnly": false
           }
@@ -11759,6 +11959,59 @@
         ],
         "exports": []
       },
+      "test/unit/process-group.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/processes.ts",
+            "imports": [
+              "groupHasLiveProcess",
+              "liveInGroup",
+              "parseProcStat",
+              "waitForGroupsGone",
+              "ProcTable"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/process-guard.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/processes.ts",
+            "imports": [
+              "isRecordedBrowser"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/reap.ts",
+            "imports": [
+              "cleanupFixtures",
+              "makeJobFolder",
+              "startStandIn",
+              "STAND_IN_IMAGE",
+              "waitForExit"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/process-list.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -11904,6 +12157,54 @@
         ],
         "exports": []
       },
+      "test/unit/reap-job.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "removeProfile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "reapJob",
+              "ReapDeps"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/reap.ts",
+            "imports": [
+              "cleanupFixtures",
+              "exists",
+              "makeJobFolder",
+              "startStandIn",
+              "STAND_IN_IMAGE",
+              "waitForExit",
+              "withoutListingTool",
+              "writeRecord"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/render-bom.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -11948,6 +12249,82 @@
             "imports": [
               "ISOLATED_CONFIG_DEPS",
               "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/render-cleanup.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "setProfileRoot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage",
+              "HtmlPageRequest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/render-page-config.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "PROFILE_PREFIX"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage",
+              "HtmlPageRequest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
             ],
             "typeOnly": false
           }
@@ -12967,6 +13344,70 @@
         ],
         "exports": []
       },
+      "test/unit/worker-reap.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:events",
+          "node:fs",
+          "node:path",
+          "node:worker_threads"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "runInWorker",
+              "ReapDeps"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "TEST_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/reap.ts",
+            "imports": [
+              "withoutListingTool"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/worker-run.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -13048,11 +13489,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 400,
-    "totalSourceFiles": 400,
+    "totalTypeScriptFiles": 410,
+    "totalSourceFiles": 410,
     "totalModules": 3,
-    "totalLinesOfCode": 51354,
-    "totalExports": 936,
+    "totalLinesOfCode": 52824,
+    "totalExports": 964,
     "entryRoots": 127,
     "reachableFiles": 128,
     "dormantFiles": 7,
@@ -13060,20 +13501,20 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 124,
+    "totalTypeOnlyImports": 126,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 69,
+    "unusedExportsCount": 70,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 9,
-    "totalInterfaces": 175,
-    "totalFunctions": 403,
-    "totalTypeGuards": 7,
+    "totalInterfaces": 181,
+    "totalFunctions": 422,
+    "totalTypeGuards": 8,
     "totalEnums": 0,
-    "totalConstants": 114,
+    "totalConstants": 117,
     "totalReExports": 196
   },
   "reachability": {

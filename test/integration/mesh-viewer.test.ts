@@ -13,6 +13,7 @@ import { checkPage } from "../support/page-checker.ts";
 import { decodePng } from "../support/png-decode.ts";
 import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { readGlb } from "../support/glb-reader.ts";
+import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -62,7 +63,7 @@ async function drawWith(action: string): Promise<{ rgba: Uint8Array; blocked: st
     height: 300,
     scale: 1,
     browser: browserPath,
-    timeoutMs: 60000,
+    timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS,
     pinned: pinnedThree(ASSETS),
     awaitReady: true,
   });

@@ -16,7 +16,7 @@ test("a worker that ends with E_LIMIT while its browser runs leaves no process a
   const job = {
     moduleUrl: pathToFileURL(join(here, "backends", "browser-oom.mjs")).href,
     backend: "test/browser-oom",
-    request: { type: "html", format: "png", source: "", options: {}, settings: { browser } },
+    request: { type: "html", format: "png", source: "", options: {}, settings: { browser, profileRemoveMs: 15000 } },
   };
   const before = readdirSync(tmpdir()).filter((name) => name.startsWith(JOB_PREFIX));
   let code = "ok";

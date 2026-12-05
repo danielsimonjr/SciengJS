@@ -32,6 +32,7 @@ export async function render(request: WorkerJob["request"], deps: Partial<GlbDep
     scale: size.scale,
     browser,
     timeoutMs: request.settings.timeoutMs,
+    profileRemoveMs: request.settings.profileRemoveMs,
     pinned,
     awaitReady: true,
   });

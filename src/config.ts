@@ -25,6 +25,11 @@ export interface SciengConfig {
   rasterFont?: string;
   /** The time limit of one remote image download, in milliseconds, over all its redirects. */
   imageTimeoutMs: number;
+  /**
+   * The longest wait to remove the profile folder of one browser, in milliseconds. A browser that was killed can hold a
+   * file of its profile for some time, most of all on a loaded machine. The removal is retried inside this window.
+   */
+  profileRemoveMs: number;
   /** The size limit of the body of one remote image, in bytes. */
   maxImageBytes: number;
   /** The node limit of one CAD document. */
@@ -59,6 +64,7 @@ const ENV = {
   assetsUrl: "SCIENG_ASSETS_URL",
   rasterFont: "SCIENG_RASTER_FONT",
   imageTimeoutMs: "SCIENG_IMAGE_TIMEOUT_MS",
+  profileRemoveMs: "SCIENG_PROFILE_REMOVE_MS",
   maxImageBytes: "SCIENG_MAX_IMAGE_BYTES",
   maxCadNodes: "SCIENG_MAX_CAD_NODES",
   maxCadFacets: "SCIENG_MAX_CAD_FACETS",
@@ -106,6 +112,9 @@ export function defaultTexBundleUrl(engineVersion: string): string {
   return `${RELEASE_URL_BASE}/v${engineVersion}/`;
 }
 
+/** The default of `profileRemoveMs`, in milliseconds. The browser stage uses it for a caller that gives no value. */
+export const DEFAULT_PROFILE_REMOVE_MS = 15000;
+
 /** The defaults that need no platform folder. This file is the only place that holds the defaults. */
 function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" | "cacheDir" | "rasterFont">> {
   return {
@@ -116,6 +125,7 @@ function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" 
     allowNetwork: "tex-bundles",
     assetsUrl: DEFAULT_ASSETS_URL,
     imageTimeoutMs: 15000,
+    profileRemoveMs: DEFAULT_PROFILE_REMOVE_MS,
     maxImageBytes: 10485760,
     maxCadNodes: 10000,
     maxCadFacets: 2000000,
@@ -134,12 +144,13 @@ function defaultConfigPath(d: ConfigDeps): string {
  */
 export const MIN_MAX_MEMORY_MB = 16;
 
-type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets" | "maxChemChars";
+type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "profileRemoveMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets" | "maxChemChars";
 
 /** The range of each number key. A time limit goes to a timer, so it is not more than MAX_TIMER_MS. */
 const NUMBER_RANGES: Record<NumberKey, readonly [number, number]> = {
   timeoutMs: [1, MAX_TIMER_MS],
   imageTimeoutMs: [1, MAX_TIMER_MS],
+  profileRemoveMs: [1, MAX_TIMER_MS],
   maxMemoryMb: [MIN_MAX_MEMORY_MB, Number.MAX_SAFE_INTEGER],
   maxSourceBytes: [1, Number.MAX_SAFE_INTEGER],
   maxImageBytes: [1, Number.MAX_SAFE_INTEGER],
@@ -164,6 +175,7 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
     case "maxSourceBytes":
     case "maxMemoryMb":
     case "imageTimeoutMs":
+    case "profileRemoveMs":
     case "maxImageBytes":
     case "maxCadNodes":
     case "maxCadFacets":
@@ -207,6 +219,7 @@ const ENV_KEYS: Record<Exclude<ConfigKey, never>, string> = {
   assetsUrl: ENV.assetsUrl,
   rasterFont: ENV.rasterFont,
   imageTimeoutMs: ENV.imageTimeoutMs,
+  profileRemoveMs: ENV.profileRemoveMs,
   maxImageBytes: ENV.maxImageBytes,
   maxCadNodes: ENV.maxCadNodes,
   maxCadFacets: ENV.maxCadFacets,

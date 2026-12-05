@@ -17,6 +17,8 @@ const runtime = typeof globalThis.Bun !== "undefined" ? `bun ${globalThis.Bun.ve
 const browser = process.env.SCIENG_BROWSER ?? "";
 const requireNetns = process.env.GATE_REQUIRE_NETNS === "1";
 const distDir = process.env.SCIENG_DIST ?? join(ROOT, "dist");
+/** The default of the config key profileRemoveMs, in milliseconds. */
+const PROFILE_REMOVE_MS = 15000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const failures = [];
 // The least number of tree samples that must land during the large render. Override with GATE_MIN_LARGE_SAMPLES.
@@ -106,7 +108,7 @@ async function renderSampled(name, req) {
   };
   let result;
   try {
-    result = await renderHtmlPage({ ...req, browser, timeoutMs: 60000, onProfile });
+    result = await renderHtmlPage({ ...req, browser, timeoutMs: 60000, profileRemoveMs: PROFILE_REMOVE_MS, onProfile });
   } finally {
     finished = true;
     await loop;
