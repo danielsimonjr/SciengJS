@@ -108,8 +108,8 @@
    "id": "dfm-14",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "Math.max(longest, maxX - minX, maxY - minY)",
-   "replacement": "Math.max(longest, maxX - minX)",
+   "original": "return Math.max(0, maxX - minX, maxY - minY);",
+   "replacement": "return Math.max(0, maxX - minX);",
    "equivalent": null
   },
   {
@@ -316,8 +316,8 @@
    "id": "dfm-40",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "CrossSection.square([min / 4, min / 4], true)",
-   "replacement": "CrossSection.square([min / 400, min / 400], true)",
+   "original": "const reach = min / 8;",
+   "replacement": "const reach = min / 800;",
    "equivalent": null
   },
   {

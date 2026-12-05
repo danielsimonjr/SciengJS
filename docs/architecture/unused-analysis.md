@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 74
-  - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 68
+- **Potentially unused exports**: 71
+  - **Unreferenced anywhere**: 5
+  - **Referenced in their own module**: 66
   - **Not classified**: 0
 
 ## Caveats
@@ -63,7 +63,6 @@ No other file imports these names, and their own module does not use them.
 - `src/plot/backend-png.ts`: `render`
 - `src/plot/backend-svg.ts`: `render`
 - `src/tex/backend-pdf.ts`: `render`
-- `src/tex/backend-png.ts`: `render`
 
 ### Notes
 
@@ -72,7 +71,6 @@ No other file imports these names, and their own module does not use them.
 - `src/plot/backend-png.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-png.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/plot/backend-svg.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-svg.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/tex/backend-pdf.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tex/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
-- `src/tex/backend-png.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tex/backend-png.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 
 ## Exports referenced in their own module
 
@@ -97,8 +95,7 @@ No other file imports these names, but their own module uses them.
 - `src/math/source.ts`: `checkMathChars`
 - `src/mermaid/backend-pdf.ts`: `render`
 - `src/mermaid/backend-png.ts`: `render`
-- `src/mermaid/common.ts`: `Context`, `DiagramKind`
-- `src/mesh/cad-build.ts`: `loadManifold`
+- `src/mermaid/common.ts`: `Context`
 - `src/mesh/cad-document.ts`: `CadNode`, `MAX_NAME`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
@@ -109,7 +106,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/options.ts`: `BooleanSpec`, `EnumSpec`, `NumberSpec`, `StringSpec`
-- `src/pairs.ts`: `PairSpec`
+- `src/pairs.ts`: `PairSpec`, `RouteSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`
@@ -117,7 +114,6 @@ No other file imports these names, but their own module uses them.
 - `src/registry.ts`: `BackendEntry`
 - `src/svg/safe.ts`: `SanitizeResult`
 - `src/sysml/backend-pdf.ts`: `render`
-- `src/sysml/backend-png.ts`: `render`
 - `src/sysml/backend-svg.ts`: `render`
 - `src/sysml/parse.ts`: `Specializable`
 - `src/tex/stage.ts`: `LoadedCore`

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 139,
-    "totalTestFiles": 184,
-    "testedCount": 103,
-    "untestedCount": 36,
-    "coveragePercent": "74.1",
+    "totalSourceFiles": 141,
+    "totalTestFiles": 192,
+    "testedCount": 107,
+    "untestedCount": 34,
+    "coveragePercent": "75.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 139,
-      "testedActive": 103,
-      "activeUntested": 36,
+      "activeFiles": 141,
+      "testedActive": 107,
+      "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "74.1",
+      "percent": "75.9",
       "breakdown": {
-        "active_untested": 36
+        "active_untested": 34
       }
     }
   },
@@ -37,11 +37,9 @@
     "src/plot/backend-svg.ts",
     "src/plot/index.ts",
     "src/sysml/backend-pdf.ts",
-    "src/sysml/backend-png.ts",
     "src/sysml/backend-svg.ts",
     "src/sysml/index.ts",
     "src/tex/backend-pdf.ts",
-    "src/tex/backend-png.ts",
     "src/tex/index.ts",
     "src/tex/run.ts",
     "src/tex/wasm.ts",
@@ -93,6 +91,7 @@
     "src/mermaid/browser.ts",
     "src/mermaid/class.ts",
     "src/mermaid/common.ts",
+    "src/mermaid/diagrams.ts",
     "src/mermaid/render.ts",
     "src/mermaid/sequence-layout.ts",
     "src/mermaid/sequence.ts",
@@ -119,6 +118,7 @@
     "src/mesh/part-frame.ts",
     "src/mesh/pinned-three.ts",
     "src/mesh/read.ts",
+    "src/mesh/section-index.ts",
     "src/mesh/stl.ts",
     "src/mesh/threemf.ts",
     "src/mesh/viewer.ts",
@@ -137,10 +137,12 @@
     "src/registry.ts",
     "src/scan-work.ts",
     "src/svg/safe.ts",
+    "src/sysml/backend-png.ts",
     "src/sysml/parse.ts",
     "src/sysml/render.ts",
     "src/sysml/tokens.ts",
     "src/sysml/views.ts",
+    "src/tex/backend-png.ts",
     "src/tex/backend-svg.ts",
     "src/tex/bundles.ts",
     "src/tex/detect.ts",
@@ -281,6 +283,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -291,6 +294,7 @@
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
@@ -340,6 +344,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
@@ -354,6 +359,7 @@
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
+      "test/unit/svg-stage-png.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/worker-reap.test.ts",
@@ -361,7 +367,8 @@
     ],
     "src/graph/backend-pdf.ts": [],
     "src/graph/backend-png.ts": [
-      "test/unit/graph-png.test.ts"
+      "test/unit/graph-png.test.ts",
+      "test/unit/svg-stage-png.test.ts"
     ],
     "src/graph/backend-svg.ts": [
       "test/unit/graph-svg-backend.test.ts"
@@ -433,6 +440,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -475,6 +483,7 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
+      "test/unit/capability-routes.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
@@ -485,6 +494,9 @@
       "test/unit/mermaid-state.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/nesting.test.ts"
+    ],
+    "src/mermaid/diagrams.ts": [
+      "test/unit/capability-routes.test.ts"
     ],
     "src/mermaid/index.ts": [],
     "src/mermaid/line-reader.ts": [],
@@ -514,12 +526,15 @@
     ],
     "src/mesh/backend-dfm.ts": [
       "test/unit/cad-names.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-finite.test.ts"
     ],
     "src/mesh/backend-dxf.ts": [
       "test/unit/cad-names.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-dxf.test.ts"
     ],
     "src/mesh/backend-glb.ts": [
@@ -536,6 +551,7 @@
       "test/unit/mesh-finite.test.ts"
     ],
     "src/mesh/backend-pdf.ts": [
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts"
     ],
     "src/mesh/backend-png.ts": [
@@ -555,12 +571,14 @@
       "test/unit/cad-names.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cad-walk-order.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-holes.test.ts",
-      "test/unit/mesh-png-order.test.ts"
+      "test/unit/mesh-png-order.test.ts",
+      "test/unit/mesh-section-index.test.ts"
     ],
     "src/mesh/cad-builder.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -575,6 +593,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cad-walk-order.test.ts",
       "test/unit/mesh-dfm.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-finite.test.ts",
@@ -632,6 +651,9 @@
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-units.test.ts"
     ],
+    "src/mesh/section-index.ts": [
+      "test/unit/mesh-section-index.test.ts"
+    ],
     "src/mesh/stl.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-finite.test.ts"
@@ -679,6 +701,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-table.test.ts",
@@ -734,6 +757,7 @@
     "src/registry.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
@@ -755,6 +779,8 @@
     "src/scan-work.ts": [
       "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-section-index.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
@@ -768,7 +794,9 @@
       "test/unit/tex-svg-sanitize.test.ts"
     ],
     "src/sysml/backend-pdf.ts": [],
-    "src/sysml/backend-png.ts": [],
+    "src/sysml/backend-png.ts": [
+      "test/unit/svg-stage-png.test.ts"
+    ],
     "src/sysml/backend-svg.ts": [],
     "src/sysml/index.ts": [],
     "src/sysml/parse.ts": [
@@ -788,7 +816,9 @@
       "test/unit/sysml-views.test.ts"
     ],
     "src/tex/backend-pdf.ts": [],
-    "src/tex/backend-png.ts": [],
+    "src/tex/backend-png.ts": [
+      "test/unit/svg-stage-png.test.ts"
+    ],
     "src/tex/backend-svg.ts": [
       "test/unit/tex-wiring.test.ts"
     ],
@@ -863,6 +893,7 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -872,6 +903,7 @@
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -895,14 +927,18 @@
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/svg-stage-png.test.ts",
       "test/unit/worker-reap.test.ts"
     ],
     "src/worker/run.ts": [
@@ -1084,6 +1120,7 @@
     "test/scripts/embedded-versions.test.mjs": [],
     "test/scripts/mutation-ci.test.mjs": [],
     "test/scripts/mutation-plan.test.mjs": [],
+    "test/scripts/own-temp-child.test.mjs": [],
     "test/scripts/package-scripts.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
@@ -1210,6 +1247,13 @@
     "test/unit/cad-walk-order.test.ts": [
       "src/mesh/cad-build.ts",
       "src/mesh/cad-document.ts"
+    ],
+    "test/unit/capability-routes.test.ts": [
+      "src/core.ts",
+      "src/registry.ts",
+      "src/mermaid/diagrams.ts",
+      "src/mermaid/common.ts",
+      "src/types.ts"
     ],
     "test/unit/cleanup-failure.test.ts": [
       "src/errors.ts"
@@ -1416,6 +1460,15 @@
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
     ],
+    "test/unit/mesh-dfm-cost.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/scan-work.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-dfm-curved.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/mesh-dfm-orientation.test.ts": [
       "src/mesh/backend-dfm.ts",
       "src/worker/protocol.ts",
@@ -1426,6 +1479,18 @@
       "src/mesh/cad-document.ts",
       "src/mesh/wall-clearance.ts",
       "src/pairs.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-drawing-limit.test.ts": [
+      "src/config.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/options.ts",
+      "src/types.ts",
+      "src/mesh/backend-dxf.ts",
+      "src/mesh/backend-pdf.ts",
+      "src/mesh/cad-build.ts",
+      "src/mesh/cad-document.ts",
       "src/worker/protocol.ts"
     ],
     "test/unit/mesh-drawing.test.ts": [
@@ -1500,6 +1565,11 @@
       "src/mesh/backend-png.ts",
       "src/mesh/cad-build.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-section-index.test.ts": [
+      "src/mesh/cad-build.ts",
+      "src/mesh/section-index.ts",
+      "src/scan-work.ts"
     ],
     "test/unit/mesh-unit-scan.test.ts": [
       "src/errors.ts",
@@ -1664,6 +1734,13 @@
       "src/errors.ts",
       "src/svg/safe.ts"
     ],
+    "test/unit/svg-stage-png.test.ts": [
+      "src/errors.ts",
+      "src/graph/backend-png.ts",
+      "src/sysml/backend-png.ts",
+      "src/tex/backend-png.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/sysml-backends.test.ts": [],
     "test/unit/sysml-bdd-inherited.test.ts": [
       "src/sysml/render.ts"
@@ -1713,6 +1790,7 @@
     "test/unit/tex-dvi.test.ts": [
       "src/tex/dvi.ts"
     ],
+    "test/unit/tex-folder.test.ts": [],
     "test/unit/tex-host-names.test.ts": [
       "src/tex/host.ts",
       "src/tex/vfs.ts"
@@ -1861,10 +1939,6 @@
       "category": null
     },
     {
-      "file": "src/sysml/backend-png.ts",
-      "category": null
-    },
-    {
       "file": "src/sysml/backend-svg.ts",
       "category": null
     },
@@ -1874,10 +1948,6 @@
     },
     {
       "file": "src/tex/backend-pdf.ts",
-      "category": null
-    },
-    {
-      "file": "src/tex/backend-png.ts",
       "category": null
     },
     {
