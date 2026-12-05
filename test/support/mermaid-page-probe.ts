@@ -76,7 +76,14 @@ export async function probePage(
     const out = await renderHtmlPage(request);
     return { ok: true, state: JSON.parse(new TextDecoder().decode(out.bytes)) as PageState };
   } catch (err) {
-    const reported = JSON.parse((err as Error).message) as { error: string; state: PageState };
+    // A page that reports a failed render gives the probe as the message. Any other error is not a result: it passes on.
+    let reported: { error: string; state: PageState } | undefined;
+    try {
+      reported = JSON.parse((err as Error).message) as { error: string; state: PageState };
+    } catch {
+      throw err;
+    }
+    if (typeof reported?.error !== "string" || typeof reported?.state !== "object") throw err;
     return { ok: false, error: reported.error, state: reported.state };
   }
 }
