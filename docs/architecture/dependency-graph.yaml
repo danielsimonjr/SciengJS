@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 442
+  totalFiles: 457
   totalModules: 3
-  totalExports: 1038
+  totalExports: 1051
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -902,6 +902,7 @@ modules:
         - recordBrowser
         - forgetBrowser
         - readBrowserRecords
+        - singletonFolder
         - removeProfile
     src/browser/proxy.ts:
       externalDependencies: []
@@ -1005,6 +1006,7 @@ modules:
         - file: src/browser/reap.ts
           imports:
             - reapJob
+            - ReapDeps
           typeOnly: false
         - file: src/browser/proxy.ts
           imports:
@@ -4311,6 +4313,8 @@ modules:
       exports:
         - WorkerExit
         - WorkerLimits
+        - DEFAULT_REAP_WAIT_MS
+        - DEFAULT_TERMINATE_WAIT_MS
         - JOB_PREFIX
         - reapJob
         - ReapDeps
@@ -4425,6 +4429,42 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/corpus/regenerate-math.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/math/backend-svg.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-mermaid-browser.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
+          typeOnly: false
+        - file: test/support/svg-labels.ts
+          imports:
+            - svgLabels
+          typeOnly: false
+      exports: []
     test/corpus/regenerate-mermaid.ts:
       externalDependencies: []
       nodeDependencies:
@@ -4440,6 +4480,32 @@ modules:
           imports:
             - escapeHtml
             - reviewPage
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-mesh.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/mesh-summary.ts
+          imports:
+            - dxfPolylines
+            - glbSummary
+            - MESH_SAMPLES
+            - meshSampleSource
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
     test/corpus/regenerate-sysml.ts:
@@ -4602,6 +4668,14 @@ modules:
           imports:
             - TEST_PROFILE_REMOVE_MS
           typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - withPrivateTmp
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/integration/browser-svg-page-policy.test.ts:
       externalDependencies:
@@ -4679,6 +4753,35 @@ modules:
         - file: test/support/settings.ts
           imports:
             - TEST_PROFILE_REMOVE_MS
+          typeOnly: false
+      exports: []
+    test/integration/mermaid-browser-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - routesToBrowser
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - mermaidAssets
+          typeOnly: false
+        - file: test/support/svg-labels.ts
+          imports:
+            - svgLabels
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
           typeOnly: false
       exports: []
     test/integration/mermaid-browser.test.ts:
@@ -4782,6 +4885,10 @@ modules:
           imports:
             - TEST_PROFILE_REMOVE_MS
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/integration/page-checker.test.ts:
       externalDependencies:
@@ -4799,6 +4906,10 @@ modules:
         - file: test/support/process-list.ts
           imports:
             - processesHolding
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/integration/pdf-pages.test.ts:
@@ -5616,6 +5727,12 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/support/limits.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - LIMITS
     test/support/mermaid-page-probe.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5646,6 +5763,26 @@ modules:
         - PageProbe
         - replaceOnce
         - probePage
+    test/support/mesh-summary.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/types.ts
+          imports:
+            - InputType
+          typeOnly: true
+        - file: test/support/glb-reader.ts
+          imports:
+            - readGlb
+          typeOnly: false
+      exports:
+        - MESH_SAMPLES
+        - meshSampleSource
+        - GlbSummary
+        - glbSummary
+        - dxfPolylines
     test/support/network-guard.ts:
       externalDependencies: []
       nodeDependencies:
@@ -5719,6 +5856,17 @@ modules:
         - decodePng
         - countDarkPixels
         - countOpaquePixels
+    test/support/private-tmp.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies: []
+      exports:
+        - RemoveOptions
+        - removeTempFolder
+        - withPrivateTmp
     test/support/process-list.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5866,6 +6014,12 @@ modules:
       exports:
         - invariantFaults
         - PAYLOADS
+    test/support/svg-labels.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - svgLabels
     test/support/sysml-corpus.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6301,8 +6455,6 @@ modules:
             - MERMAID_FILE
             - MERMAID_VERSION
             - PINNED_ASSETS
-            - PLOTLY_CDN_URL
-            - THREE_MODULES
             - '*'
           typeOnly: false
         - file: src/mermaid/browser.ts
@@ -6701,6 +6853,24 @@ modules:
           imports:
             - rejectionOf
             - resolved
+          typeOnly: false
+      exports: []
+    test/unit/corpus-coverage.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - INPUT_TYPES
+            - InputType
           typeOnly: false
       exports: []
     test/unit/error-column.test.ts:
@@ -7215,6 +7385,24 @@ modules:
             - rejection
           typeOnly: false
       exports: []
+    test/unit/math-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
     test/unit/math-registry.test.ts:
       externalDependencies:
         - bun:test
@@ -7595,6 +7783,34 @@ modules:
         - file: src/mesh/backend-glb.ts
           imports:
             - '*'
+          typeOnly: false
+      exports: []
+    test/unit/mesh-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/mesh-summary.ts
+          imports:
+            - dxfPolylines
+            - glbSummary
+            - MESH_SAMPLES
+            - meshSampleSource
+            - GlbSummary
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
     test/unit/mesh-dfm-cost.test.ts:
@@ -8127,6 +8343,10 @@ modules:
           imports:
             - testSettings
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/mesh-section-index.test.ts:
       externalDependencies:
@@ -8262,6 +8482,10 @@ modules:
           imports:
             - readGlb
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/nesting-scan.test.ts:
       externalDependencies:
@@ -8360,9 +8584,14 @@ modules:
       externalDependencies:
         - bun:test
       nodeDependencies:
+        - node:child_process
         - node:fs
         - node:path
-      internalDependencies: []
+      internalDependencies:
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/options-contract.test.ts:
       externalDependencies:
@@ -8406,6 +8635,10 @@ modules:
             - rejection
             - rejectionOf
             - resolved
+          typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - withPrivateTmp
           typeOnly: false
       exports: []
     test/unit/options-render.test.ts:
@@ -8556,6 +8789,10 @@ modules:
         - file: test/support/test-registry.ts
           imports:
             - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/unit/plot-pdf.test.ts:
@@ -8735,6 +8972,20 @@ modules:
             - processesHolding
           typeOnly: false
       exports: []
+    test/unit/profile-singleton.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/browser/profile.ts
+          imports:
+            - removeProfile
+            - singletonFolder
+          typeOnly: false
+      exports: []
     test/unit/raster-init.test.ts:
       externalDependencies:
         - bun:test
@@ -8841,6 +9092,19 @@ modules:
             - waitForExit
             - withoutListingTool
             - writeRecord
+          typeOnly: false
+      exports: []
+    test/unit/remove-temp-folder.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: test/support/private-tmp.ts
+          imports:
+            - removeTempFolder
           typeOnly: false
       exports: []
     test/unit/render-bom.test.ts:
@@ -8962,6 +9226,37 @@ modules:
             - reviewPage
           typeOnly: false
       exports: []
+    test/unit/stage-network.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+            - PairSpec
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - registryKey
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/network-guard.ts
+          imports:
+            - blockNetwork
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/svg-animation.test.ts:
       externalDependencies:
         - bun:test
@@ -8987,6 +9282,16 @@ modules:
           imports:
             - compareSvg
             - normalizeSvg
+          typeOnly: false
+      exports: []
+    test/unit/svg-labels.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/svg-labels.ts
+          imports:
+            - svgLabels
           typeOnly: false
       exports: []
     test/unit/svg-output-safety.test.ts:
@@ -9017,6 +9322,10 @@ modules:
           imports:
             - invariantFaults
             - PAYLOADS
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/unit/svg-sanitize.test.ts:
@@ -9558,6 +9867,10 @@ modules:
             - THREE_MODULES
             - THREE_VERSION
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/version.test.ts:
       externalDependencies:
@@ -9632,6 +9945,8 @@ modules:
       internalDependencies:
         - file: src/worker/run.ts
           imports:
+            - DEFAULT_REAP_WAIT_MS
+            - DEFAULT_TERMINATE_WAIT_MS
             - runInWorker
           typeOnly: false
         - file: src/errors.ts
@@ -9671,13 +9986,17 @@ modules:
           imports:
             - rejectionOf
           typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - removeTempFolder
+          typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 442
-  totalSourceFiles: 442
+  totalTypeScriptFiles: 457
+  totalSourceFiles: 457
   totalModules: 3
-  totalLinesOfCode: 57627
-  totalExports: 1038
+  totalLinesOfCode: 58688
+  totalExports: 1051
   entryRoots: 134
   reachableFiles: 135
   dormantFiles: 7
@@ -9685,20 +10004,20 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 139
+  totalTypeOnlyImports: 141
   noImporterFileCount: 8
-  unusedExportsCount: 73
+  unusedExportsCount: 72
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 11
-  totalInterfaces: 192
-  totalFunctions: 456
+  totalInterfaces: 194
+  totalFunctions: 463
   totalTypeGuards: 9
   totalEnums: 0
-  totalConstants: 128
+  totalConstants: 132
   totalReExports: 204
 reachability:
   roots:

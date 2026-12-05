@@ -80,6 +80,7 @@
       "serveLaunch",
       "setBrowserLauncher",
       "setProfileRoot",
+      "singletonFolder",
       "spawnHere",
       "startRefusingProxy",
       "svgPageHtml",
@@ -497,6 +498,8 @@
     ],
     "trials": [],
     "worker": [
+      "DEFAULT_REAP_WAIT_MS",
+      "DEFAULT_TERMINATE_WAIT_MS",
       "JOB_PREFIX",
       "MAX_THROWN_TEXT",
       "ReapDeps",

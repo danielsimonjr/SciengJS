@@ -188,7 +188,7 @@ Each row gives the licence as read, the source file and line, and the derivation
 
 ## Commands
 
-The build job runs these commands (see `.github/workflows/trial-t3.yml`):
+The build job ran these commands (the file `trial-t3.yml` of the workflow folder). The file is removed from `main`. `git log --diff-filter=D -- .github/workflows/trial-t3.yml` finds its last version.
 
 ```sh
 npm ci --ignore-scripts
@@ -229,4 +229,4 @@ The measure job runs `node tools/measure.mjs` (or `bun tools/measure.mjs`) with 
 - `trials/t3-tex/config.json`, `trials/t3-tex/package.json`, `trials/t3-tex/package-lock.json`.
 - `trials/t3-tex/shim/index.cjs`, `trials/t3-tex/tools/` (`build-format.cjs`, `tex-engine.mjs`, `make-bundle.mjs`, `collect.mjs`, `measure.mjs`, `sizes.mjs`).
 - `trials/t3-tex/samples/circuit.tex`, `trials/t3-tex/samples/pgfplots.tex`.
-- `.github/workflows/trial-t3.yml`.
+- The workflow file `trial-t3.yml` (removed from `main`).

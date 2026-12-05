@@ -270,3 +270,56 @@ describe("reapJob with the real process tools", () => {
     }
   }, 60000);
 });
+
+describe("reapJob with a sweep: no process that names the job folder outlives the reap", () => {
+  const HANDLER = { pid: 5151515, commandLine: "chrome_crashpad_handler --monitor-self --database=/job/profile/Crashpad" };
+
+  test("a helper outside the group of the browser is listed, killed and waited for, in the empty-folder path too", async () => {
+    const { jobDir, profile } = makeJobFolder();
+    await removeProfile(profile, 0);
+    const kills: number[][] = [];
+    let lists = 0;
+    const problems = await reapJob(
+      jobDir,
+      2000,
+      fakeDeps(kills, { mustSweep: true, listHolding: () => (++lists === 1 ? [HANDLER] : []) }),
+    );
+    expect(problems).toEqual([]);
+    expect(kills).toEqual([[HANDLER.pid]]);
+    expect(lists).toBe(2);
+    expect(exists(jobDir)).toBe(false);
+  });
+
+  test("a recorded browser is killed, then the sweep finds and kills the helper that left the group", async () => {
+    const { jobDir } = makeJobFolder();
+    writeRecord(jobDir, ID, "chrome");
+    const kills: number[][] = [];
+    let lists = 0;
+    const problems = await reapJob(jobDir, 2000, fakeDeps(kills, { mustSweep: true, listHolding: () => (++lists === 1 ? [HANDLER] : []) }));
+    expect(problems).toEqual([]);
+    expect(kills).toEqual([[ID], [HANDLER.pid]]);
+  });
+
+  test("a helper that does not go by the deadline is a problem of the reap", async () => {
+    const { jobDir, profile } = makeJobFolder();
+    await removeProfile(profile, 0);
+    const kills: number[][] = [];
+    const problems = await reapJob(jobDir, 300, fakeDeps(kills, { mustSweep: true, listHolding: () => [HANDLER] }));
+    expect(problems.join(" ")).toContain(`still run after the kill: ${HANDLER.pid}`);
+    expect(kills).toEqual([[HANDLER.pid]]);
+  });
+
+  test("a failed listing in the sweep is a problem, and the folder still goes", async () => {
+    const { jobDir, profile } = makeJobFolder();
+    await removeProfile(profile, 0);
+    const problems = await reapJob(jobDir, 2000, fakeDeps([], { mustSweep: true, listHolding: () => { throw new Error(LISTING_FAILURE); } }));
+    expect(problems.join(" ")).toContain(LISTING_FAILURE);
+    expect(exists(jobDir)).toBe(false);
+  });
+
+  test("without mustSweep the empty-folder path lists nothing", async () => {
+    const { jobDir, profile } = makeJobFolder();
+    await removeProfile(profile, 0);
+    expect(await reapJob(jobDir, 2000, fakeDeps([]))).toEqual([]);
+  });
+});

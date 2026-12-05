@@ -156,7 +156,7 @@ dot -Tsvg large200.dot -o out/cli.large200.svg
 node compare-layout.mjs out/bun.small.viz.svg out/cli.small.svg
 ```
 
-The CI workflow is `.github/workflows/trial-t1.yml`. The workflow runs only on a push to `trial/t1-graph`. Run `41363808474` used head `660792f`.
+The CI workflow was the file `trial-t1.yml` of the workflow folder. It ran only on a push to `trial/t1-graph`. Run `41363808474` used head `660792f`. The file is removed from `main`. `git log --diff-filter=D -- .github/workflows/trial-t1.yml` finds its last version.
 
 ## Limits of the trial
 
