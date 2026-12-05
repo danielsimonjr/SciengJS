@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Socket } from "node:net";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { render } from "../../src/index.ts";
 import { RenderError } from "../../src/errors.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
-import { PROFILE_PREFIX, removeProfile, setProfileRoot } from "../../src/browser/profile.ts";
+import { JOB_PREFIX, PROFILE_PREFIX, removeProfile, setProfileRoot } from "../../src/browser/profile.ts";
 import { processesHolding as processesOf } from "../../src/browser/processes.ts";
 import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 
@@ -153,8 +153,10 @@ window.open("${local}/popup");
   test("removes the exact profile folder of the render", async () => {
     let profile = "";
     await renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, onProfile: (dir) => { profile = dir; } });
-    expect(profile.startsWith(join(tmpdir(), PROFILE_PREFIX))).toBe(true);
-    expect(existsSync(profile)).toBe(false);
+    // A direct caller has no parent, so the render owns a job folder in the temporary folder and removes it too.
+    expect(dirname(profile).startsWith(join(tmpdir(), JOB_PREFIX))).toBe(true);
+    expect(basename(profile).startsWith(PROFILE_PREFIX)).toBe(true);
+    expect(existsSync(dirname(profile))).toBe(false);
     expect(processesOf(profile)).toEqual([]);
   }, 60000);
 });

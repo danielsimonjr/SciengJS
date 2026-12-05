@@ -1,12 +1,10 @@
 import { Worker, type WorkerOptions } from "node:worker_threads";
-import { mkdtempSync, readdirSync, rmdirSync } from "node:fs";
+import { mkdtempSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { isRecordedBrowser, killProcessTrees, processesHoldingFolder, waitForGroupsGone, type ProcessEntry } from "../browser/processes.ts";
-import { readBrowserRecords, removeProfile, type BrowserRecord } from "../browser/profile.ts";
 import { fileURLToPath } from "node:url";
 import { RenderError, withCleanupFailure } from "../errors.ts";
-import { checkDelay, sleep, startTimer } from "../timer.ts";
+import { checkDelay, startTimer } from "../timer.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { describeThrown } from "./thrown.ts";
 
@@ -40,100 +38,11 @@ export interface WorkerLimits {
 const DEFAULT_TERMINATE_WAIT_MS = 5000;
 /** The default longest wait to reap a job. It is the only place where this value is set. */
 const DEFAULT_REAP_WAIT_MS = 30000;
-/** The prefix of the job folder of each render. A browser profile of the job goes in it. */
-export const JOB_PREFIX = "sciengjs-job-";
-const REAP_POLL_MS = 200;
-
-/** The calls that the reap of a job makes. A test gives its own. */
-export interface ReapDeps {
-  /** The running processes that name the folder on their command line. It needs a listing of the processes of the machine. */
-  listHolding: (folder: string) => ProcessEntry[];
-  /** Kills the processes by id, each with its tree. */
-  killTrees: (pids: readonly number[]) => void;
-  /** Waits until no process of the group of each id runs, or until the time `deadline`. It returns the ids that still hold a running process. */
-  waitForGroups: (pids: readonly number[], deadline: number) => Promise<number[]>;
-  /** Whether the id of a record still names the browser of the job: `undefined` when the check could not run. */
-  isRecordedBrowser: (record: BrowserRecord, folder: string) => boolean | undefined;
-  /** Removes a folder, with the retry window in milliseconds. */
-  removeFolder: (folder: string, windowMs: number) => Promise<void>;
-}
-
-const DEFAULT_REAP_DEPS: ReapDeps = {
-  listHolding: processesHoldingFolder,
-  killTrees: killProcessTrees,
-  waitForGroups: waitForGroupsGone,
-  isRecordedBrowser,
-  removeFolder: removeProfile,
-};
-
-/**
- * Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.
- * An empty job folder means that the worker removed its own browser and profile, so the folder goes. Else the worker left
- * the id of each browser that it did not see exit, in a record file of the job folder. The reap kills each recorded id with
- * its tree, after a check that the id still names the browser, and then removes the folder. No process listing runs in that
- * path, except for a record whose check could not run: then the reap lists the processes that name the job folder and kills
- * those. A folder that is still held after half of the wait gets one second chance: the reap lists the processes that name the folder
- * and kills them. A listing that fails is a problem of the list. It never skips a kill and it never skips the removal. A job
- * that is still held at the deadline is a problem of the list too. The reap never throws for these, so that the caller keeps
- * the result or the error code of the render.
- */
-export async function reapJob(jobDir: string, waitMs: number, deps: Partial<ReapDeps> = {}): Promise<string[]> {
-  const call: ReapDeps = { ...DEFAULT_REAP_DEPS, ...deps };
-  if (readdirSync(jobDir).length === 0) {
-    rmdirSync(jobDir);
-    return [];
-  }
-  const problems: string[] = [];
-  const deadline = Date.now() + waitMs;
-  const sweepAt = Date.now() + waitMs / 2;
-  try {
-    const { records, unreadable } = readBrowserRecords(jobDir);
-    for (const entry of unreadable) problems.push(`the record ${entry.file} cannot be read: ${entry.reason}`);
-    // An id that the check says is free or belongs to another program is not killed. An id whose check could not run is
-    // never killed bare: the processes that name the job folder are killed instead, so a reused id cannot be a target.
-    const checks = records.map((record) => ({ pid: record.pid, owned: call.isRecordedBrowser(record, jobDir) }));
-    const ids = checks.filter((check) => check.owned === true).map((check) => check.pid);
-    if (checks.some((check) => check.owned === undefined)) {
-      try {
-        ids.push(...call.listHolding(jobDir).map((entry) => entry.pid).filter((pid) => !ids.includes(pid)));
-      } catch (listErr) {
-        problems.push(`cannot find the processes that hold the job folder ${jobDir}: ${messageOf(listErr)}`);
-      }
-    }
-    if (ids.length > 0) {
-      call.killTrees(ids);
-      // A kill takes effect after the call returns. The reap settles only when the browsers have gone, so that no helper process of a browser is left.
-      const alive = await call.waitForGroups(ids, deadline);
-      if (alive.length > 0) problems.push(`the process groups ${alive.join(", ")} still hold a running process after the kill`);
-    }
-  } catch (err) {
-    problems.push(`cannot kill the recorded browsers of the job folder ${jobDir}: ${messageOf(err)}`);
-  }
-  let swept = false;
-  for (;;) {
-    try {
-      await call.removeFolder(jobDir, 0);
-      return problems;
-    } catch (err) {
-      if (Date.now() >= deadline) {
-        problems.push(messageOf(err));
-        return problems;
-      }
-      if (!swept && Date.now() >= sweepAt) {
-        swept = true;
-        try {
-          const held = call.listHolding(jobDir);
-          // The browser process (the one with no --type flag) goes first, so that its tree goes with it.
-          const order = [...held].sort((a, b) => Number(/--type=/.test(a.commandLine)) - Number(/--type=/.test(b.commandLine)));
-          if (order.length > 0) call.killTrees(order.map((entry) => entry.pid));
-        } catch (listErr) {
-          problems.push(`cannot find the processes that hold the job folder ${jobDir}: ${messageOf(listErr)}`);
-        }
-      }
-    }
-    await sleep(REAP_POLL_MS);
-  }
-}
+export { JOB_PREFIX } from "../browser/profile.ts";
+export { reapJob, type ReapDeps } from "../browser/reap.ts";
+import { reapJob, type ReapDeps } from "../browser/reap.ts";
+import { JOB_PREFIX } from "../browser/profile.ts";
+import { isLaunchRequest, serveLaunch } from "../browser/launcher.ts";
 
 /** The text of one failed cleanup of a job, as a warning of a result or a part of the cause of an error. */
 const reapText = (problem: string): string => `cleanup of the render job failed: ${problem}`;
@@ -298,7 +207,26 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
       settle((problems) => reject(withReapProblems(new RenderError("E_TIMEOUT", `render did not finish within ${limits.timeoutMs} ms`), problems)), true);
     }, limits.timeoutMs);
 
-    worker.once("message", (msg: WorkerMessage) => {
+    // The worker asks the parent to start each browser. The parent owns the process, so its exit is read after any end of
+    // the worker, and no zombie stays. An event for a worker that has ended is dropped.
+    const send = (event: unknown): void => {
+      try {
+        worker.postMessage(event);
+      } catch {
+        // The worker has ended.
+      }
+    };
+    const onMessage = (msg: unknown): void => {
+      if (isLaunchRequest(msg)) {
+        if (settled) return;
+        serveLaunch(msg, send);
+        return;
+      }
+      worker.off("message", onMessage);
+      onResult(msg as WorkerMessage);
+    };
+    worker.on("message", onMessage);
+    const onResult = (msg: WorkerMessage): void => {
       settle((problems) => {
         if (msg.ok) {
           resolve({ bytes: msg.bytes, warnings: [...msg.warnings, ...problems.map(reapText)], backend: msg.backend, assets: msg.assets });
@@ -307,7 +235,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
           reject(withReapProblems(new RenderError(code, msg.message, { line: msg.line, column: msg.column }), problems));
         }
       }, !msg.ok);
-    });
+    };
     worker.once("error", (err: unknown) => {
       settle((problems) => {
         if ((err as { code?: unknown } | null)?.code === "ERR_WORKER_OUT_OF_MEMORY") {

@@ -5,9 +5,10 @@
 // With GATE_REQUIRE_NETNS=1 (Linux, inside a network namespace with only loopback) it also checks that the
 // namespace is real and that a negative render without the forced flags cannot load an external resource.
 // Usage: SCIENG_BROWSER=<browser> [GATE_REQUIRE_NETNS=1] [SCIENG_DIST=<dist folder>] node test/node/browser-gates.mjs
-import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { execFile, spawn, spawnSync } from "node:child_process";
+import { promisify } from "node:util";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createSampler, externalSockets, noSandboxAmong, rendererCount } from "./browser-probe.mjs";
@@ -19,6 +20,7 @@ const requireNetns = process.env.GATE_REQUIRE_NETNS === "1";
 const distDir = process.env.SCIENG_DIST ?? join(ROOT, "dist");
 /** The default of the config key profileRemoveMs, in milliseconds. */
 const PROFILE_REMOVE_MS = 15000;
+const execFileAsync = promisify(execFile);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const failures = [];
 // The least number of tree samples that must land during the large render. Override with GATE_MIN_LARGE_SAMPLES.
@@ -163,27 +165,77 @@ function zombieChildren() {
     .map((m) => ({ pid: Number(m[1]), args: m[4].slice(0, 120) }));
 }
 
+/** The crashpad handlers that run now, read without a block of the event loop, so that the render keeps running. */
+async function crashpadHandlersAsync() {
+  const run = process.platform === "win32"
+    ? await execFileAsync("powershell", ["-NoProfile", "-NonInteractive", "-Command", "Get-CimInstance Win32_Process -Filter \"Name LIKE '%chrom%'\" | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"], { windowsHide: true, maxBuffer: 1 << 24 })
+    : await execFileAsync("ps", ["-axww", "-o", "pid=,args="], { maxBuffer: 1 << 24 });
+  return run.stdout.split(/\r?\n/).map((line) => /^\s*(\d+) (.*)$/.exec(line)).filter((m) => m !== null && /crashpad/i.test(m[2])).map((m) => ({ pid: Number(m[1]), commandLine: m[2] }));
+}
+
 /** The crashpad handlers that run now, with their command line. */
 function crashpadHandlers() {
   return listProcesses().filter((entry) => /crashpad/i.test(entry.commandLine) && isRunning(entry.pid));
 }
 
-// The crash handler of a render: each handler that starts with the browser keeps its database in the profile folder.
+// The crash handler of a render. Each handler that starts with the browser keeps its database in the profile folder, its
+// settings keep uploads off, and the crash folders of the user account do not change. The page holds its load for 2.5 s,
+// so that the samples see the handler.
 {
+  const home = homedir();
+  const userCrashFolders = [
+    join(home, "Library", "Application Support", "Google", "Chrome", "Crashpad"),
+    join(home, ".config", "google-chrome", "Crash Reports"),
+    join(home, ".config", "google-chrome", "Crashpad"),
+    join(home, ".config", "chromium", "Crash Reports"),
+  ];
+  const stamp = (folder) => (existsSync(folder) ? statSync(folder).mtimeMs : "absent");
+  const userBefore = userCrashFolders.map(stamp);
   const before = new Set(crashpadHandlers().map((entry) => entry.pid));
   let profileDir = "";
-  let seen = [];
+  let rendering = true;
+  const handlers = new Map();
+  const settings = new Map();
+  let loop = Promise.resolve();
   await renderHtmlPage({
-    html: NETWORK_PAGE, format: "png", width: 100, height: 100, scale: 1, browser, timeoutMs: 60000, profileRemoveMs: PROFILE_REMOVE_MS,
+    html: "<!DOCTYPE html><p id=drawing>x</p><script>const t = Date.now(); while (Date.now() - t < 2500) {}</script>",
+    format: "png", width: 100, height: 100, scale: 1, browser, timeoutMs: 60000, profileRemoveMs: PROFILE_REMOVE_MS,
     onProfile: (profile) => {
       profileDir = profile;
-      setTimeout(() => {
-        seen = crashpadHandlers().filter((entry) => !before.has(entry.pid));
-      }, 700);
+      loop = (async () => {
+        while (rendering) {
+          for (const entry of await crashpadHandlersAsync()) {
+            if (before.has(entry.pid)) continue;
+            const database = /--database=("?)(.*?)\1(?= --|$)/.exec(entry.commandLine)?.[2] ?? "";
+            handlers.set(entry.pid, { database, commandLine: entry.commandLine.slice(0, 600) });
+            const file = join(database, "settings.dat");
+            if (database !== "" && existsSync(file)) {
+              const bytes = readFileSync(file);
+              // Crashpad settings: magic, version, options (bit 0 = uploads on), padding, time of the last upload attempt.
+              settings.set(file, { uploadsEnabled: (bytes.readUInt32LE(8) & 1) === 1, lastUpload: Number(bytes.readBigInt64LE(16)) });
+            }
+          }
+          await sleep(250);
+        }
+      })();
     },
+  }).finally(() => {
+    rendering = false;
   });
-  const outside = seen.filter((entry) => !(/--database=("?)([^"\s]+)/.exec(entry.commandLine)?.[2] ?? "").startsWith(profileDir));
-  gate("crashpad-database-in-profile", outside.length === 0, { profileDir, handlers: seen.map((entry) => entry.commandLine.slice(0, 600)) });
+  await loop;
+  const list = [...handlers.values()];
+  // A handler of an earlier render can still be on its way out: its database is in the profile of that render.
+  const outside = list.filter((entry) => !entry.database.startsWith(profileDir) && !entry.database.includes("sciengjs-browser-"));
+  const uploads = [...settings.values()].filter((entry) => entry.uploadsEnabled || entry.lastUpload !== 0);
+  const userAfter = userCrashFolders.map(stamp);
+  const userChanged = userCrashFolders.filter((_, i) => userBefore[i] !== userAfter[i]);
+  gate("crashpad-stays-in-job", outside.length === 0 && uploads.length === 0 && userChanged.length === 0, {
+    profileDir,
+    outside: outside.map((entry) => entry.database),
+    handlers: list,
+    settings: Object.fromEntries(settings),
+    userChanged,
+  });
 }
 
 for (const end of ["timeout", "crash"]) {
