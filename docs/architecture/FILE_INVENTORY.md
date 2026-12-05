@@ -213,7 +213,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/browser-probe.node.mjs` | (root) | tests | test | 73 |
 | `test/node/eval-render.node.mjs` | (root) | tests | test | 17 |
 | `test/node/fixtures/render-under-node-test.fixture.mjs` | (root) | tests | test | 10 |
-| `test/node/heap-floor.node.mjs` | (root) | tests | test | 30 |
+| `test/node/heap-floor.node.mjs` | (root) | tests | test | 41 |
 | `test/node/math.node.mjs` | (root) | tests | test | 32 |
 | `test/node/mesh.node.mjs` | (root) | tests | test | 36 |
 | `test/node/tex-render-time.mjs` | (root) | tests | test | 86 |
