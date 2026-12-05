@@ -4,6 +4,9 @@ import path from "node:path";
 import { DEFAULT_ASSETS_URL } from "../../src/config.ts";
 import type { BackendSettings } from "../../src/worker/protocol.ts";
 
+/** The removal window of a browser profile in the default configuration, in milliseconds. */
+export const TEST_PROFILE_REMOVE_MS = 15000;
+
 /** The settings of the default configuration, with the given values in place of the defaults. */
 export function testSettings(overrides: Partial<BackendSettings> = {}): BackendSettings {
   return {
@@ -14,7 +17,7 @@ export function testSettings(overrides: Partial<BackendSettings> = {}): BackendS
     timeoutMs: 60000,
     allowNetwork: "tex-bundles",
     imageTimeoutMs: 15000,
-    profileRemoveMs: 15000,
+    profileRemoveMs: TEST_PROFILE_REMOVE_MS,
     maxImageBytes: 10485760,
     maxCadNodes: 10000,
     maxCadFacets: 2000000,

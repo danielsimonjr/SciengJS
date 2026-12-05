@@ -135,6 +135,7 @@ async function renderChecked(
     timeoutMs: cfg.timeoutMs,
     allowNetwork: cfg.allowNetwork,
     imageTimeoutMs: cfg.imageTimeoutMs,
+    profileRemoveMs: cfg.profileRemoveMs,
     maxCadNodes: cfg.maxCadNodes,
     maxCadFacets: cfg.maxCadFacets,
     maxImageBytes: cfg.maxImageBytes,

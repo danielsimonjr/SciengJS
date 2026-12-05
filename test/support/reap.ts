@@ -26,7 +26,7 @@ const started: ChildProcess[] = [];
  * its stand-ins with `stopStandIns`, by the id that this module started.
  */
 export function startStandIn(profile: string): ChildProcess {
-  const child = spawn("node", ["-e", "setInterval(() => {}, 1000)", `--user-data-dir=${profile}`], { stdio: "ignore", windowsHide: true });
+  const child = spawn("node", ["-e", "setInterval(() => {}, 1000)", "--", `--user-data-dir=${profile}`], { stdio: "ignore", windowsHide: true });
   started.push(child);
   return child;
 }

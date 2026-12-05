@@ -1,13 +1,13 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
-import { RenderError } from "../errors.ts";
+import { basename, join } from "node:path";
+import { RenderError, withCleanupFailure } from "../errors.ts";
 import { sleep, startTimer } from "../timer.ts";
 import { CdpConnection, connectCdp } from "./cdp.ts";
 import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
 import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
-import { makeProfile, removeProfile } from "./profile.ts";
+import { forgetBrowser, hasProfileRoot, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
 
 /** The address of the page that the client loads. The client answers it from memory, so it names no host. */
@@ -41,6 +41,11 @@ interface HtmlPageBase {
   browser: string;
   /** The time limit of the render, in milliseconds. */
   timeoutMs: number;
+  /**
+   * The longest wait to remove the profile folder after the browser was killed, in milliseconds. The window starts when
+   * the removal starts, and it does not shrink with the time that the page work used.
+   */
+  profileRemoveMs: number;
   /** The Content-Security-Policy that the client sends as a response header of the page. A page the engine builds from its own SVG has one. */
   policy?: string;
   /** Called with the profile folder of this render once the folder exists. A test uses it to find leaks. */
@@ -572,13 +577,46 @@ function hasExited(child: ChildProcess): boolean {
   return child.exitCode !== null || child.signalCode !== null;
 }
 
-/** Waits for the browser to exit. Returns false when it is still running at the deadline. */
-async function waitForExit(child: ChildProcess, deadline: number): Promise<boolean> {
-  if (hasExited(child)) return true;
+/** How often the wait for an exit asks the system whether the process is gone, in milliseconds. */
+const EXIT_POLL_MS = 100;
+
+/**
+ * True when the system has no process with this id. On a loaded machine the `exit` event of a killed browser can come
+ * seconds after the process ended, so the wait does not rely on the event alone. A process that the caller is not allowed
+ * to signal still exists, and an unknown id is not gone.
+ */
+function processGone(pid: number | undefined): boolean {
+  if (pid === undefined) return false;
+  try {
+    process.kill(pid, 0);
+    return false;
+  } catch (err) {
+    return (err as NodeJS.ErrnoException).code === "ESRCH";
+  }
+}
+
+/** True when the browser has exited, by its exit event or by the answer of the system. */
+function hasEnded(child: ChildProcess): boolean {
+  return hasExited(child) || processGone(child.pid);
+}
+
+/**
+ * Waits for the browser to exit, by its exit event or by the answer of the system, whichever comes first. Returns false
+ * when it is still running at the deadline.
+ */
+export async function waitForExit(child: ChildProcess, deadline: number): Promise<boolean> {
+  if (hasEnded(child)) return true;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const exited = new Promise<boolean>((resolve) => {
     child.once("exit", () => resolve(true));
-    timer = startTimer(() => resolve(hasExited(child)), Math.max(0, Math.ceil(deadline - Date.now())));
+    // The exit event can come late, so each poll asks the system. The last poll is at the deadline.
+    const poll = (): void => {
+      if (processGone(child.pid)) return resolve(true);
+      const left = Math.max(0, Math.ceil(deadline - Date.now()));
+      if (left === 0) return resolve(hasEnded(child));
+      timer = startTimer(poll, Math.min(EXIT_POLL_MS, left));
+    };
+    poll();
   });
   const result = await exited;
   clearTimeout(timer);
@@ -614,26 +652,42 @@ export function killTree(
 }
 
 /**
- * Kills the browser with its process tree while the browser process is still alive, then waits for its exit. The
- * profile is thrown away, so the browser gets no clean close. A clean close first would let the browser exit
- * before the kill, and on Windows the tree kill then has no live root and leaves the helper processes.
+ * Kills the browser with its process tree while the browser process is still alive, then waits for its exit until the
+ * deadline. The profile is thrown away, so the browser gets no clean close. A clean close first would let the browser
+ * exit before the kill, and on Windows the tree kill then has no live root and leaves the helper processes. The result is
+ * false when the browser is still running at the deadline: a loaded machine can need longer to end a killed process,
+ * so the caller decides what follows.
  */
-async function stopBrowser(cdp: CdpConnection | undefined, child: ChildProcess, deadline: number): Promise<void> {
+async function stopBrowser(cdp: CdpConnection | undefined, child: ChildProcess, deadline: number): Promise<boolean> {
   cdp?.close();
   killTree(child);
   // The kill is sure to end the process, but its exit event needs a moment. The wait gets a short floor.
-  if (!(await waitForExit(child, Math.max(deadline, Date.now() + 1000)))) {
-    throw new RenderError("E_INTERNAL", "the browser did not stop after it was killed");
-  }
+  return await waitForExit(child, Math.max(deadline, Date.now() + 1000));
+}
+
+/** The calls of `renderHtmlPage` that a test replaces. */
+export interface RenderDeps {
+  /** Removes the profile folder of the browser, with the retry window in milliseconds. */
+  removeProfile: (profile: string, windowMs: number) => Promise<void>;
 }
 
 /**
  * Draws one HTML page in a new headless browser and returns the bytes of a PNG or a PDF.
  * The browser runs with a new profile, the forced flags and a refusing proxy. The browser sandbox stays on.
- * The profile, the proxy and the browser are removed on every path before the function returns. One deadline
- * covers the whole cleanup.
+ * The profile, the proxy and the browser are removed on every path before the function returns. The stop of the browser
+ * uses the cleanup budget of the time limit, and the removal of the profile has its own window, `profileRemoveMs`. Each step
+ * of the cleanup runs after a failure of an earlier step. A failure of the cleanup never replaces the error of the render:
+ * it becomes the `cause` of that error. A render that worked and then failed in its cleanup rejects with the failure,
+ * except in a worker. A worker records the id of the browser in its job folder, and its parent reaps that folder after the
+ * worker ends. The parent kills a browser that the worker did not see exit, removes the folder and reports its own
+ * problems, so the worker leaves a failure of its cleanup to that reap and returns the result. `deps` gives a test the
+ * removal of the profile, to make it fail on purpose.
  */
-export async function renderHtmlPage(req: HtmlPageRequest): Promise<HtmlPageResult> {
+export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderDeps> = {}): Promise<HtmlPageResult> {
+  // A missing window is a fault of the caller. It fails before any process or folder exists, and it never retries for ever.
+  if (!Number.isFinite(req.profileRemoveMs) || req.profileRemoveMs < 0) {
+    throw new RenderError("E_CONFIG", `profileRemoveMs must be a number of milliseconds, got ${String(req.profileRemoveMs)}`);
+  }
   const pageBudgetMs = Math.floor(req.timeoutMs * PAGE_SHARE);
   const cleanupBudgetMs = req.timeoutMs - pageBudgetMs;
   const deadline = Date.now() + pageBudgetMs;
@@ -642,6 +696,9 @@ export async function renderHtmlPage(req: HtmlPageRequest): Promise<HtmlPageResu
   let child: ChildProcess | undefined;
   let state: LaunchState | undefined;
   let cdp: CdpConnection | undefined;
+  let result: HtmlPageResult | undefined;
+  let failed = false;
+  let primary: unknown;
   try {
     proxy = await startRefusingProxy();
     profile = makeProfile();
@@ -657,6 +714,13 @@ export async function renderHtmlPage(req: HtmlPageRequest): Promise<HtmlPageResu
       // Bun and Node on Windows throw at the spawn call for a file that cannot run.
       throw new RenderError("E_STAGE_MISSING", `cannot start the browser at ${req.browser}: ${(err as Error).message}`);
     }
+    if (child.pid !== undefined) {
+      try {
+        recordBrowser(child.pid, basename(req.browser));
+      } catch (err) {
+        throw new RenderError("E_INTERNAL", `cannot record the browser id in the job folder: ${(err as Error).message}`);
+      }
+    }
     state = watchChild(child, req.browser);
     const launched = Date.now();
     const address = await waitForBrowser(profile, state, deadline);
@@ -667,17 +731,50 @@ export async function renderHtmlPage(req: HtmlPageRequest): Promise<HtmlPageResu
       return `the browser published its port ${portSeconds} s after the launch, and the browser ${browser}`;
     });
     cdp.setDeadline(deadline);
-    return await capturePage(cdp, req, deadline);
-  } finally {
-    const cleanupDeadline = Date.now() + cleanupBudgetMs;
+    result = await capturePage(cdp, req, deadline);
+  } catch (err) {
+    failed = true;
+    primary = err;
+  }
+  // Each step of the cleanup runs, also after a failure of an earlier step. The first failure is kept.
+  const cleanupDeadline = Date.now() + cleanupBudgetMs;
+  let cleanupFailed = false;
+  let cleanupFailure: unknown;
+  const step = async (work: () => Promise<void>): Promise<void> => {
     try {
-      if (child !== undefined && state?.error === undefined) await stopBrowser(cdp, child, cleanupDeadline);
-    } finally {
-      try {
-        await proxy?.close();
-      } finally {
-        if (profile !== undefined) await removeProfile(profile, cleanupDeadline);
+      await work();
+    } catch (err) {
+      if (!cleanupFailed) {
+        cleanupFailed = true;
+        cleanupFailure = err;
       }
     }
+  };
+  const started = child;
+  const mustStop = started !== undefined && state?.error === undefined;
+  let stopped = !mustStop;
+  if (mustStop) {
+    await step(async () => {
+      stopped = await stopBrowser(cdp, started, cleanupDeadline);
+      // The browser has exited, so the parent has nothing left to kill by this id.
+      if (stopped && started.pid !== undefined) forgetBrowser(started.pid);
+    });
   }
+  await step(async () => {
+    await proxy?.close();
+  });
+  await step(async () => {
+    if (profile !== undefined) await (deps.removeProfile ?? removeProfile)(profile, req.profileRemoveMs);
+  });
+  if (mustStop && !stopped) {
+    // The removal retried for its own window. A browser that exited in that time is gone. Else the cleanup failed.
+    await step(async () => {
+      if (!hasEnded(started)) throw new RenderError("E_INTERNAL", "the browser did not stop after it was killed");
+      if (started.pid !== undefined) forgetBrowser(started.pid);
+    });
+  }
+  if (failed) throw cleanupFailed ? withCleanupFailure(primary, cleanupFailure) : primary;
+  // A worker has a parent that reaps its job folder, so a failure of its cleanup does not replace a result.
+  if (cleanupFailed && !hasProfileRoot()) throw cleanupFailure;
+  return result as HtmlPageResult;
 }

@@ -1,12 +1,14 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Socket } from "node:net";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { render } from "../../src/index.ts";
+import { RenderError } from "../../src/errors.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
-import { PROFILE_PREFIX } from "../../src/browser/profile.ts";
+import { PROFILE_PREFIX, removeProfile, setProfileRoot } from "../../src/browser/profile.ts";
 import { processesHolding as processesOf } from "../../src/browser/processes.ts";
+import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -75,7 +77,7 @@ describe.skipIf(!haveBrowser)("browser stage", () => {
   }, 60000);
 
   test("refuses the two requests of the network page and still draws it", async () => {
-    const result = await renderHtmlPage({ html: NETWORK_PAGE, width: 400, height: 300, scale: 1, format: "png", browser: browserPath, timeoutMs: 60000 });
+    const result = await renderHtmlPage({ html: NETWORK_PAGE, width: 400, height: 300, scale: 1, format: "png", browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS });
     expect(result.blocked.length).toBe(2);
     expect(result.blocked.every((url) => url.includes("t4.sciengjs.invalid"))).toBe(true);
     expect(pngSize(result.bytes)).toEqual({ width: 400, height: 300 });
@@ -102,7 +104,7 @@ fetch("${local}/fetch").catch(() => {});
 try { new WebSocket("ws://127.0.0.1:${port}/ws"); } catch {}
 window.open("${local}/popup");
 </script>`,
-        format: "png", width: 200, height: 100, scale: 1, browser: browserPath, timeoutMs: 60000,
+        format: "png", width: 200, height: 100, scale: 1, browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS,
       });
       // The WebSocket goes to the refusing proxy, not to the Fetch domain. The page settles before the capture ends.
       expect(result.blocked).toContain(`${local}/frame`);
@@ -114,9 +116,43 @@ window.open("${local}/popup");
     }
   }, 60000);
 
+  test("a profile that cannot be removed rejects a render that has no parent to reap it", async () => {
+    let profile = "";
+    const failing = async (): Promise<void> => {
+      throw new RenderError("E_INTERNAL", "cannot remove the browser profile: EBUSY");
+    };
+    try {
+      await expect(
+        renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, onProfile: (dir) => { profile = dir; } }, { removeProfile: failing }),
+      ).rejects.toMatchObject({ code: "E_INTERNAL", message: "cannot remove the browser profile: EBUSY" });
+    } finally {
+      // The removal was replaced, so the profile of the render is still here. A browser can hold it for a moment.
+      if (profile !== "") await removeProfile(profile, TEST_PROFILE_REMOVE_MS);
+    }
+  }, 60000);
+
+  test("in a worker, a profile that cannot be removed leaves the result alone and the folder to the reap of the parent", async () => {
+    const jobDir = mkdtempSync(join(tmpdir(), "sciengjs-job-"));
+    const failing = async (): Promise<void> => {
+      throw new RenderError("E_INTERNAL", "cannot remove the browser profile: EBUSY");
+    };
+    setProfileRoot(jobDir);
+    try {
+      const out = await renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS }, { removeProfile: failing });
+      expect(out.bytes.length).toBeGreaterThan(0);
+      // The browser exited, so its record is gone. The profile stays for the parent.
+      const left = readdirSync(jobDir);
+      expect(left.filter((name) => name.startsWith(PROFILE_PREFIX))).toHaveLength(1);
+      expect(left.filter((name) => name.endsWith(".pid"))).toEqual([]);
+    } finally {
+      setProfileRoot(undefined);
+      await removeProfile(jobDir, TEST_PROFILE_REMOVE_MS);
+    }
+  }, 60000);
+
   test("removes the exact profile folder of the render", async () => {
     let profile = "";
-    await renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: browserPath, timeoutMs: 60000, onProfile: (dir) => { profile = dir; } });
+    await renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, onProfile: (dir) => { profile = dir; } });
     expect(profile.startsWith(join(tmpdir(), PROFILE_PREFIX))).toBe(true);
     expect(existsSync(profile)).toBe(false);
     expect(processesOf(profile)).toEqual([]);
@@ -129,7 +165,7 @@ test("a file that is not a browser rejects with E_STAGE_MISSING and leaves no pr
   let profile = "";
   try {
     await expect(
-      renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: notABrowser, timeoutMs: 20000, onProfile: (dir) => { profile = dir; } }),
+      renderHtmlPage({ html: "<p>x</p>", format: "pdf", browser: notABrowser, timeoutMs: 20000, profileRemoveMs: TEST_PROFILE_REMOVE_MS, onProfile: (dir) => { profile = dir; } }),
     ).rejects.toMatchObject({ code: "E_STAGE_MISSING" });
     expect(profile).not.toBe("");
     expect(existsSync(profile)).toBe(false);

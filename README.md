@@ -143,6 +143,7 @@ Each render takes an optional configuration as its second argument. An environme
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` (the DOT path makes no request) |
 | `maxCadNodes` | `SCIENG_MAX_CAD_NODES` | 10000 |
 | `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 |
+| `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 (the longest wait to remove the profile folder of a browser after the kill) |
 
 `SCIENG_CONFIG` names a JSON configuration file. `loadConfig` returns the resolved configuration.
 

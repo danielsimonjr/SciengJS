@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { RenderError } from "../errors.ts";
@@ -22,19 +22,91 @@ export function setProfileRoot(folder: string | undefined): void {
   profileRoot = folder;
 }
 
+/** True when this thread has a profile root, which means that a parent reaps the job folder after the thread ends. */
+export function hasProfileRoot(): boolean {
+  return profileRoot !== undefined;
+}
+
 /** Creates a new empty profile folder in the profile root, else in the temporary folder of the system. */
 export function makeProfile(): string {
   return mkdtempSync(join(profileRoot ?? tmpdir(), PROFILE_PREFIX));
 }
 
+/** The id of a browser that a job started, with the image name of its executable, as the worker records it. */
+export interface BrowserRecord {
+  pid: number;
+  image: string;
+}
+
+/** A record file that cannot be read, with the reason. */
+export interface UnreadableRecord {
+  file: string;
+  reason: string;
+}
+
+const RECORD_NAME = /^browser-\d+\.pid$/;
+const recordName = (pid: number): string => `browser-${pid}.pid`;
+
 /**
- * Removes the profile. A held file is retried until the deadline, a Date.now() time. Any other error, or a deadline with the
- * folder still held, rejects with E_INTERNAL, so that a leak is never reported as clean.
+ * Writes the id of a browser that this worker started into the profile root, which is the job folder of the parent.
+ * The parent reaps by these ids, so that a reap needs no listing of the processes of the machine. With no profile root
+ * there is no parent that reaps, and nothing is written.
  */
-export async function removeProfile(profile: string, deadline: number): Promise<void> {
+export function recordBrowser(pid: number, image: string): void {
+  if (profileRoot === undefined) return;
+  writeFileSync(join(profileRoot, recordName(pid)), JSON.stringify({ pid, image }));
+}
+
+/** Removes the record of a browser after the worker saw the browser exit. A missing record is fine. */
+export function forgetBrowser(pid: number): void {
+  if (profileRoot === undefined) return;
+  rmSync(join(profileRoot, recordName(pid)), { force: true });
+}
+
+/**
+ * Reads the records of a job folder. A file of the record name that is not JSON or has no positive id and no image is
+ * returned with its reason, so that the caller reports it. A folder that does not exist has no records.
+ */
+export function readBrowserRecords(folder: string): { records: BrowserRecord[]; unreadable: UnreadableRecord[] } {
+  let names: string[];
+  try {
+    names = readdirSync(folder);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return { records: [], unreadable: [] };
+    throw err;
+  }
+  const records: BrowserRecord[] = [];
+  const unreadable: UnreadableRecord[] = [];
+  for (const file of names.filter((name) => RECORD_NAME.test(name))) {
+    try {
+      const value = JSON.parse(readFileSync(join(folder, file), "utf8")) as Partial<BrowserRecord>;
+      if (!Number.isInteger(value.pid) || (value.pid as number) <= 0) throw new Error("the id is not a positive whole number");
+      if (typeof value.image !== "string" || value.image === "") throw new Error("the image name is missing");
+      records.push({ pid: value.pid as number, image: value.image });
+    } catch (err) {
+      unreadable.push({ file, reason: (err as Error).message });
+    }
+  }
+  return { records, unreadable };
+}
+
+/**
+ * Removes the profile. A held file is retried for `windowMs`, a window that starts at the call. Any other error, or a window
+ * that ends with the folder still held, rejects with E_INTERNAL, so that a leak is never reported as clean. A window of 0
+ * tries once. `remove` is the removal itself, and a test replaces it.
+ */
+export async function removeProfile(
+  profile: string,
+  windowMs: number,
+  remove: (path: string) => void = (path) => rmSync(path, { recursive: true, force: true }),
+): Promise<void> {
+  if (!Number.isFinite(windowMs) || windowMs < 0) {
+    throw new RenderError("E_CONFIG", `the removal window of the browser profile must be a number of milliseconds, got ${String(windowMs)}`);
+  }
+  const deadline = Date.now() + windowMs;
   for (;;) {
     try {
-      rmSync(profile, { recursive: true, force: true });
+      remove(profile);
       return;
     } catch (err) {
       const code = (err as NodeJS.ErrnoException).code;

@@ -107,6 +107,15 @@ describe("removeProfile with its own retry window", () => {
     expect(fake.calls()).toBe(1);
   });
 
+  test("a window that is not a number of milliseconds rejects with E_CONFIG and removes nothing", async () => {
+    for (const bad of [Number.NaN, -1, undefined as unknown as number, Number.POSITIVE_INFINITY]) {
+      const fake = removeThat(0, "EBUSY");
+      const err = await rejectionOf(removeProfile("/x/profile", bad, fake.remove));
+      expect(err).toMatchObject({ code: "E_CONFIG" });
+      expect(fake.calls()).toBe(0);
+    }
+  });
+
   test("the real folder goes", async () => {
     const folder = root();
     writeFileSync(join(folder, "a"), "x");

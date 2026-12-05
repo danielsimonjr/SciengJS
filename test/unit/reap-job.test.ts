@@ -53,18 +53,18 @@ describe("reapJob with the id of each browser recorded in the job folder", () =>
     const { jobDir } = makeJobFolder();
     writeRecord(jobDir, ID, "chrome.exe");
     const kills: number[][] = [];
-    let attempts = 0;
+    let listed = false;
     const problems = await reapJob(
       jobDir,
-      3000,
+      2000,
       fakeDeps(kills, {
-        // The folder is held for two attempts, so that the second chance with the listing runs.
+        // The folder is held until the second chance with the listing has run.
         removeFolder: async (folder, windowMs) => {
-          attempts += 1;
-          if (attempts <= 2) throw new RenderError("E_INTERNAL", `cannot remove the browser profile ${folder}: EBUSY`);
+          if (!listed) throw new RenderError("E_INTERNAL", `cannot remove the browser profile ${folder}: EBUSY`);
           await removeProfile(folder, windowMs);
         },
         listHolding: () => {
+          listed = true;
           throw new Error(LISTING_FAILURE);
         },
       }),
@@ -79,17 +79,19 @@ describe("reapJob with the id of each browser recorded in the job folder", () =>
     const { jobDir } = makeJobFolder();
     writeRecord(jobDir, ID, "chrome.exe");
     const kills: number[][] = [];
-    let attempts = 0;
+    let listed = false;
     const problems = await reapJob(
       jobDir,
-      3000,
+      2000,
       fakeDeps(kills, {
         removeFolder: async (folder, windowMs) => {
-          attempts += 1;
-          if (attempts <= 2) throw new RenderError("E_INTERNAL", `cannot remove the browser profile ${folder}: EBUSY`);
+          if (!listed) throw new RenderError("E_INTERNAL", `cannot remove the browser profile ${folder}: EBUSY`);
           await removeProfile(folder, windowMs);
         },
-        listHolding: (folder) => [{ pid: 777, commandLine: `chrome --user-data-dir=${folder}` }],
+        listHolding: (folder) => {
+          listed = true;
+          return [{ pid: 777, commandLine: `chrome --user-data-dir=${folder}` }];
+        },
       }),
     );
     expect(problems).toEqual([]);

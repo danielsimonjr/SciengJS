@@ -18,6 +18,8 @@ export interface BackendSettings {
   allowNetwork: NetworkPolicy;
   /** The time limit of one remote image download, in milliseconds. */
   imageTimeoutMs: number;
+  /** The longest wait to remove the profile folder of one browser, in milliseconds. */
+  profileRemoveMs: number;
   /** The node limit of one CAD document. */
   maxCadNodes: number;
   /** The facet limit of one CAD model. */

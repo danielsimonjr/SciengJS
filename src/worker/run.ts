@@ -2,10 +2,10 @@ import { Worker, type WorkerOptions } from "node:worker_threads";
 import { mkdtempSync, readdirSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { killProcessTrees, processesHoldingFolder } from "../browser/processes.ts";
-import { removeProfile } from "../browser/profile.ts";
+import { isRecordedBrowser, killProcessTrees, processesHoldingFolder, type ProcessEntry } from "../browser/processes.ts";
+import { readBrowserRecords, removeProfile, type BrowserRecord } from "../browser/profile.ts";
 import { fileURLToPath } from "node:url";
-import { RenderError } from "../errors.ts";
+import { RenderError, withCleanupFailure } from "../errors.ts";
 import { checkDelay, sleep, startTimer } from "../timer.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 
@@ -29,6 +29,8 @@ export interface WorkerLimits {
   terminateWaitMs?: number;
   /** The longest wait to reap the processes and the files of a job after its worker stopped, in milliseconds. */
   reapWaitMs?: number;
+  /** The calls that the reap makes. A test replaces some of them, to make the reap fail on purpose. */
+  reapDeps?: Partial<ReapDeps>;
   /** Creates the worker. Tests replace it with a double. */
   createWorker?: (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker;
 }
@@ -41,30 +43,86 @@ const DEFAULT_REAP_WAIT_MS = 30000;
 export const JOB_PREFIX = "sciengjs-job-";
 const REAP_POLL_MS = 200;
 
+/** The calls that the reap of a job makes. A test gives its own. */
+export interface ReapDeps {
+  /** The running processes that name the folder on their command line. It needs a listing of the processes of the machine. */
+  listHolding: (folder: string) => ProcessEntry[];
+  /** Kills the processes by id, each with its tree. */
+  killTrees: (pids: readonly number[]) => void;
+  /** Whether the id of a record still names the browser of the job: `undefined` when the check could not run. */
+  isRecordedBrowser: (record: BrowserRecord, folder: string) => boolean | undefined;
+  /** Removes a folder, with the retry window in milliseconds. */
+  removeFolder: (folder: string, windowMs: number) => Promise<void>;
+}
+
+const DEFAULT_REAP_DEPS: ReapDeps = {
+  listHolding: processesHoldingFolder,
+  killTrees: killProcessTrees,
+  isRecordedBrowser,
+  removeFolder: removeProfile,
+};
+
 /**
- * Reaps a job after its worker stopped. An empty job folder means that the worker removed its own browser and
- * profile, so the folder goes and no process listing runs. Else each process whose command line holds the job
- * folder is killed by id with its tree, until none is left, and then the folder goes. The listing matches the
- * exact folder of this job, so no other process is a target. A job that is still held at the deadline rejects.
+ * Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.
+ * An empty job folder means that the worker removed its own browser and profile, so the folder goes. Else the worker left
+ * the id of each browser that it did not see exit, in a record file of the job folder. The reap kills each recorded id with
+ * its tree, after a check that the id still names the browser, and then removes the folder. No process listing runs in that
+ * path. A folder that is still held after half of the wait gets one second chance: the reap lists the processes that name the folder
+ * and kills them. A listing that fails is a problem of the list. It never skips a kill and it never skips the removal. A job
+ * that is still held at the deadline is a problem of the list too. The reap never throws for these, so that the caller keeps
+ * the result or the error code of the render.
  */
-export async function reapJob(jobDir: string, waitMs: number): Promise<void> {
+export async function reapJob(jobDir: string, waitMs: number, deps: Partial<ReapDeps> = {}): Promise<string[]> {
+  const call: ReapDeps = { ...DEFAULT_REAP_DEPS, ...deps };
   if (readdirSync(jobDir).length === 0) {
     rmdirSync(jobDir);
-    return;
+    return [];
   }
+  const problems: string[] = [];
   const deadline = Date.now() + waitMs;
+  const sweepAt = Date.now() + waitMs / 2;
+  try {
+    const { records, unreadable } = readBrowserRecords(jobDir);
+    for (const entry of unreadable) problems.push(`the record ${entry.file} cannot be read: ${entry.reason}`);
+    // An id that the check says is free or belongs to another program is not killed. A check that could not run does not skip.
+    const ids = records.filter((record) => call.isRecordedBrowser(record, jobDir) !== false).map((record) => record.pid);
+    if (ids.length > 0) call.killTrees(ids);
+  } catch (err) {
+    problems.push(`cannot kill the recorded browsers of the job folder ${jobDir}: ${messageOf(err)}`);
+  }
+  let swept = false;
   for (;;) {
-    const held = processesHoldingFolder(jobDir);
-    if (held.length === 0) break;
-    // The browser process (the one with no --type flag) goes first, so that its tree goes with it.
-    const order = [...held].sort((a, b) => Number(/--type=/.test(a.commandLine)) - Number(/--type=/.test(b.commandLine)));
-    killProcessTrees(order.map((entry) => entry.pid));
-    if (Date.now() >= deadline) {
-      throw new Error(`${held.length} browser processes of the job folder ${jobDir} did not stop`);
+    try {
+      await call.removeFolder(jobDir, 0);
+      return problems;
+    } catch (err) {
+      if (Date.now() >= deadline) {
+        problems.push(messageOf(err));
+        return problems;
+      }
+      if (!swept && Date.now() >= sweepAt) {
+        swept = true;
+        try {
+          const held = call.listHolding(jobDir);
+          // The browser process (the one with no --type flag) goes first, so that its tree goes with it.
+          const order = [...held].sort((a, b) => Number(/--type=/.test(a.commandLine)) - Number(/--type=/.test(b.commandLine)));
+          if (order.length > 0) call.killTrees(order.map((entry) => entry.pid));
+        } catch (listErr) {
+          problems.push(`cannot find the processes that hold the job folder ${jobDir}: ${messageOf(listErr)}`);
+        }
+      }
     }
     await sleep(REAP_POLL_MS);
   }
-  await removeProfile(jobDir, deadline);
+}
+
+/** The text of one failed cleanup of a job, as a warning of a result or a part of the cause of an error. */
+const reapText = (problem: string): string => `cleanup of the render job failed: ${problem}`;
+
+/** The error of a render with the problems of its reap as its cause. The code and the message stay. */
+function withReapProblems(error: RenderError, problems: readonly string[]): RenderError {
+  if (problems.length > 0) withCleanupFailure(error, new Error(problems.map(reapText).join("; ")));
+  return error;
 }
 
 /** Node flags that take their value from the next token, such as `-e <code>`. */
@@ -191,7 +249,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     let settled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const settle = (action: () => void): void => {
+    const settle = (action: (reapProblems: string[]) => void): void => {
       if (settled) return;
       settled = true;
       if (timer !== undefined) clearTimeout(timer);
@@ -201,8 +259,9 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         })
         .then(
           () =>
-            reapJob(jobDir, reapWaitMs).then(action, (err: unknown) => {
-              reject(new RenderError("E_INTERNAL", `cannot reap the browser of the render: ${messageOf(err)}`));
+            reapJob(jobDir, reapWaitMs, limits.reapDeps).then(action, (err: unknown) => {
+              // The reap reports its problems as a list. A throw is a fault of the reap itself, and it too keeps the code of the render.
+              action([`the reap threw: ${messageOf(err)}`]);
             }),
           (err: unknown) => {
             // The worker did not stop, so it can still start a browser. The reap still runs, as far as it can.
@@ -213,30 +272,30 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     };
 
     timer = startTimer(() => {
-      settle(() => reject(new RenderError("E_TIMEOUT", `render did not finish within ${limits.timeoutMs} ms`)));
+      settle((problems) => reject(withReapProblems(new RenderError("E_TIMEOUT", `render did not finish within ${limits.timeoutMs} ms`), problems)));
     }, limits.timeoutMs);
 
     worker.once("message", (msg: WorkerMessage) => {
-      settle(() => {
+      settle((problems) => {
         if (msg.ok) {
-          resolve({ bytes: msg.bytes, warnings: msg.warnings, backend: msg.backend, assets: msg.assets });
+          resolve({ bytes: msg.bytes, warnings: [...msg.warnings, ...problems.map(reapText)], backend: msg.backend, assets: msg.assets });
         } else {
           const code = msg.code as RenderError["code"];
-          reject(new RenderError(code, msg.message, { line: msg.line, column: msg.column }));
+          reject(withReapProblems(new RenderError(code, msg.message, { line: msg.line, column: msg.column }), problems));
         }
       });
     });
     worker.once("error", (err: Error & { code?: string }) => {
-      settle(() => {
+      settle((problems) => {
         if (err.code === "ERR_WORKER_OUT_OF_MEMORY") {
-          reject(new RenderError("E_LIMIT", `render exceeded the heap limit of ${limits.maxMemoryMb} MB`));
+          reject(withReapProblems(new RenderError("E_LIMIT", `render exceeded the heap limit of ${limits.maxMemoryMb} MB`), problems));
         } else {
-          reject(new RenderError("E_INTERNAL", `render worker failed: ${err.message}`));
+          reject(withReapProblems(new RenderError("E_INTERNAL", `render worker failed: ${err.message}`), problems));
         }
       });
     });
     worker.once("exit", (code: number) => {
-      settle(() => reject(new RenderError("E_INTERNAL", `render worker exited with code ${code} before it returned`)));
+      settle((problems) => reject(withReapProblems(new RenderError("E_INTERNAL", `render worker exited with code ${code} before it returned`), problems)));
     });
   });
 }

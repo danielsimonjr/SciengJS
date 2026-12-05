@@ -80,6 +80,23 @@ describe.skipIf(!haveBrowser)("browser lifetime: every end of a render leaves no
     expect(leftovers()).toEqual({ folders: [], processes: [] });
   }, 90000);
 
+  test("a worker that crashes while its browser runs, with a process listing that fails", async () => {
+    const moduleUrl = new URL("../support/stubs/stub-browser-crash.ts", import.meta.url).href;
+    const job = {
+      moduleUrl,
+      backend: "stub/browser-crash",
+      request: { type: "html" as const, format: "png" as const, source: "", options: { crashAfterMs: 4000 }, settings: testSettings({ browser: browserPath }) },
+    };
+    // The listing of the processes fails, as it does on a loaded runner. The reap kills the browser by the id that the worker
+    // recorded in the job folder, so that no browser and no folder is left, and the crash keeps its code.
+    const failingListing = (): never => {
+      throw new Error("cannot list the processes: spawnSync powershell ETIMEDOUT");
+    };
+    const code = await codeOf(runInWorker(job, { timeoutMs: 60000, maxMemoryMb: 512, reapDeps: { listHolding: failingListing } }));
+    expect(code).toBe("E_INTERNAL");
+    expect(leftovers()).toEqual({ folders: [], processes: [] });
+  }, 90000);
+
   test("two renders in a row: a hung page, then a normal page", async () => {
     const first = render({ type: "html", format: "png", source: HUNG }, { browser: browserPath, timeoutMs: 4000 });
     const second = render({ type: "html", format: "png", source: "<p>x</p>" }, { browser: browserPath });
