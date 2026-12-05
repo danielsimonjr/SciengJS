@@ -1,11 +1,11 @@
 {
-  "totalFiles": 418,
+  "totalFiles": 420,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 129,
+    "build-entry": 130,
     "test-only": 0,
     "orphan": 7,
-    "test": 240,
+    "test": 241,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 42,
-    "src": 136,
-    "tests": 240
+    "src": 137,
+    "tests": 241
   },
   "byPackage": {
-    "(root)": 289,
-    "@danielsimonjr/sciengjs": 129
+    "(root)": 290,
+    "@danielsimonjr/sciengjs": 130
   },
   "files": [
     {
@@ -166,7 +166,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 203
+      "loc": 217
     },
     {
       "file": "src/errors.ts",
@@ -278,7 +278,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 29
+      "loc": 30
     },
     {
       "file": "src/math/backend-pdf.ts",
@@ -369,7 +369,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 167
+      "loc": 155
+    },
+    {
+      "file": "src/mermaid/diagrams.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 21
     },
     {
       "file": "src/mermaid/index.ts",
@@ -628,7 +635,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 64
+      "loc": 104
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -915,7 +922,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 71
+      "loc": 93
     },
     {
       "file": "src/version.ts",
@@ -1826,6 +1833,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 79
+    },
+    {
+      "file": "test/unit/capability-routes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
     },
     {
       "file": "test/unit/cleanup-failure.test.ts",

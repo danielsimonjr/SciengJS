@@ -46,7 +46,16 @@ The sequence layout measures each text run as 8 px for each character. A label w
 
 Lists each supported pair with its stage and its readiness.
 
-Returns `Promise<Capability[]>`. Each entry holds `type`, `format`, `stage`, `ready` and, when the pair is not ready, `reason`.
+Returns `Promise<Capability[]>`. Each entry holds `type`, `format`, `stage`, `ready` and, when the pair is not ready, `reason`. An entry can also hold `note` and `routes`.
+
+A pair can have inputs that need different stages. The entry of such a pair holds `routes`: one `CapabilityRoute` for each stage. A route holds `route` (`native` or `browser`), `stage`, `ready` and, when the route is not ready, `reason`. The fields `stage` and `ready` of the pair describe the route that needs no browser.
+
+| Pair | The routes |
+|---|---|
+| `mermaid` to `svg`, `png` and `pdf` | The native route holds `classDiagram`, `classDiagram-v2`, `stateDiagram-v2` and `sequenceDiagram` in `diagrams`. The browser route holds every other Mermaid header word, for example `flowchart` and `stateDiagram`. For `pdf`, both routes need the browser stage. |
+| `html` to `md` | The native route has no option. The browser route has `option` `{ name: "browser", value: true }`, and it needs the browser stage. |
+
+The router of the render reads the same table of header words, so the answer and the render cannot differ. A TikZ pair has a `note`: the TeX bundles load on first use from `texBundleUrl` or `cacheDir`, and a download needs `allowNetwork` set to `tex-bundles`.
 
 ### `loadConfig(options?, deps?)`
 
@@ -71,7 +80,8 @@ Resolves the configuration. Returns `Promise<SciengConfig>`. It rejects with `E_
 | `RenderRequest` | `{ type, source, format, options? }`. The `source` is text, or bytes for `step`, `iges` and `brep`. |
 | `RenderResult` | `{ bytes, mime, backend, warnings, assets? }` |
 | `RenderAsset` | `{ name, bytes, mime }` |
-| `Capability` | `{ type, format, stage, ready, reason? }` |
+| `Capability` | `{ type, format, stage, ready, reason?, note?, routes? }` |
+| `CapabilityRoute` | `{ route, stage, ready, reason?, diagrams?, option? }` |
 | `SciengConfig` | The eight configuration keys. `browser` and `rasterFont` are optional. |
 | `NetworkPolicy` | `none`, `tex-bundles`, `tex-bundles,images` |
 

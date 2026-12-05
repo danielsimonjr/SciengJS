@@ -104,7 +104,7 @@ for (const pair of await capabilities()) {
 }
 ```
 
-`capabilities` reports each input and output pair of the design, the stage that the pair needs, and whether the stage is ready here. Ready pairs include `dot -> svg`, `dot -> png`, `math -> svg` and `math -> png`. A pair that needs the browser stage is ready only when a browser is configured.
+`capabilities` reports each input and output pair of the design, the stage that the pair needs, and whether the stage is ready here. Ready pairs include `dot -> svg`, `dot -> png`, `math -> svg` and `math -> png`. A pair that needs the browser stage is ready only when a browser is configured. A pair whose inputs need different stages lists one route for each stage, with the readiness of the route. The pairs `mermaid -> svg` and `mermaid -> png` list the diagram types of each route, and `html -> md` lists the route that the option `browser` starts.
 
 ## Errors
 

@@ -117,8 +117,7 @@
       "render"
     ],
     "src/mermaid/common.ts": [
-      "Context",
-      "DiagramKind"
+      "Context"
     ],
     "src/mesh/cad-build.ts": [
       "loadManifold"
@@ -156,7 +155,8 @@
       "CurvedNotchProfiles"
     ],
     "src/pairs.ts": [
-      "PairSpec"
+      "PairSpec",
+      "RouteSpec"
     ],
     "src/plot/control.ts": [
       "FrequencyOptions",

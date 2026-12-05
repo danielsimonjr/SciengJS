@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 418
+  totalFiles: 420
   totalModules: 3
-  totalExports: 977
+  totalExports: 983
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -1354,6 +1354,7 @@ modules:
             - RenderResult
             - RenderAsset
             - Capability
+            - CapabilityRoute
           typeOnly: false
       exports:
         - RenderError
@@ -1372,6 +1373,7 @@ modules:
         - RenderResult
         - RenderAsset
         - Capability
+        - CapabilityRoute
         - render
         - capabilities
     src/math/backend-pdf.ts:
@@ -1758,6 +1760,12 @@ modules:
             - FORBIDDEN_CHAR_WARNING
             - xmlSafe
           typeOnly: false
+        - file: src/mermaid/diagrams.ts
+          imports:
+            - BROWSER_HEADERS
+            - NATIVE_HEADERS
+            - DiagramKind
+          typeOnly: false
       exports:
         - DiagramKind
         - ContentLine
@@ -1767,6 +1775,14 @@ modules:
         - outside
         - prepare
         - routesToBrowser
+    src/mermaid/diagrams.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - DiagramKind
+        - NATIVE_HEADERS
+        - BROWSER_HEADERS
     src/mermaid/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2822,12 +2838,18 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/mermaid/diagrams.ts
+          imports:
+            - BROWSER_HEADERS
+            - NATIVE_HEADERS
+          typeOnly: false
         - file: src/types.ts
           imports:
             - InputType
             - OutputFormat
           typeOnly: true
       exports:
+        - RouteSpec
         - PairSpec
         - PAIRS
         - findPair
@@ -3941,6 +3963,7 @@ modules:
         - RenderRequest
         - RenderAsset
         - RenderResult
+        - CapabilityRoute
         - Capability
     src/version.ts:
       externalDependencies: []
@@ -6268,6 +6291,39 @@ modules:
         - file: test/support/rejections.ts
           imports:
             - rejection
+          typeOnly: false
+      exports: []
+    test/unit/capability-routes.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/mermaid/diagrams.ts
+          imports:
+            - BROWSER_HEADERS
+            - NATIVE_HEADERS
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - routesToBrowser
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - Capability
+          typeOnly: true
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+            - TEST_REGISTRY
           typeOnly: false
       exports: []
     test/unit/cleanup-failure.test.ts:
@@ -9103,19 +9159,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 418
-  totalSourceFiles: 418
+  totalTypeScriptFiles: 420
+  totalSourceFiles: 420
   totalModules: 3
-  totalLinesOfCode: 53899
-  totalExports: 977
-  entryRoots: 128
-  reachableFiles: 129
+  totalLinesOfCode: 54164
+  totalExports: 983
+  entryRoots: 129
+  reachableFiles: 130
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 128
+  totalTypeOnlyImports: 129
   noImporterFileCount: 8
   unusedExportsCount: 66
   circularDepsTruncated: false
@@ -9124,12 +9180,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 9
-  totalInterfaces: 181
+  totalInterfaces: 183
   totalFunctions: 434
   totalTypeGuards: 8
   totalEnums: 0
-  totalConstants: 118
-  totalReExports: 196
+  totalConstants: 120
+  totalReExports: 197
 reachability:
   roots:
     - src/index.ts
@@ -9183,6 +9239,7 @@ reachability:
     - src/mermaid/browser.ts
     - src/mermaid/class.ts
     - src/mermaid/common.ts
+    - src/mermaid/diagrams.ts
     - src/mermaid/line-reader.ts
     - src/mermaid/render.ts
     - src/mermaid/sequence-layout.ts
@@ -9260,7 +9317,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 129
+  reachableCount: 130
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs
