@@ -331,7 +331,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 131 |
 | `test/unit/no-bun-api.test.ts` | (root) | tests | test | 39 |
 | `test/unit/no-sandbox-flag.test.ts` | (root) | tests | test | 35 |
-| `test/unit/options-contract.test.ts` | (root) | tests | test | 175 |
+| `test/unit/options-contract.test.ts` | (root) | tests | test | 184 |
 | `test/unit/page-checker-io.test.ts` | (root) | tests | test | 148 |
 | `test/unit/plot-control.test.ts` | (root) | tests | test | 361 |
 | `test/unit/plot-corpus.test.ts` | (root) | tests | test | 32 |

@@ -7185,6 +7185,11 @@ modules:
         - node:os
         - node:path
       internalDependencies:
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - realFiles
+          typeOnly: false
         - file: src/config.ts
           imports:
             - loadConfig
@@ -8224,7 +8229,7 @@ statistics:
   totalTypeScriptFiles: 379
   totalSourceFiles: 379
   totalModules: 3
-  totalLinesOfCode: 49140
+  totalLinesOfCode: 49149
   totalExports: 906
   entryRoots: 122
   reachableFiles: 123
