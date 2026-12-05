@@ -1144,6 +1144,13 @@
             ]
           },
           {
+            "file": "./processes.ts",
+            "imports": [
+              "groupHasLiveProcess",
+              "waitForGroupsGone"
+            ]
+          },
+          {
             "file": "./profile.ts",
             "imports": [
               "forgetBrowser",

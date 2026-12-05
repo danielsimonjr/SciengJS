@@ -1,11 +1,11 @@
 {
-  "totalFiles": 423,
+  "totalFiles": 424,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 243,
+    "test": 244,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 42,
     "src": 138,
-    "tests": 243
+    "tests": 244
   },
   "byPackage": {
-    "(root)": 292,
+    "(root)": 293,
     "@danielsimonjr/sciengjs": 131
   },
   "files": [
@@ -166,7 +166,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 821
+      "loc": 830
     },
     {
       "file": "src/config.ts",
@@ -796,7 +796,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 155
+      "loc": 196
     },
     {
       "file": "src/tex/backend-pdf.ts",
@@ -1237,7 +1237,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 274
+      "loc": 277
     },
     {
       "file": "test/node/browser-lifetime.node.mjs",
@@ -2486,6 +2486,13 @@
       "loc": 51
     },
     {
+      "file": "test/unit/sysml-bdd-inherited.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
+    },
+    {
       "file": "test/unit/sysml-corpus.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2504,7 +2511,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 169
+      "loc": 183
     },
     {
       "file": "test/unit/teardown.test.ts",

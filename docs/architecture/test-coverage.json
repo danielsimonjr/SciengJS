@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 137,
-    "totalTestFiles": 177,
+    "totalTestFiles": 178,
     "testedCount": 101,
     "untestedCount": 36,
     "coveragePercent": "73.7",
@@ -740,6 +740,7 @@
       "test/unit/sysml-views.test.ts"
     ],
     "src/sysml/render.ts": [
+      "test/unit/sysml-bdd-inherited.test.ts",
       "test/unit/sysml-corpus.test.ts",
       "test/unit/sysml-views.test.ts"
     ],
@@ -1587,6 +1588,9 @@
       "src/svg/safe.ts"
     ],
     "test/unit/sysml-backends.test.ts": [],
+    "test/unit/sysml-bdd-inherited.test.ts": [
+      "src/sysml/render.ts"
+    ],
     "test/unit/sysml-corpus.test.ts": [
       "src/sysml/render.ts"
     ],

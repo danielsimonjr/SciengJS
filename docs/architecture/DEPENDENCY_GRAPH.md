@@ -490,6 +490,7 @@ The codebase is organized into the following modules:
 | `./flags.ts` | `forcedBrowserFlags` | Import |
 | `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
 | `./launcher.ts` | `launchBrowser, BrowserProcess` | Import |
+| `./processes.ts` | `groupHasLiveProcess, waitForGroupsGone` | Import |
 | `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
 | `./reap.ts` | `reapJob` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
@@ -2402,7 +2403,7 @@ The codebase is organized into the following modules:
 |------|--------------|------------|
 | `src/errors` | 0 files | 65 files |
 | `src/worker/protocol` | 3 files | 35 files |
-| `src/browser/render` | 11 files | 7 files |
+| `src/browser/render` | 12 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
@@ -2701,9 +2702,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 423 |
+| Total Source Files | 424 |
 | Subsystems | 18 |
-| Total Lines of Code | 54513 |
+| Total Lines of Code | 54737 |
 | Total Exports | 996 |
 | Total Re-exports | 199 |
 | Total Classes | 9 |

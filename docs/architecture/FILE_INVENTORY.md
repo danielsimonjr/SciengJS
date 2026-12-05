@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 423
+**Total files**: 424
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 131 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 243 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 244 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 42 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **423** | |
+| **Total** | **424** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 138 |
-| `tests` | 243 |
+| `tests` | 244 |
 | `tools` | 42 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 292 |
+| `(root)` | 293 |
 | `@danielsimonjr/sciengjs` | 131 |
 
 ## All files
@@ -64,7 +64,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 131 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 821 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 830 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 313 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 203 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
@@ -154,7 +154,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 649 |
 | `src/sysml/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/sysml/tokens.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
-| `src/sysml/views.ts` | @danielsimonjr/sciengjs | src | build-entry | 155 |
+| `src/sysml/views.ts` | @danielsimonjr/sciengjs | src | build-entry | 196 |
 | `src/tex/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 11 |
 | `src/tex/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/tex/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
@@ -217,7 +217,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/backends/tex-source.mjs` | (root) | tests | test | 35 |
 | `test/node/backends/throws.mjs` | (root) | tests | test | 27 |
 | `test/node/backends/wasm-grow.mjs` | (root) | tests | test | 15 |
-| `test/node/browser-gates.mjs` | (root) | tests | test | 274 |
+| `test/node/browser-gates.mjs` | (root) | tests | test | 277 |
 | `test/node/browser-lifetime.node.mjs` | (root) | tests | test | 34 |
 | `test/node/browser-probe.mjs` | (root) | tests | test | 204 |
 | `test/node/browser-probe.node.mjs` | (root) | tests | test | 73 |
@@ -396,9 +396,10 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/svg-output-safety.test.ts` | (root) | tests | test | 201 |
 | `test/unit/svg-sanitize.test.ts` | (root) | tests | test | 203 |
 | `test/unit/sysml-backends.test.ts` | (root) | tests | test | 51 |
+| `test/unit/sysml-bdd-inherited.test.ts` | (root) | tests | test | 157 |
 | `test/unit/sysml-corpus.test.ts` | (root) | tests | test | 69 |
 | `test/unit/sysml-parse.test.ts` | (root) | tests | test | 288 |
-| `test/unit/sysml-views.test.ts` | (root) | tests | test | 169 |
+| `test/unit/sysml-views.test.ts` | (root) | tests | test | 183 |
 | `test/unit/teardown.test.ts` | (root) | tests | test | 33 |
 | `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 273 |
 | `test/unit/tex-bundles.test.ts` | (root) | tests | test | 179 |
