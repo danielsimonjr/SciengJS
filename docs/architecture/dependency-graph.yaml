@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 374
+  totalFiles: 379
   totalModules: 3
-  totalExports: 899
+  totalExports: 906
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -654,6 +654,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - startTimer
+          typeOnly: false
       exports:
         - CdpSocket
         - CdpConnection
@@ -800,6 +804,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - sleep
+          typeOnly: false
       exports:
         - PROFILE_PREFIX
         - setProfileRoot
@@ -825,6 +833,11 @@ modules:
         - file: src/errors.ts
           imports:
             - RenderError
+          typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - sleep
+            - startTimer
           typeOnly: false
         - file: src/browser/cdp.ts
           imports:
@@ -884,12 +897,17 @@ modules:
           imports:
             - checkAssetsUrl
           typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - MAX_TIMER_MS
+          typeOnly: false
       exports:
         - NetworkPolicy
         - SciengConfig
         - ConfigDeps
         - DEFAULT_ASSETS_URL
         - defaultTexBundleUrl
+        - MIN_MAX_MEMORY_MB
         - loadConfig
     src/core.ts:
       externalDependencies: []
@@ -938,6 +956,7 @@ modules:
       exports:
         - stripByteOrderMark
         - renderWithRegistry
+        - readRequest
         - capabilitiesWithRegistry
     src/errors.ts:
       externalDependencies: []
@@ -1154,6 +1173,10 @@ modules:
             - FetchedImage
             - FetchImage
           typeOnly: true
+        - file: src/timer.ts
+          imports:
+            - timeoutSignal
+          typeOnly: false
       exports:
         - LookupAll
         - ImageFetcherOptions
@@ -3312,6 +3335,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - timeoutSignal
+          typeOnly: false
         - file: src/tex/detect.ts
           imports:
             - BundleName
@@ -3728,6 +3755,20 @@ modules:
         - WasmMemory
         - EngineImports
         - instantiate
+    src/timer.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - MAX_TIMER_MS
+        - checkDelay
+        - startTimer
+        - sleep
+        - timeoutSignal
     src/types.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3817,6 +3858,12 @@ modules:
         - file: src/errors.ts
           imports:
             - RenderError
+          typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - checkDelay
+            - sleep
+            - startTimer
           typeOnly: false
         - file: src/worker/protocol.ts
           imports:
@@ -4584,6 +4631,16 @@ modules:
         - node:test
       internalDependencies: []
       exports: []
+    test/node/heap-floor.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:child_process
+        - node:path
+        - node:test
+        - node:url
+      internalDependencies: []
+      exports: []
     test/node/math.node.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -4920,6 +4977,14 @@ modules:
         - GlbPrimitive
         - GlbDocument
         - readGlb
+    test/support/heap-floor-child.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:url
+      internalDependencies: []
+      exports: []
     test/support/network-guard.ts:
       externalDependencies: []
       nodeDependencies:
@@ -6031,6 +6096,18 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/heap-floor-bun.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:path
+      internalDependencies:
+        - file: src/config.ts
+          imports:
+            - MIN_MAX_MEMORY_MB
+          typeOnly: false
+      exports: []
     test/unit/html-convert-escape.test.ts:
       externalDependencies:
         - bun:test
@@ -7100,6 +7177,45 @@ modules:
         - node:path
       internalDependencies: []
       exports: []
+    test/unit/options-contract.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/config.ts
+          imports:
+            - loadConfig
+            - MIN_MAX_MEMORY_MB
+            - ConfigDeps
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - MAX_TIMER_MS
+            - checkDelay
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - JOB_PREFIX
+            - runInWorker
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+            - resolved
+          typeOnly: false
+      exports: []
     test/unit/page-checker-io.test.ts:
       externalDependencies:
         - bun:test
@@ -8105,13 +8221,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 374
-  totalSourceFiles: 374
+  totalTypeScriptFiles: 379
+  totalSourceFiles: 379
   totalModules: 3
-  totalLinesOfCode: 48763
-  totalExports: 899
-  entryRoots: 121
-  reachableFiles: 122
+  totalLinesOfCode: 49140
+  totalExports: 906
+  entryRoots: 122
+  reachableFiles: 123
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
@@ -8119,7 +8235,7 @@ statistics:
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 123
   noImporterFileCount: 8
-  unusedExportsCount: 67
+  unusedExportsCount: 68
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
@@ -8127,10 +8243,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 8
   totalInterfaces: 171
-  totalFunctions: 380
+  totalFunctions: 385
   totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 105
+  totalConstants: 107
   totalReExports: 196
 reachability:
   roots:
@@ -8250,12 +8366,13 @@ reachability:
     - src/tex/type1.ts
     - src/tex/vfs.ts
     - src/tex/wasm.ts
+    - src/timer.ts
     - src/types.ts
     - src/version.ts
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 122
+  reachableCount: 123
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

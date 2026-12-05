@@ -473,7 +473,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - `maxMemoryMb`: 16 to 2^53-1. Node ends the whole host process when a worker starts with a heap limit of 1 or 2 MB, and rejects cleanly from 3 MB. The floor of 16 MB has a margin over that measure. Bun does not apply the heap limit.
   - The other number keys: 1 to 2^53-1.
 - A configuration that is not an object, and a call option key that the table above does not name, reject with `E_CONFIG`.
-- `render` reads the request once, before the configuration and before a worker starts. A request that is not an object, a field that cannot be read, options that are not a plain object, and options that cannot go to a worker (a function, a symbol) reject with `E_INPUT`. No job folder stays after such a rejection.
+- `render` reads the request once, before the configuration and before a worker starts. These requests reject with `E_INPUT`: a request that is not an object, and a request with a field that cannot be read. Options that are not a plain object also reject with `E_INPUT`. So do options that cannot go to a worker, for example a function or a symbol. No job folder stays after such a rejection.
 - `render` never throws synchronously. Each rejection is a `RenderError`. A thrown value of another kind maps to `E_INTERNAL` with its message.
 - Each timer of `src` goes through `src/timer.ts`. The helper refuses a delay that is not a whole number from 0 to 2^31-1. A test scans `src` for each timer call outside the helper.
 - A `png` scale that gives a side of less than 1 pixel rejects with `E_INPUT`, and the message names the option `scale`.

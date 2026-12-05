@@ -4,6 +4,7 @@ import path from "node:path";
 import { RenderError } from "./errors.ts";
 import { ENGINE_VERSION } from "./version.ts";
 import { checkAssetsUrl } from "./assets.ts";
+import { MAX_TIMER_MS } from "./timer.ts";
 
 /** The network uses that a render may make. The design lists these three network values only. */
 export type NetworkPolicy = "none" | "tex-bundles" | "tex-bundles,images";
@@ -123,6 +124,25 @@ function defaultConfigPath(d: ConfigDeps): string {
   return p.join(configBaseDir(d), APP_FOLDER, CONFIG_FILE_NAME);
 }
 
+/**
+ * The smallest heap limit of a render worker, in megabytes. Node ends the whole process when a worker starts with a
+ * heap limit of 1 or 2 MB, and rejects cleanly from 3 MB. The floor has a margin over that measure.
+ */
+export const MIN_MAX_MEMORY_MB = 16;
+
+type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets";
+
+/** The range of each number key. A time limit goes to a timer, so it is not more than MAX_TIMER_MS. */
+const NUMBER_RANGES: Record<NumberKey, readonly [number, number]> = {
+  timeoutMs: [1, MAX_TIMER_MS],
+  imageTimeoutMs: [1, MAX_TIMER_MS],
+  maxMemoryMb: [MIN_MAX_MEMORY_MB, Number.MAX_SAFE_INTEGER],
+  maxSourceBytes: [1, Number.MAX_SAFE_INTEGER],
+  maxImageBytes: [1, Number.MAX_SAFE_INTEGER],
+  maxCadNodes: [1, Number.MAX_SAFE_INTEGER],
+  maxCadFacets: [1, Number.MAX_SAFE_INTEGER],
+};
+
 /** Checks one value against the type of the key. Returns the value, or throws E_CONFIG. */
 function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfig[ConfigKey] {
   const fail = (why: string): never => {
@@ -141,11 +161,13 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
     case "imageTimeoutMs":
     case "maxImageBytes":
     case "maxCadNodes":
-    case "maxCadFacets":
-      if (typeof value !== "number" || !Number.isInteger(value) || value <= 0) {
-        return fail("must be a positive integer");
+    case "maxCadFacets": {
+      const [low, high] = NUMBER_RANGES[key];
+      if (typeof value !== "number" || !Number.isInteger(value) || value < low || value > high) {
+        return fail(`must be a whole number from ${low} to ${high}, got ${String(value)}`);
       }
       return value;
+    }
     case "allowNetwork":
       if (typeof value !== "string" || !NETWORK_POLICIES.includes(value as NetworkPolicy)) {
         return fail(`must be one of ${NETWORK_POLICIES.join(", ")}`);
@@ -156,11 +178,10 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
   }
 }
 
-const NUMBER_KEYS: readonly ConfigKey[] = ["timeoutMs", "maxSourceBytes", "maxMemoryMb", "imageTimeoutMs", "maxImageBytes", "maxCadNodes", "maxCadFacets"];
 
 /** Converts an environment text to a value of the key. Numbers must be whole and positive. */
 function fromEnvText(key: ConfigKey, text: string, envName: string): SciengConfig[ConfigKey] {
-  if (NUMBER_KEYS.includes(key)) {
+  if (key in NUMBER_RANGES) {
     if (!/^\d+$/.test(text)) {
       throw new RenderError("E_CONFIG", `${envName} must be a whole number, got "${text}"`);
     }
@@ -231,6 +252,12 @@ export async function loadConfig(
     engineVersion: ENGINE_VERSION,
     ...deps,
   };
+  if (typeof options !== "object" || options === null || Array.isArray(options)) {
+    throw new RenderError("E_CONFIG", "the configuration must be an object");
+  }
+  for (const key of Object.keys(options)) {
+    if (!(key in ENV_KEYS)) throw new RenderError("E_CONFIG", `call option: unknown key ${key}`);
+  }
   const explicitPath = nonEmpty(d.env[ENV.configFile]);
   const filePath = explicitPath ?? defaultConfigPath(d);
   const fromFile = await readConfigFile(filePath, explicitPath !== undefined, d);

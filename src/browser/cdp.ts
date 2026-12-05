@@ -1,4 +1,5 @@
 import { RenderError } from "../errors.ts";
+import { startTimer } from "../timer.ts";
 
 /** The part of a WebSocket that the client uses. The global WebSocket of Node 22 and Bun meets it. */
 export interface CdpSocket {
@@ -94,10 +95,10 @@ export class CdpConnection {
       const timer =
         deadline === undefined
           ? undefined
-          : setTimeout(() => {
+          : startTimer(() => {
               this.pending.delete(id);
               reject(new RenderError("E_TIMEOUT", `the browser did not answer ${method} in time`));
-            }, Math.max(0, deadline - Date.now()));
+            }, Math.max(0, Math.ceil(deadline - Date.now())));
       this.pending.set(id, { resolve, reject, timer });
       this.socket.send(JSON.stringify(payload));
     });
@@ -204,14 +205,14 @@ export function connectCdp(
       clearTimeout(timer);
       fn();
     };
-    const timer = setTimeout(() => {
+    const timer = startTimer(() => {
       settle(() => {
         socket.close();
         const waited = ((Date.now() - started) / 1000).toFixed(1);
         const more = context === undefined ? "" : `; ${context()}`;
         reject(new RenderError("E_TIMEOUT", `the DevTools socket ${address} did not open in time: it waited ${waited} s${more}`));
       });
-    }, Math.max(0, deadline - Date.now()));
+    }, Math.max(0, Math.ceil(deadline - Date.now())));
     socket.addEventListener("open", () => settle(() => resolve(new CdpConnection(socket))));
     const fail = (): void => settle(() => reject(new RenderError("E_STAGE_MISSING", `cannot open the DevTools socket ${address}`)));
     socket.addEventListener("error", fail);

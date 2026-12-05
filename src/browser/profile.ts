@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { RenderError } from "../errors.ts";
+import { sleep } from "../timer.ts";
 
 /** The prefix of every profile folder that a render creates. A test looks for it to find leaks. */
 export const PROFILE_PREFIX = "sciengjs-browser-";
@@ -40,7 +41,7 @@ export async function removeProfile(profile: string, deadline: number): Promise<
       if (code === undefined || !HOLD_CODES.has(code) || Date.now() >= deadline) {
         throw new RenderError("E_INTERNAL", `cannot remove the browser profile ${profile}: ${(err as Error).message}`);
       }
-      await new Promise<void>((resolve) => setTimeout(resolve, RETRY_MS));
+      await sleep(RETRY_MS);
     }
   }
 }

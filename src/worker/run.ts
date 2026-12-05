@@ -6,6 +6,7 @@ import { killProcessTrees, processesHoldingFolder } from "../browser/processes.t
 import { removeProfile } from "../browser/profile.ts";
 import { fileURLToPath } from "node:url";
 import { RenderError } from "../errors.ts";
+import { checkDelay, sleep, startTimer } from "../timer.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 
 /** The exit of one worker. The exit code is the code that `Worker.terminate` reports. */
@@ -61,7 +62,7 @@ export async function reapJob(jobDir: string, waitMs: number): Promise<void> {
     if (Date.now() >= deadline) {
       throw new Error(`${held.length} browser processes of the job folder ${jobDir} did not stop`);
     }
-    await new Promise<void>((resolve) => setTimeout(resolve, REAP_POLL_MS));
+    await sleep(REAP_POLL_MS);
   }
   await removeProfile(jobDir, deadline);
 }
@@ -143,7 +144,7 @@ function createDefaultWorker(entry: URL, data: WorkerJob, maxMemoryMb: number): 
 function stopWorker(worker: Worker, waitMs: number): Promise<number> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const bound = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`the worker did not stop within ${waitMs} ms`)), waitMs);
+    timer = startTimer(() => reject(new Error(`the worker did not stop within ${waitMs} ms`)), waitMs);
   });
   const stop = new Promise<number>((resolve) => resolve(worker.terminate()));
   return Promise.race([stop, bound]).finally(() => clearTimeout(timer));
@@ -172,10 +173,19 @@ function entryUrl(): URL {
 export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<BackendOutput> {
   return new Promise<BackendOutput>((resolve, reject) => {
     const create = limits.createWorker ?? createDefaultWorker;
+    // A bad time limit rejects before any folder or worker exists.
+    checkDelay(limits.timeoutMs);
     // The parent owns the job folder, so it outlives a worker that ends at any point: a time limit, a heap
     // exhaustion, a crash or an error. The worker puts each browser profile in it.
     const jobDir = mkdtempSync(join(tmpdir(), JOB_PREFIX));
-    const worker = create(entryUrl(), { ...job, jobDir }, limits.maxMemoryMb);
+    let worker: Worker;
+    try {
+      worker = create(entryUrl(), { ...job, jobDir }, limits.maxMemoryMb);
+    } catch (err) {
+      // No worker exists, so the folder is empty and goes now.
+      rmdirSync(jobDir);
+      throw new RenderError("E_INTERNAL", `cannot start the render worker: ${messageOf(err)}`);
+    }
     const terminateWaitMs = limits.terminateWaitMs ?? DEFAULT_TERMINATE_WAIT_MS;
     const reapWaitMs = limits.reapWaitMs ?? DEFAULT_REAP_WAIT_MS;
     let settled = false;
@@ -202,7 +212,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         );
     };
 
-    timer = setTimeout(() => {
+    timer = startTimer(() => {
       settle(() => reject(new RenderError("E_TIMEOUT", `render did not finish within ${limits.timeoutMs} ms`)));
     }, limits.timeoutMs);
 

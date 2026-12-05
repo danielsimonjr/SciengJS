@@ -2,6 +2,7 @@ import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { RenderError } from "../errors.ts";
+import { sleep, startTimer } from "../timer.ts";
 import { CdpConnection, connectCdp } from "./cdp.ts";
 import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
@@ -104,7 +105,6 @@ interface LaunchState {
   signal: NodeJS.Signals | null;
 }
 
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 function watchChild(child: ChildProcess, browser: string): LaunchState {
   const state: LaunchState = { browser, exited: false, code: null, signal: null };
@@ -154,7 +154,7 @@ async function waitForBrowser(profile: string, state: LaunchState, deadline: num
 async function withDeadline<T>(work: Promise<T>, deadline: number, message: string | (() => string)): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const expired = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new RenderError("E_TIMEOUT", typeof message === "string" ? message : message())), Math.max(0, deadline - Date.now()));
+    timer = startTimer(() => reject(new RenderError("E_TIMEOUT", typeof message === "string" ? message : message())), Math.max(0, Math.ceil(deadline - Date.now())));
   });
   try {
     return await Promise.race([work, expired]);
@@ -578,7 +578,7 @@ async function waitForExit(child: ChildProcess, deadline: number): Promise<boole
   let timer: ReturnType<typeof setTimeout> | undefined;
   const exited = new Promise<boolean>((resolve) => {
     child.once("exit", () => resolve(true));
-    timer = setTimeout(() => resolve(hasExited(child)), Math.max(0, deadline - Date.now()));
+    timer = startTimer(() => resolve(hasExited(child)), Math.max(0, Math.ceil(deadline - Date.now())));
   });
   const result = await exited;
   clearTimeout(timer);

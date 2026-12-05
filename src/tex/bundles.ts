@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import type { NetworkPolicy } from "../config.ts";
 import { RenderError } from "../errors.ts";
+import { timeoutSignal } from "../timer.ts";
 import list from "./bundles.json" with { type: "json" };
 import type { BundleName } from "./detect.ts";
 
@@ -94,7 +95,7 @@ async function download(url: string, settings: BundleSettings, entry: BundleEntr
   }
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") throw fail(`the protocol ${parsed.protocol} is not supported`);
   try {
-    const res = await fetch(parsed, { redirect: "follow", signal: AbortSignal.timeout(settings.timeoutMs) });
+    const res = await fetch(parsed, { redirect: "follow", signal: timeoutSignal(settings.timeoutMs) });
     if (!res.ok) throw fail(`the server answered ${res.status}`);
     const length = Number(res.headers.get("content-length") ?? 0);
     if (length > entry.bytes) {

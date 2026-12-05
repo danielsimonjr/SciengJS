@@ -100,12 +100,19 @@
             "imports": [
               "checkAssetsUrl"
             ]
+          },
+          {
+            "file": "./timer.ts",
+            "imports": [
+              "MAX_TIMER_MS"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "DEFAULT_ASSETS_URL",
           "defaultTexBundleUrl",
+          "MIN_MAX_MEMORY_MB",
           "loadConfig"
         ],
         "interfaces": [
@@ -117,7 +124,8 @@
           "loadConfig"
         ],
         "constants": [
-          "DEFAULT_ASSETS_URL"
+          "DEFAULT_ASSETS_URL",
+          "MIN_MAX_MEMORY_MB"
         ]
       },
       "src/core.ts": {
@@ -185,11 +193,13 @@
         "exports": [
           "stripByteOrderMark",
           "renderWithRegistry",
+          "readRequest",
           "capabilitiesWithRegistry"
         ],
         "functions": [
           "stripByteOrderMark",
           "renderWithRegistry",
+          "readRequest",
           "capabilitiesWithRegistry"
         ]
       },
@@ -316,6 +326,36 @@
           "scanWork"
         ]
       },
+      "src/timer.ts": {
+        "description": "The longest delay of a timer, in milliseconds (2^31-1). Node and Bun cut a longer delay, and a delay that is not a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_TIMER_MS",
+          "checkDelay",
+          "startTimer",
+          "sleep",
+          "timeoutSignal"
+        ],
+        "functions": [
+          "checkDelay",
+          "startTimer",
+          "sleep",
+          "timeoutSignal"
+        ],
+        "constants": [
+          "MAX_TIMER_MS"
+        ]
+      },
       "src/types.ts": {
         "description": "types module",
         "externalDependencies": [],
@@ -437,6 +477,12 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError"
+            ]
+          },
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "startTimer"
             ]
           }
         ],
@@ -754,6 +800,12 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "sleep"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -846,6 +898,13 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError"
+            ]
+          },
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "sleep",
+              "startTimer"
             ]
           },
           {
@@ -1308,6 +1367,12 @@
               "FetchImage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "timeoutSignal"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -5170,6 +5235,12 @@
             ]
           },
           {
+            "file": "../timer.ts",
+            "imports": [
+              "timeoutSignal"
+            ]
+          },
+          {
             "file": "./detect.ts",
             "imports": [
               "BundleName"
@@ -6040,6 +6111,14 @@
             ]
           },
           {
+            "file": "../timer.ts",
+            "imports": [
+              "checkDelay",
+              "sleep",
+              "startTimer"
+            ]
+          },
+          {
             "file": "./protocol.ts",
             "imports": [
               "BackendOutput",
@@ -6291,6 +6370,7 @@
         "src/pairs.ts",
         "src/registry.ts",
         "src/scan-work.ts",
+        "src/timer.ts",
         "src/types.ts",
         "src/version.ts"
       ]
