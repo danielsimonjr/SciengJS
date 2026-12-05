@@ -4,7 +4,8 @@
 // - render never throws synchronously and never rejects with an error that is not a RenderError;
 // - each timer of src goes through src/timer.ts, which refuses a delay that Node would cut to 1 ms.
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { makeAssetsFolder, realFiles } from "../support/assets-fixture.ts";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadConfig, MIN_MAX_MEMORY_MB, type ConfigDeps } from "../../src/config.ts";
@@ -113,9 +114,17 @@ describe("the shape of the request, through the public render", () => {
   });
 
   test("a png scale that gives less than one pixel rejects with E_INPUT that names the option, and one that gives one pixel renders", async () => {
-    const err = await rejectionOf(render({ type: "dot", format: "png", source: "digraph{a->b}", options: { scale: 1e-6 } }, { timeoutMs: 30000 }));
-    expect(err.code).toBe("E_INPUT");
-    expect(err.message).toContain("scale");
+    const scratch = mkdtempSync(join(tmpdir(), "scieng-scale-"));
+    try {
+      const assetsUrl = makeAssetsFolder(scratch, "assets", realFiles());
+      const png = (scale: number) => render({ type: "dot", format: "png", source: "digraph{a->b}", options: { scale } }, { timeoutMs: 30000, assetsUrl });
+      const err = await rejectionOf(png(1e-6));
+      expect(err.code).toBe("E_INPUT");
+      expect(err.message).toContain("scale");
+      expect((await resolved(png(0.02))).mime).toBe("image/png");
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
   }, 60000);
 });
 
