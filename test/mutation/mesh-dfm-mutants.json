@@ -315,7 +315,7 @@
   {
    "id": "dfm-40",
    "file": "src/mesh/cad-build.ts",
-   "test": "test/unit/mesh-dfm.test.ts",
+   "test": "test/unit/mesh-dfm-reach.test.ts",
    "original": "const reach = min / 8;",
    "replacement": "const reach = min / 800;",
    "equivalent": null
@@ -558,6 +558,22 @@
    "test": "test/unit/mesh-dfm.test.ts",
    "original": "const stock = build.solid(profiles.model, null);",
    "replacement": "const stock = build.solid(model, null);",
+   "equivalent": null
+  },
+  {
+   "id": "reach-16",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm-reach.test.ts",
+   "original": "const reach = min / 8;",
+   "replacement": "const reach = min / 16;",
+   "equivalent": null
+  },
+  {
+   "id": "reach-80",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm-reach.test.ts",
+   "original": "const reach = min / 8;",
+   "replacement": "const reach = min / 80;",
    "equivalent": null
   }
  ]

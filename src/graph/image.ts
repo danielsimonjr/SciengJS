@@ -215,7 +215,11 @@ class LineCounter {
   private index = 0;
   private line = 1;
 
-  constructor(private readonly source: string) {}
+  private readonly source: string;
+
+  constructor(source: string) {
+    this.source = source;
+  }
 
   /** The line of an index. The indexes of the calls must not decrease. */
   at(index: number): number {

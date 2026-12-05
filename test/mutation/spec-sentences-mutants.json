@@ -1,0 +1,92 @@
+{
+  "mutants": [
+    {
+      "id": "spec-1",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "holeCallouts(views.holes, [right, front, top], scale)",
+      "replacement": "holeCallouts(views.holes, [right, top, front], scale)",
+      "equivalent": null
+    },
+    {
+      "id": "spec-2",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "const LEADER = 6;",
+      "replacement": "const LEADER = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "spec-3",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "String(Number(value.toFixed(2)))",
+      "replacement": "String(value.toFixed(2))",
+      "equivalent": null
+    },
+    {
+      "id": "spec-4",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "String(Number(value.toFixed(2)))",
+      "replacement": "String(Number(value.toFixed(1)))",
+      "equivalent": null
+    },
+    {
+      "id": "spec-5",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-dxf.test.ts",
+      "original": "solid.slice(z)",
+      "replacement": "solid.slice(z + 0.001)",
+      "equivalent": null
+    },
+    {
+      "id": "spec-6",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-dxf.test.ts",
+      "original": "solid.slice(z)",
+      "replacement": "solid.slice(z - 0.001)",
+      "equivalent": null
+    },
+    {
+      "id": "spec-7",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-dxf.test.ts",
+      "original": "solid.slice(z)",
+      "replacement": "solid.slice(Math.abs(z))",
+      "equivalent": null
+    },
+    {
+      "id": "spec-8",
+      "file": "docs/superpowers/specs/2026-11-01-scieng-engine-design.md",
+      "test": "test/unit/browser-pinned.test.ts",
+      "original": "The list holds the Mermaid and Three.js builds.",
+      "replacement": "The list holds the Mermaid, Plotly and Three.js builds.",
+      "equivalent": null
+    },
+    {
+      "id": "spec-9",
+      "file": "docs/superpowers/specs/2026-11-01-scieng-engine-design.md",
+      "test": "test/unit/browser-pinned.test.ts",
+      "original": "No engine page names a KaTeX build or a WaveDrom build.",
+      "replacement": "The engine pages name a KaTeX build.",
+      "equivalent": null
+    },
+    {
+      "id": "spec-10",
+      "file": "src/browser/pinned.ts",
+      "test": "test/unit/browser-pinned.test.ts",
+      "original": "export const PLOTLY_VERSION = \"4.3.1\";",
+      "replacement": "export const PLOTLY_VERSION = \"4.3.1\";\nconst KATEX_CDN_URL = \"https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js\";",
+      "equivalent": null
+    },
+    {
+      "id": "spec-11",
+      "file": "src/browser/pinned.ts",
+      "test": "test/unit/browser-pinned.test.ts",
+      "original": "{ url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: \"application/javascript\" },\n];",
+      "replacement": "{ url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: \"application/javascript\" },\n  { url: `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${\"4.2.0\"}/plotly.min.js`, file: \"plotly.min.js\", mime: \"application/javascript\" },\n];",
+      "equivalent": null
+    }
+  ]
+}

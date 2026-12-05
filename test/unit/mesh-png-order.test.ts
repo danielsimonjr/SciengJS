@@ -1,6 +1,6 @@
 // The png render checks the pinned Three.js assets before it builds the solid. A missing or changed asset is a
 // configuration error, and the check costs nothing, so the render finds it first.
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, test, setDefaultTimeout } from "bun:test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,6 +12,10 @@ import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { makeAssetsFolder, makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
+import { LIMITS } from "../support/limits.ts";
+
+// The limit of each test of this file, in milliseconds. Each render builds a solid in a fresh worker. The longest test took 1.9 s alone and 41.9 s beside 48 busy loops on 12 cores. The bun default of 5 s is less than the loaded time.
+setDefaultTimeout(LIMITS.heavyFileDefaultMs);
 
 const root = makeScratch("scieng-png-order-");
 afterAll(() => removeScratch(root));

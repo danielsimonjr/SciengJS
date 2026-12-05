@@ -106,7 +106,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/options.ts`: `BooleanSpec`, `EnumSpec`, `NumberSpec`, `StringSpec`
-- `src/pairs.ts`: `PairSpec`, `RouteSpec`
+- `src/pairs.ts`: `RouteSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`
@@ -116,6 +116,7 @@ No other file imports these names, but their own module uses them.
 - `src/sysml/backend-pdf.ts`: `render`
 - `src/sysml/backend-svg.ts`: `render`
 - `src/sysml/parse.ts`: `Specializable`
+- `src/tex/bundles.ts`: `BundleFiles`
 - `src/tex/stage.ts`: `LoadedCore`
 - `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`

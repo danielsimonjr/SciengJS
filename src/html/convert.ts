@@ -186,10 +186,19 @@ export function checkHtmlDepth(root: Node): void {
   }
 }
 
+/**
+ * The length of the longest run of backticks in a text, or 0 when it has none. One pass keeps the stack flat: a spread
+ * of one value for each run into Math.max overflows the stack when a text has many runs.
+ */
+function longestBacktickRun(text: string): number {
+  let longest = 0;
+  for (const run of text.matchAll(/`+/g)) longest = Math.max(longest, run[0].length);
+  return longest;
+}
+
 /** A fenced block. The fence is longer than any backtick run in the content. */
 function fenced(content: string, language: string): string {
-  const longest = Math.max(0, ...(content.match(/`+/g) ?? []).map((run) => run.length));
-  const fence = "`".repeat(Math.max(3, longest + 1));
+  const fence = "`".repeat(Math.max(3, longestBacktickRun(content) + 1));
   return `${fence}${language}\n${content}\n${fence}`;
 }
 
@@ -307,8 +316,7 @@ function codeSpan(raw: string, inCell: boolean): string {
   if (inCell) {
     text = text.replace(/\|/g, "\\|");
   }
-  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
-  const fence = "`".repeat(longest + 1);
+  const fence = "`".repeat(longestBacktickRun(text) + 1);
   const allSpace = /^ +$/.test(text);
   const pad = !allSpace && (text.startsWith("`") || text.endsWith("`") || (text.startsWith(" ") && text.endsWith(" ")));
   return pad ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;

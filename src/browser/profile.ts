@@ -1,6 +1,6 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { RenderError } from "../errors.ts";
 import { sleep } from "../timer.ts";
 
@@ -103,6 +103,21 @@ export function readBrowserRecords(folder: string): { records: BrowserRecord[]; 
 }
 
 /**
+ * The folder of the singleton socket of the browser of a profile, or undefined. Chrome on Linux and macOS puts the socket in
+ * a folder of the system temporary folder, links it from the profile as `SingletonSocket`, and removes the folder only at a
+ * clean exit. The folder is selected by the link of this profile, never by a name pattern.
+ */
+export function singletonFolder(profile: string): string | undefined {
+  let target: string;
+  try {
+    target = readlinkSync(join(profile, "SingletonSocket"));
+  } catch {
+    return undefined;
+  }
+  return isAbsolute(target) ? dirname(target) : undefined;
+}
+
+/**
  * Removes the profile. A held file is retried for `windowMs`, a window that starts at the call. Any other error, or a window
  * that ends with the folder still held, rejects with E_INTERNAL, so that a leak is never reported as clean. A window of 0
  * tries once. `remove` is the removal itself, and a test replaces it.
@@ -115,6 +130,8 @@ export async function removeProfile(
   if (!Number.isFinite(windowMs) || windowMs < 0) {
     throw new RenderError("E_CONFIG", `the removal window of the browser profile must be a number of milliseconds, got ${String(windowMs)}`);
   }
+  const singleton = singletonFolder(profile);
+  if (singleton !== undefined) rmSync(singleton, { recursive: true, force: true });
   const deadline = Date.now() + windowMs;
   for (;;) {
     try {
