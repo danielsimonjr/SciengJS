@@ -282,6 +282,19 @@ describe("checkBundles", () => {
     await checkBundles({ pins, baseUrl: "https://example.test/v{version}/", version: "2.0.0", fetchAsset: async (url) => (seen.push(url), fakeFetch(files)(url)) });
     expect(seen).toEqual(["https://example.test/v2.0.0/a.sctb", "https://example.test/v2.0.0/b.sctb"]);
   });
+  test("a pin list of release sources gives its own codes and names the source, not a bundle", async () => {
+    const dtx = Buffer.from("source");
+    const sourcePins = [{ name: "xcolor", file: "xcolor.dtx", sha256: sha256(dtx), bytes: dtx.length }];
+    const base = { pins: sourcePins, baseUrl: "https://example.test/v/2.0.0/", kind: "source" };
+    expect(await checkBundles({ ...base, fetchAsset: fakeFetch({ "xcolor.dtx": dtx }) })).toEqual([]);
+    const missing = await checkBundles({ ...base, fetchAsset: fakeFetch({}) });
+    expect(missing.map((p) => p.code)).toEqual(["source-missing"]);
+    expect(missing[0].message).toContain("release source");
+    expect(missing[0].message).not.toContain("TeX bundle");
+    expect((await checkBundles({ ...base, fetchAsset: fakeFetch({ "xcolor.dtx": Buffer.from("sourcX") }) })).map((p) => p.code)).toEqual(["source-sha256"]);
+    expect((await checkBundles({ ...base, fetchAsset: fakeFetch({ "xcolor.dtx": Buffer.from("sources") }) })).map((p) => p.code)).toEqual(["source-size"]);
+    expect((await checkBundles({ ...base, pins: [] , fetchAsset: fakeFetch({}) }))[0].code).toBe("source-pins");
+  });
   test("a pin list that is not a list, or holds a bad entry, fails", async () => {
     expect((await run({ pins: {} }))[0].code).toBe("bundle-pins");
     expect((await run({ pins: [{ file: "../x", sha256: "00", bytes: 1 }] }))[0].code).toBe("bundle-pins");
@@ -413,12 +426,15 @@ function fakeIo(over = {}) {
   const calls = [];
   const bundle = Buffer.from("bundle bytes");
   const pins = JSON.stringify([{ name: "core", file: "core.sctb", sha256: sha256(bundle), bytes: bundle.length }]);
+  const dtx = Buffer.from("source of the name tables");
+  const sourcePins = JSON.stringify([{ name: "xcolor", file: "xcolor.dtx", sha256: sha256(dtx), bytes: dtx.length }]);
   const io = {
     calls,
     readText: (path) => {
       if (path === "package.json") return JSON.stringify({ name: "@scope/pkg", version: "2.0.0", main: "./dist/index.js", types: "./dist/index.d.ts" });
       if (path === "CHANGELOG.md") return "# Changelog\n\n## [Unreleased]\n\n## [2.0.0] - 2026-12-05\n\n- Fix.\n";
       if (path === "src/tex/bundles.json" || path === "dist/tex/bundles.json") return pins;
+      if (path === requirements.sourcePins) return sourcePins;
       throw new Error(`unexpected read ${path}`);
     },
     listFiles: (folder) => (folder === "src" ? [{ path: "src/index.ts", mtimeMs: 1 }] : [{ path: "dist/index.js", mtimeMs: 9 }]),
@@ -427,7 +443,11 @@ function fakeIo(over = {}) {
     packDryRun: () => ["package.json", "dist/index.js", "dist/index.d.ts", ...requirements.requiredFiles],
     git: (args) => (calls.push(["git", ...args]), args[0] === "status" ? "" : "abc123\n"),
     npmView: () => (calls.push(["npmView"]), { status: 0, stdout: '["1.0.0"]', stderr: "" }),
-    fetchAsset: async (url) => (calls.push(["fetch", url]), { status: 200, bytes: bundle.length, sha256: sha256(bundle) }),
+    fetchAsset: async (url) => {
+      calls.push(["fetch", url]);
+      const body = url.endsWith("/xcolor.dtx") ? dtx : bundle;
+      return { status: 200, bytes: body.length, sha256: sha256(body) };
+    },
     bundleUrl: async (version) => (calls.push(["bundleUrl", version]), `https://example.test/rel/v${version}/`),
     ...over,
   };
@@ -441,7 +461,7 @@ describe("runGuard", () => {
     const { ok, lines } = await guard(io);
     expect(ok).toBe(true);
     const text = lines.join("\n");
-    for (const word of ["git", "build", "pack", "changelog", "registry", "bundles"]) expect(text).toContain(word);
+    for (const word of ["git", "build", "pack", "changelog", "registry", "bundles", "sources"]) expect(text).toContain(word);
     expect(io.calls.some((c) => c[0] === "fetch")).toBe(true);
   });
 
@@ -480,7 +500,50 @@ describe("runGuard", () => {
     const io = fakeIo();
     await guard(io);
     expect(io.calls.filter((c) => c[0] === "bundleUrl")).toEqual([["bundleUrl", "2.0.0"]]);
-    expect(io.calls.filter((c) => c[0] === "fetch")).toEqual([["fetch", "https://example.test/rel/v2.0.0/core.sctb"]]);
+    expect(io.calls.filter((c) => c[0] === "fetch")).toEqual([
+      ["fetch", "https://example.test/rel/v2.0.0/core.sctb"],
+      ["fetch", "https://example.test/rel/v2.0.0/xcolor.dtx"],
+    ]);
+  });
+
+  test("the release source is read at the release URL like a bundle, and the output names the check", async () => {
+    const io = fakeIo();
+    const { ok, lines } = await guard(io);
+    expect(ok).toBe(true);
+    expect(io.calls.filter((c) => c[0] === "fetch").map((c) => c[1])).toContain("https://example.test/rel/v2.0.0/xcolor.dtx");
+    expect(lines.join("\n")).toMatch(/sources.*1 release sources? (is|are) at the release URL/);
+  });
+
+  test("a release source that is missing at the release URL fails and names the file", async () => {
+    const io = fakeIo({
+      fetchAsset: async (url) => (url.endsWith("/xcolor.dtx") ? { status: 404, bytes: 0, sha256: "" } : { status: 200, bytes: 12, sha256: sha256(Buffer.from("bundle bytes")) }),
+    });
+    const { ok, lines } = await guard(io);
+    expect(ok).toBe(false);
+    const text = lines.join("\n");
+    expect(text).toContain("xcolor.dtx");
+    expect(text).toContain("upload it to the release");
+  });
+
+  test("a release source with a wrong sha256 fails, and the bundles still pass", async () => {
+    const io = fakeIo({ fetchAsset: async (url) => (url.endsWith("/xcolor.dtx") ? { status: 200, bytes: 25, sha256: "0".repeat(64) } : { status: 200, bytes: 12, sha256: sha256(Buffer.from("bundle bytes")) }) });
+    const { ok, lines } = await guard(io);
+    expect(ok).toBe(false);
+    const text = lines.join("\n");
+    expect(text).toContain("xcolor.dtx");
+    expect(text).toMatch(/bundles.*1 TeX bundles are at the release URL/);
+  });
+
+  test("a pin file of the release sources that cannot be read fails with its path", async () => {
+    const io = fakeIo({
+      readText: (path) => {
+        if (path === requirements.sourcePins) throw new Error("ENOENT");
+        return fakeIo().readText(path);
+      },
+    });
+    const { ok, lines } = await guard(io);
+    expect(ok).toBe(false);
+    expect(lines.join("\n")).toContain(requirements.sourcePins);
   });
 
   test("a URL that the engine cannot give fails the guard and fetches nothing", async () => {
@@ -495,7 +558,10 @@ describe("runGuard", () => {
     const io = fakeIo();
     await guard(io, ["--bundle-url", "https://mirror.test/v{version}/"]);
     expect(io.calls.some((c) => c[0] === "bundleUrl")).toBe(false);
-    expect(io.calls.filter((c) => c[0] === "fetch")).toEqual([["fetch", "https://mirror.test/v2.0.0/core.sctb"]]);
+    expect(io.calls.filter((c) => c[0] === "fetch")).toEqual([
+      ["fetch", "https://mirror.test/v2.0.0/core.sctb"],
+      ["fetch", "https://mirror.test/v2.0.0/xcolor.dtx"],
+    ]);
   });
 
   test("a missing release asset fails and names the file", async () => {

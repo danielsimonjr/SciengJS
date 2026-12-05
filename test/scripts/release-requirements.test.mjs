@@ -43,6 +43,14 @@ describe("the requirements list agrees with the repository", () => {
     expect(data.filter((file) => !required.has(file) && !forbidden.some((pattern) => pattern.test(file)))).toEqual([]);
     expect(data.filter((file) => file.endsWith(".code-docs.json") && required.has(file))).toEqual([]);
   });
+  test("it names the pin file of the release sources, the file exists, and the package does not ship it", () => {
+    expect(requirements.sourcePins).toBe("src/tex/release-sources.json");
+    expect(requirements.sourcePins).not.toBe(requirements.bundlePins);
+    expect(() => read(requirements.sourcePins)).not.toThrow();
+    const shipped = `dist/${requirements.sourcePins.slice("src/".length)}`;
+    expect(required.has(shipped)).toBe(false);
+    expect(requirements.forbidden.some((entry) => new RegExp(entry.pattern).test(shipped))).toBe(true);
+  });
   test("it holds the notice, the licence and the readme that the package ships", () => {
     for (const file of ["LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "package.json"]) expect(required.has(file)).toBe(true);
   });

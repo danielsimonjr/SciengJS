@@ -129,6 +129,11 @@ describe("THIRD_PARTY_NOTICES.md", () => {
     expect(color).toContain("2021-2023 LaTeX Project");
     expect(color).toContain("xcolor.dtx");
     expect(color).not.toContain("xcolor.sty` of the core bundle");
+    // Each release carries xcolor.dtx beside the bundles, so the tables and their source are in one distribution.
+    expect(color).toContain("release asset");
+    expect(color).toContain("xcolor.source.tar.xz");
+    expect(color).toContain("src/tex/release-sources.json");
+    expect(color).not.toContain("the bundles and the engine package do not hold it");
   });
 });
 
