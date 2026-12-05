@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 74,
+    "unusedExportCount": 73,
     "unreferencedAnywhereCount": 6,
-    "referencedInModuleCount": 68,
+    "referencedInModuleCount": 67,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -123,11 +123,7 @@
       "render"
     ],
     "src/mermaid/common.ts": [
-      "Context",
-      "DiagramKind"
-    ],
-    "src/mesh/cad-build.ts": [
-      "loadManifold"
+      "Context"
     ],
     "src/mesh/cad-document.ts": [
       "CadNode",
@@ -168,7 +164,8 @@
       "StringSpec"
     ],
     "src/pairs.ts": [
-      "PairSpec"
+      "PairSpec",
+      "RouteSpec"
     ],
     "src/plot/control.ts": [
       "FrequencyOptions",

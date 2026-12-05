@@ -1,8 +1,8 @@
 import { inputError, RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, xmlSafe } from "../svg/safe.ts";
+import { BROWSER_HEADERS, NATIVE_HEADERS, type DiagramKind } from "./diagrams.ts";
 
-/** The three Mermaid diagram kinds that the native layouts draw. */
-export type DiagramKind = "class" | "state" | "sequence";
+export type { DiagramKind };
 
 /**
  * One content line of a source: its one-based number, the one-based column of the first character of its text in the
@@ -29,20 +29,8 @@ export interface Source extends Context {
   readonly lines: ContentLine[];
 }
 
-const HEADERS: ReadonlyMap<string, DiagramKind> = new Map([
-  ["classDiagram", "class"],
-  ["classDiagram-v2", "class"],
-  ["stateDiagram-v2", "state"],
-  ["sequenceDiagram", "sequence"],
-]);
-
-/** Mermaid types that the native layouts do not draw. They route to the browser stage. */
-const OTHER_TYPES: ReadonlySet<string> = new Set([
-  "flowchart", "graph", "stateDiagram", "erDiagram", "gantt", "pie", "journey", "gitGraph", "mindmap",
-  "timeline", "quadrantChart", "requirementDiagram", "C4Context", "C4Container", "C4Component",
-  "C4Dynamic", "C4Deployment", "sankey-beta", "xychart-beta", "block-beta", "packet-beta", "kanban",
-  "architecture-beta", "zenuml",
-]);
+/** The header words of the Mermaid types that the native layouts do not draw. They route to the browser stage. */
+const BROWSER_TYPES: ReadonlySet<string> = new Set(BROWSER_HEADERS);
 
 /**
  * Reads the option `lenient` and checks the other keys. A key outside `lenient` and `extra` rejects with E_INPUT.
@@ -88,7 +76,7 @@ export function prepare(source: string, options: Record<string, unknown>, extra:
 
 /**
  * Tells whether a source routes to the browser stage. A source routes there when the first word of its first
- * content line is a Mermaid type of OTHER_TYPES. The scan skips blank lines, comment lines, directives and a
+ * content line is a Mermaid type of BROWSER_HEADERS. The scan skips blank lines, comment lines, directives and a
  * leading front matter block, and it never throws: an unclosed front matter or an unknown header stays on the
  * native path, which rejects it with E_INPUT.
  */
@@ -103,7 +91,7 @@ export function routesToBrowser(source: string): boolean {
       index = close;
       continue;
     }
-    return OTHER_TYPES.has(text.split(/\s+/)[0] ?? "");
+    return BROWSER_TYPES.has(text.split(/\s+/)[0] ?? "");
   }
   return false;
 }
@@ -148,11 +136,11 @@ function headerOf(content: ContentLine[], ctx: Context): Source {
     throw new RenderError("E_INPUT", "the source names no Mermaid diagram type");
   }
   const word = head.text.split(/\s+/)[0] ?? "";
-  const kind = HEADERS.get(head.text);
+  const kind = NATIVE_HEADERS.get(head.text);
   if (kind !== undefined) {
     return { kind, headerLine: head.number, headerColumn: head.column, lines: content.slice(1), lenient: ctx.lenient, warnings: ctx.warnings };
   }
-  if (OTHER_TYPES.has(word)) {
+  if (BROWSER_TYPES.has(word)) {
     throw new RenderError(
       "E_UNSUPPORTED",
       `line ${head.number}: ${word} diagrams need the browser stage; ` +
@@ -160,7 +148,7 @@ function headerOf(content: ContentLine[], ctx: Context): Source {
       { line: head.number, column: head.column },
     );
   }
-  if (HEADERS.has(word)) {
+  if (NATIVE_HEADERS.has(word)) {
     throw inputError(head.number, `the header ${word} takes no other text on its line`, head.column);
   }
   throw inputError(head.number, `"${head.text}" does not name a Mermaid diagram type that this release draws`, head.column);
