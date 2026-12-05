@@ -1,0 +1,156 @@
+{
+ "mutants": [
+  {
+   "id": "cost-1",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "const MAX_CELLS_PER_BOX = 16;",
+   "replacement": "const MAX_CELLS_PER_BOX = 0;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-2",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "b.minX <= q.maxX",
+   "replacement": "b.minX < q.maxX",
+   "equivalent": null
+  },
+  {
+   "id": "cost-3",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "b.maxX >= q.minX",
+   "replacement": "b.maxX > q.minX",
+   "equivalent": null
+  },
+  {
+   "id": "cost-4",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "b.minY <= q.maxY",
+   "replacement": "b.minY < q.maxY",
+   "equivalent": null
+  },
+  {
+   "id": "cost-5",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "b.maxY >= q.minY",
+   "replacement": "b.maxY > q.minY",
+   "equivalent": null
+  },
+  {
+   "id": "cost-6",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "return found.sort((a, b) => a - b);",
+   "replacement": "return found;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-7",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "this.lines = Math.max(1, Math.min(MAX_LINES, Math.ceil(Math.sqrt(boxes.length / 2))));",
+   "replacement": "this.lines = 1;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-8",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "    countSteps(read);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "cost-9",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "const SLIVER = 1.5;",
+   "replacement": "const SLIVER = 0;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-10",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "const SLIVER = 1.5;",
+   "replacement": "const SLIVER = 4;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-11",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "const GRID = 2 ** 27;",
+   "replacement": "const GRID = 2 ** 22;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-12",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "return x > left && x < right && y > bottom && y < top;",
+   "replacement": "return x >= left && x <= right && y >= bottom && y <= top;",
+   "equivalent": "the midpoint of a clipped edge lies on a side of the shrunk square only when the edge touches the shrunk square at one point; the answer then differs from the intersection by less than the 1.5 grid units that the SLIVER depth already allows"
+  },
+  {
+   "id": "cost-13",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "if (ay > cy === by > cy) continue;",
+   "replacement": "if (ay > cy !== by > cy) continue;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-14",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "if (crossing > cx) inside = !inside;",
+   "replacement": "inside = !inside;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-15",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "if (!(left < rightSide && bottom < top)) return false;",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "cost-16",
+   "file": "src/mesh/section-index.ts",
+   "test": "test/unit/mesh-section-index.test.ts",
+   "original": "const t = (from + to) / 2;",
+   "replacement": "const t = from;",
+   "equivalent": null
+  },
+  {
+   "id": "cost-17",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm-cost.test.ts",
+   "original": "for (const i of index.query(boxOfSection(shape))) {",
+   "replacement": "for (const i of list.keys()) {",
+   "equivalent": null
+  },
+  {
+   "id": "cost-18",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm-cost.test.ts",
+   "original": "return this.index.query(box).map((i) => this.list[i]!);",
+   "replacement": "return [...this.list];",
+   "equivalent": null
+  },
+  {
+   "id": "cost-19",
+   "file": "src/mesh/cad-build.ts",
+   "test": "test/unit/mesh-dfm-cost.test.ts",
+   "original": "  countSection();\n",
+   "replacement": "",
+   "equivalent": null
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 446,
+  "totalFiles": 453,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 133,
+    "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 262,
+    "test": 267,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 44,
-    "src": 140,
-    "tests": 262
+    "src": 142,
+    "tests": 267
   },
   "byPackage": {
-    "(root)": 313,
-    "@danielsimonjr/sciengjs": 133
+    "(root)": 318,
+    "@danielsimonjr/sciengjs": 135
   },
   "files": [
     {
@@ -61,7 +61,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 742
+      "loc": 760
     },
     {
       "file": "src/assets.ts",
@@ -180,14 +180,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 314
+      "loc": 321
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 205
+      "loc": 220
     },
     {
       "file": "src/errors.ts",
@@ -299,7 +299,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 31
+      "loc": 32
     },
     {
       "file": "src/math/backend-pdf.ts",
@@ -390,7 +390,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 167
+      "loc": 155
+    },
+    {
+      "file": "src/mermaid/diagrams.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 21
     },
     {
       "file": "src/mermaid/index.ts",
@@ -474,7 +481,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 50
+      "loc": 51
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -495,7 +502,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 949
+      "loc": 990
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -603,6 +610,13 @@
       "loc": 116
     },
     {
+      "file": "src/mesh/section-index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 226
+    },
+    {
       "file": "src/mesh/stl.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -656,7 +670,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 64
+      "loc": 104
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -754,7 +768,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 39
+      "loc": 51
     },
     {
       "file": "src/svg/safe.ts",
@@ -950,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 85
+      "loc": 107
     },
     {
       "file": "src/version.ts",
@@ -971,7 +985,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 76
+      "loc": 78
     },
     {
       "file": "src/worker/run.ts",
@@ -1419,7 +1433,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 93
+      "loc": 94
     },
     {
       "file": "test/scripts/mutation-plan.test.mjs",
@@ -1440,7 +1454,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 811
+      "loc": 848
     },
     {
       "file": "test/scripts/release-procedure.test.mjs",
@@ -1475,7 +1489,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 216
+      "loc": 227
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1636,7 +1650,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 30
+      "loc": 31
     },
     {
       "file": "test/support/stubs/stub-browser-crash.ts",
@@ -1954,6 +1968,13 @@
       "loc": 79
     },
     {
+      "file": "test/unit/capability-routes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
+    },
+    {
       "file": "test/unit/cleanup-failure.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1972,7 +1993,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 294
+      "loc": 297
     },
     {
       "file": "test/unit/corpus-coverage.test.ts",
@@ -2269,18 +2290,39 @@
       "loc": 34
     },
     {
+      "file": "test/unit/mesh-dfm-cost.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "test/unit/mesh-dfm-curved.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 89
+    },
+    {
       "file": "test/unit/mesh-dfm-orientation.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 229
+      "loc": 235
     },
     {
       "file": "test/unit/mesh-dfm.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 666
+      "loc": 681
+    },
+    {
+      "file": "test/unit/mesh-drawing-limit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 114
     },
     {
       "file": "test/unit/mesh-drawing.test.ts",
@@ -2353,6 +2395,13 @@
       "loc": 83
     },
     {
+      "file": "test/unit/mesh-section-index.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 174
+    },
+    {
       "file": "test/unit/mesh-unit-scan.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2406,7 +2455,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 186
+      "loc": 187
     },
     {
       "file": "test/unit/options-render.test.ts",

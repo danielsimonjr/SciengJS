@@ -1,0 +1,10 @@
+{
+  "mutants": [
+    { "id": "rg-1", "file": "scripts/release-guard.mjs", "test": "test/scripts/release-guard.test.mjs", "original": "if (kind !== \"tag\") {", "replacement": "if (false) {", "equivalent": null },
+    { "id": "rg-2", "file": "scripts/release-guard.mjs", "test": "test/scripts/release-guard.test.mjs", "original": "[\"cat-file\", \"-t\", `v${pkg.version}`]", "replacement": "[\"cat-file\", \"-e\", `v${pkg.version}`]", "equivalent": null },
+    { "id": "rg-3", "file": "scripts/release-guard.mjs", "test": "test/scripts/release-guard.test.mjs", "original": "if (latest !== pkg.version) problems.push(", "replacement": "if (false) problems.push(", "equivalent": null },
+    { "id": "rg-4", "file": "scripts/release-guard.mjs", "test": "test/scripts/release-guard.test.mjs", "original": "latest = result.stdout.trim();", "replacement": "latest = result.stdout;", "equivalent": null },
+    { "id": "rg-5", "file": "scripts/release-guard.mjs", "test": "test/scripts/release-guard.test.mjs", "original": "const result = io.npmViewLatest(pkg.name);\n    if (result.status !== 0) throw", "replacement": "const result = io.npmViewLatest(pkg.name);\n    if (false) throw", "equivalent": null },
+    { "id": "rg-6", "file": "scripts/release-guard.mjs", "test": "test/scripts/release-guard.test.mjs", "original": "if (tag !== undefined) {\n        // A lightweight tag", "replacement": "if (false) {\n        // A lightweight tag", "equivalent": null }
+  ]
+}

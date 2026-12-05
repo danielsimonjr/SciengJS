@@ -69,6 +69,15 @@ const PARTS = [
     gap: "fail",
   },
   {
+    // The fill of the 0.3 mm slot holds four convex vertices of the section, touches the wide space and is shorter than
+    // 2 x minGap. By the corner rule of the design, it is the corner of a solid and does not count. The 0.4 mm rim fails
+    // the wall check.
+    name: "cup with a 0.4 mm rim, a 0.4 mm floor and a 0.3 mm slot in the rim",
+    model: { type: "difference", children: [cylinder(5, 10), cylinder(4.6, 20, [0, 0, 0.4]), cube([8, 0.3, 20], [0, -0.15, 4])] },
+    wall: "fail",
+    gap: "pass",
+  },
+  {
     name: "block with a 0.3 mm fin",
     model: { type: "union", children: [cube([20, 10, 5]), cube([0.3, 10, 5], [18, 0, 5])] },
     wall: "fail",
@@ -167,28 +176,25 @@ describe("cad to md: a face at the overhang angle", () => {
   const block = { type: "translate", offset: [0, 0, 30], child: { type: "cube", size: 10, center: true } };
   const turned = (angles: number[]) => ({ type: "rotate", angles, child: block });
 
-  test("a cube turned 45 degrees about each axis passes at an overhang of 45 degrees", async () => {
-    for (const angles of [[45, 0, 0], [0, 45, 0], [-45, 0, 0], [0, -45, 0], [45, 0, 90], [0, 45, 33]]) {
-      expect([angles, verdict(await text(request(turned(angles))), "Overhang")]).toEqual([angles, "pass"]);
-    }
+  test.each([[[45, 0, 0]], [[0, 45, 0]], [[-45, 0, 0]], [[0, -45, 0]], [[45, 0, 90]], [[0, 45, 33]]])(
+    "a cube turned by %j passes at an overhang of 45 degrees",
+    async (angles) => {
+      expect(verdict(await text(request(turned(angles!))), "Overhang")).toBe("pass");
+    },
+  );
+
+  // A turn of 90 - limit degrees about X puts the side face exactly at the limit; the bottom face is steeper.
+  test.each([10, 20, 30, 40, 50, 60, 70, 80])("a face at the exact limit passes at a limit of %d degrees", async (limit) => {
+    const md = await text(request(turned([90 - limit, 0, 0]), { overhang: Math.max(limit, 90 - limit) }));
+    expect(verdict(md, "Overhang")).toBe("pass");
   });
 
-  test("a face at the exact limit passes at each limit angle", async () => {
-    for (const limit of [10, 20, 30, 40, 50, 60, 70, 80]) {
-      // A turn of 90 - limit degrees about X puts the side face exactly at the limit; the bottom face is steeper.
-      const md = await text(request(turned([90 - limit, 0, 0]), { overhang: Math.max(limit, 90 - limit) }));
-      expect([limit, verdict(md, "Overhang")]).toEqual([limit, "pass"]);
-    }
-  });
-
-  test("a face 0.1 degree past the limit fails, and 0.1 degree inside the limit passes", async () => {
-    for (const axis of [0, 1]) {
-      const at = (angle: number) => { const a = [0, 0, 0]; a[axis] = angle; return turned(a); };
-      expect(verdict(await text(request(at(45.1))), "Overhang")).toBe("fail");
-      expect(verdict(await text(request(at(44.9))), "Overhang")).toBe("fail");
-      expect(verdict(await text(request(at(45.1), { overhang: 45.2 })), "Overhang")).toBe("pass");
-      expect(verdict(await text(request(at(45.1), { overhang: 45.0 })), "Overhang")).toBe("fail");
-    }
+  test.each([0, 1])("a face 0.1 degree past the limit fails, and 0.1 degree inside the limit passes, about axis %d", async (axis) => {
+    const at = (angle: number) => { const a = [0, 0, 0]; a[axis] = angle; return turned(a); };
+    expect(verdict(await text(request(at(45.1))), "Overhang")).toBe("fail");
+    expect(verdict(await text(request(at(44.9))), "Overhang")).toBe("fail");
+    expect(verdict(await text(request(at(45.1), { overhang: 45.2 })), "Overhang")).toBe("pass");
+    expect(verdict(await text(request(at(45.1), { overhang: 45.0 })), "Overhang")).toBe("fail");
   });
 });
 
