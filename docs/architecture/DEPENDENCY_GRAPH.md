@@ -450,9 +450,9 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `fs` | `mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, writeFileSync` |
+| `fs` | `mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync` |
 | `os` | `tmpdir` |
-| `path` | `dirname, isAbsolute, join` |
+| `path` | `join` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -462,13 +462,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `BrowserRecord`, `UnreadableRecord`
-- Functions:
-
-  ```text
-  setProfileRoot, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, forgetBrowser,
-  readBrowserRecords, singletonFolder, removeProfile
-  ```
-
+- Functions: `setProfileRoot`, `hasProfileRoot`, `makeOwnJobFolder`, `makeProfile`, `recordBrowser`, `forgetBrowser`, `readBrowserRecords`, `removeProfile`
 - Constants: `JOB_PREFIX`, `PROFILE_PREFIX`
 
 ---
@@ -489,7 +483,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/reap.ts` - Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.
+### `src/browser/reap.ts` - Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -532,7 +526,7 @@ The codebase is organized into the following modules:
 | `./launcher.ts` | `launchBrowser, BrowserProcess` | Import |
 | `./processes.ts` | `groupHasLiveProcess, waitForGroupsGone` | Import |
 | `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
-| `./reap.ts` | `reapJob, ReapDeps` | Import |
+| `./reap.ts` | `reapJob` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
@@ -2360,7 +2354,6 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
 - Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
-- Constants: `DEFAULT_REAP_WAIT_MS`, `DEFAULT_TERMINATE_WAIT_MS`
 - Re-exports: `JOB_PREFIX`, `reapJob`, `ReapDeps`
 
 ---
@@ -2783,17 +2776,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 446 |
+| Total Source Files | 453 |
 | Subsystems | 18 |
-| Total Lines of Code | 57967 |
-| Total Exports | 1045 |
+| Total Lines of Code | 58247 |
+| Total Exports | 1044 |
 | Total Re-exports | 204 |
 | Total Classes | 11 |
 | Total Interfaces | 193 |
-| Total Functions | 459 |
+| Total Functions | 460 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
-| Type-only Imports | 139 |
+| Type-only Imports | 141 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

@@ -473,8 +473,18 @@ function checkPublished({ tarball, pkg, io }) {
   const problems = [];
   if (dist?.shasum !== shasum) problems.push(`the registry shasum is ${dist?.shasum}, and the local tarball ${tarball} has ${shasum}`);
   if (dist?.integrity !== undefined && dist.integrity !== integrity) problems.push(`the registry integrity is ${dist.integrity}, and the local tarball has ${integrity}`);
+  // The release is open until the registry names this version as the latest one. A failed read keeps it open.
+  let latest;
+  try {
+    const result = io.npmViewLatest(pkg.name);
+    if (result.status !== 0) throw new Error(firstLine(result.stderr) || firstLine(result.stdout) || "no output");
+    latest = result.stdout.trim();
+  } catch (error) {
+    return { ok: false, lines: [`FAIL  published: cannot read the latest tag of ${pkg.name} (${firstLine(error.message)}); the guard fails closed, and the release stays open`] };
+  }
+  if (latest !== pkg.version) problems.push(`the latest tag of the registry is ${latest}, and the release is ${pkg.version}`);
   if (problems.length > 0) return { ok: false, lines: problems.map((text) => `FAIL  published: ${text}`) };
-  return { ok: true, lines: [`ok    published: the registry shasum ${shasum} equals the local tarball ${tarball}`] };
+  return { ok: true, lines: [`ok    published: the registry shasum ${shasum} equals the local tarball ${tarball}, and latest is ${pkg.version}`] };
 }
 
 /**
@@ -517,6 +527,13 @@ export async function runGuard({ argv, requirements, io }) {
         gitProblems.push(problem("git-tag", `the tag v${pkg.version} does not exist; create the tag before the release check`));
       }
       if (tag !== undefined && tag !== head) gitProblems.push(problem("git-tag", `tag v${pkg.version} points at ${tag}, and HEAD is ${head}`));
+      if (tag !== undefined) {
+        // A lightweight tag has no message and no date. `git cat-file -t` gives "tag" for an annotated tag and "commit" for a lightweight one.
+        const kind = io.git(["cat-file", "-t", `v${pkg.version}`]).trim();
+        if (kind !== "tag") {
+          gitProblems.push(problem("git-tag-lightweight", `the tag v${pkg.version} is a lightweight tag (git cat-file -t gives ${kind}); make an annotated tag with git tag -a v${pkg.version}`));
+        }
+      }
     } catch (error) {
       gitProblems.push(problem("git-failed", `git failed: ${firstLine(error.message)}`));
     }
@@ -701,6 +718,7 @@ function realIo(root, requirements) {
     },
     npmView: (name) => run("npm", ["view", name, "versions", "--json", "--loglevel=error"], requirements.registryTimeoutMs),
     npmViewDist: (name, version) => run("npm", ["view", `${name}@${version}`, "dist", "--json", "--loglevel=error"], requirements.registryTimeoutMs),
+    npmViewLatest: (name) => run("npm", ["view", name, "dist-tags.latest", "--loglevel=error"], requirements.registryTimeoutMs),
     fetchAsset: defaultFetchAsset,
     bundleUrl: (version) => readBundleUrl({ root, requirements, version }),
   };
