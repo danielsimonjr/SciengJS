@@ -67,8 +67,12 @@ describe("sysml bdd view", () => {
     expect(text).toContain('"Engine" [label="{part def\\nEngine|power : Real = 150\\l|port fuel : FuelPort\\l}"];');
     expect(text).toContain('"FuelPort" [label="{port def\\nFuelPort|rate : Real\\l}"];');
     expect(text).toContain('"FuelLine" [label="{interface def\\nFuelLine}"];');
-    expect(text).toContain('"Truck" [label="{part def\\nTruck}"];');
-    expect(lines(text, "[label=").length).toBe(6);
+    expect(text).toContain(
+      '"Truck" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD>part def<BR/>Truck</TD></TR>' +
+        '<HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="gray50">mass : Real = 1200 (from Vehicle)</FONT><BR ALIGN="LEFT"/></TD></TR></TABLE>>];',
+    );
+    expect(lines(text, "[label=").length).toBe(5);
+    expect(lines(text, "[shape=none").length).toBe(1);
   });
 
   test("a part usage draws a composition edge and :> draws a triangle edge", () => {

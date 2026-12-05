@@ -66,11 +66,54 @@ function defHead(kind: string, name: string): string {
   return `${kind}\\n${escapeRecord(name)}`;
 }
 
+/** The colour of an inherited attribute row: lighter than the black of an own row. */
+const INHERITED_COLOR = "gray50";
+
+/** The text of a label that Graphviz reads as HTML: the five characters that it treats as markup. */
+function htmlText(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/**
+ * The attributes that a part def inherits from its base chain, nearest base first. An attribute whose name the part
+ * def or a nearer base declares is skipped, so a redefined attribute shows once, as the nearest one.
+ */
+function inheritedAttributes(model: SysmlModel, def: PartDef): { attribute: Attribute; from: string }[] {
+  const shown = new Set(def.attributes.map((a) => a.name));
+  const out: { attribute: Attribute; from: string }[] = [];
+  for (const base of chain(model, def).slice(1)) {
+    for (const attribute of base.attributes) {
+      if (shown.has(attribute.name)) continue;
+      shown.add(attribute.name);
+      out.push({ attribute, from: base.name });
+    }
+  }
+  return out;
+}
+
+/** An HTML-like label: the head, then one left-aligned cell for each non-empty list of rows. A row of inherited text is lighter. */
+function htmlRecord(head: string, own: string[], inherited: string[], ports: string[]): string {
+  const rows = (lines: string[], color?: string): string =>
+    lines.map((l) => (color === undefined ? htmlText(l) : `<FONT COLOR="${color}">${htmlText(l)}</FONT>`) + '<BR ALIGN="LEFT"/>').join("");
+  const cells = [`<TR><TD>${head}</TD></TR>`];
+  const attributes = rows(own) + rows(inherited, INHERITED_COLOR);
+  if (attributes !== "") cells.push(`<HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">${attributes}</TD></TR>`);
+  if (ports.length > 0) cells.push(`<HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">${rows(ports)}</TD></TR>`);
+  return `<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">${cells.join("")}</TABLE>>`;
+}
+
 function bdd(model: SysmlModel, out: string[]): void {
   out.push("  rankdir=TB;", "  node [shape=record];");
   for (const def of model.partDefs) {
-    const label = record(defHead("part def", def.name), def.attributes.map(attributeText), def.ports.map((p) => `port ${p.name} : ${p.type}`));
-    out.push(`  ${q(def.name)} [label="${label}"];`);
+    const ports = def.ports.map((p) => `port ${p.name} : ${p.type}`);
+    const inherited = inheritedAttributes(model, def);
+    if (inherited.length === 0) {
+      out.push(`  ${q(def.name)} [label="${record(defHead("part def", def.name), def.attributes.map(attributeText), ports)}"];`);
+      continue;
+    }
+    const head = `part def<BR/>${htmlText(def.name)}`;
+    const rows = inherited.map((i) => `${attributeText(i.attribute)} (from ${i.from})`);
+    out.push(`  ${q(def.name)} [shape=none, margin=0, label=${htmlRecord(head, def.attributes.map(attributeText), rows, ports)}];`);
   }
   const plain = (kind: string, def: PlainDef): void => {
     out.push(`  ${q(def.name)} [label="${record(defHead(kind, def.name), def.attributes.map(attributeText))}"];`);
