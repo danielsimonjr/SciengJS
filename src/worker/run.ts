@@ -249,7 +249,10 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     let settled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const settle = (action: (reapProblems: string[]) => void): void => {
+    // `endsInError` is true when the end of the render is a rejection. A worker that does not stop then adds its failure
+    // to that rejection as a problem, and the code of the render stays. It replaces a result, because a result is not
+    // delivered while the worker may still run.
+    const settle = (action: (reapProblems: string[]) => void, endsInError: boolean): void => {
       if (settled) return;
       settled = true;
       if (timer !== undefined) clearTimeout(timer);
@@ -265,14 +268,15 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
             }),
           (err: unknown) => {
             // The worker did not stop, so it can still start a browser. The reap still runs, as far as it can.
-            reapJob(jobDir, reapWaitMs).catch(() => undefined);
-            reject(new RenderError("E_INTERNAL", `render worker did not stop cleanly: ${messageOf(err)}`));
+            reapJob(jobDir, reapWaitMs, limits.reapDeps).catch(() => undefined);
+            if (endsInError) action([`render worker did not stop cleanly: ${messageOf(err)}`]);
+            else reject(new RenderError("E_INTERNAL", `render worker did not stop cleanly: ${messageOf(err)}`));
           },
         );
     };
 
     timer = startTimer(() => {
-      settle((problems) => reject(withReapProblems(new RenderError("E_TIMEOUT", `render did not finish within ${limits.timeoutMs} ms`), problems)));
+      settle((problems) => reject(withReapProblems(new RenderError("E_TIMEOUT", `render did not finish within ${limits.timeoutMs} ms`), problems)), true);
     }, limits.timeoutMs);
 
     worker.once("message", (msg: WorkerMessage) => {
@@ -283,7 +287,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
           const code = msg.code as RenderError["code"];
           reject(withReapProblems(new RenderError(code, msg.message, { line: msg.line, column: msg.column }), problems));
         }
-      });
+      }, !msg.ok);
     });
     worker.once("error", (err: Error & { code?: string }) => {
       settle((problems) => {
@@ -292,10 +296,10 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         } else {
           reject(withReapProblems(new RenderError("E_INTERNAL", `render worker failed: ${err.message}`), problems));
         }
-      });
+      }, true);
     });
     worker.once("exit", (code: number) => {
-      settle((problems) => reject(withReapProblems(new RenderError("E_INTERNAL", `render worker exited with code ${code} before it returned`), problems)));
+      settle((problems) => reject(withReapProblems(new RenderError("E_INTERNAL", `render worker exited with code ${code} before it returned`), problems)), true);
     });
   });
 }

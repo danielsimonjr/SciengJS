@@ -24,15 +24,16 @@ type Answer = "silence" | "heap" | { ok: false; code: string; message: string } 
 
 /**
  * A worker double. It puts one file in the job folder, as the profile of a browser, then answers as the test says.
- * `silence` never answers, so that the time limit ends the render.
+ * `silence` never answers, so that the time limit ends the render. `terminate` is the stop of the worker, and it
+ * resolves unless the test gives another one.
  */
-function workerThat(answer: Answer): (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker {
+function workerThat(answer: Answer, terminate: () => Promise<number> = () => Promise.resolve(1)): (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker {
   return (_entry, data) => {
     const jobDir = data.jobDir!;
     folders.push(jobDir);
     writeFileSync(join(jobDir, "profile-file"), "x");
     const fake = new EventEmitter() as EventEmitter & { terminate: () => Promise<number> };
-    fake.terminate = () => Promise.resolve(1);
+    fake.terminate = terminate;
     setTimeout(() => {
       if (answer === "silence") return;
       if (answer === "heap") fake.emit("error", Object.assign(new Error("heap"), { code: "ERR_WORKER_OUT_OF_MEMORY" }));
@@ -127,5 +128,44 @@ describe("runInWorker when the reap of the job fails", () => {
     expect(err).toMatchObject({ code: "E_TIMEOUT" });
     expect((err as { cause?: unknown }).cause).toBeUndefined();
     expect(existsSync(folder)).toBe(false);
+  });
+});
+
+describe("runInWorker when the worker does not stop", () => {
+  const REJECTS = (): Promise<number> => Promise.reject(new Error("terminate failed"));
+  const NEVER = (): Promise<number> => new Promise<number>(() => undefined);
+
+  test("a time limit keeps E_TIMEOUT, and the stop failure is its cause", async () => {
+    const err = await rejectionOf(runInWorker(JOB, { timeoutMs: 200, maxMemoryMb: 512, createWorker: workerThat("silence", REJECTS) }));
+    expect(err).toMatchObject({ code: "E_TIMEOUT", message: "render did not finish within 200 ms" });
+    expect(causeOf(err).message).toContain("did not stop cleanly: terminate failed");
+  });
+
+  test("a heap exhaustion keeps E_LIMIT, and the stop failure is its cause", async () => {
+    const err = await rejectionOf(runInWorker(JOB, { timeoutMs: 5000, maxMemoryMb: 512, createWorker: workerThat("heap", REJECTS) }));
+    expect(err).toMatchObject({ code: "E_LIMIT" });
+    expect(causeOf(err).message).toContain("did not stop cleanly: terminate failed");
+  });
+
+  test("a typed rejection of the backend keeps its code and its message, and the stop failure is its cause", async () => {
+    const err = await rejectionOf(
+      runInWorker(JOB, { timeoutMs: 5000, maxMemoryMb: 512, createWorker: workerThat({ ok: false, code: "E_INPUT", message: "line 3: bad source" }, REJECTS) }),
+    );
+    expect(err).toMatchObject({ code: "E_INPUT", message: "line 3: bad source" });
+    expect(causeOf(err).message).toContain("did not stop cleanly: terminate failed");
+  });
+
+  test("a stop that never ends keeps E_TIMEOUT within the terminate wait", async () => {
+    const started = Date.now();
+    const err = await rejectionOf(runInWorker(JOB, { timeoutMs: 200, maxMemoryMb: 512, terminateWaitMs: 100, createWorker: workerThat("silence", NEVER) }));
+    expect(err).toMatchObject({ code: "E_TIMEOUT" });
+    expect(causeOf(err).message).toContain("the worker did not stop within 100 ms");
+    expect(Date.now() - started).toBeLessThan(3000);
+  });
+
+  test("a result is not delivered while the worker may still run, so it is E_INTERNAL", async () => {
+    const err = await rejectionOf(runInWorker(JOB, { timeoutMs: 5000, maxMemoryMb: 512, createWorker: workerThat({ ok: true, warnings: [] }, REJECTS) }));
+    expect(err).toMatchObject({ code: "E_INTERNAL" });
+    expect(err.message).toContain("render worker did not stop cleanly: terminate failed");
   });
 });

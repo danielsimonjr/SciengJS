@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PROFILE_PREFIX, removeProfile } from "../../src/browser/profile.ts";
 import { JOB_PREFIX } from "../../src/worker/run.ts";
+import { TEST_PROFILE_REMOVE_MS } from "./settings.ts";
 
 /** The image name of the stand-in process, as the operating system reports it. */
 export const STAND_IN_IMAGE = process.platform === "win32" ? "node.exe" : "node";
@@ -54,7 +55,7 @@ export function stopStandIns(): void {
  */
 export async function cleanupFixtures(): Promise<void> {
   stopStandIns();
-  for (const folder of jobFolders.splice(0)) await removeProfile(folder, 15000);
+  for (const folder of jobFolders.splice(0)) await removeProfile(folder, TEST_PROFILE_REMOVE_MS);
 }
 
 /** Resolves when the process has exited. It rejects after the limit, so that a kill that did not work fails the test. */
