@@ -1,24 +1,24 @@
 {
-  "totalFiles": 419,
+  "totalFiles": 426,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 129,
+    "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 241,
-    "tool": 42,
+    "test": 245,
+    "tool": 43,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 42,
-    "src": 136,
-    "tests": 241
+    "tools": 43,
+    "src": 138,
+    "tests": 245
   },
   "byPackage": {
-    "(root)": 290,
-    "@danielsimonjr/sciengjs": 129
+    "(root)": 295,
+    "@danielsimonjr/sciengjs": 131
   },
   "files": [
     {
@@ -159,14 +159,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 313
+      "loc": 314
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 203
+      "loc": 205
     },
     {
       "file": "src/errors.ts",
@@ -278,7 +278,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 29
+      "loc": 31
     },
     {
       "file": "src/math/backend-pdf.ts",
@@ -453,7 +453,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 51
+      "loc": 50
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -579,7 +579,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 115
+      "loc": 116
     },
     {
       "file": "src/mesh/stl.ts",
@@ -622,6 +622,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 28
+    },
+    {
+      "file": "src/options.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 207
     },
     {
       "file": "src/pairs.ts",
@@ -692,6 +699,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 76
+    },
+    {
+      "file": "src/range.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 36
     },
     {
       "file": "src/raster/index.ts",
@@ -782,7 +796,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 196
+      "loc": 197
     },
     {
       "file": "src/tex/backend-pdf.ts",
@@ -915,7 +929,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 71
+      "loc": 85
     },
     {
       "file": "src/version.ts",
@@ -1688,6 +1702,13 @@
       "loc": 80
     },
     {
+      "file": "test/types/options-types.check.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 96
+    },
+    {
       "file": "test/unit/assets.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2262,6 +2283,27 @@
       "loc": 186
     },
     {
+      "file": "test/unit/options-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 197
+    },
+    {
+      "file": "test/unit/options-table.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 214
+    },
+    {
+      "file": "test/unit/options-types-gate.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 20
+    },
+    {
       "file": "test/unit/page-checker-io.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2645,6 +2687,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 152
+    },
+    {
+      "file": "tools/options-readme.ts",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 67
     },
     {
       "file": "tools/tex/add-bundle-package.mjs",
