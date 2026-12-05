@@ -922,7 +922,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 301
+      "loc": 305
     },
     {
       "file": "test/corpus/gallery.ts",
@@ -1440,7 +1440,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 100
+      "loc": 101
     },
     {
       "file": "test/support/rejections.ts",
@@ -2497,7 +2497,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 131
+      "loc": 171
     },
     {
       "file": "test/unit/worker-run.test.ts",

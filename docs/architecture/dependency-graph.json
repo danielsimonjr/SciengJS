@@ -7668,6 +7668,13 @@
               "JOB_PREFIX"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -13199,7 +13206,7 @@
     "totalTypeScriptFiles": 399,
     "totalSourceFiles": 399,
     "totalModules": 3,
-    "totalLinesOfCode": 51675,
+    "totalLinesOfCode": 51720,
     "totalExports": 948,
     "entryRoots": 124,
     "reachableFiles": 125,

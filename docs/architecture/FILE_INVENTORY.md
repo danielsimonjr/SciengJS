@@ -172,7 +172,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 3 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 36 |
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 70 |
-| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 301 |
+| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 305 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
 | `test/corpus/regenerate-dot.ts` | (root) | tests | test | 24 |
 | `test/corpus/regenerate-mermaid.ts` | (root) | tests | test | 45 |
@@ -246,7 +246,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/pdf-inspect.ts` | (root) | tests | test | 100 |
 | `test/support/png-decode.ts` | (root) | tests | test | 114 |
 | `test/support/process-list.ts` | (root) | tests | test | 2 |
-| `test/support/reap.ts` | (root) | tests | test | 100 |
+| `test/support/reap.ts` | (root) | tests | test | 101 |
 | `test/support/rejections.ts` | (root) | tests | test | 51 |
 | `test/support/review-page.ts` | (root) | tests | test | 48 |
 | `test/support/settings.ts` | (root) | tests | test | 28 |
@@ -397,7 +397,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/three-pinned.test.ts` | (root) | tests | test | 60 |
 | `test/unit/version.test.ts` | (root) | tests | test | 23 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
-| `test/unit/worker-reap.test.ts` | (root) | tests | test | 131 |
+| `test/unit/worker-reap.test.ts` | (root) | tests | test | 171 |
 | `test/unit/worker-run.test.ts` | (root) | tests | test | 97 |
 | `tools/tex/add-bundle-package.mjs` | (root) | tools | tool | 39 |
 | `tools/tex/build-lib.mjs` | (root) | tools | tool | 71 |
