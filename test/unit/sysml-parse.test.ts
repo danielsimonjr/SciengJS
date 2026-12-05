@@ -104,11 +104,11 @@ describe("sysml grammar: definitions", () => {
       { name: "name", type: undefined, value: '"car"', line: 7 },
       { name: "flag", type: undefined, value: undefined, line: 8 },
     ]);
-    expect(v.parts).toEqual([{ name: "e", type: "E", multiplicity: "2", line: 9 }]);
-    expect(v.ports).toEqual([{ name: "q", type: "P", line: 10 }]);
+    expect(v.parts).toEqual([{ name: "e", type: "E", multiplicity: "2", line: 9, column: 9 }]);
+    expect(v.ports).toEqual([{ name: "q", type: "P", line: 10, column: 9 }]);
     expect(v.connections).toEqual([
-      { name: undefined, def: undefined, from: { part: "e", port: "p" }, to: { part: undefined, port: "q" }, line: 11 },
-      { name: "link", def: "I", from: { part: "e", port: "p" }, to: { part: undefined, port: "q" }, line: 12 },
+      { name: undefined, def: undefined, from: { part: "e", port: "p" }, to: { part: undefined, port: "q" }, line: 11, column: 9 },
+      { name: "link", def: "I", from: { part: "e", port: "p" }, to: { part: undefined, port: "q" }, line: 12, column: 9 },
     ]);
   });
 

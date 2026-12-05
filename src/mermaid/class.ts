@@ -73,7 +73,7 @@ export function parseClassDiagram(src: Source): ClassModel {
   const classes: ClassDef[] = [];
   const relations: ClassRelation[] = [];
   const byName = new Map<string, ClassDef>();
-  let open: { name: string; line: number } | undefined;
+  let open: { name: string; line: number; column: number } | undefined;
 
   const ensureClass = (name: string, line: number): ClassDef => {
     const existing = byName.get(name);
@@ -94,7 +94,7 @@ export function parseClassDiagram(src: Source): ClassModel {
       if (text === "}") {
         open = undefined;
       } else if (text.includes("{") || text.includes("}")) {
-        outside(src, line.number, text, "a brace inside a class body is outside the supported grammar");
+        outside(src, line, "a brace inside a class body is outside the supported grammar");
       } else {
         byName.get(open.name)!.members.push(text.trim());
       }
@@ -147,7 +147,7 @@ export function parseClassDiagram(src: Source): ClassModel {
         byName.get(name)!.members.push(inline);
       }
       if (declaration[3] !== undefined) {
-        open = { name, line: line.number };
+        open = { name, line: line.number, column: line.column };
       }
       continue;
     }
@@ -155,7 +155,7 @@ export function parseClassDiagram(src: Source): ClassModel {
     const directionLine = DIRECTION_PATTERN.exec(text);
     if (directionLine !== null) {
       if (sawDirection) {
-        outside(src, line.number, text, "a second direction line is outside the supported grammar");
+        outside(src, line, "a second direction line is outside the supported grammar");
         continue;
       }
       const value = directionLine[1];
@@ -166,7 +166,7 @@ export function parseClassDiagram(src: Source): ClassModel {
       continue;
     }
 
-    outside(src, line.number, text, "a construct is outside the supported grammar");
+    outside(src, line, "a construct is outside the supported grammar");
   }
 
   if (open !== undefined) {
@@ -175,12 +175,12 @@ export function parseClassDiagram(src: Source): ClassModel {
         `line ${open.line}: the body of class ${open.name} is not closed by a line with }; its members run to the end of the source`,
       );
     } else {
-      throw inputError(open.line, `the body of class ${open.name} is not closed by a line with }`);
+      throw inputError(open.line, `the body of class ${open.name} is not closed by a line with }`, open.column);
     }
   }
 
   if (classes.length === 0 && relations.length === 0) {
-    throw inputError(src.headerLine, "the diagram holds no class or relation");
+    throw inputError(src.headerLine, "the diagram holds no class or relation", src.headerColumn);
   }
 
   return { direction, classes, relations };
