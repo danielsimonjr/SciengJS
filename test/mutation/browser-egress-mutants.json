@@ -1,4 +1,5 @@
 {
+  "needs": ["tex-bundles"],
   "mutants": [
     {
       "id": "eg-1",
@@ -108,8 +109,8 @@
       "id": "eg-14",
       "file": "src/worker/run.ts",
       "test": "test/integration/browser-lifetime.test.ts",
-      "original": "    killProcessTrees(order.map((entry) => entry.pid));\n",
-      "replacement": "",
+      "original": "call.killTrees(order.map((entry) => entry.pid));",
+      "replacement": "void 0;",
       "equivalent": null
     },
     {

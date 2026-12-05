@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 418
+  totalFiles: 422
   totalModules: 3
-  totalExports: 977
+  totalExports: 980
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -41,6 +41,18 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    scripts/mutation-plan.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - needsOf
+        - matrixOf
+        - main
     scripts/prepare-build.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -4734,6 +4746,16 @@ modules:
             - watchViewer
           typeOnly: false
       exports: []
+    test/mutation/run-mutants-policy.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies: []
+      exports: []
     test/mutation/run-mutants.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -5030,6 +5052,35 @@ modules:
         - node:fs
         - node:path
       internalDependencies: []
+      exports: []
+    test/scripts/mutation-ci.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/workflow-policy.mjs
+          imports:
+            - stepsOf
+            - usesOf
+          typeOnly: false
+      exports: []
+    test/scripts/mutation-plan.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/mutation-plan.mjs
+          imports:
+            - matrixOf
+            - needsOf
+          typeOnly: false
       exports: []
     test/scripts/package-scripts.test.mjs:
       externalDependencies:
@@ -9103,11 +9154,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 418
-  totalSourceFiles: 418
+  totalTypeScriptFiles: 422
+  totalSourceFiles: 422
   totalModules: 3
-  totalLinesOfCode: 53899
-  totalExports: 977
+  totalLinesOfCode: 54609
+  totalExports: 980
   entryRoots: 128
   reachableFiles: 129
   dormantFiles: 7
@@ -9125,7 +9176,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 9
   totalInterfaces: 181
-  totalFunctions: 434
+  totalFunctions: 437
   totalTypeGuards: 8
   totalEnums: 0
   totalConstants: 118

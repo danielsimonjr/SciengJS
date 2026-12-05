@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 418
+**Total files**: 422
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 129 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 240 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 42 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `test` | 243 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 43 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **418** | |
+| **Total** | **422** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 136 |
-| `tests` | 240 |
-| `tools` | 42 |
+| `tests` | 243 |
+| `tools` | 43 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 289 |
+| `(root)` | 293 |
 | `@danielsimonjr/sciengjs` | 129 |
 
 ## All files
@@ -47,6 +47,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/check-audit.mjs` | (root) | tools | tool | 150 |
 | `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 99 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 41 |
+| `scripts/mutation-plan.mjs` | (root) | tools | tool | 81 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 110 |
 | `scripts/release-guard.mjs` | (root) | tools | tool | 742 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
@@ -204,8 +205,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/integration/tikz-corpus.test.ts` | (root) | tests | test | 77 |
 | `test/integration/tikz-render.test.ts` | (root) | tests | test | 35 |
 | `test/integration/viewer-watch.test.ts` | (root) | tests | test | 141 |
-| `test/mutation/run-mutants.mjs` | (root) | tests | test | 254 |
-| `test/mutation/run-mutants.test.ts` | (root) | tests | test | 309 |
+| `test/mutation/run-mutants-policy.test.ts` | (root) | tests | test | 210 |
+| `test/mutation/run-mutants.mjs` | (root) | tests | test | 409 |
+| `test/mutation/run-mutants.test.ts` | (root) | tests | test | 310 |
 | `test/node/backends/browser-oom.mjs` | (root) | tests | test | 18 |
 | `test/node/backends/heap.mjs` | (root) | tests | test | 5 |
 | `test/node/backends/loop.mjs` | (root) | tests | test | 6 |
@@ -232,13 +234,15 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 107 |
 | `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 179 |
 | `test/scripts/embedded-versions.test.mjs` | (root) | tests | test | 63 |
+| `test/scripts/mutation-ci.test.mjs` | (root) | tests | test | 93 |
+| `test/scripts/mutation-plan.test.mjs` | (root) | tests | test | 93 |
 | `test/scripts/package-scripts.test.mjs` | (root) | tests | test | 65 |
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 811 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 100 |
-| `test/scripts/workflow-policy.test.mjs` | (root) | tests | test | 169 |
+| `test/scripts/workflow-policy.test.mjs` | (root) | tests | test | 216 |
 | `test/smoke/smoke.mjs` | (root) | tests | test | 244 |
 | `test/support/assets-fixture.ts` | (root) | tests | test | 131 |
 | `test/support/bun-scan.ts` | (root) | tests | test | 62 |
@@ -274,7 +278,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/tex-fixtures.ts` | (root) | tests | test | 216 |
 | `test/support/tikz-corpus.ts` | (root) | tests | test | 51 |
 | `test/support/wasm-growth-child.mjs` | (root) | tests | test | 40 |
-| `test/support/workflow-policy.mjs` | (root) | tests | test | 140 |
+| `test/support/workflow-policy.mjs` | (root) | tests | test | 170 |
 | `test/support/xml-wellformed.ts` | (root) | tests | test | 45 |
 | `test/tex-tools/etrip-gate.test.mjs` | (root) | tests | test | 149 |
 | `test/tex-tools/library-table.test.mjs` | (root) | tests | test | 97 |

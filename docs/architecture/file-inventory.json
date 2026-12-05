@@ -1,23 +1,23 @@
 {
-  "totalFiles": 418,
+  "totalFiles": 422,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 129,
     "test-only": 0,
     "orphan": 7,
-    "test": 240,
-    "tool": 42,
+    "test": 243,
+    "tool": 43,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 42,
+    "tools": 43,
     "src": 136,
-    "tests": 240
+    "tests": 243
   },
   "byPackage": {
-    "(root)": 289,
+    "(root)": 293,
     "@danielsimonjr/sciengjs": 129
   },
   "files": [
@@ -41,6 +41,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 41
+    },
+    {
+      "file": "scripts/mutation-plan.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 81
     },
     {
       "file": "scripts/prepare-build.mjs",
@@ -1142,18 +1149,25 @@
       "loc": 141
     },
     {
+      "file": "test/mutation/run-mutants-policy.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 210
+    },
+    {
       "file": "test/mutation/run-mutants.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 254
+      "loc": 409
     },
     {
       "file": "test/mutation/run-mutants.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 309
+      "loc": 310
     },
     {
       "file": "test/node/backends/browser-oom.mjs",
@@ -1338,6 +1352,20 @@
       "loc": 63
     },
     {
+      "file": "test/scripts/mutation-ci.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "test/scripts/mutation-plan.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
       "file": "test/scripts/package-scripts.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1384,7 +1412,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 169
+      "loc": 216
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1636,7 +1664,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 140
+      "loc": 170
     },
     {
       "file": "test/support/xml-wellformed.ts",
