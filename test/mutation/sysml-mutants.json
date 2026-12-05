@@ -108,8 +108,8 @@
    "id": "sys-14",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "      if (!this.lenient) throw inputError(line, `the keyword \"${token.value}\" is outside the subset`);",
-   "replacement": "      if (false) throw inputError(line, `the keyword \"${token.value}\" is outside the subset`);",
+   "original": "      if (!this.lenient) throw reject(token, `the keyword \"${token.value}\" is outside the subset`);",
+   "replacement": "      if (false) throw reject(token, `the keyword \"${token.value}\" is outside the subset`);",
    "equivalent": null
   },
   {
@@ -140,16 +140,16 @@
    "id": "sys-18",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "    if (this.names.has(name)) throw inputError(line, `${name} is defined twice`);",
-   "replacement": "    if (false) throw inputError(line, `${name} is defined twice`);",
+   "original": "    if (this.names.has(name)) throw reject(at, `${name} is defined twice`);",
+   "replacement": "    if (false) throw reject(at, `${name} is defined twice`);",
    "equivalent": null
   },
   {
    "id": "sys-19",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "  if (set.has(name)) throw inputError(line, `${name} is defined twice`);",
-   "replacement": "  if (false) throw inputError(line, `${name} is defined twice`);",
+   "original": "  if (set.has(name)) throw reject(at, `${name} is defined twice`);",
+   "replacement": "  if (false) throw reject(at, `${name} is defined twice`);",
    "equivalent": null
   },
   {
@@ -164,15 +164,15 @@
    "id": "sys-21",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "      if (def.base !== undefined) this.expect(def.base, \"requirement def\", def.line);",
-   "replacement": "      if (false) this.expect(def.base!, \"requirement def\", def.line);",
+   "original": "      if (def.base !== undefined) this.expect(def.base, \"requirement def\", def);",
+   "replacement": "      if (false) this.expect(def.base!, \"requirement def\", def);",
    "equivalent": null
   },
   {
    "id": "sys-22",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "      for (const port of def.ports) this.expect(port.type, \"port def\", port.line);",
+   "original": "      for (const port of def.ports) this.expect(port.type, \"port def\", port);",
    "replacement": "",
    "equivalent": null
   },
@@ -180,7 +180,7 @@
    "id": "sys-23",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "        if (c.def !== undefined) this.expect(c.def, \"interface def\", c.line);",
+   "original": "        if (c.def !== undefined) this.expect(c.def, \"interface def\", c);",
    "replacement": "",
    "equivalent": null
   },
@@ -188,7 +188,7 @@
    "id": "sys-24",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "        this.end(def, c.to, c.line);",
+   "original": "        this.end(def, c.to, c);",
    "replacement": "",
    "equivalent": null
   },

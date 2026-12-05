@@ -14,7 +14,7 @@ describe("Mermaid header detection", () => {
     const p = prepare("\n%% a comment\n   \nsequenceDiagram\nA->>B: hi", {});
     expect(p.kind).toBe("sequence");
     expect(p.headerLine).toBe(4);
-    expect(p.lines).toEqual([{ number: 5, text: "A->>B: hi" }]);
+    expect(p.lines).toEqual([{ number: 5, column: 1, text: "A->>B: hi" }]);
   });
 
   test("a known Mermaid type that the native layouts do not draw rejects with E_UNSUPPORTED", () => {
@@ -51,8 +51,8 @@ describe("Mermaid source lines", () => {
   test("CRLF line ends give the same numbers and texts as LF line ends", () => {
     const p = prepare("classDiagram\r\nclass A\r\n  class B  \r\n", {});
     expect(p.lines).toEqual([
-      { number: 2, text: "class A" },
-      { number: 3, text: "class B" },
+      { number: 2, column: 1, text: "class A" },
+      { number: 3, column: 3, text: "class B" },
     ]);
   });
 

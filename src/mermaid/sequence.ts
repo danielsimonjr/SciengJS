@@ -91,6 +91,8 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
   const active = new Map<string, number>();
   const rootEvents: SeqEvent[] = [];
   const blocks: BlockEvent[] = [];
+  // The column of the line that opened each block, for the error of a block that no end line closes.
+  const openedAt = new Map<BlockEvent, number>();
   let skipDepth = 0;
 
   const activeOf = (id: string): number => active.get(id) ?? 0;
@@ -142,7 +144,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
         active.set(id, activeOf(id) + 1);
         container().push({ kind: "activate", id, line });
       } else if (activeOf(id) === 0) {
-        outside(src, line, text, id + " is not active");
+        outside(src, row, id + " is not active");
       } else {
         active.set(id, activeOf(id) - 1);
         container().push({ kind: "deactivate", id, line });
@@ -154,7 +156,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
     if (note) {
       const { where, second } = note;
       if (where !== "over" && second !== undefined) {
-        outside(src, line, text, "a note on the left or right names one participant");
+        outside(src, row, "a note on the left or right names one participant");
         continue;
       }
       const ids: string[] = [note.first];
@@ -179,9 +181,10 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
         line,
         branches: [{ label, line, events: [] }],
       };
-      if (blocks.length >= MAX_NESTING) throw nestingError("sequence diagram", line);
+      if (blocks.length >= MAX_NESTING) throw nestingError("sequence diagram", line, row.column);
       container().push(block);
       blocks.push(block);
+      openedAt.set(block, row.column);
       continue;
     }
 
@@ -191,7 +194,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       const needed = word === "else" ? "alt" : "par";
       const top = blocks[blocks.length - 1];
       if (!top || top.type !== needed) {
-        outside(src, line, text, word + " has no open " + needed + " block");
+        outside(src, row, word + " has no open " + needed + " block");
         continue;
       }
       top.branches.push({ label: branch.rest.trim(), line, events: [] });
@@ -201,7 +204,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
     if (END_RE.test(text)) {
       const top = blocks[blocks.length - 1];
       if (!top) {
-        outside(src, line, text, "end has no open block");
+        outside(src, row, "end has no open block");
         continue;
       }
       blocks.pop();
@@ -209,7 +212,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
     }
 
     if (readKeywordLine(text, UNSUPPORTED_BLOCKS) !== undefined) {
-      outside(src, line, text, "a block is outside the supported grammar");
+      outside(src, row, "a block is outside the supported grammar");
       skipDepth = 1;
       continue;
     }
@@ -219,11 +222,11 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       const { from, token, marker, to } = message;
       const body = message.body.trim();
       if (body === "") {
-        outside(src, line, text, "a message has no text");
+        outside(src, row, "a message has no text");
         continue;
       }
       if (marker === "-" && activeOf(from) === 0) {
-        outside(src, line, text, from + " is not active");
+        outside(src, row, from + " is not active");
         continue;
       }
       ensure(from, line);
@@ -252,7 +255,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
       continue;
     }
 
-    outside(src, line, text, "a construct is outside the supported grammar");
+    outside(src, row, "a construct is outside the supported grammar");
   }
 
   let open = blocks.pop();
@@ -262,13 +265,13 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
         "line " + open.line + ": the " + open.type + " block is not closed by an end line; it runs to the end of the source",
       );
     } else {
-      throw inputError(open.line, "the " + open.type + " block is not closed by an end line");
+      throw inputError(open.line, "the " + open.type + " block is not closed by an end line", openedAt.get(open));
     }
     open = blocks.pop();
   }
 
   if (participants.length === 0) {
-    throw inputError(src.headerLine, "the diagram holds no participant or message");
+    throw inputError(src.headerLine, "the diagram holds no participant or message", src.headerColumn);
   }
 
   return { participants, events: rootEvents };

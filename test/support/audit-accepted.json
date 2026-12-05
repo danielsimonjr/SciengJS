@@ -1,0 +1,12 @@
+{
+  "note": "The audit gate (scripts/check-audit.mjs) fails on each advisory that this list does not name. An entry holds the advisory id, the package, the reason and the last day on which the entry is valid. The gate also fails on an expired entry and on an entry that no current advisory matches. Remove an entry when its package is fixed.",
+  "command": ["bun", "audit", "--json"],
+  "accepted": [
+    {
+      "id": "GHSA-238p-pmpm-9mq7",
+      "package": "katex",
+      "reason": "Mermaid 11.17.2 depends on katex ^0.16.47, so the fixed version 0.18.2 is out of range. The verdict (not reachable), the reachability and the pinning test are in test/support/embedded-floors.json. Remove this entry when a Mermaid release allows katex 0.18.2 or later.",
+      "expires": "2027-03-01"
+    }
+  ]
+}

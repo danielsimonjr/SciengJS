@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 136,
-    "totalTestFiles": 170,
+    "totalSourceFiles": 137,
+    "totalTestFiles": 175,
     "testedCount": 100,
-    "untestedCount": 36,
-    "coveragePercent": "73.5",
+    "untestedCount": 37,
+    "coveragePercent": "73.0",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 136,
+      "activeFiles": 137,
       "testedActive": 100,
-      "activeUntested": 36,
+      "activeUntested": 37,
       "excludedTotal": 0,
-      "percent": "73.5",
+      "percent": "73.0",
       "breakdown": {
-        "active_untested": 36
+        "active_untested": 37
       }
     }
   },
@@ -25,6 +25,7 @@
     "src/html/backend-md.ts",
     "src/html/index.ts",
     "src/math/font-ranges.ts",
+    "src/math/source.ts",
     "src/mermaid/backend-pdf.ts",
     "src/mermaid/backend-png.ts",
     "src/mermaid/backend-svg.ts",
@@ -271,6 +272,7 @@
       "test/unit/heap-floor-bun.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
@@ -322,12 +324,14 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cleanup-failure.test.ts",
       "test/unit/config-assets.test.ts",
+      "test/unit/error-column.test.ts",
       "test/unit/errors.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/graph-dot.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
@@ -420,6 +424,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
@@ -429,18 +434,22 @@
       "test/unit/tex-detect-scale.test.ts"
     ],
     "src/math/backend-pdf.ts": [
-      "test/unit/math-backends.test.ts"
+      "test/unit/math-backends.test.ts",
+      "test/unit/math-char-limit.test.ts"
     ],
     "src/math/backend-png.ts": [
-      "test/unit/math-backends.test.ts"
+      "test/unit/math-backends.test.ts",
+      "test/unit/math-char-limit.test.ts"
     ],
     "src/math/backend-svg.ts": [
-      "test/unit/math-backends.test.ts"
+      "test/unit/math-backends.test.ts",
+      "test/unit/math-char-limit.test.ts"
     ],
     "src/math/font-ranges.ts": [],
     "src/math/index.ts": [
       "test/unit/math-backends.test.ts"
     ],
+    "src/math/source.ts": [],
     "src/math/tex.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -461,6 +470,7 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
+      "test/unit/error-column.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -703,6 +713,7 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/scan-work.ts": [
+      "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting-scan.test.ts",
@@ -811,9 +822,11 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
@@ -1005,12 +1018,14 @@
     ],
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
+    "test/scripts/audit-gate.test.mjs": [],
     "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
       "src/types.ts",
       "src/pairs.ts"
     ],
     "test/scripts/embedded-versions.test.mjs": [],
+    "test/scripts/package-scripts.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
     "test/scripts/release-requirements.test.mjs": [
@@ -1018,6 +1033,7 @@
     ],
     "test/scripts/repo-tools-pin.test.mjs": [],
     "test/scripts/temp-leaks.test.mjs": [],
+    "test/scripts/workflow-policy.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
@@ -1139,6 +1155,11 @@
     "test/unit/config.test.ts": [
       "src/config.ts"
     ],
+    "test/unit/error-column.test.ts": [
+      "src/errors.ts",
+      "src/mermaid/common.ts",
+      "src/types.ts"
+    ],
     "test/unit/errors.test.ts": [
       "src/errors.ts"
     ],
@@ -1225,6 +1246,16 @@
       "src/math/index.ts",
       "src/math/tex.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/math-char-limit.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/math/backend-svg.ts",
+      "src/math/backend-png.ts",
+      "src/math/backend-pdf.ts",
+      "src/scan-work.ts"
     ],
     "test/unit/math-chem-limit.test.ts": [
       "src/index.ts",
@@ -1688,6 +1719,10 @@
     },
     {
       "file": "src/math/font-ranges.ts",
+      "category": null
+    },
+    {
+      "file": "src/math/source.ts",
       "category": null
     },
     {

@@ -1,0 +1,24 @@
+# Dependabot version updates. Each update is a pull request that the full CI checks.
+# The workflow files pin each action by a full commit SHA with the version in a comment.
+# Dependabot reads that comment and moves the SHA and the comment together.
+# The package pins (exact versions in package.json) move the same way: a bump that changes
+# an approved output fails the corpus gates, and a reviewer decides.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(ci)"
+
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"

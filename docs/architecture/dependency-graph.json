@@ -3,12 +3,28 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 413,
+    "totalFiles": 421,
     "totalModules": 3,
-    "totalExports": 983
+    "totalExports": 996
   },
   "modules": {
     "tools": {
+      "scripts/check-audit.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "DEFAULT_CONFIG",
+          "loadConfig",
+          "advisoriesOf",
+          "evaluate",
+          "main"
+        ]
+      },
       "scripts/check-temp-leaks.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -2081,9 +2097,9 @@
             "typeOnly": true
           },
           {
-            "file": "src/math/tex.ts",
+            "file": "src/math/source.ts",
             "imports": [
-              "mathToSvg"
+              "requestToSvg"
             ],
             "typeOnly": false
           }
@@ -2120,9 +2136,9 @@
             "typeOnly": true
           },
           {
-            "file": "src/math/tex.ts",
+            "file": "src/math/source.ts",
             "imports": [
-              "mathToSvg"
+              "requestToSvg"
             ],
             "typeOnly": false
           }
@@ -2151,9 +2167,9 @@
             "typeOnly": true
           },
           {
-            "file": "src/math/tex.ts",
+            "file": "src/math/source.ts",
             "imports": [
-              "mathToSvg"
+              "requestToSvg"
             ],
             "typeOnly": false
           }
@@ -2235,6 +2251,37 @@
         "exports": [
           "mathToSvg",
           "MathOptions"
+        ]
+      },
+      "src/math/source.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/math/tex.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "checkMathChars",
+          "requestToSvg"
         ]
       },
       "src/math/tex.ts": {
@@ -4862,7 +4909,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "inputError"
+              "inputError",
+              "RenderError"
             ],
             "typeOnly": false
           },
@@ -6218,7 +6266,8 @@
         "nodeDependencies": [
           "node:dgram",
           "node:fs",
-          "node:net"
+          "node:net",
+          "node:os"
         ],
         "internalDependencies": [
           {
@@ -7331,6 +7380,30 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/scripts/audit-gate.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/check-audit.mjs",
+            "imports": [
+              "DEFAULT_CONFIG",
+              "advisoriesOf",
+              "evaluate",
+              "loadConfig"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/scripts/ci-coverage.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -7382,6 +7455,17 @@
         "exports": []
       },
       "test/scripts/embedded-versions.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/scripts/package-scripts.test.mjs": {
         "externalDependencies": [
           "bun:test"
         ],
@@ -7496,6 +7580,30 @@
               "listEntries",
               "loadPrefixes",
               "newEntries"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/workflow-policy.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/workflow-policy.mjs",
+            "imports": [
+              "checkoutsKeepingToken",
+              "dependabotUpdates",
+              "installsOutsideLockfile",
+              "stepsOf",
+              "unpinnedActions",
+              "usesOf"
             ],
             "typeOnly": false
           }
@@ -8231,6 +8339,19 @@
         ],
         "internalDependencies": [],
         "exports": []
+      },
+      "test/support/workflow-policy.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "stepsOf",
+          "usesOf",
+          "checkoutsKeepingToken",
+          "unpinnedActions",
+          "installsOutsideLockfile",
+          "dependabotUpdates"
+        ]
       },
       "test/support/xml-wellformed.ts": {
         "externalDependencies": [],
@@ -9258,6 +9379,50 @@
         ],
         "exports": []
       },
+      "test/unit/error-column.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "prepare"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
       "test/unit/errors.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9931,6 +10096,64 @@
               "WorkerJob"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/math-char-limit.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/config.ts",
+            "imports": [
+              "loadConfig"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
           },
           {
             "file": "test/support/settings.ts",
@@ -13617,21 +13840,21 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 413,
-    "totalSourceFiles": 413,
+    "totalTypeScriptFiles": 421,
+    "totalSourceFiles": 421,
     "totalModules": 3,
-    "totalLinesOfCode": 53309,
-    "totalExports": 983,
-    "entryRoots": 129,
-    "reachableFiles": 130,
+    "totalLinesOfCode": 54426,
+    "totalExports": 996,
+    "entryRoots": 130,
+    "reachableFiles": 131,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 126,
+    "totalTypeOnlyImports": 128,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 76,
+    "unusedExportsCount": 72,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
@@ -13639,10 +13862,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 9,
     "totalInterfaces": 183,
-    "totalFunctions": 431,
+    "totalFunctions": 443,
     "totalTypeGuards": 9,
     "totalEnums": 0,
-    "totalConstants": 120,
+    "totalConstants": 121,
     "totalReExports": 199
   },
   "reachability": {
@@ -13692,6 +13915,7 @@
       "src/math/backend-png.ts",
       "src/math/backend-svg.ts",
       "src/math/font-ranges.ts",
+      "src/math/source.ts",
       "src/math/tex.ts",
       "src/mermaid/backend-pdf.ts",
       "src/mermaid/backend-png.ts",
@@ -13777,7 +14001,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 130,
+    "reachableCount": 131,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

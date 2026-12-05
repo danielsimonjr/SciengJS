@@ -140,6 +140,7 @@
       "MATH_PACKAGES",
       "MHCHEM_ALIASES",
       "MathOptions",
+      "checkMathChars",
       "checkTexNesting",
       "chemArgumentChars",
       "defineMhchemVariant",
@@ -148,6 +149,7 @@
       "mathToSvg",
       "rejectFontFallback",
       "render",
+      "requestToSvg",
       "standaloneSvg",
       "stripRequires"
     ],

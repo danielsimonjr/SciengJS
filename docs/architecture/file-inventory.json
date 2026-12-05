@@ -1,26 +1,33 @@
 {
-  "totalFiles": 413,
+  "totalFiles": 421,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 130,
+    "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 235,
-    "tool": 41,
+    "test": 241,
+    "tool": 42,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 41,
-    "src": 137,
-    "tests": 235
+    "tools": 42,
+    "src": 138,
+    "tests": 241
   },
   "byPackage": {
-    "(root)": 283,
-    "@danielsimonjr/sciengjs": 130
+    "(root)": 290,
+    "@danielsimonjr/sciengjs": 131
   },
   "files": [
+    {
+      "file": "scripts/check-audit.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 150
+    },
     {
       "file": "scripts/check-temp-leaks.mjs",
       "package": "(root)",
@@ -166,21 +173,21 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 306
+      "loc": 313
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 202
+      "loc": 203
     },
     {
       "file": "src/errors.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 71
+      "loc": 80
     },
     {
       "file": "src/graph/backend-pdf.ts",
@@ -323,6 +330,13 @@
       "loc": 3
     },
     {
+      "file": "src/math/source.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 24
+    },
+    {
       "file": "src/math/tex.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -369,7 +383,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 158
+      "loc": 167
     },
     {
       "file": "src/mermaid/index.ts",
@@ -404,7 +418,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 328
+      "loc": 331
     },
     {
       "file": "src/mermaid/state.ts",
@@ -621,7 +635,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 27
+      "loc": 28
     },
     {
       "file": "src/pairs.ts",
@@ -761,7 +775,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 620
+      "loc": 649
     },
     {
       "file": "src/sysml/render.ts",
@@ -817,7 +831,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 492
+      "loc": 504
     },
     {
       "file": "src/tex/dvi.ts",
@@ -936,7 +950,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 74
+      "loc": 76
     },
     {
       "file": "src/worker/run.ts",
@@ -999,7 +1013,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 123
+      "loc": 165
     },
     {
       "file": "test/integration/browser-element.test.ts",
@@ -1317,6 +1331,13 @@
       "loc": 45
     },
     {
+      "file": "test/scripts/audit-gate.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
+    },
+    {
       "file": "test/scripts/ci-coverage.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1336,6 +1357,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 63
+    },
+    {
+      "file": "test/scripts/package-scripts.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 65
     },
     {
       "file": "test/scripts/release-guard.test.mjs",
@@ -1371,6 +1399,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 100
+    },
+    {
+      "file": "test/scripts/workflow-policy.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 169
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1524,7 +1559,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 29
+      "loc": 30
     },
     {
       "file": "test/support/stubs/stub-browser-crash.ts",
@@ -1616,6 +1651,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 40
+    },
+    {
+      "file": "test/support/workflow-policy.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 140
     },
     {
       "file": "test/support/xml-wellformed.ts",
@@ -1825,7 +1867,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 291
+      "loc": 294
+    },
+    {
+      "file": "test/unit/error-column.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 219
     },
     {
       "file": "test/unit/errors.test.ts",
@@ -1959,6 +2008,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 131
+    },
+    {
+      "file": "test/unit/math-char-limit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 72
     },
     {
       "file": "test/unit/math-chem-limit.test.ts",
@@ -2203,7 +2259,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 157
+      "loc": 158
     },
     {
       "file": "test/unit/no-bun-api.test.ts",
@@ -2224,7 +2280,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 185
+      "loc": 186
     },
     {
       "file": "test/unit/page-checker-io.test.ts",
