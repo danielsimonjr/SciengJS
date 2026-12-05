@@ -1,11 +1,11 @@
 {
-  "totalFiles": 390,
+  "totalFiles": 393,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 125,
+    "build-entry": 126,
     "test-only": 0,
     "orphan": 7,
-    "test": 217,
+    "test": 219,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 41,
-    "src": 132,
-    "tests": 217
+    "src": 133,
+    "tests": 219
   },
   "byPackage": {
-    "(root)": 265,
-    "@danielsimonjr/sciengjs": 125
+    "(root)": 267,
+    "@danielsimonjr/sciengjs": 126
   },
   "files": [
     {
@@ -152,14 +152,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 286
+      "loc": 293
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 200
+      "loc": 201
     },
     {
       "file": "src/errors.ts",
@@ -313,7 +313,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 185
+      "loc": 224
     },
     {
       "file": "src/mermaid/backend-pdf.ts",
@@ -348,7 +348,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 252
+      "loc": 282
     },
     {
       "file": "src/mermaid/common.ts",
@@ -363,6 +363,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 29
+    },
+    {
+      "file": "src/mermaid/line-reader.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 113
     },
     {
       "file": "src/mermaid/render.ts",
@@ -383,14 +390,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 278
+      "loc": 328
     },
     {
       "file": "src/mermaid/state.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 174
+      "loc": 179
     },
     {
       "file": "src/mesh/backend-3mf.ts",
@@ -915,7 +922,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 68
+      "loc": 70
     },
     {
       "file": "src/worker/run.ts",
@@ -1454,7 +1461,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 24
+      "loc": 25
     },
     {
       "file": "test/support/stubs/stub-browser-crash.ts",
@@ -1727,7 +1734,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 273
+      "loc": 276
     },
     {
       "file": "test/unit/errors.test.ts",
@@ -1863,6 +1870,13 @@
       "loc": 131
     },
     {
+      "file": "test/unit/math-chem-limit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 85
+    },
+    {
       "file": "test/unit/math-registry.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1903,6 +1917,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 48
+    },
+    {
+      "file": "test/unit/mermaid-linear-scan.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 138
     },
     {
       "file": "test/unit/mermaid-network.test.ts",
@@ -2112,7 +2133,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 184
+      "loc": 185
     },
     {
       "file": "test/unit/page-checker-io.test.ts",

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 390,
+    "totalFiles": 393,
     "totalModules": 3,
-    "totalExports": 926
+    "totalExports": 930
   },
   "modules": {
     "tools": {
@@ -2157,6 +2157,7 @@
           "rejectFontFallback",
           "exToPx",
           "standaloneSvg",
+          "chemArgumentChars",
           "checkTexNesting",
           "mathToSvg"
         ]
@@ -2424,6 +2425,14 @@
               "Source"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/line-reader.ts",
+            "imports": [
+              "LineReader",
+              "readLabel"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -2566,6 +2575,24 @@
           "MermaidSvg"
         ]
       },
+      "src/mermaid/line-reader.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "count"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "LineReader",
+          "readKeywordLine",
+          "readLabel"
+        ]
+      },
       "src/mermaid/render.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -2680,6 +2707,15 @@
               "Source"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/line-reader.ts",
+            "imports": [
+              "LineReader",
+              "readKeywordLine",
+              "readLabel"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -2719,6 +2755,14 @@
               "outside",
               "ContentLine",
               "Source"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/line-reader.ts",
+            "imports": [
+              "LineReader",
+              "readLabel"
             ],
             "typeOnly": false
           }
@@ -9493,6 +9537,44 @@
         ],
         "exports": []
       },
+      "test/unit/math-chem-limit.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/config.ts",
+            "imports": [
+              "loadConfig"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/tex.ts",
+            "imports": [
+              "checkTexNesting",
+              "chemArgumentChars"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/math-registry.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9657,6 +9739,57 @@
             "file": "test/support/svg-compare.ts",
             "imports": [
               "compareSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mermaid-linear-scan.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "prepare"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/sequence.ts",
+            "imports": [
+              "parseSequenceDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/class.ts",
+            "imports": [
+              "parseClassDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/state.ts",
+            "imports": [
+              "parseStateDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
             ],
             "typeOnly": false
           }
@@ -12799,13 +12932,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 390,
-    "totalSourceFiles": 390,
+    "totalTypeScriptFiles": 393,
+    "totalSourceFiles": 393,
     "totalModules": 3,
-    "totalLinesOfCode": 50509,
-    "totalExports": 926,
-    "entryRoots": 124,
-    "reachableFiles": 125,
+    "totalLinesOfCode": 50984,
+    "totalExports": 930,
+    "entryRoots": 125,
+    "reachableFiles": 126,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
@@ -12819,9 +12952,9 @@
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
-    "totalClasses": 8,
+    "totalClasses": 9,
     "totalInterfaces": 174,
-    "totalFunctions": 396,
+    "totalFunctions": 399,
     "totalTypeGuards": 7,
     "totalEnums": 0,
     "totalConstants": 113,
@@ -12879,6 +13012,7 @@
       "src/mermaid/browser.ts",
       "src/mermaid/class.ts",
       "src/mermaid/common.ts",
+      "src/mermaid/line-reader.ts",
       "src/mermaid/render.ts",
       "src/mermaid/sequence-layout.ts",
       "src/mermaid/sequence.ts",
@@ -12954,7 +13088,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 125,
+    "reachableCount": 126,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

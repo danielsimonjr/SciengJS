@@ -1,6 +1,7 @@
 import { inputError } from "../errors.ts";
 import { escapeDot, escapeRecord } from "../graph/text.ts";
 import { outside, type ContentLine, type Source } from "./common.ts";
+import { LineReader, readLabel } from "./line-reader.ts";
 
 /** The shape at one end of a class relation: none, an open arrow, a triangle, or a diamond that is filled or open. */
 export type Marker = "none" | "arrow" | "triangle" | "diamond" | "filled-diamond";
@@ -57,17 +58,8 @@ const ARROW_SPECS: readonly (readonly [token: string, arrow: ClassArrow])[] = [
 ];
 
 const ARROW_TABLE = new Map<string, ClassArrow>(ARROW_SPECS);
-
-const ARROW_PATTERN = [...ARROW_SPECS]
-  .sort((left, right) => right[0].length - left[0].length)
-  .map(([token]) => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-  .join("|");
-
-const IDENT_SOURCE = "[A-Za-z_][A-Za-z0-9_]*";
-
-const RELATION_PATTERN = new RegExp(
-  `^(${IDENT_SOURCE}) +(?:"([^"]*)" )?(${ARROW_PATTERN}) +(?:"([^"]*)" )?(${IDENT_SOURCE})(?: *: *(.+))?$`,
-);
+/** The arrow tokens, a longer token first, so that a reader takes the longest token. */
+const ARROW_TOKENS = [...ARROW_SPECS].sort((left, right) => right[0].length - left[0].length).map(([token]) => token);
 
 const MEMBER_PATTERN = /^([A-Za-z_][A-Za-z0-9_]*) *:(.*)$/;
 /** A declaration may open a body (group 3) or hold a whole one-line body (group 4 is the text between the braces). */
@@ -109,20 +101,18 @@ export function parseClassDiagram(src: Source): ClassModel {
       continue;
     }
 
-    const relation = RELATION_PATTERN.exec(text);
-    if (relation !== null) {
-      const from = relation[1]!;
-      const to = relation[5]!;
-      const token = relation[3]!;
+    const relation = readRelation(text);
+    if (relation !== undefined) {
+      const { from, to, token } = relation;
       const arrow = ARROW_TABLE.get(token)!;
-      const rawLabel = relation[6];
+      const rawLabel = relation.label;
       relations.push({
         from,
         to,
         token,
         arrow: { dashed: arrow.dashed, tail: arrow.tail, head: arrow.head },
-        fromCardinality: relation[2],
-        toCardinality: relation[4],
+        fromCardinality: relation.fromCardinality,
+        toCardinality: relation.toCardinality,
         label: rawLabel === undefined ? undefined : rawLabel.trim(),
         line: line.number,
       });
@@ -249,4 +239,44 @@ export function classToDot(model: ClassModel): string {
   }
   out.push("}");
   return out.join("\n") + "\n";
+}
+
+/** The parts of one relation line. */
+interface RelationParts {
+  from: string;
+  fromCardinality: string | undefined;
+  token: string;
+  toCardinality: string | undefined;
+  to: string;
+  label: string | undefined;
+}
+
+/** Reads an optional cardinality `"text" ` before or after the arrow. Returns null when the quoted text is malformed. */
+function readCardinality(r: LineReader): string | undefined | null {
+  if (!r.literal('"')) return undefined;
+  const start = r.at;
+  while (!r.atEnd() && r.text[r.at] !== '"') r.literal(r.text[r.at]!);
+  const text = r.text.slice(start, r.at);
+  return r.literal('" ') ? text : null;
+}
+
+/**
+ * Reads `A [ "n" ] arrow [ "m" ] B [ : label ]`, with one or more spaces around the arrow. Each run of spaces has one
+ * reader, so the line costs linear work.
+ */
+function readRelation(text: string): RelationParts | undefined {
+  const r = new LineReader(text);
+  const from = r.id(false);
+  if (from === undefined || r.blanks(true) === 0) return undefined;
+  const fromCardinality = readCardinality(r);
+  if (fromCardinality === null) return undefined;
+  const token = r.oneOf(ARROW_TOKENS);
+  if (token === undefined || r.blanks(true) === 0) return undefined;
+  const toCardinality = readCardinality(r);
+  if (toCardinality === null) return undefined;
+  const to = r.id(false);
+  if (to === undefined) return undefined;
+  if (r.atEnd()) return { from, fromCardinality, token, toCardinality, to, label: undefined };
+  const label = readLabel(r, 0, true);
+  return label === undefined ? undefined : { from, fromCardinality, token, toCardinality, to, label };
 }
