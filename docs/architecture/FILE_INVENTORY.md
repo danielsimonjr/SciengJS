@@ -266,7 +266,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/gallery.ts` | (root) | tests | test | 198 |
 | `test/support/glb-reader.ts` | (root) | tests | test | 172 |
 | `test/support/heap-floor-child.mjs` | (root) | tests | test | 19 |
-| `test/support/limits.ts` | (root) | tests | test | 27 |
+| `test/support/limits.ts` | (root) | tests | test | 31 |
 | `test/support/mermaid-page-probe.ts` | (root) | tests | test | 90 |
 | `test/support/mesh-summary.ts` | (root) | tests | test | 57 |
 | `test/support/network-guard.ts` | (root) | tests | test | 44 |
@@ -321,7 +321,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-stage.test.ts` | (root) | tests | test | 64 |
 | `test/unit/browser-wait-exit.test.ts` | (root) | tests | test | 45 |
 | `test/unit/cad-build.test.ts` | (root) | tests | test | 252 |
-| `test/unit/cad-deep-nesting.test.ts` | (root) | tests | test | 179 |
+| `test/unit/cad-deep-nesting.test.ts` | (root) | tests | test | 182 |
 | `test/unit/cad-document.test.ts` | (root) | tests | test | 163 |
 | `test/unit/cad-names.test.ts` | (root) | tests | test | 250 |
 | `test/unit/cad-numeric-contract.test.ts` | (root) | tests | test | 484 |
