@@ -69,9 +69,9 @@ function defHead(kind: string, name: string): string {
 /** The colour of an inherited attribute row: lighter than the black of an own row. */
 const INHERITED_COLOR = "gray50";
 
-/** The text of a label that Graphviz reads as HTML: the five characters that it treats as markup. */
+/** The text of a label that Graphviz reads as HTML: the three characters that start markup or an entity. */
 function htmlText(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /**

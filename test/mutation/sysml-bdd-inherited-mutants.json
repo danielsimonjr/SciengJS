@@ -1,19 +1,116 @@
 {
   "mutants": [
-    { "id": "bi-1", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "for (const base of chain(model, def).slice(1)) {", "replacement": "for (const base of chain(model, def)) {", "equivalent": null },
-    { "id": "bi-2", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "for (const base of chain(model, def).slice(1)) {", "replacement": "for (const base of chain(model, def).slice(1).reverse()) {", "equivalent": null },
-    { "id": "bi-3", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "      if (shown.has(attribute.name)) continue;\n", "replacement": "", "equivalent": null },
-    { "id": "bi-4", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "      shown.add(attribute.name);\n", "replacement": "", "equivalent": null },
-    { "id": "bi-5", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "const shown = new Set(def.attributes.map((a) => a.name));", "replacement": "const shown = new Set<string>();", "equivalent": null },
-    { "id": "bi-6", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "(from ${i.from})", "replacement": "(from ${def.name})", "equivalent": null },
-    { "id": "bi-7", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "const INHERITED_COLOR = \"gray50\";", "replacement": "const INHERITED_COLOR = \"black\";", "equivalent": null },
-    { "id": "bi-8", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "const attributes = rows(own) + rows(inherited, INHERITED_COLOR);", "replacement": "const attributes = rows(inherited, INHERITED_COLOR) + rows(own);", "equivalent": null },
-    { "id": "bi-9", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "const attributes = rows(own) + rows(inherited, INHERITED_COLOR);", "replacement": "const attributes = rows(own) + rows(inherited);", "equivalent": null },
-    { "id": "bi-10", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": ".replace(/&/g, \"&amp;\")", "replacement": "", "equivalent": null },
-    { "id": "bi-11", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": ".replace(/</g, \"&lt;\")", "replacement": "", "equivalent": null },
-    { "id": "bi-12", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": ".replace(/\"/g, \"&quot;\")", "replacement": "", "equivalent": null },
-    { "id": "bi-13", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "    if (inherited.length === 0) {", "replacement": "    if (inherited.length >= 0) {", "equivalent": null },
-    { "id": "bi-14", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "  if (ports.length > 0) cells.push(", "replacement": "  if (ports.length >= 0) cells.push(", "equivalent": "an empty ports cell draws as a thin empty row; the test of the ports reads the text rows, which an empty cell does not change" },
-    { "id": "bi-15", "file": "src/sysml/views.ts", "test": "test/unit/sysml-bdd-inherited.test.ts", "original": "const head = `part def<BR/>${htmlText(def.name)}`;", "replacement": "const head = `part def<BR/>${def.name}`;", "equivalent": "a name in the SysML subset is an identifier, which holds none of the five markup characters" }
-  ]
+  {
+   "id": "bi-1",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "for (const base of chain(model, def).slice(1)) {",
+   "replacement": "for (const base of chain(model, def)) {",
+   "equivalent": "the first def of the chain is the part def itself, and its attribute names are already in the shown set, so the loop skips each of its attributes"
+  },
+  {
+   "id": "bi-2",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "for (const base of chain(model, def).slice(1)) {",
+   "replacement": "for (const base of chain(model, def).slice(1).reverse()) {",
+   "equivalent": null
+  },
+  {
+   "id": "bi-3",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "      if (shown.has(attribute.name)) continue;\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "bi-4",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "      shown.add(attribute.name);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "bi-5",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "const shown = new Set(def.attributes.map((a) => a.name));",
+   "replacement": "const shown = new Set<string>();",
+   "equivalent": null
+  },
+  {
+   "id": "bi-6",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "(from ${i.from})",
+   "replacement": "(from ${def.name})",
+   "equivalent": null
+  },
+  {
+   "id": "bi-7",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "const INHERITED_COLOR = \"gray50\";",
+   "replacement": "const INHERITED_COLOR = \"black\";",
+   "equivalent": null
+  },
+  {
+   "id": "bi-8",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "const attributes = rows(own) + rows(inherited, INHERITED_COLOR);",
+   "replacement": "const attributes = rows(inherited, INHERITED_COLOR) + rows(own);",
+   "equivalent": null
+  },
+  {
+   "id": "bi-9",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "const attributes = rows(own) + rows(inherited, INHERITED_COLOR);",
+   "replacement": "const attributes = rows(own) + rows(inherited);",
+   "equivalent": null
+  },
+  {
+   "id": "bi-10",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": ".replace(/&/g, \"&amp;\")",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "bi-11",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": ".replace(/</g, \"&lt;\")",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "bi-13",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "    if (inherited.length === 0) {",
+   "replacement": "    if (inherited.length >= 0) {",
+   "equivalent": null
+  },
+  {
+   "id": "bi-14",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "  if (ports.length > 0) cells.push(",
+   "replacement": "  if (ports.length >= 0) cells.push(",
+   "equivalent": "an empty ports cell draws as a thin empty row; the test of the ports reads the text rows, which an empty cell does not change"
+  },
+  {
+   "id": "bi-15",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "const head = `part def<BR/>${htmlText(def.name)}`;",
+   "replacement": "const head = `part def<BR/>${def.name}`;",
+   "equivalent": "a name in the SysML subset is an identifier, which holds none of the five markup characters"
+  }
+ ]
 }
