@@ -5,7 +5,7 @@ import { basename, dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { render } from "../../src/index.ts";
 import { RenderError } from "../../src/errors.ts";
-import { renderHtmlPage } from "../../src/browser/render.ts";
+import { MAX_BLOCKED_URLS, renderHtmlPage } from "../../src/browser/render.ts";
 import { JOB_PREFIX, PROFILE_PREFIX, removeProfile, setProfileRoot } from "../../src/browser/profile.ts";
 import { processesHolding as processesOf } from "../../src/browser/processes.ts";
 import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
@@ -80,8 +80,18 @@ describe.skipIf(!haveBrowser)("browser stage", () => {
     const result = await renderHtmlPage({ html: NETWORK_PAGE, width: 400, height: 300, scale: 1, format: "png", browser: browserPath, timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS });
     expect(result.blocked.length).toBe(2);
     expect(result.blocked.every((url) => url.includes("t4.sciengjs.invalid"))).toBe(true);
+    expect(result.blockedCount).toBe(2);
     expect(pngSize(result.bytes)).toEqual({ width: 400, height: 300 });
   }, 60000);
+
+  test("a flood of refused requests keeps at most MAX_BLOCKED_URLS addresses and counts them all", async () => {
+    const flood = MAX_BLOCKED_URLS + 200;
+    const html = `<!DOCTYPE html><p id="drawing">x</p><script>for (let i = 0; i < ${flood}; i++) new Image().src = "http://flood.sciengjs.invalid/" + i;</script>`;
+    const result = await renderHtmlPage({ html, width: 100, height: 100, scale: 1, format: "png", browser: browserPath, timeoutMs: 110000, profileRemoveMs: TEST_PROFILE_REMOVE_MS });
+    expect(result.blocked.length).toBe(MAX_BLOCKED_URLS);
+    expect(result.blockedCount).toBe(flood);
+    expect(result.blocked[0]).toBe("http://flood.sciengjs.invalid/0");
+  }, 120000);
 
   test("leaves no profile folder behind", async () => {
     const before = profilesLeft();

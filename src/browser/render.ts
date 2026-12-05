@@ -13,6 +13,14 @@ import { forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBro
 import { reapJob } from "./reap.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
 
+/**
+ * The most refused URLs that one render keeps. A page can send requests without end, so the record keeps the first ones
+ * and counts the rest. Each kept URL is cut to MAX_BLOCKED_URL_CHARS, so the record holds at most about 2 MB.
+ */
+export const MAX_BLOCKED_URLS = 1000;
+/** The most characters of one kept refused URL. */
+export const MAX_BLOCKED_URL_CHARS = 2048;
+
 /** The address of the page that the client loads. The client answers it from memory, so it names no host. */
 export const PAGE_URL = "http://sciengjs-page.invalid/";
 /** The icon address of the page host. The client answers it locally, as the browser asks for it on its own. */
@@ -88,8 +96,10 @@ export type HtmlPageRequest =
 /** The bytes that the browser drew, and the requests that it asked for and the client refused. */
 export interface HtmlPageResult {
   bytes: Uint8Array;
-  /** Each URL that the page asked for and the client refused, in order. */
+  /** The first MAX_BLOCKED_URLS URLs that the page asked for and the client refused, in order. */
   blocked: string[];
+  /** The number of requests that the client refused, also those beyond MAX_BLOCKED_URLS. */
+  blockedCount: number;
   /** The warnings of the capture itself. Only a png of one element gives them. */
   warnings?: string[];
 }
@@ -184,6 +194,7 @@ export const REMOVE_PEER_INTERFACES =
 /** The request interception of one page. It answers the page and the icon, and refuses every other request. */
 class Interceptor {
   readonly blocked: string[] = [];
+  blockedCount = 0;
   readonly faults: Error[] = [];
   private readonly guarded = new Set<string>();
   private readonly sessions = new Map<string, string>();
@@ -296,7 +307,8 @@ class Interceptor {
         .catch(this.record);
       return;
     }
-    this.blocked.push(paused.request.url);
+    this.blockedCount++;
+    if (this.blocked.length < MAX_BLOCKED_URLS) this.blocked.push(paused.request.url.slice(0, MAX_BLOCKED_URL_CHARS));
     cdp.send("Fetch.failRequest", { requestId: paused.requestId, errorReason: "BlockedByClient" }, sessionId).catch(this.record);
   }
 }
@@ -468,7 +480,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   if (guard.faults.length > 0) {
     throw new RenderError("E_INTERNAL", `the browser rejected a page request: ${guard.faults[0]?.message ?? "unknown"}`);
   }
-  return { bytes, blocked: guard.blocked, warnings };
+  return { bytes, blocked: guard.blocked, blockedCount: guard.blockedCount, warnings };
 }
 
 /** Waits until the page sets window.__sciengDone. The wait is one promise that the browser resolves. */

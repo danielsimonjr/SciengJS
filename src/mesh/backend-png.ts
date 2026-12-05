@@ -36,5 +36,5 @@ export async function render(request: WorkerJob["request"], deps: Partial<GlbDep
     pinned,
     awaitReady: true,
   });
-  return { bytes: out.bytes, warnings: [...(glb.warnings ?? []), ...blockedWarnings(out.blocked)] };
+  return { bytes: out.bytes, warnings: [...(glb.warnings ?? []), ...blockedWarnings(out.blocked, out.blockedCount)] };
 }

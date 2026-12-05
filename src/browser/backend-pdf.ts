@@ -13,5 +13,5 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     timeoutMs: request.settings.timeoutMs,
     profileRemoveMs: request.settings.profileRemoveMs,
   });
-  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked) };
+  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked, out.blockedCount) };
 }
