@@ -14,6 +14,7 @@ export function testSettings(overrides: Partial<BackendSettings> = {}): BackendS
     timeoutMs: 60000,
     allowNetwork: "tex-bundles",
     imageTimeoutMs: 15000,
+    profileRemoveMs: 15000,
     maxImageBytes: 10485760,
     maxCadNodes: 10000,
     maxCadFacets: 2000000,

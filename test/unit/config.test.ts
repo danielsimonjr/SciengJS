@@ -40,6 +40,7 @@ describe("loadConfig defaults", () => {
       allowNetwork: "tex-bundles",
       assetsUrl: new URL("../../assets/", import.meta.url).href,
       imageTimeoutMs: 15000,
+      profileRemoveMs: 15000,
       maxImageBytes: 10485760,
       maxCadNodes: 10000,
       maxCadFacets: 2000000,
@@ -53,6 +54,18 @@ describe("loadConfig defaults", () => {
     expect(cfg.maxImageBytes).toBe(4096);
     const err = await rejectionOf(loadConfig({}, deps({ env: { SCIENG_MAX_IMAGE_BYTES: "-1" } })));
     expect(err).toMatchObject({ code: "E_CONFIG" });
+  });
+
+  test("the profile removal window comes from the environment, from the file, and rejects a bad value", async () => {
+    const fromEnv = await loadConfig({}, deps({ env: { SCIENG_PROFILE_REMOVE_MS: "250" } }));
+    expect(fromEnv.profileRemoveMs).toBe(250);
+    const file = "/custom/cfg.json";
+    const readFile = fakeFs({ [file]: JSON.stringify({ profileRemoveMs: 40000 }) });
+    expect((await loadConfig({}, deps({ readFile, env: { SCIENG_CONFIG: file } }))).profileRemoveMs).toBe(40000);
+    const badEnv = await rejectionOf(loadConfig({}, deps({ env: { SCIENG_PROFILE_REMOVE_MS: "0" } })));
+    expect(badEnv).toMatchObject({ code: "E_CONFIG" });
+    const badFile = await rejectionOf(loadConfig({}, deps({ readFile: fakeFs({ [file]: JSON.stringify({ profileRemoveMs: -5 }) }), env: { SCIENG_CONFIG: file } })));
+    expect(badFile).toMatchObject({ code: "E_CONFIG" });
   });
 
   test("follows XDG_CACHE_HOME on Linux", async () => {
@@ -117,6 +130,7 @@ describe("loadConfig precedence: call option > environment > file > default", ()
       SCIENG_ALLOW_NETWORK: "tex-bundles,images",
       SCIENG_ASSETS_URL: "file:///srv/assets/",
       SCIENG_IMAGE_TIMEOUT_MS: "8",
+      SCIENG_PROFILE_REMOVE_MS: "12",
       SCIENG_MAX_IMAGE_BYTES: "9",
       SCIENG_MAX_CAD_NODES: "10",
       SCIENG_MAX_CAD_FACETS: "11",
@@ -132,6 +146,7 @@ describe("loadConfig precedence: call option > environment > file > default", ()
       allowNetwork: "tex-bundles,images",
       assetsUrl: "file:///srv/assets/",
       imageTimeoutMs: 8,
+      profileRemoveMs: 12,
       maxImageBytes: 9,
       maxCadNodes: 10,
       maxCadFacets: 11,
