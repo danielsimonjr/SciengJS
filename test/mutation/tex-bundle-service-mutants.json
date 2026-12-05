@@ -1,4 +1,7 @@
 {
+  "needs": [
+    "tex-bundles"
+  ],
   "mutants": [
     {
       "id": "bs-1",
