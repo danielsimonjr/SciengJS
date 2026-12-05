@@ -1,10 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
-import { render } from "../../src/index.ts";
 import { checkOptions, OPTION_TABLE, type OptionSpec } from "../../src/options.ts";
 import { PAIRS } from "../../src/pairs.ts";
 import { describeNumber, inRange } from "../../src/range.ts";
-import type { InputType, OutputFormat } from "../../src/types.ts";
 import { OPTION_BLOCK_END, OPTION_BLOCK_START, optionMarkdown } from "../../tools/options-readme.ts";
 import { rejection } from "../support/rejections.ts";
 
@@ -214,31 +212,3 @@ describe("the option tables of the README", () => {
     }
   });
 });
-
-/**
- * Compile-time checks. The function is never called: the typecheck is the test. A line with an unknown name, a value of
- * the wrong kind or an option of another pair must be a compile error, and a correct literal must compile.
- */
-function typeChecks(wideType: InputType, wideFormat: OutputFormat): void {
-  void render({ type: "dot", source: "", format: "png", options: { scale: 2 } });
-  void render({ type: "dot", source: "", format: "svg" });
-  void render({ type: "dot", source: "", format: "svg", options: {} });
-  void render({ type: "sysml", source: "", format: "svg", options: { view: "ibd", root: "A", lenient: true } });
-  void render({ type: "cad", source: "", format: "md", options: { overhang: 40, minWall: 1, minGap: undefined } });
-  void render({ type: "step", source: new Uint8Array(), format: "glb", options: { linearUnit: "inch" } });
-  void render({ type: "html", source: "", format: "png", options: { selector: "#a", width: 10 } });
-  // @ts-expect-error an unknown name is a compile error
-  void render({ type: "dot", source: "", format: "png", options: { zzUnknown: 1 } });
-  // @ts-expect-error a value of the wrong kind is a compile error
-  void render({ type: "dot", source: "", format: "png", options: { scale: "2" } });
-  // @ts-expect-error a value that is not allowed is a compile error
-  void render({ type: "sysml", source: "", format: "svg", options: { view: "nope" } });
-  // @ts-expect-error an option of another pair is a compile error
-  void render({ type: "dot", source: "", format: "svg", options: { scale: 2 } });
-  // @ts-expect-error brep takes no linearUnit
-  void render({ type: "brep", source: new Uint8Array(), format: "glb", options: { linearUnit: "inch" } });
-  // A pair that this release does not support keeps an open option type, and a wide caller keeps the open type.
-  void render({ type: "dot", source: "", format: "glb", options: { anything: 1 } });
-  void render({ type: wideType, source: "", format: wideFormat, options: { scale: 2 } });
-}
-void typeChecks;

@@ -34,6 +34,7 @@
     { "id": "to-32", "file": "src/options.ts", "test": "test/unit/options-table.test.ts", "original": "    minGap: num({ min: 0, minExclusive: true },", "replacement": "    minGap: num({ min: 0 },", "equivalent": null },
     { "id": "to-33", "file": "src/core.ts", "test": "test/unit/options-render.test.ts", "original": "  checkOptions(req.type, req.format, req.options ?? {});\n", "replacement": "", "equivalent": null },
     { "id": "to-34", "file": "src/core.ts", "test": "test/unit/options-render.test.ts", "original": "checkOptions(req.type, req.format, req.options ?? {});", "replacement": "checkOptions(req.type, req.format, {});", "equivalent": null },
-    { "id": "to-35", "file": "src/index.ts", "test": "test/unit/options-table.test.ts", "original": "export function render<T extends InputType, F extends OutputFormat>(req: TypedRenderRequest<T, F>,", "replacement": "export function render<T extends InputType, F extends OutputFormat>(req: RenderRequest,", "equivalent": "the type test is a compile-time check that bun test does not run, so only the typecheck kills this mutant" }
+    { "id": "to-36", "file": "src/core.ts", "test": "test/unit/options-render.test.ts", "original": "checkOptions(req.type, req.format, req.options ?? {});", "replacement": "if (typeof req.source !== \"string\" || req.source.length < 100) checkOptions(req.type, req.format, req.options ?? {});", "equivalent": null },
+    { "id": "to-35", "file": "src/index.ts", "test": "test/unit/options-types-gate.test.ts", "original": "export function render<T extends InputType, F extends OutputFormat>(req: TypedRenderRequest<T, F>,", "replacement": "export function render<T extends InputType, F extends OutputFormat>(req: RenderRequest,", "equivalent": null }
   ]
 }

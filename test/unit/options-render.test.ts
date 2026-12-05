@@ -147,3 +147,42 @@ describe("render never throws synchronously", () => {
     }
   });
 });
+
+describe("the order of the checks of render", () => {
+  const SMALL = { allowNetwork: "none", maxSourceBytes: 100 } as const;
+  const BIG = "x".repeat(200);
+
+  test("a bad option comes before the size of the source", async () => {
+    const err = await rejectionOf(renderIsolated({ type: "dot", format: "png", source: BIG, options: { scale: 0 } }, SMALL));
+    expect(err.code).toBe("E_INPUT");
+    expect(err.message).toBe("option scale must be a finite number greater than 0");
+  });
+
+  test("a good option leaves the size of the source to reject with E_LIMIT", async () => {
+    const err = await rejectionOf(renderIsolated({ type: "dot", format: "png", source: BIG, options: { scale: 2 } }, SMALL));
+    expect(err.code).toBe("E_LIMIT");
+  });
+
+  test("a bad option comes before the browser stage, and a good option leaves it to reject with E_STAGE_MISSING", async () => {
+    const bad = await rejectionOf(renderIsolated({ type: "html", format: "png", source: "<p>x</p>", options: { width: 0 } }, CONFIG));
+    expect(bad.code).toBe("E_INPUT");
+    const good = await rejectionOf(renderIsolated({ type: "html", format: "png", source: "<p>x</p>", options: { width: 10 } }, CONFIG));
+    expect(good.code).toBe("E_STAGE_MISSING");
+  });
+
+  test("a bad option comes before the kind of the source, and a good option leaves it to reject", async () => {
+    const bad = await rejectionOf(renderIsolated({ type: "step", format: "glb", source: "text", options: { linearUnit: "yard" } }, CONFIG));
+    expect(bad.message).toBe("option linearUnit must be millimeter, centimeter, meter, inch or foot");
+    const good = await rejectionOf(renderIsolated({ type: "step", format: "glb", source: "text", options: { linearUnit: "inch" } }, CONFIG));
+    expect(good.message).toBe("step takes bytes, not text");
+  });
+
+  test("the configuration, the type and the pair come before the options", async () => {
+    const config = await rejectionOf(renderIsolated({ type: "dot", format: "svg", source: "", options: { zz: 1 } }, { timeoutMs: 0 }));
+    expect(config.code).toBe("E_CONFIG");
+    const type = await rejectionOf(renderIsolated({ type: "nope", format: "svg", source: "", options: { zz: 1 } } as unknown as RenderRequest, CONFIG));
+    expect(type.message).toBe("unknown input type: nope");
+    const pair = await rejectionOf(renderIsolated({ type: "dot", format: "glb", source: "", options: { zz: 1 } }, CONFIG));
+    expect(pair.code).toBe("E_UNSUPPORTED");
+  });
+});

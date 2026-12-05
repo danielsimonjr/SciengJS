@@ -1,0 +1,96 @@
+import { render } from "../../src/index.ts";
+import type { InputType, OutputFormat } from "../../src/types.ts";
+
+/**
+ * Compile-time checks of the typed options. Nothing here runs: `bun run typecheck` compiles this file, and the test
+ * `test/unit/options-types-gate.test.ts` compiles it again on its own project so that the mutation runner sees a
+ * failure as an assertion. For each input type there is one correct literal, one unknown name that must be a compile
+ * error, and one wrong value that must be a compile error. A `@ts-expect-error` line that does not fail is an error.
+ */
+export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat): void {
+  const bytes = new Uint8Array();
+
+  // dot
+  void render({ type: "dot", source: "", format: "png", options: { scale: 2 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "dot", source: "", format: "png", options: { zzUnknown: 1 } });
+  // @ts-expect-error a number given as text
+  void render({ type: "dot", source: "", format: "png", options: { scale: "2" } });
+
+  // mermaid
+  void render({ type: "mermaid", source: "", format: "png", options: { lenient: true, scale: 2 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "mermaid", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error a boolean given as a number
+  void render({ type: "mermaid", source: "", format: "svg", options: { lenient: 1 } });
+
+  // math
+  void render({ type: "math", source: "", format: "png", options: { scale: 2 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "math", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error a number given as text
+  void render({ type: "math", source: "", format: "png", options: { scale: "2" } });
+
+  // tikz
+  void render({ type: "tikz", source: "", format: "svg", options: { margin: 2 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "tikz", source: "", format: "svg", options: { zzUnknown: 1 } });
+  // @ts-expect-error a number given as text
+  void render({ type: "tikz", source: "", format: "svg", options: { margin: "2" } });
+
+  // plot
+  void render({ type: "plot", source: "", format: "html", options: { lenient: false } });
+  // @ts-expect-error an unknown name
+  void render({ type: "plot", source: "", format: "html", options: { scale: 2 } });
+  // @ts-expect-error a boolean given as a number
+  void render({ type: "plot", source: "", format: "html", options: { lenient: 1 } });
+
+  // sysml
+  void render({ type: "sysml", source: "", format: "svg", options: { view: "ibd", root: "A", lenient: true } });
+  // @ts-expect-error an unknown name
+  void render({ type: "sysml", source: "", format: "svg", options: { zzUnknown: 1 } });
+  // @ts-expect-error a value that the option does not allow
+  void render({ type: "sysml", source: "", format: "svg", options: { view: "nope" } });
+
+  // step
+  void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });
+  // @ts-expect-error an unknown name
+  void render({ type: "step", source: bytes, format: "glb", options: { zzUnknown: 1 } });
+  // @ts-expect-error a value that the option does not allow
+  void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "yard" } });
+
+  // iges
+  void render({ type: "iges", source: bytes, format: "dxf", options: { z: 1.5 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "iges", source: bytes, format: "dxf", options: { linearUnit: "inch" } });
+  // @ts-expect-error a number given as text
+  void render({ type: "iges", source: bytes, format: "dxf", options: { z: "1" } });
+
+  // brep
+  void render({ type: "brep", source: bytes, format: "png", options: { width: 100, height: 100, scale: 1 } });
+  // @ts-expect-error an unknown name: brep takes no linearUnit
+  void render({ type: "brep", source: bytes, format: "glb", options: { linearUnit: "inch" } });
+  // @ts-expect-error a number given as text
+  void render({ type: "brep", source: bytes, format: "png", options: { width: "100" } });
+
+  // cad
+  void render({ type: "cad", source: "", format: "md", options: { overhang: 40, minWall: 1, minGap: undefined } });
+  // @ts-expect-error an unknown name
+  void render({ type: "cad", source: "", format: "md", options: { z: 1 } });
+  // @ts-expect-error a number given as text
+  void render({ type: "cad", source: "", format: "md", options: { overhang: "40" } });
+
+  // html
+  void render({ type: "html", source: "", format: "png", options: { selector: "#a", width: 10 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "html", source: "", format: "pdf", options: { scale: 2 } });
+  // @ts-expect-error a text given as a number
+  void render({ type: "html", source: "", format: "png", options: { selector: 1 } });
+
+  // A pair with no option takes no option, and no bag is allowed.
+  void render({ type: "dot", source: "", format: "svg" });
+  void render({ type: "dot", source: "", format: "svg", options: {} });
+  // A pair that this release does not support, and a request with a wide type, keep the open option type.
+  void render({ type: "dot", source: "", format: "glb", options: { anything: 1 } });
+  void render({ type: wideType, source: "", format: wideFormat, options: { scale: 2 } });
+}

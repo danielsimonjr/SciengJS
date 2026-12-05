@@ -516,6 +516,16 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - The message names the option and what the option allows.
 - A key with the value `undefined` counts as absent. A key that the table does not list rejects also when its value is `undefined`.
 - A pair that the table lists with no option takes no option.
+- The checks of `render` run in a fixed order, and the first check that fails gives the error:
+  - the shape of the request (`E_INPUT`);
+  - the configuration (`E_CONFIG`);
+  - the input type and the output format (`E_INPUT`);
+  - the pair (`E_UNSUPPORTED`);
+  - the options (`E_INPUT`);
+  - the kind of the source, text or bytes (`E_INPUT`);
+  - the size of the source (`E_LIMIT`);
+  - the backend of the pair (`E_UNSUPPORTED`) and the browser stage (`E_STAGE_MISSING`).
+- A request with a bad option and a source over the size limit gives the error of the option.
 - The check of a number uses the range helper of the configuration (`src/range.ts`). Options and configuration values are two sets of names: a bad configuration value rejects with `E_CONFIG`, and a bad option rejects with `E_INPUT`.
 - The type of `options` follows the pair. An unknown key in an object literal is a compile error, and the run-time check rejects the same key with `E_INPUT`. A pair that this release does not support keeps an open option type, because the pair rejects with `E_UNSUPPORTED` before the options.
 - A rule that spans several options stays in the backend and rejects with `E_INPUT`. Two examples are `ibd` that needs `root`, and the pixel count of a `png` from `width`, `height` and `scale`.
