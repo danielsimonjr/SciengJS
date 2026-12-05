@@ -20,11 +20,11 @@ export const PINNED_ASSETS: readonly PinnedAsset[] = [
 ];
 
 /** The pinned Plotly version. It equals the exact devDependency plotly.js-dist-min of the repository. */
-export const PLOTLY_VERSION = "4.2.0";
+export const PLOTLY_VERSION = "4.3.1";
 /** The SHA-256 of the pinned Plotly build, in hex. */
-export const PLOTLY_SHA256 = "fde93964a7511bfa54c5745c49b5d0e41715cbde0cc5ebeae3f9a02de0396cae";
+export const PLOTLY_SHA256 = "367a0bf2901fce0962aa5eb7b2313b80b09e07fb14a2b19703218717bb21db4f";
 /** The Subresource Integrity value of the pinned Plotly build. The browser refuses other bytes. */
-export const PLOTLY_SRI = "sha256-/ek5ZKdRG/pUxXRcSbXQ5BcVy94Mxevq4/mgLeA5bK4=";
+export const PLOTLY_SRI = "sha256-NnoL8pAfzgliql63sjE7gLCeB/sUorGXAyGHF7sh208=";
 /** The address that a plot page names for the pinned Plotly build. */
 export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${PLOTLY_VERSION}/plotly.min.js`;
 
