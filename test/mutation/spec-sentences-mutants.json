@@ -76,8 +76,8 @@
       "id": "spec-10",
       "file": "src/browser/pinned.ts",
       "test": "test/unit/browser-pinned.test.ts",
-      "original": "export const PLOTLY_VERSION = \"4.2.0\";",
-      "replacement": "export const PLOTLY_VERSION = \"4.2.0\";\nconst KATEX_CDN_URL = \"https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js\";",
+      "original": "export const PLOTLY_VERSION = \"4.3.1\";",
+      "replacement": "export const PLOTLY_VERSION = \"4.3.1\";\nconst KATEX_CDN_URL = \"https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js\";",
       "equivalent": null
     },
     {
