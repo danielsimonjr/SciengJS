@@ -1,9 +1,10 @@
 import { RenderError } from "../errors.ts";
+import { SYSML_VIEWS } from "../options.ts";
 import { escapeDot, escapeRecord } from "../graph/text.ts";
 import { baseChain, type Attribute, type PartDef, type PlainDef, type Requirement, type RequirementDef, type SysmlModel } from "./parse.ts";
 
 /** The views of the design: block definition, internal block and requirements. */
-export type SysmlView = "bdd" | "ibd" | "requirements";
+export type SysmlView = (typeof SYSML_VIEWS)[number];
 
 /** The options of a SysML render after the check. */
 export interface SysmlOptions {
@@ -12,7 +13,7 @@ export interface SysmlOptions {
   lenient: boolean;
 }
 
-const VIEWS: readonly SysmlView[] = ["bdd", "ibd", "requirements"];
+const VIEWS: readonly SysmlView[] = SYSML_VIEWS;
 
 /**
  * Reads the options `view`, `root` and `lenient`. Another key, an unknown view, `ibd` without `root`, and `root` with

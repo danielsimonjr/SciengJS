@@ -1,12 +1,11 @@
 import { RenderError } from "../errors.ts";
+import { TITLE_MAX } from "../options.ts";
 import { drawSvgToPdf } from "../mermaid/browser.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { readCadRequest } from "./backend-glb.ts";
 import { drawCadViews } from "./cad-build.ts";
 import { drawingByteLength, layoutViews, writeCadDrawingSvg } from "./drawing.ts";
 
-/** The longest title of the drawing, in characters, and the shortest. */
-const TITLE_MAX = 80;
 
 /** Reads the one option of a pdf render: title. An unknown key or a title of the wrong kind rejects with E_INPUT. */
 function readTitle(options: Record<string, unknown>, fallback: string): string {

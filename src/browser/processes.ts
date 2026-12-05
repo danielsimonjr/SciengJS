@@ -6,8 +6,11 @@ import type { BrowserRecord } from "./profile.ts";
 const IS_WINDOWS = process.platform === "win32";
 /** The longest run of one process listing, in milliseconds. */
 const LIST_TIMEOUT_MS = 30000;
-/** The longest run of the check of one process id, in milliseconds. A check that takes longer counts as not run. */
-const GUARD_TIMEOUT_MS = 5000;
+/**
+ * The longest run of the check of one process id, in milliseconds. A check that takes longer counts as not run. Windows
+ * starts PowerShell for the check, and a loaded machine needs seconds for that start.
+ */
+const GUARD_TIMEOUT_MS = 15000;
 /** The time between two looks at a process group that was killed, in milliseconds. */
 const GROUP_POLL_MS = 50;
 
@@ -94,29 +97,37 @@ export function processesHolding(folder: string): string[] {
 /**
  * Whether the id of a record still names the browser of the job. The reap calls it before a kill by id, because the
  * system can give the id of a process that has ended to another program. `false` means that the id is free or belongs to
- * another program, so no kill. `undefined` means that the check could not run, and the caller kills: a check that fails
- * never skips a kill. Windows tells the image name of the process, and it must equal the image of the record. Other
- * systems tell the command line, and it must name the folder of the job. The reap never selects a process by image name.
+ * another program, so no kill. `undefined` means that the check could not run: the caller then selects the processes by
+ * the job folder on their command line, and never kills the bare id. On each system the command line of the process must
+ * name the job folder as a whole. A reused id cannot share that folder, because the folder has a random name. The image
+ * name proves nothing, because another browser of the user has the same image. The reap never selects a process by image
+ * name.
  */
 export function isRecordedBrowser(record: BrowserRecord, folder: string): boolean | undefined {
-  if (IS_WINDOWS) {
-    const result = spawnSync("tasklist", ["/FI", `PID eq ${record.pid}`, "/FO", "CSV", "/NH"], {
-      encoding: "utf8",
-      windowsHide: true,
-      timeout: GUARD_TIMEOUT_MS,
-    });
-    if (result.error !== undefined || result.status !== 0) return undefined;
-    // The answer for an id with no process is a line of text with no quote. A process is one line of CSV.
-    const line = result.stdout.split(/\r?\n/).find((text) => text.startsWith('"'));
-    if (line === undefined) return false;
-    const image = /^"([^"]*)"/.exec(line)?.[1];
-    return image !== undefined && image.toLowerCase() === record.image.toLowerCase();
+  if (process.platform === "linux") {
+    // Linux tells the command line in /proc with no tool, so the check runs also when no listing tool can run.
+    let raw: string;
+    try {
+      raw = readFileSync(`/proc/${record.pid}/cmdline`, "utf8");
+    } catch (err) {
+      return (err as NodeJS.ErrnoException).code === "ENOENT" ? false : undefined;
+    }
+    // A zombie has an empty command line: it has exited, and it holds no file of the job.
+    return holdsFolder(raw.replaceAll(String.fromCharCode(0), " "), folder);
   }
-  const result = spawnSync("ps", ["-p", String(record.pid), "-o", "args="], { encoding: "utf8", timeout: GUARD_TIMEOUT_MS });
+  const result = IS_WINDOWS
+    ? spawnSync(
+        "powershell",
+        ["-NoProfile", "-NonInteractive", "-Command", `(Get-CimInstance Win32_Process -Filter "ProcessId=${record.pid}").CommandLine`],
+        { encoding: "utf8", windowsHide: true, timeout: GUARD_TIMEOUT_MS },
+      )
+    : spawnSync("ps", ["-p", String(record.pid), "-o", "args="], { encoding: "utf8", timeout: GUARD_TIMEOUT_MS });
   if (result.error !== undefined) return undefined;
   const text = result.stdout.trim();
-  if (text === "") return result.status === 1 ? false : undefined;
-  return text.includes(folder);
+  // An id with no process gives no text: PowerShell exits with 0 and ps exits with 1.
+  if (text === "") return result.status === (IS_WINDOWS ? 0 : 1) ? false : undefined;
+  if (result.status !== 0) return undefined;
+  return holdsFolder(text, folder);
 }
 
 /**
