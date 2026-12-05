@@ -147,6 +147,70 @@ if (requireNetns) {
   gate("negative-control", dom.includes('data-image="failed"') && dom.includes('data-script="failed"'), { status: run.status, image: /data-image="(\w+)"/.exec(dom)?.[1] ?? "none", script: /data-script="(\w+)"/.exec(dom)?.[1] ?? "none" });
 }
 
+// The ends of a worker while its browser runs: the time limit of the parent, and a crash of the worker. After the settle,
+// no process of this host is a zombie (an exited child whose exit nobody read), and no process names the job folder.
+const { runInWorker, JOB_PREFIX } = await import(pathToFileURL(join(distDir, "worker", "run.js")).href);
+const { listProcesses, isRunning } = await import(pathToFileURL(join(distDir, "browser", "processes.js")).href);
+
+/** The child processes of this host that are zombies, from ps. Windows has no zombies, so the list is empty there. */
+function zombieChildren() {
+  if (process.platform === "win32") return [];
+  const run = spawnSync("ps", ["-axo", "pid=,ppid=,stat=,args="], { encoding: "utf8" });
+  return run.stdout
+    .split("\n")
+    .map((line) => /^\s*(\d+)\s+(\d+)\s+(\S+)\s*(.*)$/.exec(line))
+    .filter((m) => m !== null && Number(m[2]) === process.pid && m[3].startsWith("Z"))
+    .map((m) => ({ pid: Number(m[1]), args: m[4].slice(0, 120) }));
+}
+
+/** The crashpad handlers that run now, with their command line. */
+function crashpadHandlers() {
+  return listProcesses().filter((entry) => /crashpad/i.test(entry.commandLine) && isRunning(entry.pid));
+}
+
+// The crash handler of a render: each handler that starts with the browser keeps its database in the profile folder.
+{
+  const before = new Set(crashpadHandlers().map((entry) => entry.pid));
+  let profileDir = "";
+  let seen = [];
+  await renderHtmlPage({
+    html: NETWORK_PAGE, format: "png", width: 100, height: 100, scale: 1, browser, timeoutMs: 60000, profileRemoveMs: PROFILE_REMOVE_MS,
+    onProfile: (profile) => {
+      profileDir = profile;
+      setTimeout(() => {
+        seen = crashpadHandlers().filter((entry) => !before.has(entry.pid));
+      }, 700);
+    },
+  });
+  const outside = seen.filter((entry) => !(/--database=("?)([^"\s]+)/.exec(entry.commandLine)?.[2] ?? "").startsWith(profileDir));
+  gate("crashpad-database-in-profile", outside.length === 0, { profileDir, handlers: seen.map((entry) => entry.commandLine.slice(0, 600)) });
+}
+
+for (const end of ["timeout", "crash"]) {
+  const job = {
+    moduleUrl: pathToFileURL(join(ROOT, "test", "node", "backends", "browser-hang.mjs")).href,
+    backend: "test/browser-hang",
+    request: { type: "html", format: "png", source: "", options: { crash: end === "crash" }, settings: { browser, profileRemoveMs: PROFILE_REMOVE_MS } },
+  };
+  const handlersBefore = new Set(crashpadHandlers().map((entry) => entry.pid));
+  let code = "ok";
+  try {
+    await runInWorker(job, { timeoutMs: end === "crash" ? 60000 : 10000, maxMemoryMb: 512 });
+  } catch (err) {
+    code = err.code;
+  }
+  const jobRoot = join(tmpdir(), JOB_PREFIX);
+  const left = listProcesses().filter((entry) => entry.commandLine.includes(jobRoot) && isRunning(entry.pid));
+  const zombies = zombieChildren();
+  const newHandlers = crashpadHandlers().filter((entry) => !handlersBefore.has(entry.pid));
+  gate(`worker-${end}-reaped`, code !== "ok" && left.length === 0 && zombies.length === 0 && newHandlers.length === 0, {
+    code,
+    left: left.length,
+    zombies,
+    handlers: newHandlers.map((entry) => entry.commandLine.slice(0, 400)),
+  });
+}
+
 await sampler.close();
 if (failures.length > 0) {
   console.error(`browser gates failed: ${failures.join(", ")}`);
