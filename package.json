@@ -113,6 +113,6 @@
     "@viz-js/viz": "3.31.0",
     "manifold-3d": "3.2.1",
     "occt-import-js": "0.0.23",
-    "parse5": "8.1.0"
+    "parse5": "8.1.1"
   }
 }
