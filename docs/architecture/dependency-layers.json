@@ -289,6 +289,33 @@
           "DEFAULT_REGISTRY"
         ]
       },
+      "src/scan-work.ts": {
+        "description": "The work that a scan of a source has done. Every search, loop and expression in a scan adds the characters (or the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "scanWork",
+          "ScanLimitError",
+          "count",
+          "countRead",
+          "countCopy",
+          "indexFrom"
+        ],
+        "classes": [
+          "ScanLimitError"
+        ],
+        "functions": [
+          "count",
+          "countRead",
+          "countCopy",
+          "indexFrom"
+        ],
+        "constants": [
+          "scanWork"
+        ]
+      },
       "src/types.ts": {
         "description": "types module",
         "externalDependencies": [],
@@ -2762,6 +2789,7 @@
           {
             "file": "./read.ts",
             "imports": [
+              "LINEAR_UNITS",
               "readCad",
               "CadFormat",
               "CadMesh",
@@ -3389,6 +3417,42 @@
           "EDGE_PIECES"
         ]
       },
+      "src/mesh/file-unit.ts": {
+        "description": "The length unit that a STEP or IGES file declares. The reader of the files (occt-import-js) converts the lengths of a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count",
+              "countCopy",
+              "countRead"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "STEP_SI_PREFIXES",
+          "IGES_UNIT_FLAGS",
+          "IGES_UNIT_NAMES",
+          "checkFileUnit"
+        ],
+        "functions": [
+          "checkFileUnit"
+        ],
+        "constants": [
+          "STEP_SI_PREFIXES",
+          "IGES_UNIT_FLAGS",
+          "IGES_UNIT_NAMES"
+        ]
+      },
       "src/mesh/finite.ts": {
         "description": "Rejects each value that is not a finite number with E_INPUT. The message names the output format, the list of values",
         "externalDependencies": [],
@@ -3784,10 +3848,17 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "./file-unit.ts",
+            "imports": [
+              "checkFileUnit"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "LINEAR_UNITS",
           "readCad"
         ],
         "interfaces": [
@@ -3796,6 +3867,9 @@
         ],
         "functions": [
           "readCad"
+        ],
+        "constants": [
+          "LINEAR_UNITS"
         ]
       },
       "src/mesh/stl.ts": {
@@ -5145,7 +5219,7 @@
             ]
           },
           {
-            "file": "./scan-work.ts",
+            "file": "../scan-work.ts",
             "imports": [
               "count",
               "countRead",
@@ -5519,7 +5593,7 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "./scan-work.ts",
+            "file": "../scan-work.ts",
             "imports": [
               "count",
               "countRead"
@@ -5651,31 +5725,6 @@
         ],
         "functions": [
           "runProgram"
-        ]
-      },
-      "src/tex/scan-work.ts": {
-        "description": "The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "workspaceDependencies": [],
-        "exports": [
-          "scanWork",
-          "ScanLimitError",
-          "count",
-          "countRead",
-          "indexFrom"
-        ],
-        "classes": [
-          "ScanLimitError"
-        ],
-        "functions": [
-          "count",
-          "countRead",
-          "indexFrom"
-        ],
-        "constants": [
-          "scanWork"
         ]
       },
       "src/tex/specials.ts": {
@@ -6241,6 +6290,7 @@
         "src/errors.ts",
         "src/pairs.ts",
         "src/registry.ts",
+        "src/scan-work.ts",
         "src/types.ts",
         "src/version.ts"
       ]
@@ -6337,6 +6387,7 @@
         "src/mesh/drawing.ts",
         "src/mesh/dxf.ts",
         "src/mesh/edges.ts",
+        "src/mesh/file-unit.ts",
         "src/mesh/finite.ts",
         "src/mesh/glb.ts",
         "src/mesh/holes.ts",
@@ -6406,7 +6457,6 @@
         "src/tex/preamble.ts",
         "src/tex/render.ts",
         "src/tex/run.ts",
-        "src/tex/scan-work.ts",
         "src/tex/specials.ts",
         "src/tex/stage.ts",
         "src/tex/tfm.ts",

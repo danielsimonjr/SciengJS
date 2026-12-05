@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 370
+  totalFiles: 375
   totalModules: 3
-  totalExports: 890
+  totalExports: 901
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -140,6 +140,8 @@ modules:
         - MAGIC
         - packBundle
         - unpackBundle
+        - RELEASE_SOURCES_LIST
+        - packReleaseSources
     tools/tex/check-bundles.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -1937,6 +1939,7 @@ modules:
           typeOnly: false
         - file: src/mesh/read.ts
           imports:
+            - LINEAR_UNITS
             - readCad
             - CadFormat
             - CadMesh
@@ -2308,6 +2311,25 @@ modules:
         - CoverStats
         - keepUncoveredPieces
         - viewEdges
+    src/mesh/file-unit.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - count
+            - countCopy
+            - countRead
+          typeOnly: false
+      exports:
+        - STEP_SI_PREFIXES
+        - IGES_UNIT_FLAGS
+        - IGES_UNIT_NAMES
+        - checkFileUnit
     src/mesh/finite.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2521,8 +2543,13 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/mesh/file-unit.ts
+          imports:
+            - checkFileUnit
+          typeOnly: false
       exports:
         - CadFormat
+        - LINEAR_UNITS
         - LinearUnit
         - CadFace
         - CadMesh
@@ -2935,6 +2962,17 @@ modules:
         - Registry
         - DEFAULT_REGISTRY
         - registryKey
+    src/scan-work.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - scanWork
+        - ScanLimitError
+        - count
+        - countRead
+        - countCopy
+        - indexFrom
     src/svg/safe.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3300,7 +3338,7 @@ modules:
           imports:
             - RenderError
           typeOnly: false
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - count
             - countRead
@@ -3520,7 +3558,7 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - count
             - countRead
@@ -3598,16 +3636,6 @@ modules:
         - RunOptions
         - RunResult
         - runProgram
-    src/tex/scan-work.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - scanWork
-        - ScanLimitError
-        - count
-        - countRead
-        - indexFrom
     src/tex/specials.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4807,6 +4835,14 @@ modules:
             - checkCadDocument
           typeOnly: false
       exports: []
+    test/support/cad-units.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - StepUnit
+        - stepCube
+        - igesCube
     test/support/ci-coverage.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -5192,6 +5228,21 @@ modules:
         - file: tools/tex/primitives.mjs
           imports:
             - addedPrimitives
+          typeOnly: false
+      exports: []
+    test/tex-tools/release-sources.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: tools/tex/bundles.mjs
+          imports:
+            - packReleaseSources
           typeOnly: false
       exports: []
     test/tex-tools/tangle.test.mjs:
@@ -6933,6 +6984,71 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/mesh-unit-scan.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/file-unit.ts
+          imports:
+            - checkFileUnit
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - ScanLimitError
+            - scanWork
+          typeOnly: false
+      exports: []
+    test/unit/mesh-units.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/mesh/file-unit.ts
+          imports:
+            - checkFileUnit
+            - IGES_UNIT_FLAGS
+            - IGES_UNIT_NAMES
+            - STEP_SI_PREFIXES
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - readCad
+            - CadMesh
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/cad-units.ts
+          imports:
+            - igesCube
+            - stepCube
+            - StepUnit
+          typeOnly: false
+        - file: test/support/glb-reader.ts
+          imports:
+            - readGlb
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
     test/unit/mesh-viewer.test.ts:
       externalDependencies:
         - bun:test
@@ -7646,7 +7762,7 @@ modules:
             - texCoreFiles
             - unpackBundle
           typeOnly: false
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - scanWork
           typeOnly: false
@@ -7686,7 +7802,7 @@ modules:
           imports:
             - splitPreamble
           typeOnly: false
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - count
             - countRead
@@ -8006,13 +8122,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 370
-  totalSourceFiles: 370
+  totalTypeScriptFiles: 375
+  totalSourceFiles: 375
   totalModules: 3
-  totalLinesOfCode: 47831
-  totalExports: 890
-  entryRoots: 120
-  reachableFiles: 121
+  totalLinesOfCode: 49099
+  totalExports: 901
+  entryRoots: 121
+  reachableFiles: 122
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
@@ -8028,10 +8144,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 8
   totalInterfaces: 171
-  totalFunctions: 376
+  totalFunctions: 381
   totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 101
+  totalConstants: 106
   totalReExports: 196
 reachability:
   roots:
@@ -8103,6 +8219,7 @@ reachability:
     - src/mesh/drawing.ts
     - src/mesh/dxf.ts
     - src/mesh/edges.ts
+    - src/mesh/file-unit.ts
     - src/mesh/finite.ts
     - src/mesh/glb.ts
     - src/mesh/holes.ts
@@ -8125,6 +8242,7 @@ reachability:
     - src/plot/ticks.ts
     - src/raster/warnings.ts
     - src/registry.ts
+    - src/scan-work.ts
     - src/svg/safe.ts
     - src/sysml/backend-pdf.ts
     - src/sysml/backend-png.ts
@@ -8143,7 +8261,6 @@ reachability:
     - src/tex/preamble.ts
     - src/tex/render.ts
     - src/tex/run.ts
-    - src/tex/scan-work.ts
     - src/tex/specials.ts
     - src/tex/stage.ts
     - src/tex/tfm.ts
@@ -8155,7 +8272,7 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 121
+  reachableCount: 122
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

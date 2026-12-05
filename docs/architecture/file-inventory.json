@@ -1,11 +1,11 @@
 {
-  "totalFiles": 370,
+  "totalFiles": 375,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 121,
+    "build-entry": 122,
     "test-only": 0,
     "orphan": 7,
-    "test": 201,
+    "test": 205,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 41,
-    "src": 128,
-    "tests": 201
+    "src": 129,
+    "tests": 205
   },
   "byPackage": {
-    "(root)": 249,
-    "@danielsimonjr/sciengjs": 121
+    "(root)": 253,
+    "@danielsimonjr/sciengjs": 122
   },
   "files": [
     {
@@ -47,7 +47,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 706
+      "loc": 742
     },
     {
       "file": "src/assets.ts",
@@ -411,7 +411,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 122
+      "loc": 119
     },
     {
       "file": "src/mesh/backend-html.ts",
@@ -491,6 +491,13 @@
       "loc": 310
     },
     {
+      "file": "src/mesh/file-unit.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 338
+    },
+    {
       "file": "src/mesh/finite.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -544,7 +551,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 109
+      "loc": 115
     },
     {
       "file": "src/mesh/stl.ts",
@@ -671,6 +678,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 86
+    },
+    {
+      "file": "src/scan-work.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 39
     },
     {
       "file": "src/svg/safe.ts",
@@ -811,13 +825,6 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 93
-    },
-    {
-      "file": "src/tex/scan-work.ts",
-      "package": "@danielsimonjr/sciengjs",
-      "area": "src",
-      "disposition": "build-entry",
-      "loc": 32
     },
     {
       "file": "src/tex/specials.ts",
@@ -1216,28 +1223,28 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 174
+      "loc": 179
     },
     {
       "file": "test/scripts/release-guard.test.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 745
+      "loc": 811
     },
     {
       "file": "test/scripts/release-procedure.test.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 111
+      "loc": 120
     },
     {
       "file": "test/scripts/release-requirements.test.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 125
     },
     {
       "file": "test/scripts/repo-tools-pin.test.mjs",
@@ -1287,6 +1294,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 36
+    },
+    {
+      "file": "test/support/cad-units.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 156
     },
     {
       "file": "test/support/ci-coverage.mjs",
@@ -1483,6 +1497,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 22
+    },
+    {
+      "file": "test/tex-tools/release-sources.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
     },
     {
       "file": "test/tex-tools/tangle.test.mjs",
@@ -1954,6 +1975,20 @@
       "loc": 83
     },
     {
+      "file": "test/unit/mesh-unit-scan.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 211
+    },
+    {
+      "file": "test/unit/mesh-units.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 217
+    },
+    {
       "file": "test/unit/mesh-viewer.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2336,14 +2371,14 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 121
+      "loc": 155
     },
     {
       "file": "tools/tex/check-bundles.mjs",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 24
+      "loc": 45
     },
     {
       "file": "tools/tex/check-format.mjs",
