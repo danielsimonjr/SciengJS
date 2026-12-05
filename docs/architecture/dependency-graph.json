@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 410,
+    "totalFiles": 411,
     "totalModules": 3,
     "totalExports": 964
   },
@@ -4773,7 +4773,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "inputError"
+              "inputError",
+              "RenderError"
             ],
             "typeOnly": false
           },
@@ -9127,6 +9128,50 @@
               "resolved"
             ],
             "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/error-column.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "prepare"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
           }
         ],
         "exports": []
@@ -13489,10 +13534,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 410,
-    "totalSourceFiles": 410,
+    "totalTypeScriptFiles": 411,
+    "totalSourceFiles": 411,
     "totalModules": 3,
-    "totalLinesOfCode": 52824,
+    "totalLinesOfCode": 53106,
     "totalExports": 964,
     "entryRoots": 127,
     "reachableFiles": 128,
@@ -13501,7 +13546,7 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 126,
+    "totalTypeOnlyImports": 127,
     "noImporterFileCount": 8,
     "unusedExportsCount": 70,
     "circularDepsTruncated": false,
