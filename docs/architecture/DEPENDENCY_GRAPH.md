@@ -51,7 +51,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 7 files
 - **mermaid**: 12 files
-- **mesh**: 29 files
+- **mesh**: 30 files
 - **plot**: 9 files
 - **raster**: 2 files
 - **svg**: 1 file
@@ -194,7 +194,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `ScanLimitError`
-- Functions: `count`, `countRead`, `countCopy`, `indexFrom`
+- Functions: `count`, `countSteps`, `countSection`, `countRead`, `countCopy`, `indexFrom`
 - Constants: `scanWork`
 
 ---
@@ -1243,6 +1243,9 @@ The codebase is organized into the following modules:
 | `./wall-clearance.ts` | `curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals` | Import |
 | `./wall-clearance.ts` | `WallProjection` | Import (type-only) |
 | `./part-frame.ts` | `PART_WORLD, partAxes` | Import |
+| `../scan-work.ts` | `countSection, countSteps` | Import |
+| `./section-index.ts` | `BoxIndex, PartEdges, boxOfPolygons` | Import |
+| `./section-index.ts` | `Box` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
@@ -1492,6 +1495,20 @@ The codebase is organized into the following modules:
 - Types: `CadFormat`, `LinearUnit`
 - Functions: `readCad`
 - Constants: `LINEAR_UNITS`
+
+---
+
+### `src/mesh/section-index.ts` - A grid over a list of boxes. A query gives the index of each box that meets the query box, in ascending order. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../scan-work.ts` | `countSteps` | Import |
+
+**Exports:**
+- Classes: `BoxIndex`, `PartEdges`
+- Interfaces: `Box`
+- Functions: `boxOfPolygons`
 
 ---
 
@@ -2354,9 +2371,9 @@ The codebase is organized into the following modules:
 | `src/worker/protocol` | 3 files | 35 files |
 | `src/browser/render` | 9 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
+| `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/mesh/cad-build` | 7 files | 7 files |
 | `src/browser/input` | 1 file | 11 files |
 | `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
@@ -2373,6 +2390,7 @@ The codebase is organized into the following modules:
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/mesh/read` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
+| `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/mermaid/sequence` | 4 files | 3 files |
 | `src/mesh/finite` | 1 file | 6 files |
@@ -2389,7 +2407,6 @@ The codebase is organized into the following modules:
 | `src/mermaid/class` | 4 files | 2 files |
 | `src/mermaid/index` | 6 files | 0 files |
 | `src/mermaid/state` | 4 files | 2 files |
-| `src/mesh/backend-dfm` | 6 files | 0 files |
 
 ---
 
@@ -2491,7 +2508,7 @@ graph TD
         N62[backend-stl]
         N63[cad-build]
         N64[cad-builder]
-        N65[...19 more]
+        N65[...20 more]
     end
 
     subgraph Plot
@@ -2651,17 +2668,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 418 |
+| Total Source Files | 422 |
 | Subsystems | 18 |
-| Total Lines of Code | 53899 |
-| Total Exports | 977 |
+| Total Lines of Code | 54547 |
+| Total Exports | 983 |
 | Total Re-exports | 196 |
-| Total Classes | 9 |
-| Total Interfaces | 181 |
-| Total Functions | 434 |
+| Total Classes | 11 |
+| Total Interfaces | 182 |
+| Total Functions | 437 |
 | Total Type Guards | 8 |
 | Total Enums | 0 |
-| Type-only Imports | 128 |
+| Type-only Imports | 132 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

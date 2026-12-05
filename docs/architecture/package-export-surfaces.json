@@ -182,6 +182,7 @@
       "stateToDot"
     ],
     "mesh": [
+      "BoxIndex",
       "CadBuildResult",
       "CadDrawing",
       "CadFace",
@@ -207,6 +208,7 @@
       "MIN_LENGTH",
       "MIN_SEGMENTS",
       "PART_WORLD",
+      "PartEdges",
       "SCALES",
       "SHEET",
       "STEP_SI_PREFIXES",
@@ -216,6 +218,7 @@
       "WALL_SECTIONS",
       "assertFinite",
       "assertMeasuresFinite",
+      "boxOfPolygons",
       "buildCad",
       "cad",
       "cadDocument",
@@ -344,6 +347,8 @@
       "count",
       "countCopy",
       "countRead",
+      "countSection",
+      "countSteps",
       "defaultTexBundleUrl",
       "findPair",
       "indexFrom",

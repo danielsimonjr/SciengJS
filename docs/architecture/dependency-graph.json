@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 418,
+    "totalFiles": 422,
     "totalModules": 3,
-    "totalExports": 977
+    "totalExports": 983
   },
   "modules": {
     "tools": {
@@ -3360,6 +3360,30 @@
               "partAxes"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "countSection",
+              "countSteps"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/section-index.ts",
+            "imports": [
+              "BoxIndex",
+              "PartEdges",
+              "boxOfPolygons"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/section-index.ts",
+            "imports": [
+              "Box"
+            ],
+            "typeOnly": true
           }
         ],
         "exports": [
@@ -3952,6 +3976,25 @@
           "CadFace",
           "CadMesh",
           "readCad"
+        ]
+      },
+      "src/mesh/section-index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "countSteps"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "Box",
+          "boxOfPolygons",
+          "BoxIndex",
+          "PartEdges"
         ]
       },
       "src/mesh/stl.ts": {
@@ -4586,6 +4629,8 @@
           "scanWork",
           "ScanLimitError",
           "count",
+          "countSteps",
+          "countSection",
           "countRead",
           "countCopy",
           "indexFrom"
@@ -10697,6 +10742,73 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-dfm-cost.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-dfm-curved.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/backend-dfm.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-dfm-orientation.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -11433,6 +11545,45 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-section-index.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "loadManifold"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/section-index.ts",
+            "imports": [
+              "BoxIndex",
+              "PartEdges",
+              "boxOfPolygons"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/section-index.ts",
+            "imports": [
+              "Box"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
             ],
             "typeOnly": false
           }
@@ -13711,29 +13862,29 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 418,
-    "totalSourceFiles": 418,
+    "totalTypeScriptFiles": 422,
+    "totalSourceFiles": 422,
     "totalModules": 3,
-    "totalLinesOfCode": 53899,
-    "totalExports": 977,
-    "entryRoots": 128,
-    "reachableFiles": 129,
+    "totalLinesOfCode": 54547,
+    "totalExports": 983,
+    "entryRoots": 129,
+    "reachableFiles": 130,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 128,
+    "totalTypeOnlyImports": 132,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 66,
+    "unusedExportsCount": 65,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
-    "totalClasses": 9,
-    "totalInterfaces": 181,
-    "totalFunctions": 434,
+    "totalClasses": 11,
+    "totalInterfaces": 182,
+    "totalFunctions": 437,
     "totalTypeGuards": 8,
     "totalEnums": 0,
     "totalConstants": 118,
@@ -13819,6 +13970,7 @@
       "src/mesh/part-frame.ts",
       "src/mesh/pinned-three.ts",
       "src/mesh/read.ts",
+      "src/mesh/section-index.ts",
       "src/mesh/stl.ts",
       "src/mesh/threemf.ts",
       "src/mesh/viewer-script.ts",
@@ -13870,7 +14022,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 129,
+    "reachableCount": 130,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

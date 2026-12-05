@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 135,
-    "totalTestFiles": 175,
-    "testedCount": 99,
+    "totalSourceFiles": 136,
+    "totalTestFiles": 178,
+    "testedCount": 100,
     "untestedCount": 36,
-    "coveragePercent": "73.3",
+    "coveragePercent": "73.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 135,
-      "testedActive": 99,
+      "activeFiles": 136,
+      "testedActive": 100,
       "activeUntested": 36,
       "excludedTotal": 0,
-      "percent": "73.3",
+      "percent": "73.5",
       "breakdown": {
         "active_untested": 36
       }
@@ -117,6 +117,7 @@
     "src/mesh/part-frame.ts",
     "src/mesh/pinned-three.ts",
     "src/mesh/read.ts",
+    "src/mesh/section-index.ts",
     "src/mesh/stl.ts",
     "src/mesh/threemf.ts",
     "src/mesh/viewer.ts",
@@ -488,6 +489,8 @@
     ],
     "src/mesh/backend-dfm.ts": [
       "test/unit/cad-names.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-finite.test.ts"
@@ -534,7 +537,8 @@
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-holes.test.ts",
-      "test/unit/mesh-png-order.test.ts"
+      "test/unit/mesh-png-order.test.ts",
+      "test/unit/mesh-section-index.test.ts"
     ],
     "src/mesh/cad-builder.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -605,6 +609,9 @@
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-units.test.ts"
+    ],
+    "src/mesh/section-index.ts": [
+      "test/unit/mesh-section-index.test.ts"
     ],
     "src/mesh/stl.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -694,6 +701,8 @@
     "src/scan-work.ts": [
       "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-section-index.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
@@ -832,6 +841,8 @@
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-dfm-cost.test.ts",
+      "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
@@ -1318,6 +1329,15 @@
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
     ],
+    "test/unit/mesh-dfm-cost.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/scan-work.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-dfm-curved.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/mesh-dfm-orientation.test.ts": [
       "src/mesh/backend-dfm.ts",
       "src/worker/protocol.ts",
@@ -1402,6 +1422,11 @@
       "src/mesh/backend-png.ts",
       "src/mesh/cad-build.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-section-index.test.ts": [
+      "src/mesh/cad-build.ts",
+      "src/mesh/section-index.ts",
+      "src/scan-work.ts"
     ],
     "test/unit/mesh-unit-scan.test.ts": [
       "src/errors.ts",
