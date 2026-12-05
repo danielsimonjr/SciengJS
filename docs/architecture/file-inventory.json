@@ -1,11 +1,11 @@
 {
-  "totalFiles": 404,
+  "totalFiles": 403,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 126,
     "test-only": 0,
     "orphan": 7,
-    "test": 230,
+    "test": 229,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 133,
-    "tests": 230
+    "tests": 229
   },
   "byPackage": {
-    "(root)": 278,
+    "(root)": 277,
     "@danielsimonjr/sciengjs": 126
   },
   "files": [
@@ -1112,13 +1112,6 @@
       "area": "tests",
       "disposition": "test",
       "loc": 141
-    },
-    {
-      "file": "test/integration/zz-diag-tree.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 61
     },
     {
       "file": "test/mutation/run-mutants.mjs",

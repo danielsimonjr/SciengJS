@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 404,
+    "totalFiles": 403,
     "totalModules": 3,
     "totalExports": 958
   },
@@ -6866,47 +6866,6 @@
         ],
         "exports": []
       },
-      "test/integration/zz-diag-tree.test.ts": {
-        "externalDependencies": [
-          "bun:test"
-        ],
-        "nodeDependencies": [
-          "node:child_process",
-          "node:fs"
-        ],
-        "internalDependencies": [
-          {
-            "file": "src/browser/processes.ts",
-            "imports": [
-              "groupHasLiveProcess",
-              "killProcessTrees"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/timer.ts",
-            "imports": [
-              "sleep"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/worker/run.ts",
-            "imports": [
-              "runInWorker"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/settings.ts",
-            "imports": [
-              "testSettings"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
       "test/mutation/run-mutants.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -13414,10 +13373,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 404,
-    "totalSourceFiles": 404,
+    "totalTypeScriptFiles": 403,
+    "totalSourceFiles": 403,
     "totalModules": 3,
-    "totalLinesOfCode": 52515,
+    "totalLinesOfCode": 52454,
     "totalExports": 958,
     "entryRoots": 125,
     "reachableFiles": 126,

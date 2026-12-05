@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 132,
-    "totalTestFiles": 170,
+    "totalTestFiles": 169,
     "testedCount": 98,
     "untestedCount": 34,
     "coveragePercent": "74.2",
@@ -199,7 +199,6 @@
     "src/browser/processes.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-render.test.ts",
-      "test/integration/zz-diag-tree.test.ts",
       "test/unit/process-group.test.ts",
       "test/unit/process-guard.test.ts"
     ],
@@ -769,7 +768,6 @@
     ],
     "src/tex/wasm.ts": [],
     "src/timer.ts": [
-      "test/integration/zz-diag-tree.test.ts",
       "test/unit/options-contract.test.ts"
     ],
     "src/types.ts": [
@@ -832,7 +830,6 @@
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
-      "test/integration/zz-diag-tree.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
@@ -976,11 +973,6 @@
       "src/types.ts"
     ],
     "test/integration/viewer-watch.test.ts": [],
-    "test/integration/zz-diag-tree.test.ts": [
-      "src/browser/processes.ts",
-      "src/timer.ts",
-      "src/worker/run.ts"
-    ],
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
