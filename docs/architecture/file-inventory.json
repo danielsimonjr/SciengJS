@@ -54,7 +54,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 742
+      "loc": 760
     },
     {
       "file": "src/assets.ts",
@@ -1349,7 +1349,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 811
+      "loc": 848
     },
     {
       "file": "test/scripts/release-procedure.test.mjs",

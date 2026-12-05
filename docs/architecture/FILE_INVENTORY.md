@@ -48,7 +48,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 99 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 41 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 110 |
-| `scripts/release-guard.mjs` | (root) | tools | tool | 742 |
+| `scripts/release-guard.mjs` | (root) | tools | tool | 760 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 24 |
@@ -233,7 +233,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 179 |
 | `test/scripts/embedded-versions.test.mjs` | (root) | tests | test | 63 |
 | `test/scripts/package-scripts.test.mjs` | (root) | tests | test | 65 |
-| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 811 |
+| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 848 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
