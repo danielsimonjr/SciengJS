@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 204,
+    "totalTestFiles": 205,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -538,6 +538,7 @@
       "test/unit/mesh-dfm-cost.test.ts",
       "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
+      "test/unit/mesh-dfm-reach.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-finite.test.ts"
     ],
@@ -951,6 +952,7 @@
       "test/unit/mesh-dfm-cost.test.ts",
       "test/unit/mesh-dfm-curved.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
+      "test/unit/mesh-dfm-reach.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
@@ -1519,6 +1521,10 @@
       "src/mesh/backend-dfm.ts",
       "src/worker/protocol.ts",
       "src/mesh/part-frame.ts"
+    ],
+    "test/unit/mesh-dfm-reach.test.ts": [
+      "src/mesh/backend-dfm.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/mesh-dfm.test.ts": [
       "src/mesh/backend-dfm.ts",

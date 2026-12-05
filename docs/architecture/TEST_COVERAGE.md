@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 141 |
-| Total Test Files | 204 |
+| Total Test Files | 205 |
 | Source Files with Tests | 105 |
 | Source Files without Tests | 36 |
 | Coverage (raw, direct-import) | **74.5%** |
@@ -146,7 +146,7 @@ The following 36 source files are not directly imported by any test file:
 | `mermaid/sequence.ts` | `mermaid-linear-scan.test.ts`, `mermaid-sequence.test.ts`, `mermaid-xml.test.ts`, `nesting.test.ts` |
 | `mermaid/state.ts` | `mermaid-linear-scan.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts` |
 | `mesh/backend-3mf.ts` | `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts` |
-| `mesh/backend-dfm.ts` | `cad-names.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-finite.test.ts` |
+| `mesh/backend-dfm.ts` | `cad-names.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm-reach.test.ts`, `mesh-dfm.test.ts`, `mesh-finite.test.ts` |
 | `mesh/backend-dxf.ts` | `cad-names.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-dxf.test.ts` |
 | `mesh/backend-glb.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts` |
 | `mesh/backend-html.ts` | `cad-build.test.ts`, `cad-names.test.ts`, `mesh-finite.test.ts` |
@@ -205,7 +205,7 @@ The following 36 source files are not directly imported by any test file:
 | `src/timer.ts` | `options-contract.test.ts` |
 | `src/types.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `capability-routes.test.ts`, `corpus-coverage.test.ts`, `error-column.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-dxf.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `options-render.test.ts`, `render-bom.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
-| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `stage-network.test.ts`, `worker-reap.test.ts` |
+| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm-reach.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `stage-network.test.ts`, `worker-reap.test.ts` |
 | `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `worker/thrown.ts` | `worker-wasm-limit.test.ts` |
 
@@ -332,6 +332,7 @@ The following 36 source files are not directly imported by any test file:
 | `unit/mesh-dfm-cost.test.ts` | 3 files |
 | `unit/mesh-dfm-curved.test.ts` | 2 files |
 | `unit/mesh-dfm-orientation.test.ts` | 3 files |
+| `unit/mesh-dfm-reach.test.ts` | 2 files |
 | `unit/mesh-dfm.test.ts` | 5 files |
 | `unit/mesh-drawing-limit.test.ts` | 10 files |
 | `unit/mesh-drawing.test.ts` | 7 files |

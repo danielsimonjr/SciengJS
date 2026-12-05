@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 468
+  totalFiles: 469
   totalModules: 3
   totalExports: 1079
 modules:
@@ -8018,6 +8018,24 @@ modules:
             - partAxes
           typeOnly: false
       exports: []
+    test/unit/mesh-dfm-reach.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/backend-dfm.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/mesh-dfm.test.ts:
       externalDependencies:
         - bun:test
@@ -10235,10 +10253,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 468
-  totalSourceFiles: 468
+  totalTypeScriptFiles: 469
+  totalSourceFiles: 469
   totalModules: 3
-  totalLinesOfCode: 60837
+  totalLinesOfCode: 60894
   totalExports: 1079
   entryRoots: 134
   reachableFiles: 135
@@ -10247,7 +10265,7 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 143
+  totalTypeOnlyImports: 144
   noImporterFileCount: 8
   unusedExportsCount: 73
   circularDepsTruncated: false
