@@ -97,14 +97,18 @@
       "svgDocumentToPng"
     ],
     "html": [
+      "BLOCKED_IPV4",
+      "BLOCKED_IPV6",
+      "IMAGE_CONCURRENCY",
       "convertHtml",
       "convertPage",
       "createImageFetcher",
       "decodeDataUrl",
       "extensionForMime",
       "htmlToMarkdown",
+      "inPool",
+      "isBlockedAddress",
       "isDropped",
-      "isPrivateAddress",
       "render"
     ],
     "math": [

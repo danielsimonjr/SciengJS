@@ -1,11 +1,11 @@
 {
-  "totalFiles": 384,
+  "totalFiles": 386,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 123,
+    "build-entry": 124,
     "test-only": 0,
     "orphan": 7,
-    "test": 213,
+    "test": 214,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 41,
-    "src": 130,
-    "tests": 213
+    "src": 131,
+    "tests": 214
   },
   "byPackage": {
-    "(root)": 261,
-    "@danielsimonjr/sciengjs": 123
+    "(root)": 262,
+    "@danielsimonjr/sciengjs": 124
   },
   "files": [
     {
@@ -218,6 +218,13 @@
       "loc": 17
     },
     {
+      "file": "src/html/address.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 107
+    },
+    {
       "file": "src/html/backend-md.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -236,7 +243,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 190
+      "loc": 165
     },
     {
       "file": "src/html/images.ts",
@@ -257,7 +264,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 89
+      "loc": 122
     },
     {
       "file": "src/index.ts",
@@ -1188,7 +1195,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 30
+      "loc": 41
     },
     {
       "file": "test/node/math.node.mjs",
@@ -1793,6 +1800,13 @@
       "loc": 23
     },
     {
+      "file": "test/unit/html-address.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 164
+    },
+    {
       "file": "test/unit/html-convert-escape.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1811,7 +1825,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 153
+      "loc": 166
     },
     {
       "file": "test/unit/html-md-render.test.ts",

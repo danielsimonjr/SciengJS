@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 67
+- **Potentially unused exports**: 68
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 61
+  - **Referenced in their own module**: 62
   - **Not classified**: 0
 
 ## Caveats
@@ -86,6 +86,7 @@ No other file imports these names, but their own module uses them.
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
+- `src/html/address.ts`: `BlockedRange`
 - `src/html/backend-md.ts`: `render`
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`
 - `src/html/fetch-image.ts`: `ImageFetcherOptions`

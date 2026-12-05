@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 384,
+    "totalFiles": 386,
     "totalModules": 3,
-    "totalExports": 914
+    "totalExports": 919
   },
   "modules": {
     "tools": {
@@ -1615,6 +1615,19 @@
           "escapeRecord"
         ]
       },
+      "src/html/address.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:net"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "BlockedRange",
+          "BLOCKED_IPV4",
+          "BLOCKED_IPV6",
+          "isBlockedAddress"
+        ]
+      },
       "src/html/backend-md.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -1708,12 +1721,18 @@
               "timeoutSignal"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/html/address.ts",
+            "imports": [
+              "isBlockedAddress"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
           "LookupAll",
           "ImageFetcherOptions",
-          "isPrivateAddress",
           "createImageFetcher"
         ]
       },
@@ -1786,6 +1805,8 @@
         "exports": [
           "PageOptions",
           "PageResult",
+          "IMAGE_CONCURRENCY",
+          "inPool",
           "convertPage"
         ]
       },
@@ -6826,6 +6847,8 @@
         "nodeDependencies": [
           "node:assert/strict",
           "node:child_process",
+          "node:fs",
+          "node:os",
           "node:path",
           "node:test",
           "node:url"
@@ -9123,6 +9146,44 @@
         ],
         "exports": []
       },
+      "test/unit/html-address.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:http",
+          "node:net"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/html/address.ts",
+            "imports": [
+              "BLOCKED_IPV4",
+              "BLOCKED_IPV6",
+              "isBlockedAddress"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/html/fetch-image.ts",
+            "imports": [
+              "createImageFetcher",
+              "LookupAll"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/html/md.ts",
+            "imports": [
+              "convertPage",
+              "IMAGE_CONCURRENCY",
+              "inPool"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/html-convert-escape.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -9186,10 +9247,16 @@
         ],
         "internalDependencies": [
           {
+            "file": "src/html/address.ts",
+            "imports": [
+              "isBlockedAddress"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/html/fetch-image.ts",
             "imports": [
               "createImageFetcher",
-              "isPrivateAddress",
               "LookupAll"
             ],
             "typeOnly": false
@@ -12517,13 +12584,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 384,
-    "totalSourceFiles": 384,
+    "totalTypeScriptFiles": 386,
+    "totalSourceFiles": 386,
     "totalModules": 3,
-    "totalLinesOfCode": 49836,
-    "totalExports": 914,
-    "entryRoots": 122,
-    "reachableFiles": 123,
+    "totalLinesOfCode": 50139,
+    "totalExports": 919,
+    "entryRoots": 123,
+    "reachableFiles": 124,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
@@ -12531,18 +12598,18 @@
     "typeOnlyCircularDeps": 0,
     "totalTypeOnlyImports": 124,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 67,
+    "unusedExportsCount": 68,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
-    "totalInterfaces": 173,
-    "totalFunctions": 389,
+    "totalInterfaces": 174,
+    "totalFunctions": 390,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 109,
+    "totalConstants": 112,
     "totalReExports": 196
   },
   "reachability": {
@@ -12580,6 +12647,7 @@
       "src/graph/dot.ts",
       "src/graph/image.ts",
       "src/graph/text.ts",
+      "src/html/address.ts",
       "src/html/backend-md.ts",
       "src/html/convert.ts",
       "src/html/fetch-image.ts",
@@ -12670,7 +12738,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 123,
+    "reachableCount": 124,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

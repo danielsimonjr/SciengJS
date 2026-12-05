@@ -441,6 +441,10 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
   - An inline SVG becomes an asset file and an image link.
   - An image keeps its URL. The option `downloadImages: true` saves each image as an asset. The download follows the network rules of the configuration.
   - A remote download uses http or https only. The engine follows a maximum of three redirects. Each hop must resolve to public addresses only: the engine refuses loopback, private, link-local and unspecified addresses. The reply must have an `image/*` type. The download must be in the limits `imageTimeoutMs` and `maxImageBytes`. A refused image keeps its URL and gives a warning.
+  - Invariant I5: the fetcher refuses each address that is not public. One table, `src/html/address.ts`, holds the blocked ranges. It covers the IANA special-purpose registries of IPv4 and IPv6, multicast, the reserved range 240/4 and the limited broadcast address. It also covers the NAT64 prefixes 64:ff9b::/96 and 64:ff9b:1::/48, the IPv4-compatible range ::/96, Teredo (in 2001::/23), unique-local, link-local, site-local and the documentation ranges. For an IPv4-mapped address (::ffff:0:0/96) and a 6to4 address (2002::/16), the IPv4 address in it decides.
+  - The fetcher checks the address that the connection uses. A host name is resolved once, by the lookup of the connection, and the connection uses an address that passed the check. An IP address is checked before the request. The check applies to each redirect hop.
+  - The lookup is inside the time limit `imageTimeoutMs` of the download. A lookup that does not answer ends with the limit, and the image gives a warning.
+  - The remote images of one page download at most 4 at a time. A stalled host costs its own image the limit, not the whole render. The asset names keep the document order. A failed image keeps its URL and gives a warning.
 
 ## Configuration
 

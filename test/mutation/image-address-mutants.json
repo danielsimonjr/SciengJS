@@ -1,0 +1,172 @@
+{
+  "mutants": [
+    {
+      "id": "ia-1",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  { prefix: \"100.64.0.0\", bits: 10, reason: \"shared address space (CGNAT)\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-2",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "{ prefix: \"100.64.0.0\", bits: 10,",
+      "replacement": "{ prefix: \"100.64.0.0\", bits: 11,",
+      "equivalent": null
+    },
+    {
+      "id": "ia-3",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "{ prefix: \"198.18.0.0\", bits: 15,",
+      "replacement": "{ prefix: \"198.18.0.0\", bits: 16,",
+      "equivalent": null
+    },
+    {
+      "id": "ia-4",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "{ prefix: \"240.0.0.0\", bits: 4,",
+      "replacement": "{ prefix: \"240.0.0.0\", bits: 5,",
+      "equivalent": null
+    },
+    {
+      "id": "ia-5",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  { prefix: \"64:ff9b::\", bits: 96, reason: \"NAT64 well-known prefix\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-6",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  { prefix: \"64:ff9b:1::\", bits: 48, reason: \"NAT64 local-use prefix\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-7",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  { prefix: \"::\", bits: 96, reason: \"unspecified, loopback and IPv4-compatible\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-8",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  if (v6 >> 32n === IPV4_MAPPED) return inTable(v6 & 0xffffffffn, BLOCKED_IPV4, 32, ipv4Value);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-9",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  if (v6 >> 112n === SIX_TO_FOUR) return inTable((v6 >> 80n) & 0xffffffffn, BLOCKED_IPV4, 32, ipv4Value);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-10",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "inTable((v6 >> 80n) & 0xffffffffn",
+      "replacement": "inTable((v6 >> 64n) & 0xffffffffn",
+      "equivalent": null
+    },
+    {
+      "id": "ia-11",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  if (v6 === undefined) return true;",
+      "replacement": "  if (v6 === undefined) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "ia-12",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "    const shift = BigInt(width - range.bits);",
+      "replacement": "    const shift = BigInt(width - range.bits - 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ia-13",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  { prefix: \"2001::\", bits: 23,",
+      "replacement": "  { prefix: \"2001::\", bits: 32,",
+      "equivalent": null
+    },
+    {
+      "id": "ia-14",
+      "file": "src/html/address.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  if (addr.length >= 2 && addr.startsWith(\"[\") && addr.endsWith(\"]\")) addr = addr.slice(1, -1);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ia-15",
+      "file": "src/html/fetch-image.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "  if (isIP(host) !== 0 && !permitted(host, allowLoopback)) throw",
+      "replacement": "  if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ia-16",
+      "file": "src/html/fetch-image.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "        const bad = all.find((a) => !permitted(a.address, allowLoopback));\n        if (bad !== undefined) throw new Error(`the host ${hostname} resolves",
+      "replacement": "        const bad = all.find((a) => !permitted(a.address, allowLoopback) && false);\n        if (bad !== undefined) throw new Error(`the host ${hostname} resolves",
+      "equivalent": null
+    },
+    {
+      "id": "ia-18",
+      "file": "src/html/fetch-image.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "      if (signal.aborted) throw new Error(`the download did not finish in time",
+      "replacement": "      if (false) throw new Error(`the download did not finish in time",
+      "equivalent": null
+    },
+    {
+      "id": "ia-19",
+      "file": "src/html/md.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "export const IMAGE_CONCURRENCY = 4;",
+      "replacement": "export const IMAGE_CONCURRENCY = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ia-20",
+      "file": "src/html/md.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "Array.from({ length: Math.min(limit, items.length) }, runner)",
+      "replacement": "Array.from({ length: items.length }, runner)",
+      "equivalent": null
+    },
+    {
+      "id": "ia-21",
+      "file": "src/html/md.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "      job.done({ failure: err instanceof Error ? err.message : String(err) });",
+      "replacement": "      job.done({});",
+      "equivalent": null
+    },
+    {
+      "id": "ia-22",
+      "file": "src/html/md.ts",
+      "test": "test/unit/html-address.test.ts",
+      "original": "    counter.count += 1;\n    const name = `image-",
+      "replacement": "    const name = `image-",
+      "equivalent": null
+    }
+  ]
+}

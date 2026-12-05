@@ -47,7 +47,7 @@ The codebase is organized into the following modules:
 - **root**: 10 files
 - **browser**: 13 files
 - **graph**: 7 files
-- **html**: 6 files
+- **html**: 7 files
 - **entry**: 1 file
 - **math**: 6 files
 - **mermaid**: 11 files
@@ -538,6 +538,20 @@ The codebase is organized into the following modules:
 
 ## Html Dependencies
 
+### `src/html/address.ts` - The one table of the addresses that the image fetcher refuses. It holds the IANA special-purpose ranges of IPv4 and
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `net` | `isIP` |
+
+**Exports:**
+- Interfaces: `BlockedRange`
+- Functions: `isBlockedAddress`
+- Constants: `BLOCKED_IPV4`, `BLOCKED_IPV6`
+
+---
+
 ### `src/html/backend-md.ts` - backend-md module
 
 **Node.js Built-in Dependencies:**
@@ -573,7 +587,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/html/fetch-image.ts` - True when the address is loopback, private, link-local or unspecified:
+### `src/html/fetch-image.ts` - Checks the scheme and the host before the request. An IP address is checked here, because a connection to an IP
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -587,11 +601,12 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./images.ts` | `FetchedImage, FetchImage` | Import (type-only) |
 | `../timer.ts` | `timeoutSignal` | Import |
+| `./address.ts` | `isBlockedAddress` | Import |
 
 **Exports:**
 - Interfaces: `ImageFetcherOptions`
 - Types: `LookupAll`
-- Functions: `isPrivateAddress`, `createImageFetcher`
+- Functions: `createImageFetcher`
 
 ---
 
@@ -633,7 +648,8 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `PageOptions`, `PageResult`
-- Functions: `convertPage`
+- Functions: `inPool`, `convertPage`
+- Constants: `IMAGE_CONCURRENCY`
 
 ---
 
@@ -2337,130 +2353,131 @@ graph TD
     end
 
     subgraph Html
-        N28[backend-md]
-        N29[convert]
-        N30[fetch-image]
-        N31[images]
-        N32[index]
-        N33[md]
+        N28[address]
+        N29[backend-md]
+        N30[convert]
+        N31[fetch-image]
+        N32[images]
+        N33[index]
+        N34[md]
     end
 
     subgraph Entry
-        N34[index]
+        N35[index]
     end
 
     subgraph Math
-        N35[backend-pdf]
-        N36[backend-png]
-        N37[backend-svg]
-        N38[font-ranges]
-        N39[index]
-        N40[tex]
+        N36[backend-pdf]
+        N37[backend-png]
+        N38[backend-svg]
+        N39[font-ranges]
+        N40[index]
+        N41[tex]
     end
 
     subgraph Mermaid
-        N41[backend-pdf]
-        N42[backend-png]
-        N43[backend-svg]
-        N44[browser]
-        N45[class]
-        N46[common]
-        N47[index]
-        N48[render]
-        N49[sequence-layout]
-        N50[sequence]
-        N51[...1 more]
+        N42[backend-pdf]
+        N43[backend-png]
+        N44[backend-svg]
+        N45[browser]
+        N46[class]
+        N47[common]
+        N48[index]
+        N49[render]
+        N50[sequence-layout]
+        N51[sequence]
+        N52[...1 more]
     end
 
     subgraph Mesh
-        N52[backend-3mf]
-        N53[backend-dfm]
-        N54[backend-dxf]
-        N55[backend-glb]
-        N56[backend-html]
-        N57[backend-pdf]
-        N58[backend-png]
-        N59[backend-stl]
-        N60[cad-build]
-        N61[cad-builder]
-        N62[...19 more]
+        N53[backend-3mf]
+        N54[backend-dfm]
+        N55[backend-dxf]
+        N56[backend-glb]
+        N57[backend-html]
+        N58[backend-pdf]
+        N59[backend-png]
+        N60[backend-stl]
+        N61[cad-build]
+        N62[cad-builder]
+        N63[...19 more]
     end
 
     subgraph Plot
-        N63[backend-html]
-        N64[backend-pdf]
-        N65[backend-png]
-        N66[backend-svg]
-        N67[control]
-        N68[index]
-        N69[plotter]
-        N70[reader]
-        N71[ticks]
+        N64[backend-html]
+        N65[backend-pdf]
+        N66[backend-png]
+        N67[backend-svg]
+        N68[control]
+        N69[index]
+        N70[plotter]
+        N71[reader]
+        N72[ticks]
     end
 
     subgraph Raster
-        N72[index]
-        N73[warnings]
+        N73[index]
+        N74[warnings]
     end
 
     subgraph Svg
-        N74[safe]
+        N75[safe]
     end
 
     subgraph Sysml
-        N75[backend-pdf]
-        N76[backend-png]
-        N77[backend-svg]
-        N78[index]
-        N79[parse]
-        N80[render]
-        N81[tokens]
-        N82[views]
+        N76[backend-pdf]
+        N77[backend-png]
+        N78[backend-svg]
+        N79[index]
+        N80[parse]
+        N81[render]
+        N82[tokens]
+        N83[views]
     end
 
     subgraph Tex
-        N83[backend-pdf]
-        N84[backend-png]
-        N85[backend-svg]
-        N86[bundles]
-        N87[detect]
-        N88[dvi]
-        N89[host]
-        N90[index]
-        N91[preamble]
-        N92[render]
-        N93[...7 more]
+        N84[backend-pdf]
+        N85[backend-png]
+        N86[backend-svg]
+        N87[bundles]
+        N88[detect]
+        N89[dvi]
+        N90[host]
+        N91[index]
+        N92[preamble]
+        N93[render]
+        N94[...7 more]
     end
 
     subgraph Worker
-        N94[entry]
-        N95[protocol]
-        N96[run]
+        N95[entry]
+        N96[protocol]
+        N97[run]
     end
 
     subgraph Trials/t1-graph
-        N97[compare-layout.mjs]
-        N98[make-sources.mjs]
-        N99[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N98[compare-layout.mjs]
+        N99[make-sources.mjs]
         N100[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N101[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N101[index.cjs]
+        N102[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N102[pinned.js]
-        N103[measure.mjs]
+        N103[pinned.js]
+        N104[measure.mjs]
     end
 
     N0 --> N3
-    N10 --> N95
+    N10 --> N96
     N10 --> N16
-    N11 --> N95
+    N11 --> N96
     N11 --> N16
     N12 --> N3
     N12 --> N7
@@ -2477,61 +2494,61 @@ graph TD
     N2 --> N3
     N2 --> N4
     N2 --> N5
+    N2 --> N97
     N2 --> N96
-    N2 --> N95
     N2 --> N8
     N21 --> N3
-    N21 --> N95
-    N21 --> N44
+    N21 --> N96
+    N21 --> N45
     N21 --> N24
     N21 --> N27
     N22 --> N3
     N22 --> N0
-    N22 --> N95
+    N22 --> N96
     N22 --> N24
     N22 --> N27
-    N22 --> N72
     N22 --> N73
+    N22 --> N74
     N23 --> N3
-    N23 --> N95
+    N23 --> N96
     N23 --> N24
     N23 --> N27
     N24 --> N3
-    N24 --> N74
+    N24 --> N75
     N24 --> N25
     N26 --> N24
-    N27 --> N74
-    N28 --> N95
-    N28 --> N3
-    N28 --> N16
-    N28 --> N33
-    N28 --> N30
-    N30 --> N31
-    N30 --> N7
-    N32 --> N29
-    N33 --> N29
-    N33 --> N31
-    N33 --> N1
-    N33 --> N8
-    N34 --> N2
-    N34 --> N5
+    N27 --> N75
+    N29 --> N96
+    N29 --> N3
+    N29 --> N16
+    N29 --> N34
+    N29 --> N31
+    N31 --> N32
+    N31 --> N7
+    N31 --> N28
+    N33 --> N30
+    N34 --> N30
+    N34 --> N32
     N34 --> N1
     N34 --> N8
-    N34 --> N3
+    N35 --> N2
+    N35 --> N5
+    N35 --> N1
+    N35 --> N8
     N35 --> N3
-    N35 --> N44
-    N35 --> N95
-    N35 --> N40
     N36 --> N3
-    N36 --> N22
-    N36 --> N95
-    N36 --> N40
+    N36 --> N45
+    N36 --> N96
+    N36 --> N41
     N37 --> N3
-    N37 --> N95
-    N37 --> N40
-    N39 --> N40
-    N40 --> N3
-    N40 --> N38
+    N37 --> N22
+    N37 --> N96
+    N37 --> N41
+    N38 --> N3
+    N38 --> N96
+    N38 --> N41
+    N40 --> N41
+    N41 --> N3
 ```
 
 ---
@@ -2541,14 +2558,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 384 |
+| Total Source Files | 386 |
 | Subsystems | 18 |
-| Total Lines of Code | 49836 |
-| Total Exports | 914 |
+| Total Lines of Code | 50139 |
+| Total Exports | 919 |
 | Total Re-exports | 196 |
 | Total Classes | 8 |
-| Total Interfaces | 173 |
-| Total Functions | 389 |
+| Total Interfaces | 174 |
+| Total Functions | 390 |
 | Total Type Guards | 7 |
 | Total Enums | 0 |
 | Type-only Imports | 124 |

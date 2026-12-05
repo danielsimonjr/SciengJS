@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 129,
-    "totalTestFiles": 155,
-    "testedCount": 96,
+    "totalSourceFiles": 130,
+    "totalTestFiles": 156,
+    "testedCount": 97,
     "untestedCount": 33,
-    "coveragePercent": "74.4",
+    "coveragePercent": "74.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 129,
-      "testedActive": 96,
+      "activeFiles": 130,
+      "testedActive": 97,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "74.4",
+      "percent": "74.6",
       "breakdown": {
         "active_untested": 33
       }
@@ -74,6 +74,7 @@
     "src/graph/dot.ts",
     "src/graph/image.ts",
     "src/graph/text.ts",
+    "src/html/address.ts",
     "src/html/convert.ts",
     "src/html/fetch-image.ts",
     "src/html/images.ts",
@@ -329,12 +330,17 @@
     "src/graph/text.ts": [
       "test/unit/graph-svg-backend.test.ts"
     ],
+    "src/html/address.ts": [
+      "test/unit/html-address.test.ts",
+      "test/unit/html-fetch-image.test.ts"
+    ],
     "src/html/backend-md.ts": [],
     "src/html/convert.ts": [
       "test/unit/html-convert-escape.test.ts",
       "test/unit/html-convert.test.ts"
     ],
     "src/html/fetch-image.ts": [
+      "test/unit/html-address.test.ts",
       "test/unit/html-fetch-image.test.ts"
     ],
     "src/html/images.ts": [
@@ -343,6 +349,7 @@
     ],
     "src/html/index.ts": [],
     "src/html/md.ts": [
+      "test/unit/html-address.test.ts",
       "test/unit/html-convert-escape.test.ts",
       "test/unit/html-md-render.test.ts"
     ],
@@ -1089,6 +1096,11 @@
     "test/unit/heap-floor-bun.test.ts": [
       "src/config.ts"
     ],
+    "test/unit/html-address.test.ts": [
+      "src/html/address.ts",
+      "src/html/fetch-image.ts",
+      "src/html/md.ts"
+    ],
     "test/unit/html-convert-escape.test.ts": [
       "src/html/convert.ts",
       "src/html/md.ts",
@@ -1098,6 +1110,7 @@
       "src/html/convert.ts"
     ],
     "test/unit/html-fetch-image.test.ts": [
+      "src/html/address.ts",
       "src/html/fetch-image.ts"
     ],
     "test/unit/html-md-render.test.ts": [

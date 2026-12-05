@@ -1242,6 +1242,35 @@
       }
     },
     "html": {
+      "src/html/address.ts": {
+        "description": "The one table of the addresses that the image fetcher refuses. It holds the IANA special-purpose ranges of IPv4 and",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "net",
+            "imports": [
+              "isIP"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "BLOCKED_IPV4",
+          "BLOCKED_IPV6",
+          "isBlockedAddress"
+        ],
+        "interfaces": [
+          "BlockedRange"
+        ],
+        "functions": [
+          "isBlockedAddress"
+        ],
+        "constants": [
+          "BLOCKED_IPV4",
+          "BLOCKED_IPV6"
+        ]
+      },
       "src/html/backend-md.ts": {
         "description": "backend-md module",
         "externalDependencies": [],
@@ -1335,7 +1364,7 @@
         ]
       },
       "src/html/fetch-image.ts": {
-        "description": "True when the address is loopback, private, link-local or unspecified:",
+        "description": "Checks the scheme and the host before the request. An IP address is checked here, because a connection to an IP",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -1373,18 +1402,22 @@
             "imports": [
               "timeoutSignal"
             ]
+          },
+          {
+            "file": "./address.ts",
+            "imports": [
+              "isBlockedAddress"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "isPrivateAddress",
           "createImageFetcher"
         ],
         "interfaces": [
           "ImageFetcherOptions"
         ],
         "functions": [
-          "isPrivateAddress",
           "createImageFetcher"
         ]
       },
@@ -1474,6 +1507,8 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "IMAGE_CONCURRENCY",
+          "inPool",
           "convertPage"
         ],
         "interfaces": [
@@ -1481,7 +1516,11 @@
           "PageResult"
         ],
         "functions": [
+          "inPool",
           "convertPage"
+        ],
+        "constants": [
+          "IMAGE_CONCURRENCY"
         ]
       }
     },
@@ -6408,6 +6447,7 @@
     {
       "name": "Html",
       "files": [
+        "src/html/address.ts",
         "src/html/backend-md.ts",
         "src/html/convert.ts",
         "src/html/fetch-image.ts",
