@@ -783,9 +783,11 @@ function simplified(build: Build, shape: Section, min: number): Section {
 
 /** The vertices of a section, with a grid over their positions, so that a part reads only the vertices near it. */
 class SectionVertices {
+  private readonly list: readonly SectionVertex[];
   private readonly index: BoxIndex;
 
-  constructor(private readonly list: readonly SectionVertex[]) {
+  constructor(list: readonly SectionVertex[]) {
+    this.list = list;
     this.index = new BoxIndex(list.map((v): Box => ({ minX: v.x, minY: v.y, maxX: v.x, maxY: v.y })));
   }
 
