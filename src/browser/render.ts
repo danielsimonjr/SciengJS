@@ -690,12 +690,10 @@ async function stopBrowser(cdp: CdpConnection | undefined, child: BrowserProcess
 /**
  * The environment of the browser. Chrome on macOS and Linux keeps its crash database in the folder that
  * BREAKPAD_DUMP_LOCATION names, else in the folder of the user account. The variable puts it in the profile, so that the
- * crash handler writes nothing outside the job folder. Windows keeps the database in the profile already. Chrome on Linux
- * also makes temporary folders (`com.google.Chrome.*`) in the temporary folder of the system. The temporary variables name
- * the profile, so those folders go with the profile.
+ * crash handler writes nothing outside the job folder. Windows keeps the database in the profile already.
  */
 export function browserEnv(profile: string, base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
-  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, "Crashpad"), TMPDIR: profile, TMP: profile, TEMP: profile };
+  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, "Crashpad") };
 }
 
 /** The calls of `renderHtmlPage` that a test replaces. */

@@ -92,7 +92,7 @@
    "id": "life-12",
    "file": "src/browser/render.ts",
    "test": "test/unit/browser-env.test.ts",
-   "original": "  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\"), TMPDIR: profile, TMP: profile, TEMP: profile };",
+   "original": "  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
    "replacement": "  return { ...base };",
    "equivalent": null
   },
@@ -134,14 +134,6 @@
    "test": "test/integration/browser-render.test.ts",
    "original": "  return (await waitForGroupsGone([child.pid], end)).length === 0;",
    "replacement": "  return true;",
-   "equivalent": null
-  },
-  {
-   "id": "life-19",
-   "file": "src/browser/render.ts",
-   "test": "test/unit/browser-env.test.ts",
-   "original": ", TMPDIR: profile, TMP: profile, TEMP: profile }",
-   "replacement": " }",
    "equivalent": null
   }
  ]
