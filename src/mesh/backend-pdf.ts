@@ -22,13 +22,14 @@ function readTitle(options: Record<string, unknown>, fallback: string): string {
 
 /**
  * Draws the SVG of the third-angle drawing of a CAD document. The views come from one solid build. A model that does
- * not fit the sheet at 1:100 keeps that scale and gives a warning. A drawing with no contour rejects with E_INPUT. An
- * output over maxMemoryMb rejects with E_LIMIT before the writer starts.
+ * not fit the sheet at 1:100 keeps that scale and gives a warning. A drawing with no contour rejects with E_INPUT. A
+ * solid over maxDrawingFacets triangles rejects with E_LIMIT before the views are drawn. An output over maxMemoryMb
+ * rejects with E_LIMIT before the writer starts.
  */
 export async function cadDrawingSvg(request: WorkerJob["request"]): Promise<{ svg: string; warnings: string[] }> {
   const document = readCadRequest(request);
   const title = readTitle(request.options, document.model.name ?? "model");
-  const views = await drawCadViews(document, request.settings.maxCadFacets);
+  const views = await drawCadViews(document, request.settings.maxCadFacets, request.settings.maxDrawingFacets);
   if (views.top.length === 0) throw new RenderError("E_INPUT", "the drawing holds no contour");
   const needed = drawingByteLength(views);
   const limitBytes = Math.floor(request.settings.maxMemoryMb * 1048576);

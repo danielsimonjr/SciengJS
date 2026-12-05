@@ -142,6 +142,7 @@ async function renderChecked(
     maxCadFacets: cfg.maxCadFacets,
     maxChemChars: cfg.maxChemChars,
     maxMathChars: cfg.maxMathChars,
+    maxDrawingFacets: cfg.maxDrawingFacets,
     maxImageBytes: cfg.maxImageBytes,
     cacheDir: cfg.cacheDir,
     texBundleUrl: cfg.texBundleUrl,
@@ -194,12 +195,26 @@ export async function capabilitiesWithRegistry(
   const cfg = await loadConfig(options, configDeps);
   return PAIRS.map((pair) => {
     const registered = registry[registryKey(pair.type, pair.format)] !== undefined;
-    const browserReady = pair.stage !== "browser" || cfg.browser !== undefined;
-    const ready = registered && browserReady;
-    const cap: Capability = { type: pair.type, format: pair.format, stage: pair.stage, ready };
+    const cap: Capability = { type: pair.type, format: pair.format, stage: pair.stage, ...readiness(pair.stage, registered, cfg) };
     if (pair.note !== undefined) cap.note = pair.note;
-    if (!registered) cap.reason = "no backend is built in this release";
-    else if (!browserReady) cap.reason = "no browser path is configured (SCIENG_BROWSER)";
+    if (pair.routes !== undefined) {
+      cap.routes = pair.routes.map((spec) => ({
+        route: spec.route,
+        stage: spec.stage,
+        ...readiness(spec.stage, registered, cfg),
+        ...(spec.diagrams !== undefined ? { diagrams: [...spec.diagrams] } : {}),
+        ...(spec.option !== undefined ? { option: { ...spec.option } } : {}),
+      }));
+    }
     return cap;
   });
+}
+
+/** The readiness of one stage of a pair: ready when the registry has its backend and, for the browser stage, a browser is set. */
+function readiness(stage: string, registered: boolean, cfg: SciengConfig): { ready: boolean; reason?: string } {
+  if (!registered) return { ready: false, reason: "no backend is built in this release" };
+  if (stage === "browser" && cfg.browser === undefined) {
+    return { ready: false, reason: "no browser path is configured (SCIENG_BROWSER)" };
+  }
+  return { ready: true };
 }

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 439,
+  "totalFiles": 442,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 134,
+    "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 254,
+    "test": 256,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 44,
-    "src": 141,
-    "tests": 254
+    "src": 142,
+    "tests": 256
   },
   "byPackage": {
-    "(root)": 305,
-    "@danielsimonjr/sciengjs": 134
+    "(root)": 307,
+    "@danielsimonjr/sciengjs": 135
   },
   "files": [
     {
@@ -180,14 +180,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 314
+      "loc": 321
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 205
+      "loc": 220
     },
     {
       "file": "src/errors.ts",
@@ -299,7 +299,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 31
+      "loc": 32
     },
     {
       "file": "src/math/backend-pdf.ts",
@@ -390,7 +390,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 167
+      "loc": 155
+    },
+    {
+      "file": "src/mermaid/diagrams.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 21
     },
     {
       "file": "src/mermaid/index.ts",
@@ -474,7 +481,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 50
+      "loc": 51
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -495,7 +502,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 984
+      "loc": 990
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -663,7 +670,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 64
+      "loc": 104
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -957,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 85
+      "loc": 107
     },
     {
       "file": "src/version.ts",
@@ -978,7 +985,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 76
+      "loc": 78
     },
     {
       "file": "src/worker/run.ts",
@@ -1454,7 +1461,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 216
+      "loc": 227
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1608,7 +1615,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 30
+      "loc": 31
     },
     {
       "file": "test/support/stubs/stub-browser-crash.ts",
@@ -1919,6 +1926,13 @@
       "loc": 79
     },
     {
+      "file": "test/unit/capability-routes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
+    },
+    {
       "file": "test/unit/cleanup-failure.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1937,7 +1951,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 294
+      "loc": 297
     },
     {
       "file": "test/unit/error-column.test.ts",
@@ -2241,6 +2255,13 @@
       "loc": 681
     },
     {
+      "file": "test/unit/mesh-drawing-limit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 114
+    },
+    {
       "file": "test/unit/mesh-drawing.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2371,7 +2392,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 186
+      "loc": 187
     },
     {
       "file": "test/unit/options-render.test.ts",

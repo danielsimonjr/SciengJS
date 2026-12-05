@@ -1,6 +1,5 @@
 {
   "workflowFolder": ".github/workflows",
-  "ignoredWorkflows": "^trial-",
   "bunTestFiles": "\\.(test|spec)\\.[cm]?[jt]sx?$",
   "nodeTestFiles": "\\.node\\.mjs$",
   "gateScriptFolders": [
