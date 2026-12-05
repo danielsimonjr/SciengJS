@@ -7,7 +7,7 @@ import { renderWithRegistry } from "../../src/core.ts";
 import { RenderError } from "../../src/errors.ts";
 import { DEFAULT_REGISTRY, type Registry } from "../../src/registry.ts";
 import { findBundle, loadBundleBytes, texCoreFiles, unpackBundle } from "../../src/tex/bundles.ts";
-import { scanWork } from "../../src/tex/scan-work.ts";
+import { scanWork } from "../../src/scan-work.ts";
 import { loadCore } from "../../src/tex/stage.ts";
 import { ISOLATED_CONFIG_DEPS, TEST_REGISTRY } from "../support/test-registry.ts";
 import { testSettings } from "../support/settings.ts";

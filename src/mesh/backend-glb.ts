@@ -3,10 +3,7 @@ import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { writeGlb } from "./glb.ts";
 import { buildCad } from "./cad-build.ts";
 import { parseCadDocument, type CadDocument } from "./cad-document.ts";
-import { readCad, type CadFormat, type CadMesh, type LinearUnit } from "./read.ts";
-
-/** The linear units that the STEP and IGES readers accept. Each value has one definition, here. */
-const LINEAR_UNITS: readonly LinearUnit[] = ["millimeter", "meter"];
+import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit } from "./read.ts";
 
 /** The default linear unit of the STEP and IGES readers. */
 const DEFAULT_LINEAR_UNIT: LinearUnit = "millimeter";
@@ -58,7 +55,7 @@ export function readMeshOptions(format: CadFormat, options: Record<string, unkno
   }
   const unit = options.linearUnit ?? DEFAULT_LINEAR_UNIT;
   if (!(LINEAR_UNITS as readonly unknown[]).includes(unit)) {
-    throw new RenderError("E_INPUT", "option linearUnit must be millimeter or meter");
+    throw new RenderError("E_INPUT", `option linearUnit must be ${LINEAR_UNITS.slice(0, -1).join(", ")} or ${LINEAR_UNITS[LINEAR_UNITS.length - 1]}`);
   }
   return { linearUnit: unit as LinearUnit };
 }

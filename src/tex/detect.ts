@@ -1,6 +1,6 @@
 import { RenderError } from "../errors.ts";
 import libraryTable from "./libraries.json" with { type: "json" };
-import { count, countRead, indexFrom } from "./scan-work.ts";
+import { count, countRead, indexFrom } from "../scan-work.ts";
 
 /**
  * Package detection of the TeX stage.

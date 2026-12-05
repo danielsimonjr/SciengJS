@@ -1,10 +1,14 @@
 import { RenderError } from "../errors.ts";
+import { checkFileUnit } from "./file-unit.ts";
 
 /** The CAD input formats that occt-import-js reads. */
 export type CadFormat = "step" | "iges" | "brep";
 
-/** The linear units that the STEP and IGES readers accept. The default is millimeter. */
-export type LinearUnit = "millimeter" | "meter";
+/** The output units of the STEP and IGES readers, from the list of occt-import-js. The default is millimeter. */
+export const LINEAR_UNITS = ["millimeter", "centimeter", "meter", "inch", "foot"] as const;
+
+/** An output unit of the STEP and IGES readers. */
+export type LinearUnit = (typeof LINEAR_UNITS)[number];
 
 /** One face of a mesh. The triangles first to last (inclusive) belong to the face. */
 export interface CadFace {
@@ -90,9 +94,11 @@ function toCadMesh(mesh: OcctMesh): CadMesh {
 
 /**
  * Reads a STEP, IGES or BREP file to meshes. The linear unit applies to STEP and IGES only.
- * A file that the reader does not accept rejects with E_INPUT.
+ * A file that the reader does not accept rejects with E_INPUT. A STEP or IGES file with a length unit that the reader
+ * does not convert rejects with E_UNSUPPORTED, and the message names the unit.
  */
 export async function readCad(format: CadFormat, bytes: Uint8Array, linearUnit: LinearUnit = "millimeter"): Promise<CadMesh[]> {
+  if (format !== "brep") checkFileUnit(format, bytes);
   const occt = await loadOcct();
   const read = occt[READER[format]] as (bytes: Uint8Array, params: unknown) => OcctResult;
   const params = format === "brep" ? null : { linearUnit };

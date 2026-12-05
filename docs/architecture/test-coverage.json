@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 127,
-    "totalTestFiles": 148,
-    "testedCount": 94,
+    "totalSourceFiles": 128,
+    "totalTestFiles": 150,
+    "testedCount": 95,
     "untestedCount": 33,
-    "coveragePercent": "74.0",
+    "coveragePercent": "74.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 127,
-      "testedActive": 94,
+      "activeFiles": 128,
+      "testedActive": 95,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "74.0",
+      "percent": "74.2",
       "breakdown": {
         "active_untested": 33
       }
@@ -106,6 +106,7 @@
     "src/mesh/drawing.ts",
     "src/mesh/dxf.ts",
     "src/mesh/edges.ts",
+    "src/mesh/file-unit.ts",
     "src/mesh/finite.ts",
     "src/mesh/glb.ts",
     "src/mesh/index.ts",
@@ -125,6 +126,7 @@
     "src/raster/index.ts",
     "src/raster/warnings.ts",
     "src/registry.ts",
+    "src/scan-work.ts",
     "src/svg/safe.ts",
     "src/sysml/parse.ts",
     "src/sysml/render.ts",
@@ -137,7 +139,6 @@
     "src/tex/host.ts",
     "src/tex/preamble.ts",
     "src/tex/render.ts",
-    "src/tex/scan-work.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
     "src/tex/tfm.ts",
@@ -247,6 +248,7 @@
       "test/unit/mermaid-registry.test.ts",
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-large.test.ts",
+      "test/unit/mesh-units.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
@@ -284,6 +286,7 @@
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
+      "test/unit/mesh-unit-scan.test.ts",
       "test/unit/plot-control.test.ts",
       "test/unit/plot-reader.test.ts",
       "test/unit/plot-svg.test.ts",
@@ -506,6 +509,10 @@
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-edges.test.ts"
     ],
+    "src/mesh/file-unit.ts": [
+      "test/unit/mesh-unit-scan.test.ts",
+      "test/unit/mesh-units.test.ts"
+    ],
     "src/mesh/finite.ts": [
       "test/unit/mesh-finite.test.ts"
     ],
@@ -532,7 +539,8 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-glb.test.ts",
-      "test/unit/mesh-limit.test.ts"
+      "test/unit/mesh-limit.test.ts",
+      "test/unit/mesh-units.test.ts"
     ],
     "src/mesh/stl.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -605,6 +613,7 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-large.test.ts",
+      "test/unit/mesh-units.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
@@ -613,6 +622,11 @@
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
+    ],
+    "src/scan-work.ts": [
+      "test/unit/mesh-unit-scan.test.ts",
+      "test/unit/tex-core-preload.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
     ],
     "src/svg/safe.ts": [
       "test/unit/mermaid-xml.test.ts",
@@ -674,10 +688,6 @@
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/run.ts": [],
-    "src/tex/scan-work.ts": [
-      "test/unit/tex-core-preload.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
-    ],
     "src/tex/specials.ts": [
       "test/unit/tex-specials.test.ts"
     ],
@@ -1236,6 +1246,17 @@
       "src/mesh/cad-build.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/mesh-unit-scan.test.ts": [
+      "src/errors.ts",
+      "src/mesh/file-unit.ts",
+      "src/scan-work.ts"
+    ],
+    "test/unit/mesh-units.test.ts": [
+      "src/core.ts",
+      "src/mesh/file-unit.ts",
+      "src/mesh/read.ts",
+      "src/registry.ts"
+    ],
     "test/unit/mesh-viewer.test.ts": [
       "src/core.ts",
       "src/registry.ts",
@@ -1348,7 +1369,7 @@
       "src/errors.ts",
       "src/registry.ts",
       "src/tex/bundles.ts",
-      "src/tex/scan-work.ts",
+      "src/scan-work.ts",
       "src/tex/stage.ts"
     ],
     "test/unit/tex-detect-scale.test.ts": [
@@ -1358,7 +1379,7 @@
       "src/types.ts",
       "src/tex/detect.ts",
       "src/tex/preamble.ts",
-      "src/tex/scan-work.ts"
+      "src/scan-work.ts"
     ],
     "test/unit/tex-detect.test.ts": [
       "src/tex/detect.ts"
