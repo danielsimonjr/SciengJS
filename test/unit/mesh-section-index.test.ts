@@ -54,6 +54,11 @@ describe("BoxIndex", () => {
     const index = new BoxIndex([{ minX: 0, minY: 0, maxX: 1, maxY: 1 }, { minX: 5, minY: 5, maxX: 6, maxY: 6 }]);
     expect(index.query({ minX: 1, minY: 1, maxX: 2, maxY: 2 })).toEqual([0]);
     expect(index.query({ minX: 1.0001, minY: 1, maxX: 2, maxY: 2 })).toEqual([]);
+    // The query box touches the second box from below and from the left.
+    expect(index.query({ minX: 4, minY: 4, maxX: 5, maxY: 5 })).toEqual([1]);
+    expect(index.query({ minX: 4, minY: 5, maxX: 5, maxY: 5.5 })).toEqual([1]);
+    expect(index.query({ minX: 4, minY: 4, maxX: 4.9999, maxY: 5 })).toEqual([]);
+    expect(index.query({ minX: 4, minY: 4, maxX: 5, maxY: 4.9999 })).toEqual([]);
     expect(index.query({ minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity })).toEqual([]);
     expect(new BoxIndex([]).query({ minX: 0, minY: 0, maxX: 1, maxY: 1 })).toEqual([]);
   });
@@ -64,6 +69,7 @@ describe("BoxIndex", () => {
     const index = new BoxIndex(boxes);
     scanWork.steps = 0;
     expect(index.query({ minX: 40, minY: 40, maxX: 41.2, maxY: 41.2 })).toHaveLength(4);
+    expect(scanWork.steps).toBeGreaterThanOrEqual(5);
     expect(scanWork.steps).toBeLessThan(100);
   });
 });
@@ -137,6 +143,20 @@ describe("PartEdges", () => {
     expect(edges.meetsSquare(2.1, 0, 0.1)).toBe(true);
     // The edge of the hole goes through the middle of the square.
     expect(edges.meetsSquare(2, 0, 0.1)).toBe(true);
+  });
+
+  test("a square with no width meets nothing, also inside the part", () => {
+    const edges = new PartEdges(m.CrossSection.square([20, 10], true).toPolygons());
+    expect(edges.meetsSquare(0, 0, 0.1)).toBe(true);
+    expect(edges.meetsSquare(0, 0, 0)).toBe(false);
+    expect(edges.meetsSquare(10, 0, 0)).toBe(false);
+  });
+
+  test("an edge that crosses the height of the square to the left of it does not count", () => {
+    // The triangle holds the points above the diagonal. The box of the diagonal reaches the square, but the diagonal passes 6 mm to the left of it.
+    const triangle = new PartEdges([[[0, 0], [10, 10], [0, 10]]]);
+    expect(triangle.meetsSquare(8, 2, 0.1)).toBe(false);
+    expect(triangle.meetsSquare(2, 8, 0.1)).toBe(true);
   });
 
   test("a part with no edge meets no square", () => {

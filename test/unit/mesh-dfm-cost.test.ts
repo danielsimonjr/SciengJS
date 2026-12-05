@@ -16,6 +16,12 @@ const MOST_SECTIONS = 5 * 96;
 /** The ratio that a linear step may reach for 8 times the size. A step that grows with the square gives about 64. */
 const LINEAR_RATIO = 16;
 
+/**
+ * The ratio for the row of fins. The neighbor tests still read the vertices of the whole opened section for each piece, so
+ * the steps grow a little faster than the fins: 11.7 for 8 times the fins. The tests of all pairs of pieces give 14.3.
+ */
+const FIN_RATIO = 13;
+
 /** A safety net for a loaded machine. The test counts steps and does not read a clock. */
 const TIMEOUT_MS = 120000;
 
@@ -63,12 +69,12 @@ describe("cad to md: the steps of the section checks are linear in the size of t
     expect(large.steps / small.steps).toBeLessThan(LINEAR_RATIO);
   }, TIMEOUT_MS);
 
-  test("a row of thin fins: the steps grow less than 16 times for 8 times the fins", async () => {
+  test("a row of thin fins: the steps grow less than 13 times for 8 times the fins", async () => {
     const small = await work(comb(16), 32);
     const large = await work(comb(128), 32);
     expect(small.md).toContain("| Minimum wall | fail |");
     expect(large.md).toContain("| Minimum wall | fail |");
-    expect(large.steps / small.steps).toBeLessThan(LINEAR_RATIO);
+    expect(large.steps / small.steps).toBeLessThan(FIN_RATIO);
   }, TIMEOUT_MS);
 
   test("a sphere with a bore: the steps grow less than 16 times for 8 times the segments", async () => {
