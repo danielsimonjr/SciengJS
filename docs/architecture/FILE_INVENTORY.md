@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 480
+**Total files**: 482
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 135 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 290 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 292 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **480** | |
+| **Total** | **482** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 142 |
-| `tests` | 290 |
+| `tests` | 292 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 345 |
+| `(root)` | 347 |
 | `@danielsimonjr/sciengjs` | 135 |
 
 ## All files
@@ -250,7 +250,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 204 |
 | `test/scripts/build-changelog.test.mjs` | (root) | tests | test | 423 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 107 |
-| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 179 |
+| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 158 |
 | `test/scripts/embedded-version-lib.test.mjs` | (root) | tests | test | 41 |
 | `test/scripts/embedded-versions.test.mjs` | (root) | tests | test | 69 |
 | `test/scripts/mermaid-licenses.test.mjs` | (root) | tests | test | 79 |
@@ -262,6 +262,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
+| `test/scripts/runtime-closure.test.mjs` | (root) | tests | test | 81 |
 | `test/scripts/sync-pins.test.mjs` | (root) | tests | test | 263 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 131 |
 | `test/scripts/workflow-policy.test.mjs` | (root) | tests | test | 241 |
@@ -290,6 +291,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/reap.ts` | (root) | tests | test | 101 |
 | `test/support/rejections.ts` | (root) | tests | test | 51 |
 | `test/support/review-page.ts` | (root) | tests | test | 48 |
+| `test/support/runtime-closure.mjs` | (root) | tests | test | 34 |
 | `test/support/settings.ts` | (root) | tests | test | 31 |
 | `test/support/stubs/stub-browser-crash.ts` | (root) | tests | test | 20 |
 | `test/support/stubs/stub-bundles.ts` | (root) | tests | test | 22 |

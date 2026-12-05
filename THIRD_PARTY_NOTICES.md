@@ -89,9 +89,78 @@ The MIT licence applies to `three` 0.187.0. The package is a devDependency. The 
 
 `occt-import-js` 0.0.23 is licensed under the GNU Lesser General Public License 2.1. The WASM file stays a separate, unmodified file. The mesh stage reads STEP, IGES and BREP files through this package. The licence text is in the installed package at `node_modules/occt-import-js/LICENSE.md`.
 
-### Manifold (Apache-2.0)
+### Manifold (Apache-2.0, with other licences for transitive packages)
 
 `manifold-3d` 3.4.1 is licensed under the Apache License 2.0. The package ships no NOTICE file. The WASM file stays a separate, unmodified file. The mesh stage runs the solid operations of CAD documents through this package. The licence text is in the installed package at `node_modules/manifold-3d/LICENSE`.
+
+The package `manifold-3d` installs the packages in the table below. The engine imports the module `manifold.js` of `manifold-3d` only, so the other packages are not in the render path. The engine package does not ship these packages. The package manager installs them. The table gives each installed package with its version and its licence.
+
+The package `sharp` installs one native package for the platform of the user. The table names the native package of each platform, because the installed package depends on the platform.
+
+| Package | Version | Licence |
+|---|---|---|
+| `@gltf-transform/core` | 4.5.1 | MIT |
+| `property-graph` | 4.1.0 | MIT |
+| `@gltf-transform/extensions` | 4.5.1 | MIT |
+| `ktx-parse` | 1.1.0 | MIT |
+| `@gltf-transform/functions` | 4.5.1 | MIT |
+| `ndarray` | 1.1.1 | MIT |
+| `iota-array` | 1.0.0 | MIT |
+| `is-buffer` | 1.1.6 | MIT |
+| `ndarray-lanczos` | 0.3.0 | MIT |
+| `@types/ndarray` | 1.1.0 | MIT |
+| `ndarray-pixels` | 5.2.0 | MIT |
+| `ndarray-ops` | 1.2.2 | MIT |
+| `cwise-compiler` | 1.1.3 | MIT |
+| `uniq` | 1.0.1 | MIT |
+| `sharp` | 0.35.6 | Apache-2.0 |
+| `@img/colour` | 1.1.0 | MIT |
+| `detect-libc` | 2.1.2 | Apache-2.0 |
+| `semver` | 7.8.6 | ISC |
+| `@jridgewell/resolve-uri` | 3.1.3 | MIT |
+| `@jridgewell/trace-mapping` | 0.3.31 | MIT |
+| `@jridgewell/sourcemap-codec` | 1.6.0 | MIT |
+| `@jscadui/3mf-export` | 0.5.0 | MIT |
+| `commander` | 13.1.0 (installed under `manifold-3d`) | MIT |
+| `convert-source-map` | 2.0.0 | MIT |
+| `fast-xml-parser` | 5.12.1 | MIT |
+| `@nodable/entities` | 3.1.0 | MIT |
+| `fast-xml-builder` | 1.3.2 | MIT |
+| `path-expression-matcher` | 1.6.2 | MIT |
+| `xml-naming` | 0.3.1 | MIT |
+| `is-unsafe` | 2.0.3 | MIT |
+| `strnum` | 2.5.1 | MIT |
+| `anynum` | 1.0.1 | MIT |
+| `fflate` | 0.8.3 | MIT |
+| `magic-string` | 0.30.21 | MIT |
+| `@img/sharp-darwin-arm64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-darwin-x64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-freebsd-wasm32` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linux-arm` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linux-arm64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linux-ppc64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linux-riscv64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linux-s390x` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linux-x64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linuxmusl-arm64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-linuxmusl-x64` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-wasm32` | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later AND MIT |
+| `@img/sharp-webcontainers-wasm32` | 0.35.6 | Apache-2.0 |
+| `@img/sharp-win32-arm64` | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
+| `@img/sharp-win32-ia32` | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
+| `@img/sharp-win32-x64` | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
+| `@img/sharp-libvips-darwin-arm64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-darwin-x64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linux-arm` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linux-arm64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linux-ppc64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linux-riscv64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linux-s390x` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linux-x64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linuxmusl-arm64` | 1.3.5 | LGPL-3.0-or-later |
+| `@img/sharp-libvips-linuxmusl-x64` | 1.3.5 | LGPL-3.0-or-later |
+
+The Apache License 2.0 applies to `sharp` and to the native packages `@img/sharp-*` that hold no `libvips`. The LGPL-3.0-or-later licence applies to `libvips` in the packages `@img/sharp-libvips-*`. The Windows builds and the WebAssembly build of `sharp` hold `libvips` inside, and their licence names the LGPL-3.0-or-later licence too. The engine imports no `sharp` and does not change `libvips`. The MIT licence applies to most of the other packages. The ISC licence applies to `semver`. Each package keeps its own licence text in the installed package.
 
 ### resvg (MPL-2.0)
 

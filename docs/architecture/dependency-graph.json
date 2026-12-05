@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 480,
+    "totalFiles": 482,
     "totalModules": 3,
-    "totalExports": 1098
+    "totalExports": 1099
   },
   "modules": {
     "tools": {
@@ -8093,6 +8093,13 @@
               "PAIRS"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/runtime-closure.mjs",
+            "imports": [
+              "runtimeClosure"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -8314,6 +8321,26 @@
           "node:path"
         ],
         "internalDependencies": [],
+        "exports": []
+      },
+      "test/scripts/runtime-closure.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/runtime-closure.mjs",
+            "imports": [
+              "runtimeClosure"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/scripts/sync-pins.test.mjs": {
@@ -8924,6 +8951,17 @@
           "ReviewPageOptions",
           "escapeHtml",
           "reviewPage"
+        ]
+      },
+      "test/support/runtime-closure.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "runtimeClosure"
         ]
       },
       "test/support/settings.ts": {
@@ -15758,11 +15796,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 480,
-    "totalSourceFiles": 480,
+    "totalTypeScriptFiles": 482,
+    "totalSourceFiles": 482,
     "totalModules": 3,
-    "totalLinesOfCode": 62190,
-    "totalExports": 1098,
+    "totalLinesOfCode": 62284,
+    "totalExports": 1099,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -15780,7 +15818,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
     "totalInterfaces": 196,
-    "totalFunctions": 498,
+    "totalFunctions": 499,
     "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 137,
