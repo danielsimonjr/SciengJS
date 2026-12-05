@@ -52,11 +52,16 @@ export function parseLsof(text) {
   return out;
 }
 
-/** Parses the JSON of Get-NetTCPConnection (OwningProcess, RemoteAddress). An empty text holds no socket. */
-export function parseNetTcp(json) {
+/** The rows of the JSON of a PowerShell command. An empty text holds no row, and one object (a single result) is one row. */
+export function jsonRows(json) {
   if (json.trim() === "") return [];
   const rows = JSON.parse(json);
-  return (Array.isArray(rows) ? rows : [rows]).map((row) => ({ pid: Number(row.OwningProcess), host: String(row.RemoteAddress) }));
+  return Array.isArray(rows) ? rows : [rows];
+}
+
+/** Parses the JSON of Get-NetTCPConnection (OwningProcess, RemoteAddress). An empty text holds no socket. */
+export function parseNetTcp(json) {
+  return jsonRows(json).map((row) => ({ pid: Number(row.OwningProcess), host: String(row.RemoteAddress) }));
 }
 
 /** Parses `ps -axww -o pid=,args=` output. */
@@ -71,9 +76,7 @@ export function parsePs(text) {
 
 /** Parses the JSON of Win32_Process (ProcessId, CommandLine). A null command line is an empty command line. */
 export function parseCim(json) {
-  if (json.trim() === "") return [];
-  const rows = JSON.parse(json);
-  return (Array.isArray(rows) ? rows : [rows]).map((row) => ({ pid: Number(row.ProcessId), command: String(row.CommandLine ?? "") }));
+  return jsonRows(json).map((row) => ({ pid: Number(row.ProcessId), command: String(row.CommandLine ?? "") }));
 }
 
 export function externalSockets(sockets) {

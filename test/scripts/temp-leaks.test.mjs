@@ -59,6 +59,37 @@ describe("check-temp-leaks", () => {
     expect(result.text).toContain("sciengjs-leak-b");
     rmSync(join(root, "sciengjs-leak-b"), { recursive: true });
   });
+  test("a clean run prints the leak verdict", () => {
+    const result = check("0");
+    expect(result.status).toBe(0);
+    expect(result.text).toContain("LEAKS PASS  the run left no new entry");
+  });
+  test("a failed command with no leak still prints the leak verdict and keeps its exit code", () => {
+    const result = check("process.exit(4)");
+    expect(result.status).toBe(4);
+    expect(result.text).toContain("LEAKS PASS  the run left no new entry");
+  });
+  test("a command that fails with code 1 and a leak exits 1 and prints the FAIL verdict", () => {
+    const result = check(`${make("sciengjs-leak-c")}; process.exit(1)`);
+    expect(result.status).toBe(1);
+    expect(result.text).toContain("LEAKS FAIL");
+    expect(result.text).toContain("sciengjs-leak-c");
+    rmSync(join(root, "sciengjs-leak-c"), { recursive: true });
+  });
+  test("a command that cannot start still prints the leak verdict", () => {
+    const result = spawnSync(process.execPath, [SCRIPT, "--root", root, "--", "sciengjs-no-such-command"], { encoding: "utf8", timeout: 30000 });
+    expect(result.status).toBe(1);
+    expect(`${result.stdout}${result.stderr}`).toContain("LEAKS PASS");
+  });
+  test("a watched folder that the run removes gives a FAIL verdict, not a crash", () => {
+    const own = mkdtempSync(join(tmpdir(), "sciengjs-leak-gone-"));
+    const result = spawnSync(process.execPath, [SCRIPT, "--root", own, "--", process.execPath, "-e", `require("fs").rmdirSync(${JSON.stringify(own)})`], {
+      encoding: "utf8",
+      timeout: 30000,
+    });
+    expect(result.status).toBe(1);
+    expect(`${result.stdout}${result.stderr}`).toContain("LEAKS FAIL  cannot list");
+  });
   test("no command gives the usage and exit code 2", () => {
     const result = spawnSync(process.execPath, [SCRIPT, "--root", root], { encoding: "utf8", timeout: 30000 });
     expect(result.status).toBe(2);

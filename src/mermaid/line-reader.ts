@@ -10,8 +10,13 @@ export class LineReader {
   /** The position of the next character to read. */
   at = 0;
 
+  /** The line that the reader reads. */
+  readonly text: string;
+
   /** Makes a reader at the start of `text`. */
-  constructor(readonly text: string) {}
+  constructor(text: string) {
+    this.text = text;
+  }
 
   /** True when the reader is at the end of the line. */
   atEnd(): boolean {

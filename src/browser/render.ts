@@ -11,7 +11,7 @@ import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
 import { launchBrowser, type BrowserProcess } from "./launcher.ts";
 import { groupHasLiveProcess, waitForGroupsGone } from "./processes.ts";
 import { forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
-import { reapJob } from "./reap.ts";
+import { reapJob, type ReapDeps } from "./reap.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
 
 /**
@@ -202,12 +202,17 @@ class Interceptor {
   private readonly failedTargets = new Map<string, Error>();
   private readonly sessionWaiters = new Map<string, { resolve: (sessionId: string) => void; reject: (err: Error) => void }>();
 
-  constructor(
-    private readonly cdp: CdpConnection,
-    private readonly html: string,
-    private readonly pinned: ReadonlyMap<string, PinnedBytes>,
-    private readonly policy: string | undefined,
-  ) {}
+  private readonly cdp: CdpConnection;
+  private readonly html: string;
+  private readonly pinned: ReadonlyMap<string, PinnedBytes>;
+  private readonly policy: string | undefined;
+
+  constructor(cdp: CdpConnection, html: string, pinned: ReadonlyMap<string, PinnedBytes>, policy: string | undefined) {
+    this.cdp = cdp;
+    this.html = html;
+    this.pinned = pinned;
+    this.policy = policy;
+  }
 
   record = (err: unknown): void => {
     this.faults.push(err instanceof Error ? err : new Error(String(err)));
@@ -701,7 +706,7 @@ export interface RenderDeps {
   /** Removes the profile folder of the browser, with the retry window in milliseconds. */
   removeProfile: (profile: string, windowMs: number) => Promise<void>;
   /** Reaps the own job folder of a direct caller, with the wait in milliseconds, and returns the problems. */
-  reapJob: (folder: string, waitMs: number) => Promise<string[]>;
+  reapJob: (folder: string, waitMs: number, deps?: Partial<ReapDeps>) => Promise<string[]>;
 }
 
 /**
@@ -819,7 +824,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     // recorded id, and the folder goes. A problem of that reap is a failure of the cleanup, with the path of the folder.
     const job = ownJob;
     await step(async () => {
-      const problems = await (deps.reapJob ?? reapJob)(job, profileRemoveMs);
+      const problems = await (deps.reapJob ?? reapJob)(job, profileRemoveMs, { mustSweep: !IS_WINDOWS });
       if (problems.length > 0) throw new RenderError("E_INTERNAL", `cleanup of the job folder ${job} failed: ${problems.join("; ")}`);
     });
   }

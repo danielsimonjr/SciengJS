@@ -73,16 +73,9 @@ describe("the package scan is linear in the size of the source", () => {
   });
 
   test("a 2 MiB source of unclosed package lines reads less than 16 characters for each character of the source", () => {
+    // The bound is the count, never the time: `readsOf` stops a scan that reads more, so a slow scan fails here at once.
     const text = "\\usepackage{".repeat(Math.ceil((2 << 20) / 12));
     expect(readsOf(text)).toBeLessThan(MOST_READS_PER_CHARACTER * text.length);
-  });
-
-  test("a 2 MiB source of unclosed package lines scans in under 20 s", () => {
-    // The one guard in time. The scan takes well under a second here, so the bound holds on a loaded runner.
-    const text = "\\usepackage{".repeat(Math.ceil((2 << 20) / 12));
-    const started = performance.now();
-    readsOf(text);
-    expect(performance.now() - started).toBeLessThan(20000);
   });
 
   test("the results of the scan do not change for a closed line after many unclosed ones", () => {
@@ -195,23 +188,17 @@ describe("the forward search and the command lines of the scan", () => {
 const work = mkdtempSync(path.join(tmpdir(), "scieng-detect-scale-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
-describe("a render does not block the thread of the caller", () => {
-  test("a large source of unclosed lines leaves the event loop of the caller free", async () => {
-    let last = performance.now();
-    let worst = 0;
-    const timer = setInterval(() => {
-      const now = performance.now();
-      worst = Math.max(worst, now - last);
-      last = now;
-    }, 20);
-    try {
-      await render(
-        { type: "tikz", format: "svg", source: "\\usepackage{".repeat(64000) },
-        { cacheDir: work, allowNetwork: "none", timeoutMs: 20000 },
-      ).catch(() => undefined);
-    } finally {
-      clearInterval(timer);
-    }
-    expect(worst).toBeLessThan(1000);
+describe("a render does not scan the source in the thread of the caller", () => {
+  test("a large source of unclosed lines is scanned in the worker: the caller counts no character", async () => {
+    // The worker has its own module instance and its own counter. A scan in the thread of the caller would block its event
+    // loop for the time of the scan, and would count its characters here. The count is a state, so it does not depend on the load.
+    scanWork.characters = 0;
+    const err = await render(
+      { type: "tikz", format: "svg", source: "\\usepackage{".repeat(64000) },
+      { cacheDir: work, allowNetwork: "none", timeoutMs: 20000 },
+    ).catch((e: unknown) => e);
+    // The scan of the worker found no package and went on to the core bundle, which the empty cache does not hold.
+    expect((err as { code?: string }).code).toBe("E_STAGE_MISSING");
+    expect(scanWork.characters).toBe(0);
   }, 60000);
 });

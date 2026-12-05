@@ -64,8 +64,10 @@ export function isLaunchRequest(message: unknown): message is LaunchRequest {
 class RemoteProcess extends EventEmitter implements BrowserProcess {
   exitCode: number | null = null;
   signalCode: NodeJS.Signals | null = null;
-  constructor(readonly pid: number | undefined) {
+  readonly pid: number | undefined;
+  constructor(pid: number | undefined) {
     super();
+    this.pid = pid;
   }
 }
 

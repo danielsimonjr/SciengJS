@@ -71,20 +71,38 @@ const decode = (b: Uint8Array | undefined): string => {
   return s;
 };
 
-/** The first TeX error of a log: the message after `! ` and the line number of the `l.<n>` line. */
-function firstTexError(log: string, terminal: string): { message: string; line: number | undefined } {
+/** The width of a log line of the engine (`max_print_line` of the pinned build). TeX breaks a longer line and goes on in the next line. */
+const LOG_LINE_WIDTH = 79;
+
+/**
+ * The first TeX error of a log: the message after `! ` and the line number of the `l.<n>` line. A message that TeX broke
+ * at the width of the log goes on in the next lines, and the message holds them.
+ */
+export function firstTexError(log: string, terminal: string): { message: string; line: number | undefined } {
   const text = log || terminal;
   const lines = text.split("\n");
   const at = lines.findIndex((l) => l.startsWith("!"));
   if (at < 0) return { message: "TeX produced no output", line: undefined };
-  const message = lines[at]!.slice(1).trim();
+  let message = lines[at]!.slice(1).trim();
+  for (let k = at; lines[k]!.length >= LOG_LINE_WIDTH && k + 1 < lines.length; k += 1) message += lines[k + 1]!.trimEnd();
   const lineRow = lines.slice(at).find((l) => /^l\.\d+/.test(l));
   return { message, line: lineRow === undefined ? undefined : Number(/^l\.(\d+)/.exec(lineRow)![1]) };
 }
 
 /**
+ * Reads the first TeX error as a font that the TFM lookup did not find. TeX prints this line for a font that no file of the
+ * tree holds, for example `Font TS1/cmr/m/n/10=tcrm1000 at 10.0pt not loadable: Metric (TFM) file not found.`
+ * Returns the font in the form of TeX and the name of the TFM file, or `undefined` for any other message.
+ */
+export function fontNotLoadable(message: string): { font: string; file: string } | undefined {
+  const m = /^Font (\S+)=(\S+)(?: at [0-9.]+pt| scaled -?[0-9]+)? not loadable: Metric \(TFM\) file not found\.$/.exec(message);
+  return m === null ? undefined : { font: m[1]!, file: m[2]! };
+}
+
+/**
  * Renders a TeX source to SVG: runs the engine with the format on a fork of the tree, then converts the DVI.
  * A source that makes TeX stop with no DVI rejects with `E_INPUT`, the first TeX error and its source line.
+ * A font with no TFM file in the tree rejects with `E_UNSUPPORTED` that names the font (see `fontNotLoadable`).
  * The run follows the rules of `runProgram` for `E_TIMEOUT` and `E_INPUT`. A failure of the DVI conversion is `E_INTERNAL`.
  */
 export async function renderTex(o: RenderTexOptions): Promise<RenderTexResult> {
@@ -107,6 +125,14 @@ export async function renderTex(o: RenderTexOptions): Promise<RenderTexResult> {
   const log = decode(run.written.get(`${job}.log`));
   if (dvi === undefined) {
     const err = firstTexError(log, r.terminal);
+    const missing = fontNotLoadable(err.message);
+    if (missing !== undefined) {
+      throw new RenderError(
+        "E_UNSUPPORTED",
+        `The TeX font ${missing.font} needs the metric file ${missing.file}.tfm, and no bundle holds it. The bundles hold the Computer Modern fonts with the OT1 encoding. A text symbol of the TS1 encoding (for example \\textdegree or \\texteuro) and the T1 encoding need other fonts.`,
+        err.line === undefined ? {} : { line: err.line },
+      );
+    }
     throw new RenderError("E_INPUT", `TeX stopped with no output: ${err.message}`, err.line === undefined ? {} : { line: err.line });
   }
   const t1 = performance.now();

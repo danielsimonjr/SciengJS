@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, test, setDefaultTimeout } from "bun:test";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,6 +11,10 @@ import { pinnedThree } from "../../src/mesh/pinned-three.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { readGlb } from "../support/glb-reader.ts";
+import { LIMITS } from "../support/limits.ts";
+
+// The limit of each test of this file, in milliseconds. Each render builds a solid in a fresh worker. The longest test took 1.0 s alone and 48.6 s beside 48 busy loops on 12 cores. The bun default of 5 s is less than the loaded time.
+setDefaultTimeout(LIMITS.heavyFileDefaultMs);
 
 const CORPUS = fileURLToPath(new URL("../corpus/mesh/", import.meta.url));
 // The build fills assets/, and the tests can run before the build. So the tests copy the pinned files from the installed package.
@@ -72,7 +76,7 @@ describe("mesh to html", () => {
       for (const m of THREE_MODULES) {
         expect(html).toContain(`<link rel="modulepreload" href="${m.url}" integrity="${m.sri}" crossorigin="anonymous">`);
       }
-    });
+    }, 60000);
   }
 
   test("the import map names the pinned three module and holds one integrity value per pinned module", async () => {
@@ -84,14 +88,14 @@ describe("mesh to html", () => {
     expect(map.imports).toEqual({ three: THREE_MAIN_URL });
     expect(Object.keys(map.integrity).sort()).toEqual(THREE_MODULES.map((m) => m.url).sort());
     for (const m of THREE_MODULES) expect(map.integrity[m.url]).toBe(m.sri);
-  });
+  }, 60000);
 
   test("the only URLs in the page are the pinned modules", async () => {
     const html = await renderHtml("step", STEP);
     const urls = new Set(html.match(/https?:\/\/[^"'\s<>)]+/g) ?? []);
     const allowed = new Set(THREE_MODULES.map((m) => m.url));
     expect([...urls].filter((u) => !allowed.has(u))).toEqual([]);
-  });
+  }, 60000);
 
   test("the embedded glb keeps the face colours as materials", async () => {
     const doc = readGlb(embeddedGlb(await renderHtml("step", STEP)));
@@ -100,7 +104,7 @@ describe("mesh to html", () => {
     const parsed = colours.map((c) => c.split(",").map(Number) as [number, number, number]);
     expect(parsed.some(([r, g, b]) => r > g && r > b)).toBe(true);
     expect(parsed.some(([r, g, b]) => b > r && b > g)).toBe(true);
-  });
+  }, 60000);
 
   test("the page has the orbit, section plane and exploded view code, and a title with markup is escaped", () => {
     const html = viewerPageHtml(new Uint8Array([1, 2, 3, 4]), { title: "<b>&" });
@@ -118,14 +122,14 @@ describe("mesh to html", () => {
   test("an option that the glb render does not take rejects with E_INPUT", async () => {
     const result = renderWithRegistry({ type: "brep", source: BREP, format: "html", options: { width: 10 } }, {}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
     await expect(result).rejects.toMatchObject({ code: "E_INPUT" });
-  });
+  }, 60000);
 });
 
 describe("the pinned Three.js files in the assets folder", () => {
   test("pinnedThree returns every pinned URL with the bytes of its file", () => {
     const map = pinnedThree(ASSETS);
     expect([...map.keys()]).toEqual(THREE_MODULES.map((m) => m.url));
-  });
+  }, 60000);
 
   test("a missing file rejects with E_STAGE_MISSING", () => {
     const dir = mkdtempSync(join(tmpdir(), "sciengjs-three-"));
@@ -134,7 +138,7 @@ describe("the pinned Three.js files in the assets folder", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, 60000);
 
   test("a file with other bytes rejects with E_INTEGRITY", () => {
     const dir = mkdtempSync(join(tmpdir(), "sciengjs-three-"));
@@ -145,5 +149,5 @@ describe("the pinned Three.js files in the assets folder", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, 60000);
 });

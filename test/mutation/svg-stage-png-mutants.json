@@ -1,0 +1,116 @@
+{
+  "mutants": [
+    {
+      "id": "svg-stage-png-1",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "if (scale > MAX_SCALE) throw",
+      "replacement": "if (scale >= MAX_SCALE) throw",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-2",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "if (scale > MAX_SCALE) throw",
+      "replacement": "if (false && scale > MAX_SCALE) throw",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-3",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "`option scale must not be more than ${MAX_SCALE}`",
+      "replacement": "`option scale must not exceed ${MAX_SCALE}`",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-4",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "  return scale;\n}",
+      "replacement": "  return 1;\n}",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-5",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "const svg = await draw(rest);",
+      "replacement": "const svg = await draw(request.options);",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-6",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "await svgDocumentToPng(svg.svg, request, scale);\n  return { bytes: png.bytes, warnings: [...svg.warnings",
+      "replacement": "await svgDocumentToPng(svg.svg, request);\n  return { bytes: png.bytes, warnings: [...svg.warnings",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-7",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "warnings: [...svg.warnings, ...(png.warnings ?? [])] };\n}",
+      "replacement": "warnings: [...(png.warnings ?? []), ...svg.warnings] };\n}",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-8",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "warnings: [...svg.warnings, ...(png.warnings ?? [])] };\n}",
+      "replacement": "warnings: [...svg.warnings] };\n}",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-9",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "warnings: [...svg.warnings, ...(png.warnings ?? [])] };\n}",
+      "replacement": "warnings: [...(png.warnings ?? [])] };\n}",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-10",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "  const { scale: _scale, ...rest } = request.options;\n  const scale = readCappedScale(request.options);\n  const svg = await draw(rest);",
+      "replacement": "  const { scale: _scale, ...rest } = request.options;\n  const svg = await draw(rest);\n  const scale = readCappedScale(request.options);",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-11",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "const { scale: _scale, ...rest } = request.options;\n  const scale = readCappedScale",
+      "replacement": "const rest = request.options;\n  const scale = readCappedScale",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-12",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "  const scale = readCappedScale(request.options);\n  const svg = await draw(rest);",
+      "replacement": "  const scale = readScale(request.options);\n  const svg = await draw(rest);",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-13",
+      "file": "src/sysml/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "renderSysmlSvg(sourceText(request.source), options)",
+      "replacement": "renderSysmlSvg(sourceText(request.source), request.options)",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-14",
+      "file": "src/sysml/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "renderSvgStageToPng(request, (options) =>",
+      "replacement": "renderSvgStageToPng({ ...request, options: {} }, (options) =>",
+      "equivalent": null
+    }
+  ]
+}
