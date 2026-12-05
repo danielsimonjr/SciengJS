@@ -18,6 +18,7 @@ export {
   type RenderResult,
   type RenderAsset,
   type Capability,
+  type CapabilityRoute,
 } from "./types.ts";
 
 /** Renders one source to the requested format. Rejects with a RenderError. Never falls back to another format. */

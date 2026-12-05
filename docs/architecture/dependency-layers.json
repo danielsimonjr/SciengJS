@@ -333,10 +333,17 @@
         ]
       },
       "src/pairs.ts": {
-        "description": "pairs module",
+        "description": "One route of a pair: the part of its inputs that one stage draws. The inputs of a route are the Mermaid header words",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./mermaid/diagrams.ts",
+            "imports": [
+              "BROWSER_HEADERS",
+              "NATIVE_HEADERS"
+            ]
+          },
           {
             "file": "./types.ts",
             "imports": [
@@ -352,6 +359,7 @@
           "findPair"
         ],
         "interfaces": [
+          "RouteSpec",
           "PairSpec"
         ],
         "functions": [
@@ -505,6 +513,7 @@
           "TypedRenderRequest",
           "RenderAsset",
           "RenderResult",
+          "CapabilityRoute",
           "Capability"
         ],
         "constants": [
@@ -1885,7 +1894,7 @@
     },
     "entry": {
       "src/index.ts": {
-        "description": "Package entry point for src (re-exports 20 symbols)",
+        "description": "Package entry point for src (re-exports 21 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1962,7 +1971,8 @@
               "TypedRenderRequest",
               "RenderResult",
               "RenderAsset",
-              "Capability"
+              "Capability",
+              "CapabilityRoute"
             ],
             "reExport": true
           }
@@ -1989,6 +1999,7 @@
           "RenderResult",
           "RenderAsset",
           "Capability",
+          "CapabilityRoute",
           "render",
           "capabilities"
         ],
@@ -2012,7 +2023,8 @@
           "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
-          "Capability"
+          "Capability",
+          "CapabilityRoute"
         ],
         "functions": [
           "render",
@@ -2809,10 +2821,19 @@
               "FORBIDDEN_CHAR_WARNING",
               "xmlSafe"
             ]
+          },
+          {
+            "file": "./diagrams.ts",
+            "imports": [
+              "BROWSER_HEADERS",
+              "NATIVE_HEADERS",
+              "DiagramKind"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "DiagramKind",
           "readLenient",
           "outside",
           "prepare",
@@ -2828,6 +2849,21 @@
           "outside",
           "prepare",
           "routesToBrowser"
+        ]
+      },
+      "src/mermaid/diagrams.ts": {
+        "description": "The header words that the native layouts draw, with the kind of each. This table and `BROWSER_HEADERS` are the one",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "NATIVE_HEADERS",
+          "BROWSER_HEADERS"
+        ],
+        "constants": [
+          "NATIVE_HEADERS",
+          "BROWSER_HEADERS"
         ]
       },
       "src/mermaid/index.ts": {
@@ -7159,6 +7195,7 @@
         "src/mermaid/browser.ts",
         "src/mermaid/class.ts",
         "src/mermaid/common.ts",
+        "src/mermaid/diagrams.ts",
         "src/mermaid/index.ts",
         "src/mermaid/line-reader.ts",
         "src/mermaid/render.ts",

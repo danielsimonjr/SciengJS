@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 140,
-    "totalTestFiles": 188,
-    "testedCount": 104,
+    "totalSourceFiles": 141,
+    "totalTestFiles": 189,
+    "testedCount": 105,
     "untestedCount": 36,
-    "coveragePercent": "74.3",
+    "coveragePercent": "74.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 140,
-      "testedActive": 104,
+      "activeFiles": 141,
+      "testedActive": 105,
       "activeUntested": 36,
       "excludedTotal": 0,
-      "percent": "74.3",
+      "percent": "74.5",
       "breakdown": {
         "active_untested": 36
       }
@@ -93,6 +93,7 @@
     "src/mermaid/browser.ts",
     "src/mermaid/class.ts",
     "src/mermaid/common.ts",
+    "src/mermaid/diagrams.ts",
     "src/mermaid/render.ts",
     "src/mermaid/sequence-layout.ts",
     "src/mermaid/sequence.ts",
@@ -293,6 +294,7 @@
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
@@ -479,6 +481,7 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
+      "test/unit/capability-routes.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
@@ -489,6 +492,9 @@
       "test/unit/mermaid-state.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/nesting.test.ts"
+    ],
+    "src/mermaid/diagrams.ts": [
+      "test/unit/capability-routes.test.ts"
     ],
     "src/mermaid/index.ts": [],
     "src/mermaid/line-reader.ts": [],
@@ -749,6 +755,7 @@
     "src/registry.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
@@ -880,6 +887,7 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/capability-routes.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -1231,6 +1239,13 @@
     "test/unit/cad-walk-order.test.ts": [
       "src/mesh/cad-build.ts",
       "src/mesh/cad-document.ts"
+    ],
+    "test/unit/capability-routes.test.ts": [
+      "src/core.ts",
+      "src/registry.ts",
+      "src/mermaid/diagrams.ts",
+      "src/mermaid/common.ts",
+      "src/types.ts"
     ],
     "test/unit/cleanup-failure.test.ts": [
       "src/errors.ts"

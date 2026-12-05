@@ -1,4 +1,20 @@
+import { BROWSER_HEADERS, NATIVE_HEADERS } from "./mermaid/diagrams.ts";
 import type { InputType, OutputFormat } from "./types.ts";
+
+/**
+ * One route of a pair: the part of its inputs that one stage draws. The inputs of a route are the Mermaid header words
+ * in `diagrams`, or the requests that set `option`.
+ */
+export interface RouteSpec {
+  /** `native` is the engine own layout. `browser` is a drawing of the browser stage. */
+  route: "native" | "browser";
+  /** The stage that the route needs. */
+  stage: string;
+  /** The Mermaid header words that take the route. */
+  diagrams?: readonly string[];
+  /** The option of the request, with the value that starts the route. */
+  option?: { name: string; value: boolean };
+}
 
 /** One (input, output) pair of the design, with the stage that renders it. */
 export interface PairSpec {
@@ -7,25 +23,41 @@ export interface PairSpec {
   stage: string;
   /** A note on the pair that its stage alone does not tell. */
   note?: string;
+  /** The routes of the pair, when its inputs do not all need the same stage. The capability answer reads this list. */
+  routes?: readonly RouteSpec[];
 }
 
 /** The note of the Mermaid svg and png pairs, whose stage depends on the diagram type. */
 const MERMAID_NOTE = "types other than class, state and sequence need the browser stage";
+
+/** The note of the TikZ pairs: the TeX bundles are a need of every TikZ render, and the download has a policy. */
+const TEX_NOTE = "the TeX bundles load on first use from texBundleUrl or cacheDir; a download needs allowNetwork tex-bundles";
+
+/**
+ * The routes of a Mermaid pair. A native diagram needs `nativeStage`: the graph stage for svg and png, and the browser
+ * stage for pdf, where the browser prints the native drawing. Any other diagram is drawn by the browser stage.
+ */
+function mermaidRoutes(nativeStage: string): readonly RouteSpec[] {
+  return [
+    { route: "native", stage: nativeStage, diagrams: [...NATIVE_HEADERS.keys()] },
+    { route: "browser", stage: "browser", diagrams: BROWSER_HEADERS },
+  ];
+}
 
 /** The pairs of the design section "Scope". A pair missing here is unsupported. */
 export const PAIRS: readonly PairSpec[] = [
   { type: "dot", format: "svg", stage: "graph" },
   { type: "dot", format: "png", stage: "graph" },
   { type: "dot", format: "pdf", stage: "browser" },
-  { type: "mermaid", format: "svg", stage: "graph", note: MERMAID_NOTE },
-  { type: "mermaid", format: "png", stage: "graph", note: MERMAID_NOTE },
-  { type: "mermaid", format: "pdf", stage: "browser" },
+  { type: "mermaid", format: "svg", stage: "graph", note: MERMAID_NOTE, routes: mermaidRoutes("graph") },
+  { type: "mermaid", format: "png", stage: "graph", note: MERMAID_NOTE, routes: mermaidRoutes("graph") },
+  { type: "mermaid", format: "pdf", stage: "browser", routes: mermaidRoutes("browser") },
   { type: "math", format: "svg", stage: "math" },
   { type: "math", format: "png", stage: "math" },
   { type: "math", format: "pdf", stage: "browser" },
-  { type: "tikz", format: "svg", stage: "tex" },
-  { type: "tikz", format: "png", stage: "tex" },
-  { type: "tikz", format: "pdf", stage: "browser" },
+  { type: "tikz", format: "svg", stage: "tex", note: TEX_NOTE },
+  { type: "tikz", format: "png", stage: "tex", note: TEX_NOTE },
+  { type: "tikz", format: "pdf", stage: "browser", note: TEX_NOTE },
   { type: "plot", format: "svg", stage: "plot" },
   { type: "plot", format: "png", stage: "plot" },
   { type: "plot", format: "pdf", stage: "browser" },
@@ -55,7 +87,15 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "cad", format: "pdf", stage: "browser" },
   { type: "html", format: "png", stage: "browser" },
   { type: "html", format: "pdf", stage: "browser" },
-  { type: "html", format: "md", stage: "html" },
+  {
+    type: "html",
+    format: "md",
+    stage: "html",
+    routes: [
+      { route: "native", stage: "html" },
+      { route: "browser", stage: "browser", option: { name: "browser", value: true } },
+    ],
+  },
 ];
 
 /** Returns the pair of the table, or undefined when the design does not list it. */
