@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 137,
-    "totalTestFiles": 175,
+    "totalTestFiles": 178,
     "testedCount": 101,
     "untestedCount": 36,
     "coveragePercent": "73.7",
@@ -1046,12 +1046,14 @@
     ],
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
+    "test/scripts/audit-gate.test.mjs": [],
     "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
       "src/types.ts",
       "src/pairs.ts"
     ],
     "test/scripts/embedded-versions.test.mjs": [],
+    "test/scripts/package-scripts.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
     "test/scripts/release-requirements.test.mjs": [
@@ -1059,6 +1061,7 @@
     ],
     "test/scripts/repo-tools-pin.test.mjs": [],
     "test/scripts/temp-leaks.test.mjs": [],
+    "test/scripts/workflow-policy.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],

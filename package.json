@@ -64,12 +64,16 @@
   ],
   "scripts": {
     "build": "node scripts/prepare-build.mjs && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.build.json",
     "test": "bun test",
     "smoke": "node test/smoke/smoke.mjs",
+    "docs:map": "repo-tools map .",
+    "docs:check": "repo-tools check . --docs=docs/architecture",
+    "docs:comments": "repo-tools docs check src",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs",
     "check:release": "node scripts/release-guard.mjs",
+    "check:audit": "node scripts/check-audit.mjs",
     "check:published": "node scripts/release-guard.mjs --after-publish",
     "prepublishOnly": "node scripts/release-guard.mjs"
   },
@@ -95,6 +99,7 @@
   },
   "packageManager": "bun@1.4.4",
   "devDependencies": {
+    "@danielsimonjr/repo-tools": "2.11.0",
     "@types/bun": "^1.4.4",
     "@types/node": "^22",
     "mermaid": "11.17.2",

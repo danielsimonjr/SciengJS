@@ -1,26 +1,33 @@
 {
-  "totalFiles": 420,
+  "totalFiles": 425,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 240,
-    "tool": 42,
+    "test": 244,
+    "tool": 43,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 42,
+    "tools": 43,
     "src": 138,
-    "tests": 240
+    "tests": 244
   },
   "byPackage": {
-    "(root)": 289,
+    "(root)": 294,
     "@danielsimonjr/sciengjs": 131
   },
   "files": [
+    {
+      "file": "scripts/check-audit.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 150
+    },
     {
       "file": "scripts/check-temp-leaks.mjs",
       "package": "(root)",
@@ -1317,6 +1324,13 @@
       "loc": 45
     },
     {
+      "file": "test/scripts/audit-gate.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
+    },
+    {
       "file": "test/scripts/ci-coverage.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1336,6 +1350,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 63
+    },
+    {
+      "file": "test/scripts/package-scripts.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 65
     },
     {
       "file": "test/scripts/release-guard.test.mjs",
@@ -1371,6 +1392,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 100
+    },
+    {
+      "file": "test/scripts/workflow-policy.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 169
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1616,6 +1644,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 40
+    },
+    {
+      "file": "test/support/workflow-policy.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 140
     },
     {
       "file": "test/support/xml-wellformed.ts",
@@ -2252,7 +2287,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 188
+      "loc": 192
     },
     {
       "file": "test/unit/options-table.test.ts",

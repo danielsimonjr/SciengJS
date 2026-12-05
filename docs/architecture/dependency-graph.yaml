@@ -2,11 +2,24 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 420
+  totalFiles: 425
   totalModules: 3
-  totalExports: 992
+  totalExports: 1003
 modules:
   tools:
+    scripts/check-audit.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:url
+      internalDependencies: []
+      exports:
+        - DEFAULT_CONFIG
+        - loadConfig
+        - advisoriesOf
+        - evaluate
+        - main
     scripts/check-temp-leaks.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -5062,6 +5075,23 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/scripts/audit-gate.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/check-audit.mjs
+          imports:
+            - DEFAULT_CONFIG
+            - advisoriesOf
+            - evaluate
+            - loadConfig
+          typeOnly: false
+      exports: []
     test/scripts/ci-coverage.test.mjs:
       externalDependencies:
         - bun:test
@@ -5096,6 +5126,14 @@ modules:
           typeOnly: false
       exports: []
     test/scripts/embedded-versions.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    test/scripts/package-scripts.test.mjs:
       externalDependencies:
         - bun:test
       nodeDependencies:
@@ -5181,6 +5219,23 @@ modules:
             - listEntries
             - loadPrefixes
             - newEntries
+          typeOnly: false
+      exports: []
+    test/scripts/workflow-policy.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/workflow-policy.mjs
+          imports:
+            - checkoutsKeepingToken
+            - dependabotUpdates
+            - installsOutsideLockfile
+            - stepsOf
+            - unpinnedActions
+            - usesOf
           typeOnly: false
       exports: []
     test/smoke/smoke.mjs:
@@ -5704,6 +5759,17 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/support/workflow-policy.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - stepsOf
+        - usesOf
+        - checkoutsKeepingToken
+        - unpinnedActions
+        - installsOutsideLockfile
+        - dependabotUpdates
     test/support/xml-wellformed.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9216,11 +9282,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 420
-  totalSourceFiles: 420
+  totalTypeScriptFiles: 425
+  totalSourceFiles: 425
   totalModules: 3
-  totalLinesOfCode: 54066
-  totalExports: 992
+  totalLinesOfCode: 54751
+  totalExports: 1003
   entryRoots: 130
   reachableFiles: 131
   dormantFiles: 7
@@ -9238,10 +9304,10 @@ statistics:
   typeOnlyFilesInCycles: 2
   totalClasses: 9
   totalInterfaces: 187
-  totalFunctions: 430
+  totalFunctions: 440
   totalTypeGuards: 8
   totalEnums: 0
-  totalConstants: 122
+  totalConstants: 123
   totalReExports: 200
 reachability:
   roots:
