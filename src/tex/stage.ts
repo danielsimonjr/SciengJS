@@ -1,6 +1,6 @@
 import { RenderError } from "../errors.ts";
 import type { BackendSettings } from "../worker/protocol.ts";
-import { findBundle, loadBundleBytes, loadBundles, unpackBundle, type BundleSettings } from "./bundles.ts";
+import { findBundle, loadBundleBytes, loadBundles, requestBundles, unpackBundle, type BundlePort, type BundleSettings } from "./bundles.ts";
 import { detectBundles, sanitize, type BundleName } from "./detect.ts";
 import { splitPreamble } from "./preamble.ts";
 import { renderTex, type RenderTexResult, type TexEngine } from "./render.ts";
@@ -98,11 +98,24 @@ export interface TikzSvg {
   warnings: string[];
 }
 
+/**
+ * Loads the extra bundles of a source. With the port of the bundle service, the parent loads each bundle once for all
+ * workers. Without a port (a direct call, not a render of the public API), this thread loads them.
+ */
+export async function loadExtra(
+  names: readonly Exclude<BundleName, "core">[],
+  settings: BundleSettings,
+  port: BundlePort | undefined,
+): Promise<ReadonlyMap<BundleName, ReadonlyMap<string, Uint8Array>>> {
+  if (names.length === 0) return new Map();
+  return port === undefined ? loadBundles(names, settings) : requestBundles(port, names);
+}
+
 /** Renders one tikz source to SVG: detects the bundles, loads them, wraps the source and runs the engine. */
 export async function renderTikzSvg(
   source: string,
   options: Record<string, unknown>,
-  settings: Pick<BackendSettings, "cacheDir" | "texBundleUrl" | "allowNetwork" | "timeoutMs" | "texCore" | "texCoreError">,
+  settings: Pick<BackendSettings, "cacheDir" | "texBundleUrl" | "allowNetwork" | "timeoutMs" | "texCore" | "texCoreError" | "texBundles">,
 ): Promise<TikzSvg> {
   const detected = detectBundles(source);
   const bundleSettings: BundleSettings = {
@@ -118,7 +131,7 @@ export async function renderTikzSvg(
   });
   const extra = detected.bundles.filter((b): b is Exclude<BundleName, "core"> => b !== "core");
   const tree = base.tree.fork();
-  for (const files of (await loadBundles(extra, bundleSettings)).values()) {
+  for (const files of (await loadExtra(extra, bundleSettings, settings.texBundles)).values()) {
     for (const [name, bytes] of files) tree.add(name, bytes);
   }
   const margin = options.margin;

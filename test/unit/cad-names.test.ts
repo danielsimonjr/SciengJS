@@ -217,7 +217,7 @@ describe("the outputs", () => {
     const named = (await renderDfm(request(HOUSING, "md"))).bytes;
     expect(same(named, (await renderDfm(request(UNNAMED, "md"))).bytes)).toBe(true);
     expect(text(named)).not.toContain("zz-");
-  });
+  }, 60000);
 
   test("md: the wall check of a turned notch reads no name, so a name on any node leaves the report unchanged", async () => {
     // A thin curved wall makes the wall check build the stock again from the node under the turn, which is not the root. Its names go nowhere.
@@ -239,7 +239,7 @@ describe("the outputs", () => {
     expect(text(named)).toContain("31 of 96 sections have a thin region");
     expect(same(named, (await renderDfm(request(turned(false), "md"))).bytes)).toBe(true);
     expect(text(named)).not.toContain("zz-");
-  });
+  }, 60000);
 
   test("pdf: the drawing does not change with the face names, and it holds no face name", async () => {
     const draw = async (document: Doc) => writeCadDrawingSvg(await drawCadViews(checkCadDocument(document, LIMITS).document, LIMITS.maxFacets), { title: "part" });

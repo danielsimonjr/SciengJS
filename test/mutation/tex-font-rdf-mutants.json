@@ -1,0 +1,175 @@
+{
+  "needs": [
+    "tex-bundles"
+  ],
+  "mutants": [
+    {
+      "id": "fr-1",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "(?: at [0-9.]+pt| scaled -?[0-9]+)? not loadable",
+      "replacement": "(?: at [0-9.]+pt)? not loadable",
+      "equivalent": null
+    },
+    {
+      "id": "fr-2",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "(?: at [0-9.]+pt| scaled -?[0-9]+)? not loadable",
+      "replacement": "(?: scaled -?[0-9]+)? not loadable",
+      "equivalent": null
+    },
+    {
+      "id": "fr-3",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "not loadable: Metric \\(TFM\\) file not found\\.$/",
+      "replacement": "not loadable: .*$/",
+      "equivalent": null
+    },
+    {
+      "id": "fr-4",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "/^Font (\\S+)=",
+      "replacement": "/Font (\\S+)=",
+      "equivalent": null
+    },
+    {
+      "id": "fr-5",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "{ font: m[1]!, file: m[2]! }",
+      "replacement": "{ font: m[2]!, file: m[1]! }",
+      "equivalent": null
+    },
+    {
+      "id": "fr-6",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "return m === null ? undefined : { font",
+      "replacement": "return m !== null ? undefined : { font",
+      "equivalent": null
+    },
+    {
+      "id": "fr-7",
+      "file": "src/tex/render.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "\"E_UNSUPPORTED\",\n        `The TeX font",
+      "replacement": "\"E_INPUT\",\n        `The TeX font",
+      "equivalent": null
+    },
+    {
+      "id": "fr-8",
+      "file": "src/tex/render.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "err.line === undefined ? {} : { line: err.line },\n      );",
+      "replacement": "{},\n      );",
+      "equivalent": null
+    },
+    {
+      "id": "fr-9",
+      "file": "src/tex/render.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "if (missing !== undefined) {",
+      "replacement": "if (missing !== undefined && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-10",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "lines[k]!.length >= LOG_LINE_WIDTH",
+      "replacement": "lines[k]!.length > LOG_LINE_WIDTH",
+      "equivalent": null
+    },
+    {
+      "id": "fr-11",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "const LOG_LINE_WIDTH = 79;",
+      "replacement": "const LOG_LINE_WIDTH = 80;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-12",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "const LOG_LINE_WIDTH = 79;",
+      "replacement": "const LOG_LINE_WIDTH = 78;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-13",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "&& k + 1 < lines.length; k += 1)",
+      "replacement": "&& k < lines.length; k += 1)",
+      "equivalent": null
+    },
+    {
+      "id": "fr-14",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "message += lines[k + 1]!.trimEnd();",
+      "replacement": "message += lines[k + 1]!.trim();",
+      "equivalent": null
+    },
+    {
+      "id": "fr-15",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "message += lines[k + 1]!.trimEnd();",
+      "replacement": "message = lines[k + 1]!.trimEnd();",
+      "equivalent": null
+    },
+    {
+      "id": "fr-16",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "message += lines[k + 1]!.trimEnd();",
+      "replacement": "message += lines[k + 1]!.trimEnd() + \" \";",
+      "equivalent": null
+    },
+    {
+      "id": "fr-17",
+      "file": "src/tex/render.ts",
+      "test": "test/unit/tex-font-missing.test.ts",
+      "original": "let message = lines[at]!.slice(1).trim();",
+      "replacement": "let message = lines[at]!.slice(1);",
+      "equivalent": null
+    },
+    {
+      "id": "rd-1",
+      "file": "src/svg/safe.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "if (!allowed) return \"drop\";",
+      "replacement": "if (!allowed) return \"keep\";",
+      "equivalent": null
+    },
+    {
+      "id": "rd-2",
+      "file": "src/svg/safe.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "warnings.add(`an attribute ${attr.name} of ${name[0]} was removed`);",
+      "replacement": "warnings.add(`an attribute ${attr.name} was removed`);",
+      "equivalent": null
+    },
+    {
+      "id": "rd-3",
+      "file": "src/svg/safe.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "drops.push(attr);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rd-4",
+      "file": "src/svg/safe.ts",
+      "test": "test/integration/tex-font-rdf.test.ts",
+      "original": "warnings.add(`an attribute ${attr.name} of ${name[0]} was removed`);",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

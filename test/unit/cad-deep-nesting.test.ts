@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { render } from "../../src/index.ts";
 import { buildCad } from "../../src/mesh/cad-build.ts";
 import { checkCadDocument } from "../../src/mesh/cad-document.ts";
+import { LIMITS } from "../support/limits.ts";
 import { CUBE as cube, deep, DEEP_SHAPES as SHAPES, deepSource, type CadData as Node } from "../support/cad-deep.ts";
 import { rejection } from "../support/rejections.ts";
 
@@ -147,12 +148,14 @@ describe("a small stack", () => {
   const [major = 0, minor = 0] = /^v(\d+)\.(\d+)/.exec(nodeVersion.stdout ?? "")?.slice(1).map(Number) ?? [];
   const canStrip = nodeVersion.status === 0 && (major > 22 || (major === 22 && minor >= 18));
   if (!canStrip) console.log("SKIP the small stack tests of test/unit/cad-deep-nesting.test.ts: Node 22.18 or later is not on the path.");
-  const run = canStrip ? test : test.skip;
+  const run = (name: string, body: () => void) => (canStrip ? test : test.skip)(name, body, LIMITS.smallStackTestMs);
 
   /** Runs the script under `node --stack-size=<kb>`. The script prints one JSON line. */
   function underStack(kb: number, kind: string, depth: number): { control: string; ok: boolean; nodes?: number; triangles?: number; error?: string } {
-    const child = spawnSync("node", [`--stack-size=${kb}`, script, kind, String(depth)], { encoding: "utf8", timeout: 120000 });
-    expect(child.status, child.stderr).toBe(0);
+    const started = performance.now();
+    const child = spawnSync("node", [`--stack-size=${kb}`, script, kind, String(depth)], { encoding: "utf8", timeout: LIMITS.smallStackChildMs });
+    const ms = Math.round(performance.now() - started);
+    expect(child.status, `status ${child.status}, signal ${child.signal}, error ${child.error?.message}, after ${ms} ms of ${LIMITS.smallStackChildMs} ms; stderr: ${child.stderr}`).toBe(0);
     return JSON.parse(child.stdout.trim().split("\n").pop()!);
   }
 
