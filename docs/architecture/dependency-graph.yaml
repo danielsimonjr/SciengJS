@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 370
+  totalFiles: 374
   totalModules: 3
-  totalExports: 894
+  totalExports: 899
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -2317,6 +2317,12 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - count
+            - countCopy
+            - countRead
+          typeOnly: false
       exports:
         - STEP_SI_PREFIXES
         - IGES_UNIT_FLAGS
@@ -2954,6 +2960,17 @@ modules:
         - Registry
         - DEFAULT_REGISTRY
         - registryKey
+    src/scan-work.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - scanWork
+        - ScanLimitError
+        - count
+        - countRead
+        - countCopy
+        - indexFrom
     src/svg/safe.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3319,7 +3336,7 @@ modules:
           imports:
             - RenderError
           typeOnly: false
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - count
             - countRead
@@ -3539,7 +3556,7 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - count
             - countRead
@@ -3617,16 +3634,6 @@ modules:
         - RunOptions
         - RunResult
         - runProgram
-    src/tex/scan-work.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - scanWork
-        - ScanLimitError
-        - count
-        - countRead
-        - indexFrom
     src/tex/specials.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4633,6 +4640,22 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/scripts/ci-coverage.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/ci-coverage.mjs
+          imports:
+            - findUncovered
+            - jobBlock
+            - kindOf
+            - staleReferences
+          typeOnly: false
+      exports: []
     test/scripts/docs-truth.test.mjs:
       externalDependencies:
         - bun:test
@@ -4704,6 +4727,15 @@ modules:
           imports:
             - '*'
           typeOnly: false
+      exports: []
+    test/scripts/repo-tools-pin.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies: []
       exports: []
     test/scripts/temp-leaks.test.mjs:
       externalDependencies:
@@ -4809,6 +4841,15 @@ modules:
         - StepUnit
         - stepCube
         - igesCube
+    test/support/ci-coverage.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - kindOf
+        - jobBlock
+        - findUncovered
+        - staleReferences
     test/support/edge-parts.ts:
       externalDependencies: []
       nodeDependencies:
@@ -6926,6 +6967,25 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/mesh-unit-scan.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/file-unit.ts
+          imports:
+            - checkFileUnit
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - ScanLimitError
+            - scanWork
+          typeOnly: false
+      exports: []
     test/unit/mesh-units.test.ts:
       externalDependencies:
         - bun:test
@@ -7685,7 +7745,7 @@ modules:
             - texCoreFiles
             - unpackBundle
           typeOnly: false
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - scanWork
           typeOnly: false
@@ -7725,7 +7785,7 @@ modules:
           imports:
             - splitPreamble
           typeOnly: false
-        - file: src/tex/scan-work.ts
+        - file: src/scan-work.ts
           imports:
             - count
             - countRead
@@ -8045,15 +8105,15 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 370
-  totalSourceFiles: 370
+  totalTypeScriptFiles: 374
+  totalSourceFiles: 374
   totalModules: 3
-  totalLinesOfCode: 48136
-  totalExports: 894
+  totalLinesOfCode: 48763
+  totalExports: 899
   entryRoots: 121
-  reachableFiles: 121
-  dormantFiles: 8
-  orphanedFiles: 8
+  reachableFiles: 122
+  dormantFiles: 7
+  orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
@@ -8067,7 +8127,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 8
   totalInterfaces: 171
-  totalFunctions: 375
+  totalFunctions: 380
   totalTypeGuards: 7
   totalEnums: 0
   totalConstants: 105
@@ -8165,6 +8225,7 @@ reachability:
     - src/plot/ticks.ts
     - src/raster/warnings.ts
     - src/registry.ts
+    - src/scan-work.ts
     - src/svg/safe.ts
     - src/sysml/backend-pdf.ts
     - src/sysml/backend-png.ts
@@ -8183,7 +8244,6 @@ reachability:
     - src/tex/preamble.ts
     - src/tex/render.ts
     - src/tex/run.ts
-    - src/tex/scan-work.ts
     - src/tex/specials.ts
     - src/tex/stage.ts
     - src/tex/tfm.ts
@@ -8195,10 +8255,9 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 121
-  dormantCount: 8
+  reachableCount: 122
+  dormantCount: 7
   orphaned:
-    - src/mesh/occt-import-js.d.ts
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
     - trials/t1-graph/measure.mjs

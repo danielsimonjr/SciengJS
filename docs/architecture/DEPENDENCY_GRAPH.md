@@ -44,7 +44,7 @@ This document provides a comprehensive dependency graph of all files, components
 
 The codebase is organized into the following modules:
 
-- **root**: 8 files
+- **root**: 9 files
 - **browser**: 13 files
 - **graph**: 7 files
 - **html**: 6 files
@@ -56,7 +56,7 @@ The codebase is organized into the following modules:
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
-- **tex**: 18 files
+- **tex**: 17 files
 - **worker**: 3 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -173,6 +173,15 @@ The codebase is organized into the following modules:
 - Types: `Registry`
 - Functions: `registryKey`
 - Constants: `DEFAULT_REGISTRY`
+
+---
+
+### `src/scan-work.ts` - The work that a scan of a source has done. Every search, loop and expression in a scan adds the characters (or the
+
+**Exports:**
+- Classes: `ScanLimitError`
+- Functions: `count`, `countRead`, `countCopy`, `indexFrom`
+- Constants: `scanWork`
 
 ---
 
@@ -1242,6 +1251,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../scan-work.ts` | `count, countCopy, countRead` | Import |
 
 **Exports:**
 - Functions: `checkFileUnit`
@@ -1872,7 +1882,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
-| `./scan-work.ts` | `count, countRead, indexFrom` | Import |
+| `../scan-work.ts` | `count, countRead, indexFrom` | Import |
 
 **Exports:**
 - Interfaces: `Detection`
@@ -1954,7 +1964,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./scan-work.ts` | `count, countRead` | Import |
+| `../scan-work.ts` | `count, countRead` | Import |
 
 **Exports:**
 - Interfaces: `PreambleSplit`
@@ -1994,15 +2004,6 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `EngineSymbols`, `RunOptions`, `RunResult`
 - Functions: `runProgram`
-
----
-
-### `src/tex/scan-work.ts` - The characters that the scan of a TeX source has read. Every search, loop and expression in the scan adds the
-
-**Exports:**
-- Classes: `ScanLimitError`
-- Functions: `count`, `countRead`, `indexFrom`
-- Constants: `scanWork`
 
 ---
 
@@ -2285,230 +2286,231 @@ graph TD
         N3[errors]
         N4[pairs]
         N5[registry]
-        N6[types]
-        N7[version]
+        N6[scan-work]
+        N7[types]
+        N8[version]
     end
 
     subgraph Browser
-        N8[backend-pdf]
-        N9[backend-png]
-        N10[cdp]
-        N11[element]
-        N12[flags]
-        N13[index]
-        N14[input]
-        N15[page]
-        N16[pinned]
-        N17[processes]
-        N18[...3 more]
+        N9[backend-pdf]
+        N10[backend-png]
+        N11[cdp]
+        N12[element]
+        N13[flags]
+        N14[index]
+        N15[input]
+        N16[page]
+        N17[pinned]
+        N18[processes]
+        N19[...3 more]
     end
 
     subgraph Graph
-        N19[backend-pdf]
-        N20[backend-png]
-        N21[backend-svg]
-        N22[dot]
-        N23[image]
-        N24[index]
-        N25[text]
+        N20[backend-pdf]
+        N21[backend-png]
+        N22[backend-svg]
+        N23[dot]
+        N24[image]
+        N25[index]
+        N26[text]
     end
 
     subgraph Html
-        N26[backend-md]
-        N27[convert]
-        N28[fetch-image]
-        N29[images]
-        N30[index]
-        N31[md]
+        N27[backend-md]
+        N28[convert]
+        N29[fetch-image]
+        N30[images]
+        N31[index]
+        N32[md]
     end
 
     subgraph Entry
-        N32[index]
+        N33[index]
     end
 
     subgraph Math
-        N33[backend-pdf]
-        N34[backend-png]
-        N35[backend-svg]
-        N36[font-ranges]
-        N37[index]
-        N38[tex]
+        N34[backend-pdf]
+        N35[backend-png]
+        N36[backend-svg]
+        N37[font-ranges]
+        N38[index]
+        N39[tex]
     end
 
     subgraph Mermaid
-        N39[backend-pdf]
-        N40[backend-png]
-        N41[backend-svg]
-        N42[browser]
-        N43[class]
-        N44[common]
-        N45[index]
-        N46[render]
-        N47[sequence-layout]
-        N48[sequence]
-        N49[...1 more]
+        N40[backend-pdf]
+        N41[backend-png]
+        N42[backend-svg]
+        N43[browser]
+        N44[class]
+        N45[common]
+        N46[index]
+        N47[render]
+        N48[sequence-layout]
+        N49[sequence]
+        N50[...1 more]
     end
 
     subgraph Mesh
-        N50[backend-3mf]
-        N51[backend-dfm]
-        N52[backend-dxf]
-        N53[backend-glb]
-        N54[backend-html]
-        N55[backend-pdf]
-        N56[backend-png]
-        N57[backend-stl]
-        N58[cad-build]
-        N59[cad-builder]
-        N60[...19 more]
+        N51[backend-3mf]
+        N52[backend-dfm]
+        N53[backend-dxf]
+        N54[backend-glb]
+        N55[backend-html]
+        N56[backend-pdf]
+        N57[backend-png]
+        N58[backend-stl]
+        N59[cad-build]
+        N60[cad-builder]
+        N61[...19 more]
     end
 
     subgraph Plot
-        N61[backend-html]
-        N62[backend-pdf]
-        N63[backend-png]
-        N64[backend-svg]
-        N65[control]
-        N66[index]
-        N67[plotter]
-        N68[reader]
-        N69[ticks]
+        N62[backend-html]
+        N63[backend-pdf]
+        N64[backend-png]
+        N65[backend-svg]
+        N66[control]
+        N67[index]
+        N68[plotter]
+        N69[reader]
+        N70[ticks]
     end
 
     subgraph Raster
-        N70[index]
-        N71[warnings]
+        N71[index]
+        N72[warnings]
     end
 
     subgraph Svg
-        N72[safe]
+        N73[safe]
     end
 
     subgraph Sysml
-        N73[backend-pdf]
-        N74[backend-png]
-        N75[backend-svg]
-        N76[index]
-        N77[parse]
-        N78[render]
-        N79[tokens]
-        N80[views]
+        N74[backend-pdf]
+        N75[backend-png]
+        N76[backend-svg]
+        N77[index]
+        N78[parse]
+        N79[render]
+        N80[tokens]
+        N81[views]
     end
 
     subgraph Tex
-        N81[backend-pdf]
-        N82[backend-png]
-        N83[backend-svg]
-        N84[bundles]
-        N85[detect]
-        N86[dvi]
-        N87[host]
-        N88[index]
-        N89[preamble]
-        N90[render]
-        N91[...8 more]
+        N82[backend-pdf]
+        N83[backend-png]
+        N84[backend-svg]
+        N85[bundles]
+        N86[detect]
+        N87[dvi]
+        N88[host]
+        N89[index]
+        N90[preamble]
+        N91[render]
+        N92[...7 more]
     end
 
     subgraph Worker
-        N92[entry]
-        N93[protocol]
-        N94[run]
+        N93[entry]
+        N94[protocol]
+        N95[run]
     end
 
     subgraph Trials/t1-graph
-        N95[compare-layout.mjs]
-        N96[make-sources.mjs]
-        N97[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N96[compare-layout.mjs]
+        N97[make-sources.mjs]
         N98[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N99[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N99[index.cjs]
+        N100[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N100[pinned.js]
-        N101[measure.mjs]
+        N101[pinned.js]
+        N102[measure.mjs]
     end
 
     N0 --> N3
-    N8 --> N93
-    N8 --> N14
-    N9 --> N93
-    N9 --> N14
-    N10 --> N3
+    N9 --> N94
+    N9 --> N15
+    N10 --> N94
+    N10 --> N15
     N11 --> N3
-    N11 --> N14
-    N13 --> N10
-    N13 --> N12
-    N14 --> N3
+    N12 --> N3
+    N12 --> N15
+    N14 --> N11
+    N14 --> N13
+    N15 --> N3
     N1 --> N3
-    N1 --> N7
+    N1 --> N8
     N1 --> N0
     N2 --> N1
     N2 --> N3
     N2 --> N4
     N2 --> N5
+    N2 --> N95
     N2 --> N94
-    N2 --> N93
-    N2 --> N6
-    N19 --> N3
-    N19 --> N93
-    N19 --> N42
-    N19 --> N22
-    N19 --> N25
+    N2 --> N7
     N20 --> N3
-    N20 --> N0
-    N20 --> N93
-    N20 --> N22
-    N20 --> N25
-    N20 --> N70
-    N20 --> N71
+    N20 --> N94
+    N20 --> N43
+    N20 --> N23
+    N20 --> N26
     N21 --> N3
-    N21 --> N93
-    N21 --> N22
-    N21 --> N25
+    N21 --> N0
+    N21 --> N94
+    N21 --> N23
+    N21 --> N26
+    N21 --> N71
+    N21 --> N72
     N22 --> N3
-    N22 --> N72
+    N22 --> N94
     N22 --> N23
-    N24 --> N22
-    N25 --> N72
-    N26 --> N93
-    N26 --> N3
-    N26 --> N14
-    N26 --> N31
-    N26 --> N28
-    N28 --> N29
-    N30 --> N27
-    N31 --> N27
-    N31 --> N29
-    N31 --> N1
-    N31 --> N6
-    N32 --> N2
-    N32 --> N5
+    N22 --> N26
+    N23 --> N3
+    N23 --> N73
+    N23 --> N24
+    N25 --> N23
+    N26 --> N73
+    N27 --> N94
+    N27 --> N3
+    N27 --> N15
+    N27 --> N32
+    N27 --> N29
+    N29 --> N30
+    N31 --> N28
+    N32 --> N28
+    N32 --> N30
     N32 --> N1
-    N32 --> N6
-    N32 --> N3
+    N32 --> N7
+    N33 --> N2
+    N33 --> N5
+    N33 --> N1
+    N33 --> N7
     N33 --> N3
-    N33 --> N42
-    N33 --> N93
-    N33 --> N38
     N34 --> N3
-    N34 --> N20
-    N34 --> N93
-    N34 --> N38
+    N34 --> N43
+    N34 --> N94
+    N34 --> N39
     N35 --> N3
-    N35 --> N93
-    N35 --> N38
-    N37 --> N38
-    N38 --> N3
-    N38 --> N36
-    N39 --> N93
-    N39 --> N25
-    N39 --> N44
+    N35 --> N21
+    N35 --> N94
+    N35 --> N39
+    N36 --> N3
+    N36 --> N94
+    N36 --> N39
+    N38 --> N39
+    N39 --> N3
+    N39 --> N37
+    N40 --> N94
+    N40 --> N26
+    N40 --> N45
 ```
 
 ---
@@ -2518,14 +2520,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 370 |
+| Total Source Files | 374 |
 | Subsystems | 18 |
-| Total Lines of Code | 48136 |
-| Total Exports | 894 |
+| Total Lines of Code | 48763 |
+| Total Exports | 899 |
 | Total Re-exports | 196 |
 | Total Classes | 8 |
 | Total Interfaces | 171 |
-| Total Functions | 375 |
+| Total Functions | 380 |
 | Total Type Guards | 7 |
 | Total Enums | 0 |
 | Type-only Imports | 123 |

@@ -36,10 +36,12 @@ describe("the requirements list agrees with the repository", () => {
     const known = new Set([...trackedAssets, ...ignoredAssets]);
     expect([...required].filter((file) => file.startsWith("assets/") && !known.has(file))).toEqual([]);
   });
-  test("it holds the data files that the build copies from src/ into dist/", () => {
+  test("it holds the data files that the build copies from src/ into dist/, and it forbids the configuration files of src/", () => {
+    const forbidden = requirements.forbidden.map((entry) => new RegExp(entry.pattern));
     const data = walk("src").filter((file) => !file.endsWith(".ts")).map((file) => `dist/${file.slice(4)}`);
     expect(data.length).toBeGreaterThan(1);
-    expect(data.filter((file) => !required.has(file))).toEqual([]);
+    expect(data.filter((file) => !required.has(file) && !forbidden.some((pattern) => pattern.test(file)))).toEqual([]);
+    expect(data.filter((file) => file.endsWith(".code-docs.json") && required.has(file))).toEqual([]);
   });
   test("it holds the notice, the licence and the readme that the package ships", () => {
     for (const file of ["LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "package.json"]) expect(required.has(file)).toBe(true);

@@ -38,6 +38,7 @@
   "forbidden": [
     { "pattern": "^(src|test|tests|trials|tools|memory|docs|scripts|\\.github|node_modules|\\.tex-build)/", "reason": "a development folder; the package ships dist and assets only" },
     { "pattern": "(^|/)[^/]*\\.(test|spec)\\.[cm]?[jt]s$", "reason": "a test file" },
+    { "pattern": "(^|/)\\.code-docs\\.json$", "reason": "the configuration of the doc comment gate; the package ships no source, so the gate has nothing to read" },
     { "pattern": "\\.map$", "reason": "a source map; the package ships no sources, so each map would point at a missing file" },
     { "pattern": "\\.tsbuildinfo$", "reason": "a build cache" },
     { "pattern": "\\.mutation-(backup|hash)$", "reason": "scratch of the mutation runner" },
