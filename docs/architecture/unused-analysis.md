@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 72
+- **Potentially unused exports**: 70
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 66
+  - **Referenced in their own module**: 64
   - **Not classified**: 0
 
 ## Caveats
@@ -80,11 +80,11 @@ No other file imports these names, but their own module uses them.
 
 - `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `PngOptions`
-- `src/browser/launcher.ts`: `BrowserLauncher`, `LaunchEvent`, `LaunchRequest`, `spawnHere`
+- `src/browser/launcher.ts`: `BrowserLauncher`, `LaunchRequest`, `spawnHere`
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/processes.ts`: `ProcStat`
 - `src/browser/profile.ts`: `UnreadableRecord`
-- `src/browser/render.ts`: `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`, `RenderDeps`, `browserEnv`
+- `src/browser/render.ts`: `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`, `RenderDeps`
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`

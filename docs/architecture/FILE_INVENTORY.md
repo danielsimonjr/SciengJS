@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 421
+**Total files**: 423
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 131 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 241 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 243 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 42 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **421** | |
+| **Total** | **423** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 138 |
-| `tests` | 241 |
+| `tests` | 243 |
 | `tools` | 42 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 290 |
+| `(root)` | 292 |
 | `@danielsimonjr/sciengjs` | 131 |
 
 ## All files
@@ -57,7 +57,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 42 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
 | `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 127 |
-| `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 148 |
+| `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 149 |
 | `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 83 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
 | `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 250 |
@@ -289,9 +289,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-capture.test.ts` | (root) | tests | test | 134 |
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
+| `test/unit/browser-env.test.ts` | (root) | tests | test | 8 |
 | `test/unit/browser-flags.test.ts` | (root) | tests | test | 34 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
+| `test/unit/browser-launcher.test.ts` | (root) | tests | test | 67 |
 | `test/unit/browser-page.test.ts` | (root) | tests | test | 46 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
 | `test/unit/browser-pinned.test.ts` | (root) | tests | test | 70 |
@@ -385,7 +387,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/readme-mermaid.test.ts` | (root) | tests | test | 21 |
 | `test/unit/reap-job.test.ts` | (root) | tests | test | 272 |
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 98 |
-| `test/unit/render-cleanup.test.ts` | (root) | tests | test | 108 |
+| `test/unit/render-cleanup.test.ts` | (root) | tests | test | 119 |
 | `test/unit/render-page-config.test.ts` | (root) | tests | test | 29 |
 | `test/unit/render.test.ts` | (root) | tests | test | 174 |
 | `test/unit/review-page.test.ts` | (root) | tests | test | 61 |

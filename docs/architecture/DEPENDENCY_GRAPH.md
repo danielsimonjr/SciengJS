@@ -348,6 +348,11 @@ The codebase is organized into the following modules:
 | `events` | `EventEmitter` |
 | `worker_threads` | `MessagePort` |
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../timer.ts` | `startTimer` | Import |
+
 **Exports:**
 - Interfaces: `BrowserProcess`, `LaunchRequest`
 - Types: `BrowserLauncher`, `LaunchEvent`
@@ -2410,8 +2415,8 @@ The codebase is organized into the following modules:
 | `src/mesh/index` | 11 files | 0 files |
 | `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
+| `src/timer` | 1 file | 10 files |
 | `src/mermaid/common` | 2 files | 8 files |
-| `src/timer` | 1 file | 9 files |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/tex/render` | 7 files | 2 files |
 | `src/core` | 7 files | 1 file |
@@ -2624,6 +2629,7 @@ graph TD
     N16 --> N13
     N16 --> N15
     N17 --> N3
+    N18 --> N8
     N1 --> N3
     N1 --> N0
     N1 --> N8
@@ -2686,7 +2692,6 @@ graph TD
     N39 --> N3
     N39 --> N98
     N39 --> N42
-    N41 --> N43
 ```
 
 ---
@@ -2696,9 +2701,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 421 |
+| Total Source Files | 423 |
 | Subsystems | 18 |
-| Total Lines of Code | 54426 |
+| Total Lines of Code | 54513 |
 | Total Exports | 996 |
 | Total Re-exports | 199 |
 | Total Classes | 9 |

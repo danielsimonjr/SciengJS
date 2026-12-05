@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 421
+  totalFiles: 423
   totalModules: 3
   totalExports: 996
 modules:
@@ -769,7 +769,11 @@ modules:
         - node:child_process
         - node:events
         - node:worker_threads
-      internalDependencies: []
+      internalDependencies:
+        - file: src/timer.ts
+          imports:
+            - startTimer
+          typeOnly: false
       exports:
         - BrowserProcess
         - BrowserLauncher
@@ -5951,6 +5955,17 @@ modules:
             - renderIsolated
           typeOnly: false
       exports: []
+    test/unit/browser-env.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:path
+      internalDependencies:
+        - file: src/browser/render.ts
+          imports:
+            - browserEnv
+          typeOnly: false
+      exports: []
     test/unit/browser-flags.test.ts:
       externalDependencies:
         - bun:test
@@ -5992,6 +6007,22 @@ modules:
         - file: src/browser/render.ts
           imports:
             - killTree
+          typeOnly: false
+      exports: []
+    test/unit/browser-launcher.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:worker_threads
+      internalDependencies:
+        - file: src/browser/launcher.ts
+          imports:
+            - isLaunchRequest
+            - parentLauncher
+            - serveLaunch
+            - waitForExits
+            - LaunchEvent
           typeOnly: false
       exports: []
     test/unit/browser-page.test.ts:
@@ -9193,10 +9224,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 421
-  totalSourceFiles: 421
+  totalTypeScriptFiles: 423
+  totalSourceFiles: 423
   totalModules: 3
-  totalLinesOfCode: 54426
+  totalLinesOfCode: 54513
   totalExports: 996
   entryRoots: 130
   reachableFiles: 131
@@ -9207,7 +9238,7 @@ statistics:
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 128
   noImporterFileCount: 8
-  unusedExportsCount: 72
+  unusedExportsCount: 70
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0

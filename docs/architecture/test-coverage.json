@@ -1,25 +1,24 @@
 {
   "metadata": {
     "totalSourceFiles": 137,
-    "totalTestFiles": 175,
-    "testedCount": 100,
-    "untestedCount": 37,
-    "coveragePercent": "73.0",
+    "totalTestFiles": 177,
+    "testedCount": 101,
+    "untestedCount": 36,
+    "coveragePercent": "73.7",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 137,
-      "testedActive": 100,
-      "activeUntested": 37,
+      "testedActive": 101,
+      "activeUntested": 36,
       "excludedTotal": 0,
-      "percent": "73.0",
+      "percent": "73.7",
       "breakdown": {
-        "active_untested": 37
+        "active_untested": 36
       }
     }
   },
   "untestedFiles": [
     "src/browser/index.ts",
-    "src/browser/launcher.ts",
     "src/graph/backend-pdf.ts",
     "src/graph/index.ts",
     "src/html/backend-md.ts",
@@ -64,6 +63,7 @@
     "src/browser/element.ts",
     "src/browser/flags.ts",
     "src/browser/input.ts",
+    "src/browser/launcher.ts",
     "src/browser/page.ts",
     "src/browser/pinned.ts",
     "src/browser/processes.ts",
@@ -187,7 +187,9 @@
       "test/unit/browser-input.test.ts",
       "test/unit/plot-pdf.test.ts"
     ],
-    "src/browser/launcher.ts": [],
+    "src/browser/launcher.ts": [
+      "test/unit/browser-launcher.test.ts"
+    ],
     "src/browser/page.ts": [
       "test/integration/browser-svg-page-policy.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -242,6 +244,7 @@
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/unit/browser-capture.test.ts",
+      "test/unit/browser-env.test.ts",
       "test/unit/browser-kill-tree.test.ts",
       "test/unit/browser-wait-exit.test.ts",
       "test/unit/render-cleanup.test.ts",
@@ -1059,6 +1062,9 @@
       "src/browser/input.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/browser-env.test.ts": [
+      "src/browser/render.ts"
+    ],
     "test/unit/browser-flags.test.ts": [
       "src/browser/flags.ts"
     ],
@@ -1067,6 +1073,9 @@
     ],
     "test/unit/browser-kill-tree.test.ts": [
       "src/browser/render.ts"
+    ],
+    "test/unit/browser-launcher.test.ts": [
+      "src/browser/launcher.ts"
     ],
     "test/unit/browser-page.test.ts": [
       "src/browser/page.ts"
@@ -1695,10 +1704,6 @@
   "classifiedUntested": [
     {
       "file": "src/browser/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/browser/launcher.ts",
       "category": null
     },
     {

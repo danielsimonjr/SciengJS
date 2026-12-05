@@ -1,11 +1,11 @@
 {
-  "totalFiles": 421,
+  "totalFiles": 423,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 241,
+    "test": 243,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 42,
     "src": 138,
-    "tests": 241
+    "tests": 243
   },
   "byPackage": {
-    "(root)": 290,
+    "(root)": 292,
     "@danielsimonjr/sciengjs": 131
   },
   "files": [
@@ -117,7 +117,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 148
+      "loc": 149
     },
     {
       "file": "src/browser/page.ts",
@@ -1737,6 +1737,13 @@
       "loc": 144
     },
     {
+      "file": "test/unit/browser-env.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 8
+    },
+    {
       "file": "test/unit/browser-flags.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1756,6 +1763,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 28
+    },
+    {
+      "file": "test/unit/browser-launcher.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
     },
     {
       "file": "test/unit/browser-page.test.ts",
@@ -2413,7 +2427,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 108
+      "loc": 119
     },
     {
       "file": "test/unit/render-page-config.test.ts",

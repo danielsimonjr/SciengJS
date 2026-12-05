@@ -724,7 +724,14 @@
             ]
           }
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "startTimer"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "spawnHere",
