@@ -2,11 +2,24 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 412
+  totalFiles: 419
   totalModules: 3
-  totalExports: 964
+  totalExports: 977
 modules:
   tools:
+    scripts/check-audit.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:url
+      internalDependencies: []
+      exports:
+        - DEFAULT_CONFIG
+        - loadConfig
+        - advisoriesOf
+        - evaluate
+        - main
     scripts/check-temp-leaks.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -1378,9 +1391,9 @@ modules:
             - BackendOutput
             - WorkerJob
           typeOnly: true
-        - file: src/math/tex.ts
+        - file: src/math/source.ts
           imports:
-            - mathToSvg
+            - requestToSvg
           typeOnly: false
       exports:
         - render
@@ -1402,9 +1415,9 @@ modules:
             - BackendOutput
             - WorkerJob
           typeOnly: true
-        - file: src/math/tex.ts
+        - file: src/math/source.ts
           imports:
-            - mathToSvg
+            - requestToSvg
           typeOnly: false
       exports:
         - render
@@ -1421,9 +1434,9 @@ modules:
             - BackendOutput
             - WorkerJob
           typeOnly: true
-        - file: src/math/tex.ts
+        - file: src/math/source.ts
           imports:
-            - mathToSvg
+            - requestToSvg
           typeOnly: false
       exports:
         - render
@@ -1490,6 +1503,25 @@ modules:
       exports:
         - mathToSvg
         - MathOptions
+    src/math/source.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: src/math/tex.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports:
+        - checkMathChars
+        - requestToSvg
     src/math/tex.ts:
       externalDependencies:
         - '@mathjax/src/js/adaptors/liteAdaptor.js'
@@ -4941,6 +4973,23 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/scripts/audit-gate.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/check-audit.mjs
+          imports:
+            - DEFAULT_CONFIG
+            - advisoriesOf
+            - evaluate
+            - loadConfig
+          typeOnly: false
+      exports: []
     test/scripts/ci-coverage.test.mjs:
       externalDependencies:
         - bun:test
@@ -4975,6 +5024,14 @@ modules:
           typeOnly: false
       exports: []
     test/scripts/embedded-versions.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    test/scripts/package-scripts.test.mjs:
       externalDependencies:
         - bun:test
       nodeDependencies:
@@ -5060,6 +5117,23 @@ modules:
             - listEntries
             - loadPrefixes
             - newEntries
+          typeOnly: false
+      exports: []
+    test/scripts/workflow-policy.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/workflow-policy.mjs
+          imports:
+            - checkoutsKeepingToken
+            - dependabotUpdates
+            - installsOutsideLockfile
+            - stepsOf
+            - unpinnedActions
+            - usesOf
           typeOnly: false
       exports: []
     test/smoke/smoke.mjs:
@@ -5583,6 +5657,17 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/support/workflow-policy.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - stepsOf
+        - usesOf
+        - checkoutsKeepingToken
+        - unpinnedActions
+        - installsOutsideLockfile
+        - dependabotUpdates
     test/support/xml-wellformed.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6686,6 +6771,40 @@ modules:
           imports:
             - WorkerJob
           typeOnly: true
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/math-char-limit.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - loadConfig
+          typeOnly: false
+        - file: src/math/backend-svg.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/math/backend-png.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/math/backend-pdf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - scanWork
+          typeOnly: false
         - file: test/support/settings.ts
           imports:
             - testSettings
@@ -9002,21 +9121,21 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 412
-  totalSourceFiles: 412
+  totalTypeScriptFiles: 419
+  totalSourceFiles: 419
   totalModules: 3
-  totalLinesOfCode: 53318
-  totalExports: 964
-  entryRoots: 127
-  reachableFiles: 128
+  totalLinesOfCode: 54111
+  totalExports: 977
+  entryRoots: 128
+  reachableFiles: 129
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 127
+  totalTypeOnlyImports: 128
   noImporterFileCount: 8
-  unusedExportsCount: 70
+  unusedExportsCount: 66
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
@@ -9024,10 +9143,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 9
   totalInterfaces: 181
-  totalFunctions: 422
+  totalFunctions: 434
   totalTypeGuards: 8
   totalEnums: 0
-  totalConstants: 117
+  totalConstants: 118
   totalReExports: 196
 reachability:
   roots:
@@ -9074,6 +9193,7 @@ reachability:
     - src/math/backend-png.ts
     - src/math/backend-svg.ts
     - src/math/font-ranges.ts
+    - src/math/source.ts
     - src/math/tex.ts
     - src/mermaid/backend-pdf.ts
     - src/mermaid/backend-png.ts
@@ -9158,7 +9278,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 128
+  reachableCount: 129
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

@@ -49,7 +49,7 @@ The Eclipse Public License 2.0 applies to Graphviz. The MIT licence applies to t
 | `brace-expansion` | 5.0.12 | MIT |
 | `@isaacs/nonrecursive-glob-match` | 1.1.0 | BlueOak-1.0.0 |
 | `glob` | 14.0.6 | BlueOak-1.0.0 |
-| `minimatch` | 11.0.8 | BlueOak-1.0.0 |
+| `minimatch` | 11.0.10 | BlueOak-1.0.0 |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 |
 | `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 |
 | `path-scurry` | 3.0.0 | BlueOak-1.0.0 |

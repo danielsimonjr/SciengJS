@@ -31,17 +31,18 @@ const cases: { name: string; what: string; source: (n: number) => { type: string
   { name: "math environments", what: "math source", source: (n) => ({ type: "math", format: "svg", source: "\\begin{matrix}".repeat(n) + "x" + "\\end{matrix}".repeat(n) }) },
 ];
 
+// Each render lifts maxMathChars, so that the nesting check, and not the length check, rejects a deep math source.
 describe("a nest deeper than the bound rejects with E_LIMIT through the public render", () => {
   for (const c of cases) {
     test(`${c.name}: ${DEEP} levels reject with E_LIMIT that names the bound`, async () => {
-      const err = await rejectionOf(render(c.source(DEEP) as never, { timeoutMs: 60000 }));
+      const err = await rejectionOf(render(c.source(DEEP) as never, { timeoutMs: 60000, maxMathChars: Number.MAX_SAFE_INTEGER }));
       expect(err.code).toBe("E_LIMIT");
       expect(err.message).toContain(limitMessage(c.what));
     }, 70000);
     const per = c.perLevel ?? 1;
     test(`${c.name}: ${MAX_NESTING + 1} levels reject, and ${MAX_NESTING} levels do not reject with E_LIMIT`, async () => {
-      expect((await rejectionOf(render(c.source(Math.floor(MAX_NESTING / per) + 1) as never, { timeoutMs: 60000 }))).message).toContain(limitMessage(c.what));
-      const at = await render(c.source(Math.floor(MAX_NESTING / per)) as never, { timeoutMs: 60000 }).then(() => "OK", (e: { code?: string }) => e.code);
+      expect((await rejectionOf(render(c.source(Math.floor(MAX_NESTING / per) + 1) as never, { timeoutMs: 60000, maxMathChars: Number.MAX_SAFE_INTEGER }))).message).toContain(limitMessage(c.what));
+      const at = await render(c.source(Math.floor(MAX_NESTING / per)) as never, { timeoutMs: 60000, maxMathChars: Number.MAX_SAFE_INTEGER }).then(() => "OK", (e: { code?: string }) => e.code);
       expect(at).not.toBe("E_LIMIT");
       expect(at).not.toBe("E_INTERNAL");
     }, 130000);

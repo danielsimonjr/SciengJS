@@ -45,6 +45,7 @@ describe("loadConfig defaults", () => {
       maxCadNodes: 10000,
       maxCadFacets: 2000000,
       maxChemChars: 1000,
+      maxMathChars: 8000,
     });
     expect(cfg.browser).toBeUndefined();
   });
@@ -136,6 +137,7 @@ describe("loadConfig precedence: call option > environment > file > default", ()
       SCIENG_MAX_CAD_NODES: "10",
       SCIENG_MAX_CAD_FACETS: "11",
       SCIENG_MAX_CHEM_CHARS: "12",
+      SCIENG_MAX_MATH_CHARS: "13",
     };
     const cfg = await loadConfig({}, deps({ env }));
     expect(cfg).toEqual({
@@ -153,6 +155,7 @@ describe("loadConfig precedence: call option > environment > file > default", ()
       maxCadNodes: 10,
       maxCadFacets: 11,
       maxChemChars: 12,
+      maxMathChars: 13,
     });
   });
 
