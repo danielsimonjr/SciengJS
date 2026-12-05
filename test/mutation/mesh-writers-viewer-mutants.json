@@ -1,0 +1,148 @@
+{
+ "mutants": [
+  {
+   "id": "w-1",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-3mf.test.ts",
+   "original": "let slot = slotByText.get(text);",
+   "replacement": "let slot: number | undefined;",
+   "equivalent": null
+  },
+  {
+   "id": "w-2",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-3mf.test.ts",
+   "original": "slotOf.push(slot);",
+   "replacement": "slotOf.push(0);",
+   "equivalent": null
+  },
+  {
+   "id": "w-3",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-3mf.test.ts",
+   "original": "v1=\"${slotOf[ix[v]!]}\"",
+   "replacement": "v1=\"${ix[v]}\"",
+   "equivalent": null
+  },
+  {
+   "id": "w-4",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-3mf.test.ts",
+   "original": "v2=\"${slotOf[ix[v + 1]!]}\"",
+   "replacement": "v2=\"${slotOf[ix[v + 2]!]}\"",
+   "equivalent": null
+  },
+  {
+   "id": "w-5",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-3mf.test.ts",
+   "original": "v3=\"${slotOf[ix[v + 2]!]}\"",
+   "replacement": "v3=\"${slotOf[ix[v]!]}\"",
+   "equivalent": null
+  },
+  {
+   "id": "w-6",
+   "file": "src/mesh/threemf.ts",
+   "test": "test/unit/mesh-3mf.test.ts",
+   "original": "z=\"${coordinate(p[i + 2]!)}\"/>`;\n    let slot",
+   "replacement": "z=\"0\"/>`;\n    let slot",
+   "equivalent": null
+  },
+  {
+   "id": "v-1",
+   "file": "src/mesh/viewer.ts",
+   "test": "test/unit/mesh-viewer.test.ts",
+   "original": ".replace(/</g, \"\\\\u003c\")",
+   "replacement": ".replace(/</g, \"<\")",
+   "equivalent": null
+  },
+  {
+   "id": "v-2",
+   "file": "src/mesh/viewer.ts",
+   "test": "test/unit/mesh-viewer.test.ts",
+   "original": ".replace(/</g, \"\\\\u003c\")",
+   "replacement": ".replace(/</, \"\\\\u003c\")",
+   "equivalent": null
+  },
+  {
+   "id": "v-3",
+   "file": "src/mesh/viewer.ts",
+   "test": "test/unit/mesh-viewer.test.ts",
+   "original": "const importMap = jsonForScript({ imports: { three: THREE_MAIN_URL }, integrity });",
+   "replacement": "const importMap = JSON.stringify({ imports: { three: THREE_MAIN_URL }, integrity });",
+   "equivalent": "the pinned import map holds no <, so the two texts are equal; the page test compares the text with the escaped text and the escape is tested on a value with <"
+  },
+  {
+   "id": "o-1",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "return headers.host === host && originAllowed",
+   "replacement": "return originAllowed",
+   "equivalent": null
+  },
+  {
+   "id": "o-2",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "const originAllowed = headers.origin === undefined || headers.origin === `http://${host}`;",
+   "replacement": "const originAllowed = true;",
+   "equivalent": null
+  },
+  {
+   "id": "o-3",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "headers.origin === undefined || headers.origin === `http://${host}`",
+   "replacement": "headers.origin === undefined || headers.origin !== undefined",
+   "equivalent": null
+  },
+  {
+   "id": "o-4",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "headers.origin === undefined || headers.origin === `http://${host}`",
+   "replacement": "headers.origin === `http://${host}`",
+   "equivalent": null
+  },
+  {
+   "id": "o-5",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "site === \"same-origin\" || site === \"none\"",
+   "replacement": "site === \"same-origin\"",
+   "equivalent": null
+  },
+  {
+   "id": "o-6",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "site === \"same-origin\" || site === \"none\"",
+   "replacement": "site === \"none\"",
+   "equivalent": null
+  },
+  {
+   "id": "o-7",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "(site === undefined || site === \"same-origin\" || site === \"none\")",
+   "replacement": "true",
+   "equivalent": null
+  },
+  {
+   "id": "o-8",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "site === undefined || site === \"same-origin\"",
+   "replacement": "site === \"same-origin\"",
+   "equivalent": null
+  },
+  {
+   "id": "o-9",
+   "file": "tools/viewer/watch.ts",
+   "test": "test/integration/viewer-watch.test.ts",
+   "original": "`http://${host}`;\n  return",
+   "replacement": "`https://${host}`;\n  return",
+   "equivalent": null
+  }
+ ]
+}

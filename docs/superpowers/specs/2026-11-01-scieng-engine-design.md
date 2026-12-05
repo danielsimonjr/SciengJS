@@ -377,6 +377,7 @@ The `3mf` output is a 3MF Core package:
 - Each part is stored without compression, with a fixed date. Thus the same model always gives the same bytes.
 - The unit of the model is `millimeter`.
 - Each mesh is one `object` with its name. A mesh with no triangle is not written.
+- The writer joins the vertices of a mesh by position: two vertices with the same coordinates are one vertex. Thus each edge of a closed solid is shared by two triangles, and a cube has 8 vertices and 12 triangles. The triangles keep their order and their count.
 - The colours are one `basematerials` group. A triangle without a colour takes the default grey of the `glb` output. A material has one colour and one name. The name is the face group name when the group has one. Otherwise the name is `face` and the colour values, or `default`.
 - An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
 
