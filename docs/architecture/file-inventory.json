@@ -1,11 +1,11 @@
 {
-  "totalFiles": 477,
+  "totalFiles": 479,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 288,
+    "test": 290,
     "tool": 47,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 47,
     "src": 142,
-    "tests": 288
+    "tests": 290
   },
   "byPackage": {
-    "(root)": 342,
+    "(root)": 344,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -1461,7 +1461,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 179
+      "loc": 158
     },
     {
       "file": "test/scripts/embedded-versions.test.mjs",
@@ -1525,6 +1525,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 53
+    },
+    {
+      "file": "test/scripts/runtime-closure.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 81
     },
     {
       "file": "test/scripts/sync-pins.test.mjs",
@@ -1721,6 +1728,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 48
+    },
+    {
+      "file": "test/support/runtime-closure.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 34
     },
     {
       "file": "test/support/settings.ts",

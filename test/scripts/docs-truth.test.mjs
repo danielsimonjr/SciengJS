@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { OUTPUT_FORMATS, INPUT_TYPES } from "../../src/types.ts";
 import { PAIRS } from "../../src/pairs.ts";
+import { runtimeClosure } from "../support/runtime-closure.mjs";
 
 const root = resolve(import.meta.dir, "..", "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -57,32 +58,10 @@ describe("the README", () => {
   });
 });
 
-/** The runtime closure of `dependencies`: each package, its version and its licence, by the lookup of Node. */
-function closure() {
-  const found = new Map();
-  const resolveFrom = (name, from) => {
-    for (let dir = from; ; dir = dirname(dir)) {
-      const file = join(dir, "node_modules", name, "package.json");
-      if (existsSync(file)) return file;
-      if (dirname(dir) === dir) throw new Error(`cannot resolve ${name} from ${from}`);
-    }
-  };
-  const walk = (name, from) => {
-    const file = resolveFrom(name, from);
-    const pkg = JSON.parse(readFileSync(file, "utf8"));
-    const key = `${pkg.name}@${pkg.version}`;
-    if (found.has(key)) return;
-    found.set(key, { name: pkg.name, version: pkg.version, licence: pkg.license });
-    for (const dep of Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies })) walk(dep, dirname(file));
-  };
-  for (const name of Object.keys(packageJson.dependencies)) walk(name, root);
-  return [...found.values()];
-}
-
 describe("THIRD_PARTY_NOTICES.md", () => {
   test("a line names each runtime package with its installed version and its licence", () => {
     const lines = notices.split("\n");
-    const missing = closure().filter((p) => !lines.some((l) => l.includes(`\`${p.name}\``) && l.includes(p.version) && l.includes(p.licence)));
+    const missing = runtimeClosure(root, packageJson.dependencies).filter((p) => !lines.some((l) => l.includes(`\`${p.name}\``) && l.includes(p.version) && l.includes(p.licence)));
     expect(missing.map((p) => `${p.name}@${p.version} (${p.licence})`)).toEqual([]);
   });
 

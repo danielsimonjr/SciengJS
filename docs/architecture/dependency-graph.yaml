@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 477
+  totalFiles: 479
   totalModules: 3
-  totalExports: 1096
+  totalExports: 1097
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -5545,6 +5545,10 @@ modules:
           imports:
             - PAIRS
           typeOnly: false
+        - file: test/support/runtime-closure.mjs
+          imports:
+            - runtimeClosure
+          typeOnly: false
       exports: []
     test/scripts/embedded-versions.test.mjs:
       externalDependencies:
@@ -5668,6 +5672,19 @@ modules:
         - node:fs
         - node:path
       internalDependencies: []
+      exports: []
+    test/scripts/runtime-closure.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: test/support/runtime-closure.mjs
+          imports:
+            - runtimeClosure
+          typeOnly: false
       exports: []
     test/scripts/sync-pins.test.mjs:
       externalDependencies:
@@ -6111,6 +6128,14 @@ modules:
         - ReviewPageOptions
         - escapeHtml
         - reviewPage
+    test/support/runtime-closure.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports:
+        - runtimeClosure
     test/support/settings.ts:
       externalDependencies: []
       nodeDependencies:
@@ -10405,11 +10430,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 477
-  totalSourceFiles: 477
+  totalTypeScriptFiles: 479
+  totalSourceFiles: 479
   totalModules: 3
-  totalLinesOfCode: 62008
-  totalExports: 1096
+  totalLinesOfCode: 62102
+  totalExports: 1097
   entryRoots: 134
   reachableFiles: 135
   dormantFiles: 7
@@ -10427,7 +10452,7 @@ statistics:
   typeOnlyFilesInCycles: 2
   totalClasses: 13
   totalInterfaces: 196
-  totalFunctions: 496
+  totalFunctions: 497
   totalTypeGuards: 10
   totalEnums: 0
   totalConstants: 137

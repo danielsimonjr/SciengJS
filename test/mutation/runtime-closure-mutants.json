@@ -1,0 +1,16 @@
+{
+  "mutants": [
+    { "id": "rc-1", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "if (optional) return;", "replacement": "", "equivalent": null },
+    { "id": "rc-2", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "if (optional) return;", "replacement": "if (!optional) return;", "equivalent": null },
+    { "id": "rc-3", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "if (dirname(dir) === dir) return undefined;", "replacement": "if (dirname(dir) === dir) return file;", "equivalent": null },
+    { "id": "rc-4", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "if (found.has(key)) return;", "replacement": "", "equivalent": null },
+    { "id": "rc-5", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "dep in optionals);", "replacement": "false);", "equivalent": null },
+    { "id": "rc-6", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "dep in optionals);", "replacement": "true);", "equivalent": null },
+    { "id": "rc-7", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "Object.keys({ ...pkg.dependencies, ...optionals })", "replacement": "Object.keys({ ...pkg.dependencies })", "equivalent": null },
+    { "id": "rc-8", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "Object.keys({ ...pkg.dependencies, ...optionals })", "replacement": "Object.keys({ ...optionals })", "equivalent": null },
+    { "id": "rc-9", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "walk(name, root, false)", "replacement": "walk(name, root, true)", "equivalent": null },
+    { "id": "rc-10", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "licence: pkg.license", "replacement": "licence: pkg.licence", "equivalent": null },
+    { "id": "rc-11", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "throw new Error(`cannot resolve ${name} from ${from}`);", "replacement": "throw new Error(\"cannot resolve\");", "equivalent": null },
+    { "id": "rc-12", "file": "test/support/runtime-closure.mjs", "test": "test/scripts/runtime-closure.test.mjs", "original": "const key = `${pkg.name}@${pkg.version}`;", "replacement": "const key = pkg.name;", "equivalent": null }
+  ]
+}
