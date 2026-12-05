@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 135,
-    "totalTestFiles": 176,
+    "totalTestFiles": 182,
     "testedCount": 99,
     "untestedCount": 36,
     "coveragePercent": "73.3",
@@ -233,6 +233,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -269,6 +270,7 @@
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
+      "test/unit/mesh-corpus.test.ts",
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
@@ -289,6 +291,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -390,6 +393,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -449,6 +453,7 @@
       "test/unit/mermaid-xml.test.ts"
     ],
     "src/mermaid/common.ts": [
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-common.test.ts",
@@ -632,11 +637,13 @@
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
+      "test/unit/corpus-coverage.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/stage-network.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
     "src/plot/backend-html.ts": [],
@@ -677,6 +684,7 @@
       "test/unit/graph-registry.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
+      "test/unit/mesh-corpus.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-glb.test.ts",
@@ -687,6 +695,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/render-bom.test.ts",
+      "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
@@ -791,6 +800,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -802,6 +812,7 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/corpus-coverage.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -841,6 +852,7 @@
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/stage-network.test.ts",
       "test/unit/worker-reap.test.ts"
     ],
     "src/worker/run.ts": [
@@ -917,6 +929,13 @@
       "src/browser/pinned.ts",
       "src/browser/render.ts",
       "src/mermaid/browser.ts"
+    ],
+    "test/integration/mermaid-browser-corpus.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/mermaid/common.ts"
     ],
     "test/integration/mermaid-browser.test.ts": [
       "src/index.ts",
@@ -1132,6 +1151,10 @@
     "test/unit/config.test.ts": [
       "src/config.ts"
     ],
+    "test/unit/corpus-coverage.test.ts": [
+      "src/pairs.ts",
+      "src/types.ts"
+    ],
     "test/unit/error-column.test.ts": [
       "src/errors.ts",
       "src/mermaid/common.ts",
@@ -1241,6 +1264,7 @@
       "src/types.ts",
       "src/math/tex.ts"
     ],
+    "test/unit/math-corpus.test.ts": [],
     "test/unit/math-registry.test.ts": [
       "src/core.ts",
       "src/registry.ts"
@@ -1318,6 +1342,10 @@
       "src/types.ts",
       "src/worker/protocol.ts",
       "src/mesh/backend-glb.ts"
+    ],
+    "test/unit/mesh-corpus.test.ts": [
+      "src/core.ts",
+      "src/registry.ts"
     ],
     "test/unit/mesh-dfm-orientation.test.ts": [
       "src/mesh/backend-dfm.ts",
@@ -1534,10 +1562,16 @@
       "src/types.ts"
     ],
     "test/unit/review-page.test.ts": [],
+    "test/unit/stage-network.test.ts": [
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/svg-animation.test.ts": [
       "src/svg/safe.ts"
     ],
     "test/unit/svg-compare.test.ts": [],
+    "test/unit/svg-labels.test.ts": [],
     "test/unit/svg-output-safety.test.ts": [
       "src/index.ts",
       "src/errors.ts",

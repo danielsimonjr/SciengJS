@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 419,
+    "totalFiles": 430,
     "totalModules": 3,
-    "totalExports": 977
+    "totalExports": 983
   },
   "modules": {
     "tools": {
@@ -6053,6 +6053,63 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/corpus/regenerate-math.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/math/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-mermaid-browser.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-labels.ts",
+            "imports": [
+              "svgLabels"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/corpus/regenerate-mermaid.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -6073,6 +6130,47 @@
             "imports": [
               "escapeHtml",
               "reviewPage"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-mesh.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-summary.ts",
+            "imports": [
+              "dxfPolylines",
+              "glbSummary",
+              "MESH_SAMPLES",
+              "meshSampleSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
             ],
             "typeOnly": false
           }
@@ -6449,6 +6547,54 @@
             "file": "test/support/settings.ts",
             "imports": [
               "TEST_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/mermaid-browser-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "routesToBrowser"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-labels.ts",
+            "imports": [
+              "svgLabels"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
             ],
             "typeOnly": false
           }
@@ -7767,6 +7913,36 @@
           "probePage"
         ]
       },
+      "test/support/mesh-summary.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/glb-reader.ts",
+            "imports": [
+              "readGlb"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MESH_SAMPLES",
+          "meshSampleSource",
+          "GlbSummary",
+          "glbSummary",
+          "dxfPolylines"
+        ]
+      },
       "test/support/network-guard.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -8072,6 +8248,14 @@
         "exports": [
           "invariantFaults",
           "PAYLOADS"
+        ]
+      },
+      "test/support/svg-labels.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "svgLabels"
         ]
       },
       "test/support/sysml-corpus.ts": {
@@ -9251,6 +9435,34 @@
         ],
         "exports": []
       },
+      "test/unit/corpus-coverage.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "INPUT_TYPES",
+              "InputType"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/error-column.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -10075,6 +10287,34 @@
         ],
         "exports": []
       },
+      "test/unit/math-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/math-registry.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -10691,6 +10931,50 @@
             "file": "src/mesh/backend-glb.ts",
             "imports": [
               "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-summary.ts",
+            "imports": [
+              "dxfPolylines",
+              "glbSummary",
+              "MESH_SAMPLES",
+              "meshSampleSource",
+              "GlbSummary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
             ],
             "typeOnly": false
           }
@@ -12617,6 +12901,56 @@
         ],
         "exports": []
       },
+      "test/unit/stage-network.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS",
+              "PairSpec"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "registryKey"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/network-guard.ts",
+            "imports": [
+              "blockNetwork"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/svg-animation.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -12653,6 +12987,22 @@
             "imports": [
               "compareSvg",
               "normalizeSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/svg-labels.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/svg-labels.ts",
+            "imports": [
+              "svgLabels"
             ],
             "typeOnly": false
           }
@@ -13741,11 +14091,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 419,
-    "totalSourceFiles": 419,
+    "totalTypeScriptFiles": 430,
+    "totalSourceFiles": 430,
     "totalModules": 3,
-    "totalLinesOfCode": 54111,
-    "totalExports": 977,
+    "totalLinesOfCode": 54764,
+    "totalExports": 983,
     "entryRoots": 128,
     "reachableFiles": 129,
     "dormantFiles": 7,
@@ -13753,20 +14103,20 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 128,
+    "totalTypeOnlyImports": 130,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 66,
+    "unusedExportsCount": 65,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 9,
-    "totalInterfaces": 181,
-    "totalFunctions": 434,
+    "totalInterfaces": 182,
+    "totalFunctions": 438,
     "totalTypeGuards": 8,
     "totalEnums": 0,
-    "totalConstants": 118,
+    "totalConstants": 119,
     "totalReExports": 196
   },
   "reachability": {

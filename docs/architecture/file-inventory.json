@@ -1,11 +1,11 @@
 {
-  "totalFiles": 419,
+  "totalFiles": 430,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 129,
     "test-only": 0,
     "orphan": 7,
-    "test": 241,
+    "test": 252,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 42,
     "src": 136,
-    "tests": 241
+    "tests": 252
   },
   "byPackage": {
-    "(root)": 290,
+    "(root)": 301,
     "@danielsimonjr/sciengjs": 129
   },
   "files": [
@@ -243,7 +243,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 607
+      "loc": 615
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -974,11 +974,32 @@
       "loc": 24
     },
     {
+      "file": "test/corpus/regenerate-math.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 19
+    },
+    {
+      "file": "test/corpus/regenerate-mermaid-browser.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 30
+    },
+    {
       "file": "test/corpus/regenerate-mermaid.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
       "loc": 45
+    },
+    {
+      "file": "test/corpus/regenerate-mesh.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 23
     },
     {
       "file": "test/corpus/regenerate-sysml.ts",
@@ -1049,6 +1070,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 108
+    },
+    {
+      "file": "test/integration/mermaid-browser-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
     },
     {
       "file": "test/integration/mermaid-browser.test.ts",
@@ -1471,6 +1499,13 @@
       "loc": 90
     },
     {
+      "file": "test/support/mesh-summary.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 57
+    },
+    {
       "file": "test/support/network-guard.ts",
       "package": "(root)",
       "area": "tests",
@@ -1588,6 +1623,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 141
+    },
+    {
+      "file": "test/support/svg-labels.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 26
     },
     {
       "file": "test/support/sysml-corpus.ts",
@@ -1849,6 +1891,13 @@
       "loc": 294
     },
     {
+      "file": "test/unit/corpus-coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 89
+    },
+    {
       "file": "test/unit/error-column.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1958,7 +2007,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 153
+      "loc": 231
     },
     {
       "file": "test/unit/html-fetch-image.test.ts",
@@ -2001,6 +2050,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 85
+    },
+    {
+      "file": "test/unit/math-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 47
     },
     {
       "file": "test/unit/math-registry.test.ts",
@@ -2120,6 +2176,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 144
+    },
+    {
+      "file": "test/unit/mesh-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 34
     },
     {
       "file": "test/unit/mesh-dfm-orientation.test.ts",
@@ -2416,6 +2479,13 @@
       "loc": 61
     },
     {
+      "file": "test/unit/stage-network.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 137
+    },
+    {
       "file": "test/unit/svg-animation.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2428,6 +2498,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 74
+    },
+    {
+      "file": "test/unit/svg-labels.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
     },
     {
       "file": "test/unit/svg-output-safety.test.ts",
