@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 423
+  totalFiles: 430
   totalModules: 3
-  totalExports: 980
+  totalExports: 1006
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -85,6 +85,22 @@ modules:
         - checkTarball
         - runGuard
         - readBundleUrl
+    tools/options-readme.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/options.ts
+          imports:
+            - describeSpec
+            - OPTION_TABLE
+            - OptionSpec
+          typeOnly: false
+      exports:
+        - OPTION_BLOCK_START
+        - OPTION_BLOCK_END
+        - optionMarkdown
     tools/tex/add-bundle-package.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -956,6 +972,10 @@ modules:
           imports:
             - checkAssetsUrl
           typeOnly: false
+        - file: src/range.ts
+          imports:
+            - inRange
+          typeOnly: false
         - file: src/timer.ts
           imports:
             - MAX_TIMER_MS
@@ -983,6 +1003,10 @@ modules:
           imports:
             - isRenderError
             - RenderError
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - checkOptions
           typeOnly: false
         - file: src/pairs.ts
           imports:
@@ -1339,8 +1363,11 @@ modules:
         - file: src/types.ts
           imports:
             - Capability
+            - InputType
+            - OutputFormat
             - RenderRequest
             - RenderResult
+            - TypedRenderRequest
           typeOnly: true
         - file: src/errors.ts
           imports:
@@ -1348,6 +1375,12 @@ modules:
             - RENDER_ERROR_CODES
             - RenderErrorCode
           typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OptionsFor
+            - OptionsOf
+            - PairKey
+          typeOnly: true
         - file: src/config.ts
           imports:
             - loadConfig
@@ -1363,6 +1396,7 @@ modules:
             - OutputFormat
             - RenderOptions
             - RenderRequest
+            - TypedRenderRequest
             - RenderResult
             - RenderAsset
             - Capability
@@ -1371,6 +1405,9 @@ modules:
         - RenderError
         - RENDER_ERROR_CODES
         - RenderErrorCode
+        - OptionsFor
+        - OptionsOf
+        - PairKey
         - loadConfig
         - SciengConfig
         - NetworkPolicy
@@ -1381,6 +1418,7 @@ modules:
         - OutputFormat
         - RenderOptions
         - RenderRequest
+        - TypedRenderRequest
         - RenderResult
         - RenderAsset
         - Capability
@@ -2154,6 +2192,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/options.ts
+          imports:
+            - TITLE_MAX
+          typeOnly: false
         - file: src/mermaid/browser.ts
           imports:
             - drawSvgToPdf
@@ -2716,6 +2758,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/options.ts
+          imports:
+            - LINEAR_UNITS
+          typeOnly: false
         - file: src/mesh/file-unit.ts
           imports:
             - checkFileUnit
@@ -2830,6 +2876,45 @@ modules:
         - MAX_NESTING
         - nestingError
         - stackOverflowError
+    src/options.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - MAX_SCALE
+            - MAX_SELECTOR_CHARS
+            - MAX_SIDE
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/range.ts
+          imports:
+            - describeNumber
+            - inRange
+            - NumberRange
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - RenderOptions
+          typeOnly: true
+      exports:
+        - BooleanSpec
+        - NumberSpec
+        - StringSpec
+        - EnumSpec
+        - OptionSpec
+        - LINEAR_UNITS
+        - SYSML_VIEWS
+        - TITLE_MAX
+        - OPTION_TABLE
+        - PairKey
+        - OptionsOf
+        - OptionsFor
+        - describeSpec
+        - checkOptions
     src/pairs.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3100,6 +3185,14 @@ modules:
         - paddedRange
         - linearTicks
         - logTicks
+    src/range.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - NumberRange
+        - inRange
+        - describeNumber
     src/raster/index.ts:
       externalDependencies:
         - '@resvg/resvg-wasm'
@@ -3393,6 +3486,10 @@ modules:
         - file: src/errors.ts
           imports:
             - RenderError
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - SYSML_VIEWS
           typeOnly: false
         - file: src/graph/text.ts
           imports:
@@ -3942,7 +4039,11 @@ modules:
     src/types.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/options.ts
+          imports:
+            - OptionsFor
+          typeOnly: true
       exports:
         - INPUT_TYPES
         - InputType
@@ -3951,6 +4052,7 @@ modules:
         - BINARY_INPUT_TYPES
         - RenderOptions
         - RenderRequest
+        - TypedRenderRequest
         - RenderAsset
         - RenderResult
         - Capability
@@ -5804,6 +5906,21 @@ modules:
             - buildBanner
           typeOnly: false
       exports: []
+    test/types/options-types.check.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+            - OutputFormat
+          typeOnly: true
+      exports:
+        - optionTypeChecks
     test/unit/assets.test.ts:
       externalDependencies:
         - bun:test
@@ -7970,6 +8087,68 @@ modules:
             - resolved
           typeOnly: false
       exports: []
+    test/unit/options-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - RenderRequest
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/options-table.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/options.ts
+          imports:
+            - checkOptions
+            - OPTION_TABLE
+            - OptionSpec
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/range.ts
+          imports:
+            - describeNumber
+            - inRange
+          typeOnly: false
+        - file: tools/options-readme.ts
+          imports:
+            - OPTION_BLOCK_END
+            - OPTION_BLOCK_START
+            - optionMarkdown
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/options-types-gate.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:url
+      internalDependencies: []
+      exports: []
     test/unit/page-checker-io.test.ts:
       externalDependencies:
         - bun:test
@@ -9172,33 +9351,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 423
-  totalSourceFiles: 423
+  totalTypeScriptFiles: 430
+  totalSourceFiles: 430
   totalModules: 3
-  totalLinesOfCode: 54821
-  totalExports: 980
-  entryRoots: 128
-  reachableFiles: 129
+  totalLinesOfCode: 55678
+  totalExports: 1006
+  entryRoots: 130
+  reachableFiles: 131
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 128
+  typeOnlyCircularDeps: 1
+  totalTypeOnlyImports: 133
   noImporterFileCount: 8
-  unusedExportsCount: 66
+  unusedExportsCount: 70
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
-  typeOnlyCyclicComponents: 0
+  typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 0
+  typeOnlyFilesInCycles: 2
   totalClasses: 9
-  totalInterfaces: 181
-  totalFunctions: 437
+  totalInterfaces: 187
+  totalFunctions: 443
   totalTypeGuards: 8
   totalEnums: 0
-  totalConstants: 118
-  totalReExports: 196
+  totalConstants: 123
+  totalReExports: 200
 reachability:
   roots:
     - src/index.ts
@@ -9285,6 +9464,7 @@ reachability:
     - src/mesh/viewer.ts
     - src/mesh/wall-clearance.ts
     - src/nesting.ts
+    - src/options.ts
     - src/pairs.ts
     - src/plot/backend-html.ts
     - src/plot/backend-pdf.ts
@@ -9294,6 +9474,7 @@ reachability:
     - src/plot/plotter.ts
     - src/plot/reader.ts
     - src/plot/ticks.ts
+    - src/range.ts
     - src/raster/warnings.ts
     - src/registry.ts
     - src/scan-work.ts
@@ -9329,7 +9510,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 129
+  reachableCount: 131
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

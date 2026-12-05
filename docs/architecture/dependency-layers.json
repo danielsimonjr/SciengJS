@@ -102,6 +102,12 @@
             ]
           },
           {
+            "file": "./range.ts",
+            "imports": [
+              "inRange"
+            ]
+          },
+          {
             "file": "./timer.ts",
             "imports": [
               "MAX_TIMER_MS"
@@ -148,6 +154,12 @@
             "imports": [
               "isRenderError",
               "RenderError"
+            ]
+          },
+          {
+            "file": "./options.ts",
+            "imports": [
+              "checkOptions"
             ]
           },
           {
@@ -259,6 +271,67 @@
           "MAX_NESTING"
         ]
       },
+      "src/options.ts": {
+        "description": "The options of each pair of input type and output format. The table is the one source of the TypeScript type of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./browser/input.ts",
+            "imports": [
+              "MAX_SCALE",
+              "MAX_SELECTOR_CHARS",
+              "MAX_SIDE"
+            ]
+          },
+          {
+            "file": "./errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./range.ts",
+            "imports": [
+              "describeNumber",
+              "inRange",
+              "NumberRange"
+            ]
+          },
+          {
+            "file": "./types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LINEAR_UNITS",
+          "SYSML_VIEWS",
+          "TITLE_MAX",
+          "OPTION_TABLE",
+          "describeSpec",
+          "checkOptions"
+        ],
+        "interfaces": [
+          "BooleanSpec",
+          "NumberSpec",
+          "StringSpec",
+          "EnumSpec"
+        ],
+        "functions": [
+          "describeSpec",
+          "checkOptions"
+        ],
+        "constants": [
+          "LINEAR_UNITS",
+          "SYSML_VIEWS",
+          "TITLE_MAX",
+          "OPTION_TABLE"
+        ]
+      },
       "src/pairs.ts": {
         "description": "pairs module",
         "externalDependencies": [],
@@ -286,6 +359,24 @@
         ],
         "constants": [
           "PAIRS"
+        ]
+      },
+      "src/range.ts": {
+        "description": "The values that a number may take. Each bound is optional. A bound is inclusive unless its `Exclusive` flag is set.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "inRange",
+          "describeNumber"
+        ],
+        "interfaces": [
+          "NumberRange"
+        ],
+        "functions": [
+          "inRange",
+          "describeNumber"
         ]
       },
       "src/registry.ts": {
@@ -387,10 +478,18 @@
         ]
       },
       "src/types.ts": {
-        "description": "types module",
+        "description": "One render request with the options typed for its pair. An option name that the pair does not take is a compile",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./options.ts",
+            "imports": [
+              "OptionsFor"
+            ],
+            "typeOnly": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "INPUT_TYPES",
@@ -399,6 +498,7 @@
         ],
         "interfaces": [
           "RenderRequest",
+          "TypedRenderRequest",
           "RenderAsset",
           "RenderResult",
           "Capability"
@@ -1638,7 +1738,7 @@
     },
     "entry": {
       "src/index.ts": {
-        "description": "Package entry point for src (re-exports 16 symbols)",
+        "description": "Package entry point for src (re-exports 20 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1666,8 +1766,11 @@
             "file": "./types.ts",
             "imports": [
               "Capability",
+              "InputType",
+              "OutputFormat",
               "RenderRequest",
-              "RenderResult"
+              "RenderResult",
+              "TypedRenderRequest"
             ],
             "typeOnly": true
           },
@@ -1679,6 +1782,16 @@
               "RenderErrorCode"
             ],
             "reExport": true
+          },
+          {
+            "file": "./options.ts",
+            "imports": [
+              "OptionsFor",
+              "OptionsOf",
+              "PairKey"
+            ],
+            "reExport": true,
+            "typeOnly": true
           },
           {
             "file": "./config.ts",
@@ -1699,6 +1812,7 @@
               "OutputFormat",
               "RenderOptions",
               "RenderRequest",
+              "TypedRenderRequest",
               "RenderResult",
               "RenderAsset",
               "Capability"
@@ -1711,6 +1825,9 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "OptionsFor",
+          "OptionsOf",
+          "PairKey",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -1721,6 +1838,7 @@
           "OutputFormat",
           "RenderOptions",
           "RenderRequest",
+          "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
           "Capability",
@@ -1731,6 +1849,9 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "OptionsFor",
+          "OptionsOf",
+          "PairKey",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -1741,6 +1862,7 @@
           "OutputFormat",
           "RenderOptions",
           "RenderRequest",
+          "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
           "Capability"
@@ -3190,6 +3312,12 @@
             ]
           },
           {
+            "file": "../options.ts",
+            "imports": [
+              "TITLE_MAX"
+            ]
+          },
+          {
             "file": "../mermaid/browser.ts",
             "imports": [
               "drawSvgToPdf"
@@ -4173,6 +4301,12 @@
             ]
           },
           {
+            "file": "../options.ts",
+            "imports": [
+              "LINEAR_UNITS"
+            ]
+          },
+          {
             "file": "./file-unit.ts",
             "imports": [
               "checkFileUnit"
@@ -4190,9 +4324,6 @@
         ],
         "functions": [
           "readCad"
-        ],
-        "constants": [
-          "LINEAR_UNITS"
         ]
       },
       "src/mesh/stl.ts": {
@@ -5281,6 +5412,12 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "SYSML_VIEWS"
             ]
           },
           {
@@ -6688,7 +6825,19 @@
   },
   "cyclicComponents": {
     "runtime": [],
-    "typeOnly": []
+    "typeOnly": [
+      {
+        "members": [
+          "src/options.ts",
+          "src/types.ts"
+        ],
+        "cycle": [
+          "src/options.ts",
+          "src/types.ts",
+          "src/options.ts"
+        ]
+      }
+    ]
   },
   "layers": [
     {
@@ -6699,7 +6848,9 @@
         "src/core.ts",
         "src/errors.ts",
         "src/nesting.ts",
+        "src/options.ts",
         "src/pairs.ts",
+        "src/range.ts",
         "src/registry.ts",
         "src/scan-work.ts",
         "src/timer.ts",
