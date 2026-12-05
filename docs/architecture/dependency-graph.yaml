@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 457
+  totalFiles: 462
   totalModules: 3
-  totalExports: 1051
+  totalExports: 1062
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -3358,7 +3358,9 @@ modules:
       internalDependencies:
         - file: src/tex/bundles.ts
           imports:
+            - serveBundles
             - texCoreFiles
+            - BundleService
             - BundleSettings
           typeOnly: false
       exports:
@@ -3728,7 +3730,10 @@ modules:
           typeOnly: true
         - file: src/errors.ts
           imports:
+            - isRenderError
+            - RENDER_ERROR_CODES
             - RenderError
+            - RenderErrorCode
           typeOnly: false
         - file: src/timer.ts
           imports:
@@ -3748,7 +3753,14 @@ modules:
         - findBundle
         - loadBundleBytes
         - unpackBundle
+        - BundlePort
+        - BundleLoader
+        - texBundleFiles
         - texCoreFiles
+        - BundleFiles
+        - BundleService
+        - serveBundles
+        - requestBundles
         - loadBundles
     src/tex/detect.ts:
       externalDependencies: []
@@ -4027,6 +4039,8 @@ modules:
         - TexEngine
         - RenderTexOptions
         - RenderTexResult
+        - firstTexError
+        - fontNotLoadable
         - renderTex
     src/tex/run.ts:
       externalDependencies: []
@@ -4083,7 +4097,9 @@ modules:
             - findBundle
             - loadBundleBytes
             - loadBundles
+            - requestBundles
             - unpackBundle
+            - BundlePort
             - BundleSettings
           typeOnly: false
         - file: src/tex/detect.ts
@@ -4111,6 +4127,7 @@ modules:
         - loadCore
         - wrapSource
         - TikzSvg
+        - loadExtra
         - renderTikzSvg
     src/tex/tfm.ts:
       externalDependencies: []
@@ -4985,6 +5002,28 @@ modules:
             - PAYLOADS
           typeOnly: false
       exports: []
+    test/integration/tex-font-rdf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - renderTikzSvg
+          typeOnly: false
+      exports: []
     test/integration/tex-libraries.test.ts:
       externalDependencies:
         - bun:test
@@ -5078,6 +5117,8 @@ modules:
         - bun:test
       nodeDependencies:
         - node:fs
+        - node:http
+        - node:net
         - node:os
         - node:path
         - node:url
@@ -5965,6 +6006,16 @@ modules:
           typeOnly: true
       exports:
         - render
+    test/support/stubs/stub-bundles.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/tex/bundles.ts
+          imports:
+            - requestBundles
+          typeOnly: false
+      exports:
+        - render
     test/support/stubs/stub-dot.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6611,10 +6662,6 @@ modules:
         - file: src/mesh/cad-document.ts
           imports:
             - checkCadDocument
-          typeOnly: false
-        - file: test/support/limits.ts
-          imports:
-            - LIMITS
           typeOnly: false
         - file: test/support/cad-deep.ts
           imports:
@@ -9507,6 +9554,83 @@ modules:
             - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
+    test/unit/tex-bundle-service.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:worker_threads
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/tex/bundles.ts
+          imports:
+            - requestBundles
+            - serveBundles
+            - texBundleFiles
+            - BundleLoader
+          typeOnly: false
+        - file: src/tex/detect.ts
+          imports:
+            - BundleName
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/tex-bundle-wiring.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:http
+        - node:net
+        - node:os
+        - node:path
+        - node:url
+        - node:worker_threads
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - Registry
+          typeOnly: false
+        - file: src/tex/bundles.ts
+          imports:
+            - serveBundles
+            - BundleLoader
+            - BundleService
+          typeOnly: false
+        - file: src/tex/stage.ts
+          imports:
+            - loadExtra
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: src/tex/detect.ts
+          imports:
+            - BundleName
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
     test/unit/tex-bundles.test.ts:
       externalDependencies:
         - bun:test
@@ -9647,6 +9771,17 @@ modules:
             - buildType1
             - charstring
             - DviBuilder
+          typeOnly: false
+      exports: []
+    test/unit/tex-font-missing.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/tex/render.ts
+          imports:
+            - firstTexError
+            - fontNotLoadable
           typeOnly: false
       exports: []
     test/unit/tex-host-names.test.ts:
@@ -9998,11 +10133,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 457
-  totalSourceFiles: 457
+  totalTypeScriptFiles: 462
+  totalSourceFiles: 462
   totalModules: 3
-  totalLinesOfCode: 58796
-  totalExports: 1051
+  totalLinesOfCode: 59628
+  totalExports: 1062
   entryRoots: 134
   reachableFiles: 135
   dormantFiles: 7
@@ -10010,17 +10145,17 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 141
+  totalTypeOnlyImports: 143
   noImporterFileCount: 8
-  unusedExportsCount: 72
+  unusedExportsCount: 73
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 11
-  totalInterfaces: 194
-  totalFunctions: 463
+  totalInterfaces: 195
+  totalFunctions: 470
   totalTypeGuards: 9
   totalEnums: 0
   totalConstants: 132
