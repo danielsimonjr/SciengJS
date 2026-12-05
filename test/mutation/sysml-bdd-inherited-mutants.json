@@ -89,28 +89,76 @@
    "equivalent": null
   },
   {
-   "id": "bi-13",
-   "file": "src/sysml/views.ts",
-   "test": "test/unit/sysml-bdd-inherited.test.ts",
-   "original": "    if (inherited.length === 0) {",
-   "replacement": "    if (inherited.length >= 0) {",
-   "equivalent": null
-  },
-  {
    "id": "bi-14",
    "file": "src/sysml/views.ts",
-   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "test": "test/unit/sysml-views.test.ts",
    "original": "  if (ports.length > 0) cells.push(",
    "replacement": "  if (ports.length >= 0) cells.push(",
-   "equivalent": "an empty ports cell draws as a thin empty row; the test of the ports reads the text rows, which an empty cell does not change"
+   "equivalent": null
   },
   {
    "id": "bi-15",
    "file": "src/sysml/views.ts",
    "test": "test/unit/sysml-bdd-inherited.test.ts",
-   "original": "const head = `part def<BR/>${htmlText(def.name)}`;",
-   "replacement": "const head = `part def<BR/>${def.name}`;",
-   "equivalent": "a name in the SysML subset is an identifier, which holds none of the five markup characters"
+   "original": "<TR><TD>${kind}<BR/>${htmlText(name)}</TD></TR>",
+   "replacement": "<TR><TD>${kind}<BR/>${name}</TD></TR>",
+   "equivalent": "a name in the SysML subset is an identifier, which holds none of the three markup characters"
+  },
+  {
+   "id": "bi-16",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-views.test.ts",
+   "original": "out.push(\"  rankdir=TB;\", \"  node [shape=none, margin=0];\");",
+   "replacement": "out.push(\"  rankdir=TB;\", \"  node [shape=record];\");",
+   "equivalent": null
+  },
+  {
+   "id": "bi-17",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-views.test.ts",
+   "original": "out.push(bddNode(kind, def.name, def.attributes.map(attributeText), [], []));",
+   "replacement": "out.push(bddNode(kind, def.name, [], [], []));",
+   "equivalent": null
+  },
+  {
+   "id": "bi-18",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-views.test.ts",
+   "original": "<TR><TD ALIGN=\"LEFT\" BALIGN=\"LEFT\">${attributes}",
+   "replacement": "<TR><TD>${attributes}",
+   "equivalent": null
+  },
+  {
+   "id": "bi-19",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-views.test.ts",
+   "original": "CELLPADDING=\"4\"",
+   "replacement": "CELLPADDING=\"8\"",
+   "equivalent": null
+  },
+  {
+   "id": "bi-20",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-views.test.ts",
+   "original": "bddNode(\"part def\", def.name,",
+   "replacement": "bddNode(\"part\", def.name,",
+   "equivalent": null
+  },
+  {
+   "id": "bi-21",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "CELLPADDING=\"4\">${cells.join(\"\")}",
+   "replacement": "CELLPADDING=\"${inherited.length > 0 ? 4 : 8}\">${cells.join(\"\")}",
+   "equivalent": null
+  },
+  {
+   "id": "bi-22",
+   "file": "src/sysml/views.ts",
+   "test": "test/unit/sysml-bdd-inherited.test.ts",
+   "original": "for (const def of model.portDefs) plain(",
+   "replacement": "for (const def of []) plain(",
+   "equivalent": null
   }
  ]
 }
