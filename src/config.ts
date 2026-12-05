@@ -38,6 +38,8 @@ export interface SciengConfig {
   maxCadFacets: number;
   /** The cap of the sum of the \ce and \pu argument lengths of one math source, in characters. */
   maxChemChars: number;
+  /** The cap of the length of one math source, in characters. */
+  maxMathChars: number;
 }
 
 /** The inputs of the loader. A caller injects them in a test. */
@@ -69,6 +71,7 @@ const ENV = {
   maxCadNodes: "SCIENG_MAX_CAD_NODES",
   maxCadFacets: "SCIENG_MAX_CAD_FACETS",
   maxChemChars: "SCIENG_MAX_CHEM_CHARS",
+  maxMathChars: "SCIENG_MAX_MATH_CHARS",
 } as const;
 
 const RELEASE_URL_BASE = "https://github.com/danielsimonjr/sciengjs/releases/download";
@@ -130,6 +133,7 @@ function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" 
     maxCadNodes: 10000,
     maxCadFacets: 2000000,
     maxChemChars: 1000,
+    maxMathChars: 8000,
   };
 }
 
@@ -144,7 +148,7 @@ function defaultConfigPath(d: ConfigDeps): string {
  */
 export const MIN_MAX_MEMORY_MB = 16;
 
-type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "profileRemoveMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets" | "maxChemChars";
+type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "profileRemoveMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets" | "maxChemChars" | "maxMathChars";
 
 /** The range of each number key. A time limit goes to a timer, so it is not more than MAX_TIMER_MS. */
 const NUMBER_RANGES: Record<NumberKey, readonly [number, number]> = {
@@ -157,6 +161,7 @@ const NUMBER_RANGES: Record<NumberKey, readonly [number, number]> = {
   maxCadNodes: [1, Number.MAX_SAFE_INTEGER],
   maxCadFacets: [1, Number.MAX_SAFE_INTEGER],
   maxChemChars: [1, Number.MAX_SAFE_INTEGER],
+  maxMathChars: [1, Number.MAX_SAFE_INTEGER],
 };
 
 /** Checks one value against the type of the key. Returns the value, or throws E_CONFIG. */
@@ -179,7 +184,8 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
     case "maxImageBytes":
     case "maxCadNodes":
     case "maxCadFacets":
-    case "maxChemChars": {
+    case "maxChemChars":
+    case "maxMathChars": {
       const [low, high] = NUMBER_RANGES[key];
       if (typeof value !== "number" || !Number.isInteger(value) || value < low || value > high) {
         return fail(`must be a whole number from ${low} to ${high}, got ${String(value)}`);
@@ -224,6 +230,7 @@ const ENV_KEYS: Record<Exclude<ConfigKey, never>, string> = {
   maxCadNodes: ENV.maxCadNodes,
   maxCadFacets: ENV.maxCadFacets,
   maxChemChars: ENV.maxChemChars,
+  maxMathChars: ENV.maxMathChars,
 };
 
 /** Reads the config file. A missing file is fine only at the default path. */

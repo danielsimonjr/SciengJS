@@ -49,7 +49,7 @@ The codebase is organized into the following modules:
 - **graph**: 7 files
 - **html**: 7 files
 - **entry**: 1 file
-- **math**: 6 files
+- **math**: 7 files
 - **mermaid**: 12 files
 - **mesh**: 29 files
 - **plot**: 9 files
@@ -730,7 +730,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./tex.ts` | `mathToSvg` | Import |
+| `./source.ts` | `requestToSvg` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -745,7 +745,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./tex.ts` | `mathToSvg` | Import |
+| `./source.ts` | `requestToSvg` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -759,7 +759,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./tex.ts` | `mathToSvg` | Import |
+| `./source.ts` | `requestToSvg` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -828,6 +828,20 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Re-exports: `mathToSvg`, `MathOptions`
+
+---
+
+### `src/math/source.ts` - Rejects with E_LIMIT a math source that holds more than `maxMathChars` characters (UTF-16 code units). MathJax pays a
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
+| `./tex.ts` | `*` | Import |
+
+**Exports:**
+- Functions: `checkMathChars`, `requestToSvg`
 
 ---
 
@@ -2336,8 +2350,8 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 64 files |
-| `src/worker/protocol` | 3 files | 34 files |
+| `src/errors` | 0 files | 65 files |
+| `src/worker/protocol` | 3 files | 35 files |
 | `src/browser/render` | 9 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
@@ -2356,7 +2370,6 @@ The codebase is organized into the following modules:
 | `src/tex/render` | 7 files | 2 files |
 | `src/timer` | 1 file | 8 files |
 | `src/core` | 7 files | 1 file |
-| `src/math/tex` | 4 files | 4 files |
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/mesh/read` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
@@ -2370,12 +2383,13 @@ The codebase is organized into the following modules:
 | `src/assets` | 1 file | 5 files |
 | `src/browser/profile` | 2 files | 4 files |
 | `src/html/backend-md` | 6 files | 0 files |
+| `src/math/source` | 3 files | 3 files |
+| `src/math/tex` | 4 files | 2 files |
 | `src/mermaid/backend-svg` | 6 files | 0 files |
 | `src/mermaid/class` | 4 files | 2 files |
 | `src/mermaid/index` | 6 files | 0 files |
 | `src/mermaid/state` | 4 files | 2 files |
 | `src/mesh/backend-dfm` | 6 files | 0 files |
-| `src/mesh/backend-pdf` | 6 files | 0 files |
 
 ---
 
@@ -2448,114 +2462,115 @@ graph TD
         N39[backend-svg]
         N40[font-ranges]
         N41[index]
-        N42[tex]
+        N42[source]
+        N43[tex]
     end
 
     subgraph Mermaid
-        N43[backend-pdf]
-        N44[backend-png]
-        N45[backend-svg]
-        N46[browser]
-        N47[class]
-        N48[common]
-        N49[index]
-        N50[line-reader]
-        N51[render]
-        N52[sequence-layout]
-        N53[...2 more]
+        N44[backend-pdf]
+        N45[backend-png]
+        N46[backend-svg]
+        N47[browser]
+        N48[class]
+        N49[common]
+        N50[index]
+        N51[line-reader]
+        N52[render]
+        N53[sequence-layout]
+        N54[...2 more]
     end
 
     subgraph Mesh
-        N54[backend-3mf]
-        N55[backend-dfm]
-        N56[backend-dxf]
-        N57[backend-glb]
-        N58[backend-html]
-        N59[backend-pdf]
-        N60[backend-png]
-        N61[backend-stl]
-        N62[cad-build]
-        N63[cad-builder]
-        N64[...19 more]
+        N55[backend-3mf]
+        N56[backend-dfm]
+        N57[backend-dxf]
+        N58[backend-glb]
+        N59[backend-html]
+        N60[backend-pdf]
+        N61[backend-png]
+        N62[backend-stl]
+        N63[cad-build]
+        N64[cad-builder]
+        N65[...19 more]
     end
 
     subgraph Plot
-        N65[backend-html]
-        N66[backend-pdf]
-        N67[backend-png]
-        N68[backend-svg]
-        N69[control]
-        N70[index]
-        N71[plotter]
-        N72[reader]
-        N73[ticks]
+        N66[backend-html]
+        N67[backend-pdf]
+        N68[backend-png]
+        N69[backend-svg]
+        N70[control]
+        N71[index]
+        N72[plotter]
+        N73[reader]
+        N74[ticks]
     end
 
     subgraph Raster
-        N74[index]
-        N75[warnings]
+        N75[index]
+        N76[warnings]
     end
 
     subgraph Svg
-        N76[safe]
+        N77[safe]
     end
 
     subgraph Sysml
-        N77[backend-pdf]
-        N78[backend-png]
-        N79[backend-svg]
-        N80[index]
-        N81[parse]
-        N82[render]
-        N83[tokens]
-        N84[views]
+        N78[backend-pdf]
+        N79[backend-png]
+        N80[backend-svg]
+        N81[index]
+        N82[parse]
+        N83[render]
+        N84[tokens]
+        N85[views]
     end
 
     subgraph Tex
-        N85[backend-pdf]
-        N86[backend-png]
-        N87[backend-svg]
-        N88[bundles]
-        N89[detect]
-        N90[dvi]
-        N91[host]
-        N92[index]
-        N93[preamble]
-        N94[render]
-        N95[...7 more]
+        N86[backend-pdf]
+        N87[backend-png]
+        N88[backend-svg]
+        N89[bundles]
+        N90[detect]
+        N91[dvi]
+        N92[host]
+        N93[index]
+        N94[preamble]
+        N95[render]
+        N96[...7 more]
     end
 
     subgraph Worker
-        N96[entry]
-        N97[protocol]
-        N98[run]
-        N99[thrown]
-        N100[wasm-limit]
+        N97[entry]
+        N98[protocol]
+        N99[run]
+        N100[thrown]
+        N101[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N101[compare-layout.mjs]
-        N102[make-sources.mjs]
-        N103[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N102[compare-layout.mjs]
+        N103[make-sources.mjs]
         N104[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N105[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N105[index.cjs]
+        N106[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N106[pinned.js]
-        N107[measure.mjs]
+        N107[pinned.js]
+        N108[measure.mjs]
     end
 
     N0 --> N3
-    N11 --> N97
+    N11 --> N98
     N11 --> N17
-    N12 --> N97
+    N12 --> N98
     N12 --> N17
     N13 --> N3
     N13 --> N8
@@ -2572,31 +2587,31 @@ graph TD
     N2 --> N3
     N2 --> N5
     N2 --> N6
+    N2 --> N99
     N2 --> N98
-    N2 --> N97
     N2 --> N9
     N22 --> N3
-    N22 --> N97
-    N22 --> N46
+    N22 --> N98
+    N22 --> N47
     N22 --> N25
     N22 --> N28
     N23 --> N3
     N23 --> N0
-    N23 --> N97
+    N23 --> N98
     N23 --> N25
     N23 --> N28
-    N23 --> N74
     N23 --> N75
+    N23 --> N76
     N24 --> N3
-    N24 --> N97
+    N24 --> N98
     N24 --> N25
     N24 --> N28
     N25 --> N3
-    N25 --> N76
+    N25 --> N77
     N25 --> N26
     N27 --> N25
-    N28 --> N76
-    N30 --> N97
+    N28 --> N77
+    N30 --> N98
     N30 --> N3
     N30 --> N17
     N30 --> N35
@@ -2617,15 +2632,15 @@ graph TD
     N36 --> N9
     N36 --> N3
     N37 --> N3
-    N37 --> N46
-    N37 --> N97
+    N37 --> N47
+    N37 --> N98
     N37 --> N42
     N38 --> N3
     N38 --> N23
-    N38 --> N97
+    N38 --> N98
     N38 --> N42
     N39 --> N3
-    N39 --> N97
+    N39 --> N98
     N39 --> N42
 ```
 
@@ -2636,17 +2651,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 411 |
+| Total Source Files | 413 |
 | Subsystems | 18 |
-| Total Lines of Code | 53106 |
-| Total Exports | 964 |
+| Total Lines of Code | 53218 |
+| Total Exports | 966 |
 | Total Re-exports | 196 |
 | Total Classes | 9 |
 | Total Interfaces | 181 |
-| Total Functions | 422 |
+| Total Functions | 424 |
 | Total Type Guards | 8 |
 | Total Enums | 0 |
-| Type-only Imports | 127 |
+| Type-only Imports | 128 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |
