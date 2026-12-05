@@ -68,8 +68,8 @@
    "id": "life-9",
    "file": "src/browser/render.ts",
    "test": "test/unit/render-cleanup.test.ts",
-   "original": "    if (!hasProfileRoot()) ownJob = makeOwnJobFolder();",
-   "replacement": "    ownJob = makeOwnJobFolder();",
+   "original": "(!hasProfileRoot()) ownJob",
+   "replacement": "(true) ownJob",
    "equivalent": null
   },
   {
@@ -100,8 +100,8 @@
    "id": "life-13",
    "file": "src/browser/render.ts",
    "test": "test/unit/browser-env.test.ts",
-   "original": "  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
-   "replacement": "  return { BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
+   "original": "{ ...base, BREAKPAD_DUMP_LOCATION:",
+   "replacement": "{ BREAKPAD_DUMP_LOCATION:",
    "equivalent": null
   },
   {
@@ -126,6 +126,14 @@
    "test": "test/unit/browser-launcher.test.ts",
    "original": "      child.emit(\"exit\", event.code, event.signal);",
    "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "life-18",
+   "file": "src/browser/render.ts",
+   "test": "test/integration/browser-render.test.ts",
+   "original": "  return (await waitForGroupsGone([child.pid], end)).length === 0;",
+   "replacement": "  return true;",
    "equivalent": null
   }
  ]
