@@ -1,11 +1,11 @@
 {
-  "totalFiles": 423,
+  "totalFiles": 424,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 243,
+    "test": 244,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 42,
     "src": 138,
-    "tests": 243
+    "tests": 244
   },
   "byPackage": {
-    "(root)": 292,
+    "(root)": 293,
     "@danielsimonjr/sciengjs": 131
   },
   "files": [
@@ -1041,7 +1041,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 187
+      "loc": 195
     },
     {
       "file": "test/integration/browser-svg-page-policy.test.ts",
@@ -1083,7 +1083,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 163
+      "loc": 164
     },
     {
       "file": "test/integration/page-checker.test.ts",
@@ -1525,6 +1525,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 114
+    },
+    {
+      "file": "test/support/private-tmp.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 30
     },
     {
       "file": "test/support/process-list.ts",
@@ -2238,7 +2245,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 83
+      "loc": 86
     },
     {
       "file": "test/unit/mesh-unit-scan.test.ts",
@@ -2259,7 +2266,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 131
+      "loc": 134
     },
     {
       "file": "test/unit/nesting-scan.test.ts",
@@ -2287,14 +2294,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 35
+      "loc": 43
     },
     {
       "file": "test/unit/options-contract.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 186
+      "loc": 189
     },
     {
       "file": "test/unit/page-checker-io.test.ts",
@@ -2322,7 +2329,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 87
+      "loc": 90
     },
     {
       "file": "test/unit/plot-pdf.test.ts",
@@ -2637,7 +2644,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 60
+      "loc": 63
     },
     {
       "file": "test/unit/version.test.ts",

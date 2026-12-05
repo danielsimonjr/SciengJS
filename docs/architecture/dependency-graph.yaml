@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 423
+  totalFiles: 424
   totalModules: 3
-  totalExports: 996
+  totalExports: 997
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -4429,6 +4429,10 @@ modules:
           imports:
             - TEST_PROFILE_REMOVE_MS
           typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - withPrivateTmp
+          typeOnly: false
       exports: []
     test/integration/browser-svg-page-policy.test.ts:
       externalDependencies:
@@ -5507,6 +5511,15 @@ modules:
         - decodePng
         - countDarkPixels
         - countOpaquePixels
+    test/support/private-tmp.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies: []
+      exports:
+        - withPrivateTmp
     test/support/process-list.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7991,6 +8004,7 @@ modules:
       externalDependencies:
         - bun:test
       nodeDependencies:
+        - node:child_process
         - node:fs
         - node:path
       internalDependencies: []
@@ -8037,6 +8051,10 @@ modules:
             - rejection
             - rejectionOf
             - resolved
+          typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - withPrivateTmp
           typeOnly: false
       exports: []
     test/unit/page-checker-io.test.ts:
@@ -9224,11 +9242,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 423
-  totalSourceFiles: 423
+  totalTypeScriptFiles: 424
+  totalSourceFiles: 424
   totalModules: 3
-  totalLinesOfCode: 54513
-  totalExports: 996
+  totalLinesOfCode: 54575
+  totalExports: 997
   entryRoots: 130
   reachableFiles: 131
   dormantFiles: 7
@@ -9246,7 +9264,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 9
   totalInterfaces: 183
-  totalFunctions: 443
+  totalFunctions: 444
   totalTypeGuards: 9
   totalEnums: 0
   totalConstants: 121
