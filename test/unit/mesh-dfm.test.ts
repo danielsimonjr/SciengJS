@@ -275,6 +275,21 @@ describe("cad to md (design for manufacture)", () => {
     expect(row(await text(request(drilled(0.3))), "Minimum gap")[1]).toBe("fail");
   });
 
+  test("the apex of a notch is a concave corner of the model and not a gap, at any angle of the notch", async () => {
+    // A notch of 60 degrees in a block, open to the front and through the height. Near the apex, the notch is narrower
+    // than the minimum gap over 0.43 mm, a region longer than 0.75 x minGap. The region holds one vertex of the section,
+    // the apex, which is a concave corner of the model. Thus the region does not count, and the gap check passes.
+    const half = Math.tan(Math.PI / 6) * 9;
+    const notched = {
+      type: "difference",
+      children: [
+        { type: "cube", size: [30, 20, 10] },
+        { type: "translate", offset: [0, 0, -1], child: { type: "extrude", height: 12, child: { type: "polygon", points: [[15 - half, -1], [15 + half, -1], [15, 8]] } } },
+      ],
+    };
+    expect(row(await text(request(notched)), "Minimum gap").slice(1, 3)).toEqual(["pass", "0 of 96 sections have a narrow gap"]);
+  });
+
   test("concave corners are not gaps", async () => {
     expect(row(await text(request(TEE)), "Minimum gap")[1]).toBe("pass");
     expect(row(await text(request(FIN)), "Minimum gap")[1]).toBe("pass");
