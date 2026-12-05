@@ -71,9 +71,16 @@ describe("the bdd node shows the inherited attributes", () => {
     expect(rows.filter((r) => r.includes("(from "))).toEqual(["mass : Real = 9000 (from Truck)"]);
   });
 
-  test("the text of an attribute is escaped in the label", async () => {
-    const rows = (await bdd('part def A { attribute s = "a<b&c"; }\npart def B :> A;')).map((t) => t.text);
+  test("the text of an attribute is escaped in the label, so the graph still renders", async () => {
+    // A failed render is a value here, so a missing escape fails the assertion and not the call.
+    const result = await renderSysmlSvg('part def A { attribute s = "a<b&c"; }\npart def B :> A;', {}).then(
+      (r) => r,
+      (e: unknown) => e,
+    );
+    expect(result).toHaveProperty("svg");
+    const rows = texts((result as { svg: string }).svg).map((t) => t.text);
     expect(rows).toContain("s = &quot;a&lt;b&amp;c&quot; (from A)");
+    expect(rows).toContain("s = &quot;a&lt;b&amp;c&quot;");
   });
 
   test("the ports of a base stay out of the node of the child", async () => {
@@ -85,6 +92,53 @@ describe("the bdd node shows the inherited attributes", () => {
     const rows = (await bdd(source)).map((t) => t.text);
     expect(rows.filter((r) => r.startsWith("port p"))).toHaveLength(1);
     expect(rows).toContain("a : Real (from Base)");
+  });
+});
+
+interface Placed {
+  title: string;
+  left: number;
+  texts: { text: string; anchor: string; x: number }[];
+}
+
+/** The node groups of an SVG: the title, the left edge of the outline and the placed text of each node. */
+function placed(svg: string): Placed[] {
+  return [...svg.matchAll(/<g id="node\d+" class="node">([\s\S]*?)<\/g>/g)].map((m) => {
+    const body = m[1]!;
+    const outline = /<polygon fill="none"[^>]*points="([^"]*)"/.exec(body)![1]!;
+    return {
+      title: /<title>([^<]*)<\/title>/.exec(body)![1]!,
+      left: Math.min(...outline.split(" ").map((point) => Number(point.split(",")[0]))),
+      texts: [...body.matchAll(/<text\b[^>]*text-anchor="(\w+)" x="([\d.-]+)"[^>]*>([^<]*)<\/text>/g)].map((t) => ({ anchor: t[1]!, x: Number(t[2]), text: t[3]! })),
+    };
+  });
+}
+
+describe("every bdd node has one layout, with or without inherited rows", () => {
+  const MIXED = [
+    "port def P { attribute rate : Real; }",
+    "interface def I;",
+    "part def A { attribute x : Real; }",
+    "part def B :> A { attribute y : Real; }",
+    "part def C { attribute z : Real; }",
+  ].join("\n");
+
+  test("a row has the same distance from the left edge of its node in each kind of node", async () => {
+    const nodes = placed((await renderSysmlSvg(MIXED, {})).svg);
+    const gap = (title: string, row: string): number => {
+      const node = nodes.find((n) => n.title === title)!;
+      return Number((node.texts.find((t) => t.text === row)!.x - node.left).toFixed(2));
+    };
+    const gaps = [gap("P", "rate : Real"), gap("A", "x : Real"), gap("B", "y : Real"), gap("B", "x : Real (from A)"), gap("C", "z : Real")];
+    expect(gaps[0]).toBeGreaterThan(0);
+    expect(new Set(gaps).size).toBe(1);
+  });
+
+  test("the kind line of each node is placed the same way", async () => {
+    const nodes = placed((await renderSysmlSvg(MIXED, {})).svg);
+    expect(nodes.map((n) => n.title).sort()).toEqual(["A", "B", "C", "I", "P"]);
+    const anchors = nodes.map((n) => n.texts.find((t) => t.text.endsWith(" def"))!.anchor);
+    expect(new Set(anchors).size).toBe(1);
   });
 });
 

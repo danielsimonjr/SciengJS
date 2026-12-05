@@ -61,18 +61,28 @@ describe("sysml options", () => {
 describe("sysml bdd view", () => {
   const text = dot({});
 
-  test("each part def, port def and interface def is a record node with its kind in ASCII", () => {
-    expect(lines(text, "shape=record").length).toBe(1);
-    expect(text).toContain('"Vehicle" [label="{part def\\nVehicle|mass : Real = 1200\\l|port refuel : FuelPort\\l}"];');
-    expect(text).toContain('"Engine" [label="{part def\\nEngine|power : Real = 150\\l|port fuel : FuelPort\\l}"];');
-    expect(text).toContain('"FuelPort" [label="{port def\\nFuelPort|rate : Real\\l}"];');
-    expect(text).toContain('"FuelLine" [label="{interface def\\nFuelLine}"];');
+  const TABLE = '<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">';
+  const ROWS = '<TD ALIGN="LEFT" BALIGN="LEFT">';
+
+  test("each part def, port def and interface def is one kind of node: an HTML table with its kind in ASCII", () => {
+    expect(text).toContain("node [shape=none, margin=0];");
+    expect(text).not.toContain("shape=record");
     expect(text).toContain(
-      '"Truck" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD>part def<BR/>Truck</TD></TR>' +
-        '<HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="gray50">mass : Real = 1200 (from Vehicle)</FONT><BR ALIGN="LEFT"/></TD></TR></TABLE>>];',
+      `"Vehicle" [label=<${TABLE}<TR><TD>part def<BR/>Vehicle</TD></TR><HR/><TR>${ROWS}mass : Real = 1200<BR ALIGN="LEFT"/></TD></TR>` +
+        `<HR/><TR>${ROWS}port refuel : FuelPort<BR ALIGN="LEFT"/></TD></TR></TABLE>>];`,
     );
-    expect(lines(text, "[label=").length).toBe(5);
-    expect(lines(text, "[shape=none").length).toBe(1);
+    expect(text).toContain(
+      `"Engine" [label=<${TABLE}<TR><TD>part def<BR/>Engine</TD></TR><HR/><TR>${ROWS}power : Real = 150<BR ALIGN="LEFT"/></TD></TR>` +
+        `<HR/><TR>${ROWS}port fuel : FuelPort<BR ALIGN="LEFT"/></TD></TR></TABLE>>];`,
+    );
+    expect(text).toContain(`"Tank" [label=<${TABLE}<TR><TD>part def<BR/>Tank</TD></TR><HR/><TR>${ROWS}port out : FuelPort<BR ALIGN="LEFT"/></TD></TR></TABLE>>];`);
+    expect(text).toContain(`"FuelPort" [label=<${TABLE}<TR><TD>port def<BR/>FuelPort</TD></TR><HR/><TR>${ROWS}rate : Real<BR ALIGN="LEFT"/></TD></TR></TABLE>>];`);
+    expect(text).toContain(`"FuelLine" [label=<${TABLE}<TR><TD>interface def<BR/>FuelLine</TD></TR></TABLE>>];`);
+    expect(text).toContain(
+      `"Truck" [label=<${TABLE}<TR><TD>part def<BR/>Truck</TD></TR>` +
+        `<HR/><TR>${ROWS}<FONT COLOR="gray50">mass : Real = 1200 (from Vehicle)</FONT><BR ALIGN="LEFT"/></TD></TR></TABLE>>];`,
+    );
+    expect(lines(text, "[label=<").length).toBe(6);
   });
 
   test("a part usage draws a composition edge and :> draws a triangle edge", () => {
@@ -87,9 +97,9 @@ describe("sysml bdd view", () => {
     expect(text).not.toContain("satisfy");
   });
 
-  test("record symbols in a value are escaped", () => {
-    const t = dot({}, 'part def A { attribute s = "a|b{c}<d>"; }');
-    expect(t).toContain('s = \\"a\\|b\\{c\\}\\<d\\>\\"\\l');
+  test("the markup symbols in a value are escaped, and the record symbols are plain text", () => {
+    const t = dot({}, 'part def A { attribute s = "a|b{c}<d>&e"; }');
+    expect(t).toContain('s = "a|b{c}&lt;d&gt;&amp;e"<BR ALIGN="LEFT"/>');
   });
 });
 
