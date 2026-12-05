@@ -44,6 +44,8 @@ export interface WorkerJob {
   moduleUrl: string;
   /** The job folder of the parent. A browser profile of the job goes in it, so that the parent can reap it. */
   jobDir?: string;
+  /** The memory limit of the render, in megabytes. The worker bounds its WebAssembly memory with it. */
+  maxMemoryMb?: number;
   backend: string;
   request: {
     type: InputType;

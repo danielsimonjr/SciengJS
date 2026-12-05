@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 393
+  totalFiles: 400
   totalModules: 3
-  totalExports: 930
+  totalExports: 936
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -3907,6 +3907,15 @@ modules:
           imports:
             - stackOverflowError
           typeOnly: false
+        - file: src/worker/thrown.ts
+          imports:
+            - describeThrown
+          typeOnly: false
+        - file: src/worker/wasm-limit.ts
+          imports:
+            - installWasmLimit
+            - WasmLimit
+          typeOnly: false
       exports: []
     src/worker/protocol.ts:
       externalDependencies: []
@@ -3966,6 +3975,10 @@ modules:
             - WorkerJob
             - WorkerMessage
           typeOnly: true
+        - file: src/worker/thrown.ts
+          imports:
+            - describeThrown
+          typeOnly: false
       exports:
         - WorkerExit
         - WorkerLimits
@@ -3974,6 +3987,20 @@ modules:
         - workerExecArgv
         - constructWorker
         - runInWorker
+    src/worker/thrown.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - MAX_THROWN_TEXT
+        - describeThrown
+    src/worker/wasm-limit.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - WasmLimit
+        - installWasmLimit
     trials/t1-graph/compare-layout.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -4672,6 +4699,18 @@ modules:
       internalDependencies: []
       exports:
         - render
+    test/node/backends/throws.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - render
+    test/node/backends/wasm-grow.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - render
     test/node/browser-gates.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -4806,6 +4845,18 @@ modules:
       externalDependencies: []
       nodeDependencies:
         - node:assert/strict
+        - node:path
+        - node:test
+        - node:url
+      internalDependencies: []
+      exports: []
+    test/node/wasm-limit.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:child_process
+        - node:fs
+        - node:os
         - node:path
         - node:test
         - node:url
@@ -5430,6 +5481,12 @@ modules:
         - svgCounts
         - texConfig
         - renderTikzSvg
+    test/support/wasm-growth-child.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:url
+      internalDependencies: []
+      exports: []
     test/support/xml-wellformed.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -8581,14 +8638,39 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/worker-wasm-limit.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:events
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+        - node:worker_threads
+      internalDependencies:
+        - file: src/worker/run.ts
+          imports:
+            - runInWorker
+          typeOnly: false
+        - file: src/worker/thrown.ts
+          imports:
+            - describeThrown
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+      exports: []
 statistics:
-  totalTypeScriptFiles: 393
-  totalSourceFiles: 393
+  totalTypeScriptFiles: 400
+  totalSourceFiles: 400
   totalModules: 3
-  totalLinesOfCode: 50984
-  totalExports: 930
-  entryRoots: 125
-  reachableFiles: 126
+  totalLinesOfCode: 51354
+  totalExports: 936
+  entryRoots: 127
+  reachableFiles: 128
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
@@ -8596,18 +8678,18 @@ statistics:
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 124
   noImporterFileCount: 8
-  unusedExportsCount: 68
+  unusedExportsCount: 69
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 9
-  totalInterfaces: 174
-  totalFunctions: 399
+  totalInterfaces: 175
+  totalFunctions: 403
   totalTypeGuards: 7
   totalEnums: 0
-  totalConstants: 113
+  totalConstants: 114
   totalReExports: 196
 reachability:
   roots:
@@ -8736,7 +8818,9 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 126
+    - src/worker/thrown.ts
+    - src/worker/wasm-limit.ts
+  reachableCount: 128
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs
