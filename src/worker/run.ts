@@ -71,7 +71,8 @@ const DEFAULT_REAP_DEPS: ReapDeps = {
  * An empty job folder means that the worker removed its own browser and profile, so the folder goes. Else the worker left
  * the id of each browser that it did not see exit, in a record file of the job folder. The reap kills each recorded id with
  * its tree, after a check that the id still names the browser, and then removes the folder. No process listing runs in that
- * path. A folder that is still held after half of the wait gets one second chance: the reap lists the processes that name the folder
+ * path, except for a record whose check could not run: then the reap lists the processes that name the job folder and kills
+ * those. A folder that is still held after half of the wait gets one second chance: the reap lists the processes that name the folder
  * and kills them. A listing that fails is a problem of the list. It never skips a kill and it never skips the removal. A job
  * that is still held at the deadline is a problem of the list too. The reap never throws for these, so that the caller keeps
  * the result or the error code of the render.
@@ -88,8 +89,17 @@ export async function reapJob(jobDir: string, waitMs: number, deps: Partial<Reap
   try {
     const { records, unreadable } = readBrowserRecords(jobDir);
     for (const entry of unreadable) problems.push(`the record ${entry.file} cannot be read: ${entry.reason}`);
-    // An id that the check says is free or belongs to another program is not killed. A check that could not run does not skip.
-    const ids = records.filter((record) => call.isRecordedBrowser(record, jobDir) !== false).map((record) => record.pid);
+    // An id that the check says is free or belongs to another program is not killed. An id whose check could not run is
+    // never killed bare: the processes that name the job folder are killed instead, so a reused id cannot be a target.
+    const checks = records.map((record) => ({ pid: record.pid, owned: call.isRecordedBrowser(record, jobDir) }));
+    const ids = checks.filter((check) => check.owned === true).map((check) => check.pid);
+    if (checks.some((check) => check.owned === undefined)) {
+      try {
+        ids.push(...call.listHolding(jobDir).map((entry) => entry.pid).filter((pid) => !ids.includes(pid)));
+      } catch (listErr) {
+        problems.push(`cannot find the processes that hold the job folder ${jobDir}: ${messageOf(listErr)}`);
+      }
+    }
     if (ids.length > 0) {
       call.killTrees(ids);
       // A kill takes effect after the call returns. The reap settles only when the browsers have gone, so that no helper process of a browser is left.
