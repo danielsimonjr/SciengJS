@@ -202,12 +202,17 @@ class Interceptor {
   private readonly failedTargets = new Map<string, Error>();
   private readonly sessionWaiters = new Map<string, { resolve: (sessionId: string) => void; reject: (err: Error) => void }>();
 
-  constructor(
-    private readonly cdp: CdpConnection,
-    private readonly html: string,
-    private readonly pinned: ReadonlyMap<string, PinnedBytes>,
-    private readonly policy: string | undefined,
-  ) {}
+  private readonly cdp: CdpConnection;
+  private readonly html: string;
+  private readonly pinned: ReadonlyMap<string, PinnedBytes>;
+  private readonly policy: string | undefined;
+
+  constructor(cdp: CdpConnection, html: string, pinned: ReadonlyMap<string, PinnedBytes>, policy: string | undefined) {
+    this.cdp = cdp;
+    this.html = html;
+    this.pinned = pinned;
+    this.policy = policy;
+  }
 
   record = (err: unknown): void => {
     this.faults.push(err instanceof Error ? err : new Error(String(err)));

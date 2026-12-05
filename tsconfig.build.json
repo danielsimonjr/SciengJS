@@ -4,6 +4,7 @@
     "types": ["node"],
     "lib": ["ES2022"],
     "noEmit": false,
+    "erasableSyntaxOnly": true,
     "rewriteRelativeImportExtensions": true,
     "declaration": true,
     "sourceMap": false,
