@@ -15,7 +15,7 @@
     { "id": "wl-13", "file": "src/worker/entry.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    return { ok: false, code: \"E_INTERNAL\", message: describeThrown(err) };", "replacement": "    return { ok: false, code: \"E_INTERNAL\", message: err instanceof Error ? err.message : String(err) };", "equivalent": null },
     { "id": "wl-14", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "  if (typeof value === \"symbol\") return `a thrown symbol: ${value.description ?? \"\"}`;", "replacement": "  if (typeof value === \"symbol\") return \"a thrown symbol: \";", "equivalent": null },
     { "id": "wl-15", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "      while (open.length > 0 && open[open.length - 1] !== this) open.pop();\n", "replacement": "", "equivalent": null },
-    { "id": "wl-16", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "          reject(new RenderError(\"E_INTERNAL\", `render worker failed: ${messageOf(err)}`));", "replacement": "          reject(new RenderError(\"E_INTERNAL\", `render worker failed: ${(err as Error).message}`));", "equivalent": null },
+    { "id": "wl-16", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "render worker failed: ${messageOf(err)}", "replacement": "render worker failed: ${(err as Error).message}", "equivalent": null },
     { "id": "wl-17", "file": "src/worker/entry.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);", "replacement": "const wasm = undefined as WasmLimit | undefined;", "equivalent": null }
   ]
 }

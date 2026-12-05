@@ -28,8 +28,8 @@
       "id": "ne-4",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "    if (depth > MAX_NESTING) throw nestingError(\"math source\");",
-      "replacement": "    if (depth > MAX_NESTING + 1) throw nestingError(\"math source\");",
+      "original": "    if (depth > maxNesting) throw nestingError(\"math source\");",
+      "replacement": "    if (depth > maxNesting + 1) throw nestingError(\"math source\");",
       "equivalent": null
     },
     {
@@ -76,7 +76,7 @@
       "id": "ne-10",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "  checkTexNesting(source);\n  const tex = stripRequires(source);",
+      "original": "  checkTexNesting(source, options.maxChemChars);\n  const tex = stripRequires(source);",
       "replacement": "  const tex = stripRequires(source);",
       "equivalent": null
     },
