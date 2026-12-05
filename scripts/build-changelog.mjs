@@ -10,12 +10,15 @@
 // The kind is Added, Changed, Deprecated, Removed, Fixed or Security. The kind None makes no entry: the text
 // then gives the reason, for a change that users do not see (for example a change of the CI only).
 //
-// Usage: node scripts/build-changelog.mjs [--check | --check-change --base=<ref>] [--root=<folder>]
-//          [--changes=<folder>] [--changelog=<file>]
+// Usage: node scripts/build-changelog.mjs [--check | --check-change --base=<ref> [--author=<login>]] [--root=<folder>]
+//          [--changes=<folder>] [--changelog=<file>] [--exempt-authors=<list>]
 //   (no mode)       moves the fragments into CHANGELOG.md and removes them.
 //   --check         validates the fragments and writes nothing.
 //   --check-change  the check of a pull request: it adds a fragment and does not edit CHANGELOG.md by hand.
 //                   A change that moves the version in package.json is a release and is exempt.
+//                   A change of an exempt author needs no fragment, because a bot that bumps a dependency writes no
+//                   changelog text. --author is the login that opened the pull request. The default list is
+//                   `dependabot[bot]`. --exempt-authors=<a,b> or the variable CHANGE_EXEMPT_AUTHORS replaces it.
 // Exit codes: 0 ok, 1 the check found a problem, 2 an option or a fragment is wrong.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
@@ -27,7 +30,12 @@ export const KINDS = Object.freeze(["Added", "Changed", "Deprecated", "Removed",
 /** The kind of a fragment that makes no entry. */
 export const NO_ENTRY = "None";
 
-const DEFAULTS = Object.freeze({ changes: "changes", changelog: "CHANGELOG.md", readme: "README.md" });
+const DEFAULTS = Object.freeze({
+  changes: "changes",
+  changelog: "CHANGELOG.md",
+  readme: "README.md",
+  exemptAuthors: Object.freeze(["dependabot[bot]"]),
+});
 const NAME = /^[a-z0-9][a-z0-9-]*\.md$/;
 
 /** A problem with an option or a fragment. The command prints it and exits 2. */
@@ -111,12 +119,23 @@ export function mergeUnreleased(changelog, fragments) {
 
 const FRAGMENT_PATH = /^changes\/[^/]+\.md$/;
 
+/** True when the login is on the list. The list holds no empty login, so no login and the empty login are never on it. */
+export function isExemptAuthor(author, exemptAuthors = DEFAULTS.exemptAuthors) {
+  return exemptAuthors.includes(author);
+}
+
+/** The logins of a comma list, without the white space and without the empty items. */
+function splitList(text) {
+  return text.split(",").map((item) => item.trim()).filter((item) => item !== "");
+}
+
 /**
  * The problems of a change. `changed` lists `{status, path}` of the files that the change touches against its base, and
  * `versionChanged` is true when the change moves the version in package.json. A change of the version is a release.
+ * `author` is the login that opened the pull request. A change of an author on `exemptAuthors` has no problem.
  */
-export function checkChange({ changed, versionChanged }) {
-  if (versionChanged) return [];
+export function checkChange({ changed, versionChanged, author, exemptAuthors = DEFAULTS.exemptAuthors }) {
+  if (versionChanged || isExemptAuthor(author, exemptAuthors)) return [];
   const problems = [];
   if (changed.some((c) => c.path === "CHANGELOG.md")) {
     problems.push("CHANGELOG.md is edited by hand: write a fragment in changes/ instead, and the release builds the section");
@@ -157,7 +176,7 @@ export async function main(argv, env = process.env, deps = {}) {
       const m = /^--([a-z-]+)(?:=(.*))?$/.exec(arg);
       if (m === null) throw new FragmentError(`unknown option ${arg}`);
       if (["check", "check-change"].includes(m[1]) && m[2] === undefined) flags.add(m[1]);
-      else if (["root", "changes", "changelog", "base"].includes(m[1]) && m[2] !== undefined) given[m[1]] = m[2];
+      else if (["root", "changes", "changelog", "base", "author", "exempt-authors"].includes(m[1]) && m[2] !== undefined) given[m[1]] = m[2];
       else throw new FragmentError(`unknown option ${arg}`);
     }
     const root = resolve(given.root ?? join(fileURLToPath(import.meta.url), "..", ".."));
@@ -166,9 +185,14 @@ export async function main(argv, env = process.env, deps = {}) {
     const fragments = readFragments(folder);
     if (flags.has("check-change")) {
       if (given.base === undefined) throw new FragmentError("--check-change needs --base=<ref>");
-      const problems = checkChange(readChange(deps.git ?? defaultGit(root), given.base));
+      const listed = given["exempt-authors"] ?? env.CHANGE_EXEMPT_AUTHORS;
+      const exemptAuthors = listed === undefined ? DEFAULTS.exemptAuthors : splitList(listed);
+      const problems = checkChange({ ...readChange(deps.git ?? defaultGit(root), given.base), author: given.author, exemptAuthors });
       for (const problem of problems) console.log(`problem: ${problem}`);
-      if (problems.length === 0) console.log("changes: the change follows the rules of the fragments");
+      if (problems.length === 0) {
+        const exempt = isExemptAuthor(given.author, exemptAuthors);
+        console.log(exempt ? `changes: the author ${given.author} is exempt from the rules of the fragments` : "changes: the change follows the rules of the fragments");
+      }
       return problems.length === 0 ? 0 : 1;
     }
     if (flags.has("check")) {

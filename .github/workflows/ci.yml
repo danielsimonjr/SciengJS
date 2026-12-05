@@ -203,6 +203,8 @@ jobs:
 
   # The change fragment. A pull request adds a file in changes/ and does not edit CHANGELOG.md, so that two
   # pull requests never edit the same line. The check needs the history of the base branch for the diff.
+  # A pull request of an exempt author (Dependabot) needs no fragment. The command decides, from the login that
+  # opened the pull request: the actor changes when another person re-runs the job.
   changes:
     name: change fragment
     if: github.event_name == 'pull_request'
@@ -210,6 +212,7 @@ jobs:
     timeout-minutes: 10
     env:
       BASE_REF: ${{ github.base_ref }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -221,7 +224,7 @@ jobs:
           node-version: 24
 
       - name: Check the fragment
-        run: node scripts/build-changelog.mjs --check-change --base="origin/$BASE_REF"
+        run: node scripts/build-changelog.mjs --check-change --base="origin/$BASE_REF" --author="$PR_AUTHOR"
 
   # The two documentation gates of repo-tools. Both read the source: a count in docs/architecture that no
   # longer matches the graph, or an exported symbol with no doc comment, fails here. The tool is a

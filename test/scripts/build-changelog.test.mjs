@@ -193,6 +193,26 @@ describe("checkChange", () => {
   test("a change that moves the version is a release: it may edit CHANGELOG.md and it needs no fragment", () => {
     expect(checkChange({ changed: [edit("CHANGELOG.md"), edit("package.json")], versionChanged: true })).toEqual([]);
   });
+
+  const bot = "dependabot[bot]";
+
+  test("a pull request of the dependency bot needs no fragment", () => {
+    expect(checkChange({ changed: [edit("package.json"), edit("bun.lock")], versionChanged: false, author: bot })).toEqual([]);
+  });
+
+  test("any other author, and no author, still needs a fragment", () => {
+    const noFragment = [expect.stringMatching(/adds no fragment/)];
+    for (const author of ["someone", "dependabot", "xdependabot[bot]", "", undefined]) {
+      expect(checkChange({ changed: [edit("package.json")], versionChanged: false, author })).toEqual(noFragment);
+    }
+  });
+
+  test("a list of exempt authors replaces the default list", () => {
+    const changed = [edit("package.json")];
+    expect(checkChange({ changed, versionChanged: false, author: "ci-bot", exemptAuthors: ["ci-bot"] })).toEqual([]);
+    expect(checkChange({ changed, versionChanged: false, author: bot, exemptAuthors: ["ci-bot"] })).toEqual([expect.stringMatching(/adds no fragment/)]);
+    expect(checkChange({ changed, versionChanged: false, author: bot, exemptAuthors: [] })).toEqual([expect.stringMatching(/adds no fragment/)]);
+  });
 });
 
 describe("the command", () => {
@@ -291,12 +311,46 @@ describe("the command", () => {
     await expect(main([`--root=${root}`, "--check=yes"], {}, {})).resolves.toBe(2);
     await expect(main([`--root=${root}`, "--root"], {}, {})).resolves.toBe(2);
     await expect(main([`--root=${root}`, "--check-change"], {}, {})).resolves.toBe(2);
+    await expect(main([`--root=${root}`, "--check-change", "--base=origin/main", "--author"], {}, {})).resolves.toBe(2);
+    await expect(main([`--root=${root}`, "--check-change", "--base=origin/main", "--exempt-authors"], {}, {})).resolves.toBe(2);
   });
 
   test("a rename onto CHANGELOG.md is a hand edit", async () => {
     const root = fixture({ "changes/README.md": "# Changes\n" });
     const git = (args) => (args[0] === "diff" ? "R100\tCHANGES.md\tCHANGELOG.md\nA\tchanges/x.md\n" : '{"version":"1.0.0"}');
     await expect(main([`--root=${root}`, "--check-change", "--base=origin/main"], {}, { git })).resolves.toBe(1);
+  });
+
+  test("--author exempts the dependency bot, and --exempt-authors and the environment name other authors", async () => {
+    const root = fixture({ "changes/README.md": "# Changes\n" });
+    const git = (args) => (args[0] === "diff" ? "M\tsrc/a.ts\n" : '{"version":"1.0.0"}');
+    const run = (extra, env = {}) => main([`--root=${root}`, "--check-change", "--base=origin/main", ...extra], env, { git });
+    await expect(run(["--author=dependabot[bot]"])).resolves.toBe(0);
+    await expect(run(["--author=someone"])).resolves.toBe(1);
+    await expect(run([])).resolves.toBe(1);
+    await expect(run(["--author=someone", "--exempt-authors=a,someone"])).resolves.toBe(0);
+    await expect(run(["--author=someone", "--exempt-authors= a , someone "])).resolves.toBe(0);
+    await expect(run(["--author=dependabot[bot]", "--exempt-authors=a"])).resolves.toBe(1);
+    await expect(run(["--author=", "--exempt-authors="])).resolves.toBe(1);
+    await expect(run(["--author=", "--exempt-authors=,"])).resolves.toBe(1);
+    await expect(run(["--author=someone"], { CHANGE_EXEMPT_AUTHORS: "x, someone" })).resolves.toBe(0);
+    await expect(run(["--author=dependabot[bot]", "--exempt-authors="], { CHANGE_EXEMPT_AUTHORS: "dependabot[bot]" })).resolves.toBe(1);
+    await expect(run(["--author=dependabot[bot]"], { CHANGE_EXEMPT_AUTHORS: "x" })).resolves.toBe(1);
+  });
+
+  test("--author with an empty value is no author, and an exempt author is named in the output", async () => {
+    const root = fixture({ "changes/README.md": "# Changes\n" });
+    const git = (args) => (args[0] === "diff" ? "M\tsrc/a.ts\n" : '{"version":"1.0.0"}');
+    const lines = [];
+    const log = console.log;
+    console.log = (line) => lines.push(String(line));
+    try {
+      await expect(main([`--root=${root}`, "--check-change", "--base=origin/main", "--author="], {}, { git })).resolves.toBe(1);
+      await expect(main([`--root=${root}`, "--check-change", "--base=origin/main", "--author=dependabot[bot]"], {}, { git })).resolves.toBe(0);
+    } finally {
+      console.log = log;
+    }
+    expect(lines.join("\n")).toContain("the author dependabot[bot] is exempt");
   });
 
   test("a failure that is not a fragment problem is not hidden", async () => {
@@ -341,6 +395,11 @@ describe("this repository", () => {
     expect(template).not.toContain("`CHANGELOG.md` has an entry");
   });
 
+  test("the fragment README names the exempt author", () => {
+    const doc = readFileSync(join(repo, "changes", "README.md"), "utf8");
+    expect(doc).toContain("dependabot[bot]");
+  });
+
   test("the release procedure runs the command before it renames the Unreleased heading", () => {
     const plan = readFileSync(join(repo, "docs", "superpowers", "plans", "2026-11-01-scieng-engine-build.md"), "utf8");
     const step = plan.split("\n").find((line) => line.startsWith("4. Set `version`"));
@@ -355,7 +414,8 @@ describe("this repository", () => {
     expect(job).toContain("if: github.event_name == 'pull_request'");
     expect(job).toContain("fetch-depth: 0");
     expect(job).toContain("BASE_REF: ${{ github.base_ref }}");
-    expect(job).toContain('node scripts/build-changelog.mjs --check-change --base="origin/$BASE_REF"');
+    expect(job).toContain("PR_AUTHOR: ${{ github.event.pull_request.user.login }}");
+    expect(job).toContain('node scripts/build-changelog.mjs --check-change --base="origin/$BASE_REF" --author="$PR_AUTHOR"');
     expect(job).not.toMatch(/run:[^\n]*github\./);
     expect(stepsOf(job).length).toBeGreaterThan(0);
     expect(usesOf(job).every((u) => /@[0-9a-f]{40}$/.test(u.value))).toBe(true);

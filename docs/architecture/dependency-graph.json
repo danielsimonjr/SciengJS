@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 477,
     "totalModules": 3,
-    "totalExports": 1095
+    "totalExports": 1096
   },
   "modules": {
     "tools": {
@@ -46,6 +46,7 @@
           "parseFragment",
           "readFragments",
           "mergeUnreleased",
+          "isExemptAuthor",
           "checkChange",
           "main"
         ]
@@ -15697,8 +15698,8 @@
     "totalTypeScriptFiles": 477,
     "totalSourceFiles": 477,
     "totalModules": 3,
-    "totalLinesOfCode": 61924,
-    "totalExports": 1095,
+    "totalLinesOfCode": 62008,
+    "totalExports": 1096,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -15716,8 +15717,8 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
     "totalInterfaces": 196,
-    "totalFunctions": 495,
-    "totalTypeGuards": 9,
+    "totalFunctions": 496,
+    "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 137,
     "totalReExports": 204

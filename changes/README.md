@@ -26,8 +26,12 @@ The command writes no entry for the kind `None`.
 - Each pull request adds at least one new fragment. A CI check fails a pull request that adds none.
 - A pull request does not edit `CHANGELOG.md`. A CI check fails a pull request that does.
 - A release pull request moves `version` in `package.json`. It runs `bun run changelog:build` and may edit `CHANGELOG.md`.
+- A pull request that `dependabot[bot]` opens needs no fragment, because a dependency bump writes no changelog text.
+  The CI job gives the login that opened the pull request to the check. The option `--exempt-authors=<a,b>` or the
+  variable `CHANGE_EXEMPT_AUTHORS` replaces the list of exempt logins.
 
 ## The commands
 
 - `bun run changelog:build` moves the fragments into `## [Unreleased]` and removes them.
 - `node scripts/build-changelog.mjs --check` checks that each fragment is valid.
+- `node scripts/build-changelog.mjs --check-change --base=<ref> [--author=<login>]` is the check of a pull request.

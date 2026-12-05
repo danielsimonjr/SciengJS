@@ -33,7 +33,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 196
+      "loc": 220
     },
     {
       "file": "scripts/check-audit.mjs",
@@ -1447,7 +1447,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 363
+      "loc": 423
     },
     {
       "file": "test/scripts/ci-coverage.test.mjs",
