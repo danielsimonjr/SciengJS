@@ -1909,7 +1909,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 70
+      "loc": 99
     },
     {
       "file": "test/unit/browser-profile.test.ts",
@@ -2350,7 +2350,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 332
+      "loc": 371
     },
     {
       "file": "test/unit/mesh-edges-linear.test.ts",
@@ -2385,7 +2385,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 74
+      "loc": 107
     },
     {
       "file": "test/unit/mesh-large.test.ts",

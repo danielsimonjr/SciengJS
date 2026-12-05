@@ -313,7 +313,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-launcher.test.ts` | (root) | tests | test | 67 |
 | `test/unit/browser-page.test.ts` | (root) | tests | test | 46 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
-| `test/unit/browser-pinned.test.ts` | (root) | tests | test | 70 |
+| `test/unit/browser-pinned.test.ts` | (root) | tests | test | 99 |
 | `test/unit/browser-profile.test.ts` | (root) | tests | test | 125 |
 | `test/unit/browser-proxy.test.ts` | (root) | tests | test | 51 |
 | `test/unit/browser-stage.test.ts` | (root) | tests | test | 64 |
@@ -376,12 +376,12 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 681 |
 | `test/unit/mesh-drawing-limit.test.ts` | (root) | tests | test | 114 |
 | `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 391 |
-| `test/unit/mesh-dxf.test.ts` | (root) | tests | test | 332 |
+| `test/unit/mesh-dxf.test.ts` | (root) | tests | test | 371 |
 | `test/unit/mesh-edges-linear.test.ts` | (root) | tests | test | 199 |
 | `test/unit/mesh-edges.test.ts` | (root) | tests | test | 122 |
 | `test/unit/mesh-finite.test.ts` | (root) | tests | test | 277 |
 | `test/unit/mesh-glb.test.ts` | (root) | tests | test | 114 |
-| `test/unit/mesh-holes.test.ts` | (root) | tests | test | 74 |
+| `test/unit/mesh-holes.test.ts` | (root) | tests | test | 107 |
 | `test/unit/mesh-large.test.ts` | (root) | tests | test | 53 |
 | `test/unit/mesh-limit.test.ts` | (root) | tests | test | 50 |
 | `test/unit/mesh-png-order.test.ts` | (root) | tests | test | 87 |

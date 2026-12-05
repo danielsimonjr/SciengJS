@@ -9399,6 +9399,8 @@
               "MERMAID_FILE",
               "MERMAID_VERSION",
               "PINNED_ASSETS",
+              "PLOTLY_CDN_URL",
+              "THREE_MODULES",
               "*"
             ],
             "typeOnly": false
@@ -15087,7 +15089,7 @@
     "totalTypeScriptFiles": 457,
     "totalSourceFiles": 457,
     "totalModules": 3,
-    "totalLinesOfCode": 58688,
+    "totalLinesOfCode": 58789,
     "totalExports": 1051,
     "entryRoots": 134,
     "reachableFiles": 135,
