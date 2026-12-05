@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 140 |
-| Total Test Files | 187 |
+| Total Test Files | 188 |
 | Source Files with Tests | 104 |
 | Source Files without Tests | 36 |
 | Coverage (raw, direct-import) | **74.3%** |
@@ -238,6 +238,7 @@ The following 36 source files are not directly imported by any test file:
 | `mutation/run-mutants-policy.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
 | `scripts/audit-gate.test.mjs` | 0 files |
+| `scripts/browser-soak.test.mjs` | 0 files |
 | `scripts/ci-coverage.test.mjs` | 0 files |
 | `scripts/docs-truth.test.mjs` | 2 files |
 | `scripts/embedded-versions.test.mjs` | 0 files |

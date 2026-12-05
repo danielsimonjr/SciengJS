@@ -1,26 +1,33 @@
 {
-  "totalFiles": 439,
+  "totalFiles": 441,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 134,
     "test-only": 0,
     "orphan": 7,
-    "test": 254,
-    "tool": 44,
+    "test": 255,
+    "tool": 45,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 44,
+    "tools": 45,
     "src": 141,
-    "tests": 254
+    "tests": 255
   },
   "byPackage": {
-    "(root)": 305,
+    "(root)": 307,
     "@danielsimonjr/sciengjs": 134
   },
   "files": [
+    {
+      "file": "scripts/browser-soak.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 250
+    },
     {
       "file": "scripts/check-audit.mjs",
       "package": "(root)",
@@ -1371,6 +1378,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 157
+    },
+    {
+      "file": "test/scripts/browser-soak.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 204
     },
     {
       "file": "test/scripts/ci-coverage.test.mjs",

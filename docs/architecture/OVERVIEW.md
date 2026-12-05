@@ -64,9 +64,9 @@ The table lists `repo-tools map` metrics. `repo-tools map` parses each source fi
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 439 | repo-tools map |
-| totalLinesOfCode | 57125 | repo-tools map |
-| totalExports | 1032 | repo-tools map |
+| totalSourceFiles | 441 | repo-tools map |
+| totalLinesOfCode | 57579 | repo-tools map |
+| totalExports | 1042 | repo-tools map |
 | totalTypeOnlyImports | 137 | repo-tools map |
 | totalModules | 3 | repo-tools map |
 | entryRoots | 133 | repo-tools map |
