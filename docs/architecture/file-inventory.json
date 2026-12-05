@@ -61,7 +61,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 742
+      "loc": 760
     },
     {
       "file": "src/assets.ts",
@@ -1405,7 +1405,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 93
+      "loc": 94
     },
     {
       "file": "test/scripts/mutation-plan.test.mjs",
@@ -1426,7 +1426,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 811
+      "loc": 848
     },
     {
       "file": "test/scripts/release-procedure.test.mjs",
