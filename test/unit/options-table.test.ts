@@ -199,7 +199,9 @@ describe("the range helper of the configuration", () => {
 
 describe("the option tables of the README", () => {
   test("the generated block of the README equals the table", () => {
-    const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+    const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8").replace(/
+/g, "
+");
     const start = readme.indexOf(OPTION_BLOCK_START);
     const end = readme.indexOf(OPTION_BLOCK_END);
     expect(start).toBeGreaterThanOrEqual(0);
