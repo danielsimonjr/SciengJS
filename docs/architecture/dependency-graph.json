@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 453,
+    "totalFiles": 457,
     "totalModules": 3,
-    "totalExports": 1044
+    "totalExports": 1051
   },
   "modules": {
     "tools": {
@@ -1265,6 +1265,7 @@
           "recordBrowser",
           "forgetBrowser",
           "readBrowserRecords",
+          "singletonFolder",
           "removeProfile"
         ]
       },
@@ -1420,7 +1421,8 @@
           {
             "file": "src/browser/reap.ts",
             "imports": [
-              "reapJob"
+              "reapJob",
+              "ReapDeps"
             ],
             "typeOnly": false
           },
@@ -6274,6 +6276,8 @@
         "exports": [
           "WorkerExit",
           "WorkerLimits",
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS",
           "JOB_PREFIX",
           "reapJob",
           "ReapDeps",
@@ -6798,6 +6802,20 @@
               "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "withPrivateTmp"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -7140,6 +7158,13 @@
               "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -7166,6 +7191,13 @@
             "file": "test/support/process-list.ts",
             "imports": [
               "processesHolding"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -8305,6 +8337,14 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/support/limits.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "LIMITS"
+        ]
+      },
       "test/support/mermaid-page-probe.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -8475,6 +8515,20 @@
           "decodePng",
           "countDarkPixels",
           "countOpaquePixels"
+        ]
+      },
+      "test/support/private-tmp.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "RemoveOptions",
+          "removeTempFolder",
+          "withPrivateTmp"
         ]
       },
       "test/support/process-list.ts": {
@@ -12417,6 +12471,13 @@
               "testSettings"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -12635,6 +12696,13 @@
               "readGlb"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -12796,10 +12864,19 @@
           "bun:test"
         ],
         "nodeDependencies": [
+          "node:child_process",
           "node:fs",
           "node:path"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/unit/options-contract.test.ts": {
@@ -12865,6 +12942,13 @@
               "rejection",
               "rejectionOf",
               "resolved"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "withPrivateTmp"
             ],
             "typeOnly": false
           }
@@ -13097,6 +13181,13 @@
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -13384,6 +13475,27 @@
         ],
         "exports": []
       },
+      "test/unit/profile-singleton.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "removeProfile",
+              "singletonFolder"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/raster-init.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -13542,6 +13654,26 @@
               "waitForExit",
               "withoutListingTool",
               "writeRecord"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/remove-temp-folder.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "removeTempFolder"
             ],
             "typeOnly": false
           }
@@ -13889,6 +14021,13 @@
             "imports": [
               "invariantFaults",
               "PAYLOADS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -14741,6 +14880,13 @@
               "THREE_VERSION"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -14860,6 +15006,8 @@
           {
             "file": "src/worker/run.ts",
             "imports": [
+              "DEFAULT_REAP_WAIT_MS",
+              "DEFAULT_TERMINATE_WAIT_MS",
               "runInWorker"
             ],
             "typeOnly": false
@@ -14922,6 +15070,13 @@
               "rejectionOf"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "removeTempFolder"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -14929,11 +15084,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 453,
-    "totalSourceFiles": 453,
+    "totalTypeScriptFiles": 457,
+    "totalSourceFiles": 457,
     "totalModules": 3,
-    "totalLinesOfCode": 58247,
-    "totalExports": 1044,
+    "totalLinesOfCode": 58688,
+    "totalExports": 1051,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -14950,11 +15105,11 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 11,
-    "totalInterfaces": 193,
-    "totalFunctions": 460,
+    "totalInterfaces": 194,
+    "totalFunctions": 463,
     "totalTypeGuards": 9,
     "totalEnums": 0,
-    "totalConstants": 129,
+    "totalConstants": 132,
     "totalReExports": 204
   },
   "reachability": {

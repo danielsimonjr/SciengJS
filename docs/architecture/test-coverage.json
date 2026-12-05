@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 195,
+    "totalTestFiles": 197,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -221,6 +221,7 @@
       "test/unit/browser-profile.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/profile-singleton.test.ts",
       "test/unit/reap-job.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts",
@@ -1704,6 +1705,9 @@
       "src/browser/processes.ts"
     ],
     "test/unit/process-list.test.ts": [],
+    "test/unit/profile-singleton.test.ts": [
+      "src/browser/profile.ts"
+    ],
     "test/unit/raster-init.test.ts": [],
     "test/unit/raster-warnings.test.ts": [
       "src/raster/warnings.ts",
@@ -1719,6 +1723,7 @@
       "src/worker/run.ts",
       "src/browser/reap.ts"
     ],
+    "test/unit/remove-temp-folder.test.ts": [],
     "test/unit/render-bom.test.ts": [
       "src/core.ts",
       "src/registry.ts",
