@@ -153,7 +153,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/scan-work.ts` | @danielsimonjr/sciengjs | src | build-entry | 51 |
 | `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 416 |
 | `src/sysml/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
-| `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
+| `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/sysml/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/sysml/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
 | `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 649 |
@@ -161,7 +161,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/sysml/tokens.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/sysml/views.ts` | @danielsimonjr/sciengjs | src | build-entry | 197 |
 | `src/tex/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 11 |
-| `src/tex/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
+| `src/tex/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/tex/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/tex/bundles.ts` | @danielsimonjr/sciengjs | src | build-entry | 244 |
 | `src/tex/detect.ts` | @danielsimonjr/sciengjs | src | build-entry | 504 |
@@ -415,7 +415,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/svg-compare.test.ts` | (root) | tests | test | 74 |
 | `test/unit/svg-output-safety.test.ts` | (root) | tests | test | 201 |
 | `test/unit/svg-sanitize.test.ts` | (root) | tests | test | 203 |
-| `test/unit/svg-stage-png.test.ts` | (root) | tests | test | 159 |
+| `test/unit/svg-stage-png.test.ts` | (root) | tests | test | 163 |
 | `test/unit/sysml-backends.test.ts` | (root) | tests | test | 51 |
 | `test/unit/sysml-bdd-inherited.test.ts` | (root) | tests | test | 157 |
 | `test/unit/sysml-corpus.test.ts` | (root) | tests | test | 69 |

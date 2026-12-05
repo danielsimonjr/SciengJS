@@ -95,6 +95,22 @@
       "original": "  const scale = readCappedScale(request.options);\n  const svg = await draw(rest);",
       "replacement": "  const scale = readScale(request.options);\n  const svg = await draw(rest);",
       "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-13",
+      "file": "src/sysml/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "renderSysmlSvg(sourceText(request.source), options)",
+      "replacement": "renderSysmlSvg(sourceText(request.source), request.options)",
+      "equivalent": null
+    },
+    {
+      "id": "svg-stage-png-14",
+      "file": "src/sysml/backend-png.ts",
+      "test": "test/unit/svg-stage-png.test.ts",
+      "original": "renderSvgStageToPng(request, (options) =>",
+      "replacement": "renderSvgStageToPng({ ...request, options: {} }, (options) =>",
+      "equivalent": null
     }
   ]
 }

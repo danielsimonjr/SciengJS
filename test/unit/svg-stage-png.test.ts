@@ -136,8 +136,12 @@ describe("the two backends that call it keep their behavior", () => {
   const SYSML = "part def Car { part wheel : Wheel [4]; } part def Wheel;";
 
   test("sysml to png draws the model and the option scale multiplies the pixel size", async () => {
-    const one = decodePng((await renderSysmlPng(requestOf({}, "sysml", SYSML))).bytes);
-    const two = decodePng((await renderSysmlPng(requestOf({ scale: 2 }, "sysml", SYSML))).bytes);
+    const first = await renderSysmlPng(requestOf({}, "sysml", SYSML)).catch((err: unknown) => err);
+    const second = await renderSysmlPng(requestOf({ scale: 2 }, "sysml", SYSML)).catch((err: unknown) => err);
+    expect(first).not.toBeInstanceOf(Error);
+    expect(second).not.toBeInstanceOf(Error);
+    const one = decodePng((first as { bytes: Uint8Array }).bytes);
+    const two = decodePng((second as { bytes: Uint8Array }).bytes);
     expect(two.width).toBe(one.width * 2);
     expect(two.height).toBe(one.height * 2);
   });

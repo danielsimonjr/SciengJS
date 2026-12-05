@@ -4981,24 +4981,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "renderSvgStageToPng"
             ],
             "typeOnly": false
           },
@@ -5337,24 +5322,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "renderSvgStageToPng"
             ],
             "typeOnly": false
           },
@@ -14757,7 +14727,7 @@
     "totalTypeScriptFiles": 447,
     "totalSourceFiles": 447,
     "totalModules": 3,
-    "totalLinesOfCode": 57891,
+    "totalLinesOfCode": 57881,
     "totalExports": 1045,
     "entryRoots": 134,
     "reachableFiles": 135,

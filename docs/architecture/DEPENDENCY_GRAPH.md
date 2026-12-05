@@ -1895,9 +1895,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `MAX_SCALE` | Import |
-| `../errors.ts` | `RenderError` | Import |
-| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./render.ts` | `renderSysmlSvg` | Import |
@@ -2036,9 +2034,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `MAX_SCALE` | Import |
-| `../errors.ts` | `RenderError` | Import |
-| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./stage.ts` | `renderTikzSvg` | Import |
@@ -2463,17 +2459,17 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 65 files |
+| `src/errors` | 0 files | 63 files |
 | `src/worker/protocol` | 3 files | 35 files |
 | `src/browser/render` | 12 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/browser/input` | 1 file | 12 files |
 | `src/graph/backend-png` | 8 files | 5 files |
 | `src/config` | 5 files | 7 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/browser/input` | 1 file | 10 files |
 | `src/mermaid/common` | 3 files | 8 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
@@ -2777,7 +2773,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 447 |
 | Subsystems | 18 |
-| Total Lines of Code | 57891 |
+| Total Lines of Code | 57881 |
 | Total Exports | 1045 |
 | Total Re-exports | 204 |
 | Total Classes | 11 |

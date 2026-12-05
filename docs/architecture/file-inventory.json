@@ -789,7 +789,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 19
+      "loc": 12
     },
     {
       "file": "src/sysml/backend-svg.ts",
@@ -845,7 +845,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 19
+      "loc": 12
     },
     {
       "file": "src/tex/backend-svg.ts",
@@ -2623,7 +2623,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 159
+      "loc": 163
     },
     {
       "file": "test/unit/sysml-backends.test.ts",
