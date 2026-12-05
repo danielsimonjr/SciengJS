@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 475
+  totalFiles: 477
   totalModules: 3
-  totalExports: 1087
+  totalExports: 1096
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -24,6 +24,24 @@ modules:
         - parseOptions
         - runSoak
         - makeBrowserMeasure
+        - main
+    scripts/build-changelog.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - KINDS
+        - NO_ENTRY
+        - FragmentError
+        - parseFragment
+        - readFragments
+        - mergeUnreleased
+        - isExemptAuthor
+        - checkChange
         - main
     scripts/check-audit.mjs:
       externalDependencies: []
@@ -5471,6 +5489,30 @@ modules:
             - usesOf
           typeOnly: false
       exports: []
+    test/scripts/build-changelog.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: scripts/build-changelog.mjs
+          imports:
+            - KINDS
+            - checkChange
+            - main
+            - mergeUnreleased
+            - parseFragment
+            - readFragments
+          typeOnly: false
+        - file: test/support/workflow-policy.mjs
+          imports:
+            - stepsOf
+            - usesOf
+          typeOnly: false
+      exports: []
     test/scripts/ci-coverage.test.mjs:
       externalDependencies:
         - bun:test
@@ -10363,11 +10405,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 475
-  totalSourceFiles: 475
+  totalTypeScriptFiles: 477
+  totalSourceFiles: 477
   totalModules: 3
-  totalLinesOfCode: 61365
-  totalExports: 1087
+  totalLinesOfCode: 62008
+  totalExports: 1096
   entryRoots: 134
   reachableFiles: 135
   dormantFiles: 7
@@ -10383,12 +10425,12 @@ statistics:
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
-  totalClasses: 12
+  totalClasses: 13
   totalInterfaces: 196
-  totalFunctions: 490
-  totalTypeGuards: 9
+  totalFunctions: 496
+  totalTypeGuards: 10
   totalEnums: 0
-  totalConstants: 135
+  totalConstants: 137
   totalReExports: 204
 reachability:
   roots:

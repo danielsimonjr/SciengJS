@@ -27,7 +27,7 @@ The page checker tests need a Chrome or Chromium executable. Set `SCIENG_BROWSER
 
 1. Write the failing test first. See it fail. Then write the code.
 2. Keep one change in one commit.
-3. Add an entry under `## [Unreleased]` in `CHANGELOG.md`, in the same commit.
+3. Add a fragment in `changes/`, in the same commit. Do not edit `CHANGELOG.md`: the release builds it from the fragments. See `changes/README.md`.
 4. Write each document in ASD-STE100 Simplified Technical English. Run `repo-tools ste` on each changed document.
 5. Run the gates of the build plan (section "Gates common to every increment") before you open a pull request.
 6. Add no runtime dependency without approval in the issue or the pull request.
