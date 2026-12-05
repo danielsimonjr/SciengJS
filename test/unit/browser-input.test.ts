@@ -115,3 +115,10 @@ test("the png options reject a scale that gives a png of no pixel, before the br
   expect(parsePngOptions({ width: 1, height: 1, scale: 0.5 })).toEqual({ width: 1, height: 1, scale: 0.5 });
   expect(parsePngOptions({ width: 800, height: 600, scale: 0.002 })).toEqual({ width: 800, height: 600, scale: 0.002 });
 });
+
+test("the blocked warnings count the requests of a capped record from its total", () => {
+  const urls = Array.from({ length: MAX_BLOCKED_WARNINGS }, (_, i) => `http://a.invalid/${i}`);
+  const out = blockedWarnings(urls, 5000);
+  expect(out.length).toBe(MAX_BLOCKED_WARNINGS + 1);
+  expect(out[MAX_BLOCKED_WARNINGS]).toBe(`the browser stage refused ${5000 - MAX_BLOCKED_WARNINGS} more requests`);
+});
