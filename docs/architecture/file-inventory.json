@@ -1,11 +1,11 @@
 {
-  "totalFiles": 426,
+  "totalFiles": 431,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 131,
+    "build-entry": 133,
     "test-only": 0,
     "orphan": 7,
-    "test": 245,
+    "test": 248,
     "tool": 43,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 43,
-    "src": 138,
-    "tests": 245
+    "src": 140,
+    "tests": 248
   },
   "byPackage": {
-    "(root)": 295,
-    "@danielsimonjr/sciengjs": 131
+    "(root)": 298,
+    "@danielsimonjr/sciengjs": 133
   },
   "files": [
     {
@@ -110,7 +110,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 125
+      "loc": 127
+    },
+    {
+      "file": "src/browser/launcher.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 149
     },
     {
       "file": "src/browser/page.ts",
@@ -131,14 +138,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 239
+      "loc": 250
     },
     {
       "file": "src/browser/profile.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 119
+      "loc": 131
     },
     {
       "file": "src/browser/proxy.ts",
@@ -148,11 +155,18 @@
       "loc": 77
     },
     {
+      "file": "src/browser/reap.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 102
+    },
+    {
       "file": "src/browser/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 783
+      "loc": 830
     },
     {
       "file": "src/config.ts",
@@ -593,7 +607,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 203
+      "loc": 224
     },
     {
       "file": "src/mesh/viewer-script.ts",
@@ -607,7 +621,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 52
+      "loc": 60
     },
     {
       "file": "src/mesh/wall-clearance.ts",
@@ -943,7 +957,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 42
+      "loc": 45
     },
     {
       "file": "src/worker/protocol.ts",
@@ -957,7 +971,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 314
+      "loc": 262
     },
     {
       "file": "src/worker/thrown.ts",
@@ -1013,7 +1027,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 123
+      "loc": 165
     },
     {
       "file": "test/integration/browser-element.test.ts",
@@ -1041,7 +1055,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 175
+      "loc": 187
     },
     {
       "file": "test/integration/browser-svg-page-policy.test.ts",
@@ -1153,7 +1167,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 141
+      "loc": 196
     },
     {
       "file": "test/mutation/run-mutants.mjs",
@@ -1168,6 +1182,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 309
+    },
+    {
+      "file": "test/node/backends/browser-hang.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 20
     },
     {
       "file": "test/node/backends/browser-oom.mjs",
@@ -1230,7 +1251,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 155
+      "loc": 277
     },
     {
       "file": "test/node/browser-lifetime.node.mjs",
@@ -1737,6 +1758,13 @@
       "loc": 144
     },
     {
+      "file": "test/unit/browser-env.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 8
+    },
+    {
       "file": "test/unit/browser-flags.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1748,7 +1776,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 124
     },
     {
       "file": "test/unit/browser-kill-tree.test.ts",
@@ -1756,6 +1784,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 28
+    },
+    {
+      "file": "test/unit/browser-launcher.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
     },
     {
       "file": "test/unit/browser-page.test.ts",
@@ -2140,7 +2175,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 144
+      "loc": 200
     },
     {
       "file": "test/unit/mesh-dfm-orientation.test.ts",
@@ -2245,7 +2280,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 131
+      "loc": 149
     },
     {
       "file": "test/unit/nesting-scan.test.ts",
@@ -2378,7 +2413,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 56
+      "loc": 59
     },
     {
       "file": "test/unit/process-list.test.ts",
@@ -2420,7 +2455,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 240
+      "loc": 272
     },
     {
       "file": "test/unit/render-bom.test.ts",
@@ -2434,7 +2469,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 80
+      "loc": 119
     },
     {
       "file": "test/unit/render-page-config.test.ts",
@@ -2910,7 +2945,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 130
+      "loc": 143
     },
     {
       "file": "trials/t1-graph/compare-layout.mjs",

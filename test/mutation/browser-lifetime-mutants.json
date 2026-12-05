@@ -1,0 +1,132 @@
+{
+ "mutants": [
+  {
+   "id": "life-1",
+   "file": "src/browser/processes.ts",
+   "test": "test/unit/process-guard.test.ts",
+   "original": "  return holdsFolder(text, folder);",
+   "replacement": "  return true;",
+   "equivalent": null
+  },
+  {
+   "id": "life-2",
+   "file": "src/browser/processes.ts",
+   "test": "test/unit/process-guard.test.ts",
+   "original": "  if (text === \"\") return result.status === (IS_WINDOWS ? 0 : 1) ? false : undefined;",
+   "replacement": "  if (text === \"\") return undefined;",
+   "equivalent": null
+  },
+  {
+   "id": "life-3",
+   "file": "src/browser/processes.ts",
+   "test": "test/unit/process-guard.test.ts",
+   "original": "  if (result.error !== undefined) return undefined;\n  const text",
+   "replacement": "  if (result.error !== undefined) return false;\n  const text",
+   "equivalent": null
+  },
+  {
+   "id": "life-4",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "    const ids = checks.filter((check) => check.owned === true).map((check) => check.pid);",
+   "replacement": "    const ids = checks.filter((check) => check.owned !== false).map((check) => check.pid);",
+   "equivalent": null
+  },
+  {
+   "id": "life-5",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "    if (checks.some((check) => check.owned === undefined)) {",
+   "replacement": "    if (false) {",
+   "equivalent": null
+  },
+  {
+   "id": "life-6",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "        problems.push(`cannot find the processes that hold the job folder ${jobDir}: ${messageOf(listErr)}`);\n      }\n    }\n    if (ids.length > 0) {",
+   "replacement": "      }\n    }\n    if (ids.length > 0) {",
+   "equivalent": null
+  },
+  {
+   "id": "life-7",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/render-cleanup.test.ts",
+   "original": "    if (!hasProfileRoot()) ownJob = makeOwnJobFolder();",
+   "replacement": "    ownJob = undefined;",
+   "equivalent": null
+  },
+  {
+   "id": "life-8",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/render-cleanup.test.ts",
+   "original": "      if (problems.length > 0) throw new RenderError(",
+   "replacement": "      if (false) throw new RenderError(",
+   "equivalent": null
+  },
+  {
+   "id": "life-9",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/render-cleanup.test.ts",
+   "original": "    if (!hasProfileRoot()) ownJob = makeOwnJobFolder();",
+   "replacement": "    ownJob = makeOwnJobFolder();",
+   "equivalent": null
+  },
+  {
+   "id": "life-10",
+   "file": "src/browser/input.ts",
+   "test": "test/unit/browser-input.test.ts",
+   "original": "  if (total > shown) {",
+   "replacement": "  if (blocked.length > shown) {",
+   "equivalent": null
+  },
+  {
+   "id": "life-11",
+   "file": "src/browser/input.ts",
+   "test": "test/unit/browser-input.test.ts",
+   "original": "    warnings.push(`the browser stage refused ${total - shown} more requests`);",
+   "replacement": "    warnings.push(`the browser stage refused ${blocked.length - shown} more requests`);",
+   "equivalent": null
+  },
+  {
+   "id": "life-12",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/browser-env.test.ts",
+   "original": "  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
+   "replacement": "  return { ...base };",
+   "equivalent": null
+  },
+  {
+   "id": "life-13",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/browser-env.test.ts",
+   "original": "  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
+   "replacement": "  return { BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
+   "equivalent": null
+  },
+  {
+   "id": "life-14",
+   "file": "src/browser/launcher.ts",
+   "test": "test/unit/browser-launcher.test.ts",
+   "original": "  return open.filter((child) => child.exitCode === null && child.signalCode === null).map((child) => child.pid as number);",
+   "replacement": "  return [];",
+   "equivalent": null
+  },
+  {
+   "id": "life-15",
+   "file": "src/browser/launcher.ts",
+   "test": "test/unit/browser-launcher.test.ts",
+   "original": "      child.exitCode = event.code;",
+   "replacement": "      child.exitCode = null;",
+   "equivalent": null
+  },
+  {
+   "id": "life-17",
+   "file": "src/browser/launcher.ts",
+   "test": "test/unit/browser-launcher.test.ts",
+   "original": "      child.emit(\"exit\", event.code, event.signal);",
+   "replacement": "",
+   "equivalent": null
+  }
+ ]
+}
