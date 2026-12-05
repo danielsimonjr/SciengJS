@@ -1573,7 +1573,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 27
+      "loc": 31
     },
     {
       "file": "test/support/mermaid-page-probe.ts",
@@ -1951,7 +1951,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 179
+      "loc": 182
     },
     {
       "file": "test/unit/cad-document.test.ts",

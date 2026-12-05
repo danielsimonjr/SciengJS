@@ -24,4 +24,8 @@ export const LIMITS = {
   /** The wait for the helper processes of a stopped browser to exit, and its poll step. Not measured under load; the test fails loudly when a helper outlives it. */
   helperExitWaitMs: 5000,
   helperExitPollMs: 250,
+  /** One `node` child of the small stack tests (cad-deep-nesting): the start, the import of the TypeScript source and one document. Idle 0.26 to 0.40 s. Worst 10.4 s at 48 busy (48 spinning threads in the spawning process, 12 cores). A Windows CI runner held one child for 5 s or more in one run (the next child 4.3 s, a command line test 6.4 times slower in the same minute). */
+  smallStackChildMs: 30000,
+  /** One test of the small stack tests. The control test starts two children, so the limit is two child limits plus 10 s for the setup. */
+  smallStackTestMs: 70000,
 } as const;

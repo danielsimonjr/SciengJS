@@ -6612,6 +6612,10 @@ modules:
           imports:
             - checkCadDocument
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
         - file: test/support/cad-deep.ts
           imports:
             - CUBE
@@ -9997,7 +10001,7 @@ statistics:
   totalTypeScriptFiles: 457
   totalSourceFiles: 457
   totalModules: 3
-  totalLinesOfCode: 58789
+  totalLinesOfCode: 58796
   totalExports: 1051
   entryRoots: 134
   reachableFiles: 135
