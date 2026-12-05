@@ -1,23 +1,23 @@
 {
-  "totalFiles": 479,
+  "totalFiles": 482,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 290,
-    "tool": 47,
+    "test": 292,
+    "tool": 48,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 47,
+    "tools": 48,
     "src": 142,
-    "tests": 290
+    "tests": 292
   },
   "byPackage": {
-    "(root)": 344,
+    "(root)": 347,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -50,11 +50,18 @@
       "loc": 117
     },
     {
+      "file": "scripts/embedded-versions.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 24
+    },
+    {
       "file": "scripts/mermaid-licenses.mjs",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 41
+      "loc": 73
     },
     {
       "file": "scripts/mutation-plan.mjs",
@@ -1464,11 +1471,25 @@
       "loc": 158
     },
     {
+      "file": "test/scripts/embedded-version-lib.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 41
+    },
+    {
       "file": "test/scripts/embedded-versions.test.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 63
+      "loc": 69
+    },
+    {
+      "file": "test/scripts/mermaid-licenses.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 79
     },
     {
       "file": "test/scripts/mutation-ci.test.mjs",

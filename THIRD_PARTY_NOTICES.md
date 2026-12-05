@@ -66,7 +66,7 @@ The MIT licence applies to `plotly.js-dist-min` 4.3.1. The package is a devDepen
 
 The MIT licence applies to `mermaid` 11.17.2. The build writes the file mermaid.min.js into the assets folder. That file is generated at build time and is not committed. The licence text is in `assets/licenses/MIT-mermaid.txt`.
 
-The build mermaid.min.js embeds `dompurify` 3.4.12 and `katex` 0.16.47. The build holds the two version strings. The installed packages of the same names can have other versions. The file `test/support/embedded-floors.json` holds the lowest accepted version of each embedded component. It also holds the advisories that the embedded version does not pass: GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j for DOMPurify, and GHSA-238p-pmpm-9mq7 for KaTeX. The file gives the verdict and the reachability of each advisory. The test `test/integration/mermaid-embedded-reach.test.ts` pins each verdict in a real page.
+The build mermaid.min.js embeds `dompurify` 3.4.12 and `katex` 0.16.47. The build holds the two version strings. The installed packages of the same names can have other versions. The licence file names the two versions of the build, and not the versions of the installed packages. The file `test/support/embedded-floors.json` holds the lowest accepted version of each embedded component. It also holds the advisories that the embedded version does not pass: GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j for DOMPurify, and GHSA-238p-pmpm-9mq7 for KaTeX. The file gives the verdict and the reachability of each advisory. The test `test/integration/mermaid-embedded-reach.test.ts` pins each verdict in a real page.
 
 The file mermaid.min.js also holds the code of the runtime dependencies of `mermaid`. Each of these packages keeps its own licence:
 

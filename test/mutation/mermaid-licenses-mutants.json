@@ -1,0 +1,68 @@
+{
+  "mutants": [
+    {
+      "id": "licences-1",
+      "file": "scripts/embedded-versions.mjs",
+      "test": "test/scripts/embedded-version-lib.test.mjs",
+      "original": "if (found.length !== 1) {",
+      "replacement": "if (found.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "licences-2",
+      "file": "scripts/embedded-versions.mjs",
+      "test": "test/scripts/embedded-version-lib.test.mjs",
+      "original": "if (found.length !== 1) {",
+      "replacement": "if (found.length < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "licences-3",
+      "file": "scripts/embedded-versions.mjs",
+      "test": "test/scripts/embedded-version-lib.test.mjs",
+      "original": "return [...new Set([...text.matchAll(",
+      "replacement": "return [...([...text.matchAll(",
+      "equivalent": null
+    },
+    {
+      "id": "licences-4",
+      "file": "scripts/embedded-versions.mjs",
+      "test": "test/scripts/embedded-version-lib.test.mjs",
+      "original": ".map((m) => m[1]))];",
+      "replacement": ".map((m) => m[0]))];",
+      "equivalent": null
+    },
+    {
+      "id": "licences-5",
+      "file": "scripts/mermaid-licenses.mjs",
+      "test": "test/scripts/mermaid-licenses.test.mjs",
+      "original": "${embedded.get(pkg.name) ?? pkg.version}",
+      "replacement": "${pkg.version}",
+      "equivalent": null
+    },
+    {
+      "id": "licences-6",
+      "file": "scripts/mermaid-licenses.mjs",
+      "test": "test/scripts/mermaid-licenses.test.mjs",
+      "original": "if (!seen.has(`${name}@${version}`)) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "licences-7",
+      "file": "scripts/mermaid-licenses.mjs",
+      "test": "test/scripts/mermaid-licenses.test.mjs",
+      "original": "process.exitCode = 1;",
+      "replacement": "process.exitCode = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "licences-8",
+      "file": "scripts/mermaid-licenses.mjs",
+      "test": "test/scripts/mermaid-licenses.test.mjs",
+      "original": "if (!dep.startsWith(\"@types/\")) walk(dep, dir);",
+      "replacement": "if (true) walk(dep, dir);",
+      "equivalent": null
+    }
+  ]
+}
