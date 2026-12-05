@@ -101,11 +101,15 @@ describe("a value that the option does not allow", () => {
 });
 
 describe("a value that the option allows", () => {
-  test("a native Mermaid class diagram renders with lenient true and with lenient undefined", async () => {
-    const source = "classDiagram\n  class A";
-    const on = await renderIsolated({ type: "mermaid", format: "svg", source, options: { lenient: true } }, CONFIG);
+  const CLASS_DIAGRAM = "classDiagram\n  class A";
+
+  test("a native Mermaid class diagram renders with lenient true", async () => {
+    const on = await renderIsolated({ type: "mermaid", format: "svg", source: CLASS_DIAGRAM, options: { lenient: true } }, CONFIG);
     expect(new TextDecoder().decode(on.bytes)).toContain("<svg");
-    const absent = await renderIsolated({ type: "mermaid", format: "svg", source, options: { lenient: undefined } }, CONFIG);
+  });
+
+  test("a native Mermaid class diagram renders with lenient undefined", async () => {
+    const absent = await renderIsolated({ type: "mermaid", format: "svg", source: CLASS_DIAGRAM, options: { lenient: undefined } }, CONFIG);
     expect(new TextDecoder().decode(absent.bytes)).toContain("<svg");
   });
 
