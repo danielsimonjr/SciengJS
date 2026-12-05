@@ -61,7 +61,7 @@ describe("scripts/mermaid-licenses.mjs", () => {
     const out = join(folder, "never-written.txt");
     const run = runScript([`--floors=${floors}`, `--out=${out}`]);
     expect(run.status).toBe(1);
-    expect(run.stderr).toMatch(/dompurify.*0 version strings/);
+    expect(run.stderr).toMatch(/0 version strings for dompurify/);
     expect(existsSync(out)).toBe(false);
   });
 

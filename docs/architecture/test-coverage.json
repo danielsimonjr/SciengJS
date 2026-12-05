@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 189,
+    "totalTestFiles": 191,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -1110,7 +1110,9 @@
       "src/types.ts",
       "src/pairs.ts"
     ],
+    "test/scripts/embedded-version-lib.test.mjs": [],
     "test/scripts/embedded-versions.test.mjs": [],
+    "test/scripts/mermaid-licenses.test.mjs": [],
     "test/scripts/mutation-ci.test.mjs": [],
     "test/scripts/mutation-plan.test.mjs": [],
     "test/scripts/package-scripts.test.mjs": [],

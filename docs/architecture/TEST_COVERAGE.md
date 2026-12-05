@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 141 |
-| Total Test Files | 189 |
+| Total Test Files | 191 |
 | Source Files with Tests | 105 |
 | Source Files without Tests | 36 |
 | Coverage (raw, direct-import) | **74.5%** |
@@ -241,7 +241,9 @@ The following 36 source files are not directly imported by any test file:
 | `scripts/audit-gate.test.mjs` | 0 files |
 | `scripts/ci-coverage.test.mjs` | 0 files |
 | `scripts/docs-truth.test.mjs` | 2 files |
+| `scripts/embedded-version-lib.test.mjs` | 0 files |
 | `scripts/embedded-versions.test.mjs` | 0 files |
+| `scripts/mermaid-licenses.test.mjs` | 0 files |
 | `scripts/mutation-ci.test.mjs` | 0 files |
 | `scripts/mutation-plan.test.mjs` | 0 files |
 | `scripts/package-scripts.test.mjs` | 0 files |

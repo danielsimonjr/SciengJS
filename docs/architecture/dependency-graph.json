@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 442,
+    "totalFiles": 445,
     "totalModules": 3,
-    "totalExports": 1038
+    "totalExports": 1040
   },
   "modules": {
     "tools": {
@@ -41,6 +41,15 @@
           "newEntries"
         ]
       },
+      "scripts/embedded-versions.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "versionStrings",
+          "embeddedVersions"
+        ]
+      },
       "scripts/mermaid-licenses.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -48,7 +57,15 @@
           "node:path",
           "node:url"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "scripts/embedded-versions.mjs",
+            "imports": [
+              "embeddedVersions"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "scripts/mutation-plan.mjs": {
@@ -7723,6 +7740,23 @@
         ],
         "exports": []
       },
+      "test/scripts/embedded-version-lib.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "scripts/embedded-versions.mjs",
+            "imports": [
+              "embeddedVersions",
+              "versionStrings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/scripts/embedded-versions.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -7731,7 +7765,36 @@
           "node:fs",
           "node:path"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "scripts/embedded-versions.mjs",
+            "imports": [
+              "versionStrings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/mermaid-licenses.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/embedded-versions.mjs",
+            "imports": [
+              "embeddedVersions"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/scripts/mutation-ci.test.mjs": {
@@ -14579,11 +14642,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 442,
-    "totalSourceFiles": 442,
+    "totalTypeScriptFiles": 445,
+    "totalSourceFiles": 445,
     "totalModules": 3,
-    "totalLinesOfCode": 57593,
-    "totalExports": 1038,
+    "totalLinesOfCode": 57775,
+    "totalExports": 1040,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -14601,7 +14664,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 11,
     "totalInterfaces": 192,
-    "totalFunctions": 456,
+    "totalFunctions": 458,
     "totalTypeGuards": 9,
     "totalEnums": 0,
     "totalConstants": 128,

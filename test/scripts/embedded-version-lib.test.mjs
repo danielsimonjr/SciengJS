@@ -32,10 +32,10 @@ describe("embeddedVersions", () => {
   });
 
   test("throws, with the name of the component, when the text holds no version string", () => {
-    expect(() => embeddedVersions([DOMPURIFY, KATEX], "DOMPurify 3.4.12")).toThrow(/katex.*0 version strings/);
+    expect(() => embeddedVersions([DOMPURIFY, KATEX], "DOMPurify 3.4.12")).toThrow(/0 version strings for katex/);
   });
 
   test("throws, with the name of the component, when the text holds two different version strings", () => {
-    expect(() => embeddedVersions([DOMPURIFY], "DOMPurify 3.4.12 DOMPurify 3.4.17")).toThrow(/dompurify.*2 version strings/);
+    expect(() => embeddedVersions([DOMPURIFY], "DOMPurify 3.4.12 DOMPurify 3.4.17")).toThrow(/2 version strings for dompurify/);
   });
 });
