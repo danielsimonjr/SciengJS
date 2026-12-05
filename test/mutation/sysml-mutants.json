@@ -228,7 +228,7 @@
    "id": "sys-29",
    "file": "src/sysml/parse.ts",
    "test": "test/unit/sysml-parse.test.ts",
-   "original": "value = literal.kind === \"string\" ? JSON.stringify(literal.value) : literal.value;",
+   "original": "value = literal.kind === \"string\" ? JSON.stringify(xmlSafe(literal.value)) : literal.value;",
    "replacement": "value = literal.value;",
    "equivalent": null
   },

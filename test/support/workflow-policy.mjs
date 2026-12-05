@@ -123,18 +123,48 @@ export function installsOutsideLockfile(workflows) {
 }
 
 /**
- * The update blocks of a Dependabot file: the ecosystem, the directory and the interval of each.
+ * The update blocks of a Dependabot file: the ecosystem, the directory, the interval, the limit of open pull requests,
+ * the groups (name, patterns and update types) and the ignore rules (dependency name and update types) of each.
+ * The reader takes lists in the inline form `[a, b]`.
  * @param {string} text
- * @returns {{ ecosystem: string, directory: string | null, interval: string | null }[]}
+ * @returns {{ ecosystem: string, directory: string | null, interval: string | null, limit: number | null,
+ *   groups: Record<string, { patterns: string[], updateTypes: string[] }>, ignore: { name: string, updateTypes: string[] }[] }[]}
  */
 export function dependabotUpdates(text) {
   const updates = [];
   const value = (raw) => raw.replace(/\s+#.*$/, "").trim().replace(/^["']|["']$/g, "");
+  const list = (raw) => (/^\[(.*)\]$/.exec(raw.replace(/\s+#.*$/, "").trim())?.[1] ?? "").split(",").map(value).filter((word) => word !== "");
+  let group = null;
+  let inGroups = false;
+  let inIgnore = false;
   for (const { line } of codeLines(text)) {
     let m;
-    if ((m = /^\s*- package-ecosystem:\s*(.+)$/.exec(line)) !== null) updates.push({ ecosystem: value(m[1]), directory: null, interval: null });
-    else if (updates.length > 0 && (m = /^\s*directory:\s*(.+)$/.exec(line)) !== null) updates.at(-1).directory = value(m[1]);
-    else if (updates.length > 0 && (m = /^\s*interval:\s*(.+)$/.exec(line)) !== null) updates.at(-1).interval = value(m[1]);
+    if ((m = /^\s*- package-ecosystem:\s*(.+)$/.exec(line)) !== null) {
+      updates.push({ ecosystem: value(m[1]), directory: null, interval: null, limit: null, groups: {}, ignore: [] });
+      group = null;
+      inGroups = false;
+      inIgnore = false;
+    } else if (updates.length === 0) {
+      continue;
+    } else if ((m = /^\s*directory:\s*(.+)$/.exec(line)) !== null) updates.at(-1).directory = value(m[1]);
+    else if ((m = /^\s*interval:\s*(.+)$/.exec(line)) !== null) updates.at(-1).interval = value(m[1]);
+    else if ((m = /^\s*open-pull-requests-limit:\s*(.+)$/.exec(line)) !== null) updates.at(-1).limit = Number(value(m[1]));
+    else if (/^\s{4}groups:\s*$/.test(line)) {
+      inGroups = true;
+      inIgnore = false;
+    } else if (/^\s{4}ignore:\s*$/.test(line)) {
+      inIgnore = true;
+      inGroups = false;
+    } else if (/^\s{4}\S/.test(line)) {
+      inGroups = false;
+      inIgnore = false;
+    } else if (inGroups && (m = /^\s{6}([A-Za-z0-9_-]+):\s*$/.exec(line)) !== null) {
+      group = { patterns: [], updateTypes: [] };
+      updates.at(-1).groups[m[1]] = group;
+    } else if (inGroups && group !== null && (m = /^\s*patterns:\s*(.+)$/.exec(line)) !== null) group.patterns = list(m[1]);
+    else if (inGroups && group !== null && (m = /^\s*update-types:\s*(.+)$/.exec(line)) !== null) group.updateTypes = list(m[1]);
+    else if (inIgnore && (m = /^\s*- dependency-name:\s*(.+)$/.exec(line)) !== null) updates.at(-1).ignore.push({ name: value(m[1]), updateTypes: [] });
+    else if (inIgnore && updates.at(-1).ignore.length > 0 && (m = /^\s*update-types:\s*(.+)$/.exec(line)) !== null) updates.at(-1).ignore.at(-1).updateTypes = list(m[1]);
   }
   return updates;
 }

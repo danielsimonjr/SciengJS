@@ -106,6 +106,38 @@ for (const pair of await capabilities()) {
 
 `capabilities` reports each input and output pair of the design, the stage that the pair needs, and whether the stage is ready here. Ready pairs include `dot -> svg`, `dot -> png`, `math -> svg` and `math -> png`. A pair that needs the browser stage is ready only when a browser is configured. A pair whose inputs need different stages lists one route for each stage, with the readiness of the route. The pairs `mermaid -> svg` and `mermaid -> png` list the diagram types of each route, and `html -> md` lists the route that the option `browser` starts.
 
+## Options
+
+Each pair takes its own options. The type of `options` follows the pair, so an unknown name is a compile error. The engine also checks the options at run time.
+
+<!-- options:start -->
+The table below comes from the options table of the engine (`src/options.ts`). A test compares it with the README. Run `node tools/options-readme.ts --write` to update it.
+
+A pair is written as the input type, a colon and the output format. A name that a pair does not list rejects with `E_INPUT`. A value that the option does not allow rejects with `E_INPUT`. A value of `undefined` counts as absent.
+
+| Pairs | Option | Allowed values | Meaning |
+|---|---|---|---|
+| `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
+| `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
+| `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
+| `mermaid:svg`, `mermaid:png`, `mermaid:pdf`, `plot:svg`, `plot:png`, `plot:pdf`, `plot:html`, `sysml:svg`, `sysml:png`, `sysml:pdf` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
+| `step:html`, `step:png`, `step:glb`, `iges:html`, `iges:png`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
+| `tikz:svg`, `tikz:png`, `tikz:pdf` | `margin` | a finite number of at least 0 | The margin around the picture, in points. |
+| `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
+| `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
+| `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
+| `sysml:svg`, `sysml:png`, `sysml:pdf` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
+| `dot:png`, `math:png`, `plot:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
+| `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
+| `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
+| `sysml:svg`, `sysml:png`, `sysml:pdf` | `view` | bdd, ibd or requirements | The view to draw. |
+| `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
+| `step:dxf`, `iges:dxf`, `brep:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
+
+These pairs take no option: `dot:svg`, `dot:pdf`, `math:svg`, `math:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `html:pdf`.
+<!-- options:end -->
+
 ## Errors
 
 ```js

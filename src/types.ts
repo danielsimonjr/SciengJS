@@ -1,3 +1,5 @@
+import type { OptionsFor } from "./options.ts";
+
 /** The input types of the design. */
 export const INPUT_TYPES = [
   "dot",
@@ -25,7 +27,7 @@ export type OutputFormat = (typeof OUTPUT_FORMATS)[number];
 /** Input types whose source is bytes, not text. */
 export const BINARY_INPUT_TYPES: readonly InputType[] = ["step", "iges", "brep"];
 
-/** Per-type options. Each increment types its own keys. I0 keeps the bag open. */
+/** The open option bag of the internal request. The call `render` types the options of each pair, see `TypedRenderRequest`. */
 export type RenderOptions = Record<string, unknown>;
 
 /** One render request. The source is text, or bytes for the binary input types. */
@@ -35,6 +37,18 @@ export interface RenderRequest {
   source: string | Uint8Array;
   format: OutputFormat;
   options?: RenderOptions;
+}
+
+/**
+ * One render request with the options typed for its pair. An option name that the pair does not take is a compile
+ * error. A pair that this release does not support, and a request with a wide type, keep the open option type.
+ */
+export interface TypedRenderRequest<T extends InputType = InputType, F extends OutputFormat = OutputFormat> {
+  type: T;
+  /** Text for text formats, bytes for step, iges and brep. */
+  source: string | Uint8Array;
+  format: F;
+  options?: OptionsFor<T, F>;
 }
 
 /** One extracted asset, for example an image. */

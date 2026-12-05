@@ -1,0 +1,214 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, test } from "bun:test";
+import { checkOptions, OPTION_TABLE, type OptionSpec } from "../../src/options.ts";
+import { PAIRS } from "../../src/pairs.ts";
+import { describeNumber, inRange } from "../../src/range.ts";
+import { OPTION_BLOCK_END, OPTION_BLOCK_START, optionMarkdown } from "../../tools/options-readme.ts";
+import { rejection } from "../support/rejections.ts";
+
+const SIZE = ["height", "scale", "width"];
+const MESH = ["linearUnit"];
+const SYSML = ["lenient", "root", "view"];
+
+/**
+ * Every option that a reader in src/ takes, for each pair. The list is written by hand from the readers of the stages
+ * (graph, math, mermaid, plot, sysml, tex, mesh, browser and html), so a change of the table that drops a working
+ * option, or adds one that no reader takes, fails here.
+ */
+const READ_IN_SRC: Record<string, readonly string[]> = {
+  "dot:svg": [],
+  "dot:png": ["scale"],
+  "dot:pdf": [],
+  "mermaid:svg": ["lenient"],
+  "mermaid:png": ["lenient", "scale"],
+  "mermaid:pdf": ["lenient"],
+  "math:svg": [],
+  "math:png": ["scale"],
+  "math:pdf": [],
+  "tikz:svg": ["margin"],
+  "tikz:png": ["margin", "scale"],
+  "tikz:pdf": ["margin"],
+  "plot:svg": ["lenient"],
+  "plot:png": ["lenient", "scale"],
+  "plot:pdf": ["lenient"],
+  "plot:html": ["lenient"],
+  "sysml:svg": SYSML,
+  "sysml:png": [...SYSML, "scale"],
+  "sysml:pdf": SYSML,
+  "step:html": MESH,
+  "step:png": [...SIZE, ...MESH],
+  "step:glb": MESH,
+  "step:dxf": ["z"],
+  "iges:html": MESH,
+  "iges:png": [...SIZE, ...MESH],
+  "iges:glb": MESH,
+  "iges:dxf": ["z"],
+  "brep:html": [],
+  "brep:png": SIZE,
+  "brep:glb": [],
+  "brep:dxf": ["z"],
+  "cad:html": [],
+  "cad:png": SIZE,
+  "cad:glb": [],
+  "cad:stl": [],
+  "cad:3mf": [],
+  "cad:dxf": ["z"],
+  "cad:md": ["minGap", "minWall", "overhang"],
+  "cad:pdf": ["title"],
+  "html:png": [...SIZE, "selector"],
+  "html:pdf": [],
+  "html:md": ["browser", "downloadImages"],
+};
+
+const tableOf = (key: string): Record<string, OptionSpec> => (OPTION_TABLE as Record<string, Record<string, OptionSpec>>)[key]!;
+
+describe("the options table", () => {
+  test("it has one row for each supported pair and no other row", () => {
+    expect(Object.keys(OPTION_TABLE).sort()).toEqual(PAIRS.map((p) => `${p.type}:${p.format}`).sort());
+    expect(Object.keys(READ_IN_SRC).sort()).toEqual(Object.keys(OPTION_TABLE).sort());
+  });
+
+  test("each pair lists the options that its readers take, no more and no fewer", () => {
+    for (const [key, names] of Object.entries(READ_IN_SRC)) {
+      expect(Object.keys(tableOf(key)).sort(), key).toEqual([...names].sort());
+    }
+  });
+
+  test("the ranges of the options are the ranges of the readers", () => {
+    expect(tableOf("html:png").width).toMatchObject({ kind: "number", integer: true, min: 1, max: 16384 });
+    expect(tableOf("html:png").height).toMatchObject({ kind: "number", integer: true, min: 1, max: 16384 });
+    expect(tableOf("html:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
+    expect(tableOf("html:png").selector).toMatchObject({ kind: "string", minLength: 1, maxLength: 512 });
+    expect(tableOf("mermaid:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
+    expect(tableOf("sysml:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
+    expect(tableOf("tikz:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
+    expect(tableOf("cad:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
+    expect(tableOf("dot:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true });
+    expect(tableOf("math:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true });
+    expect(tableOf("plot:png").scale).toMatchObject({ kind: "number", min: 0, minExclusive: true });
+    expect((tableOf("dot:png").scale as { max?: number }).max).toBeUndefined();
+    expect(tableOf("cad:md").overhang).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 90, maxExclusive: true });
+    expect(tableOf("cad:md").minWall).toMatchObject({ kind: "number", min: 0, minExclusive: true });
+    expect(tableOf("cad:md").minGap).toMatchObject({ kind: "number", min: 0, minExclusive: true });
+    expect(tableOf("cad:pdf").title).toMatchObject({ kind: "string", minLength: 1, maxLength: 80 });
+    expect(tableOf("cad:dxf").z).toMatchObject({ kind: "number" });
+    expect(tableOf("tikz:svg").margin).toMatchObject({ kind: "number", min: 0 });
+    expect(tableOf("step:glb").linearUnit).toMatchObject({ kind: "enum", values: ["millimeter", "centimeter", "meter", "inch", "foot"] });
+    expect(tableOf("sysml:svg").view).toMatchObject({ kind: "enum", values: ["bdd", "ibd", "requirements"] });
+    expect(tableOf("html:md").browser).toMatchObject({ kind: "boolean" });
+  });
+
+  test("each option has a documentation line", () => {
+    for (const [key, options] of Object.entries(OPTION_TABLE as Record<string, Record<string, OptionSpec>>)) {
+      for (const [name, spec] of Object.entries(options)) {
+        expect(spec.doc.length, `${key} ${name}`).toBeGreaterThan(10);
+      }
+    }
+  });
+});
+
+describe("checkOptions", () => {
+  test("it accepts no option, an empty bag and a value at the edge of each range", () => {
+    expect(() => checkOptions("dot", "svg", {})).not.toThrow();
+    expect(() => checkOptions("html", "png", { width: 1, height: 16384, scale: 8, selector: "a" })).not.toThrow();
+    expect(() => checkOptions("html", "png", { width: 16384, scale: 0.001, selector: "a".repeat(512) })).not.toThrow();
+    expect(() => checkOptions("dot", "png", { scale: 1000 })).not.toThrow();
+    expect(() => checkOptions("cad", "md", { overhang: 89.9, minWall: 0.001, minGap: 1e9 })).not.toThrow();
+    expect(() => checkOptions("cad", "pdf", { title: "x".repeat(80) })).not.toThrow();
+    expect(() => checkOptions("tikz", "svg", { margin: 0 })).not.toThrow();
+    expect(() => checkOptions("cad", "dxf", { z: -5.5 })).not.toThrow();
+    expect(() => checkOptions("step", "glb", { linearUnit: "foot" })).not.toThrow();
+    expect(() => checkOptions("sysml", "svg", { view: "ibd", root: "A", lenient: true })).not.toThrow();
+  });
+
+  test("a key with the value undefined counts as absent", () => {
+    expect(() => checkOptions("html", "png", { width: undefined, selector: undefined })).not.toThrow();
+    expect(() => checkOptions("html", "md", { browser: undefined })).not.toThrow();
+  });
+
+  test("it rejects the edge outside each range", () => {
+    for (const [type, format, options] of [
+      ["html", "png", { width: 0 }],
+      ["html", "png", { height: 16385 }],
+      ["html", "png", { scale: 8.0001 }],
+      ["html", "png", { scale: 0 }],
+      ["cad", "md", { overhang: 90 }],
+      ["cad", "md", { overhang: 0 }],
+      ["tikz", "svg", { margin: -0.001 }],
+    ] as const) {
+      expect(rejection(() => checkOptions(type, format, { ...options })).code).toBe("E_INPUT");
+    }
+  });
+
+  test("a wrong value for each kind of each option rejects with E_INPUT and names the option", () => {
+    const wrongKind: Record<OptionSpec["kind"], unknown[]> = {
+      boolean: [1, "true", null, {}],
+      number: ["1", null, Number.NaN, Number.POSITIVE_INFINITY, {}],
+      string: [1, null, true, ["a"]],
+      enum: ["zzNotAllowed", 1, null],
+    };
+    for (const [key, options] of Object.entries(OPTION_TABLE as Record<string, Record<string, OptionSpec>>)) {
+      const [type, format] = key.split(":") as [string, string];
+      for (const [name, spec] of Object.entries(options)) {
+        for (const bad of wrongKind[spec.kind]) {
+          const err = rejection(() => checkOptions(type, format, { [name]: bad }));
+          expect(err.code, `${key} ${name}`).toBe("E_INPUT");
+          expect(err.message, `${key} ${name}`).toContain(`option ${name} must be`);
+        }
+      }
+    }
+  });
+
+  test("a whole number rejects a fraction, and a finite number takes it", () => {
+    expect(rejection(() => checkOptions("html", "png", { width: 1.5 })).message).toBe("option width must be a whole number from 1 to 16384");
+    expect(() => checkOptions("html", "png", { scale: 1.5 })).not.toThrow();
+  });
+
+  test("a pair that is not in the table rejects with E_UNSUPPORTED", () => {
+    expect(rejection(() => checkOptions("dot", "glb", {})).code).toBe("E_UNSUPPORTED");
+  });
+});
+
+describe("the range helper of the configuration", () => {
+  test("inRange reads the edges, the exclusion and the whole number rule", () => {
+    expect(inRange(1, { min: 1, max: 3 })).toBe(true);
+    expect(inRange(3, { min: 1, max: 3 })).toBe(true);
+    expect(inRange(0, { min: 1, max: 3 })).toBe(false);
+    expect(inRange(4, { min: 1, max: 3 })).toBe(false);
+    expect(inRange(1, { min: 1, minExclusive: true })).toBe(false);
+    expect(inRange(3, { max: 3, maxExclusive: true })).toBe(false);
+    expect(inRange(1.5, { integer: true })).toBe(false);
+    expect(inRange(1.5, {})).toBe(true);
+    expect(inRange(Number.POSITIVE_INFINITY, {})).toBe(false);
+    expect(inRange(Number.NaN, {})).toBe(false);
+    expect(inRange("1", {})).toBe(false);
+  });
+
+  test("describeNumber gives the text of the allowed values", () => {
+    expect(describeNumber({ integer: true, min: 1, max: 16384 })).toBe("a whole number from 1 to 16384");
+    expect(describeNumber({ min: 0, minExclusive: true, max: 8 })).toBe("a finite number greater than 0 and not more than 8");
+    expect(describeNumber({ min: 0, minExclusive: true, max: 90, maxExclusive: true })).toBe("a finite number greater than 0 and less than 90");
+    expect(describeNumber({ min: 0 })).toBe("a finite number of at least 0");
+    expect(describeNumber({})).toBe("a finite number");
+    expect(describeNumber({ integer: true, min: 1, max: 9, maxExclusive: true })).toBe("a whole number of at least 1 and less than 9");
+    expect(describeNumber({ integer: true, min: 0, minExclusive: true, max: 9 })).toBe("a whole number greater than 0 and not more than 9");
+  });
+});
+
+describe("the option tables of the README", () => {
+  test("the generated block of the README equals the table", () => {
+    const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8").replaceAll(String.fromCharCode(13, 10), String.fromCharCode(10));
+    const start = readme.indexOf(OPTION_BLOCK_START);
+    const end = readme.indexOf(OPTION_BLOCK_END);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    expect(readme.slice(start, end + OPTION_BLOCK_END.length)).toBe(optionMarkdown());
+  });
+
+  test("the block names every option of the table", () => {
+    const text = optionMarkdown();
+    for (const options of Object.values(OPTION_TABLE as Record<string, Record<string, OptionSpec>>)) {
+      for (const name of Object.keys(options)) expect(text).toContain(`\`${name}\``);
+    }
+  });
+});

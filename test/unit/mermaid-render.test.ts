@@ -56,7 +56,7 @@ describe("mermaid through render: rejections and lenient mode", () => {
       renderIsolated({ type: "mermaid", source: SEQUENCE, format: "svg", options: { scale: 2 } }, NETWORK_NONE),
     );
     expect(err.code).toBe("E_INPUT");
-    expect(err.message).toContain("mermaid takes no option scale");
+    expect(err.message).toBe("mermaid to svg takes no option scale; the options are lenient");
   });
 
   test("lenient must be a boolean", async () => {
