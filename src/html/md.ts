@@ -25,6 +25,28 @@ export interface PageResult {
 }
 
 
+/** The result of one image: the image, or the reason of its failure. */
+interface Outcome {
+  image?: { bytes: Uint8Array; mime: string };
+  failure?: string;
+}
+
+/** The most remote image downloads of one page that run at the same time. */
+export const IMAGE_CONCURRENCY = 4;
+
+/** Runs the task of each item, with at most `limit` tasks at a time. Each task handles its own errors. */
+export async function inPool<T>(items: readonly T[], limit: number, task: (item: T) => Promise<void>): Promise<void> {
+  let next = 0;
+  const runner = async (): Promise<void> => {
+    while (next < items.length) {
+      const item = items[next]!;
+      next += 1;
+      await task(item);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, runner));
+}
+
 /** The img elements that the Markdown emits, in document order. A dropped element and a scieng block are not read. */
 function imagesIn(nodes: readonly Node[], out: Element[]): Element[] {
   for (const node of nodes) {
@@ -52,35 +74,46 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
   const assets: RenderAsset[] = [];
   const warnings: string[] = [];
   const counter: AssetCounter = { count: 0 };
+  // Each image gets one slot, in document order. The remote downloads run at most IMAGE_CONCURRENCY at a time, so a
+  // stalled host costs one image its own time limit, and the asset names keep the document order.
+  const slots: { el: Element; index: number; outcome: Promise<Outcome> }[] = [];
+  const remote: { url: string; fetch: FetchImage; done: (outcome: Outcome) => void }[] = [];
   for (const el of imagesIn(document.childNodes, [])) {
     const src = srcOf(el);
     if (src === undefined) continue;
     const url = src.value;
-    let fetched: { bytes: Uint8Array; mime: string } | undefined;
     if (url.startsWith("data:")) {
       if (!options.downloadImages) continue;
-      fetched = decodeDataUrl(url);
+      slots.push({ el, index: src.index, outcome: Promise.resolve({ image: decodeDataUrl(url) }) });
     } else if (options.downloadImages) {
       if (!/^https?:\/\//i.test(url)) {
         warnings.push(`the image ${url} is not downloaded: only http and https images are fetched`);
         continue;
       }
-      if (options.allowNetwork !== "tex-bundles,images" || options.fetchImage === undefined) {
+      const fetchImage = options.fetchImage;
+      if (options.allowNetwork !== "tex-bundles,images" || fetchImage === undefined) {
         warnings.push(`the image ${url} is not downloaded: the network rule does not allow images`);
         continue;
       }
-      try {
-        fetched = await options.fetchImage(url);
-      } catch (err) {
-        warnings.push(`the image ${url} is not downloaded: ${err instanceof Error ? err.message : String(err)}`);
-        continue;
-      }
+      const outcome = new Promise<Outcome>((done) => remote.push({ url, fetch: fetchImage, done }));
+      slots.push({ el, index: src.index, outcome });
     }
+  }
+  await inPool(remote, IMAGE_CONCURRENCY, async (job) => {
+    try {
+      job.done({ image: await job.fetch(job.url) });
+    } catch (err) {
+      job.done({ failure: err instanceof Error ? err.message : String(err) });
+    }
+  });
+  for (const slot of slots) {
+    const { image: fetched, failure } = await slot.outcome;
+    if (failure !== undefined) warnings.push(`the image ${slot.el.attrs[slot.index]!.value} is not downloaded: ${failure}`);
     if (fetched === undefined) continue;
     counter.count += 1;
     const name = `image-${counter.count}.${extensionForMime(fetched.mime)}`;
     assets.push({ name, bytes: fetched.bytes, mime: fetched.mime });
-    el.attrs[src.index] = { name: "src", value: name };
+    slot.el.attrs[slot.index] = { name: "src", value: name };
   }
   const converted = convertHtml(serialize(document), { counter });
   const svgAssets: RenderAsset[] = converted.assets.map((a) => ({ name: a.name, bytes: a.data, mime: a.mediaType }));

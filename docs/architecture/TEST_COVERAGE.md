@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 129 |
-| Total Test Files | 155 |
-| Source Files with Tests | 96 |
+| Total Source Files | 130 |
+| Total Test Files | 156 |
+| Source Files with Tests | 97 |
 | Source Files without Tests | 33 |
-| Coverage (raw, direct-import) | **74.4%** |
+| Coverage (raw, direct-import) | **74.6%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -121,10 +121,11 @@ The following 33 source files are not directly imported by any test file:
 | `graph/dot.ts` | `graph-corpus.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `raster-warnings.test.ts` |
 | `graph/image.ts` | `graph-image.test.ts` |
 | `graph/text.ts` | `graph-svg-backend.test.ts` |
+| `html/address.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
 | `html/convert.ts` | `html-convert-escape.test.ts`, `html-convert.test.ts` |
-| `html/fetch-image.ts` | `html-fetch-image.test.ts` |
+| `html/fetch-image.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
 | `html/images.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
-| `html/md.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
+| `html/md.ts` | `html-address.test.ts`, `html-convert-escape.test.ts`, `html-md-render.test.ts` |
 | `src/index.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `options-contract.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `math/backend-pdf.ts` | `math-backends.test.ts` |
 | `math/backend-png.ts` | `math-backends.test.ts` |
@@ -271,9 +272,10 @@ The following 33 source files are not directly imported by any test file:
 | `unit/graph-registry.test.ts` | 2 files |
 | `unit/graph-svg-backend.test.ts` | 4 files |
 | `unit/heap-floor-bun.test.ts` | 1 files |
+| `unit/html-address.test.ts` | 3 files |
 | `unit/html-convert-escape.test.ts` | 3 files |
 | `unit/html-convert.test.ts` | 1 files |
-| `unit/html-fetch-image.test.ts` | 1 files |
+| `unit/html-fetch-image.test.ts` | 2 files |
 | `unit/html-md-render.test.ts` | 6 files |
 | `unit/index-exports.test.ts` | 4 files |
 | `unit/math-backends.test.ts` | 6 files |

@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { createImageFetcher, isPrivateAddress, type LookupAll } from "../../src/html/fetch-image.ts";
+import { isBlockedAddress } from "../../src/html/address.ts";
+import { createImageFetcher, type LookupAll } from "../../src/html/fetch-image.ts";
 
 type Route = (res: import("node:http").ServerResponse) => void;
 
@@ -49,14 +50,14 @@ function local(maxBytes = 1000, lookup: LookupAll = LOCAL, timeoutMs = 5000) {
   return createImageFetcher({ lookup, timeoutMs, maxBytes, allowLoopback: true });
 }
 
-describe("isPrivateAddress", () => {
+describe("isBlockedAddress", () => {
   const blocked = [
     "127.0.0.1", "127.9.9.9", "10.1.2.3", "172.16.0.1", "172.31.255.255", "192.168.1.1", "169.254.169.254",
     "0.0.0.0", "::1", "::", "fc00::1", "fd12::1", "fe80::1", "febf::1", "::ffff:127.0.0.1", "::ffff:169.254.169.254",
   ];
-  const allowed = ["8.8.8.8", "172.15.0.1", "172.32.0.1", "192.169.0.1", "2001:db8::1", "fec0::1"];
-  for (const a of blocked) test(`${a} is private`, () => expect(isPrivateAddress(a)).toBe(true));
-  for (const a of allowed) test(`${a} is public`, () => expect(isPrivateAddress(a)).toBe(false));
+  const allowed = ["8.8.8.8", "172.15.0.1", "172.32.0.1", "192.169.0.1"];
+  for (const a of blocked) test(`${a} is private`, () => expect(isBlockedAddress(a)).toBe(true));
+  for (const a of allowed) test(`${a} is public`, () => expect(isBlockedAddress(a)).toBe(false));
 });
 
 describe("createImageFetcher", () => {
@@ -80,16 +81,28 @@ describe("createImageFetcher", () => {
     await expect(f(url("/d.png", "[::1]"))).rejects.toThrow(/private/);
     expect(hits.length).toBe(before);
   });
-  test("a host that resolves to a public address, then a private one, is refused at connect time", async () => {
+  test("a host name is resolved once per connection, and the connection uses the address that passed the check", async () => {
     routes["/r.png"] = png(new Uint8Array([1]));
+    let calls = 0;
+    const counting: LookupAll = async () => {
+      calls += 1;
+      return [{ address: "127.0.0.1", family: 4 }];
+    };
+    const before = hits.length;
+    expect((await local(1000, counting)(url("/r.png", "once.test"))).mime).toBe("image/png");
+    expect(calls).toBe(1);
+    expect(hits.length).toBe(before + 1);
+  });
+  test("a resolver that changes its answer after the first call cannot reach a blocked address", async () => {
+    // The first answer is the only answer that the fetcher reads: a second answer is never asked for.
     let calls = 0;
     const rebinding: LookupAll = async () => {
       calls += 1;
-      return [{ address: calls === 1 ? "93.184.215.14" : "169.254.169.254", family: 4 }];
+      return [{ address: calls === 1 ? "169.254.169.254" : "127.0.0.1", family: 4 }];
     };
     const before = hits.length;
-    await expect(local(1000, rebinding)("http://rebind.test/r.png")).rejects.toThrow(/169\.254\.169\.254/);
-    expect(calls).toBeGreaterThanOrEqual(2);
+    await expect(local(1000, rebinding)(url("/r.png", "rebind.test"))).rejects.toThrow(/169\.254\.169\.254/);
+    expect(calls).toBe(1);
     expect(hits.length).toBe(before);
   });
   test("one private address among public ones is refused", async () => {

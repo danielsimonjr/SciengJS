@@ -4,6 +4,7 @@ import { request as httpsRequest } from "node:https";
 import { isIP, type LookupFunction } from "node:net";
 import type { FetchedImage, FetchImage } from "./images.ts";
 import { timeoutSignal } from "../timer.ts";
+import { isBlockedAddress } from "./address.ts";
 
 /** Resolves a host name to all of its addresses, as `dns.promises.lookup(host, { all: true })` does. */
 export type LookupAll = (host: string) => Promise<readonly { address: string; family: number }[]>;
@@ -23,63 +24,18 @@ export interface ImageFetcherOptions {
 const MAX_REDIRECTS = 3;
 const REDIRECT_STATUS = new Set([301, 302, 303, 307, 308]);
 
-/**
- * True when the address is loopback, private, link-local or unspecified:
- * 0/8, 10/8, 127/8, 169.254/16, 172.16/12, 192.168/16, ::, ::1, fc00::/7, fe80::/10, and an IPv4-mapped address of these.
- * A text that is not an IP address also gives true.
- */
-export function isPrivateAddress(address: string): boolean {
-  let addr = address.trim();
-  if (addr.length >= 2 && addr.startsWith("[") && addr.endsWith("]")) addr = addr.slice(1, -1);
-  const kind = isIP(addr);
-  if (kind === 0) return true;
-  if (kind === 4) {
-    const [a, b] = addr.split(".").map(Number) as [number, number];
-    return a === 0 || a === 10 || a === 127 || (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) || (a === 169 && b === 254);
-  }
-  const h = ipv6Hextets(addr);
-  if (h === undefined) return true;
-  if (h.slice(0, 7).every((x) => x === 0) && (h[7] === 0 || h[7] === 1)) return true;
-  if (h.slice(0, 5).every((x) => x === 0) && h[5] === 0xffff) {
-    return isPrivateAddress(`${h[6]! >> 8}.${h[6]! & 0xff}.${h[7]! >> 8}.${h[7]! & 0xff}`);
-  }
-  return (h[0]! & 0xfe00) === 0xfc00 || (h[0]! & 0xffc0) === 0xfe80;
-}
-
-/** The eight hextets of an IPv6 address that isIP accepts, or undefined for a form that this parser does not read. */
-function ipv6Hextets(addr: string): number[] | undefined {
-  let s = addr.split("%")[0]!;
-  if (s.includes(".")) {
-    const colon = s.lastIndexOf(":");
-    const o = s.slice(colon + 1).split(".").map(Number);
-    if (o.length !== 4 || o.some((x) => !(x >= 0 && x <= 255))) return undefined;
-    s = `${s.slice(0, colon + 1)}${((o[0]! << 8) | o[1]!).toString(16)}:${((o[2]! << 8) | o[3]!).toString(16)}`;
-  }
-  const dc = s.indexOf("::");
-  let groups: string[];
-  if (dc === -1) {
-    groups = s.split(":");
-  } else {
-    const left = dc === 0 ? [] : s.slice(0, dc).split(":");
-    const right = s.slice(dc + 2) === "" ? [] : s.slice(dc + 2).split(":");
-    groups = [...left, ...Array<string>(8 - left.length - right.length).fill("0"), ...right];
-  }
-  if (groups.length !== 8 || groups.some((g) => !/^[0-9a-fA-F]{1,4}$/.test(g))) return undefined;
-  return groups.map((g) => parseInt(g, 16));
-}
-
 /** True when the address may be connected to. */
 function permitted(address: string, allowLoopback: boolean): boolean {
   if (allowLoopback && (/^127\./.test(address) || address === "::1")) return true;
-  return !isPrivateAddress(address);
+  return !isBlockedAddress(address);
 }
 
 /**
- * Checks the scheme and the host before the request. A host name is resolved here, and again by the connection,
- * which checks its own answer. An answer that changes between the two lookups is refused at connect time.
+ * Checks the scheme and the host before the request. An IP address is checked here, because a connection to an IP
+ * address makes no lookup. A host name is checked only by the lookup of the connection, so the address that the
+ * connection uses is the address that passed the check, and no second lookup can give another answer.
  */
-async function checkTarget(url: URL, resolve: LookupAll, allowLoopback: boolean): Promise<void> {
+function checkTarget(url: URL, allowLoopback: boolean): void {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new Error(`only http and https images are fetched, not ${url.protocol}`);
   }
@@ -87,18 +43,26 @@ async function checkTarget(url: URL, resolve: LookupAll, allowLoopback: boolean)
   if (host === "localhost" || host.endsWith(".localhost")) {
     throw new Error(`the host ${host} is a private address`);
   }
-  const all = isIP(host) !== 0 ? [{ address: host }] : await resolve(host);
-  const bad = all.find((a) => !permitted(a.address, allowLoopback));
-  if (bad !== undefined) throw new Error(`the host ${host} resolves to the private address ${bad.address}`);
+  if (isIP(host) !== 0 && !permitted(host, allowLoopback)) throw new Error(`the host ${host} is a private address`);
+}
+
+/** A promise that rejects when the signal aborts. It never resolves. */
+function aborted(signal: AbortSignal): Promise<never> {
+  return new Promise<never>((_, reject) => {
+    const fail = (): void => reject(new Error("the lookup did not finish in time"));
+    if (signal.aborted) fail();
+    else signal.addEventListener("abort", fail, { once: true });
+  });
 }
 
 /**
- * The lookup of the connection. It resolves all addresses of the host and refuses the connection when one of them is
- * private. The connection then uses an address that passed the check.
+ * The lookup of the connection. It resolves all addresses of the host inside the time limit of the download, and
+ * refuses the connection when one of them is blocked. The connection then uses an address that passed the check.
+ * Node does not stop a pending lookup when the signal of the request aborts, so the lookup races the signal itself.
  */
-function checkedLookup(resolve: LookupAll, allowLoopback: boolean): LookupFunction {
+function checkedLookup(resolve: LookupAll, allowLoopback: boolean, signal: AbortSignal): LookupFunction {
   return (hostname, options, callback) => {
-    resolve(hostname).then(
+    Promise.race([resolve(hostname), aborted(signal)]).then(
       (all) => {
         if (all.length === 0) throw new Error(`the host ${hostname} has no address`);
         const bad = all.find((a) => !permitted(a.address, allowLoopback));
@@ -159,32 +123,43 @@ async function readCapped(reply: IncomingMessage, maxBytes: number): Promise<Uin
  */
 export function createImageFetcher(opts: ImageFetcherOptions): FetchImage {
   const allowLoopback = opts.allowLoopback === true;
-  const lookup = checkedLookup(opts.lookup, allowLoopback);
   return async (raw: string): Promise<FetchedImage> => {
     const signal = timeoutSignal(opts.timeoutMs);
-    let url = new URL(raw);
-    for (let hop = 0; ; hop += 1) {
-      await checkTarget(url, opts.lookup, allowLoopback);
-      const reply = await get(url, lookup, signal);
-      const status = reply.statusCode ?? 0;
-      if (REDIRECT_STATUS.has(status)) {
-        reply.destroy();
-        const location = reply.headers.location;
-        if (location === undefined) throw new Error(`HTTP ${status} with no location`);
-        if (hop >= MAX_REDIRECTS) throw new Error(`more than ${MAX_REDIRECTS} redirects`);
-        url = new URL(location, url);
-        continue;
-      }
-      if (status < 200 || status > 299) {
-        reply.destroy();
-        throw new Error(`HTTP ${status}`);
-      }
-      const mime = (reply.headers["content-type"] ?? "").split(";")[0]!.trim().toLowerCase();
-      if (!mime.startsWith("image/")) {
-        reply.destroy();
-        throw new Error(`the reply is ${mime === "" ? "of no type" : mime}, not an image`);
-      }
-      return { bytes: await readCapped(reply, opts.maxBytes), mime };
+    try {
+      return await download(raw, opts, allowLoopback, signal);
+    } catch (err) {
+      // Each step that the time limit stops (the lookup, the connection, the reply, the body) gives one message.
+      if (signal.aborted) throw new Error(`the download did not finish in time (${opts.timeoutMs} ms)`);
+      throw err;
     }
   };
+}
+
+/** One download with its redirects, under the signal of its time limit. */
+async function download(raw: string, opts: ImageFetcherOptions, allowLoopback: boolean, signal: AbortSignal): Promise<FetchedImage> {
+  const lookup = checkedLookup(opts.lookup, allowLoopback, signal);
+  let url = new URL(raw);
+  for (let hop = 0; ; hop += 1) {
+    checkTarget(url, allowLoopback);
+    const reply = await get(url, lookup, signal);
+    const status = reply.statusCode ?? 0;
+    if (REDIRECT_STATUS.has(status)) {
+      reply.destroy();
+      const location = reply.headers.location;
+      if (location === undefined) throw new Error(`HTTP ${status} with no location`);
+      if (hop >= MAX_REDIRECTS) throw new Error(`more than ${MAX_REDIRECTS} redirects`);
+      url = new URL(location, url);
+      continue;
+    }
+    if (status < 200 || status > 299) {
+      reply.destroy();
+      throw new Error(`HTTP ${status}`);
+    }
+    const mime = (reply.headers["content-type"] ?? "").split(";")[0]!.trim().toLowerCase();
+    if (!mime.startsWith("image/")) {
+      reply.destroy();
+      throw new Error(`the reply is ${mime === "" ? "of no type" : mime}, not an image`);
+    }
+    return { bytes: await readCapped(reply, opts.maxBytes), mime };
+  }
 }
