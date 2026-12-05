@@ -4,11 +4,9 @@ import { join } from "node:path";
 import { RenderError } from "../../src/errors.ts";
 import { removeProfile } from "../../src/browser/profile.ts";
 import { reapJob, type ReapDeps } from "../../src/worker/run.ts";
-import { exists, makeJobFolder, startStandIn, STAND_IN_IMAGE, stopStandIns, waitForExit, withoutListingTool, writeRecord } from "../support/reap.ts";
+import { cleanupFixtures, exists, makeJobFolder, startStandIn, STAND_IN_IMAGE, waitForExit, withoutListingTool, writeRecord } from "../support/reap.ts";
 
-afterEach(() => {
-  stopStandIns();
-});
+afterEach(cleanupFixtures);
 
 const LISTING_FAILURE = "cannot list the processes: spawnSync powershell ETIMEDOUT";
 const NEVER_LIST = (): never => {

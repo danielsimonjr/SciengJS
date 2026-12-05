@@ -3,11 +3,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { isRecordedBrowser } from "../../src/browser/processes.ts";
-import { makeJobFolder, startStandIn, STAND_IN_IMAGE, stopStandIns, waitForExit } from "../support/reap.ts";
+import { cleanupFixtures, makeJobFolder, startStandIn, STAND_IN_IMAGE, waitForExit } from "../support/reap.ts";
 
-afterEach(() => {
-  stopStandIns();
-});
+afterEach(cleanupFixtures);
 
 /** Lets a started process publish its command line. */
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 700));

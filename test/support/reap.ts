@@ -1,18 +1,22 @@
 // Helpers for the tests of the reap of a render job: a job folder with a browser profile in it, a stand-in for the
 // browser process, the record of its id, and a PATH without the process tools.
 import { spawn, type ChildProcess } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { PROFILE_PREFIX } from "../../src/browser/profile.ts";
+import { PROFILE_PREFIX, removeProfile } from "../../src/browser/profile.ts";
 import { JOB_PREFIX } from "../../src/worker/run.ts";
 
 /** The image name of the stand-in process, as the operating system reports it. */
 export const STAND_IN_IMAGE = process.platform === "win32" ? "node.exe" : "node";
 
-/** A job folder that holds one browser profile with one file in it. */
+/** The job folders that the tests made. `cleanupFixtures` removes them. */
+const jobFolders: string[] = [];
+
+/** A job folder that holds one browser profile with one file in it. `cleanupFixtures` removes it. */
 export function makeJobFolder(): { jobDir: string; profile: string } {
   const jobDir = mkdtempSync(join(tmpdir(), JOB_PREFIX));
+  jobFolders.push(jobDir);
   const profile = mkdtempSync(join(jobDir, PROFILE_PREFIX));
   mkdirSync(join(profile, "Default"));
   writeFileSync(join(profile, "Default", "Preferences"), "{}");
@@ -44,6 +48,15 @@ export function stopStandIns(): void {
   }
 }
 
+/**
+ * Stops the stand-ins and removes the job folders of the tests. A stand-in can hold its folder for a moment after the
+ * stop, so the removal retries. A folder that stays held fails the test run, and the leak check names it.
+ */
+export async function cleanupFixtures(): Promise<void> {
+  stopStandIns();
+  for (const folder of jobFolders.splice(0)) await removeProfile(folder, 15000);
+}
+
 /** Resolves when the process has exited. It rejects after the limit, so that a kill that did not work fails the test. */
 export function waitForExit(child: ChildProcess, limitMs = 15000): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -69,13 +82,15 @@ export function writeRecord(jobDir: string, pid: number, image: string): string 
  */
 export async function withoutListingTool<T>(work: () => Promise<T>): Promise<T> {
   const saved = process.env.PATH;
-  const empty = mkdtempSync(join(tmpdir(), "scieng-no-tools-"));
   const system = process.env.SystemRoot ?? process.env.SYSTEMROOT ?? "C:\\Windows";
-  process.env.PATH = process.platform === "win32" ? join(system, "System32") : empty;
+  // Only a system with no kill tool on the PATH needs an empty folder, and the folder goes with the call.
+  const empty = process.platform === "win32" ? undefined : mkdtempSync(join(tmpdir(), "scieng-no-tools-"));
+  process.env.PATH = empty === undefined ? join(system, "System32") : empty;
   try {
     return await work();
   } finally {
     process.env.PATH = saved;
+    if (empty !== undefined) rmSync(empty, { recursive: true, force: true });
   }
 }
 
