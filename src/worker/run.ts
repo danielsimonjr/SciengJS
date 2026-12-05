@@ -195,7 +195,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         })
         .then(
           () =>
-            reapJob(jobDir, reapWaitMs, limits.reapDeps)
+            reapJob(jobDir, reapWaitMs, reapDeps())
               .then(async (problems) => {
                 // The reap killed each browser. The render settles after the parent read each exit, so no zombie stays.
                 const open = await waitForExits(browsers, Date.now() + reapWaitMs);
@@ -208,7 +208,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
             }),
           (err: unknown) => {
             // The worker did not stop, so it can still start a browser. The reap still runs, as far as it can.
-            reapJob(jobDir, reapWaitMs, limits.reapDeps).catch(() => undefined);
+            reapJob(jobDir, reapWaitMs, reapDeps()).catch(() => undefined);
             if (endsInError) action([`render worker did not stop cleanly: ${messageOf(err)}`]);
             else reject(new RenderError("E_INTERNAL", `render worker did not stop cleanly: ${messageOf(err)}`));
           },
@@ -229,6 +229,9 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         // The worker has ended.
       }
     };
+    // On a system with process groups, a helper can leave the group of its browser, so the reap of a job that started a
+    // browser lists the processes that name the job folder too.
+    const reapDeps = (): Partial<ReapDeps> => ({ mustSweep: process.platform !== "win32" && browsers.length > 0, ...limits.reapDeps });
     const onMessage = (msg: unknown): void => {
       if (isLaunchRequest(msg)) {
         if (settled) return;

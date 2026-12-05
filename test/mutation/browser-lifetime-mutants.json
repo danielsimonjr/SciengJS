@@ -135,6 +135,54 @@
    "original": "  return (await waitForGroupsGone([child.pid], end)).length === 0;",
    "replacement": "  return true;",
    "equivalent": null
+  },
+  {
+   "id": "life-20",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "    if (call.mustSweep) problems.push(",
+   "replacement": "    if (false) problems.push(",
+   "equivalent": null
+  },
+  {
+   "id": "life-21",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "const problems = call.mustSweep ? await sweepHolding(jobDir, deadline, call) : [];",
+   "replacement": "const problems: string[] = [];",
+   "equivalent": null
+  },
+  {
+   "id": "life-22",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "    if (held.length === 0) return [];",
+   "replacement": "    return [];",
+   "equivalent": null
+  },
+  {
+   "id": "life-23",
+   "file": "src/browser/reap.ts",
+   "test": "test/unit/reap-job.test.ts",
+   "original": "still run after the kill: ${held.join(\", \")}`];",
+   "replacement": "still run after the kill`];",
+   "equivalent": null
+  },
+  {
+   "id": "life-24",
+   "file": "src/browser/profile.ts",
+   "test": "test/unit/profile-singleton.test.ts",
+   "original": "  if (singleton !== undefined) rmSync(singleton, { recursive: true, force: true });",
+   "replacement": "  void singleton;",
+   "equivalent": null
+  },
+  {
+   "id": "life-25",
+   "file": "src/worker/run.ts",
+   "test": "test/integration/browser-lifetime.test.ts",
+   "original": "mustSweep: process.platform !== \"win32\" && browsers.length > 0,",
+   "replacement": "mustSweep: false,",
+   "equivalent": null
   }
  ]
 }
