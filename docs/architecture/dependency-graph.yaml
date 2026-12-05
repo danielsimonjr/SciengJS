@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 462
+  totalFiles: 464
   totalModules: 3
-  totalExports: 1062
+  totalExports: 1065
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -5359,7 +5359,13 @@ modules:
         - node:os
         - node:path
         - node:url
-      internalDependencies: []
+      internalDependencies:
+        - file: test/support/tex-render-gate.mjs
+          imports:
+            - judge
+            - median
+            - ratios
+          typeOnly: false
       exports: []
     test/node/tex-timeout.node.mjs:
       externalDependencies: []
@@ -6142,6 +6148,14 @@ modules:
         - buildType1
         - buildTfm
         - DviBuilder
+    test/support/tex-render-gate.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - median
+        - ratios
+        - judge
     test/support/tikz-corpus.ts:
       externalDependencies: []
       nodeDependencies:
@@ -9875,6 +9889,18 @@ modules:
             - wrapSource
           typeOnly: false
       exports: []
+    test/unit/tex-render-gate.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/tex-render-gate.mjs
+          imports:
+            - judge
+            - median
+            - ratios
+          typeOnly: false
+      exports: []
     test/unit/tex-specials.test.ts:
       externalDependencies:
         - bun:test
@@ -10137,11 +10163,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 462
-  totalSourceFiles: 462
+  totalTypeScriptFiles: 464
+  totalSourceFiles: 464
   totalModules: 3
-  totalLinesOfCode: 59635
-  totalExports: 1062
+  totalLinesOfCode: 59857
+  totalExports: 1065
   entryRoots: 134
   reachableFiles: 135
   dormantFiles: 7
@@ -10159,7 +10185,7 @@ statistics:
   typeOnlyFilesInCycles: 2
   totalClasses: 11
   totalInterfaces: 195
-  totalFunctions: 470
+  totalFunctions: 473
   totalTypeGuards: 9
   totalEnums: 0
   totalConstants: 132
