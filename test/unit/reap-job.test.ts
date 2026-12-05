@@ -22,6 +22,7 @@ function fakeDeps(kills: number[][], overrides: Partial<ReapDeps> = {}): Partial
     },
     isRecordedBrowser: () => true,
     listHolding: NEVER_LIST,
+    waitForGroups: async () => [],
     ...overrides,
   };
 }
@@ -45,6 +46,65 @@ describe("reapJob with the id of each browser recorded in the job folder", () =>
     expect(problems).toEqual([]);
     expect(kills).toEqual([[ID]]);
     expect(exists(jobDir)).toBe(false);
+  });
+
+  test("the reap waits for the process groups of the killed browsers, after the kill and before the folder goes", async () => {
+    const { jobDir } = makeJobFolder();
+    writeRecord(jobDir, ID, "chrome.exe");
+    const events: string[] = [];
+    const waits: { pids: number[]; deadline: number }[] = [];
+    const problems = await reapJob(
+      jobDir,
+      2000,
+      fakeDeps([], {
+        killTrees: () => void events.push("kill"),
+        waitForGroups: async (pids, deadline) => {
+          events.push("wait");
+          waits.push({ pids: [...pids], deadline });
+          return [];
+        },
+        removeFolder: async (folder, windowMs) => {
+          events.push("remove");
+          await removeProfile(folder, windowMs);
+        },
+      }),
+    );
+    expect(problems).toEqual([]);
+    expect(events).toEqual(["kill", "wait", "remove"]);
+    expect(waits[0]!.pids).toEqual([ID]);
+    // The wait ends at the deadline of the reap, so a group that does not exit never holds the reap for longer.
+    expect(waits[0]!.deadline).toBeLessThanOrEqual(Date.now() + 2000);
+    expect(waits[0]!.deadline).toBeGreaterThan(Date.now());
+  });
+
+  test("a group that still holds a running process at the deadline is a problem, and the folder still goes", async () => {
+    const { jobDir } = makeJobFolder();
+    writeRecord(jobDir, ID, "chrome.exe");
+    const problems = await reapJob(jobDir, 2000, fakeDeps([], { waitForGroups: async (pids) => [...pids] }));
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain(`${ID}`);
+    expect(problems[0]).toContain("still hold");
+    expect(exists(jobDir)).toBe(false);
+  });
+
+  test("an id that the check refuses is not killed, and its group is not waited for", async () => {
+    const { jobDir } = makeJobFolder();
+    writeRecord(jobDir, ID, "chrome.exe");
+    let waited = false;
+    const kills: number[][] = [];
+    await reapJob(
+      jobDir,
+      2000,
+      fakeDeps(kills, {
+        isRecordedBrowser: () => false,
+        waitForGroups: async () => {
+          waited = true;
+          return [];
+        },
+      }),
+    );
+    expect(kills).toEqual([]);
+    expect(waited).toBe(false);
   });
 
   test("a failing process listing does not skip the kill or the removal of the folder", async () => {

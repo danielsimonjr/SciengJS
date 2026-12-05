@@ -2,7 +2,7 @@ import { Worker, type WorkerOptions } from "node:worker_threads";
 import { mkdtempSync, readdirSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { isRecordedBrowser, killProcessTrees, processesHoldingFolder, type ProcessEntry } from "../browser/processes.ts";
+import { isRecordedBrowser, killProcessTrees, processesHoldingFolder, waitForGroupsGone, type ProcessEntry } from "../browser/processes.ts";
 import { readBrowserRecords, removeProfile, type BrowserRecord } from "../browser/profile.ts";
 import { fileURLToPath } from "node:url";
 import { RenderError, withCleanupFailure } from "../errors.ts";
@@ -49,6 +49,8 @@ export interface ReapDeps {
   listHolding: (folder: string) => ProcessEntry[];
   /** Kills the processes by id, each with its tree. */
   killTrees: (pids: readonly number[]) => void;
+  /** Waits until no process of the group of each id runs, or until the time `deadline`. It returns the ids that still hold a running process. */
+  waitForGroups: (pids: readonly number[], deadline: number) => Promise<number[]>;
   /** Whether the id of a record still names the browser of the job: `undefined` when the check could not run. */
   isRecordedBrowser: (record: BrowserRecord, folder: string) => boolean | undefined;
   /** Removes a folder, with the retry window in milliseconds. */
@@ -58,6 +60,7 @@ export interface ReapDeps {
 const DEFAULT_REAP_DEPS: ReapDeps = {
   listHolding: processesHoldingFolder,
   killTrees: killProcessTrees,
+  waitForGroups: waitForGroupsGone,
   isRecordedBrowser,
   removeFolder: removeProfile,
 };
@@ -86,7 +89,12 @@ export async function reapJob(jobDir: string, waitMs: number, deps: Partial<Reap
     for (const entry of unreadable) problems.push(`the record ${entry.file} cannot be read: ${entry.reason}`);
     // An id that the check says is free or belongs to another program is not killed. A check that could not run does not skip.
     const ids = records.filter((record) => call.isRecordedBrowser(record, jobDir) !== false).map((record) => record.pid);
-    if (ids.length > 0) call.killTrees(ids);
+    if (ids.length > 0) {
+      call.killTrees(ids);
+      // A kill takes effect after the call returns. The reap settles only when the browsers have gone, so that no helper process of a browser is left.
+      const alive = await call.waitForGroups(ids, deadline);
+      if (alive.length > 0) problems.push(`the process groups ${alive.join(", ")} still hold a running process after the kill`);
+    }
   } catch (err) {
     problems.push(`cannot kill the recorded browsers of the job folder ${jobDir}: ${messageOf(err)}`);
   }
