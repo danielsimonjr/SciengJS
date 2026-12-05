@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 129,
-    "totalTestFiles": 152,
+    "totalTestFiles": 154,
     "testedCount": 96,
     "untestedCount": 33,
     "coveragePercent": "74.4",
@@ -219,6 +219,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
@@ -270,6 +271,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
@@ -352,6 +354,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
@@ -724,6 +727,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
@@ -770,6 +774,7 @@
     ],
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-run.test.ts"
@@ -840,6 +845,13 @@
       "src/config.ts",
       "src/types.ts"
     ],
+    "test/integration/mermaid-embedded-reach.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/worker/run.ts"
+    ],
     "test/integration/mesh-viewer.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -909,6 +921,7 @@
       "src/types.ts",
       "src/pairs.ts"
     ],
+    "test/scripts/embedded-versions.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
     "test/scripts/release-requirements.test.mjs": [
