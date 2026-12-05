@@ -8,20 +8,21 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 134 |
+| Total Source Files | 136 |
 | Total Test Files | 170 |
-| Source Files with Tests | 99 |
-| Source Files without Tests | 35 |
-| Coverage (raw, direct-import) | **73.9%** |
+| Source Files with Tests | 100 |
+| Source Files without Tests | 36 |
+| Coverage (raw, direct-import) | **73.5%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 35 source files are not directly imported by any test file:
+The following 36 source files are not directly imported by any test file:
 
 ### browser/
 
 - `src/browser/index.ts`
+- `src/browser/launcher.ts`
 
 ### graph/
 
@@ -112,8 +113,9 @@ The following 35 source files are not directly imported by any test file:
 | `browser/page.ts` | `browser-svg-page-policy.test.ts`, `mermaid-browser-capture.test.ts`, `browser-page.test.ts` |
 | `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
 | `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `process-group.test.ts`, `process-guard.test.ts` |
-| `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `browser-profile.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
+| `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `mermaid-embedded-reach.test.ts`, `browser-profile.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
+| `browser/reap.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `browser/render.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-kill-tree.test.ts`, `browser-wait-exit.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
 | `src/config.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `release-requirements.test.mjs`, `assets.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `config-assets.test.ts`, `config.test.ts`, `gallery-page.test.ts`, `heap-floor-bun.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-large.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-viewer.test.ts`, `options-contract.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `render.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts` |
@@ -210,14 +212,14 @@ The following 35 source files are not directly imported by any test file:
 |-----------|---------------------|
 | `integration/browser-egress.test.ts` | 4 files |
 | `integration/browser-element.test.ts` | 4 files |
-| `integration/browser-lifetime.test.ts` | 7 files |
+| `integration/browser-lifetime.test.ts` | 8 files |
 | `integration/browser-navigation.test.ts` | 4 files |
 | `integration/browser-render.test.ts` | 7 files |
 | `integration/browser-svg-page-policy.test.ts` | 2 files |
 | `integration/gallery.test.ts` | 0 files |
 | `integration/mermaid-browser-capture.test.ts` | 8 files |
 | `integration/mermaid-browser.test.ts` | 4 files |
-| `integration/mermaid-embedded-reach.test.ts` | 5 files |
+| `integration/mermaid-embedded-reach.test.ts` | 7 files |
 | `integration/mesh-viewer.test.ts` | 20 files |
 | `integration/page-checker.test.ts` | 0 files |
 | `integration/pdf-pages.test.ts` | 4 files |
@@ -320,10 +322,10 @@ The following 35 source files are not directly imported by any test file:
 | `unit/mesh-units.test.ts` | 4 files |
 | `unit/mesh-viewer.test.ts` | 5 files |
 | `unit/nesting-scan.test.ts` | 4 files |
-| `unit/nesting.test.ts` | 12 files |
+| `unit/nesting.test.ts` | 14 files |
 | `unit/no-bun-api.test.ts` | 0 files |
 | `unit/no-sandbox-flag.test.ts` | 0 files |
-| `unit/options-contract.test.ts` | 7 files |
+| `unit/options-contract.test.ts` | 9 files |
 | `unit/page-checker-io.test.ts` | 0 files |
 | `unit/plot-control.test.ts` | 3 files |
 | `unit/plot-corpus.test.ts` | 1 files |
@@ -340,7 +342,7 @@ The following 35 source files are not directly imported by any test file:
 | `unit/raster-warnings.test.ts` | 2 files |
 | `unit/raster.test.ts` | 1 files |
 | `unit/readme-mermaid.test.ts` | 0 files |
-| `unit/reap-job.test.ts` | 3 files |
+| `unit/reap-job.test.ts` | 4 files |
 | `unit/render-bom.test.ts` | 3 files |
 | `unit/render-cleanup.test.ts` | 3 files |
 | `unit/render-page-config.test.ts` | 2 files |
@@ -374,7 +376,7 @@ The following 35 source files are not directly imported by any test file:
 | `unit/third-party-notices.test.ts` | 0 files |
 | `unit/three-pinned.test.ts` | 1 files |
 | `unit/version.test.ts` | 1 files |
-| `unit/worker-exec-argv.test.ts` | 1 files |
-| `unit/worker-reap.test.ts` | 3 files |
-| `unit/worker-run.test.ts` | 2 files |
-| `unit/worker-wasm-limit.test.ts` | 2 files |
+| `unit/worker-exec-argv.test.ts` | 3 files |
+| `unit/worker-reap.test.ts` | 5 files |
+| `unit/worker-run.test.ts` | 4 files |
+| `unit/worker-wasm-limit.test.ts` | 4 files |

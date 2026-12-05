@@ -42,7 +42,8 @@ export { JOB_PREFIX } from "../browser/profile.ts";
 export { reapJob, type ReapDeps } from "../browser/reap.ts";
 import { reapJob, type ReapDeps } from "../browser/reap.ts";
 import { JOB_PREFIX } from "../browser/profile.ts";
-import { isLaunchRequest, serveLaunch } from "../browser/launcher.ts";
+import { isLaunchRequest, serveLaunch, waitForExits } from "../browser/launcher.ts";
+import type { ChildProcess } from "node:child_process";
 
 /** The text of one failed cleanup of a job, as a warning of a result or a part of the cause of an error. */
 const reapText = (problem: string): string => `cleanup of the render job failed: ${problem}`;
@@ -190,7 +191,14 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         })
         .then(
           () =>
-            reapJob(jobDir, reapWaitMs, limits.reapDeps).then(action, (err: unknown) => {
+            reapJob(jobDir, reapWaitMs, limits.reapDeps)
+              .then(async (problems) => {
+                // The reap killed each browser. The render settles after the parent read each exit, so no zombie stays.
+                const open = await waitForExits(browsers, Date.now() + reapWaitMs);
+                if (open.length > 0) problems.push(`the parent read no exit of the browsers ${open.join(", ")}`);
+                return problems;
+              })
+              .then(action, (err: unknown) => {
               // The reap reports its problems as a list. A throw is a fault of the reap itself, and it too keeps the code of the render.
               action([`the reap threw: ${messageOf(err)}`]);
             }),
@@ -209,6 +217,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
 
     // The worker asks the parent to start each browser. The parent owns the process, so its exit is read after any end of
     // the worker, and no zombie stays. An event for a worker that has ended is dropped.
+    const browsers: ChildProcess[] = [];
     const send = (event: unknown): void => {
       try {
         worker.postMessage(event);
@@ -219,7 +228,8 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     const onMessage = (msg: unknown): void => {
       if (isLaunchRequest(msg)) {
         if (settled) return;
-        serveLaunch(msg, send);
+        const child = serveLaunch(msg, send);
+        if (child !== undefined) browsers.push(child);
         return;
       }
       worker.off("message", onMessage);

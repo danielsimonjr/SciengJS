@@ -1,24 +1,25 @@
 {
   "metadata": {
-    "totalSourceFiles": 134,
+    "totalSourceFiles": 136,
     "totalTestFiles": 170,
-    "testedCount": 99,
-    "untestedCount": 35,
-    "coveragePercent": "73.9",
+    "testedCount": 100,
+    "untestedCount": 36,
+    "coveragePercent": "73.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 134,
-      "testedActive": 99,
-      "activeUntested": 35,
+      "activeFiles": 136,
+      "testedActive": 100,
+      "activeUntested": 36,
       "excludedTotal": 0,
-      "percent": "73.9",
+      "percent": "73.5",
       "breakdown": {
-        "active_untested": 35
+        "active_untested": 36
       }
     }
   },
   "untestedFiles": [
     "src/browser/index.ts",
+    "src/browser/launcher.ts",
     "src/graph/backend-pdf.ts",
     "src/graph/index.ts",
     "src/html/backend-md.ts",
@@ -67,6 +68,7 @@
     "src/browser/processes.ts",
     "src/browser/profile.ts",
     "src/browser/proxy.ts",
+    "src/browser/reap.ts",
     "src/browser/render.ts",
     "src/config.ts",
     "src/core.ts",
@@ -184,6 +186,7 @@
       "test/unit/browser-input.test.ts",
       "test/unit/plot-pdf.test.ts"
     ],
+    "src/browser/launcher.ts": [],
     "src/browser/page.ts": [
       "test/integration/browser-svg-page-policy.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -207,13 +210,31 @@
     "src/browser/profile.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
       "test/unit/browser-profile.test.ts",
+      "test/unit/nesting.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
       "test/unit/render-cleanup.test.ts",
-      "test/unit/render-page-config.test.ts"
+      "test/unit/render-page-config.test.ts",
+      "test/unit/worker-exec-argv.test.ts",
+      "test/unit/worker-reap.test.ts",
+      "test/unit/worker-run.test.ts",
+      "test/unit/worker-wasm-limit.test.ts"
     ],
     "src/browser/proxy.ts": [
       "test/unit/browser-proxy.test.ts"
+    ],
+    "src/browser/reap.ts": [
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
+      "test/unit/nesting.test.ts",
+      "test/unit/options-contract.test.ts",
+      "test/unit/reap-job.test.ts",
+      "test/unit/worker-exec-argv.test.ts",
+      "test/unit/worker-reap.test.ts",
+      "test/unit/worker-run.test.ts",
+      "test/unit/worker-wasm-limit.test.ts"
     ],
     "src/browser/render.ts": [
       "test/integration/browser-render.test.ts",
@@ -872,7 +893,8 @@
       "src/types.ts",
       "src/browser/profile.ts",
       "src/browser/processes.ts",
-      "src/worker/run.ts"
+      "src/worker/run.ts",
+      "src/browser/reap.ts"
     ],
     "test/integration/browser-navigation.test.ts": [
       "src/index.ts",
@@ -915,7 +937,9 @@
       "src/errors.ts",
       "src/config.ts",
       "src/types.ts",
-      "src/worker/run.ts"
+      "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts"
     ],
     "test/integration/mesh-viewer.test.ts": [
       "src/index.ts",
@@ -1408,6 +1432,8 @@
       "src/math/tex.ts",
       "src/scan-work.ts",
       "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts",
       "src/mermaid/common.ts"
     ],
     "test/unit/no-bun-api.test.ts": [],
@@ -1419,6 +1445,8 @@
       "src/types.ts",
       "src/timer.ts",
       "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts",
       "src/core.ts"
     ],
     "test/unit/page-checker-io.test.ts": [],
@@ -1479,7 +1507,8 @@
     "test/unit/reap-job.test.ts": [
       "src/errors.ts",
       "src/browser/profile.ts",
-      "src/worker/run.ts"
+      "src/worker/run.ts",
+      "src/browser/reap.ts"
     ],
     "test/unit/render-bom.test.ts": [
       "src/core.ts",
@@ -1608,25 +1637,37 @@
       "src/version.ts"
     ],
     "test/unit/worker-exec-argv.test.ts": [
-      "src/worker/run.ts"
+      "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts"
     ],
     "test/unit/worker-reap.test.ts": [
       "src/errors.ts",
       "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts",
       "src/worker/protocol.ts"
     ],
     "test/unit/worker-run.test.ts": [
       "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts",
       "src/errors.ts"
     ],
     "test/unit/worker-wasm-limit.test.ts": [
       "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts",
       "src/worker/thrown.ts"
     ]
   },
   "classifiedUntested": [
     {
       "file": "src/browser/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/browser/launcher.ts",
       "category": null
     },
     {

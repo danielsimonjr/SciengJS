@@ -45,7 +45,7 @@ This document provides a comprehensive dependency graph of all files, components
 The codebase is organized into the following modules:
 
 - **root**: 11 files
-- **browser**: 13 files
+- **browser**: 15 files
 - **graph**: 7 files
 - **html**: 7 files
 - **entry**: 1 file
@@ -339,6 +339,23 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/browser/launcher.ts` - The part of a started browser process that the render reads: its id, its exit and its start error. A `ChildProcess`
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `child_process` | `spawn, ChildProcess, SpawnOptions` |
+| `events` | `EventEmitter` |
+| `worker_threads` | `MessagePort` |
+
+**Exports:**
+- Interfaces: `BrowserProcess`, `LaunchRequest`
+- Types: `BrowserLauncher`, `LaunchEvent`
+- Functions: `setBrowserLauncher`, `launchBrowser`, `isLaunchRequest`, `parentLauncher`, `serveLaunch`, `waitForExits`
+- Constants: `spawnHere`
+
+---
+
 ### `src/browser/page.ts` - A page that loads the pinned Plotly build with its Subresource Integrity value and draws one figure.
 
 **Exports:**
@@ -362,7 +379,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/processes.ts` - Every running process with its command line. Windows reads the process table through PowerShell. Other systems
+### `src/browser/processes.ts` - The longest run of the check of one process id, in milliseconds. A check that takes longer counts as not run. Windows
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -406,8 +423,8 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `BrowserRecord`, `UnreadableRecord`
-- Functions: `setProfileRoot`, `hasProfileRoot`, `makeProfile`, `recordBrowser`, `forgetBrowser`, `readBrowserRecords`, `removeProfile`
-- Constants: `PROFILE_PREFIX`
+- Functions: `setProfileRoot`, `hasProfileRoot`, `makeOwnJobFolder`, `makeProfile`, `recordBrowser`, `forgetBrowser`, `readBrowserRecords`, `removeProfile`
+- Constants: `JOB_PREFIX`, `PROFILE_PREFIX`
 
 ---
 
@@ -427,12 +444,33 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/render.ts` - The share of the render time that the page work may use. The rest is the budget for stopping the browser
+### `src/browser/reap.ts` - Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `child_process` | `spawn, spawnSync, ChildProcess` |
+| `fs` | `readdirSync, rmdirSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../timer.ts` | `sleep` | Import |
+| `./processes.ts` | `isRecordedBrowser, killProcessTrees, processesHoldingFolder, waitForGroupsGone, ProcessEntry` | Import |
+| `./profile.ts` | `readBrowserRecords, removeProfile, BrowserRecord` | Import |
+| `../worker/thrown.ts` | `describeThrown` | Import |
+
+**Exports:**
+- Interfaces: `ReapDeps`
+- Functions: `reapJob`
+
+---
+
+### `src/browser/render.ts` - The most refused URLs that one render keeps. A page can send requests without end, so the record keeps the first ones
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `child_process` | `spawnSync` |
 | `fs` | `readFileSync, existsSync` |
 | `path` | `basename, join` |
 
@@ -446,14 +484,16 @@ The codebase is organized into the following modules:
 | `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
 | `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
-| `./profile.ts` | `forgetBrowser, hasProfileRoot, makeProfile, recordBrowser, removeProfile` | Import |
+| `./launcher.ts` | `launchBrowser, BrowserProcess` | Import |
+| `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
+| `./reap.ts` | `reapJob` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
 - Interfaces: `PinnedBytes`, `HtmlPageResult`, `RenderDeps`
 - Types: `HtmlFormat`, `HtmlPageRequest`
-- Functions: `capturePage`, `waitForExit`, `killTree`, `renderHtmlPage`
-- Constants: `PAGE_URL`, `REMOVE_PEER_INTERFACES`
+- Functions: `capturePage`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
+- Constants: `MAX_BLOCKED_URLS`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`
 
 ---
 
@@ -2181,6 +2221,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 | `../browser/profile.ts` | `setProfileRoot` | Import |
+| `../browser/launcher.ts` | `parentLauncher, setBrowserLauncher` | Import |
 | `../nesting.ts` | `stackOverflowError` | Import |
 | `./thrown.ts` | `describeThrown` | Import |
 | `./wasm-limit.ts` | `installWasmLimit, WasmLimit` | Import |
@@ -2208,25 +2249,29 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `worker_threads` | `Worker, WorkerOptions` |
-| `fs` | `mkdtempSync, readdirSync, rmdirSync` |
+| `fs` | `mkdtempSync, rmdirSync` |
 | `os` | `tmpdir` |
 | `path` | `extname, join` |
 | `url` | `fileURLToPath` |
+| `child_process` | `ChildProcess` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/processes.ts` | `isRecordedBrowser, killProcessTrees, processesHoldingFolder, waitForGroupsGone, ProcessEntry` | Import |
-| `../browser/profile.ts` | `readBrowserRecords, removeProfile, BrowserRecord` | Import |
 | `../errors.ts` | `RenderError, withCleanupFailure` | Import |
-| `../timer.ts` | `checkDelay, sleep, startTimer` | Import |
+| `../timer.ts` | `checkDelay, startTimer` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 | `./thrown.ts` | `describeThrown` | Import |
+| `../browser/profile.ts` | `JOB_PREFIX` | Re-export |
+| `../browser/reap.ts` | `reapJob, ReapDeps` | Re-export |
+| `../browser/reap.ts` | `reapJob, ReapDeps` | Import |
+| `../browser/profile.ts` | `JOB_PREFIX` | Import |
+| `../browser/launcher.ts` | `isLaunchRequest, serveLaunch, waitForExits` | Import |
 
 **Exports:**
-- Interfaces: `WorkerExit`, `WorkerLimits`, `ReapDeps`
-- Functions: `reapJob`, `workerExecArgv`, `constructWorker`, `runInWorker`
-- Constants: `JOB_PREFIX`
+- Interfaces: `WorkerExit`, `WorkerLimits`
+- Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
+- Re-exports: `JOB_PREFIX`, `reapJob`, `ReapDeps`
 
 ---
 
@@ -2338,7 +2383,7 @@ The codebase is organized into the following modules:
 |------|--------------|------------|
 | `src/errors` | 0 files | 64 files |
 | `src/worker/protocol` | 3 files | 34 files |
-| `src/browser/render` | 9 files | 7 files |
+| `src/browser/render` | 11 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
@@ -2352,30 +2397,30 @@ The codebase is organized into the following modules:
 | `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/mermaid/common` | 2 files | 8 files |
+| `src/timer` | 1 file | 9 files |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/tex/render` | 7 files | 2 files |
-| `src/timer` | 1 file | 8 files |
 | `src/core` | 7 files | 1 file |
 | `src/math/tex` | 4 files | 4 files |
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/mesh/read` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
+| `src/worker/run` | 7 files | 1 file |
+| `src/browser/profile` | 2 files | 5 files |
 | `src/mermaid/sequence` | 4 files | 3 files |
 | `src/mesh/finite` | 1 file | 6 files |
 | `src/mesh/threemf` | 4 files | 3 files |
 | `src/sysml/parse` | 4 files | 3 files |
 | `src/tex/bundles` | 4 files | 3 files |
-| `src/worker/run` | 6 files | 1 file |
+| `src/worker/entry` | 7 files | 0 files |
 | `src/assets` | 1 file | 5 files |
-| `src/browser/profile` | 2 files | 4 files |
+| `src/browser/reap` | 4 files | 2 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/mermaid/backend-svg` | 6 files | 0 files |
 | `src/mermaid/class` | 4 files | 2 files |
 | `src/mermaid/index` | 6 files | 0 files |
 | `src/mermaid/state` | 4 files | 2 files |
-| `src/mesh/backend-dfm` | 6 files | 0 files |
-| `src/mesh/backend-pdf` | 6 files | 0 files |
 
 ---
 
@@ -2412,10 +2457,10 @@ graph TD
         N15[flags]
         N16[index]
         N17[input]
-        N18[page]
-        N19[pinned]
-        N20[processes]
-        N21[...3 more]
+        N18[launcher]
+        N19[page]
+        N20[pinned]
+        N21[...5 more]
     end
 
     subgraph Graph
@@ -2564,7 +2609,6 @@ graph TD
     N16 --> N13
     N16 --> N15
     N17 --> N3
-    N20 --> N8
     N1 --> N3
     N1 --> N0
     N1 --> N8
@@ -2627,6 +2671,7 @@ graph TD
     N39 --> N3
     N39 --> N97
     N39 --> N42
+    N41 --> N42
 ```
 
 ---
@@ -2636,15 +2681,15 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 410 |
+| Total Source Files | 413 |
 | Subsystems | 18 |
-| Total Lines of Code | 52824 |
-| Total Exports | 964 |
-| Total Re-exports | 196 |
+| Total Lines of Code | 53309 |
+| Total Exports | 983 |
+| Total Re-exports | 199 |
 | Total Classes | 9 |
-| Total Interfaces | 181 |
-| Total Functions | 422 |
-| Total Type Guards | 8 |
+| Total Interfaces | 183 |
+| Total Functions | 431 |
+| Total Type Guards | 9 |
 | Total Enums | 0 |
 | Type-only Imports | 126 |
 | Runtime Cyclic Components | 0 |

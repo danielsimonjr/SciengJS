@@ -48,7 +48,9 @@ describe("isRecordedBrowser: the id of a record still belongs to the browser of 
     const empty = mkdtempSync(join(tmpdir(), "scieng-no-tools-"));
     process.env.PATH = empty;
     try {
-      expect(isRecordedBrowser({ pid: process.pid, image: STAND_IN_IMAGE }, empty)).toBeUndefined();
+      // Linux reads /proc and needs no tool, so its check still runs: this process does not name the folder.
+      const expected = process.platform === "linux" ? false : undefined;
+      expect(isRecordedBrowser({ pid: process.pid, image: STAND_IN_IMAGE }, empty)).toBe(expected);
     } finally {
       process.env.PATH = saved;
       rmSync(empty, { recursive: true, force: true });

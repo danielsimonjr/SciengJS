@@ -109,17 +109,40 @@ export function parentLauncher(port: MessagePort): BrowserLauncher {
  * Serves one launch request of a worker in the parent thread. The parent owns the started process: the event loop of the
  * parent reads its exit. `send` posts an event back to the worker, and a worker that has ended drops it.
  */
-export function serveLaunch(request: LaunchRequest, send: (event: LaunchEvent) => void): void {
+export function serveLaunch(request: LaunchRequest, send: (event: LaunchEvent) => void): ChildProcess | undefined {
   let child: ChildProcess;
   try {
     child = spawn(request.file, request.args, request.options);
   } catch (err) {
     send({ kind: "launch-error", id: request.id, message: (err as Error).message });
-    return;
+    return undefined;
   }
   child.once("error", (err) => {
     if (child.pid === undefined) send({ kind: "launch-error", id: request.id, message: err.message });
   });
   child.once("exit", (code, signal) => send({ kind: "exit", id: request.id, code, signal }));
   if (child.pid !== undefined) send({ kind: "launched", id: request.id, pid: child.pid });
+  return child;
+}
+
+/**
+ * Waits until the parent has read the exit of each process, or until the time `deadline`. A kill takes effect at once,
+ * but the exit is read later by the event loop, and until then the process stays a zombie. Returns the ids that have no
+ * exit at the deadline.
+ */
+export async function waitForExits(children: readonly ChildProcess[], deadline: number): Promise<number[]> {
+  const open = children.filter((child) => child.exitCode === null && child.signalCode === null && child.pid !== undefined);
+  await Promise.all(
+    open.map(
+      (child) =>
+        new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, Math.max(0, deadline - Date.now()));
+          child.once("exit", () => {
+            clearTimeout(timer);
+            resolve();
+          });
+        }),
+    ),
+  );
+  return open.filter((child) => child.exitCode === null && child.signalCode === null).map((child) => child.pid as number);
 }

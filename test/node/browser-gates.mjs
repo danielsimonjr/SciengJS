@@ -165,17 +165,20 @@ function zombieChildren() {
     .map((m) => ({ pid: Number(m[1]), args: m[4].slice(0, 120) }));
 }
 
+/** A crash handler process. A renderer names the handler in --crashpad-handler-pid, so that flag does not match. */
+const CRASH_HANDLER = /chrome_crashpad_handler|--type=crashpad-handler/;
+
 /** The crashpad handlers that run now, read without a block of the event loop, so that the render keeps running. */
 async function crashpadHandlersAsync() {
   const run = process.platform === "win32"
     ? await execFileAsync("powershell", ["-NoProfile", "-NonInteractive", "-Command", "Get-CimInstance Win32_Process -Filter \"Name LIKE '%chrom%'\" | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"], { windowsHide: true, maxBuffer: 1 << 24 })
     : await execFileAsync("ps", ["-axww", "-o", "pid=,args="], { maxBuffer: 1 << 24 });
-  return run.stdout.split(/\r?\n/).map((line) => /^\s*(\d+) (.*)$/.exec(line)).filter((m) => m !== null && /crashpad/i.test(m[2])).map((m) => ({ pid: Number(m[1]), commandLine: m[2] }));
+  return run.stdout.split(/\r?\n/).map((line) => /^\s*(\d+) (.*)$/.exec(line)).filter((m) => m !== null && CRASH_HANDLER.test(m[2])).map((m) => ({ pid: Number(m[1]), commandLine: m[2] }));
 }
 
 /** The crashpad handlers that run now, with their command line. */
 function crashpadHandlers() {
-  return listProcesses().filter((entry) => /crashpad/i.test(entry.commandLine) && isRunning(entry.pid));
+  return listProcesses().filter((entry) => CRASH_HANDLER.test(entry.commandLine) && isRunning(entry.pid));
 }
 
 // The crash handler of a render. Each handler that starts with the browser keeps its database in the profile folder, its
