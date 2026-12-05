@@ -88,6 +88,25 @@ export function capabilities(config?: Partial<SciengConfig>): Promise<Capability
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
 
+### Error positions
+
+A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage that does not know the position leaves the field unset. A stage never estimates a position.
+
+- The `column` counts UTF-16 code units from the start of its source line. A tab counts as one unit. A character outside the Basic Multilingual Plane counts as two units. A line ends at a line feed.
+- The `column` names the first code unit of the construct that the message names. An error with a `column` always has a `line`, and the column belongs to that line.
+- `render` removes one byte order mark from the source before it passes the source to a stage. A column counts in the source after the removal.
+- The position crosses the worker boundary with the code and the message.
+- The text of the message does not change when an error gains a column.
+
+| Stage | Line | Column |
+|---|---|---|
+| SysML tokenizer and parser | the line of the token where the parser stops | the column of that token. An error that the engine finds after it reads the whole source (an unknown name, a cycle) gives the position of the first token of the statement that holds the failure. An error at the end of the source has no column. |
+| Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
+| TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
+| TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
+| DOT | the line in the message of Graphviz | none. Graphviz gives no column. |
+| Other stages | none | none |
+
 ### Subpath exports
 
 The package exports one subpath per stage. A caller that imports `@danielsimonjr/sciengjs/plot` loads no WASM.
@@ -261,7 +280,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
 - The engine parses `classDiagram`, `stateDiagram-v2` and `sequenceDiagram` with its own parser.
 - Class and state diagrams become DOT and go through the graph stage.
 - Sequence diagrams use the engine's own layout: one column per participant, one row per message, with notes, activations, loops, alternatives and parallel blocks.
-- A construct outside the supported grammar rejects with `E_INPUT` and the line. The option `lenient: true` skips the construct and reports a warning.
+- A construct outside the supported grammar rejects with `E_INPUT`, the line and the column. The option `lenient: true` skips the construct and reports a warning.
 - All other Mermaid types go to the browser stage. The page names the pinned Mermaid URL. The client fulfils that URL from the engine package. No request leaves the process.
 - The router reads the first word of the first content line. It skips blank lines, comment lines, directives and front matter. Only a type in the list of other Mermaid types goes to the browser stage. An unknown header stays on the native path, which rejects it with `E_INPUT`.
 - The engine package holds the sha256 of the pinned Mermaid build. A local copy with a different hash rejects with `E_INTEGRITY` before the browser starts.
@@ -286,7 +305,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
 - Input: a subset of the SysML v2 textual notation: `package`, `part def`, `part`, `attribute`, `port def`, `port`, `connect … to …`, `interface def`, `interface`, `requirement def`, `requirement`, `satisfy`, `specializes` (`:>`), and comments.
 - Views: block definition (definitions, composition and specialization), internal block (the parts, ports and connections of one definition) and requirements (requirements and `satisfy` relations). The option `view` selects the view. The option `root` selects the definition of an internal block view.
 - Each view becomes DOT with record or HTML labels and goes through the graph stage.
-- A construct outside the subset rejects with `E_INPUT` and the line, or with `lenient: true` reports a warning.
+- A construct outside the subset rejects with `E_INPUT`, the line and the column, or with `lenient: true` reports a warning.
 - No reference renderer exists for this subset. The expected test images of this backend need approval by a reviewer.
 
 #### SysML grammar
@@ -315,7 +334,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
 
 #### SysML rejections
 
-Each rejection gives `E_INPUT` with the line:
+Each rejection gives `E_INPUT` with the line and, when the stage knows it, the column (see "Error positions"):
 
 - an unknown keyword, an unknown symbol, or a statement in a place that the grammar does not allow;
 - an unclosed block, an unclosed comment or an unclosed string;
