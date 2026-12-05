@@ -1,0 +1,148 @@
+{
+  "mutants": [
+    {
+      "id": "sn-1",
+      "file": "src/graph/backend-svg.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-2",
+      "file": "src/graph/backend-png.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function renderPng(request: WorkerJob[\"request\"], bundledFontPath: string): Promise<BackendOutput> {",
+      "replacement": "export async function renderPng(request: WorkerJob[\"request\"], bundledFontPath: string): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-3",
+      "file": "src/math/backend-svg.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-4",
+      "file": "src/math/backend-png.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-5",
+      "file": "src/plot/backend-svg.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-6",
+      "file": "src/plot/backend-html.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-7",
+      "file": "src/sysml/backend-svg.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-8",
+      "file": "src/sysml/backend-png.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-9",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-10",
+      "file": "src/mesh/backend-dxf.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-11",
+      "file": "src/mesh/backend-stl.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-12",
+      "file": "src/mesh/backend-3mf.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-13",
+      "file": "src/mesh/backend-dfm.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"], deps: { measure?: typeof measureCad } = {}): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"], deps: { measure?: typeof measureCad } = {}): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-14",
+      "file": "src/mesh/backend-html.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-15",
+      "file": "src/html/backend-md.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-16",
+      "file": "src/mermaid/backend-svg.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-17",
+      "file": "src/mermaid/backend-png.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {",
+      "replacement": "export async function render(request: WorkerJob[\"request\"]): Promise<BackendOutput> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "sn-18",
+      "file": "src/raster/index.ts",
+      "test": "test/unit/stage-network.test.ts",
+      "original": "export async function svgToPng(svg: string, options: SvgToPngOptions): Promise<Uint8Array> {",
+      "replacement": "export async function svgToPng(svg: string, options: SvgToPngOptions): Promise<Uint8Array> {\n  await fetch(\"http://127.0.0.1:9/\").catch(() => undefined);",
+      "equivalent": null
+    }
+  ]
+}
