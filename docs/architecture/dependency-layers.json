@@ -218,7 +218,7 @@
         ]
       },
       "src/errors.ts": {
-        "description": "Whether the value is a render error, decided structurally instead of by class identity.",
+        "description": "The one-based source column, when the stage knows it. The column counts UTF-16 code units from the start of the line",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -2610,7 +2610,7 @@
         ]
       },
       "src/mermaid/common.ts": {
-        "description": "Reads the option `lenient` and checks the other keys. A key outside `lenient` and `extra` rejects with E_INPUT.",
+        "description": "One content line of a source: its one-based number, the one-based column of the first character of its text in the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5253,7 +5253,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "inputError"
+              "inputError",
+              "RenderError"
             ]
           },
           {

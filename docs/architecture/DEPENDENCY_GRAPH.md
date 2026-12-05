@@ -133,7 +133,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/errors.ts` - Whether the value is a render error, decided structurally instead of by class identity.
+### `src/errors.ts` - The one-based source column, when the stage knows it. The column counts UTF-16 code units from the start of the line
 
 **Exports:**
 - Classes: `RenderError`
@@ -994,7 +994,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mermaid/common.ts` - Reads the option `lenient` and checks the other keys. A key outside `lenient` and `extra` rejects with E_INPUT.
+### `src/mermaid/common.ts` - One content line of a source: its one-based number, the one-based column of the first character of its text in the
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1863,7 +1863,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `inputError` | Import |
+| `../errors.ts` | `inputError, RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
 | `../svg/safe.ts` | `xmlSafe` | Import |
@@ -2684,9 +2684,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 415 |
+| Total Source Files | 416 |
 | Subsystems | 18 |
-| Total Lines of Code | 53547 |
+| Total Lines of Code | 53829 |
 | Total Exports | 989 |
 | Total Re-exports | 200 |
 | Total Classes | 9 |
@@ -2694,7 +2694,7 @@ graph TD
 | Total Functions | 427 |
 | Total Type Guards | 8 |
 | Total Enums | 0 |
-| Type-only Imports | 131 |
+| Type-only Imports | 132 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

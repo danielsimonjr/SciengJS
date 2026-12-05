@@ -1,11 +1,11 @@
 {
-  "totalFiles": 415,
+  "totalFiles": 416,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 130,
     "test-only": 0,
     "orphan": 7,
-    "test": 236,
+    "test": 237,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 42,
     "src": 137,
-    "tests": 236
+    "tests": 237
   },
   "byPackage": {
-    "(root)": 285,
+    "(root)": 286,
     "@danielsimonjr/sciengjs": 130
   },
   "files": [
@@ -166,7 +166,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 71
+      "loc": 80
     },
     {
       "file": "src/graph/backend-pdf.ts",
@@ -355,7 +355,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 158
+      "loc": 167
     },
     {
       "file": "src/mermaid/index.ts",
@@ -390,7 +390,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 328
+      "loc": 331
     },
     {
       "file": "src/mermaid/state.ts",
@@ -607,7 +607,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 27
+      "loc": 28
     },
     {
       "file": "src/options.ts",
@@ -761,7 +761,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 620
+      "loc": 649
     },
     {
       "file": "src/sysml/render.ts",
@@ -817,7 +817,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 492
+      "loc": 504
     },
     {
       "file": "src/tex/dvi.ts",
@@ -1819,6 +1819,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 291
+    },
+    {
+      "file": "test/unit/error-column.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 219
     },
     {
       "file": "test/unit/errors.test.ts",
