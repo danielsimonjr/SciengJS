@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { checkPage, WARM_UP_START_TIMEOUT_MS, warmBrowser } from "../support/page-checker.ts";
 import { processesHolding } from "../support/process-list.ts";
+import { LIMITS } from "../support/limits.ts";
 
 const FIXTURES = fileURLToPath(new URL("../fixtures/pages/", import.meta.url));
 const browserPath = process.env.SCIENG_BROWSER ?? "";
@@ -104,8 +105,8 @@ describe.skipIf(!haveBrowser)("page checker on svg drawings", () => {
 });
 
 /** The longest wait for the browser helper processes to exit after a check returns. */
-const LEAK_WAIT_MS = 5000;
-const LEAK_POLL_MS = 250;
+const LEAK_WAIT_MS = LIMITS.helperExitWaitMs;
+const LEAK_POLL_MS = LIMITS.helperExitPollMs;
 
 describe.skipIf(!haveBrowser)("page checker teardown", () => {
   test("leaves no running process that holds this check's profile folder", async () => {
@@ -120,5 +121,5 @@ describe.skipIf(!haveBrowser)("page checker teardown", () => {
       held = processesHolding(profile);
     }
     expect(held).toEqual([]);
-  }, 60000);
+  }, LIMITS.pageCheckerTestMs);
 });

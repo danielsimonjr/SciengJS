@@ -408,7 +408,9 @@
           {
             "file": "./tex/bundles.ts",
             "imports": [
+              "serveBundles",
               "texCoreFiles",
+              "BundleService",
               "BundleSettings"
             ]
           }
@@ -1015,6 +1017,7 @@
               "mkdtempSync",
               "readdirSync",
               "readFileSync",
+              "readlinkSync",
               "rmSync",
               "writeFileSync"
             ]
@@ -1028,6 +1031,8 @@
           {
             "module": "path",
             "imports": [
+              "dirname",
+              "isAbsolute",
               "join"
             ]
           }
@@ -1057,6 +1062,7 @@
           "recordBrowser",
           "forgetBrowser",
           "readBrowserRecords",
+          "singletonFolder",
           "removeProfile"
         ],
         "interfaces": [
@@ -1071,6 +1077,7 @@
           "recordBrowser",
           "forgetBrowser",
           "readBrowserRecords",
+          "singletonFolder",
           "removeProfile"
         ],
         "constants": [
@@ -1122,7 +1129,7 @@
         ]
       },
       "src/browser/reap.ts": {
-        "description": "Reaps a job after its worker stopped, and returns the problems that it met. An empty list means that the job is clean.",
+        "description": "Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -1277,7 +1284,8 @@
           {
             "file": "./reap.ts",
             "imports": [
-              "reapJob"
+              "reapJob",
+              "ReapDeps"
             ]
           },
           {
@@ -5870,7 +5878,10 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "isRenderError",
+              "RENDER_ERROR_CODES",
+              "RenderError",
+              "RenderErrorCode"
             ]
           },
           {
@@ -5896,12 +5907,16 @@
           "findBundle",
           "loadBundleBytes",
           "unpackBundle",
+          "texBundleFiles",
           "texCoreFiles",
+          "serveBundles",
+          "requestBundles",
           "loadBundles"
         ],
         "interfaces": [
           "BundleEntry",
-          "BundleSettings"
+          "BundleSettings",
+          "BundleService"
         ],
         "functions": [
           "cachePath",
@@ -5909,7 +5924,10 @@
           "findBundle",
           "loadBundleBytes",
           "unpackBundle",
+          "texBundleFiles",
           "texCoreFiles",
+          "serveBundles",
+          "requestBundles",
           "loadBundles"
         ],
         "constants": [
@@ -6487,7 +6505,9 @@
               "findBundle",
               "loadBundleBytes",
               "loadBundles",
+              "requestBundles",
               "unpackBundle",
+              "BundlePort",
               "BundleSettings"
             ]
           },
@@ -6524,6 +6544,7 @@
         "exports": [
           "loadCore",
           "wrapSource",
+          "loadExtra",
           "renderTikzSvg"
         ],
         "interfaces": [
@@ -6533,6 +6554,7 @@
         "functions": [
           "loadCore",
           "wrapSource",
+          "loadExtra",
           "renderTikzSvg"
         ]
       },
@@ -6833,6 +6855,8 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS",
           "JOB_PREFIX",
           "reapJob",
           "ReapDeps",
@@ -6853,6 +6877,10 @@
           "workerExecArgv",
           "constructWorker",
           "runInWorker"
+        ],
+        "constants": [
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS"
         ]
       },
       "src/worker/thrown.ts": {

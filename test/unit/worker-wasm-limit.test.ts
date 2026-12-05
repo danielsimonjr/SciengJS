@@ -4,7 +4,7 @@
 import { describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { EventEmitter } from "node:events";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,6 +12,7 @@ import type { Worker } from "node:worker_threads";
 import { runInWorker } from "../../src/worker/run.ts";
 import { describeThrown } from "../../src/worker/thrown.ts";
 import { rejectionOf } from "../support/rejections.ts";
+import { removeTempFolder } from "../support/private-tmp.ts";
 
 const backend = (name: string): string => pathToFileURL(join(import.meta.dir, "..", "node", "backends", `${name}.mjs`)).href;
 const job = (name: string, source: string) =>
@@ -135,7 +136,7 @@ describe("the public render of the Graphviz case of the finding", () => {
       expect(out.status, out.stdout + out.stderr.slice(0, 400)).toBe(0);
       return JSON.parse(out.stdout.trim().split("\n").pop()!);
     } finally {
-      rmSync(temp, { recursive: true, force: true });
+      removeTempFolder(temp);
     }
   }
 

@@ -5,7 +5,8 @@
 // Usage: node scripts/check-temp-leaks.mjs [--root <dir>] [--config <file>] -- <command> [argument...]
 //   --root    The temporary folder to watch. Default: the temporary folder of the system (TEMP, TMP or TMPDIR).
 //   --config  The file with the key "prefixes". Default: temp-leaks.json next to this script.
-// Exit code: the code of the command when it fails. Otherwise 1 when the run left a new entry, and 0 when it left none.
+// Each run prints one leak verdict line (LEAKS PASS or LEAKS FAIL), also when the command fails.
+// Exit code: the higher of the command code and the leak code (1 for a leak, 0 for none). A command that cannot start gives 1.
 
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -72,26 +73,43 @@ function main(argv) {
     console.error(`FAIL  ${error.message}`);
     return 1;
   }
-  const run = spawnSync(command[0], command.slice(1), { stdio: "inherit", env: { ...process.env, TEMP: root, TMP: root, TMPDIR: root } });
-  const left = newEntries(before, listEntries(root, prefixes));
-  if (left.length > 0) {
-    const size = (name) => {
-      try {
-        return statSync(path.join(root, name)).isDirectory() ? "folder" : `${statSync(path.join(root, name)).size} bytes`;
-      } catch {
-        return "gone";
-      }
-    };
-    console.error(`FAIL  the run left ${left.length} new ${left.length === 1 ? "entry" : "entries"} in ${root}:`);
-    for (const name of left) console.error(`  ${name} (${size(name)})`);
-    console.error("Each test must remove the folder that it makes. Watched prefixes: " + prefixes.join(", "));
+  let commandCode = 1;
+  let leakCode = 1;
+  try {
+    const run = spawnSync(command[0], command.slice(1), { stdio: "inherit", env: { ...process.env, TEMP: root, TMP: root, TMPDIR: root } });
+    if (run.error) console.error(`FAIL  cannot start ${command[0]}: ${run.error.message}`);
+    else commandCode = run.status ?? 1;
+  } finally {
+    // The leak check runs after each command result, also after a failure, so that each run prints a leak verdict.
+    leakCode = reportLeaks(root, prefixes, before);
   }
-  if (run.error) {
-    console.error(`FAIL  cannot start ${command[0]}: ${run.error.message}`);
+  return Math.max(commandCode, leakCode);
+}
+
+/** Lists the new entries and prints one verdict line. Returns 0 when the run left no new entry, else 1. */
+function reportLeaks(root, prefixes, before) {
+  let left;
+  try {
+    left = newEntries(before, listEntries(root, prefixes));
+  } catch (error) {
+    console.error(`LEAKS FAIL  cannot list ${root}: ${error.message}`);
     return 1;
   }
-  if (run.status !== 0) return run.status ?? 1;
-  return left.length > 0 ? 1 : 0;
+  if (left.length === 0) {
+    console.error(`LEAKS PASS  the run left no new entry in ${root}`);
+    return 0;
+  }
+  const size = (name) => {
+    try {
+      return statSync(path.join(root, name)).isDirectory() ? "folder" : `${statSync(path.join(root, name)).size} bytes`;
+    } catch {
+      return "gone";
+    }
+  };
+  console.error(`LEAKS FAIL  the run left ${left.length} new ${left.length === 1 ? "entry" : "entries"} in ${root}:`);
+  for (const name of left) console.error(`  ${name} (${size(name)})`);
+  console.error("Each test must remove the folder that it makes. Watched prefixes: " + prefixes.join(", "));
+  return 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

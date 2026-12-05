@@ -1,6 +1,6 @@
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { texCoreFiles, type BundleSettings } from "./tex/bundles.ts";
+import { serveBundles, texCoreFiles, type BundleService, type BundleSettings } from "./tex/bundles.ts";
 
 /** One backend: the module that the worker loads for a (type, format) pair. */
 export interface BackendEntry {
@@ -13,6 +13,11 @@ export interface BackendEntry {
    * A preload that returns undefined or rejects leaves the worker to load the data itself.
    */
   preload?: (settings: BundleSettings, source: string | Uint8Array) => Promise<ReadonlyMap<string, Uint8Array> | undefined>;
+  /**
+   * Opens a service of the parent process for the worker of one render. The worker gets its port as `settings.texBundles`.
+   * The parent ends the service when the render is over, whatever its result.
+   */
+  serve?: (settings: BundleSettings) => BundleService;
 }
 
 /** Maps "type:format" to a backend. A key is missing when no backend is built in. */
@@ -33,6 +38,9 @@ async function texPreload(settings: BundleSettings, source: string | Uint8Array)
   if (typeof source !== "string") return undefined;
   return texCoreFiles(settings);
 }
+
+/** The service of the tikz entries: the parent loads each extra bundle once for all workers. */
+const texServe = (settings: BundleSettings): BundleService => serveBundles(settings);
 
 /** The backends of this build. */
 export const DEFAULT_REGISTRY: Registry = {
@@ -72,9 +80,9 @@ export const DEFAULT_REGISTRY: Registry = {
   "cad:html": { backend: "mesh/manifold+viewer", moduleUrl: backendUrl("mesh/backend-html") },
   "cad:png": { backend: "mesh/manifold+viewer+browser/chromium", moduleUrl: backendUrl("mesh/backend-png") },
   "cad:pdf": { backend: "mesh/manifold+drawing+browser/chromium", moduleUrl: backendUrl("mesh/backend-pdf") },
-  "tikz:svg": { backend: "tex/etex", moduleUrl: backendUrl("tex/backend-svg"), preload: texPreload },
-  "tikz:png": { backend: "tex/etex+raster/resvg", moduleUrl: backendUrl("tex/backend-png"), preload: texPreload },
-  "tikz:pdf": { backend: "tex/etex+browser/chromium", moduleUrl: backendUrl("tex/backend-pdf"), preload: texPreload },
+  "tikz:svg": { backend: "tex/etex", moduleUrl: backendUrl("tex/backend-svg"), preload: texPreload, serve: texServe },
+  "tikz:png": { backend: "tex/etex+raster/resvg", moduleUrl: backendUrl("tex/backend-png"), preload: texPreload, serve: texServe },
+  "tikz:pdf": { backend: "tex/etex+browser/chromium", moduleUrl: backendUrl("tex/backend-pdf"), preload: texPreload, serve: texServe },
   "sysml:svg": { backend: "sysml/graph", moduleUrl: backendUrl("sysml/backend-svg") },
   "sysml:png": { backend: "sysml/graph+raster/resvg", moduleUrl: backendUrl("sysml/backend-png") },
   "sysml:pdf": { backend: "sysml/graph+browser/chromium", moduleUrl: backendUrl("sysml/backend-pdf") },
