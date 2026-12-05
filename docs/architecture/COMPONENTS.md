@@ -98,7 +98,8 @@ export function registryKey(type: string, format: string): string;
 Purpose: the table of supported pairs and the stage of each pair.
 
 ```ts
-export interface PairSpec { type: InputType; format: OutputFormat; stage: string; }
+export interface RouteSpec { route: "native" | "browser"; stage: string; diagrams?: readonly string[]; option?: { name: string; value: boolean }; }
+export interface PairSpec { type: InputType; format: OutputFormat; stage: string; note?: string; routes?: readonly RouteSpec[]; }
 export const PAIRS: readonly PairSpec[];
 export function findPair(type: InputType, format: OutputFormat): PairSpec | undefined;
 ```
@@ -184,12 +185,24 @@ export function isFontFile(bytes: Uint8Array): boolean;
 
 `readWasm` replaces the reader of the resvg WASM file. The tests use it to fail the first start.
 
+## `src/mermaid/diagrams.ts`
+
+Purpose: the one table of the Mermaid header words and their route. The router in `common.ts` and the capability answer both read it. The file imports nothing.
+
+```ts
+export type DiagramKind = "class" | "state" | "sequence";
+export const NATIVE_HEADERS: ReadonlyMap<string, DiagramKind>;
+export const BROWSER_HEADERS: readonly string[];
+```
+
+`NATIVE_HEADERS` holds the four header words that the native layouts draw. `BROWSER_HEADERS` holds the other Mermaid types. They route to the browser stage.
+
 ## `src/mermaid/common.ts`
 
 Purpose: the header and option reader of each Mermaid source. It reads the front matter, the directives, the comment lines and the header line. It rejects a Mermaid type that the native layouts do not draw with `E_UNSUPPORTED`. It reads the option `lenient`. Any other option rejects with `E_INPUT`.
 
 ```ts
-export type DiagramKind = "class" | "state" | "sequence";
+export type { DiagramKind } from "./diagrams.ts";
 export function prepare(source: string, options: Record<string, unknown>, extra?: readonly string[]): Source;
 ```
 
@@ -734,4 +747,4 @@ Purpose: the backend of `cad` to `md`. The options are `overhang` (degrees, larg
 
 ## `src/types.ts`
 
-Purpose: the public types. It exports `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`, `RenderRequest`, `RenderResult`, `RenderAsset`, `Capability` and `RenderOptions`.
+Purpose: the public types. It exports `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`, `RenderRequest`, `RenderResult`, `RenderAsset`, `Capability`, `CapabilityRoute` and `RenderOptions`.
