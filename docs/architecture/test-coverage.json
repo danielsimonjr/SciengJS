@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 136,
-    "totalTestFiles": 178,
-    "testedCount": 100,
+    "totalSourceFiles": 138,
+    "totalTestFiles": 182,
+    "testedCount": 102,
     "untestedCount": 36,
-    "coveragePercent": "73.5",
+    "coveragePercent": "73.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 136,
-      "testedActive": 100,
+      "activeFiles": 138,
+      "testedActive": 102,
       "activeUntested": 36,
       "excludedTotal": 0,
-      "percent": "73.5",
+      "percent": "73.9",
       "breakdown": {
         "active_untested": 36
       }
@@ -123,12 +123,14 @@
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
     "src/nesting.ts",
+    "src/options.ts",
     "src/pairs.ts",
     "src/plot/backend-pdf.ts",
     "src/plot/control.ts",
     "src/plot/plotter.ts",
     "src/plot/reader.ts",
     "src/plot/ticks.ts",
+    "src/range.ts",
     "src/raster/index.ts",
     "src/raster/warnings.ts",
     "src/registry.ts",
@@ -636,6 +638,36 @@
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts"
     ],
+    "src/options.ts": [
+      "test/integration/browser-egress.test.ts",
+      "test/integration/browser-element.test.ts",
+      "test/integration/browser-lifetime.test.ts",
+      "test/integration/browser-navigation.test.ts",
+      "test/integration/browser-render.test.ts",
+      "test/integration/mermaid-browser-capture.test.ts",
+      "test/integration/mermaid-browser.test.ts",
+      "test/integration/mermaid-embedded-reach.test.ts",
+      "test/integration/mesh-viewer.test.ts",
+      "test/integration/pdf-pages.test.ts",
+      "test/integration/plot-pdf.test.ts",
+      "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-special-markup.test.ts",
+      "test/integration/tikz-render.test.ts",
+      "test/unit/cad-deep-nesting.test.ts",
+      "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/gallery-page.test.ts",
+      "test/unit/html-md-render.test.ts",
+      "test/unit/index-exports.test.ts",
+      "test/unit/math-char-limit.test.ts",
+      "test/unit/math-chem-limit.test.ts",
+      "test/unit/mermaid-linear-scan.test.ts",
+      "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/nesting.test.ts",
+      "test/unit/options-contract.test.ts",
+      "test/unit/options-table.test.ts",
+      "test/unit/svg-output-safety.test.ts",
+      "test/unit/tex-detect-scale.test.ts"
+    ],
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
@@ -643,6 +675,8 @@
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
+      "test/unit/options-render.test.ts",
+      "test/unit/options-table.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
@@ -667,6 +701,9 @@
     ],
     "src/plot/ticks.ts": [
       "test/unit/plot-ticks.test.ts"
+    ],
+    "src/range.ts": [
+      "test/unit/options-table.test.ts"
     ],
     "src/raster/index.ts": [
       "test/unit/graph-network.test.ts",
@@ -725,6 +762,7 @@
       "test/unit/sysml-views.test.ts"
     ],
     "src/sysml/render.ts": [
+      "test/unit/sysml-bdd-inherited.test.ts",
       "test/unit/sysml-corpus.test.ts",
       "test/unit/sysml-views.test.ts"
     ],
@@ -822,6 +860,7 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/options-render.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -880,18 +919,21 @@
     "test/integration/browser-egress.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
     "test/integration/browser-element.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
     "test/integration/browser-lifetime.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/browser/profile.ts",
@@ -901,12 +943,14 @@
     "test/integration/browser-navigation.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
     "test/integration/browser-render.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/browser/render.ts",
@@ -921,6 +965,7 @@
     "test/integration/mermaid-browser-capture.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/browser/page.ts",
@@ -931,12 +976,14 @@
     "test/integration/mermaid-browser.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
     "test/integration/mermaid-embedded-reach.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/worker/run.ts"
@@ -944,6 +991,7 @@
     "test/integration/mesh-viewer.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/browser/render.ts",
@@ -967,6 +1015,7 @@
     "test/integration/pdf-pages.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -974,12 +1023,14 @@
       "src/browser/input.ts",
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
     "test/integration/svg-output-safety-browser.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -993,6 +1044,7 @@
     "test/integration/tex-special-markup.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -1000,6 +1052,7 @@
     "test/integration/tikz-render.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -1095,6 +1148,7 @@
     "test/unit/cad-deep-nesting.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/mesh/cad-build.ts",
@@ -1124,6 +1178,7 @@
       "src/mesh/read.ts",
       "src/mesh/cad-document.ts",
       "src/index.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -1153,6 +1208,7 @@
     "test/unit/gallery-page.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -1215,6 +1271,7 @@
     "test/unit/html-md-render.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/html/md.ts",
@@ -1223,6 +1280,7 @@
     "test/unit/index-exports.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -1237,6 +1295,7 @@
     "test/unit/math-char-limit.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/math/backend-svg.ts",
@@ -1247,6 +1306,7 @@
     "test/unit/math-chem-limit.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/math/tex.ts"
@@ -1277,6 +1337,7 @@
       "src/mermaid/state.ts",
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/scan-work.ts"
@@ -1290,6 +1351,7 @@
     "test/unit/mermaid-route-lenient.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts"
     ],
@@ -1456,6 +1518,7 @@
       "src/nesting.ts",
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/html/convert.ts",
@@ -1472,11 +1535,22 @@
       "src/config.ts",
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/types.ts",
       "src/timer.ts",
       "src/worker/run.ts",
       "src/core.ts"
     ],
+    "test/unit/options-render.test.ts": [
+      "src/pairs.ts",
+      "src/types.ts"
+    ],
+    "test/unit/options-table.test.ts": [
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/range.ts"
+    ],
+    "test/unit/options-types-gate.test.ts": [],
     "test/unit/page-checker-io.test.ts": [],
     "test/unit/plot-control.test.ts": [
       "src/errors.ts",
@@ -1565,6 +1639,7 @@
     "test/unit/svg-output-safety.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/raster/index.ts"
@@ -1574,6 +1649,9 @@
       "src/svg/safe.ts"
     ],
     "test/unit/sysml-backends.test.ts": [],
+    "test/unit/sysml-bdd-inherited.test.ts": [
+      "src/sysml/render.ts"
+    ],
     "test/unit/sysml-corpus.test.ts": [
       "src/sysml/render.ts"
     ],
@@ -1606,6 +1684,7 @@
     "test/unit/tex-detect-scale.test.ts": [
       "src/index.ts",
       "src/errors.ts",
+      "src/options.ts",
       "src/config.ts",
       "src/types.ts",
       "src/tex/detect.ts",

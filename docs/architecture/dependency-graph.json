@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 422,
+    "totalFiles": 430,
     "totalModules": 3,
-    "totalExports": 983
+    "totalExports": 1009
   },
   "modules": {
     "tools": {
@@ -86,6 +86,29 @@
           "checkTarball",
           "runGuard",
           "readBundleUrl"
+        ]
+      },
+      "tools/options-readme.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "describeSpec",
+              "OPTION_TABLE",
+              "OptionSpec"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "OPTION_BLOCK_START",
+          "OPTION_BLOCK_END",
+          "optionMarkdown"
         ]
       },
       "tools/tex/add-bundle-package.mjs": {
@@ -1337,6 +1360,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/range.ts",
+            "imports": [
+              "inRange"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/timer.ts",
             "imports": [
               "MAX_TIMER_MS"
@@ -1373,6 +1403,13 @@
             "imports": [
               "isRenderError",
               "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "checkOptions"
             ],
             "typeOnly": false
           },
@@ -1920,8 +1957,11 @@
             "file": "src/types.ts",
             "imports": [
               "Capability",
+              "InputType",
+              "OutputFormat",
               "RenderRequest",
-              "RenderResult"
+              "RenderResult",
+              "TypedRenderRequest"
             ],
             "typeOnly": true
           },
@@ -1933,6 +1973,15 @@
               "RenderErrorCode"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OptionsFor",
+              "OptionsOf",
+              "PairKey"
+            ],
+            "typeOnly": true
           },
           {
             "file": "src/config.ts",
@@ -1953,6 +2002,7 @@
               "OutputFormat",
               "RenderOptions",
               "RenderRequest",
+              "TypedRenderRequest",
               "RenderResult",
               "RenderAsset",
               "Capability"
@@ -1964,6 +2014,9 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "OptionsFor",
+          "OptionsOf",
+          "PairKey",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -1974,6 +2027,7 @@
           "OutputFormat",
           "RenderOptions",
           "RenderRequest",
+          "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
           "Capability",
@@ -3130,6 +3184,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/options.ts",
+            "imports": [
+              "TITLE_MAX"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mermaid/browser.ts",
             "imports": [
               "drawSvgToPdf"
@@ -3962,6 +4023,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/options.ts",
+            "imports": [
+              "LINEAR_UNITS"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/file-unit.ts",
             "imports": [
               "checkFileUnit"
@@ -4154,6 +4222,60 @@
           "MAX_NESTING",
           "nestingError",
           "stackOverflowError"
+        ]
+      },
+      "src/options.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_SCALE",
+              "MAX_SELECTOR_CHARS",
+              "MAX_SIDE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/range.ts",
+            "imports": [
+              "describeNumber",
+              "inRange",
+              "NumberRange"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "BooleanSpec",
+          "NumberSpec",
+          "StringSpec",
+          "EnumSpec",
+          "OptionSpec",
+          "LINEAR_UNITS",
+          "SYSML_VIEWS",
+          "TITLE_MAX",
+          "OPTION_TABLE",
+          "PairKey",
+          "OptionsOf",
+          "OptionsFor",
+          "describeSpec",
+          "checkOptions"
         ]
       },
       "src/pairs.ts": {
@@ -4550,6 +4672,16 @@
           "paddedRange",
           "linearTicks",
           "logTicks"
+        ]
+      },
+      "src/range.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "NumberRange",
+          "inRange",
+          "describeNumber"
         ]
       },
       "src/raster/index.ts": {
@@ -4977,6 +5109,13 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "SYSML_VIEWS"
             ],
             "typeOnly": false
           },
@@ -5765,7 +5904,15 @@
       "src/types.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OptionsFor"
+            ],
+            "typeOnly": true
+          }
+        ],
         "exports": [
           "INPUT_TYPES",
           "InputType",
@@ -5774,6 +5921,7 @@
           "BINARY_INPUT_TYPES",
           "RenderOptions",
           "RenderRequest",
+          "TypedRenderRequest",
           "RenderAsset",
           "RenderResult",
           "Capability"
@@ -8394,6 +8542,30 @@
           }
         ],
         "exports": []
+      },
+      "test/types/options-types.check.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "InputType",
+              "OutputFormat"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "optionTypeChecks"
+        ]
       },
       "test/unit/assets.test.ts": {
         "externalDependencies": [
@@ -12000,6 +12172,105 @@
         ],
         "exports": []
       },
+      "test/unit/options-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "RenderRequest"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/options-table.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "checkOptions",
+              "OPTION_TABLE",
+              "OptionSpec"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/range.ts",
+            "imports": [
+              "describeNumber",
+              "inRange"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "tools/options-readme.ts",
+            "imports": [
+              "OPTION_BLOCK_END",
+              "OPTION_BLOCK_START",
+              "optionMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/options-types-gate.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
       "test/unit/page-checker-io.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -12903,6 +13174,36 @@
               "makeScratch",
               "realFiles",
               "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/sysml-bdd-inherited.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/sysml/render.ts",
+            "imports": [
+              "renderSysmlSvg"
             ],
             "typeOnly": false
           },
@@ -13862,33 +14163,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 422,
-    "totalSourceFiles": 422,
+    "totalTypeScriptFiles": 430,
+    "totalSourceFiles": 430,
     "totalModules": 3,
-    "totalLinesOfCode": 54547,
-    "totalExports": 983,
-    "entryRoots": 129,
-    "reachableFiles": 130,
+    "totalLinesOfCode": 55618,
+    "totalExports": 1009,
+    "entryRoots": 131,
+    "reachableFiles": 132,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
-    "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 132,
+    "typeOnlyCircularDeps": 1,
+    "totalTypeOnlyImports": 137,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 65,
+    "unusedExportsCount": 69,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
-    "typeOnlyCyclicComponents": 0,
+    "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
-    "typeOnlyFilesInCycles": 0,
+    "typeOnlyFilesInCycles": 2,
     "totalClasses": 11,
-    "totalInterfaces": 182,
-    "totalFunctions": 437,
+    "totalInterfaces": 188,
+    "totalFunctions": 443,
     "totalTypeGuards": 8,
     "totalEnums": 0,
-    "totalConstants": 118,
-    "totalReExports": 196
+    "totalConstants": 123,
+    "totalReExports": 200
   },
   "reachability": {
     "roots": [
@@ -13977,6 +14278,7 @@
       "src/mesh/viewer.ts",
       "src/mesh/wall-clearance.ts",
       "src/nesting.ts",
+      "src/options.ts",
       "src/pairs.ts",
       "src/plot/backend-html.ts",
       "src/plot/backend-pdf.ts",
@@ -13986,6 +14288,7 @@
       "src/plot/plotter.ts",
       "src/plot/reader.ts",
       "src/plot/ticks.ts",
+      "src/range.ts",
       "src/raster/warnings.ts",
       "src/registry.ts",
       "src/scan-work.ts",
@@ -14022,7 +14325,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 130,
+    "reachableCount": 132,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
