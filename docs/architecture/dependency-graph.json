@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 435,
+    "totalFiles": 437,
     "totalModules": 3,
-    "totalExports": 1026
+    "totalExports": 1028
   },
   "modules": {
     "tools": {
@@ -5779,6 +5779,8 @@
           "TexEngine",
           "RenderTexOptions",
           "RenderTexResult",
+          "firstTexError",
+          "fontNotLoadable",
           "renderTex"
         ]
       },
@@ -7062,6 +7064,41 @@
             "imports": [
               "invariantFaults",
               "PAYLOADS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/tex-font-rdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/tikz-corpus.ts",
+            "imports": [
+              "renderTikzSvg"
             ],
             "typeOnly": false
           }
@@ -13727,6 +13764,23 @@
         ],
         "exports": []
       },
+      "test/unit/tex-font-missing.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tex/render.ts",
+            "imports": [
+              "firstTexError",
+              "fontNotLoadable"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/tex-host-names.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -14271,11 +14325,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 435,
-    "totalSourceFiles": 435,
+    "totalTypeScriptFiles": 437,
+    "totalSourceFiles": 437,
     "totalModules": 3,
-    "totalLinesOfCode": 56475,
-    "totalExports": 1026,
+    "totalLinesOfCode": 56667,
+    "totalExports": 1028,
     "entryRoots": 132,
     "reachableFiles": 133,
     "dormantFiles": 7,
@@ -14293,7 +14347,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 9,
     "totalInterfaces": 189,
-    "totalFunctions": 453,
+    "totalFunctions": 455,
     "totalTypeGuards": 9,
     "totalEnums": 0,
     "totalConstants": 126,

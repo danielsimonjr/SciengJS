@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 139,
-    "totalTestFiles": 184,
+    "totalTestFiles": 186,
     "testedCount": 103,
     "untestedCount": 36,
     "coveragePercent": "74.1",
@@ -265,6 +265,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-font-rdf.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/scripts/release-requirements.test.mjs",
@@ -321,6 +322,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-font-rdf.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/browser-capture.test.ts",
@@ -422,6 +424,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-font-rdf.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/cad-deep-nesting.test.ts",
@@ -668,6 +671,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-font-rdf.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/unit/cad-deep-nesting.test.ts",
@@ -820,6 +824,7 @@
     ],
     "src/tex/render.ts": [
       "test/integration/tex-render.test.ts",
+      "test/unit/tex-font-missing.test.ts",
       "test/unit/tex-limits.test.ts"
     ],
     "src/tex/run.ts": [],
@@ -858,6 +863,7 @@
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
+      "test/integration/tex-font-rdf.test.ts",
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/scripts/docs-truth.test.mjs",
@@ -1044,6 +1050,13 @@
       "src/types.ts"
     ],
     "test/integration/svg-output-safety-browser.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/options.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/tex-font-rdf.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/options.ts",
@@ -1712,6 +1725,9 @@
     ],
     "test/unit/tex-dvi.test.ts": [
       "src/tex/dvi.ts"
+    ],
+    "test/unit/tex-font-missing.test.ts": [
+      "src/tex/render.ts"
     ],
     "test/unit/tex-host-names.test.ts": [
       "src/tex/host.ts",

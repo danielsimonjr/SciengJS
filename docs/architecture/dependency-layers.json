@@ -6288,6 +6288,8 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "firstTexError",
+          "fontNotLoadable",
           "renderTex"
         ],
         "interfaces": [
@@ -6296,6 +6298,8 @@
           "RenderTexResult"
         ],
         "functions": [
+          "firstTexError",
+          "fontNotLoadable",
           "renderTex"
         ]
       },

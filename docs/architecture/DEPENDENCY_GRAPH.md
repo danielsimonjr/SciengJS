@@ -2174,7 +2174,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `TexEngine`, `RenderTexOptions`, `RenderTexResult`
-- Functions: `renderTex`
+- Functions: `firstTexError`, `fontNotLoadable`, `renderTex`
 
 ---
 
@@ -2750,14 +2750,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 435 |
+| Total Source Files | 437 |
 | Subsystems | 18 |
-| Total Lines of Code | 56475 |
-| Total Exports | 1026 |
+| Total Lines of Code | 56667 |
+| Total Exports | 1028 |
 | Total Re-exports | 203 |
 | Total Classes | 9 |
 | Total Interfaces | 189 |
-| Total Functions | 453 |
+| Total Functions | 455 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
 | Type-only Imports | 133 |
