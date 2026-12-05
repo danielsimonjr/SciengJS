@@ -81,8 +81,8 @@ No other file imports these names, but their own module uses them.
 - `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `PngOptions`
 - `src/browser/page.ts`: `scriptData`
-- `src/browser/processes.ts`: `ProcessEntry`
-- `src/browser/render.ts`: `PAGE_URL`, `REMOVE_PEER_INTERFACES`
+- `src/browser/profile.ts`: `UnreadableRecord`
+- `src/browser/render.ts`: `PAGE_URL`, `REMOVE_PEER_INTERFACES`, `RenderDeps`
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
@@ -118,7 +118,7 @@ No other file imports these names, but their own module uses them.
 - `src/sysml/backend-svg.ts`: `render`
 - `src/sysml/parse.ts`: `Specializable`
 - `src/tex/stage.ts`: `LoadedCore`
-- `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`, `reapJob`
+- `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
 
 ## Exports not classified
 

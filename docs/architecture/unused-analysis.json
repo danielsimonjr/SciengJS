@@ -64,12 +64,13 @@
     "src/browser/page.ts": [
       "scriptData"
     ],
-    "src/browser/processes.ts": [
-      "ProcessEntry"
+    "src/browser/profile.ts": [
+      "UnreadableRecord"
     ],
     "src/browser/render.ts": [
       "PAGE_URL",
-      "REMOVE_PEER_INTERFACES"
+      "REMOVE_PEER_INTERFACES",
+      "RenderDeps"
     ],
     "src/core.ts": [
       "readRequest",
@@ -195,8 +196,7 @@
     ],
     "src/worker/run.ts": [
       "WorkerExit",
-      "WorkerLimits",
-      "reapJob"
+      "WorkerLimits"
     ]
   },
   "unclassifiedExports": {},

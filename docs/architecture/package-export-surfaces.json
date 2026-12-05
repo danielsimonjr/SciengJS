@@ -41,8 +41,11 @@
       "checkElementReport",
       "connectCdp",
       "forcedBrowserFlags",
+      "forgetBrowser",
+      "hasProfileRoot",
       "holdsFolder",
       "htmlSource",
+      "isRecordedBrowser",
       "isRunning",
       "killProcessTrees",
       "killTree",
@@ -55,6 +58,8 @@
       "plotlyPageHtml",
       "processesHolding",
       "processesHoldingFolder",
+      "readBrowserRecords",
+      "recordBrowser",
       "removeProfile",
       "render",
       "renderHtmlPage",
@@ -62,7 +67,8 @@
       "scriptJson",
       "setProfileRoot",
       "startRefusingProxy",
-      "svgPageHtml"
+      "svgPageHtml",
+      "waitForExit"
     ],
     "entry": [
       "BINARY_INPUT_TYPES",
@@ -343,7 +349,8 @@
       "stackOverflowError",
       "startTimer",
       "stripByteOrderMark",
-      "timeoutSignal"
+      "timeoutSignal",
+      "withCleanupFailure"
     ],
     "svg": [
       "ANIMATED_ATTRIBUTES",

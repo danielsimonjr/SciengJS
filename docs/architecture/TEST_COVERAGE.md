@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 131 |
-| Total Test Files | 158 |
+| Total Test Files | 166 |
 | Source Files with Tests | 98 |
 | Source Files without Tests | 33 |
 | Coverage (raw, direct-import) | **74.8%** |
@@ -109,13 +109,13 @@ The following 33 source files are not directly imported by any test file:
 | `browser/input.ts` | `plot-pdf.test.ts`, `browser-element.test.ts`, `browser-input.test.ts`, `plot-pdf.test.ts` |
 | `browser/page.ts` | `browser-svg-page-policy.test.ts`, `mermaid-browser-capture.test.ts`, `browser-page.test.ts` |
 | `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
-| `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts` |
-| `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts` |
+| `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `process-guard.test.ts` |
+| `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `browser-profile.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
-| `browser/render.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-kill-tree.test.ts` |
+| `browser/render.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-kill-tree.test.ts`, `browser-wait-exit.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
 | `src/config.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `release-requirements.test.mjs`, `assets.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `config-assets.test.ts`, `config.test.ts`, `gallery-page.test.ts`, `heap-floor-bun.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-large.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-viewer.test.ts`, `options-contract.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `render.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts` |
-| `src/errors.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `browser-capture.test.ts`, `cad-deep-nesting.test.ts`, `cad-document.test.ts`, `cad-numeric-contract.test.ts`, `config-assets.test.ts`, `errors.test.ts`, `gallery-page.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-finite.test.ts`, `mesh-png-order.test.ts`, `mesh-unit-scan.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `svg-sanitize.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `worker-run.test.ts` |
+| `src/errors.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `browser-capture.test.ts`, `cad-deep-nesting.test.ts`, `cad-document.test.ts`, `cad-numeric-contract.test.ts`, `cleanup-failure.test.ts`, `config-assets.test.ts`, `errors.test.ts`, `gallery-page.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-finite.test.ts`, `mesh-png-order.test.ts`, `mesh-unit-scan.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `svg-sanitize.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts` |
 | `graph/backend-png.ts` | `graph-png.test.ts` |
 | `graph/backend-svg.ts` | `graph-svg-backend.test.ts` |
 | `graph/dot.ts` | `graph-corpus.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `raster-warnings.test.ts` |
@@ -196,8 +196,8 @@ The following 33 source files are not directly imported by any test file:
 | `src/timer.ts` | `options-contract.test.ts` |
 | `src/types.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `render-bom.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
-| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts` |
-| `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `worker-exec-argv.test.ts`, `worker-run.test.ts` |
+| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `worker-reap.test.ts` |
+| `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts` |
 
 ---
 
@@ -251,14 +251,17 @@ The following 33 source files are not directly imported by any test file:
 | `unit/browser-page.test.ts` | 1 files |
 | `unit/browser-pdf-pairs.test.ts` | 3 files |
 | `unit/browser-pinned.test.ts` | 2 files |
+| `unit/browser-profile.test.ts` | 1 files |
 | `unit/browser-proxy.test.ts` | 1 files |
 | `unit/browser-stage.test.ts` | 5 files |
+| `unit/browser-wait-exit.test.ts` | 1 files |
 | `unit/cad-build.test.ts` | 7 files |
 | `unit/cad-deep-nesting.test.ts` | 6 files |
 | `unit/cad-document.test.ts` | 2 files |
 | `unit/cad-names.test.ts` | 12 files |
 | `unit/cad-numeric-contract.test.ts` | 7 files |
 | `unit/cad-walk-order.test.ts` | 2 files |
+| `unit/cleanup-failure.test.ts` | 1 files |
 | `unit/config-assets.test.ts` | 3 files |
 | `unit/config.test.ts` | 1 files |
 | `unit/errors.test.ts` | 1 files |
@@ -325,12 +328,16 @@ The following 33 source files are not directly imported by any test file:
 | `unit/plot-registry.test.ts` | 2 files |
 | `unit/plot-svg.test.ts` | 2 files |
 | `unit/plot-ticks.test.ts` | 2 files |
+| `unit/process-guard.test.ts` | 1 files |
 | `unit/process-list.test.ts` | 0 files |
 | `unit/raster-init.test.ts` | 0 files |
 | `unit/raster-warnings.test.ts` | 2 files |
 | `unit/raster.test.ts` | 1 files |
 | `unit/readme-mermaid.test.ts` | 0 files |
+| `unit/reap-job.test.ts` | 3 files |
 | `unit/render-bom.test.ts` | 3 files |
+| `unit/render-cleanup.test.ts` | 3 files |
+| `unit/render-page-config.test.ts` | 2 files |
 | `unit/render.test.ts` | 4 files |
 | `unit/review-page.test.ts` | 0 files |
 | `unit/svg-animation.test.ts` | 1 files |
@@ -362,4 +369,5 @@ The following 33 source files are not directly imported by any test file:
 | `unit/three-pinned.test.ts` | 1 files |
 | `unit/version.test.ts` | 1 files |
 | `unit/worker-exec-argv.test.ts` | 1 files |
+| `unit/worker-reap.test.ts` | 3 files |
 | `unit/worker-run.test.ts` | 2 files |
