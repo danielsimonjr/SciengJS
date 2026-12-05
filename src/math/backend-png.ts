@@ -1,7 +1,7 @@
 import { RenderError } from "../errors.ts";
 import { readScale, svgDocumentToPng } from "../graph/backend-png.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
-import { mathToSvg } from "./tex.ts";
+import { requestToSvg } from "./source.ts";
 
 /** Renders math to png: the SVG of the formula, then the PNG of that SVG at the option scale. */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
@@ -11,6 +11,6 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     }
   }
   const scale = readScale(request.options);
-  const svg = await mathToSvg(String(request.source), { display: true, maxChemChars: request.settings.maxChemChars });
+  const svg = await requestToSvg(request);
   return svgDocumentToPng(svg, request, scale);
 }

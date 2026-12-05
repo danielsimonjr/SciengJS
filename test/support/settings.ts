@@ -22,6 +22,7 @@ export function testSettings(overrides: Partial<BackendSettings> = {}): BackendS
     maxCadNodes: 10000,
     maxCadFacets: 2000000,
     maxChemChars: 1000,
+    maxMathChars: 8000,
     cacheDir: path.join(tmpdir(), "scieng-test-cache"),
     texBundleUrl: "file:///scieng-test-no-bundles/",
     ...overrides,
