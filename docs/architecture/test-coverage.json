@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 203,
+    "totalTestFiles": 204,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -1148,6 +1148,7 @@
     "test/mutation/run-mutants-policy.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/audit-gate.test.mjs": [],
+    "test/scripts/browser-soak.test.mjs": [],
     "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
       "src/types.ts",
