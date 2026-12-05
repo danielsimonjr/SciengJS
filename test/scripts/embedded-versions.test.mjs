@@ -1,19 +1,18 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { versionStrings } from "../../scripts/embedded-versions.mjs";
 
 const root = resolve(import.meta.dir, "..", "..");
 const data = JSON.parse(readFileSync(join(root, "test/support/embedded-floors.json"), "utf8"));
 const asset = readFileSync(join(root, data.asset), "utf8");
 const notices = readFileSync(join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
+const licences = readFileSync(join(root, "assets/licenses/mermaid-bundle.txt"), "utf8");
 
 const parts = (v) => v.split(".").map(Number);
 /** Negative, zero or positive: the order of two versions of the form x.y.z. */
 const compare = (a, b) => parts(a).reduce((acc, n, i) => (acc !== 0 ? acc : n - parts(b)[i]), 0);
-const embedded = (component) => {
-  const found = [...new Set([...asset.matchAll(new RegExp(component.pattern, "g"))].map((m) => m[1]))];
-  return found;
-};
+const embedded = (component) => versionStrings(component, asset);
 
 describe("the components that mermaid.min.js embeds", () => {
   test("each component has one version string in the build", () => {
@@ -55,6 +54,13 @@ describe("the components that mermaid.min.js embeds", () => {
 
   test("the notices state the embedded versions of the build", () => {
     for (const c of data.components) expect(notices).toContain(`${c.noticesLine}${embedded(c)[0]}`);
+  });
+
+  test("the licence file names the embedded version of each component, and no other version of it", () => {
+    for (const c of data.components) {
+      const named = [...licences.matchAll(new RegExp(`^==== ${c.name}@(\\S+) `, "gm"))].map((m) => m[1]);
+      expect([c.name, named]).toEqual([c.name, embedded(c)]);
+    }
   });
 
   test("the floor is not above the embedded version, so a lower build fails and the current build passes", () => {
