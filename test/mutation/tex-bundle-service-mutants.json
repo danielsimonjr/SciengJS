@@ -1,0 +1,303 @@
+{
+  "needs": [
+    "tex-bundles"
+  ],
+  "mutants": [
+    {
+      "id": "bs-1",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "if (kept?.sha256 === sha256 && kept.load === load && kept.source === source) return kept.files;",
+      "replacement": "if (kept?.sha256 === sha256 && kept.load !== load && kept.source === source) return kept.files;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-2",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "if (processFiles.get(name)?.files === files) processFiles.delete(name);",
+      "replacement": "if (processFiles.get(name)?.files === files) processFiles.get(name);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-3",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "processFiles.set(name, { sha256, load, source, files });",
+      "replacement": "processFiles.set(\"core\", { sha256, load, source, files });",
+      "equivalent": null
+    },
+    {
+      "id": "bs-4",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "const kept = processFiles.get(name);\n  if (kept?.sha256 === sha256",
+      "replacement": "const kept = processFiles.get(name);\n  if (kept?.sha256 !== sha256",
+      "equivalent": null
+    },
+    {
+      "id": "bs-5",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "if (!names.every((n) => typeof n === \"string\" && known.includes(n))) return undefined;",
+      "replacement": "if (!names.some((n) => typeof n === \"string\" && known.includes(n))) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-6",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "if (typeof id !== \"number\" || !Array.isArray(names)) return undefined;",
+      "replacement": "if (!Array.isArray(names)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-7",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "if (typeof id !== \"number\" || !Array.isArray(names)) return undefined;",
+      "replacement": "if (typeof id !== \"number\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-8",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "? { id, error: { code: err.code, message: err.message } }",
+      "replacement": "? { id, error: { code: \"E_INTERNAL\", message: err.message } }",
+      "equivalent": null
+    },
+    {
+      "id": "bs-9",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": ": { id, error: { code: \"E_INTERNAL\", message: `the TeX bundle service failed:",
+      "replacement": ": { id, error: { code: \"E_STAGE_MISSING\", message: `the TeX bundle service failed:",
+      "equivalent": null
+    },
+    {
+      "id": "bs-10",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "return { id: request.id, files: new Map(request.names.map((name, i) => [name, loaded[i]!] as const)) };",
+      "replacement": "return { id: request.id, files: new Map(request.names.map((name, i) => [name, loaded[i]!] as const).reverse()) };",
+      "equivalent": null
+    },
+    {
+      "id": "bs-11",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "return { id: request.id, files: new Map(request.names.map((name, i) => [name, loaded[i]!] as const)) };",
+      "replacement": "return { id: request.id, files: new Map(request.names.map((name) => [name, loaded[0]!] as const)) };",
+      "equivalent": null
+    },
+    {
+      "id": "bs-12",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "if (reply?.id !== id) return;",
+      "replacement": "if (reply?.id === undefined) return;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-13",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "const code = (RENDER_ERROR_CODES as readonly string[]).includes(reply.error.code) ? reply.error.code : \"E_INTERNAL\";",
+      "replacement": "const code = reply.error.code;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-14",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "} else if (reply.files === undefined) {",
+      "replacement": "} else if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "bs-15",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "port.addEventListener(\"close\", onClose);\n    port.start();",
+      "replacement": "port.start();",
+      "equivalent": null
+    },
+    {
+      "id": "bs-16",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "      port.removeEventListener(\"message\", onMessage);\n      port.removeEventListener(\"close\", onClose);",
+      "replacement": "      port.removeEventListener(\"message\", onMessage);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-17",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "      port.removeEventListener(\"message\", onMessage);\n      port.removeEventListener(\"close\", onClose);",
+      "replacement": "      port.removeEventListener(\"close\", onClose);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-18",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "return { port: port2, close: () => port1.close() };",
+      "replacement": "return { port: port2, close: () => undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "bs-19",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "original": "const loaded = await Promise.all(request.names.map((name) => texBundleFiles(name, settings, load)));",
+      "replacement": "const loaded = await Promise.all(request.names.map((name) => load(settings, name)));",
+      "equivalent": null
+    },
+    {
+      "id": "cw-1",
+      "file": "src/core.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "if (service !== undefined) settings.texBundles = service.port;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "cw-2",
+      "file": "src/core.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "...(service === undefined ? {} : { ports: [service.port] }),",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "cw-3",
+      "file": "src/core.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "} finally {\n    service?.close();\n  }",
+      "replacement": "} finally {\n  }",
+      "equivalent": null
+    },
+    {
+      "id": "cw-4",
+      "file": "src/core.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "} finally {\n    service?.close();\n  }",
+      "replacement": "} catch (e) {\n    throw e;\n  }\n  service?.close();",
+      "equivalent": null
+    },
+    {
+      "id": "cw-5",
+      "file": "src/worker/run.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "...(data.ports === undefined ? {} : { transferList: [...data.ports] })",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "cw-6",
+      "file": "src/registry.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "\"tikz:svg\": { backend: \"tex/etex\", moduleUrl: backendUrl(\"tex/backend-svg\"), preload: texPreload, serve: texServe },",
+      "replacement": "\"tikz:svg\": { backend: \"tex/etex\", moduleUrl: backendUrl(\"tex/backend-svg\"), preload: texPreload },",
+      "equivalent": null
+    },
+    {
+      "id": "cw-7",
+      "file": "src/registry.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "\"tikz:png\": { backend: \"tex/etex+raster/resvg\", moduleUrl: backendUrl(\"tex/backend-png\"), preload: texPreload, serve: texServe },",
+      "replacement": "\"tikz:png\": { backend: \"tex/etex+raster/resvg\", moduleUrl: backendUrl(\"tex/backend-png\"), preload: texPreload },",
+      "equivalent": null
+    },
+    {
+      "id": "cw-8",
+      "file": "src/registry.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "\"tikz:pdf\": { backend: \"tex/etex+browser/chromium\", moduleUrl: backendUrl(\"tex/backend-pdf\"), preload: texPreload, serve: texServe },",
+      "replacement": "\"tikz:pdf\": { backend: \"tex/etex+browser/chromium\", moduleUrl: backendUrl(\"tex/backend-pdf\"), preload: texPreload },",
+      "equivalent": null
+    },
+    {
+      "id": "cw-9",
+      "file": "src/tex/stage.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "if (names.length === 0) return new Map();",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "cw-10",
+      "file": "src/tex/stage.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "return port === undefined ? loadBundles(names, settings) : requestBundles(port, names);",
+      "replacement": "return loadBundles(names, settings);",
+      "equivalent": null
+    },
+    {
+      "id": "cw-11",
+      "file": "src/tex/stage.ts",
+      "test": "test/unit/tex-bundle-wiring.test.ts",
+      "original": "return port === undefined ? loadBundles(names, settings) : requestBundles(port, names);",
+      "replacement": "return requestBundles(port!, names);",
+      "equivalent": null
+    },
+    {
+      "id": "cw-12",
+      "file": "src/tex/stage.ts",
+      "test": "test/integration/tikz-render.test.ts",
+      "original": "(await loadExtra(extra, bundleSettings, settings.texBundles)).values()",
+      "replacement": "(await loadExtra(extra, bundleSettings, undefined)).values()",
+      "equivalent": null
+    },
+    {
+      "id": "bs-20",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "equivalent": null,
+      "original": "if (kept?.sha256 === sha256 && kept.load === load && kept.source === source) return kept.files;",
+      "replacement": "if (kept?.sha256 === sha256 && kept.load === load) return kept.files;"
+    },
+    {
+      "id": "bs-21",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "equivalent": null,
+      "original": "if (kept?.sha256 === sha256 && kept.load === load && kept.source === source) return kept.files;",
+      "replacement": "if (kept?.sha256 === sha256 && kept.load === load && kept.source !== source) return kept.files;"
+    },
+    {
+      "id": "bs-22",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "equivalent": null,
+      "original": "JSON.stringify([settings.texBundleUrl, settings.cacheDir])",
+      "replacement": "JSON.stringify([settings.texBundleUrl])"
+    },
+    {
+      "id": "bs-23",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "equivalent": null,
+      "original": "JSON.stringify([settings.texBundleUrl, settings.cacheDir])",
+      "replacement": "JSON.stringify([settings.cacheDir])"
+    },
+    {
+      "id": "bs-24",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "equivalent": null,
+      "original": "JSON.stringify([settings.texBundleUrl, settings.cacheDir])",
+      "replacement": "JSON.stringify([settings.texBundleUrl, settings.cacheDir, settings.timeoutMs])"
+    },
+    {
+      "id": "bs-25",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundle-service.test.ts",
+      "equivalent": null,
+      "original": "JSON.stringify([settings.texBundleUrl, settings.cacheDir])",
+      "replacement": "JSON.stringify([settings.texBundleUrl, settings.cacheDir, settings.allowNetwork])"
+    }
+  ]
+}

@@ -181,7 +181,7 @@ node measure.mjs > node.jsonl
 
 The script reads `samples.json`, checks the SHA-256 of each sample, and prints one JSON object per line. The lines have the kinds `baseline`, `load`, `read` and `summary`.
 
-The CI workflow is `.github/workflows/trial-t2.yml`. It runs on a push to `trial/t2-mesh`. Download the artifacts of the run with:
+The CI workflow was the file `trial-t2.yml` of the workflow folder. It ran on a push to `trial/t2-mesh`. The file is removed from `main`. `git log --diff-filter=D -- .github/workflows/trial-t2.yml` finds its last version. Download the artifacts of the run with:
 
 ```sh
 gh run download 41389917486 -R danielsimonjr/sciengjs

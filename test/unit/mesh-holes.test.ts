@@ -71,4 +71,37 @@ describe("hole callouts in the drawing", () => {
   test("a model with no hole has no callout group", async () => {
     expect(await svgOf(block)).not.toContain("hole-callouts");
   });
+
+  test("the diameter has at most two decimals and no trailing zero", async () => {
+    expect(callouts(await svgOf(without(along([10, 8, -1], drill(1.25, 8)))))).toEqual(["Ø2.5 THRU"]);
+    expect(callouts(await svgOf(without(along([10, 8, -1], drill(1.255, 8)))))).toEqual(["Ø2.51 THRU"]);
+  });
+
+  test("a hole along Z has its callout in the top view, along Y in the front view, and along X in the right view", async () => {
+    const alongZ = along([10, 8, -1], drill(2, 8));
+    // The holes do not cross each other: a crossing hole splits the ring of the other hole.
+    const alongY = along([30, 21, 4.5], { type: "rotate", angles: [90, 0, 0], child: drill(1, 22) });
+    const alongX = along([-1, 10, 1.5], { type: "rotate", angles: [0, 90, 0], child: drill(1.25, 42) });
+    const svg = await svgOf(without(alongZ, alongY, alongX));
+    expect(callouts(svg).sort()).toEqual(["Ø2 THRU", "Ø2.5 THRU", "Ø4 THRU"]);
+    const label = (text: string): [number, number] => {
+      const found = new RegExp(`<text x="([-0-9.]+)" y="([-0-9.]+)"[^>]*>${text}</text>`).exec(svg);
+      expect(found).not.toBeNull();
+      return [Number(found![1]), Number(found![2])];
+    };
+    const [top, front, right] = [label("Ø4 THRU"), label("Ø2 THRU"), label("Ø2.5 THRU")];
+    // The top view is above the front view, and the right view is to the right of the front view.
+    expect(top[1]).toBeLessThan(front[1]);
+    expect(right[0]).toBeGreaterThan(front[0]);
+    expect(right[1]).toBeGreaterThan(top[1]);
+  });
+
+  test("the leader goes 6 mm to the right and 6 mm up on the sheet", async () => {
+    const svg = await svgOf(without(along([10, 8, -1], drill(2, 8))));
+    const group = /<g id="hole-callouts">([\s\S]*?)\n<\/g>/.exec(svg)![1]!;
+    const path = /<path d="M ([-0-9.]+) ([-0-9.]+) L ([-0-9.]+) ([-0-9.]+)"\/>/.exec(group)!;
+    const [x1, y1, x2, y2] = path.slice(1).map(Number) as [number, number, number, number];
+    expect(x2 - x1).toBeCloseTo(6, 3);
+    expect(y1 - y2).toBeCloseTo(6, 3);
+  });
 });

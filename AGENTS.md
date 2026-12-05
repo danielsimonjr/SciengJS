@@ -53,6 +53,7 @@ Each increment runs the gates in the "Gates common to every increment" section.
 
 - The source uses `node:` modules, WASM and web APIs that Node 22 and Bun both provide.
 - The source uses no `Bun.*` API in `src/`. A lint rule enforces this rule.
+- The source uses erasable TypeScript syntax only: no parameter property, no enum and no namespace. Node loads some modules of `src/` as source, and its strip-only mode refuses that syntax. The option `erasableSyntaxOnly` of `tsconfig.build.json` enforces this rule.
 - Every document uses ASD-STE100 Simplified Technical English. `repo-tools ste` checks it.
 
 ## Architecture Constraints

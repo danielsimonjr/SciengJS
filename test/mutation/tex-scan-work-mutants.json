@@ -63,6 +63,14 @@
       "original": "    countRead(at, index);\n    for (; at < index; at += 1)",
       "replacement": "    for (; at < index; at += 1)",
       "equivalent": "the line counter reads each position once, so its count is below the count of the scan and never the largest part of it"
+    },
+    {
+      "id": "sw-9",
+      "file": "src/registry.ts",
+      "test": "test/unit/tex-detect-scale.test.ts",
+      "original": "  return texCoreFiles(settings);",
+      "replacement": "  (await import(\"./tex/detect.ts\")).detectBundles(source);\n  return texCoreFiles(settings);",
+      "equivalent": null
     }
   ]
 }

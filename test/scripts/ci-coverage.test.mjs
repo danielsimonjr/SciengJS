@@ -11,7 +11,7 @@ const tracked = () => execFileSync("git", ["ls-files", "-z"], { cwd: root, encod
 const workflowsOf = () => {
   const folder = join(root, config.workflowFolder);
   return readdirSync(folder)
-    .filter((name) => /\.ya?ml$/.test(name) && !new RegExp(config.ignoredWorkflows).test(name))
+    .filter((name) => /\.ya?ml$/.test(name))
     .map((name) => ({ name, text: readFileSync(join(folder, name), "utf8") }));
 };
 
