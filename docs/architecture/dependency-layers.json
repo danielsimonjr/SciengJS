@@ -4565,7 +4565,7 @@
         ]
       },
       "src/mesh/viewer.ts": {
-        "description": "A page that views one glTF binary. The page embeds the glb as base64 text and loads the pinned Three.js modules",
+        "description": "The JSON text of a value for the body of a script element. Each < becomes the six characters backslash, u, 0, 0, 3 and",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4585,12 +4585,14 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "jsonForScript",
           "viewerPageHtml"
         ],
         "interfaces": [
           "ViewerOptions"
         ],
         "functions": [
+          "jsonForScript",
           "viewerPageHtml"
         ]
       },
