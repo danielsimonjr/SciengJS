@@ -175,14 +175,6 @@
    "original": "  if (singleton !== undefined) rmSync(singleton, { recursive: true, force: true });",
    "replacement": "  void singleton;",
    "equivalent": null
-  },
-  {
-   "id": "life-25",
-   "file": "src/worker/run.ts",
-   "test": "test/integration/browser-lifetime.test.ts",
-   "original": "mustSweep: process.platform !== \"win32\" && browsers.length > 0,",
-   "replacement": "mustSweep: false,",
-   "equivalent": null
   }
  ]
 }
