@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 141 |
-| Total Test Files | 189 |
+| Total Test Files | 190 |
 | Source Files with Tests | 105 |
 | Source Files without Tests | 36 |
 | Coverage (raw, direct-import) | **74.5%** |
@@ -391,6 +391,7 @@ The following 36 source files are not directly imported by any test file:
 | `unit/tex-libraries.test.ts` | 2 files |
 | `unit/tex-limits.test.ts` | 2 files |
 | `unit/tex-preamble.test.ts` | 3 files |
+| `unit/tex-render-gate.test.ts` | 0 files |
 | `unit/tex-specials.test.ts` | 1 files |
 | `unit/tex-svg-sanitize.test.ts` | 1 files |
 | `unit/tex-tfm.test.ts` | 1 files |
