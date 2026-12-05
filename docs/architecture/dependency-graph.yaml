@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 442
+  totalFiles: 444
   totalModules: 3
-  totalExports: 1038
+  totalExports: 1040
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -4025,6 +4025,8 @@ modules:
         - TexEngine
         - RenderTexOptions
         - RenderTexResult
+        - firstTexError
+        - fontNotLoadable
         - renderTex
     src/tex/run.ts:
       externalDependencies: []
@@ -4872,6 +4874,28 @@ modules:
           imports:
             - invariantFaults
             - PAYLOADS
+          typeOnly: false
+      exports: []
+    test/integration/tex-font-rdf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - renderTikzSvg
           typeOnly: false
       exports: []
     test/integration/tex-libraries.test.ts:
@@ -9332,6 +9356,17 @@ modules:
             - DviBuilder
           typeOnly: false
       exports: []
+    test/unit/tex-font-missing.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/tex/render.ts
+          imports:
+            - firstTexError
+            - fontNotLoadable
+          typeOnly: false
+      exports: []
     test/unit/tex-host-names.test.ts:
       externalDependencies:
         - bun:test
@@ -9671,11 +9706,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 442
-  totalSourceFiles: 442
+  totalTypeScriptFiles: 444
+  totalSourceFiles: 444
   totalModules: 3
-  totalLinesOfCode: 57526
-  totalExports: 1038
+  totalLinesOfCode: 57718
+  totalExports: 1040
   entryRoots: 134
   reachableFiles: 135
   dormantFiles: 7
@@ -9693,7 +9728,7 @@ statistics:
   typeOnlyFilesInCycles: 2
   totalClasses: 11
   totalInterfaces: 192
-  totalFunctions: 456
+  totalFunctions: 458
   totalTypeGuards: 9
   totalEnums: 0
   totalConstants: 128

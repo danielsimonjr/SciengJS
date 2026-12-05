@@ -147,6 +147,11 @@ jobs:
       - name: Library gate (every library, name tables and preamble lines)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-libraries.test.ts
 
+      # A font that no bundle holds rejects with E_UNSUPPORTED that names the font. The pgf rdf library draws its
+      # picture, and the sanitiser removes the RDF attributes of the groups, with one warning for each.
+      - name: Font and rdf gate
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-font-rdf.test.ts
+
       # The specials of a source cannot write markup outside the allow-list: svg, png and, where the runner has Chrome, pdf.
       # A listener on 127.0.0.1 must see no request.
       - name: Special markup gate (svg, png, pdf)
