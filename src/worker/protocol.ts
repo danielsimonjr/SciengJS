@@ -22,6 +22,8 @@ export interface BackendSettings {
   maxCadNodes: number;
   /** The facet limit of one CAD model. */
   maxCadFacets: number;
+  /** The cap of the sum of the \ce and \pu argument lengths of one math source, in characters. */
+  maxChemChars: number;
   /** The size limit of one remote image body, in bytes. */
   maxImageBytes: number;
   /** The cache folder. The tex stage keeps its bundles there. */
