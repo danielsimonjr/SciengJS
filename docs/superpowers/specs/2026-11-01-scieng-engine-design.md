@@ -485,6 +485,22 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - A `png` scale that gives a side of less than 1 pixel rejects with `E_INPUT`, and the message names the option `scale`.
 
 
+#### The options of a render
+
+- One table in `src/options.ts` lists the options of each pair of input type and output format. Each option has a kind (`boolean`, `number`, `string` or `enum`), its range or its allowed values, and one line of documentation. The table is the one source of three things. The three are the TypeScript type of `options` for the pair, the check that `render` runs, and the option tables of the README. A test compares the option tables of the README with the table.
+- `render` checks the options after it finds the pair and before it starts a worker. These cases reject with `E_INPUT`:
+  - a key that the table does not list for the pair;
+  - a value of the wrong kind;
+  - a number outside its range;
+  - a string of the wrong length;
+  - an enum value that is not allowed.
+- The message names the option and what the option allows.
+- A key with the value `undefined` counts as absent. A key that the table does not list rejects also when its value is `undefined`.
+- A pair that the table lists with no option takes no option.
+- The check of a number uses the range helper of the configuration (`src/range.ts`). Options and configuration values are two sets of names: a bad configuration value rejects with `E_CONFIG`, and a bad option rejects with `E_INPUT`.
+- The type of `options` follows the pair. An unknown key in an object literal is a compile error, and the run-time check rejects the same key with `E_INPUT`. A pair that this release does not support keeps an open option type, because the pair rejects with `E_UNSUPPORTED` before the options.
+- A rule that spans several options stays in the backend and rejects with `E_INPUT`. Two examples are `ibd` that needs `root`, and the pixel count of a `png` from `width`, `height` and `scale`.
+
 ### Nesting and the call stack (invariant I3)
 
 - No source can fill the call stack of a walk, and no walk pays a cost that grows with the square of the depth.
