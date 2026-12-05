@@ -1,11 +1,11 @@
 {
-  "totalFiles": 469,
+  "totalFiles": 470,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 281,
+    "test": 282,
     "tool": 46,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 46,
     "src": 142,
-    "tests": 281
+    "tests": 282
   },
   "byPackage": {
-    "(root)": 334,
+    "(root)": 335,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -194,7 +194,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 321
+      "loc": 322
     },
     {
       "file": "src/core.ts",
@@ -2659,6 +2659,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 118
+    },
+    {
+      "file": "test/unit/readme-config.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 88
     },
     {
       "file": "test/unit/readme-mermaid.test.ts",

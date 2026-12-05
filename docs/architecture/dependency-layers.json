@@ -117,6 +117,7 @@
         "workspaceDependencies": [],
         "exports": [
           "DEFAULT_ASSETS_URL",
+          "ENV",
           "defaultTexBundleUrl",
           "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
@@ -132,6 +133,7 @@
         ],
         "constants": [
           "DEFAULT_ASSETS_URL",
+          "ENV",
           "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB"
         ]

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 205,
+    "totalTestFiles": 206,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -290,6 +290,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/readme-config.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -1744,6 +1745,9 @@
     ],
     "test/unit/raster.test.ts": [
       "src/raster/index.ts"
+    ],
+    "test/unit/readme-config.test.ts": [
+      "src/config.ts"
     ],
     "test/unit/readme-mermaid.test.ts": [],
     "test/unit/reap-job.test.ts": [
