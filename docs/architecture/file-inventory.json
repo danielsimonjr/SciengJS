@@ -1384,7 +1384,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 169
+      "loc": 180
     },
     {
       "file": "test/smoke/smoke.mjs",

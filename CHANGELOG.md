@@ -31,6 +31,7 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Changed
 
+- The four trial workflows (`trial-t1.yml` to `trial-t4.yml`) are removed. Each ran only on a push to a trial branch. The result of each trial stays in `docs/analysis`. `test/support/ci-coverage.json` no longer has the key `ignoredWorkflows`, and `test/scripts/workflow-policy.test.mjs` fails on a workflow that is a trial. The workflow folder holds `ci.yml`, `tex.yml` and `mutation.yml` (after the mutation change) and nothing else.
 - `bun run typecheck` checks both TypeScript projects, `tsconfig.json` and `tsconfig.build.json`. Before, a Bun-only name in `src/` (`Bun.version`) and a declaration error (TS4094) passed the typecheck and failed the build.
 - The lockfile moves `minimatch` from 11.0.8 to 11.0.10 (GHSA-3924-r96c-gp9w, in the closure of `@mathjax/src`). It moves `dompurify` from 3.4.17 to 3.5.0 (GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j, a dependency of Mermaid). The Mermaid build asset embeds its own DOMPurify, so the engine output does not change.
 - The package ships no source map. The 117 `.js.map` files (578751 bytes) pointed at `src/`, which the package does not ship, and held no source text, so a debugger showed "source not found". `tsconfig.build.json` sets `sourceMap` to `false`, and the release guard refuses a tarball with a `.map` file.
