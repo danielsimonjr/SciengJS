@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 435
+  totalFiles: 438
   totalModules: 3
-  totalExports: 1026
+  totalExports: 1032
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -4258,6 +4258,8 @@ modules:
       exports:
         - WorkerExit
         - WorkerLimits
+        - DEFAULT_REAP_WAIT_MS
+        - DEFAULT_TERMINATE_WAIT_MS
         - JOB_PREFIX
         - reapJob
         - ReapDeps
@@ -4549,6 +4551,14 @@ modules:
           imports:
             - TEST_PROFILE_REMOVE_MS
           typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - withPrivateTmp
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/integration/browser-svg-page-policy.test.ts:
       externalDependencies:
@@ -4729,6 +4739,10 @@ modules:
           imports:
             - TEST_PROFILE_REMOVE_MS
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/integration/page-checker.test.ts:
       externalDependencies:
@@ -4746,6 +4760,10 @@ modules:
         - file: test/support/process-list.ts
           imports:
             - processesHolding
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/integration/pdf-pages.test.ts:
@@ -5563,6 +5581,12 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/support/limits.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - LIMITS
     test/support/mermaid-page-probe.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5666,6 +5690,17 @@ modules:
         - decodePng
         - countDarkPixels
         - countOpaquePixels
+    test/support/private-tmp.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies: []
+      exports:
+        - RemoveOptions
+        - removeTempFolder
+        - withPrivateTmp
     test/support/process-list.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7957,6 +7992,10 @@ modules:
           imports:
             - testSettings
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/mesh-unit-scan.test.ts:
       externalDependencies:
@@ -8068,6 +8107,10 @@ modules:
           imports:
             - readGlb
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/nesting-scan.test.ts:
       externalDependencies:
@@ -8166,9 +8209,14 @@ modules:
       externalDependencies:
         - bun:test
       nodeDependencies:
+        - node:child_process
         - node:fs
         - node:path
-      internalDependencies: []
+      internalDependencies:
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/options-contract.test.ts:
       externalDependencies:
@@ -8212,6 +8260,10 @@ modules:
             - rejection
             - rejectionOf
             - resolved
+          typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - withPrivateTmp
           typeOnly: false
       exports: []
     test/unit/options-render.test.ts:
@@ -8362,6 +8414,10 @@ modules:
         - file: test/support/test-registry.ts
           imports:
             - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/unit/plot-pdf.test.ts:
@@ -8649,6 +8705,19 @@ modules:
             - writeRecord
           typeOnly: false
       exports: []
+    test/unit/remove-temp-folder.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: test/support/private-tmp.ts
+          imports:
+            - removeTempFolder
+          typeOnly: false
+      exports: []
     test/unit/render-bom.test.ts:
       externalDependencies:
         - bun:test
@@ -8823,6 +8892,10 @@ modules:
           imports:
             - invariantFaults
             - PAYLOADS
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/unit/svg-sanitize.test.ts:
@@ -9364,6 +9437,10 @@ modules:
             - THREE_MODULES
             - THREE_VERSION
           typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
       exports: []
     test/unit/version.test.ts:
       externalDependencies:
@@ -9438,6 +9515,8 @@ modules:
       internalDependencies:
         - file: src/worker/run.ts
           imports:
+            - DEFAULT_REAP_WAIT_MS
+            - DEFAULT_TERMINATE_WAIT_MS
             - runInWorker
           typeOnly: false
         - file: src/errors.ts
@@ -9477,13 +9556,17 @@ modules:
           imports:
             - rejectionOf
           typeOnly: false
+        - file: test/support/private-tmp.ts
+          imports:
+            - removeTempFolder
+          typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 435
-  totalSourceFiles: 435
+  totalTypeScriptFiles: 438
+  totalSourceFiles: 438
   totalModules: 3
-  totalLinesOfCode: 56475
-  totalExports: 1026
+  totalLinesOfCode: 56762
+  totalExports: 1032
   entryRoots: 132
   reachableFiles: 133
   dormantFiles: 7
@@ -9500,11 +9583,11 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 9
-  totalInterfaces: 189
-  totalFunctions: 453
+  totalInterfaces: 190
+  totalFunctions: 455
   totalTypeGuards: 9
   totalEnums: 0
-  totalConstants: 126
+  totalConstants: 129
   totalReExports: 203
 reachability:
   roots:

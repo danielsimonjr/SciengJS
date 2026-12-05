@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 435,
+    "totalFiles": 438,
     "totalModules": 3,
-    "totalExports": 1026
+    "totalExports": 1032
   },
   "modules": {
     "tools": {
@@ -6198,6 +6198,8 @@
         "exports": [
           "WorkerExit",
           "WorkerLimits",
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS",
           "JOB_PREFIX",
           "reapJob",
           "ReapDeps",
@@ -6624,6 +6626,20 @@
               "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "withPrivateTmp"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -6918,6 +6934,13 @@
               "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -6944,6 +6967,13 @@
             "file": "test/support/process-list.ts",
             "imports": [
               "processesHolding"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -8083,6 +8113,14 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/support/limits.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "LIMITS"
+        ]
+      },
       "test/support/mermaid-page-probe.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -8223,6 +8261,20 @@
           "decodePng",
           "countDarkPixels",
           "countOpaquePixels"
+        ]
+      },
+      "test/support/private-tmp.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "RemoveOptions",
+          "removeTempFolder",
+          "withPrivateTmp"
         ]
       },
       "test/support/process-list.ts": {
@@ -11864,6 +11916,13 @@
               "testSettings"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -12043,6 +12102,13 @@
               "readGlb"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -12204,10 +12270,19 @@
           "bun:test"
         ],
         "nodeDependencies": [
+          "node:child_process",
           "node:fs",
           "node:path"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/unit/options-contract.test.ts": {
@@ -12273,6 +12348,13 @@
               "rejection",
               "rejectionOf",
               "resolved"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "withPrivateTmp"
             ],
             "typeOnly": false
           }
@@ -12505,6 +12587,13 @@
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -12956,6 +13045,26 @@
         ],
         "exports": []
       },
+      "test/unit/remove-temp-folder.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "removeTempFolder"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/render-bom.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -13231,6 +13340,13 @@
             "imports": [
               "invariantFaults",
               "PAYLOADS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -14083,6 +14199,13 @@
               "THREE_VERSION"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -14202,6 +14325,8 @@
           {
             "file": "src/worker/run.ts",
             "imports": [
+              "DEFAULT_REAP_WAIT_MS",
+              "DEFAULT_TERMINATE_WAIT_MS",
               "runInWorker"
             ],
             "typeOnly": false
@@ -14264,6 +14389,13 @@
               "rejectionOf"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/private-tmp.ts",
+            "imports": [
+              "removeTempFolder"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -14271,11 +14403,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 435,
-    "totalSourceFiles": 435,
+    "totalTypeScriptFiles": 438,
+    "totalSourceFiles": 438,
     "totalModules": 3,
-    "totalLinesOfCode": 56475,
-    "totalExports": 1026,
+    "totalLinesOfCode": 56762,
+    "totalExports": 1032,
     "entryRoots": 132,
     "reachableFiles": 133,
     "dormantFiles": 7,
@@ -14292,11 +14424,11 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 9,
-    "totalInterfaces": 189,
-    "totalFunctions": 453,
+    "totalInterfaces": 190,
+    "totalFunctions": 455,
     "totalTypeGuards": 9,
     "totalEnums": 0,
-    "totalConstants": 126,
+    "totalConstants": 129,
     "totalReExports": 203
   },
   "reachability": {

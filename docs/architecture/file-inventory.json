@@ -1,11 +1,11 @@
 {
-  "totalFiles": 435,
+  "totalFiles": 438,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 133,
     "test-only": 0,
     "orphan": 7,
-    "test": 251,
+    "test": 254,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 44,
     "src": 140,
-    "tests": 251
+    "tests": 254
   },
   "byPackage": {
-    "(root)": 302,
+    "(root)": 305,
     "@danielsimonjr/sciengjs": 133
   },
   "files": [
@@ -33,7 +33,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 99
+      "loc": 117
     },
     {
       "file": "scripts/mermaid-licenses.mjs",
@@ -978,7 +978,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 262
+      "loc": 266
     },
     {
       "file": "src/worker/thrown.ts",
@@ -1062,7 +1062,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 187
+      "loc": 196
     },
     {
       "file": "test/integration/browser-svg-page-policy.test.ts",
@@ -1104,14 +1104,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 163
+      "loc": 165
     },
     {
       "file": "test/integration/page-checker.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 124
+      "loc": 125
     },
     {
       "file": "test/integration/pdf-pages.test.ts",
@@ -1440,7 +1440,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 100
+      "loc": 131
     },
     {
       "file": "test/scripts/workflow-policy.test.mjs",
@@ -1527,6 +1527,13 @@
       "loc": 19
     },
     {
+      "file": "test/support/limits.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 27
+    },
+    {
       "file": "test/support/mermaid-page-probe.ts",
       "package": "(root)",
       "area": "tests",
@@ -1567,6 +1574,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 114
+    },
+    {
+      "file": "test/support/private-tmp.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 73
     },
     {
       "file": "test/support/process-list.ts",
@@ -2287,7 +2301,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 83
+      "loc": 87
     },
     {
       "file": "test/unit/mesh-unit-scan.test.ts",
@@ -2308,7 +2322,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 149
+      "loc": 153
     },
     {
       "file": "test/unit/nesting-scan.test.ts",
@@ -2336,14 +2350,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 35
+      "loc": 44
     },
     {
       "file": "test/unit/options-contract.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 186
+      "loc": 189
     },
     {
       "file": "test/unit/options-render.test.ts",
@@ -2392,7 +2406,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 87
+      "loc": 91
     },
     {
       "file": "test/unit/plot-pdf.test.ts",
@@ -2486,6 +2500,13 @@
       "loc": 272
     },
     {
+      "file": "test/unit/remove-temp-folder.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 83
+    },
+    {
       "file": "test/unit/render-bom.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2539,7 +2560,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 201
+      "loc": 202
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",
@@ -2714,7 +2735,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 60
+      "loc": 64
     },
     {
       "file": "test/unit/version.test.ts",
@@ -2742,14 +2763,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 97
+      "loc": 106
     },
     {
       "file": "test/unit/worker-wasm-limit.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 152
+      "loc": 153
     },
     {
       "file": "tools/options-readme.ts",

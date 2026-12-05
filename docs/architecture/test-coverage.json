@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 139,
-    "totalTestFiles": 184,
+    "totalTestFiles": 185,
     "testedCount": 103,
     "untestedCount": 36,
     "coveragePercent": "74.1",
@@ -1627,6 +1627,7 @@
       "src/worker/run.ts",
       "src/browser/reap.ts"
     ],
+    "test/unit/remove-temp-folder.test.ts": [],
     "test/unit/render-bom.test.ts": [
       "src/core.ts",
       "src/registry.ts",

@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 139 |
-| Total Test Files | 184 |
+| Total Test Files | 185 |
 | Source Files with Tests | 103 |
 | Source Files without Tests | 36 |
 | Coverage (raw, direct-import) | **74.1%** |
@@ -359,6 +359,7 @@ The following 36 source files are not directly imported by any test file:
 | `unit/raster.test.ts` | 1 files |
 | `unit/readme-mermaid.test.ts` | 0 files |
 | `unit/reap-job.test.ts` | 4 files |
+| `unit/remove-temp-folder.test.ts` | 0 files |
 | `unit/render-bom.test.ts` | 3 files |
 | `unit/render-cleanup.test.ts` | 3 files |
 | `unit/render-page-config.test.ts` | 2 files |

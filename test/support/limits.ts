@@ -9,7 +9,7 @@
 export const LIMITS = {
   /** The page-checker teardown test: one check and up to two listings. Worst 24.2 s per listing at 48 busy; the check is a browserRenderMs case. */
   pageCheckerTestMs: 180000,
-  /** One git ls-files scan of src and test (no-sandbox-flag). */
+  /** One git ls-files scan of src and test (the sandbox flag test). Worst not measured under load; idle runs take about 1.3 s. */
   sourceScanMs: 60000,
   /** One browser render in a test. Worst 48.6 s (mesh-viewer) at 48 busy. */
   browserRenderMs: 170000,
