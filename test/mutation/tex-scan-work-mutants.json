@@ -2,7 +2,7 @@
   "mutants": [
     {
       "id": "sw-1",
-      "file": "src/tex/scan-work.ts",
+      "file": "src/scan-work.ts",
       "test": "test/unit/tex-detect-scale.test.ts",
       "original": "scanWork.characters += n;",
       "replacement": "scanWork.characters = n;",
@@ -10,7 +10,7 @@
     },
     {
       "id": "sw-2",
-      "file": "src/tex/scan-work.ts",
+      "file": "src/scan-work.ts",
       "test": "test/unit/tex-detect-scale.test.ts",
       "original": "if (scanWork.characters > scanWork.limit) throw",
       "replacement": "if (scanWork.characters >= scanWork.limit) throw",
@@ -18,7 +18,7 @@
     },
     {
       "id": "sw-3",
-      "file": "src/tex/scan-work.ts",
+      "file": "src/scan-work.ts",
       "test": "test/unit/tex-detect-scale.test.ts",
       "original": "if (to > from) count(to - from);",
       "replacement": "count(to - from);",
@@ -26,7 +26,7 @@
     },
     {
       "id": "sw-4",
-      "file": "src/tex/scan-work.ts",
+      "file": "src/scan-work.ts",
       "test": "test/unit/tex-detect-scale.test.ts",
       "original": "countRead(from, at < 0 ? text.length : at + needle.length);",
       "replacement": "countRead(from, at < 0 ? from : at + needle.length);",
@@ -34,7 +34,7 @@
     },
     {
       "id": "sw-5",
-      "file": "src/tex/scan-work.ts",
+      "file": "src/scan-work.ts",
       "test": "test/unit/tex-detect-scale.test.ts",
       "original": "countRead(from, at < 0 ? text.length : at + needle.length);",
       "replacement": "countRead(from, at < 0 ? text.length : at);",

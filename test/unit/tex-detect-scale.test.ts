@@ -5,7 +5,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { render } from "../../src/index.ts";
 import { detectBundles, sanitize, seeker } from "../../src/tex/detect.ts";
 import { splitPreamble } from "../../src/tex/preamble.ts";
-import { count, countRead, indexFrom, ScanLimitError, scanWork } from "../../src/tex/scan-work.ts";
+import { count, countRead, indexFrom, ScanLimitError, scanWork } from "../../src/scan-work.ts";
 
 /**
  * The scan reads the source in work linear in its size. The scan counts the characters that it reads, and each row
