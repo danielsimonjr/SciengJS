@@ -55,40 +55,118 @@ function sciengBlock(source: string, inner: string, type?: string): string {
   return `<div class="scieng-block"${typeAttr} data-scieng-source="${attrEscape(source)}">${inner}</div>`;
 }
 
-function fenceOf(language: string, source: string): string {
-  const longest = Math.max(0, ...(source.match(/`+/g) ?? []).map((run) => run.length));
-  const fence = "`".repeat(Math.max(3, longest + 1));
-  return `${fence}${language}\n${source}\n${fence}\n`;
-}
-
+/**
+ * The cases of the round trip. `block` is the exact Markdown that the page must give, written out in full. It is not
+ * built by a copy of the fence rule, so a defect of the rule cannot pass both sides.
+ */
 const SCIENG_CASES = [
-  { language: "mermaid", inner: '<pre class="mermaid">graph LR</pre>', source: 'graph LR\n  A["x < y & z"] --> B' },
-  { language: "dot", inner: '<div id="dot-1"><svg></svg></div>', source: 'digraph G { a -> "b\\"q" }' },
-  { language: "latex", inner: '<div class="latex-block"><span>x</span></div>', source: "x_{\\alpha} = a & `tick`" },
-  { language: "plotly", inner: '<div id="plotly-2"></div>', source: '{"data":[{"y":[1,2]}],"layout":{"title":"a & b"}}' },
-  { language: "wavedrom", inner: '<div class="wavedrom-block"></div>', source: '{ signal: [{ name: "clk", wave: "p." }] }' },
-  { language: "html", inner: "<p>INNER-ONLY</p>", source: '<p class="x">a &amp; ```b```\n<i>c</i></p>' },
+  {
+    language: "mermaid",
+    inner: '<pre class="mermaid">graph LR</pre>',
+    source: 'graph LR\n  A["x < y & z"] --> B',
+    block: '```mermaid\ngraph LR\n  A["x < y & z"] --> B\n```\n',
+  },
+  {
+    language: "dot",
+    inner: '<div id="dot-1"><svg></svg></div>',
+    source: 'digraph G { a -> "b\\"q" }',
+    block: '```dot\ndigraph G { a -> "b\\"q" }\n```\n',
+  },
+  {
+    language: "latex",
+    inner: '<div class="latex-block"><span>x</span></div>',
+    source: "x_{\\alpha} = a & `tick`",
+    block: "```latex\nx_{\\alpha} = a & `tick`\n```\n",
+  },
+  {
+    language: "plotly",
+    inner: '<div id="plotly-2"></div>',
+    source: '{"data":[{"y":[1,2]}],"layout":{"title":"a & b"}}',
+    block: '```plotly\n{"data":[{"y":[1,2]}],"layout":{"title":"a & b"}}\n```\n',
+  },
+  {
+    language: "wavedrom",
+    inner: '<div class="wavedrom-block"></div>',
+    source: '{ signal: [{ name: "clk", wave: "p." }] }',
+    block: '```wavedrom\n{ signal: [{ name: "clk", wave: "p." }] }\n```\n',
+  },
+  {
+    language: "html",
+    inner: "<p>INNER-ONLY</p>",
+    source: '<p class="x">a &amp; ```b```\n<i>c</i></p>',
+    block: '````html\n<p class="x">a &amp; ```b```\n<i>c</i></p>\n````\n',
+  },
 ];
 
 describe("data-scieng-source round trip", () => {
   for (const c of SCIENG_CASES) {
     test(`${c.language} block keeps its exact source`, () => {
-      expect(htmlToMarkdown(sciengBlock(c.source, c.inner))).toBe(fenceOf(c.language, c.source));
+      expect(htmlToMarkdown(sciengBlock(c.source, c.inner))).toBe(c.block);
+    });
+  }
+
+  // The fence is longer than the longest run of backticks in the source, and it has three backticks at least.
+  const FENCE_CASES: { name: string; source: string; block: string }[] = [
+    { name: "no backtick", source: "plain", block: "```latex\nplain\n```\n" },
+    { name: "a run of one", source: "a `b` c", block: "```latex\na `b` c\n```\n" },
+    { name: "a run of two", source: "a ``b`` c", block: "```latex\na ``b`` c\n```\n" },
+    { name: "a run of three", source: "a ```b``` c", block: "````latex\na ```b``` c\n````\n" },
+    { name: "a run of four", source: "a ````b```` c", block: "`````latex\na ````b```` c\n`````\n" },
+    { name: "a run of one and a run of four", source: "`x` and ```` y", block: "`````latex\n`x` and ```` y\n`````\n" },
+    { name: "a run at the start and at the end", source: "```a```", block: "````latex\n```a```\n````\n" },
+    { name: "a run of four and then a run of one", source: "```` x `y`", block: "`````latex\n```` x `y`\n`````\n" },
+  ];
+  for (const c of FENCE_CASES) {
+    test(`the fence of a source with ${c.name}`, () => {
+      expect(htmlToMarkdown(sciengBlock(c.source, '<div class="latex-block"></div>', "latex"))).toBe(c.block);
+    });
+  }
+
+  // A code span: the fence is longer than the longest run, and an edge backtick gets one space of padding.
+  const SPAN_CASES: { name: string; code: string; md: string }[] = [
+    { name: "no backtick", code: "a", md: "`a`\n" },
+    { name: "a run of one", code: "a`b", md: "``a`b``\n" },
+    { name: "a run of two", code: "a``b", md: "```a``b```\n" },
+    { name: "a run of two and then a run of one", code: "a``b`c", md: "```a``b`c```\n" },
+    { name: "a backtick at the start", code: "``x", md: "``` ``x ```\n" },
+  ];
+  for (const c of SPAN_CASES) {
+    test(`the fence of a code span with ${c.name}`, () => {
+      expect(htmlToMarkdown(`<p><code>${c.code}</code></p>`)).toBe(c.md);
     });
   }
   test("the inner markup is not descended", () => {
     expect(htmlToMarkdown(sciengBlock("graph LR", '<pre class="mermaid">INNERTEXT</pre>'))).not.toContain("INNERTEXT");
   });
   test("data-scieng-type overrides the inferred type", () => {
-    expect(htmlToMarkdown(sciengBlock("a -> b", '<pre class="mermaid">x</pre>', "dot"))).toBe(fenceOf("dot", "a -> b"));
+    expect(htmlToMarkdown(sciengBlock("a -> b", '<pre class="mermaid">x</pre>', "dot"))).toBe("```dot\na -> b\n```\n");
   });
   test("a section keeps its h2 as a heading before the fence", () => {
     const html = `<section>\n<h2>Results</h2>\n${sciengBlock("graph LR", '<pre class="mermaid">x</pre>')}\n</section>`;
-    expect(htmlToMarkdown(html)).toBe(`## Results\n\n${fenceOf("mermaid", "graph LR")}`);
+    expect(htmlToMarkdown(html)).toBe("## Results\n\n```mermaid\ngraph LR\n```\n");
   });
   test("the corpus page holds the round trip", () => {
     const html = `<section><h2>Flow</h2>${sciengBlock("graph LR\n  A-->B", '<pre class="mermaid">x</pre>')}</section>`;
     expect(htmlToMarkdown(html)).toContain("```mermaid\ngraph LR\n  A-->B\n```");
+  });
+});
+
+describe("the fence of a code block and a code span reads a text with many backtick runs", () => {
+  // The old code spread one array element for each run into Math.max. A call with 130000 arguments or more
+  // overflows the stack under Node, and one with 1000000 arguments does under Bun. The text has 2 MB, under maxSourceBytes.
+  const RUNS = 1000000;
+  const code = "`a".repeat(RUNS);
+
+  test("a pre block with 1000000 separate runs gets a fence of three backticks", () => {
+    const md = htmlToMarkdown(`<pre><code>${code}</code></pre>`);
+    expect(md.startsWith("```\n`a`a")).toBe(true);
+    expect(md.endsWith("`a\n```\n")).toBe(true);
+  });
+
+  test("a code span with 1000000 separate runs gets a fence of two backticks", () => {
+    const md = htmlToMarkdown(`<p><code>${code}</code></p>`);
+    expect(md.startsWith("`` `a`a")).toBe(true);
+    expect(md.endsWith("`a ``\n")).toBe(true);
   });
 });
 
@@ -147,7 +225,7 @@ describe("I8 gate: a page that render_html writes converts back to its exact sou
       "\n",
     );
     const expected =
-      SCIENG_CASES.map((c, i) => `## Block ${i + 1}: ${c.language}\n\n${fenceOf(c.language, c.source).trimEnd()}`).join("\n\n") + "\n";
+      SCIENG_CASES.map((c, i) => `## Block ${i + 1}: ${c.language}\n\n${c.block.trimEnd()}`).join("\n\n") + "\n";
     expect(htmlToMarkdown(page)).toBe(expected);
   });
 });
