@@ -83,10 +83,10 @@
     {
       "id": "fu-11",
       "file": "src/mesh/file-unit.ts",
-      "test": "test/unit/mesh-units.test.ts",
-      "original": "    } else if (seen) {\n      break;\n    }",
-      "replacement": "    }",
-      "equivalent": "after the global section the loop reads each later line and finds no G in column 73, so the result is the same and only the time is longer"
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "    else if (parts.length > 0) break;\n",
+      "replacement": "",
+      "equivalent": null
     },
     {
       "id": "fu-12",
@@ -97,12 +97,124 @@
       "equivalent": null
     },
     {
-      "id": "fu-13",
+      "id": "fs-1",
       "file": "src/mesh/file-unit.ts",
       "test": "test/unit/mesh-units.test.ts",
-      "original": "if (entity === undefined || checked.has(entity)) continue;",
-      "replacement": "if (entity === undefined) continue;",
-      "equivalent": "a unit that the check read once is read again and gives the same verdict; the set only saves time"
+      "original": "      named = true;\n      at += 5;",
+      "replacement": "      at += 5;",
+      "equivalent": null
+    },
+    {
+      "id": "fs-2",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "    else if (bytes[at + 1] === QUOTE) at += 2;\n",
+      "replacement": "",
+      "equivalent": "two quoted strings that touch end at the same byte as one string with a doubled quote, so the record ends at the same place"
+    },
+    {
+      "id": "fs-3",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "    } else if (byte === SLASH && bytes[at + 1] === STAR) {\n      at = skipComment(bytes, at);",
+      "replacement": "    } else if (byte === SLASH && bytes[at + 1] === STAR) {\n      at += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "fs-4",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "      at = Math.min(skipString(bytes, at), end);\n      piece = at;",
+      "replacement": "      at = Math.min(skipString(bytes, at), end);",
+      "equivalent": null
+    },
+    {
+      "id": "fs-5",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "      if (named) visit(start, at);",
+      "replacement": "      visit(start, at);",
+      "equivalent": null
+    },
+    {
+      "id": "fs-6",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "  forEachUnitRecord(bytes, (start, end) => {",
+      "replacement": "  const wholeText = new TextDecoder(\"latin1\").decode(bytes);\n  for (const m of wholeText.matchAll(/#(\\d+)\\s*=\\s*([^;]*?\\bLENGTH_UNIT\\b[^;]*);/g)) units.set(Number(m[1]), m[2] as string);\n  for (const c of wholeText.matchAll(UNIT_CONTEXT)) for (const r of (c[1] as string).matchAll(REFERENCE)) used.add(Number(r[1]));\n  ([] as number[]).forEach((start, end) => {",
+      "equivalent": null
+    },
+    {
+      "id": "fs-7",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "      countRead(start, at + 1);\n      if (named)",
+      "replacement": "      if (named)",
+      "equivalent": null
+    },
+    {
+      "id": "fs-8",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "  if (at === digits) return undefined;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fs-9",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "  if (at >= end || bytes[at] !== EQUALS) return undefined;",
+      "replacement": "  if (at >= end) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "fs-10",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "    else if (bytes[at] === SLASH && bytes[at + 1] === STAR) at = Math.min(skipComment(bytes, at), end);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fs-11",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "    countRead(position, stop + 1);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fs-12",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "    countRead(tokenStart, Math.min(i, global.length));\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fs-13",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "  if (start < size) {\n    countRead(start, size);\n    if (named) visit(start, size);\n  }",
+      "replacement": "  if (start < size) {\n    if (named) visit(start, size);\n  }",
+      "equivalent": null
+    },
+    {
+      "id": "fs-14",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "      parts.push(decode(bytes, piece, at), \"''\");",
+      "replacement": "      parts.push(decode(bytes, piece, at));",
+      "equivalent": null
+    },
+    {
+      "id": "fs-15",
+      "file": "src/mesh/file-unit.ts",
+      "test": "test/unit/mesh-unit-scan.test.ts",
+      "original": "  count(end - from);\n  parts.push(decode(bytes, piece, end));",
+      "replacement": "  parts.push(decode(bytes, piece, end));",
+      "equivalent": null
     }
   ]
 }

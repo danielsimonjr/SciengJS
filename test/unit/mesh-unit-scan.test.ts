@@ -97,6 +97,11 @@ describe("the check of a STEP file copies only the records that name a unit", ()
     expect(workOf("step", bytes).copied).toBeLessThan(64);
   });
 
+  test("a record that names a unit is read at least three times: its end, its plain text and its words", () => {
+    const bytes = stepWith(`#1=A_UNIT(${"_UNIT ".repeat(8000)});\n`);
+    expect(workOf("step", bytes).reads).toBeGreaterThan(3.5 * 6 * 8000);
+  });
+
   test("a model with no unit word copies nothing", () => {
     expect(workOf("step", stepWith(FILLER.repeat(1000))).copied).toBe(0);
   });
@@ -140,7 +145,17 @@ describe("a unit word in a string or in a comment is not read as a unit", () => 
   });
 
   test("a record with no hash and number is not an entity", () => {
-    expect(() => checkFileUnit("step", stepWith(`#=( LENGTH_UNIT() SI_UNIT(.PETA.,.METRE.) );\n${CONTEXT}`))).not.toThrow();
+    // A context that names `#0` would find the entity if the check gave the number 0 to a record with no number.
+    expect(() => checkFileUnit("step", stepWith(`#=( LENGTH_UNIT() SI_UNIT(.PETA.,.METRE.) );\n${CONTEXT.replace("#5", "#0")}`))).not.toThrow();
+  });
+
+  test("the message of an unsupported unit shows each string of the entity as an empty string", () => {
+    const record = "#5=( LENGTH_UNIT() NAMED_UNIT(*) WEIRD_UNIT('a name; with LENGTH_UNIT') );\n";
+    expect(() => checkFileUnit("step", stepWith(record + CONTEXT))).toThrow(/WEIRD_UNIT\(''\)/);
+  });
+
+  test("a record with a hash and a number but no equals sign is not an entity", () => {
+    expect(() => checkFileUnit("step", stepWith(`#5( LENGTH_UNIT() SI_UNIT(.PETA.,.METRE.) );\n${CONTEXT}`))).not.toThrow();
   });
 });
 
@@ -165,11 +180,15 @@ describe("the work of the check of an IGES file grows in proportion to the globa
   ];
 
   test.each(SHAPES)("%s", (_name, make, small, large) => {
-    const little = encode(igesFile(make(small), 0));
-    const big = encode(igesFile(make(large), 0));
+    const globalLittle = make(small);
+    const globalBig = make(large);
+    const little = encode(igesFile(globalLittle, 0));
+    const big = encode(igesFile(globalBig, 0));
     const readsLittle = workOf("iges", little).reads;
     const readsBig = workOf("iges", big).reads;
-    expect(readsLittle).toBeGreaterThanOrEqual(little.length);
+    // The scan reads each line once, and the parse of the section reads at least a quarter of its text again.
+    expect(readsLittle).toBeGreaterThanOrEqual(little.length + globalLittle.length / 4);
+    expect(readsBig).toBeGreaterThanOrEqual(big.length + globalBig.length / 4);
     expect(readsBig).toBeLessThanOrEqual(MOST_READS_PER_BYTE * big.length);
     expect(readsBig / readsLittle).toBeLessThan(1.5 * (big.length / little.length));
   });
