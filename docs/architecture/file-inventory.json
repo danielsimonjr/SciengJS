@@ -2287,7 +2287,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 192
+      "loc": 197
     },
     {
       "file": "test/unit/options-table.test.ts",

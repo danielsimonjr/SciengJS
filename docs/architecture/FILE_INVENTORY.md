@@ -367,7 +367,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/no-bun-api.test.ts` | (root) | tests | test | 39 |
 | `test/unit/no-sandbox-flag.test.ts` | (root) | tests | test | 35 |
 | `test/unit/options-contract.test.ts` | (root) | tests | test | 186 |
-| `test/unit/options-render.test.ts` | (root) | tests | test | 192 |
+| `test/unit/options-render.test.ts` | (root) | tests | test | 197 |
 | `test/unit/options-table.test.ts` | (root) | tests | test | 214 |
 | `test/unit/options-types-gate.test.ts` | (root) | tests | test | 20 |
 | `test/unit/page-checker-io.test.ts` | (root) | tests | test | 148 |
