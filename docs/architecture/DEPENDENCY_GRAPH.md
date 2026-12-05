@@ -1622,7 +1622,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/viewer.ts` - A page that views one glTF binary. The page embeds the glb as base64 text and loads the pinned Three.js modules
+### `src/mesh/viewer.ts` - The JSON text of a value for the body of a script element. Each < becomes the six characters backslash, u, 0, 0, 3 and
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1632,7 +1632,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ViewerOptions`
-- Functions: `viewerPageHtml`
+- Functions: `jsonForScript`, `viewerPageHtml`
 
 ---
 
@@ -2761,12 +2761,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 437 |
 | Subsystems | 18 |
-| Total Lines of Code | 56569 |
-| Total Exports | 1031 |
+| Total Lines of Code | 56740 |
+| Total Exports | 1032 |
 | Total Re-exports | 204 |
 | Total Classes | 9 |
 | Total Interfaces | 191 |
-| Total Functions | 452 |
+| Total Functions | 453 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
 | Type-only Imports | 134 |

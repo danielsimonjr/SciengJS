@@ -4,7 +4,7 @@ metadata:
   language: typescript
   totalFiles: 437
   totalModules: 3
-  totalExports: 1031
+  totalExports: 1032
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -2929,6 +2929,7 @@ modules:
           typeOnly: false
       exports:
         - ViewerOptions
+        - jsonForScript
         - viewerPageHtml
     src/mesh/wall-clearance.ts:
       externalDependencies: []
@@ -8102,6 +8103,7 @@ modules:
           typeOnly: false
         - file: src/mesh/viewer.ts
           imports:
+            - jsonForScript
             - viewerPageHtml
           typeOnly: false
         - file: src/mesh/pinned-three.ts
@@ -9536,8 +9538,8 @@ statistics:
   totalTypeScriptFiles: 437
   totalSourceFiles: 437
   totalModules: 3
-  totalLinesOfCode: 56569
-  totalExports: 1031
+  totalLinesOfCode: 56740
+  totalExports: 1032
   entryRoots: 133
   reachableFiles: 134
   dormantFiles: 7
@@ -9555,7 +9557,7 @@ statistics:
   typeOnlyFilesInCycles: 2
   totalClasses: 9
   totalInterfaces: 191
-  totalFunctions: 452
+  totalFunctions: 453
   totalTypeGuards: 9
   totalEnums: 0
   totalConstants: 128

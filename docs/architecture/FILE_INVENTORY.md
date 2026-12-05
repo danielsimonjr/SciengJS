@@ -129,9 +129,9 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/pinned-three.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
 | `src/mesh/read.ts` | @danielsimonjr/sciengjs | src | build-entry | 116 |
 | `src/mesh/stl.ts` | @danielsimonjr/sciengjs | src | build-entry | 66 |
-| `src/mesh/threemf.ts` | @danielsimonjr/sciengjs | src | build-entry | 203 |
+| `src/mesh/threemf.ts` | @danielsimonjr/sciengjs | src | build-entry | 224 |
 | `src/mesh/viewer-script.ts` | @danielsimonjr/sciengjs | src | build-entry | 206 |
-| `src/mesh/viewer.ts` | @danielsimonjr/sciengjs | src | build-entry | 52 |
+| `src/mesh/viewer.ts` | @danielsimonjr/sciengjs | src | build-entry | 60 |
 | `src/mesh/wall-clearance.ts` | @danielsimonjr/sciengjs | src | build-entry | 184 |
 | `src/nesting.ts` | @danielsimonjr/sciengjs | src | build-entry | 28 |
 | `src/options.ts` | @danielsimonjr/sciengjs | src | build-entry | 207 |
@@ -209,7 +209,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/integration/tex-special-markup.test.ts` | (root) | tests | test | 93 |
 | `test/integration/tikz-corpus.test.ts` | (root) | tests | test | 77 |
 | `test/integration/tikz-render.test.ts` | (root) | tests | test | 35 |
-| `test/integration/viewer-watch.test.ts` | (root) | tests | test | 141 |
+| `test/integration/viewer-watch.test.ts` | (root) | tests | test | 196 |
 | `test/mutation/run-mutants-policy.test.ts` | (root) | tests | test | 210 |
 | `test/mutation/run-mutants.mjs` | (root) | tests | test | 409 |
 | `test/mutation/run-mutants.test.ts` | (root) | tests | test | 310 |
@@ -357,7 +357,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mermaid-sequence.test.ts` | (root) | tests | test | 467 |
 | `test/unit/mermaid-state.test.ts` | (root) | tests | test | 220 |
 | `test/unit/mermaid-xml.test.ts` | (root) | tests | test | 191 |
-| `test/unit/mesh-3mf.test.ts` | (root) | tests | test | 144 |
+| `test/unit/mesh-3mf.test.ts` | (root) | tests | test | 200 |
 | `test/unit/mesh-dfm-orientation.test.ts` | (root) | tests | test | 229 |
 | `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 666 |
 | `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 391 |
@@ -372,7 +372,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-png-order.test.ts` | (root) | tests | test | 83 |
 | `test/unit/mesh-unit-scan.test.ts` | (root) | tests | test | 211 |
 | `test/unit/mesh-units.test.ts` | (root) | tests | test | 217 |
-| `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 131 |
+| `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 149 |
 | `test/unit/nesting-scan.test.ts` | (root) | tests | test | 17 |
 | `test/unit/nesting.test.ts` | (root) | tests | test | 158 |
 | `test/unit/no-bun-api.test.ts` | (root) | tests | test | 39 |
@@ -467,7 +467,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tools/tex/trip-steps.mjs` | (root) | tools | tool | 49 |
 | `tools/tex/trip.mjs` | (root) | tools | tool | 93 |
 | `tools/tex/wasm.mjs` | (root) | tools | tool | 177 |
-| `tools/viewer/watch.ts` | (root) | tools | tool | 130 |
+| `tools/viewer/watch.ts` | (root) | tools | tool | 143 |
 | `trials/t1-graph/compare-layout.mjs` | (root) | src | orphan | 74 |
 | `trials/t1-graph/make-sources.mjs` | (root) | src | orphan | 19 |
 | `trials/t1-graph/measure.mjs` | (root) | src | orphan | 129 |

@@ -262,6 +262,7 @@
       "findHoles",
       "intersection",
       "intersectsWallIntervals",
+      "jsonForScript",
       "keepUncoveredPieces",
       "layoutViews",
       "loadManifold",
