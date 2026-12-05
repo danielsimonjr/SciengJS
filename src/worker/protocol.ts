@@ -28,6 +28,8 @@ export interface BackendSettings {
   maxChemChars: number;
   /** The cap of the length of one math source, in characters. */
   maxMathChars: number;
+  /** The cap of the triangles of a solid for the pdf drawing. */
+  maxDrawingFacets: number;
   /** The size limit of one remote image body, in bytes. */
   maxImageBytes: number;
   /** The cache folder. The tex stage keeps its bundles there. */

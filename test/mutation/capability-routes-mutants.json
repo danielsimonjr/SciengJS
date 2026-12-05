@@ -1,0 +1,172 @@
+{
+  "mutants": [
+    {
+      "id": "cr-1",
+      "file": "src/mermaid/diagrams.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "[\"stateDiagram-v2\", \"state\"],",
+      "replacement": "[\"stateDiagram-v3\", \"state\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-2",
+      "file": "src/mermaid/diagrams.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "[\"classDiagram-v2\", \"class\"],",
+      "replacement": "[\"classDiagram-v3\", \"class\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-3",
+      "file": "src/mermaid/diagrams.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "\"flowchart\", \"graph\", \"stateDiagram\",",
+      "replacement": "\"flowchart\", \"stateDiagram\",",
+      "equivalent": null
+    },
+    {
+      "id": "cr-4",
+      "file": "src/mermaid/diagrams.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "\"architecture-beta\", \"zenuml\",",
+      "replacement": "\"architecture-beta\", \"zenuml\", \"sequenceDiagram\",",
+      "equivalent": null
+    },
+    {
+      "id": "cr-5",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "{ type: \"mermaid\", format: \"svg\", stage: \"graph\", note: MERMAID_NOTE, routes: mermaidRoutes(\"graph\") },",
+      "replacement": "{ type: \"mermaid\", format: \"svg\", stage: \"graph\", note: MERMAID_NOTE, routes: mermaidRoutes(\"browser\") },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-6",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "{ type: \"mermaid\", format: \"pdf\", stage: \"browser\", routes: mermaidRoutes(\"browser\") },",
+      "replacement": "{ type: \"mermaid\", format: \"pdf\", stage: \"browser\", routes: mermaidRoutes(\"graph\") },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-7",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "{ route: \"browser\", stage: \"browser\", diagrams: BROWSER_HEADERS },",
+      "replacement": "{ route: \"browser\", stage: \"graph\", diagrams: BROWSER_HEADERS },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-8",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "diagrams: [...NATIVE_HEADERS.keys()] },",
+      "replacement": "diagrams: [...NATIVE_HEADERS.keys()].slice(1) },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-9",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "option: { name: \"browser\", value: true } },",
+      "replacement": "option: { name: \"browser\", value: false } },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-10",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "option: { name: \"browser\", value: true } },",
+      "replacement": "option: { name: \"downloadImages\", value: true } },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-11",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "{ route: \"native\", stage: \"html\" },",
+      "replacement": "{ route: \"native\", stage: \"browser\" },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-12",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "texBundleUrl or cacheDir; a download needs allowNetwork tex-bundles\";",
+      "replacement": "texBundleUrl or cacheDir\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-13",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "{ type: \"tikz\", format: \"pdf\", stage: \"browser\", note: TEX_NOTE },",
+      "replacement": "{ type: \"tikz\", format: \"pdf\", stage: \"browser\" },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-14",
+      "file": "src/pairs.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "{ type: \"mermaid\", format: \"png\", stage: \"graph\", note: MERMAID_NOTE, routes: mermaidRoutes(\"graph\") },",
+      "replacement": "{ type: \"mermaid\", format: \"png\", stage: \"graph\", note: MERMAID_NOTE },",
+      "equivalent": null
+    },
+    {
+      "id": "cr-15",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "if (stage === \"browser\" && cfg.browser === undefined) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-16",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "if (!registered) return { ready: false, reason: \"no backend is built in this release\" };",
+      "replacement": "if (!registered) return { ready: true };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-17",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "...(spec.diagrams !== undefined ? { diagrams: [...spec.diagrams] } : {}),",
+      "replacement": "...({}),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-18",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "...(spec.option !== undefined ? { option: { ...spec.option } } : {}),",
+      "replacement": "...({}),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-19",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "route: spec.route,",
+      "replacement": "route: \"native\",",
+      "equivalent": null
+    },
+    {
+      "id": "cr-20",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "if (pair.routes !== undefined) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-21",
+      "file": "src/core.ts",
+      "test": "test/unit/capability-routes.test.ts",
+      "original": "...readiness(spec.stage, registered, cfg),",
+      "replacement": "...readiness(pair.stage, registered, cfg),",
+      "equivalent": null
+    }
+  ]
+}

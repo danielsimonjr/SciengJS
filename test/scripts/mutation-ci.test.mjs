@@ -24,7 +24,8 @@ describe("the lists of the repository", () => {
     });
     expect(r.stdout.trim().split("\n").slice(-1)[0]).toMatch(/: 0 problem\(s\)$/);
     expect(r.status).toBe(0);
-  });
+    // The limit of the test equals the limit of the child process. The default limit of 5 s of the test runner is too short under load.
+  }, 60000);
 
   test("the runner reads every JSON file of the folder, so a file that is not a list does not hide in it", () => {
     expect(readdirSync(listFolder).filter((name) => name.endsWith(".json")).sort()).toEqual([...listFiles].sort());

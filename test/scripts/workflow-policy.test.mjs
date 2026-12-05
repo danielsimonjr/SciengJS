@@ -180,6 +180,17 @@ describe("the workflow files of this repository", () => {
     expect(installsOutsideLockfile(workflows)).toEqual([]);
   });
 
+  test("no workflow is a trial: no file name starts with trial- and no trigger names a trial branch", () => {
+    for (const w of workflows) {
+      expect([w.name, /^trial-/.test(w.name)]).toEqual([w.name, false]);
+      const code = w.text
+        .split("\n")
+        .filter((line) => !/^\s*#/.test(line))
+        .join("\n");
+      expect([w.name, /^\s*-\s*["']?trial\//m.test(code)]).toEqual([w.name, false]);
+    }
+  });
+
   test("the step reader finds steps in each workflow, so no rule passes on an empty read", () => {
     expect(workflows.length).toBeGreaterThan(0);
     expect(workflows.every((w) => stepsOf(w.text).length > 0)).toBe(true);
