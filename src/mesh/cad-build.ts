@@ -9,6 +9,7 @@ import type { Hole } from "./holes.ts";
 import { curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals } from "./wall-clearance.ts";
 import type { WallProjection } from "./wall-clearance.ts";
 import { PART_WORLD, partAxes } from "./part-frame.ts";
+import { countSection, countSteps } from "../scan-work.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
 interface ManifoldModule {
@@ -42,6 +43,7 @@ interface Solid {
 interface Section {
   toPolygons(): number[][][];
   offset(delta: number, joinType: "Round", miterLimit: number, circularSegments: number): Section;
+  numVert(): number;
   subtract(other: Section): Section;
   intersect(other: Section): Section;
   translate(v: number[]): Section;
@@ -560,7 +562,7 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
       const origin = part.origin[index]!;
       for (let i = 0; i < WALL_SECTIONS; i++) {
         const at = (i + 0.5) * step;
-        const section = build.keep(turned.slice(at));
+        const section = sliceOf(build, turned, at);
         if (thinAcross(index)) {
           thin.push({ axis, at: origin + at, area: section.area() });
         } else if (frame?.axes.length !== 0) {
@@ -677,8 +679,17 @@ function profileLosesOnlyCorners(build: Build, profile: Section, minWall: number
   });
 }
 
+/** The section of a solid at a height. The count of the scan work adds the section and its vertices. */
+function sliceOf(build: Build, solid: Solid, height: number): Section {
+  const section = build.keep(solid.slice(height));
+  countSection();
+  countSteps(section.numVert());
+  return section;
+}
+
 /** An opening of the section that keeps a wall equal to the minimum wall. */
 function wallOpening(build: Build, section: Section, minWall: number): Section {
+  countSteps(section.numVert());
   const half = (minWall / 2) * (1 - 1e-6);
   return build.keep(build.keep(section.offset(-half, "Round", 2, OFFSET_SEGMENTS)).offset(half, "Round", 2, OFFSET_SEGMENTS));
 }
@@ -689,7 +700,7 @@ function wallOpening(build: Build, section: Section, minWall: number): Section {
  */
 function thinPieces(build: Build, section: Section, minWall: number): Found {
   const opened = wallOpening(build, section, minWall);
-  const wideIn = (shape: Section): number => build.keep(shape.intersect(opened)).area();
+  const wideIn = (shape: Section): number => (countSteps(shape.numVert() + opened.numVert()), build.keep(shape.intersect(opened)).area());
   return { pieces: countedPieces(build, section, build.keep(section.subtract(opened)), minWall, wideIn, true), wideIn };
 }
 
@@ -698,10 +709,11 @@ function thinPieces(build: Build, section: Section, minWall: number): Found {
  * section by a little less than half of minGap, so that a slot equal to minGap stays open.
  */
 function gapPieces(build: Build, section: Section, minGap: number): Found {
+  countSteps(section.numVert());
   const segments = OFFSET_SEGMENTS;
   const half = (minGap / 2) * (1 - 1e-6);
   const closed = build.keep(build.keep(section.offset(half, "Round", 2, segments)).offset(-half, "Round", 2, segments));
-  const wideIn = (shape: Section): number => build.keep(shape.subtract(closed)).area();
+  const wideIn = (shape: Section): number => (countSteps(shape.numVert() + closed.numVert()), build.keep(shape.subtract(closed)).area());
   return { pieces: countedPieces(build, section, build.keep(closed.subtract(section)), minGap, wideIn, false), wideIn };
 }
 
@@ -761,6 +773,7 @@ function bordersWide(build: Build, part: Section, min: number, wideIn: (shape: S
 
 /** A section or a region with the points of min/1000 removed. */
 function simplified(build: Build, shape: Section, min: number): Section {
+  countSteps(shape.numVert());
   return build.keep(shape.simplify(min / 1000));
 }
 
@@ -787,8 +800,10 @@ function sectionVertices(build: Build, section: Section, min: number): SectionVe
 function heldVertices(build: Build, part: Section, vertices: SectionVertex[], min: number): SectionVertex[] {
   const box = boundsOf(part);
   const reach = min / 8;
+  countSteps(vertices.length);
   return vertices.filter((v) => {
     if (v.x < box.minX - reach || v.x > box.maxX + reach || v.y < box.minY - reach || v.y > box.maxY + reach) return false;
+    countSteps(part.numVert());
     const square = build.keep(build.m.CrossSection.square([min / 4, min / 4], true));
     const tip = build.keep(square.translate([v.x, v.y]));
     return build.keep(tip.intersect(part)).area() > 0;
@@ -798,6 +813,7 @@ function heldVertices(build: Build, part: Section, vertices: SectionVertex[], mi
 /** The parts of a piece after an opening by min/200. The opening removes the bridges of zero width and the slivers. */
 function openedParts(build: Build, piece: Section, min: number): Section[] {
   const e = min / 200;
+  countSteps(piece.numVert());
   const opened = build.keep(build.keep(piece.offset(-e, "Round", 2, OFFSET_SEGMENTS)).offset(e, "Round", 2, OFFSET_SEGMENTS));
   return opened.decompose().map((part) => build.keep(part));
 }
@@ -837,7 +853,7 @@ function persistentWalls(build: Build, turned: Solid, at: number, pieces: Sectio
   if (pieces.length === 0) return pieces;
 
   const neighbors = [at - minWall / 2, at + minWall / 2]
-    .map((position) => build.keep(turned.slice(position)))
+    .map((position) => sliceOf(build, turned, position))
     .filter((section) => section.area() > 0)
     .map((section) => thinPieces(build, section, minWall));
   const nearby = neighbors.flatMap(({ pieces }) => pieces);
@@ -846,7 +862,7 @@ function persistentWalls(build: Build, turned: Solid, at: number, pieces: Sectio
     const wideArea = Math.max(0, ...neighbors.map((neighbor) => neighbor.wideIn(piece)));
     if (wideArea <= area / 2) return true;
     const near = build.keep(piece.offset(minWall / 2, "Round", 2, OFFSET_SEGMENTS));
-    return nearby.some((other) => build.keep(other.intersect(near)).area() > 0);
+    return nearby.some((other) => (countSteps(other.numVert() + near.numVert()), build.keep(other.intersect(near)).area() > 0));
   });
 }
 
@@ -866,11 +882,11 @@ function persists(
   const near = pieces.map((piece) => build.keep(piece.offset(min / 2, "Round", 2, OFFSET_SEGMENTS)));
   const covered = pieces.map(() => false);
   for (const other of [at - min / 2, at + min / 2]) {
-    const section = build.keep(turned.slice(other));
+    const section = sliceOf(build, turned, other);
     if (section.area() === 0) continue;
     const found = find(build, section, min);
     for (let i = 0; i < pieces.length; i++) {
-      if (found.pieces.some((f) => build.keep(f.intersect(near[i]!)).area() > 0)) return true;
+      if (found.pieces.some((f) => (countSteps(f.numVert() + near[i]!.numVert()), build.keep(f.intersect(near[i]!)).area() > 0))) return true;
       if (found.wideIn(pieces[i]!) > pieces[i]!.area() / 2) covered[i] = true;
     }
   }
