@@ -2,10 +2,11 @@ import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { setProfileRoot } from "../browser/profile.ts";
+import { stackOverflowError } from "../nesting.ts";
 
 /**
  * The worker side of a render. The worker loads the backend module, runs one request and posts one message.
- * A backend error that is a RenderError keeps its code. Any other error maps to E_INTERNAL.
+ * A backend error that is a RenderError keeps its code. A full call stack maps to E_LIMIT. Any other error maps to E_INTERNAL.
  */
 async function run(job: WorkerJob): Promise<WorkerMessage> {
   try {
@@ -16,6 +17,8 @@ async function run(job: WorkerJob): Promise<WorkerMessage> {
     const out = await mod.render(job.request);
     return { ok: true, bytes: out.bytes, warnings: out.warnings ?? [], backend: out.backend, assets: out.assets };
   } catch (err) {
+    const overflow = stackOverflowError(err);
+    if (overflow !== undefined) return { ok: false, code: overflow.code, message: overflow.message };
     if (isRenderError(err)) {
       return { ok: false, code: err.code, message: err.message, line: err.line, column: err.column };
     }

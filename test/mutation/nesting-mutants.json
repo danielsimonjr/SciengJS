@@ -1,0 +1,196 @@
+{
+  "mutants": [
+    {
+      "id": "ne-1",
+      "file": "src/nesting.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "export const MAX_NESTING = 256;",
+      "replacement": "export const MAX_NESTING = 512;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-2",
+      "file": "src/nesting.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "if (err instanceof RangeError && STACK_OVERFLOW.test(err.message)) {",
+      "replacement": "if (STACK_OVERFLOW.test(String((err as Error)?.message))) {",
+      "equivalent": null
+    },
+    {
+      "id": "ne-3",
+      "file": "src/nesting.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "if (err instanceof RangeError && STACK_OVERFLOW.test(err.message)) {",
+      "replacement": "if (err instanceof RangeError) {",
+      "equivalent": null
+    },
+    {
+      "id": "ne-4",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    if (depth > MAX_NESTING) throw nestingError(\"math source\");",
+      "replacement": "    if (depth > MAX_NESTING + 1) throw nestingError(\"math source\");",
+      "equivalent": null
+    },
+    {
+      "id": "ne-5",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "OPENERS.includes(word)) depth += 1;",
+      "replacement": "OPENERS.includes(word)) depth += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-6",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "CLOSERS.includes(word)) depth -= 1;",
+      "replacement": "CLOSERS.includes(word)) depth -= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-7",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      step = word === undefined ? 2 : word.length;",
+      "replacement": "      step = word === undefined ? 1 : word.length;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-8",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      if ((word === \"\\\\begin\" || word === \"\\\\end\") && source[i + step] === \"{\") {",
+      "replacement": "      if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "ne-9",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    count(step);",
+      "replacement": "    count(1);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-10",
+      "file": "src/math/tex.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "  checkTexNesting(source);\n  const tex = stripRequires(source);",
+      "replacement": "  const tex = stripRequires(source);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-11",
+      "file": "src/sysml/parse.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      if (depth > MAX_NESTING) throw nestingError(\"SysML source\", token.line);",
+      "replacement": "      if (depth > MAX_NESTING + 1) throw nestingError(\"SysML source\", token.line);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-12",
+      "file": "src/sysml/parse.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    } else if (token.value === \"}\") {\n      depth -= 1;\n    }",
+      "replacement": "    }",
+      "equivalent": null
+    },
+    {
+      "id": "ne-13",
+      "file": "src/mermaid/sequence.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "if (blocks.length >= MAX_NESTING) throw",
+      "replacement": "if (blocks.length > MAX_NESTING) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ne-14",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      const level = IMPLIED.has(child.tagName) ? depth : depth + 1;",
+      "replacement": "      const level = depth + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-15",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      if (level > MAX_NESTING) throw nestingError(\"page\");",
+      "replacement": "      if (level > MAX_NESTING + 1) throw nestingError(\"page\");",
+      "equivalent": null
+    },
+    {
+      "id": "ne-16",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    if (depth > MAX_NESTING) throw nestingError(\"page\");\n  }\n}",
+      "replacement": "    if (depth > MAX_NESTING + 1) throw nestingError(\"page\");\n  }\n}",
+      "equivalent": null
+    },
+    {
+      "id": "ne-17",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      if (n > 0) {\n        open.set(name, n - 1);",
+      "replacement": "      if (true) {\n        open.set(name, n - 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-18",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "      const end = indexFrom(lower, `</${name}`, at);",
+      "replacement": "      const end = indexFrom(html, `</${name}`, at);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-19",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    if (NO_LEVEL.has(name) || html[gt - 1] === \"/\") continue;",
+      "replacement": "    if (html[gt - 1] === \"/\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-20",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    if (NO_LEVEL.has(name) || html[gt - 1] === \"/\") continue;",
+      "replacement": "    if (NO_LEVEL.has(name)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ne-21",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    if (html.startsWith(\"!--\", lt + 1)) {",
+      "replacement": "    if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "ne-22",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting-scan.test.ts",
+      "original": "  prescanHtmlDepth(html);\n  const document = parse(html);\n  checkHtmlDepth(document);",
+      "replacement": "  const document = parse(html);\n  checkHtmlDepth(document);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-23",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    for (let i = next.childNodes.length - 1; i >= 0; i -= 1) stack.push(next.childNodes[i]!);",
+      "replacement": "    for (let i = 0; i < next.childNodes.length; i += 1) stack.push(next.childNodes[i]!);",
+      "equivalent": null
+    },
+    {
+      "id": "ne-24",
+      "file": "src/worker/entry.ts",
+      "test": "test/unit/nesting.test.ts",
+      "original": "    if (overflow !== undefined) return { ok: false, code: overflow.code, message: overflow.message };",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

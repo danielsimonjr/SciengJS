@@ -9,6 +9,8 @@ import "@mathjax/src/js/input/tex/boldsymbol/BoldsymbolConfiguration.js";
 import "@mathjax/src/js/input/tex/color/ColorConfiguration.js";
 import "@mathjax/src/js/input/tex/mhchem/MhchemConfiguration.js";
 import { RenderError } from "../errors.ts";
+import { MAX_NESTING, nestingError } from "../nesting.ts";
+import { count } from "../scan-work.ts";
 import { defineMhchemVariant, loadFontRanges } from "./font-ranges.ts";
 
 /** The TeX packages that this build holds. Each one is imported above; no other package loads. */
@@ -113,12 +115,51 @@ export function standaloneSvg(container: string): string {
   return head + element.slice(open[0].length - 1);
 }
 
+/** The commands that open and close a level of the TeX parser of MathJax, as \left and \right do. */
+const OPENERS = ["\\left", "\\begin"];
+const CLOSERS = ["\\right", "\\end"];
+
+/**
+ * Rejects with E_LIMIT a math source that nests deeper than MAX_NESTING levels. A level is a group in braces, a
+ * \left and \right pair or an environment. The check reads each character once, before MathJax parses the source, so
+ * no source can fill the call stack of the parser or make it pay a cost that grows with the square of the depth.
+ * An escaped brace is not a group.
+ */
+export function checkTexNesting(source: string): void {
+  let depth = 0;
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i]!;
+    let step = 1;
+    if (ch === "\\") {
+      const word = /^\\[A-Za-z]+/.exec(source.slice(i, i + 8))?.[0];
+      if (word !== undefined && OPENERS.includes(word)) depth += 1;
+      else if (word !== undefined && CLOSERS.includes(word)) depth -= 1;
+      step = word === undefined ? 2 : word.length;
+      // The name of an environment, as in \begin{matrix}, is part of the command and adds no level.
+      if ((word === "\\begin" || word === "\\end") && source[i + step] === "{") {
+        const close = source.indexOf("}", i + step);
+        step = close < 0 ? source.length - i : close + 1 - i;
+      }
+    } else if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+    }
+    if (depth > MAX_NESTING) throw nestingError("math source");
+    step = Math.min(step, source.length - i);
+    count(step);
+    i += step;
+  }
+}
+
 /**
  * Renders LaTeX math to a standalone SVG with the glyphs as paths. The XML serializer escapes `<`, `>`,
  * `&` and `"` in the attribute values, so the TeX source in the data-latex attributes keeps the SVG
  * well-formed. Rejects with E_INPUT or E_UNSUPPORTED.
  */
 export async function mathToSvg(source: string, options: MathOptions): Promise<string> {
+  checkTexNesting(source);
   const tex = stripRequires(source);
   const adaptor = liteAdaptor();
   RegisterHTMLHandler(adaptor);

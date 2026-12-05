@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 130,
-    "totalTestFiles": 156,
-    "testedCount": 97,
+    "totalSourceFiles": 131,
+    "totalTestFiles": 158,
+    "testedCount": 98,
     "untestedCount": 33,
-    "coveragePercent": "74.6",
+    "coveragePercent": "74.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 130,
-      "testedActive": 97,
+      "activeFiles": 131,
+      "testedActive": 98,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "74.6",
+      "percent": "74.8",
       "breakdown": {
         "active_untested": 33
       }
@@ -118,6 +118,7 @@
     "src/mesh/threemf.ts",
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
+    "src/nesting.ts",
     "src/pairs.ts",
     "src/plot/backend-pdf.ts",
     "src/plot/control.ts",
@@ -239,6 +240,7 @@
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-large.test.ts",
+      "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -294,6 +296,7 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
+      "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/plot-control.test.ts",
       "test/unit/plot-reader.test.ts",
@@ -337,7 +340,9 @@
     "src/html/backend-md.ts": [],
     "src/html/convert.ts": [
       "test/unit/html-convert-escape.test.ts",
-      "test/unit/html-convert.test.ts"
+      "test/unit/html-convert.test.ts",
+      "test/unit/nesting-scan.test.ts",
+      "test/unit/nesting.test.ts"
     ],
     "src/html/fetch-image.ts": [
       "test/unit/html-address.test.ts",
@@ -351,7 +356,8 @@
     "src/html/md.ts": [
       "test/unit/html-address.test.ts",
       "test/unit/html-convert-escape.test.ts",
-      "test/unit/html-md-render.test.ts"
+      "test/unit/html-md-render.test.ts",
+      "test/unit/nesting-scan.test.ts"
     ],
     "src/index.ts": [
       "test/integration/browser-egress.test.ts",
@@ -374,6 +380,7 @@
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -393,7 +400,8 @@
     ],
     "src/math/tex.ts": [
       "test/unit/math-backends.test.ts",
-      "test/unit/math-svg.test.ts"
+      "test/unit/math-svg.test.ts",
+      "test/unit/nesting.test.ts"
     ],
     "src/mermaid/backend-pdf.ts": [],
     "src/mermaid/backend-png.ts": [],
@@ -414,7 +422,8 @@
       "test/unit/mermaid-routing.test.ts",
       "test/unit/mermaid-sequence.test.ts",
       "test/unit/mermaid-state.test.ts",
-      "test/unit/mermaid-xml.test.ts"
+      "test/unit/mermaid-xml.test.ts",
+      "test/unit/nesting.test.ts"
     ],
     "src/mermaid/index.ts": [],
     "src/mermaid/render.ts": [
@@ -427,7 +436,8 @@
     ],
     "src/mermaid/sequence.ts": [
       "test/unit/mermaid-sequence.test.ts",
-      "test/unit/mermaid-xml.test.ts"
+      "test/unit/mermaid-xml.test.ts",
+      "test/unit/nesting.test.ts"
     ],
     "src/mermaid/state.ts": [
       "test/unit/mermaid-state.test.ts",
@@ -577,6 +587,10 @@
       "test/unit/cad-names.test.ts",
       "test/unit/mesh-dfm.test.ts"
     ],
+    "src/nesting.ts": [
+      "test/unit/nesting-scan.test.ts",
+      "test/unit/nesting.test.ts"
+    ],
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
@@ -641,6 +655,8 @@
     ],
     "src/scan-work.ts": [
       "test/unit/mesh-unit-scan.test.ts",
+      "test/unit/nesting-scan.test.ts",
+      "test/unit/nesting.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
@@ -655,6 +671,7 @@
     "src/sysml/backend-svg.ts": [],
     "src/sysml/index.ts": [],
     "src/sysml/parse.ts": [
+      "test/unit/nesting.test.ts",
       "test/unit/sysml-parse.test.ts",
       "test/unit/sysml-views.test.ts"
     ],
@@ -750,6 +767,7 @@
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dxf.test.ts",
+      "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
@@ -782,6 +800,7 @@
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
+      "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-run.test.ts"
@@ -1304,6 +1323,26 @@
       "src/browser/pinned.ts",
       "src/mesh/viewer.ts",
       "src/mesh/pinned-three.ts"
+    ],
+    "test/unit/nesting-scan.test.ts": [
+      "src/nesting.ts",
+      "src/html/convert.ts",
+      "src/html/md.ts",
+      "src/scan-work.ts"
+    ],
+    "test/unit/nesting.test.ts": [
+      "src/nesting.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/html/convert.ts",
+      "src/sysml/parse.ts",
+      "src/mermaid/sequence.ts",
+      "src/math/tex.ts",
+      "src/scan-work.ts",
+      "src/worker/run.ts",
+      "src/mermaid/common.ts"
     ],
     "test/unit/no-bun-api.test.ts": [],
     "test/unit/no-sandbox-flag.test.ts": [],

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 386,
+    "totalFiles": 390,
     "totalModules": 3,
-    "totalExports": 919
+    "totalExports": 926
   },
   "modules": {
     "tools": {
@@ -1688,12 +1688,30 @@
           "parse5"
         ],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "indexFrom"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "Asset",
           "ConvertOptions",
           "AssetCounter",
           "ConvertResult",
+          "prescanHtmlDepth",
+          "checkHtmlDepth",
           "isDropped",
           "convertHtml",
           "htmlToMarkdown"
@@ -1772,7 +1790,9 @@
           {
             "file": "src/html/convert.ts",
             "imports": [
+              "checkHtmlDepth",
               "convertHtml",
+              "prescanHtmlDepth",
               "isDropped",
               "AssetCounter"
             ],
@@ -2107,6 +2127,21 @@
             "typeOnly": false
           },
           {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "count"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/math/font-ranges.ts",
             "imports": [
               "defineMhchemVariant",
@@ -2122,6 +2157,7 @@
           "rejectFontFallback",
           "exToPx",
           "standaloneSvg",
+          "checkTexNesting",
           "mathToSvg"
         ]
       },
@@ -2626,6 +2662,14 @@
             "file": "src/errors.ts",
             "imports": [
               "inputError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
             ],
             "typeOnly": false
           },
@@ -3916,6 +3960,24 @@
           "curvedNotchProfiles"
         ]
       },
+      "src/nesting.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_NESTING",
+          "nestingError",
+          "stackOverflowError"
+        ]
+      },
       "src/pairs.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -4624,6 +4686,14 @@
             "file": "src/errors.ts",
             "imports": [
               "inputError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
             ],
             "typeOnly": false
           },
@@ -5565,6 +5635,13 @@
             "file": "src/browser/profile.ts",
             "imports": [
               "setProfileRoot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "stackOverflowError"
             ],
             "typeOnly": false
           }
@@ -6713,6 +6790,14 @@
         ]
       },
       "test/node/backends/ok.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "render"
+        ]
+      },
+      "test/node/backends/overflow.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -10899,6 +10984,136 @@
         ],
         "exports": []
       },
+      "test/unit/nesting-scan.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/html/convert.ts",
+            "imports": [
+              "htmlToMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/html/md.ts",
+            "imports": [
+              "convertPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/nesting.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "stackOverflowError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/html/convert.ts",
+            "imports": [
+              "htmlToMarkdown",
+              "prescanHtmlDepth"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/parse.ts",
+            "imports": [
+              "parseSysml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/sequence.ts",
+            "imports": [
+              "parseSequenceDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/tex.ts",
+            "imports": [
+              "checkTexNesting"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "runInWorker"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "prepare"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/no-bun-api.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -12584,13 +12799,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 386,
-    "totalSourceFiles": 386,
+    "totalTypeScriptFiles": 390,
+    "totalSourceFiles": 390,
     "totalModules": 3,
-    "totalLinesOfCode": 50139,
-    "totalExports": 919,
-    "entryRoots": 123,
-    "reachableFiles": 124,
+    "totalLinesOfCode": 50509,
+    "totalExports": 926,
+    "entryRoots": 124,
+    "reachableFiles": 125,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
@@ -12606,10 +12821,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
     "totalInterfaces": 174,
-    "totalFunctions": 390,
+    "totalFunctions": 396,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 112,
+    "totalConstants": 113,
     "totalReExports": 196
   },
   "reachability": {
@@ -12695,6 +12910,7 @@
       "src/mesh/viewer-script.ts",
       "src/mesh/viewer.ts",
       "src/mesh/wall-clearance.ts",
+      "src/nesting.ts",
       "src/pairs.ts",
       "src/plot/backend-html.ts",
       "src/plot/backend-pdf.ts",
@@ -12738,7 +12954,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 124,
+    "reachableCount": 125,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

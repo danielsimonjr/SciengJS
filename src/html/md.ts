@@ -1,5 +1,5 @@
 import { parse, serialize, type DefaultTreeAdapterMap } from "parse5";
-import { convertHtml, isDropped, type AssetCounter } from "./convert.ts";
+import { checkHtmlDepth, convertHtml, prescanHtmlDepth, isDropped, type AssetCounter } from "./convert.ts";
 import { decodeDataUrl, extensionForMime, type FetchImage } from "./images.ts";
 import type { NetworkPolicy } from "../config.ts";
 import type { RenderAsset } from "../types.ts";
@@ -70,7 +70,9 @@ function srcOf(el: Element): { value: string; index: number } | undefined {
  * image is saved only when downloadImages is set and the network rule allows images. Any other remote image keeps its URL.
  */
 export async function convertPage(html: string, options: PageOptions): Promise<PageResult> {
+  prescanHtmlDepth(html);
   const document = parse(html);
+  checkHtmlDepth(document);
   const assets: RenderAsset[] = [];
   const warnings: string[] = [];
   const counter: AssetCounter = { count: 0 };
