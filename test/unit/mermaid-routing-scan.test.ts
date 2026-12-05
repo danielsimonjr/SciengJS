@@ -25,7 +25,7 @@ describe("routesToBrowser", () => {
     expect(routesToBrowser("---\nflowchart TD")).toBe(false);
   });
 
-  test("returns true only when the first word is in OTHER_TYPES", () => {
+  test("returns true only when the first word is in BROWSER_HEADERS", () => {
     expect(routesToBrowser("flowchart TD")).toBe(true);
     expect(routesToBrowser("graph LR")).toBe(true);
     expect(routesToBrowser("gantt")).toBe(true);
