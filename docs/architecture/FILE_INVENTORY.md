@@ -175,7 +175,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 72 |
 | `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 243 |
 | `src/worker/thrown.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
-| `src/worker/wasm-limit.ts` | @danielsimonjr/sciengjs | src | build-entry | 32 |
+| `src/worker/wasm-limit.ts` | @danielsimonjr/sciengjs | src | build-entry | 43 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
 | `test/corpus/regenerate-dot.ts` | (root) | tests | test | 24 |
 | `test/corpus/regenerate-mermaid.ts` | (root) | tests | test | 45 |
