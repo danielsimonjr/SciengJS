@@ -1,4 +1,5 @@
 import { inputError } from "../errors.ts";
+import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { outside, type Source } from "./common.ts";
 
 /** Describes one participant of a sequence diagram. */
@@ -178,6 +179,7 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
         line,
         branches: [{ label, line, events: [] }],
       };
+      if (blocks.length >= MAX_NESTING) throw nestingError("sequence diagram", line);
       container().push(block);
       blocks.push(block);
       continue;

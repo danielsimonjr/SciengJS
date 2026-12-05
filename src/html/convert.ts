@@ -1,5 +1,7 @@
 /** The HTML to Markdown converter: parse5 parses the document, and the walk emits GitHub Flavored Markdown. */
 import { parse, serializeOuter, type DefaultTreeAdapterMap } from "parse5";
+import { MAX_NESTING, nestingError } from "../nesting.ts";
+import { indexFrom } from "../scan-work.ts";
 
 type Element = DefaultTreeAdapterMap["element"];
 type Text = DefaultTreeAdapterMap["textNode"];
@@ -81,17 +83,107 @@ function hasClass(el: Element, name: string): boolean {
   return (attr(el, "class") ?? "").split(/\s+/).includes(name);
 }
 
-/** The element descendants of a node, in document order. */
+/**
+ * The element descendants of a node, in document order. One walk with an explicit stack pushes into one array, so the
+ * work is linear in the count of nodes and no call stack grows with the depth.
+ */
 function descendants(node: Node): Element[] {
   const out: Element[] = [];
-  if ("childNodes" in node) {
-    for (const child of node.childNodes) {
-      if (isElement(child)) {
-        out.push(child, ...descendants(child));
-      }
-    }
+  const stack: Node[] = "childNodes" in node ? [...node.childNodes].reverse() : [];
+  for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
+    if (!isElement(next)) continue;
+    out.push(next);
+    for (let i = next.childNodes.length - 1; i >= 0; i -= 1) stack.push(next.childNodes[i]!);
   }
   return out;
+}
+
+/** Elements that hold no content, and elements that the parser closes when a sibling starts. They add no level. */
+const NO_LEVEL = new Set([
+  "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr", "keygen",
+  "p", "li", "dt", "dd", "option", "optgroup", "tr", "td", "th", "thead", "tbody", "tfoot", "colgroup", "caption",
+  "rb", "rt", "rtc", "rp", "html", "head", "body",
+]);
+
+/** Elements whose content the parser reads as text up to their end tag. */
+const RAW_TEXT = new Set(["script", "style", "textarea", "title", "xmp", "iframe", "noembed", "noframes", "noscript"]);
+
+/**
+ * Rejects with E_LIMIT, before the HTML parser runs, a page whose open tags can nest deeper than MAX_NESTING levels.
+ * The parser itself takes a time that grows with the square of the depth, so this scan reads each character once.
+ * Each start tag of an element that adds a level counts one, and each end tag of an element of that name that is open
+ * takes one away. The count is an upper bound of the depth of the parsed tree, without the elements that the parser
+ * closes by itself. checkHtmlDepth then checks the exact depth of the tree.
+ */
+export function prescanHtmlDepth(html: string): void {
+  const open = new Map<string, number>();
+  const lower = html.toLowerCase();
+  let depth = 0;
+  let at = 0;
+  for (;;) {
+    const lt = indexFrom(html, "<", at);
+    if (lt < 0) return;
+    if (html.startsWith("!--", lt + 1)) {
+      const end = indexFrom(html, "-->", lt + 4);
+      if (end < 0) return;
+      at = end + 3;
+      continue;
+    }
+    const tag = TAG.exec(html.slice(lt, lt + MAX_TAG_PROBE));
+    if (tag === null) {
+      at = lt + 1;
+      continue;
+    }
+    const closing = tag[1] === "/";
+    const name = tag[2]!.toLowerCase();
+    const gt = indexFrom(html, ">", lt + 1);
+    if (gt < 0) return;
+    at = gt + 1;
+    if (closing) {
+      const n = open.get(name) ?? 0;
+      if (n > 0) {
+        open.set(name, n - 1);
+        depth -= 1;
+      }
+      continue;
+    }
+    if (RAW_TEXT.has(name)) {
+      const end = indexFrom(lower, `</${name}`, at);
+      if (end < 0) return;
+      at = end;
+      continue;
+    }
+    if (NO_LEVEL.has(name) || html[gt - 1] === "/") continue;
+    open.set(name, (open.get(name) ?? 0) + 1);
+    depth += 1;
+    if (depth > MAX_NESTING) throw nestingError("page");
+  }
+}
+
+/** A start tag or an end tag at the start of a text: the slash and the name. */
+const TAG = /^<(\/?)([A-Za-z][A-Za-z0-9-]*)/;
+/** The longest text that the tag pattern reads. A longer name is cut, which does not change the count. */
+const MAX_TAG_PROBE = 64;
+
+/** The elements that the HTML parser adds to each document. They do not count as a level of the page. */
+const IMPLIED = new Set(["html", "head", "body"]);
+
+/**
+ * Rejects with E_LIMIT a page whose elements nest deeper than MAX_NESTING levels. The walks of the converter recurse
+ * on the tree, so the check reads each node once, with an explicit stack, before any walk runs.
+ */
+export function checkHtmlDepth(root: Node): void {
+  const stack: { node: Node; depth: number }[] = [{ node: root, depth: 0 }];
+  for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
+    const { node, depth } = next;
+    if (!("childNodes" in node)) continue;
+    for (const child of node.childNodes) {
+      if (!isElement(child)) continue;
+      const level = IMPLIED.has(child.tagName) ? depth : depth + 1;
+      if (level > MAX_NESTING) throw nestingError("page");
+      stack.push({ node: child, depth: level });
+    }
+  }
 }
 
 /** A fenced block. The fence is longer than any backtick run in the content. */
@@ -494,7 +586,9 @@ function collectFootnotes(el: Element, ctx: Context): void {
  * The Markdown ends with one newline, or is empty.
  */
 export function convertHtml(html: string, options: ConvertOptions = {}): ConvertResult {
+  prescanHtmlDepth(html);
   const document = parse(html);
+  checkHtmlDepth(document);
   const ctx: Context = {
     footnotes: [],
     assets: [],

@@ -1,4 +1,5 @@
 import { inputError } from "../errors.ts";
+import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { tokenize, type Token } from "./tokens.ts";
 import { xmlSafe } from "../svg/safe.ts";
 
@@ -132,7 +133,26 @@ const KEYWORDS: ReadonlySet<string> = new Set(["package", "part", "port", "inter
  * the parser reads the whole source.
  */
 export function parseSysml(source: string, lenient: boolean): SysmlModel {
-  return new Parser(tokenize(source), lenient).run();
+  const tokens = tokenize(source);
+  checkNesting(tokens);
+  return new Parser(tokens, lenient).run();
+}
+
+/**
+ * Rejects with E_LIMIT a source whose braces nest deeper than MAX_NESTING levels. The parser walks a nest with
+ * recursion, so the check reads each token once before the parser runs.
+ */
+function checkNesting(tokens: readonly Token[]): void {
+  let depth = 0;
+  for (const token of tokens) {
+    if (token.kind !== "symbol") continue;
+    if (token.value === "{") {
+      depth += 1;
+      if (depth > MAX_NESTING) throw nestingError("SysML source", token.line);
+    } else if (token.value === "}") {
+      depth -= 1;
+    }
+  }
 }
 
 class Parser {
