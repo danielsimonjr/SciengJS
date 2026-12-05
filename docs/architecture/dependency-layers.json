@@ -229,6 +229,32 @@
           "RENDER_ERROR_CODES"
         ]
       },
+      "src/nesting.ts": {
+        "description": "The deepest nesting that a source may have, in levels. Each stage that walks a nested source with recursion checks",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_NESTING",
+          "nestingError",
+          "stackOverflowError"
+        ],
+        "functions": [
+          "nestingError",
+          "stackOverflowError"
+        ],
+        "constants": [
+          "MAX_NESTING"
+        ]
+      },
       "src/pairs.ts": {
         "description": "pairs module",
         "externalDependencies": [],
@@ -1332,7 +1358,7 @@
         ]
       },
       "src/html/convert.ts": {
-        "description": "Escapes the block marker at the start of each line of a run of inline Markdown.",
+        "description": "The element descendants of a node, in document order. One walk with an explicit stack pushes into one array, so the",
         "externalDependencies": [
           {
             "package": "parse5",
@@ -1344,9 +1370,25 @@
           }
         ],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "indexFrom"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
+          "prescanHtmlDepth",
+          "checkHtmlDepth",
           "isDropped",
           "convertHtml",
           "htmlToMarkdown"
@@ -1358,6 +1400,8 @@
           "ConvertResult"
         ],
         "functions": [
+          "prescanHtmlDepth",
+          "checkHtmlDepth",
           "isDropped",
           "convertHtml",
           "htmlToMarkdown"
@@ -1477,7 +1521,9 @@
           {
             "file": "./convert.ts",
             "imports": [
+              "checkHtmlDepth",
               "convertHtml",
+              "prescanHtmlDepth",
               "isDropped",
               "AssetCounter"
             ]
@@ -2029,6 +2075,19 @@
             ]
           },
           {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count"
+            ]
+          },
+          {
             "file": "./font-ranges.ts",
             "imports": [
               "defineMhchemVariant",
@@ -2043,6 +2102,7 @@
           "rejectFontFallback",
           "exToPx",
           "standaloneSvg",
+          "checkTexNesting",
           "mathToSvg"
         ],
         "interfaces": [
@@ -2053,6 +2113,7 @@
           "rejectFontFallback",
           "exToPx",
           "standaloneSvg",
+          "checkTexNesting",
           "mathToSvg"
         ],
         "constants": [
@@ -2620,6 +2681,13 @@
             "file": "../errors.ts",
             "imports": [
               "inputError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
             ]
           },
           {
@@ -4942,6 +5010,13 @@
             ]
           },
           {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
             "file": "./tokens.ts",
             "imports": [
               "tokenize",
@@ -6047,6 +6122,12 @@
             "imports": [
               "setProfileRoot"
             ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -6406,6 +6487,7 @@
         "src/config.ts",
         "src/core.ts",
         "src/errors.ts",
+        "src/nesting.ts",
         "src/pairs.ts",
         "src/registry.ts",
         "src/scan-work.ts",

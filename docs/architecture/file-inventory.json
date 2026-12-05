@@ -1,11 +1,11 @@
 {
-  "totalFiles": 386,
+  "totalFiles": 390,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 124,
+    "build-entry": 125,
     "test-only": 0,
     "orphan": 7,
-    "test": 214,
+    "test": 217,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 41,
-    "src": 131,
-    "tests": 214
+    "src": 132,
+    "tests": 217
   },
   "byPackage": {
-    "(root)": 262,
-    "@danielsimonjr/sciengjs": 124
+    "(root)": 265,
+    "@danielsimonjr/sciengjs": 125
   },
   "files": [
     {
@@ -236,7 +236,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 513
+      "loc": 607
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -264,7 +264,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 122
+      "loc": 124
     },
     {
       "file": "src/index.ts",
@@ -313,7 +313,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 144
+      "loc": 185
     },
     {
       "file": "src/mermaid/backend-pdf.ts",
@@ -383,7 +383,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 276
+      "loc": 278
     },
     {
       "file": "src/mermaid/state.ts",
@@ -596,6 +596,13 @@
       "loc": 184
     },
     {
+      "file": "src/nesting.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 27
+    },
+    {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -733,7 +740,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 600
+      "loc": 620
     },
     {
       "file": "src/sysml/render.ts",
@@ -901,7 +908,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 33
+      "loc": 36
     },
     {
       "file": "src/worker/protocol.ts",
@@ -1140,6 +1147,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 4
+    },
+    {
+      "file": "test/node/backends/overflow.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 7
     },
     {
       "file": "test/node/backends/tex-source.mjs",
@@ -2064,6 +2078,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 131
+    },
+    {
+      "file": "test/unit/nesting-scan.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 17
+    },
+    {
+      "file": "test/unit/nesting.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
     },
     {
       "file": "test/unit/no-bun-api.test.ts",

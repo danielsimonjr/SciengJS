@@ -115,11 +115,6 @@ export function standaloneSvg(container: string): string {
   return head + element.slice(open[0].length - 1);
 }
 
-/**
- * Renders LaTeX math to a standalone SVG with the glyphs as paths. The XML serializer escapes `<`, `>`,
- * `&` and `"` in the attribute values, so the TeX source in the data-latex attributes keeps the SVG
- * well-formed. Rejects with E_INPUT or E_UNSUPPORTED.
- */
 /** The commands that open and close a level of the TeX parser of MathJax, as \left and \right do. */
 const OPENERS = ["\\left", "\\begin"];
 const CLOSERS = ["\\right", "\\end"];
@@ -158,6 +153,11 @@ export function checkTexNesting(source: string): void {
   }
 }
 
+/**
+ * Renders LaTeX math to a standalone SVG with the glyphs as paths. The XML serializer escapes `<`, `>`,
+ * `&` and `"` in the attribute values, so the TeX source in the data-latex attributes keeps the SVG
+ * well-formed. Rejects with E_INPUT or E_UNSUPPORTED.
+ */
 export async function mathToSvg(source: string, options: MathOptions): Promise<string> {
   checkTexNesting(source);
   const tex = stripRequires(source);
