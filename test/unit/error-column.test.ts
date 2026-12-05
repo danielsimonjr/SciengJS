@@ -84,6 +84,15 @@ describe("sysml: the column of the token where the parser stops", () => {
     expect(where(await failure("sysml", "part def A {\n\tport p : Nope;\n}"))).toEqual({ code: "E_INPUT", line: 2, column: 2 });
   });
 
+  test("a token that is not the expected one gives its own column for by, to and connect", async () => {
+    // line 2: tab, "satisfy R foo A;" -> foo is the 12th unit
+    expect(where(await failure("sysml", "requirement def R;\n\tsatisfy R foo A;"))).toEqual({ code: "E_INPUT", line: 2, column: 12 });
+    // line 2: tab, "connect a.p x b.q;" -> x is the 14th unit
+    expect(where(await failure("sysml", "part def A {\n\tconnect a.p x b.q;\n}"))).toEqual({ code: "E_INPUT", line: 2, column: 14 });
+    // line 3: tab, "interface l : I foo;" -> foo is the 18th unit
+    expect(where(await failure("sysml", "interface def I;\npart def A {\n\tinterface l : I foo;\n}"))).toEqual({ code: "E_INPUT", line: 3, column: 18 });
+  });
+
   test("an error at the end of the source and an empty source give a line and no column", async () => {
     const end = await failure("sysml", "part def A {\n\tpart x :");
     expect(end.line).toBe(2);
@@ -186,6 +195,14 @@ describe("tikz: the column of the command that names the package or the library"
 
   test("a comment before the command does not move the column", async () => {
     expect(where(await failure("tikz", "% a comment, with \\usepackage{x}\n  \\usepackage{pgfplots}"))).toEqual({ code: "E_UNSUPPORTED", line: 2, column: 3 });
+  });
+
+  test("a package that is in no bundle and has no replacement", async () => {
+    expect(where(await failure("tikz", "\n\t\\usepackage{nosuchpackagexyz}"))).toEqual({ code: "E_UNSUPPORTED", line: 2, column: 2 });
+  });
+
+  test("a library that the engine rejects by rule", async () => {
+    expect(where(await failure("tikz", "\n    \\usetikzlibrary{graphdrawing}"))).toEqual({ code: "E_UNSUPPORTED", line: 2, column: 5 });
   });
 
   test("a library that no bundle holds, and a font encoding other than OT1", async () => {
