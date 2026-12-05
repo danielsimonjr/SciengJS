@@ -50,7 +50,7 @@ The codebase is organized into the following modules:
 - **html**: 7 files
 - **entry**: 1 file
 - **math**: 7 files
-- **mermaid**: 12 files
+- **mermaid**: 13 files
 - **mesh**: 30 files
 - **plot**: 9 files
 - **raster**: 2 files
@@ -175,15 +175,16 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/pairs.ts` - pairs module
+### `src/pairs.ts` - One route of a pair: the part of its inputs that one stage draws. The inputs of a route are the Mermaid header words
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./mermaid/diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS` | Import |
 | `./types.ts` | `InputType, OutputFormat` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `PairSpec`
+- Interfaces: `RouteSpec`, `PairSpec`
 - Functions: `findPair`
 - Constants: `PAIRS`
 
@@ -248,7 +249,7 @@ The codebase is organized into the following modules:
 | `./options.ts` | `OptionsFor` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `RenderRequest`, `TypedRenderRequest`, `RenderAsset`, `RenderResult`, `Capability`
+- Interfaces: `RenderRequest`, `TypedRenderRequest`, `RenderAsset`, `RenderResult`, `CapabilityRoute`, `Capability`
 - Types: `InputType`, `OutputFormat`, `RenderOptions`
 - Constants: `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`
 
@@ -771,7 +772,7 @@ The codebase is organized into the following modules:
 
 ## Entry Dependencies
 
-### `src/index.ts` - Package entry point for src (re-exports 20 symbols)
+### `src/index.ts` - Package entry point for src (re-exports 21 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -783,7 +784,7 @@ The codebase is organized into the following modules:
 | `./errors.ts` | `RenderError, RENDER_ERROR_CODES, RenderErrorCode` | Re-export |
 | `./options.ts` | `OptionsFor, OptionsOf, PairKey` | Re-export (type-only) |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
-| `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, Capability` | Re-export |
+| `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, Capability, CapabilityRoute` | Re-export |
 
 **Exports:**
 - Functions: `render`, `capabilities`
@@ -793,7 +794,7 @@ The codebase is organized into the following modules:
   RenderError, RENDER_ERROR_CODES, RenderErrorCode, OptionsFor, OptionsOf, PairKey, loadConfig,
   SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType,
   OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset,
-  Capability
+  Capability, CapabilityRoute
   ```
 
 
@@ -1061,11 +1062,19 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
+| `./diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS, DiagramKind` | Import |
 
 **Exports:**
 - Interfaces: `ContentLine`, `Context`, `Source`
-- Types: `DiagramKind`
 - Functions: `readLenient`, `outside`, `prepare`, `routesToBrowser`
+
+---
+
+### `src/mermaid/diagrams.ts` - The header words that the native layouts draw, with the kind of each. This table and `BROWSER_HEADERS` are the one
+
+**Exports:**
+- Types: `DiagramKind`
+- Constants: `NATIVE_HEADERS`, `BROWSER_HEADERS`
 
 ---
 
@@ -2466,12 +2475,12 @@ The codebase is organized into the following modules:
 | `src/config` | 5 files | 7 files |
 | `src/graph/backend-png` | 7 files | 5 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/mermaid/common` | 3 files | 8 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
 | `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
-| `src/mermaid/common` | 2 files | 8 files |
 | `src/options` | 4 files | 6 files |
 | `src/core` | 8 files | 1 file |
 | `src/graph/dot` | 3 files | 6 files |
@@ -2589,11 +2598,11 @@ graph TD
         N47[browser]
         N48[class]
         N49[common]
-        N50[index]
-        N51[line-reader]
-        N52[render]
-        N53[sequence-layout]
-        N54[...2 more]
+        N50[diagrams]
+        N51[index]
+        N52[line-reader]
+        N53[render]
+        N54[...3 more]
     end
 
     subgraph Mesh
@@ -2767,17 +2776,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 439 |
+| Total Source Files | 441 |
 | Subsystems | 18 |
-| Total Lines of Code | 57125 |
-| Total Exports | 1032 |
-| Total Re-exports | 203 |
+| Total Lines of Code | 57491 |
+| Total Exports | 1038 |
+| Total Re-exports | 204 |
 | Total Classes | 11 |
-| Total Interfaces | 190 |
+| Total Interfaces | 192 |
 | Total Functions | 456 |
 | Total Type Guards | 9 |
 | Total Enums | 0 |
-| Type-only Imports | 137 |
+| Type-only Imports | 138 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

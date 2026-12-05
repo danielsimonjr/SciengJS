@@ -97,7 +97,7 @@ No other file imports these names, but their own module uses them.
 - `src/math/source.ts`: `checkMathChars`
 - `src/mermaid/backend-pdf.ts`: `render`
 - `src/mermaid/backend-png.ts`: `render`
-- `src/mermaid/common.ts`: `Context`, `DiagramKind`
+- `src/mermaid/common.ts`: `Context`
 - `src/mesh/cad-document.ts`: `CadNode`, `MAX_NAME`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
@@ -108,7 +108,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/options.ts`: `BooleanSpec`, `EnumSpec`, `NumberSpec`, `StringSpec`
-- `src/pairs.ts`: `PairSpec`
+- `src/pairs.ts`: `PairSpec`, `RouteSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`

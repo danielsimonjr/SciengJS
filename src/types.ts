@@ -70,6 +70,22 @@ export interface RenderResult {
   assets?: RenderAsset[];
 }
 
+/** One route of a pair: the part of its inputs that one stage draws, with the readiness of that stage on this machine. */
+export interface CapabilityRoute {
+  /** `native` is the engine own layout. `browser` is a drawing of the browser stage. */
+  route: "native" | "browser";
+  /** The stage that the route needs. */
+  stage: string;
+  /** True when the stage of the route is ready on this machine. */
+  ready: boolean;
+  /** Why the route is not ready, when it is not. */
+  reason?: string;
+  /** The Mermaid header words that take the route, for example `flowchart` or `classDiagram`. */
+  diagrams?: string[];
+  /** The option of the request that starts the route, with its value, for example `browser` true of html to md. */
+  option?: { name: string; value: boolean };
+}
+
 /** One supported pair with its stage and its readiness. */
 export interface Capability {
   type: InputType;
@@ -82,4 +98,10 @@ export interface Capability {
   reason?: string;
   /** A note on the pair, for example that some inputs of the pair need another stage. */
   note?: string;
+  /**
+   * The routes of the pair, when its inputs do not all need the same stage: for each route, the stage that it needs and
+   * its readiness. `stage` and `ready` of the pair describe the route that needs no browser. A pair with one stage
+   * for every input has no routes.
+   */
+  routes?: CapabilityRoute[];
 }

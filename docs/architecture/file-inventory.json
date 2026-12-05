@@ -1,11 +1,11 @@
 {
-  "totalFiles": 439,
+  "totalFiles": 441,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 134,
+    "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 254,
+    "test": 255,
     "tool": 44,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 44,
-    "src": 141,
-    "tests": 254
+    "src": 142,
+    "tests": 255
   },
   "byPackage": {
-    "(root)": 305,
-    "@danielsimonjr/sciengjs": 134
+    "(root)": 306,
+    "@danielsimonjr/sciengjs": 135
   },
   "files": [
     {
@@ -187,7 +187,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 205
+      "loc": 219
     },
     {
       "file": "src/errors.ts",
@@ -299,7 +299,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 31
+      "loc": 32
     },
     {
       "file": "src/math/backend-pdf.ts",
@@ -390,7 +390,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 167
+      "loc": 155
+    },
+    {
+      "file": "src/mermaid/diagrams.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 21
     },
     {
       "file": "src/mermaid/index.ts",
@@ -663,7 +670,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 64
+      "loc": 104
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -957,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 85
+      "loc": 107
     },
     {
       "file": "src/version.ts",
@@ -1846,7 +1853,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 70
+      "loc": 99
     },
     {
       "file": "test/unit/browser-profile.test.ts",
@@ -1917,6 +1924,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 79
+    },
+    {
+      "file": "test/unit/capability-routes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
     },
     {
       "file": "test/unit/cleanup-failure.test.ts",
@@ -2252,7 +2266,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 332
+      "loc": 371
     },
     {
       "file": "test/unit/mesh-edges-linear.test.ts",
@@ -2287,7 +2301,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 74
+      "loc": 107
     },
     {
       "file": "test/unit/mesh-large.test.ts",
