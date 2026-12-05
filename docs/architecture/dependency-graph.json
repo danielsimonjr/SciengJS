@@ -3,12 +3,28 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 413,
+    "totalFiles": 418,
     "totalModules": 3,
-    "totalExports": 966
+    "totalExports": 977
   },
   "modules": {
     "tools": {
+      "scripts/check-audit.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "DEFAULT_CONFIG",
+          "loadConfig",
+          "advisoriesOf",
+          "evaluate",
+          "main"
+        ]
+      },
       "scripts/check-temp-leaks.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -7236,6 +7252,30 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/scripts/audit-gate.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/check-audit.mjs",
+            "imports": [
+              "DEFAULT_CONFIG",
+              "advisoriesOf",
+              "evaluate",
+              "loadConfig"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/scripts/ci-coverage.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -7287,6 +7327,17 @@
         "exports": []
       },
       "test/scripts/embedded-versions.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/scripts/package-scripts.test.mjs": {
         "externalDependencies": [
           "bun:test"
         ],
@@ -7401,6 +7452,30 @@
               "listEntries",
               "loadPrefixes",
               "newEntries"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/workflow-policy.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/workflow-policy.mjs",
+            "imports": [
+              "checkoutsKeepingToken",
+              "dependabotUpdates",
+              "installsOutsideLockfile",
+              "stepsOf",
+              "unpinnedActions",
+              "usesOf"
             ],
             "typeOnly": false
           }
@@ -8136,6 +8211,19 @@
         ],
         "internalDependencies": [],
         "exports": []
+      },
+      "test/support/workflow-policy.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "stepsOf",
+          "usesOf",
+          "checkoutsKeepingToken",
+          "unpinnedActions",
+          "installsOutsideLockfile",
+          "dependabotUpdates"
+        ]
       },
       "test/support/xml-wellformed.ts": {
         "externalDependencies": [],
@@ -13623,11 +13711,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 413,
-    "totalSourceFiles": 413,
+    "totalTypeScriptFiles": 418,
+    "totalSourceFiles": 418,
     "totalModules": 3,
-    "totalLinesOfCode": 53218,
-    "totalExports": 966,
+    "totalLinesOfCode": 53899,
+    "totalExports": 977,
     "entryRoots": 128,
     "reachableFiles": 129,
     "dormantFiles": 7,
@@ -13645,10 +13733,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 9,
     "totalInterfaces": 181,
-    "totalFunctions": 424,
+    "totalFunctions": 434,
     "totalTypeGuards": 8,
     "totalEnums": 0,
-    "totalConstants": 117,
+    "totalConstants": 118,
     "totalReExports": 196
   },
   "reachability": {

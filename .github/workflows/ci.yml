@@ -34,6 +34,8 @@ jobs:
       SCIENG_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -90,6 +92,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node 22
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -148,6 +152,8 @@ jobs:
       SCIENG_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node 22
         if: matrix.runtime == 'node'
@@ -196,8 +202,9 @@ jobs:
         run: sudo ip netns del gates || true
 
   # The two documentation gates of repo-tools. Both read the source: a count in docs/architecture that no
-  # longer matches the graph, or an exported symbol with no doc comment, fails here. The tool version is
-  # pinned. Change it by hand, in a pull request, after you read the release notes.
+  # longer matches the graph, or an exported symbol with no doc comment, fails here. The tool is a
+  # development dependency with one exact version in package.json, and bun.lock holds its hash. Change the
+  # version by hand, in a pull request, after you read the release notes. A stale count: run `bun run docs:map`.
   architecture-docs:
     # This name is the branch protection context when the check is made required. Do not rename it.
     name: Architecture docs
@@ -211,11 +218,21 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install repo-tools (pinned)
-        run: npm install --global --ignore-scripts --no-audit --no-fund @danielsimonjr/repo-tools@2.11.0
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      # The install checks each package against the hash in bun.lock, so a changed tarball fails here.
+      - name: Install the pinned repo-tools
+        run: bun install --frozen-lockfile
 
       - name: Architecture documents match the source graph
-        run: repo-tools check . --docs=docs/architecture
+        run: |
+          if ! bun run docs:check; then
+            echo "::error title=The architecture documents are stale::Run 'bun run docs:map', then commit the changes in docs/architecture."
+            exit 1
+          fi
 
       - name: Exported symbols have doc comments
-        run: repo-tools docs check src
+        run: bun run docs:comments

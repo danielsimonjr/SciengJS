@@ -1,26 +1,33 @@
 {
-  "totalFiles": 413,
+  "totalFiles": 418,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 129,
     "test-only": 0,
     "orphan": 7,
-    "test": 236,
-    "tool": 41,
+    "test": 240,
+    "tool": 42,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 41,
+    "tools": 42,
     "src": 136,
-    "tests": 236
+    "tests": 240
   },
   "byPackage": {
-    "(root)": 284,
+    "(root)": 289,
     "@danielsimonjr/sciengjs": 129
   },
   "files": [
+    {
+      "file": "scripts/check-audit.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 150
+    },
     {
       "file": "scripts/check-temp-leaks.mjs",
       "package": "(root)",
@@ -1303,6 +1310,13 @@
       "loc": 45
     },
     {
+      "file": "test/scripts/audit-gate.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
+    },
+    {
       "file": "test/scripts/ci-coverage.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1322,6 +1336,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 63
+    },
+    {
+      "file": "test/scripts/package-scripts.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 65
     },
     {
       "file": "test/scripts/release-guard.test.mjs",
@@ -1357,6 +1378,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 100
+    },
+    {
+      "file": "test/scripts/workflow-policy.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 169
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1602,6 +1630,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 40
+    },
+    {
+      "file": "test/support/workflow-policy.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 140
     },
     {
       "file": "test/support/xml-wellformed.ts",
