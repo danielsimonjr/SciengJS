@@ -84,6 +84,30 @@ function displayColor(colour: readonly number[]): string {
 /** A float32 coordinate as text, with seven significant digits. */
 const coordinate = (value: number): string => String(Number(value.toPrecision(7)));
 
+/**
+ * The vertices of a mesh with the vertices at one position joined, and the new index of each old vertex. The mesh of
+ * the build splits each sharp edge into vertices with two normals, so a cube has 24 vertices. A 3MF consumer that
+ * checks the solid needs each edge shared by two triangles, and this needs one vertex for one position. The text of the
+ * coordinates is the key, so two vertices that a reader sees at one position are one vertex. The triangles keep their
+ * order and their count.
+ */
+function weldedVertices(p: ArrayLike<number>): { vertices: string[]; slotOf: number[] } {
+  const vertices: string[] = [];
+  const slotByText = new Map<string, number>();
+  const slotOf: number[] = [];
+  for (let i = 0; i + 2 < p.length; i += 3) {
+    const text = `<vertex x="${coordinate(p[i]!)}" y="${coordinate(p[i + 1]!)}" z="${coordinate(p[i + 2]!)}"/>`;
+    let slot = slotByText.get(text);
+    if (slot === undefined) {
+      slot = vertices.length;
+      slotByText.set(text, slot);
+      vertices.push(text);
+    }
+    slotOf.push(slot);
+  }
+  return { vertices, slotOf };
+}
+
 /** The text of the 3D/3dmodel.model part. */
 function modelXml(meshes: CadMesh[]): string {
   const bases: string[] = [];
@@ -104,15 +128,12 @@ function modelXml(meshes: CadMesh[]): string {
     }
     const p = mesh.positions;
     assertFinite("3mf", `mesh "${mesh.name}" positions`, p);
-    const vertices: string[] = [];
-    for (let i = 0; i + 2 < p.length; i += 3) {
-      vertices.push(`<vertex x="${coordinate(p[i]!)}" y="${coordinate(p[i + 1]!)}" z="${coordinate(p[i + 2]!)}"/>`);
-    }
+    const { vertices, slotOf } = weldedVertices(p);
     const ix = mesh.indices;
     const faces: string[] = [];
     for (let t = 0; t < triangles; t++) {
       const v = 3 * t;
-      faces.push(`<triangle v1="${ix[v]}" v2="${ix[v + 1]}" v3="${ix[v + 2]}" pid="1" p1="${baseOf.get(keyOf[t]!)}"/>`);
+      faces.push(`<triangle v1="${slotOf[ix[v]!]}" v2="${slotOf[ix[v + 1]!]}" v3="${slotOf[ix[v + 2]!]}" pid="1" p1="${baseOf.get(keyOf[t]!)}"/>`);
     }
     const id = nextId++;
     objects.push(
