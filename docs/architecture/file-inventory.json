@@ -2665,7 +2665,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 87
+      "loc": 88
     },
     {
       "file": "test/unit/readme-mermaid.test.ts",

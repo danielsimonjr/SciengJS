@@ -9,7 +9,8 @@ import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
  * and each default that is a number or a word equals the default that the loader gives.
  */
 
-const README = readFileSync(fileURLToPath(new URL("../../README.md", import.meta.url)), "utf8");
+// A Windows checkout with core.autocrlf writes CRLF. The tests match LF text, so the line endings are normalized here.
+const README = readFileSync(fileURLToPath(new URL("../../README.md", import.meta.url)), "utf8").replace(/\r\n/g, "\n");
 
 /** The README section for a contributor. It names variables of the test setup, which the engine does not read. */
 const CONTRIBUTOR_SECTION = "\n## Development\n";

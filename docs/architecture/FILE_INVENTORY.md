@@ -421,7 +421,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/raster-init.test.ts` | (root) | tests | test | 41 |
 | `test/unit/raster-warnings.test.ts` | (root) | tests | test | 153 |
 | `test/unit/raster.test.ts` | (root) | tests | test | 118 |
-| `test/unit/readme-config.test.ts` | (root) | tests | test | 87 |
+| `test/unit/readme-config.test.ts` | (root) | tests | test | 88 |
 | `test/unit/readme-mermaid.test.ts` | (root) | tests | test | 21 |
 | `test/unit/reap-job.test.ts` | (root) | tests | test | 325 |
 | `test/unit/remove-temp-folder.test.ts` | (root) | tests | test | 83 |
