@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 374,
+    "totalFiles": 378,
     "totalModules": 3,
-    "totalExports": 896
+    "totalExports": 905
   },
   "modules": {
     "tools": {
@@ -2827,6 +2827,7 @@
           {
             "file": "src/mesh/read.ts",
             "imports": [
+              "LINEAR_UNITS",
               "readCad",
               "CadFormat",
               "CadMesh",
@@ -3355,6 +3356,34 @@
           "viewEdges"
         ]
       },
+      "src/mesh/file-unit.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "count",
+              "countCopy",
+              "countRead"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "STEP_SI_PREFIXES",
+          "IGES_UNIT_FLAGS",
+          "IGES_UNIT_NAMES",
+          "checkFileUnit"
+        ]
+      },
       "src/mesh/finite.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -3667,10 +3696,18 @@
               "RenderError"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/mesh/file-unit.ts",
+            "imports": [
+              "checkFileUnit"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
           "CadFormat",
+          "LINEAR_UNITS",
           "LinearUnit",
           "CadFace",
           "CadMesh",
@@ -4283,6 +4320,19 @@
           "registryKey"
         ]
       },
+      "src/scan-work.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "scanWork",
+          "ScanLimitError",
+          "count",
+          "countRead",
+          "countCopy",
+          "indexFrom"
+        ]
+      },
       "src/svg/safe.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -4827,7 +4877,7 @@
             "typeOnly": false
           },
           {
-            "file": "src/tex/scan-work.ts",
+            "file": "src/scan-work.ts",
             "imports": [
               "count",
               "countRead",
@@ -5119,7 +5169,7 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/tex/scan-work.ts",
+            "file": "src/scan-work.ts",
             "imports": [
               "count",
               "countRead"
@@ -5239,18 +5289,6 @@
           "RunOptions",
           "RunResult",
           "runProgram"
-        ]
-      },
-      "src/tex/scan-work.ts": {
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "exports": [
-          "scanWork",
-          "ScanLimitError",
-          "count",
-          "countRead",
-          "indexFrom"
         ]
       },
       "src/tex/specials.ts": {
@@ -7050,6 +7088,16 @@
           }
         ],
         "exports": []
+      },
+      "test/support/cad-units.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "StepUnit",
+          "stepCube",
+          "igesCube"
+        ]
       },
       "test/support/ci-coverage.mjs": {
         "externalDependencies": [],
@@ -10467,6 +10515,111 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-unit-scan.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/file-unit.ts",
+            "imports": [
+              "checkFileUnit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "ScanLimitError",
+              "scanWork"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-units.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/file-unit.ts",
+            "imports": [
+              "checkFileUnit",
+              "IGES_UNIT_FLAGS",
+              "IGES_UNIT_NAMES",
+              "STEP_SI_PREFIXES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "readCad",
+              "CadMesh"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/cad-units.ts",
+            "imports": [
+              "igesCube",
+              "stepCube",
+              "StepUnit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/glb-reader.ts",
+            "imports": [
+              "readGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-viewer.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -11579,7 +11732,7 @@
             "typeOnly": false
           },
           {
-            "file": "src/tex/scan-work.ts",
+            "file": "src/scan-work.ts",
             "imports": [
               "scanWork"
             ],
@@ -11644,7 +11797,7 @@
             "typeOnly": false
           },
           {
-            "file": "src/tex/scan-work.ts",
+            "file": "src/scan-work.ts",
             "imports": [
               "count",
               "countRead",
@@ -12156,13 +12309,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 374,
-    "totalSourceFiles": 374,
+    "totalTypeScriptFiles": 378,
+    "totalSourceFiles": 378,
     "totalModules": 3,
-    "totalLinesOfCode": 48182,
-    "totalExports": 896,
-    "entryRoots": 120,
-    "reachableFiles": 121,
+    "totalLinesOfCode": 49114,
+    "totalExports": 905,
+    "entryRoots": 121,
+    "reachableFiles": 122,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
@@ -12178,10 +12331,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
     "totalInterfaces": 173,
-    "totalFunctions": 379,
+    "totalFunctions": 383,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 102,
+    "totalConstants": 106,
     "totalReExports": 196
   },
   "reachability": {
@@ -12254,6 +12407,7 @@
       "src/mesh/drawing.ts",
       "src/mesh/dxf.ts",
       "src/mesh/edges.ts",
+      "src/mesh/file-unit.ts",
       "src/mesh/finite.ts",
       "src/mesh/glb.ts",
       "src/mesh/holes.ts",
@@ -12276,6 +12430,7 @@
       "src/plot/ticks.ts",
       "src/raster/warnings.ts",
       "src/registry.ts",
+      "src/scan-work.ts",
       "src/svg/safe.ts",
       "src/sysml/backend-pdf.ts",
       "src/sysml/backend-png.ts",
@@ -12294,7 +12449,6 @@
       "src/tex/preamble.ts",
       "src/tex/render.ts",
       "src/tex/run.ts",
-      "src/tex/scan-work.ts",
       "src/tex/specials.ts",
       "src/tex/stage.ts",
       "src/tex/tfm.ts",
@@ -12307,7 +12461,7 @@
       "src/worker/protocol.ts",
       "src/worker/run.ts"
     ],
-    "reachableCount": 121,
+    "reachableCount": 122,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

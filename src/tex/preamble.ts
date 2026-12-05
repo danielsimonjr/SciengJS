@@ -17,7 +17,7 @@
  * break, so a line number of TeX is a line number of the source.
  */
 
-import { count, countRead } from "./scan-work.ts";
+import { count, countRead } from "../scan-work.ts";
 
 /** The shape letters: `O` one optional argument in brackets, `M` one argument in braces, `N` a control sequence name (bare or in braces), `S` an optional star, `P` a TikZ style assignment (`{name}=[options]`), `D` a macro definition (`\def`), `L` a `\let` assignment. */
 const SHAPES: Readonly<Record<string, string>> = {
