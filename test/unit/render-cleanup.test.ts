@@ -93,6 +93,7 @@ describe("a failure of the cleanup of renderHtmlPage never replaces the error of
     cleanups.push(() => removeOwnJob(profile()));
     expect(err.code).toBe("E_STAGE_MISSING");
     expect(reaped).toEqual([dirname(profile())]);
+    expect(err.cause).toBeInstanceOf(Error);
     expect((err.cause as Error).message).toBe(`cleanup of the job folder ${dirname(profile())} failed: the folder is held`);
   }, 30000);
 
