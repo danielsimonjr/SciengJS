@@ -2196,7 +2196,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 157
+      "loc": 158
     },
     {
       "file": "test/unit/no-bun-api.test.ts",

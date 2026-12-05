@@ -354,7 +354,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-units.test.ts` | (root) | tests | test | 217 |
 | `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 131 |
 | `test/unit/nesting-scan.test.ts` | (root) | tests | test | 17 |
-| `test/unit/nesting.test.ts` | (root) | tests | test | 157 |
+| `test/unit/nesting.test.ts` | (root) | tests | test | 158 |
 | `test/unit/no-bun-api.test.ts` | (root) | tests | test | 39 |
 | `test/unit/no-sandbox-flag.test.ts` | (root) | tests | test | 35 |
 | `test/unit/options-contract.test.ts` | (root) | tests | test | 186 |
