@@ -84,4 +84,4 @@ A backend throws a `RenderError` to report a code. Any other error becomes `E_IN
 
 ## Capabilities
 
-`capabilities(config?)` loads the configuration. It lists each pair of the table. A pair is ready when the registry has its backend. A browser pair is also ready only when `browser` is set.
+`capabilities(config?)` loads the configuration. It lists each pair of the table. A pair is ready when the registry has its backend. A browser pair is also ready only when `browser` is set. A pair whose inputs need different stages also lists its routes, each with its own stage and readiness. The Mermaid router and the answer read one table of header words (`src/mermaid/diagrams.ts`).

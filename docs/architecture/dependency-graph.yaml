@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 439
+  totalFiles: 442
   totalModules: 3
-  totalExports: 1032
+  totalExports: 1038
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -1473,6 +1473,7 @@ modules:
             - RenderResult
             - RenderAsset
             - Capability
+            - CapabilityRoute
           typeOnly: false
       exports:
         - RenderError
@@ -1495,6 +1496,7 @@ modules:
         - RenderResult
         - RenderAsset
         - Capability
+        - CapabilityRoute
         - render
         - capabilities
     src/math/backend-pdf.ts:
@@ -1881,6 +1883,12 @@ modules:
             - FORBIDDEN_CHAR_WARNING
             - xmlSafe
           typeOnly: false
+        - file: src/mermaid/diagrams.ts
+          imports:
+            - BROWSER_HEADERS
+            - NATIVE_HEADERS
+            - DiagramKind
+          typeOnly: false
       exports:
         - DiagramKind
         - ContentLine
@@ -1890,6 +1898,14 @@ modules:
         - outside
         - prepare
         - routesToBrowser
+    src/mermaid/diagrams.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - DiagramKind
+        - NATIVE_HEADERS
+        - BROWSER_HEADERS
     src/mermaid/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3021,12 +3037,18 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/mermaid/diagrams.ts
+          imports:
+            - BROWSER_HEADERS
+            - NATIVE_HEADERS
+          typeOnly: false
         - file: src/types.ts
           imports:
             - InputType
             - OutputFormat
           typeOnly: true
       exports:
+        - RouteSpec
         - PairSpec
         - PAIRS
         - findPair
@@ -4159,6 +4181,7 @@ modules:
         - TypedRenderRequest
         - RenderAsset
         - RenderResult
+        - CapabilityRoute
         - Capability
     src/version.ts:
       externalDependencies: []
@@ -6594,6 +6617,39 @@ modules:
             - rejection
           typeOnly: false
       exports: []
+    test/unit/capability-routes.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/mermaid/diagrams.ts
+          imports:
+            - BROWSER_HEADERS
+            - NATIVE_HEADERS
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - routesToBrowser
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - Capability
+          typeOnly: true
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+            - TEST_REGISTRY
+          typeOnly: false
+      exports: []
     test/unit/cleanup-failure.test.ts:
       externalDependencies:
         - bun:test
@@ -7626,6 +7682,48 @@ modules:
         - file: src/pairs.ts
           imports:
             - findPair
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/mesh-drawing-limit.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/config.ts
+          imports:
+            - loadConfig
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-dxf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-pdf.ts
+          imports:
+            - cadDrawingSvg
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - parseCadDocument
           typeOnly: false
         - file: src/worker/protocol.ts
           imports:
@@ -9573,19 +9671,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 439
-  totalSourceFiles: 439
+  totalTypeScriptFiles: 442
+  totalSourceFiles: 442
   totalModules: 3
-  totalLinesOfCode: 57136
-  totalExports: 1032
-  entryRoots: 133
-  reachableFiles: 134
+  totalLinesOfCode: 57537
+  totalExports: 1038
+  entryRoots: 134
+  reachableFiles: 135
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 137
+  totalTypeOnlyImports: 139
   noImporterFileCount: 8
   unusedExportsCount: 73
   circularDepsTruncated: false
@@ -9594,12 +9692,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 11
-  totalInterfaces: 190
+  totalInterfaces: 192
   totalFunctions: 456
   totalTypeGuards: 9
   totalEnums: 0
-  totalConstants: 126
-  totalReExports: 203
+  totalConstants: 128
+  totalReExports: 204
 reachability:
   roots:
     - src/index.ts
@@ -9655,6 +9753,7 @@ reachability:
     - src/mermaid/browser.ts
     - src/mermaid/class.ts
     - src/mermaid/common.ts
+    - src/mermaid/diagrams.ts
     - src/mermaid/line-reader.ts
     - src/mermaid/render.ts
     - src/mermaid/sequence-layout.ts
@@ -9735,7 +9834,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 134
+  reachableCount: 135
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

@@ -487,10 +487,16 @@ function shoelace(points: number[][]): number {
 /**
  * Draws the three views of a checked document in one build. The front view projects the solid turned by -90 degrees
  * about X, so that Z is up in the view. The right view turns the solid by -90 degrees about Z, then by -90 degrees
- * about X, so that Y is to the right. A result over maxFacets rejects with E_LIMIT.
+ * about X, so that Y is to the right. A result over maxFacets rejects with E_LIMIT. A result over maxDrawingFacets
+ * triangles also rejects with E_LIMIT, before the views are drawn, because the drawing costs time in step with the
+ * triangles. The limit of the drawing is the limit of the build when the caller gives none.
  */
-export function drawCadViews(document: CadDocument, maxFacets: number): Promise<CadViews> {
+export function drawCadViews(document: CadDocument, maxFacets: number, maxDrawingFacets: number = maxFacets): Promise<CadViews> {
   return withSolid(document, maxFacets, (solid, build) => {
+    const triangles = solid.numTri();
+    if (triangles > maxDrawingFacets) {
+      throw new RenderError("E_LIMIT", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);
+    }
     const { min, max } = solid.boundingBox();
     const top = contoursWithArea(build.keep(solid.project()).toPolygons());
     const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());
