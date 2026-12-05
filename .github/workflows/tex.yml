@@ -92,6 +92,8 @@ jobs:
         if: matrix.runtime == 'node'
         run: node tools/tex/check-bundles.mjs .tex-build/bundles/bundles.json src/tex/bundles.json .tex-build/bundles/release-sources.json src/tex/release-sources.json
 
+      # The artifact stays for 14 days. The job render-time reads it in the same run. An expired artifact does not block a release:
+      # `gh workflow run tex.yml --ref <tag>` runs this workflow again on the tag and uploads a new artifact.
       - name: Upload the WASM files and the format
         if: matrix.os == 'ubuntu-latest' && matrix.runtime == 'node'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -110,18 +112,14 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # The render-time gate and the corpus gate run on the built package, with the bundles of this job.
-      # The time gate compares the warm TeX median with the T6 number of this runtime plus the margin in
-      # test/support/tex-render-budget.json. The corpus test fails until the reviewer sets approved to true
-      # for each sample in test/corpus/tikz/approval.json.
+      # The corpus gate runs on the built package, with the bundles of this job. The corpus test fails until
+      # the reviewer sets approved to true for each sample in test/corpus/tikz/approval.json.
+      # The render-time gate runs in the job render-time, on the six runtimes of the budget file.
       - name: Build the package
         run: |
           set -euo pipefail
           bun install --frozen-lockfile
           bun run build
-
-      - name: Render-time gate (circuit, first render and warm renders)
-        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles $RUN test/node/tex-render-time.mjs
 
       - name: Engine render test (T6 hash and the bounds fix)
         run: SCIENG_TEX_BUILD_DIR=.tex-build bun test test/integration/tex-render.test.ts
@@ -147,6 +145,11 @@ jobs:
       - name: Library gate (every library, name tables and preamble lines)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-libraries.test.ts
 
+      # A font that no bundle holds rejects with E_UNSUPPORTED that names the font. The pgf rdf library draws its
+      # picture, and the sanitiser removes the RDF attributes of the groups, with one warning for each.
+      - name: Font and rdf gate
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-font-rdf.test.ts
+
       # The specials of a source cannot write markup outside the allow-list: svg, png and, where the runner has Chrome, pdf.
       # A listener on 127.0.0.1 must see no request.
       - name: Special markup gate (svg, png, pdf)
@@ -161,3 +164,50 @@ jobs:
 
       - name: Corpus gate (tikz samples)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tikz-corpus.test.ts
+
+  # The render-time gate runs on each runtime of test/support/tex-render-budget.json: Node and Bun on Linux, Windows and macOS.
+  # It takes the engine and the bundles from the artifact of the job tex-build, so it builds no TeX program. The gate judges four
+  # ratios between times that one job measures in turn (see test/support/tex-render-gate.mjs). It never compares a time with a
+  # number of milliseconds, so the load of a runner does not change the verdict.
+  render-time:
+    name: render time (${{ matrix.os }}, ${{ matrix.runtime }})
+    needs: tex-build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        runtime: [node, bun]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Set up Bun 1.4.4
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+
+      - name: Download the engine and the bundles
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tex-build
+          path: .tex-build
+
+      - name: Build the package
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Render-time gate (kernel, minimal picture, circuit, first load)
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles ${{ matrix.runtime }} test/node/tex-render-time.mjs

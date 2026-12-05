@@ -4,6 +4,7 @@ import { RenderError } from "../../src/errors.ts";
 import { svgToPng } from "../../src/raster/index.ts";
 import { makeAssetsFolder, makeScratch, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { invariantFaults, PAYLOADS } from "../support/svg-invariant.ts";
+import { LIMITS } from "../support/limits.ts";
 
 // The output safety invariant: every stage that writes SVG from untrusted text gives well-formed XML 1.0 with only
 // allow-listed elements and attributes, no script, no event handler, no remote or file reference, no script URL and
@@ -196,6 +197,6 @@ describe("the payload matrix", () => {
       if (process.env.SVG_SAFETY_COUNTS) console.log(`${stage}: ${rendered} rendered, ${PAYLOADS.length - rendered} rejected`);
       expect(faults).toEqual([]);
       expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - 3);
-    }, 240000);
+    }, LIMITS.payloadMatrixTestMs);
   }
 });
