@@ -1,11 +1,11 @@
 {
-  "totalFiles": 416,
+  "totalFiles": 420,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 130,
+    "build-entry": 131,
     "test-only": 0,
     "orphan": 7,
-    "test": 237,
+    "test": 240,
     "tool": 42,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 42,
-    "src": 137,
-    "tests": 237
+    "src": 138,
+    "tests": 240
   },
   "byPackage": {
-    "(root)": 286,
-    "@danielsimonjr/sciengjs": 130
+    "(root)": 289,
+    "@danielsimonjr/sciengjs": 131
   },
   "files": [
     {
@@ -152,14 +152,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 307
+      "loc": 314
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 204
+      "loc": 205
     },
     {
       "file": "src/errors.ts",
@@ -307,6 +307,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 3
+    },
+    {
+      "file": "src/math/source.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 24
     },
     {
       "file": "src/math/tex.ts",
@@ -936,7 +943,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 74
+      "loc": 76
     },
     {
       "file": "src/worker/run.ts",
@@ -1517,7 +1524,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 29
+      "loc": 30
     },
     {
       "file": "test/support/stubs/stub-browser-crash.ts",
@@ -1658,6 +1665,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 80
+    },
+    {
+      "file": "test/types/options-types.check.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 96
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -1818,7 +1832,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 291
+      "loc": 294
     },
     {
       "file": "test/unit/error-column.test.ts",
@@ -1959,6 +1973,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 131
+    },
+    {
+      "file": "test/unit/math-char-limit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 72
     },
     {
       "file": "test/unit/math-chem-limit.test.ts",
@@ -2203,7 +2224,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 157
+      "loc": 158
     },
     {
       "file": "test/unit/no-bun-api.test.ts",
@@ -2224,21 +2245,28 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 185
+      "loc": 186
     },
     {
       "file": "test/unit/options-render.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 149
+      "loc": 188
     },
     {
       "file": "test/unit/options-table.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 244
+      "loc": 214
+    },
+    {
+      "file": "test/unit/options-types-gate.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 17
     },
     {
       "file": "test/unit/page-checker-io.test.ts",

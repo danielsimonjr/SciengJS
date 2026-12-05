@@ -26,6 +26,8 @@ export interface BackendSettings {
   maxCadFacets: number;
   /** The cap of the sum of the \ce and \pu argument lengths of one math source, in characters. */
   maxChemChars: number;
+  /** The cap of the length of one math source, in characters. */
+  maxMathChars: number;
   /** The size limit of one remote image body, in bytes. */
   maxImageBytes: number;
   /** The cache folder. The tex stage keeps its bundles there. */

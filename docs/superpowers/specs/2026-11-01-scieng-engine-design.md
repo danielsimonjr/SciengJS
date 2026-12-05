@@ -485,6 +485,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 | the facet (triangle) limit of one CAD model, estimated before and checked after the solid operations |
 | `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 | the longest wait to remove the profile folder of one browser after the browser was killed. The wait starts when the removal starts. The time that the page work used does not shorten it. |
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
+| `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 | the limit of the length of one math source, in characters (UTF-16 code units) |
 | `rasterFont` | `SCIENG_RASTER_FONT` | none (the bundled font of the raster stage) | the path of a TrueType or OpenType font for the raster stage |
 | `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, resolved from `dist/config.js` | the `file:` URL of the folder that holds `fonts/` and the resvg WASM file `index_bg.wasm`. The build copies the WASM file into that folder. A value without a trailing slash gets a trailing slash. A value that is not a `file:` URL rejects with `E_CONFIG`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. On Windows, such a URL names a network share. A value with a query or a fragment rejects with `E_CONFIG`. A value with an encoded slash or backslash in its path rejects with `E_CONFIG`. A value that the operating system cannot open as a folder path rejects the render with `E_CONFIG`. A missing or unusable file under the folder rejects the render with `E_STAGE_MISSING`. |
 
@@ -552,6 +553,11 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
   - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
   - The math packages hold no command that defines a macro, so no other command name reaches mhchem.
+- Math: MathJax pays a cost that grows with the square of the operator count of one row. For each operator, MathJax counts the children of the row to set the form of the operator. A math source longer than `maxMathChars` characters rejects with `E_LIMIT` before MathJax loads. The message names the key, the bound and the length of the source.
+  - The check reads the length of the source and no character, so the reject costs no scan and no MathJax load.
+  - The worst measured source is a run of one-character operators, such as `a+++...+a`. At the default of 8000 characters, it renders to svg in 4 s to 8 s on the development host. It renders to png in 6 s to 10 s. The peak process memory stays under 310 MB. `timeoutMs` still bounds the render.
+  - The default accepts a long real formula. An aligned derivation of 7124 characters (the terms of the Standard Model Lagrangian, repeated with new indices) renders to svg in about 2.4 s.
+  - The measure is the length, not a count of tokens. Blanks and comments cost little. But a count that skips them lets a source of `maxSourceBytes` blanks pass.
 
 ### The memory of a render and thrown values (invariant I2)
 

@@ -179,6 +179,7 @@ Each render takes an optional configuration as its second argument. An environme
 | `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 |
 | `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 (the longest wait to remove the profile folder of a browser after the kill) |
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 (the sum of the `\ce` and `\pu` argument lengths of one math source) |
+| `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 (the length of one math source, in characters) |
 
 `SCIENG_CONFIG` names a JSON configuration file. `loadConfig` returns the resolved configuration.
 
