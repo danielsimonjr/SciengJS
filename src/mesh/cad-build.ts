@@ -10,6 +10,8 @@ import { curvedNotchProfiles, possibleWallIntervals, intersectsWallIntervals } f
 import type { WallProjection } from "./wall-clearance.ts";
 import { PART_WORLD, partAxes } from "./part-frame.ts";
 import { countSection, countSteps } from "../scan-work.ts";
+import { BoxIndex, PartEdges, boxOfPolygons } from "./section-index.ts";
+import type { Box } from "./section-index.ts";
 
 /** The parts of the manifold-3d module that the build uses. */
 interface ManifoldModule {
@@ -44,6 +46,7 @@ interface Section {
   toPolygons(): number[][][];
   offset(delta: number, joinType: "Round", miterLimit: number, circularSegments: number): Section;
   numVert(): number;
+  bounds(): { min: number[]; max: number[] };
   subtract(other: Section): Section;
   intersect(other: Section): Section;
   translate(v: number[]): Section;
@@ -674,7 +677,7 @@ function profileLosesOnlyCorners(build: Build, profile: Section, minWall: number
   const pieces = removed.decompose().map((piece) => build.keep(piece));
   return pieces.every((piece) => {
     if (piece.area() === 0) return true;
-    const held = heldVertices(build, piece, vertices, minWall);
+    const held = heldVertices(piece.toPolygons(), vertices, minWall);
     return held.length === 1 && held[0]!.convex;
   });
 }
@@ -753,9 +756,10 @@ function countedPieces(build: Build, section: Section, removed: Section, min: nu
     let longest = 0;
     let wall = false;
     for (const part of openedParts(build, piece, min)) {
-      const held = heldVertices(build, part, vertices, min);
+      const polygons = part.toPolygons();
+      const held = heldVertices(polygons, vertices, min);
       if (held.length === 1 || (opening && held.filter((v) => v.convex).length === 1)) continue;
-      const side = longestSide(part);
+      const side = longestSide(polygons);
       if (held.length >= 2 && held.every((v) => v.convex) && side <= 2 * min && bordersWide(build, part, min, wideIn)) continue;
       wall = true;
       longest = Math.max(longest, side);
@@ -777,8 +781,22 @@ function simplified(build: Build, shape: Section, min: number): Section {
   return build.keep(shape.simplify(min / 1000));
 }
 
+/** The vertices of a section, with a grid over their positions, so that a part reads only the vertices near it. */
+class SectionVertices {
+  private readonly index: BoxIndex;
+
+  constructor(private readonly list: readonly SectionVertex[]) {
+    this.index = new BoxIndex(list.map((v): Box => ({ minX: v.x, minY: v.y, maxX: v.x, maxY: v.y })));
+  }
+
+  /** The vertices in the box, in the order of the list. A vertex on the border of the box is in the box. */
+  near(box: Box): SectionVertex[] {
+    return this.index.query(box).map((i) => this.list[i]!);
+  }
+}
+
 /** The vertices of a section, each with the sign of its turn. A Manifold contour keeps the region to its left. */
-function sectionVertices(build: Build, section: Section, min: number): SectionVertex[] {
+function sectionVertices(build: Build, section: Section, min: number): SectionVertices {
   const out: SectionVertex[] = [];
   for (const polygon of simplified(build, section, min).toPolygons()) {
     const n = polygon.length;
@@ -790,24 +808,22 @@ function sectionVertices(build: Build, section: Section, min: number): SectionVe
       out.push({ x: b[0]!, y: b[1]!, convex: cross > 0 });
     }
   }
-  return out;
+  return new SectionVertices(out);
 }
 
 /**
- * The vertices of the section that a small square centred on the vertex meets in the part. The square has side min/4.
- * A vertex out of the bounding box of the part, grown by min/8, cannot meet the part, so the test skips the vertex.
+ * The vertices of the section that a small square centred on the vertex meets in the part, given as the polygons of
+ * the part. The square has side min/4. A vertex out of the bounding box of the part, grown by min/8, cannot meet the
+ * part, so the grid of the vertices does not give it. The edges of the part answer for each square that the grid gives,
+ * without a Manifold intersection, which reads each edge of the part for each square.
  */
-function heldVertices(build: Build, part: Section, vertices: SectionVertex[], min: number): SectionVertex[] {
-  const box = boundsOf(part);
+function heldVertices(polygons: number[][][], vertices: SectionVertices, min: number): SectionVertex[] {
+  const box = boxOfPolygons(polygons);
   const reach = min / 8;
-  countSteps(vertices.length);
-  return vertices.filter((v) => {
-    if (v.x < box.minX - reach || v.x > box.maxX + reach || v.y < box.minY - reach || v.y > box.maxY + reach) return false;
-    countSteps(part.numVert());
-    const square = build.keep(build.m.CrossSection.square([min / 4, min / 4], true));
-    const tip = build.keep(square.translate([v.x, v.y]));
-    return build.keep(tip.intersect(part)).area() > 0;
-  });
+  const near = vertices.near({ minX: box.minX - reach, minY: box.minY - reach, maxX: box.maxX + reach, maxY: box.maxY + reach });
+  if (near.length === 0) return [];
+  const edges = new PartEdges(polygons);
+  return near.filter((v) => edges.meetsSquare(v.x, v.y, reach));
 }
 
 /** The parts of a piece after an opening by min/200. The opening removes the bridges of zero width and the slivers. */
@@ -818,29 +834,28 @@ function openedParts(build: Build, piece: Section, min: number): Section[] {
   return opened.decompose().map((part) => build.keep(part));
 }
 
-/** The bounding box of a part. */
-function boundsOf(part: Section): { minX: number; minY: number; maxX: number; maxY: number } {
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const polygon of part.toPolygons()) {
-    for (const [x, y] of polygon) {
-      minX = Math.min(minX, x!);
-      maxX = Math.max(maxX, x!);
-      minY = Math.min(minY, y!);
-      maxY = Math.max(maxY, y!);
-    }
-  }
-  return { minX, minY, maxX, maxY };
+/** The bounding box of a section from its bounds. An empty section gives a box with an empty range. */
+function boxOfSection(section: Section): Box {
+  const { min, max } = section.bounds();
+  return { minX: min[0]!, minY: min[1]!, maxX: max[0]!, maxY: max[1]! };
 }
 
-/** The longest bounding box side of a part. */
-function longestSide(part: Section): number {
-  const { minX, minY, maxX, maxY } = boundsOf(part);
-  let longest = 0;
-  longest = Math.max(longest, maxX - minX, maxY - minY);
-  return longest;
+/**
+ * True when the shape shares an area with a listed section. A section whose box does not meet the box of the shape
+ * shares no area with it, so only the sections that the grid gives meet the shape in a Manifold intersection.
+ */
+function sharesArea(build: Build, index: BoxIndex, list: Section[], shape: Section): boolean {
+  for (const i of index.query(boxOfSection(shape))) {
+    countSteps(list[i]!.numVert() + shape.numVert());
+    if (build.keep(list[i]!.intersect(shape)).area() > 0) return true;
+  }
+  return false;
+}
+
+/** The longest bounding box side of the polygons of a part. */
+function longestSide(polygons: number[][][]): number {
+  const { minX, minY, maxX, maxY } = boxOfPolygons(polygons);
+  return Math.max(0, maxX - minX, maxY - minY);
 }
 
 /** The total area of a list of pieces. The pieces are disjoint. */
@@ -857,12 +872,13 @@ function persistentWalls(build: Build, turned: Solid, at: number, pieces: Sectio
     .filter((section) => section.area() > 0)
     .map((section) => thinPieces(build, section, minWall));
   const nearby = neighbors.flatMap(({ pieces }) => pieces);
+  const nearbyIndex = new BoxIndex(nearby.map(boxOfSection));
   return pieces.filter((piece) => {
     const area = piece.area();
     const wideArea = Math.max(0, ...neighbors.map((neighbor) => neighbor.wideIn(piece)));
     if (wideArea <= area / 2) return true;
     const near = build.keep(piece.offset(minWall / 2, "Round", 2, OFFSET_SEGMENTS));
-    return nearby.some((other) => (countSteps(other.numVert() + near.numVert()), build.keep(other.intersect(near)).area() > 0));
+    return sharesArea(build, nearbyIndex, nearby, near);
   });
 }
 
@@ -885,8 +901,9 @@ function persists(
     const section = sliceOf(build, turned, other);
     if (section.area() === 0) continue;
     const found = find(build, section, min);
+    const foundIndex = new BoxIndex(found.pieces.map(boxOfSection));
     for (let i = 0; i < pieces.length; i++) {
-      if (found.pieces.some((f) => (countSteps(f.numVert() + near[i]!.numVert()), build.keep(f.intersect(near[i]!)).area() > 0))) return true;
+      if (sharesArea(build, foundIndex, found.pieces, near[i]!)) return true;
       if (found.wideIn(pieces[i]!) > pieces[i]!.area() / 2) covered[i] = true;
     }
   }
