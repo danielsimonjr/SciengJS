@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 135,
-    "totalTestFiles": 176,
+    "totalTestFiles": 177,
     "testedCount": 99,
     "untestedCount": 36,
     "coveragePercent": "73.3",
@@ -255,6 +255,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -314,6 +315,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
@@ -407,6 +409,7 @@
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -494,6 +497,7 @@
     ],
     "src/mesh/backend-dxf.ts": [
       "test/unit/cad-names.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-dxf.test.ts"
     ],
     "src/mesh/backend-glb.ts": [
@@ -510,6 +514,7 @@
       "test/unit/mesh-finite.test.ts"
     ],
     "src/mesh/backend-pdf.ts": [
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts"
     ],
     "src/mesh/backend-png.ts": [
@@ -529,6 +534,7 @@
       "test/unit/cad-names.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cad-walk-order.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
@@ -549,6 +555,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/cad-walk-order.test.ts",
       "test/unit/mesh-dfm.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-edges-linear.test.ts",
       "test/unit/mesh-finite.test.ts",
@@ -811,6 +818,7 @@
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
@@ -835,6 +843,7 @@
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm-orientation.test.ts",
       "test/unit/mesh-dfm.test.ts",
+      "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-finite.test.ts",
@@ -1329,6 +1338,17 @@
       "src/mesh/cad-document.ts",
       "src/mesh/wall-clearance.ts",
       "src/pairs.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/mesh-drawing-limit.test.ts": [
+      "src/config.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/types.ts",
+      "src/mesh/backend-dxf.ts",
+      "src/mesh/backend-pdf.ts",
+      "src/mesh/cad-build.ts",
+      "src/mesh/cad-document.ts",
       "src/worker/protocol.ts"
     ],
     "test/unit/mesh-drawing.test.ts": [
