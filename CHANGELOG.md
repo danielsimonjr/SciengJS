@@ -42,6 +42,8 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ### Fixed
 
+- Tests that failed under load: the job folder tests of `options-contract` and the profile test of `browser-render` count in a private temporary folder (`test/support/private-tmp.ts`), so a parallel render cannot change the count. The flag scan reads the files that git tracks. Each test that renders or scans has a limit from a measurement beside 48 busy loops on 12 cores. The screenshot test and the step png test give the render a limit below the test limit.
+
 - Behaviour change: a worker asks its parent to start each browser, and the render settles after the parent read the exit of each browser. Before, a time limit or a crash of the worker left a zombie browser on Linux and macOS. CI measured it under Bun and Node.
 - Behaviour change: a direct caller of `renderHtmlPage` gets a job folder of its own and the reap of a worker job, moved to `src/browser/reap.ts`. A `sciengjs-browser-*` folder no longer stays in the temporary folder when the removal of a profile fails.
 - Behaviour change: the guard of a recorded browser id reads the command line on each system and requires the job folder. Windows compared the image name only, so a reused id of another `chrome.exe` passed. A check that cannot run no longer kills the bare id.

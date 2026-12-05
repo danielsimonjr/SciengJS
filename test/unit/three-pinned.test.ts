@@ -1,8 +1,11 @@
-import { expect, test } from "bun:test";
+import { expect, test, setDefaultTimeout } from "bun:test";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { THREE_CDN_BASE, THREE_MODULES, THREE_VERSION } from "../../src/browser/pinned.ts";
+
+// The limit of each test of this file, in milliseconds. The tests read and hash the pinned Three.js files. The longest test took 0.5 s alone and 4.7 s beside 48 busy loops on 12 cores, and two failed on the default of 5 s in a loaded full run. The bun default of 5 s is less than the loaded time.
+setDefaultTimeout(60000);
 
 const ROOT = join(import.meta.dir, "..", "..");
 

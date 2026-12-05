@@ -109,7 +109,8 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
   }, 90000);
 
   test("the png of the step sample shows the red cube and the blue cylinder", async () => {
-    const result = await render({ type: "step", source: STEP, format: "png", options: {} }, { browser: browserPath, assetsUrl: ASSETS });
+    // The step png ended at 60 s once on a loaded machine: the render limit is below the test limit, so the test limit decides.
+    const result = await render({ type: "step", source: STEP, format: "png", options: {} }, { browser: browserPath, assetsUrl: ASSETS, timeoutMs: 170000 });
     const { rgba } = decodePng(result.bytes);
     let red = 0;
     let blue = 0;
@@ -120,7 +121,7 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
     }
     expect(red).toBeGreaterThan(500);
     expect(blue).toBeGreaterThan(500);
-  }, 90000);
+  }, 180000);
 
   test("the render requests no address except the pinned modules", async () => {
     const out = await drawWith("");
