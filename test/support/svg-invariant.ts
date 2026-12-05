@@ -15,6 +15,13 @@ const HTML_ELEMENTS = new Set([
   "li", "table", "thead", "tbody", "tr", "td", "th", "hr", "a",
 ]);
 
+/**
+ * The names that an animation never targets: a reference, a style, an identity, an event, a namespace attribute and an
+ * attribute of the animation elements. This list does not read the engine tables.
+ */
+const NOT_ANIMATED =
+  /^(?:href|xlink:.*|style|class|id|on.*|src|action|formaction|poster|data|data-.*|aria-.*|target|role|tabindex|focusable|xmlns.*|xml:.*|lang|version|attributeName|attributeType|begin|dur|end|min|max|restart|repeatCount|repeatDur|calcMode|keyTimes|keySplines|keyPoints|from|to|by|additive|accumulate|path)$/i;
+
 function decodeRefs(text: string): string {
   return text
     .replace(/&#x([0-9a-f]+);/gi, (_m, h: string) => String.fromCodePoint(parseInt(h, 16)))
@@ -75,7 +82,7 @@ export function invariantFaults(svg: string): string[] {
       const value = decodeRefs(a[2] ?? a[3] ?? "");
       const url = value.replace(/[\u0000-\u0020\u007f]/g, "").toLowerCase();
       if (/^on/i.test(attr)) faults.push(`event handler ${attr} on ${name}`);
-      if (attr === "attributeName" && /^(?:href|xlink:href|style|on.*|src|class|id)$/i.test(value)) faults.push(`animation of ${value} on ${name}`);
+      if (attr === "attributeName" && NOT_ANIMATED.test(value.trim())) faults.push(`animation of ${value} on ${name}`);
       if (value.includes("\\") && attr !== "d") faults.push(`escape in ${attr} of ${name}`);
       if (/^(?:href|xlink:href|src|action|formaction|poster|data)$/.test(attr)) {
         if (name === "a") {
@@ -125,6 +132,9 @@ export const PAYLOADS: readonly string[] = [
   "expression(alert(1))",
   '<image href="http://127.0.0.1:9/x.png"/>',
   '<image xlink:href="file:///etc/passwd"/>',
+  '<animate attributeName="href" to="javascript:alert(1)"/>',
+  '<animate attributeName="fill" values="red;url(http://127.0.0.1:9/x.svg#a)"/>',
+  '<set attributeName="href" to="http://127.0.0.1:9/x"/>',
   '<use href="http://127.0.0.1:9/x.svg#a"/>',
   "<foreignObject><iframe src='http://127.0.0.1:9/'></iframe><form action='http://127.0.0.1:9/'></form></foreignObject>",
   "x".repeat(20000) + '"<script>',

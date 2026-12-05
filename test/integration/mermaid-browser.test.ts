@@ -1,10 +1,7 @@
-import { describe, expect, test } from "bun:test";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync } from "node:fs";
-import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { render } from "../../src/index.ts";
+import { mermaidAssets } from "../support/assets-fixture.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -20,20 +17,12 @@ if (!haveBrowser) {
 const FLOWCHART = "flowchart LR\nA[Start] --> B{Choose}\nB -->|yes| C[Done]";
 const GANTT = "gantt\ndateFormat YYYY-MM-DD\ntitle Plan\nsection Work\nDesign :a1, 2026-01-01, 5d\nBuild :after a1, 4d";
 
-/** A folder under a temporary root that holds the pinned Mermaid file, as the build copies it. */
-function assetsWithMermaid(): { root: string; url: string } {
-  const root = mkdtempSync(join(tmpdir(), "sciengjs-mermaid-assets-"));
-  const folder = join(root, "assets");
-  mkdirSync(folder, { recursive: true });
-  const source = createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js");
-  copyFileSync(source, join(folder, "mermaid.min.js"));
-  return { root, url: pathToFileURL(folder).href + "/" };
-}
-
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47];
 
 describe.skipIf(!haveBrowser)("mermaid types other than the native three, through the browser stage", () => {
-  const assets = assetsWithMermaid();
+  const assets = mermaidAssets("sciengjs-mermaid-assets-");
+  beforeAll(() => assets.create());
+  afterAll(() => assets.remove());
 
   test("a flowchart renders to svg, with no request refused and no warning", async () => {
     const result = await render(

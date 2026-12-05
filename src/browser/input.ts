@@ -77,6 +77,9 @@ export function parsePngOptions(options: Record<string, unknown>): PngOptions {
   if (width * scale * (height * scale) > MAX_DEVICE_PIXELS) {
     throw new RenderError("E_INPUT", `the png must not have more than ${MAX_DEVICE_PIXELS} device pixels`);
   }
+  if (Math.round(width * scale) < 1 || Math.round(height * scale) < 1) {
+    throw new RenderError("E_INPUT", `option scale ${scale} gives a png of no pixel: width and height times scale must each be at least 1`);
+  }
   return selector === undefined ? { width, height, scale } : { width, height, scale, selector };
 }
 
