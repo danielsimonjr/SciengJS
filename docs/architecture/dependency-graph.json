@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 375,
+    "totalFiles": 379,
     "totalModules": 3,
-    "totalExports": 901
+    "totalExports": 907
   },
   "modules": {
     "tools": {
@@ -6102,6 +6102,55 @@
         ],
         "exports": []
       },
+      "test/integration/mermaid-embedded-reach.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "runInWorker"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "mermaidAssets"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mermaid-page-probe.ts",
+            "imports": [
+              "INIT_CALL",
+              "probePage",
+              "replaceOnce",
+              "PageProbe"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/integration/mesh-viewer.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -6816,6 +6865,17 @@
         ],
         "exports": []
       },
+      "test/scripts/embedded-versions.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
       "test/scripts/release-guard.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -7153,6 +7213,47 @@
           "readGlb"
         ]
       },
+      "test/support/mermaid-page-probe.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "mermaidPageHtml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/pinned.ts",
+            "imports": [
+              "MERMAID_CDN_URL"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "pinnedMermaid"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "INIT_CALL",
+          "PageState",
+          "PageProbe",
+          "replaceOnce",
+          "probePage"
+        ]
+      },
       "test/support/network-guard.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -7368,6 +7469,30 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
+        "exports": [
+          "render"
+        ]
+      },
+      "test/support/stubs/stub-prototype-probe.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mermaid/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          }
+        ],
         "exports": [
           "render"
         ]
@@ -12208,11 +12333,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 375,
-    "totalSourceFiles": 375,
+    "totalTypeScriptFiles": 379,
+    "totalSourceFiles": 379,
     "totalModules": 3,
-    "totalLinesOfCode": 49099,
-    "totalExports": 901,
+    "totalLinesOfCode": 49450,
+    "totalExports": 907,
     "entryRoots": 121,
     "reachableFiles": 122,
     "dormantFiles": 7,
@@ -12220,20 +12345,20 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,
-    "totalTypeOnlyImports": 123,
+    "totalTypeOnlyImports": 124,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 67,
+    "unusedExportsCount": 66,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
-    "totalInterfaces": 171,
-    "totalFunctions": 381,
+    "totalInterfaces": 173,
+    "totalFunctions": 384,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 106,
+    "totalConstants": 107,
     "totalReExports": 196
   },
   "reachability": {
