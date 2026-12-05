@@ -34,10 +34,14 @@ export interface WorkerLimits {
   createWorker?: (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker;
 }
 
-/** The default longest wait for a worker to stop. It is the only place where this value is set. */
-const DEFAULT_TERMINATE_WAIT_MS = 5000;
 /** The default longest wait to reap a job. It is the only place where this value is set. */
-const DEFAULT_REAP_WAIT_MS = 30000;
+export const DEFAULT_REAP_WAIT_MS = 30000;
+/**
+ * The default longest wait for a worker to stop. It is the only place where this value is set. Under Bun at 48 busy loops on
+ * 12 cores, `Worker.terminate` took up to 2.5 s for a small worker and more than 5 s for a worker after a large render. The
+ * wait is the reap wait, so a loaded host does not turn a result into `E_INTERNAL`.
+ */
+export const DEFAULT_TERMINATE_WAIT_MS = DEFAULT_REAP_WAIT_MS;
 export { JOB_PREFIX } from "../browser/profile.ts";
 export { reapJob, type ReapDeps } from "../browser/reap.ts";
 import { reapJob, type ReapDeps } from "../browser/reap.ts";
@@ -122,7 +126,7 @@ export function constructWorker(
 function createDefaultWorker(entry: URL, data: WorkerJob, maxMemoryMb: number): Worker {
   return constructWorker(
     (options) => new Worker(entry, options),
-    { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb } },
+    { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb }, ...(data.ports === undefined ? {} : { transferList: [...data.ports] }) },
     process.execArgv,
   );
 }
@@ -191,7 +195,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         })
         .then(
           () =>
-            reapJob(jobDir, reapWaitMs, limits.reapDeps)
+            reapJob(jobDir, reapWaitMs, reapDeps())
               .then(async (problems) => {
                 // The reap killed each browser. The render settles after the parent read each exit, so no zombie stays.
                 const open = await waitForExits(browsers, Date.now() + reapWaitMs);
@@ -204,7 +208,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
             }),
           (err: unknown) => {
             // The worker did not stop, so it can still start a browser. The reap still runs, as far as it can.
-            reapJob(jobDir, reapWaitMs, limits.reapDeps).catch(() => undefined);
+            reapJob(jobDir, reapWaitMs, reapDeps()).catch(() => undefined);
             if (endsInError) action([`render worker did not stop cleanly: ${messageOf(err)}`]);
             else reject(new RenderError("E_INTERNAL", `render worker did not stop cleanly: ${messageOf(err)}`));
           },
@@ -225,6 +229,9 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         // The worker has ended.
       }
     };
+    // On a system with process groups, a helper can leave the group of its browser, so the reap of a job that started a
+    // browser lists the processes that name the job folder too.
+    const reapDeps = (): Partial<ReapDeps> => ({ mustSweep: process.platform !== "win32" && browsers.length > 0, ...limits.reapDeps });
     const onMessage = (msg: unknown): void => {
       if (isLaunchRequest(msg)) {
         if (settled) return;

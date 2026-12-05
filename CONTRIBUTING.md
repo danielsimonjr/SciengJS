@@ -33,6 +33,21 @@ The page checker tests need a Chrome or Chromium executable. Set `SCIENG_BROWSER
 6. Add no runtime dependency without approval in the issue or the pull request.
 7. Use the pull request template. Fill in each item.
 
+## Dependabot
+
+Dependabot opens one pull request each week for each group of minor and patch updates. A major version gets its own pull request. Dependabot changes `package.json` and `bun.lock` only. The notices, the hashes of the pinned builds and the version texts name the same versions, so a bump fails the tests until they match.
+
+To fix a Dependabot pull request, do these steps on its branch:
+
+1. Run `bun install --frozen-lockfile`.
+2. Run `bun run pins:sync`. The command reads the lockfile and the installed files. It writes the version lines of `THIRD_PARTY_NOTICES.md`, the pins of `src/browser/pinned.ts` and the version text of `README.md`.
+3. Read the diff. Each changed pin must follow from the changed package.
+4. Run the gates, commit the result and push it.
+
+The command `bun run pins:sync --check` writes nothing and exits 1 when a place is out of date. A test runs it.
+
+A bump that changes an approved output fails the corpus gates, and a reviewer decides on that change. A rule in `.github/dependabot.yml` blocks a package or a version that a person must review first.
+
 ## Security problems
 
 Do not open a public issue. See [`SECURITY.md`](SECURITY.md).

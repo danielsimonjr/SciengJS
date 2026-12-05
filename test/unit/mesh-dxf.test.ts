@@ -330,3 +330,42 @@ describe("step, iges and brep to dxf", () => {
     expect(Math.abs(area(lines[0]!.points))).toBeCloseTo(100, 3);
   });
 });
+
+/**
+ * The height of a section: the section just above the plane z. The solid is closed at the bottom and open at the top, so
+ * the lowest plane gives the section and the highest plane gives none (design section "CAD", output dxf).
+ */
+describe("the section at the height of a horizontal face", () => {
+  const CUBE = { version: 1, model: { type: "cube", size: [10, 10, 10] } };
+  const contours = async (req: WorkerJob["request"]): Promise<number> => polylines(text((await renderDxf(req)).bytes)).length;
+  const noContour = (z: number) => ({ code: "E_INPUT", message: `the drawing at z = ${z} holds no contour` });
+
+  test("a CAD solid: the lowest plane and the point just above it give the section", async () => {
+    expect(await contours(request(CUBE, { z: 0 }))).toBe(1);
+    expect(await contours(request(CUBE, { z: 1e-9 }))).toBe(1);
+  });
+
+  test("a CAD solid: the highest plane and a plane below the lowest plane give no contour", async () => {
+    expect(await rejectionOf(renderDxf(request(CUBE, { z: 10 })))).toMatchObject(noContour(10));
+    expect(await rejectionOf(renderDxf(request(CUBE, { z: -1e-9 })))).toMatchObject(noContour(-1e-9));
+    expect(await contours(request(CUBE, { z: 10 - 1e-9 }))).toBe(1);
+  });
+
+  test("a horizontal step: z at the step gives the part above it, and z at the top of the boss gives no contour", async () => {
+    // The plate is 2 mm thick and the boss on it ends at z = 5. The plate has a hole, so its section has 2 contours.
+    expect(await contours(request(PLATE, { z: 0 }))).toBe(2);
+    const boss = polylines(text((await renderDxf(request(PLATE, { z: 2 }))).bytes));
+    expect(boss.length).toBe(1);
+    expect(Math.abs(area(boss[0]!.points))).toBeCloseTo(16, 3);
+    expect(await rejectionOf(renderDxf(request(PLATE, { z: 5 })))).toMatchObject(noContour(5));
+  });
+
+  test.each([
+    ["step", "red_cube_blue_cylinder.step", 0, 10, 2],
+    ["brep", "cylinder1.brep", 0, 10, 1],
+    ["iges", "cube-10x10mm.igs", -5, 5, 1],
+  ] as const)("a %s file (%s): the lowest plane z = %j gives the section and the highest plane z = %j gives none", async (type, name, low, high, count) => {
+    expect(await contours(fileRequest(type, corpus(name), { z: low }))).toBe(count);
+    expect(await rejectionOf(renderDxf(fileRequest(type, corpus(name), { z: high })))).toMatchObject(noContour(high));
+  });
+});

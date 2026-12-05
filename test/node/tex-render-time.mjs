@@ -1,16 +1,21 @@
 // The render-time gate of the tikz type. It runs under Node and under Bun against the BUILT package (dist/).
-// It renders the circuit of the corpus once (first render), then `warmRuns` more times, and compares the median
-// of the warm renders with the budget of this runtime: the warm TeX and SVG medians that the T6 build measured,
-// times (1 + marginRatio), plus marginMs. The budget file holds all numbers and the reasons for the margin.
+// It measures five things in one process, in turn, and judges four ratios between them (test/support/tex-render-gate.mjs):
+//   kernel      a fixed piece of plain JavaScript work (the speed of the host)
+//   ref         the warm TeX time of a minimal picture (the cost of the engine)
+//   circuitTex  the warm TeX time of the sample of the budget file; circuitSvg is the time of its SVG step
+//   load        the time to read, unpack and compile the core bundle (the first load)
+// Each warm round runs kernel, ref and circuit one after the other, so a burst of load on the host changes all three of the round.
+// The verdict never compares a time with a number of milliseconds. The calibrated ratios and the reasons for the margin are in the budget file.
 //   SCIENG_TEX_BUNDLE_DIR    folder of the packed bundles (without it the gate skips with a printed reason)
 //   SCIENG_TEX_BUDGET_FILE   budget file (default test/support/tex-render-budget.json)
-//   SCIENG_TEX_TIME_REPORT   when set to 1, print the timings and do not compare (used to measure the variance)
+//   SCIENG_TEX_TIME_REPORT   when set to 1, print the timings and the ratios and do not compare (used to calibrate a runtime)
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { render } from "../../dist/index.js";
 import { TexTree, detectBundles, findBundle, loadBundleBytes, renderTex, unpackBundle, wrapSource } from "../../dist/tex/index.js";
+import { judge, median, ratios } from "../support/tex-render-gate.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const bundleDir = process.env.SCIENG_TEX_BUNDLE_DIR;
@@ -25,24 +30,49 @@ const key = `${process.platform}-${runtime}`;
 const row = budget.runtimes[key];
 const report = process.env.SCIENG_TEX_TIME_REPORT === "1";
 if (!row && !report) {
-  console.error(`FAIL: ${budgetFile} has no row for ${key}. Add the T6 numbers of this runtime to the file.`);
+  console.error(`FAIL: ${budgetFile} has no row for ${key}. Run the gate with SCIENG_TEX_TIME_REPORT=1 on this runtime and add the four ratios to the file.`);
   process.exit(1);
 }
 
 const source = readFileSync(join(here, "..", "corpus", "tikz", budget.sample), "utf8");
 const cache = mkdtempSync(join(tmpdir(), "scieng-time-cache-"));
-const cfg = { cacheDir: cache, texBundleUrl: pathToFileURL(bundleDir).href + "/", allowNetwork: "tex-bundles", timeoutMs: 120000 };
-
-const bundleSettings = { cacheDir: cache, texBundleUrl: cfg.texBundleUrl, allowNetwork: "tex-bundles", timeoutMs: 120000 };
+const bundleUrl = pathToFileURL(bundleDir).href + "/";
+const cfg = { cacheDir: cache, texBundleUrl: bundleUrl, allowNetwork: "tex-bundles", timeoutMs: 120000 };
 const ENGINE_FILES = new Set(["engine.wasm", "engine.symbols.json", "tex.pool", "scieng.fmt"]);
-const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 
-let texTimes = [];
-let svgTimes = [];
+let sink = 0;
+/** A fixed piece of plain JavaScript work. The result goes to a variable that the script reads at the end, so the work stays. */
+function kernelMs() {
+  const t = performance.now();
+  let h = 0x811c9dc5;
+  for (let i = 0; i < budget.kernelIterations; i++) h = Math.imul(h ^ i, 16777619) >>> 0;
+  sink ^= h;
+  return performance.now() - t;
+}
+
+const kernel = [];
+const ref = [];
+const circuitTex = [];
+const circuitSvg = [];
+const load = [];
 const endToEnd = [];
+let firstTex = 0;
 try {
-  // The engine layer: the same calls as src/tex/stage.ts, with the core bundle loaded once. texMs and svgMs are the T6 measure.
-  const files = unpackBundle(await loadBundleBytes(findBundle("core"), bundleSettings));
+  // The first load: a new cache folder for each load, so each load reads the bundle from the folder of the bundles, checks it and unpacks it.
+  let files;
+  for (let i = 0; i < budget.loadRuns; i++) {
+    const dir = mkdtempSync(join(tmpdir(), "scieng-time-load-"));
+    try {
+      kernel.push(kernelMs());
+      const t = performance.now();
+      files = unpackBundle(await loadBundleBytes(findBundle("core"), { cacheDir: dir, texBundleUrl: bundleUrl, allowNetwork: "tex-bundles", timeoutMs: 120000 }));
+      await WebAssembly.compile(files.get("engine.wasm"));
+      load.push(performance.now() - t);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  // The engine layer: the same calls as src/tex/stage.ts, with the core bundle loaded once.
   const tree = new TexTree();
   for (const [name, bytes] of files) if (!ENGINE_FILES.has(name)) tree.add(name, bytes);
   const engine = {
@@ -51,11 +81,18 @@ try {
     pool: files.get("tex.pool"),
   };
   const format = { name: "scieng.fmt", bytes: files.get("scieng.fmt") };
-  const wrapped = wrapSource(source, detectBundles(source).packages);
-  for (let i = 0; i < 1 + budget.warmRuns; i++) {
-    const r = await renderTex({ engine, format, tree: tree.fork(), source: wrapped, jobName: "job", timeoutMs: 120000 });
-    texTimes.push(r.texMs);
-    svgTimes.push(r.svgMs);
+  const wrapped = (text) => wrapSource(text, detectBundles(text).packages);
+  const circuit = wrapped(source);
+  const minimal = wrapped(budget.refSource);
+  const run = (text) => renderTex({ engine, format, tree: tree.fork(), source: text, jobName: "job", timeoutMs: 120000 });
+  firstTex = (await run(circuit)).texMs;
+  await run(minimal);
+  for (let i = 0; i < budget.warmRuns; i++) {
+    kernel.push(kernelMs());
+    ref.push((await run(minimal)).texMs);
+    const c = await run(circuit);
+    circuitTex.push(c.texMs);
+    circuitSvg.push(c.svgMs);
   }
   // The public layer: render() end to end. Printed for the record; the gate does not compare it.
   for (let i = 0; i < 4; i++) {
@@ -66,21 +103,24 @@ try {
 } finally {
   rmSync(cache, { recursive: true, force: true });
 }
-const firstTex = texTimes[0];
-texTimes = texTimes.slice(1);
-svgTimes = svgTimes.slice(1);
-const texMedian = median(texTimes);
-const svgMedian = median(svgTimes);
-const line = `tex render time (${key}, ${process.versions.node}): first TeX ${firstTex.toFixed(1)} ms, warm TeX median ${texMedian.toFixed(1)} ms (min ${Math.min(...texTimes).toFixed(1)}, max ${Math.max(...texTimes).toFixed(1)}), warm SVG median ${svgMedian.toFixed(1)} ms; render() end to end ${endToEnd.map((x) => x.toFixed(0)).join("/")} ms`;
-console.log(line);
-if (report) process.exit(0);
+const measured = { kernel, ref, circuitTex, circuitSvg, load };
+const fixed = (xs) => median(xs).toFixed(1);
+console.log(
+  `tex render time (${key}, ${process.versions.node}): kernel ${fixed(kernel)} ms, first load ${fixed(load)} ms, minimal picture ${fixed(ref)} ms, ` +
+    `first TeX of the sample ${firstTex.toFixed(1)} ms, warm TeX ${fixed(circuitTex)} ms (min ${Math.min(...circuitTex).toFixed(1)}, max ${Math.max(...circuitTex).toFixed(1)}), ` +
+    `warm SVG ${fixed(circuitSvg)} ms; render() end to end ${endToEnd.map((x) => x.toFixed(0)).join("/")} ms`,
+);
+const got = ratios(measured);
+console.log(`ratios (${key}): pictureRatio ${got.picture.toFixed(3)}, engineRatio ${got.engine.toFixed(3)}, svgRatio ${got.svg.toFixed(4)}, loadRatio ${got.load.toFixed(3)}`);
+if (report) {
+  void sink;
+  process.exit(0);
+}
 
-const limit = (name, t6) => t6 * (1 + budget.marginRatio) + budget.marginMs;
-const texLimit = limit("tex", row.warmTexMs);
-const svgLimit = limit("svg", row.warmSvgMs);
-console.log(`budget TeX ${texLimit.toFixed(1)} ms = ${row.warmTexMs} * ${1 + budget.marginRatio} + ${budget.marginMs}; SVG ${svgLimit.toFixed(1)} ms`);
-let failed = false;
-if (texMedian > texLimit) { console.error(`FAIL: the warm TeX median ${texMedian.toFixed(1)} ms is over the budget ${texLimit.toFixed(1)} ms.`); failed = true; }
-if (svgMedian > svgLimit) { console.error(`FAIL: the warm SVG median ${svgMedian.toFixed(1)} ms is over the budget ${svgLimit.toFixed(1)} ms.`); failed = true; }
-if (failed) process.exit(1);
+const verdict = judge(measured, row, budget);
+for (const line of verdict.lines) console.log(line);
+if (verdict.problems.length) {
+  for (const problem of verdict.problems) console.error(`FAIL: ${problem}`);
+  process.exit(1);
+}
 console.log("PASS");

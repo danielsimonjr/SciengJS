@@ -164,7 +164,6 @@
       "StringSpec"
     ],
     "src/pairs.ts": [
-      "PairSpec",
       "RouteSpec"
     ],
     "src/plot/control.ts": [
@@ -198,6 +197,9 @@
     ],
     "src/sysml/parse.ts": [
       "Specializable"
+    ],
+    "src/tex/bundles.ts": [
+      "BundleFiles"
     ],
     "src/tex/stage.ts": [
       "LoadedCore"
