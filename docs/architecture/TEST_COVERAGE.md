@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 139 |
-| Total Test Files | 184 |
-| Source Files with Tests | 103 |
+| Total Source Files | 140 |
+| Total Test Files | 187 |
+| Source Files with Tests | 104 |
 | Source Files without Tests | 36 |
-| Coverage (raw, direct-import) | **74.1%** |
+| Coverage (raw, direct-import) | **74.3%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -145,14 +145,14 @@ The following 36 source files are not directly imported by any test file:
 | `mermaid/sequence.ts` | `mermaid-linear-scan.test.ts`, `mermaid-sequence.test.ts`, `mermaid-xml.test.ts`, `nesting.test.ts` |
 | `mermaid/state.ts` | `mermaid-linear-scan.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts` |
 | `mesh/backend-3mf.ts` | `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts` |
-| `mesh/backend-dfm.ts` | `cad-names.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-finite.test.ts` |
+| `mesh/backend-dfm.ts` | `cad-names.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-finite.test.ts` |
 | `mesh/backend-dxf.ts` | `cad-names.test.ts`, `mesh-dxf.test.ts` |
 | `mesh/backend-glb.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts` |
 | `mesh/backend-html.ts` | `cad-build.test.ts`, `cad-names.test.ts`, `mesh-finite.test.ts` |
 | `mesh/backend-pdf.ts` | `mesh-drawing.test.ts` |
 | `mesh/backend-png.ts` | `mesh-finite.test.ts`, `mesh-png-order.test.ts` |
 | `mesh/backend-stl.ts` | `cad-build.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts` |
-| `mesh/cad-build.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-deep-nesting.test.ts`, `cad-names.test.ts`, `cad-numeric-contract.test.ts`, `cad-walk-order.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-edges-linear.test.ts`, `mesh-finite.test.ts`, `mesh-holes.test.ts`, `mesh-png-order.test.ts` |
+| `mesh/cad-build.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-deep-nesting.test.ts`, `cad-names.test.ts`, `cad-numeric-contract.test.ts`, `cad-walk-order.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-edges-linear.test.ts`, `mesh-finite.test.ts`, `mesh-holes.test.ts`, `mesh-png-order.test.ts`, `mesh-section-index.test.ts` |
 | `mesh/cad-builder.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts` |
 | `mesh/cad-document.ts` | `mesh-viewer.test.ts`, `cad-build.test.ts`, `cad-deep-nesting.test.ts`, `cad-document.test.ts`, `cad-names.test.ts`, `cad-numeric-contract.test.ts`, `cad-walk-order.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-edges-linear.test.ts`, `mesh-finite.test.ts`, `mesh-holes.test.ts` |
 | `mesh/dfm.ts` | `mesh-viewer.test.ts` |
@@ -166,6 +166,7 @@ The following 36 source files are not directly imported by any test file:
 | `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
 | `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-units.test.ts` |
+| `mesh/section-index.ts` | `mesh-section-index.test.ts` |
 | `mesh/stl.ts` | `mesh-viewer.test.ts`, `mesh-finite.test.ts` |
 | `mesh/threemf.ts` | `mesh-viewer.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-finite.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer.test.ts` |
@@ -182,7 +183,7 @@ The following 36 source files are not directly imported by any test file:
 | `raster/index.ts` | `graph-network.test.ts`, `mermaid-xml.test.ts`, `raster.test.ts`, `svg-output-safety.test.ts` |
 | `raster/warnings.ts` | `raster-warnings.test.ts` |
 | `src/registry.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `render-bom.test.ts`, `tex-bundle-download.test.ts`, `tex-core-preload.test.ts`, `tex-wiring.test.ts` |
-| `src/scan-work.ts` | `math-char-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mesh-unit-scan.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts` |
+| `src/scan-work.ts` | `math-char-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-section-index.test.ts`, `mesh-unit-scan.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts` |
 | `svg/safe.ts` | `mermaid-xml.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/parse.ts` | `nesting.test.ts`, `sysml-parse.test.ts`, `sysml-views.test.ts` |
 | `sysml/render.ts` | `sysml-bdd-inherited.test.ts`, `sysml-corpus.test.ts`, `sysml-views.test.ts` |
@@ -203,7 +204,7 @@ The following 36 source files are not directly imported by any test file:
 | `src/timer.ts` | `options-contract.test.ts` |
 | `src/types.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `error-column.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `options-render.test.ts`, `render-bom.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
-| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `worker-reap.test.ts` |
+| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `worker-reap.test.ts` |
 | `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `worker/thrown.ts` | `worker-wasm-limit.test.ts` |
 
@@ -319,6 +320,8 @@ The following 36 source files are not directly imported by any test file:
 | `unit/mermaid-state.test.ts` | 3 files |
 | `unit/mermaid-xml.test.ts` | 9 files |
 | `unit/mesh-3mf.test.ts` | 7 files |
+| `unit/mesh-dfm-cost.test.ts` | 3 files |
+| `unit/mesh-dfm-curved.test.ts` | 2 files |
 | `unit/mesh-dfm-orientation.test.ts` | 3 files |
 | `unit/mesh-dfm.test.ts` | 5 files |
 | `unit/mesh-drawing.test.ts` | 7 files |
@@ -331,6 +334,7 @@ The following 36 source files are not directly imported by any test file:
 | `unit/mesh-large.test.ts` | 3 files |
 | `unit/mesh-limit.test.ts` | 3 files |
 | `unit/mesh-png-order.test.ts` | 5 files |
+| `unit/mesh-section-index.test.ts` | 3 files |
 | `unit/mesh-unit-scan.test.ts` | 3 files |
 | `unit/mesh-units.test.ts` | 4 files |
 | `unit/mesh-viewer.test.ts` | 5 files |
