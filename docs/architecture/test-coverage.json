@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 132,
-    "totalTestFiles": 169,
+    "totalTestFiles": 170,
     "testedCount": 98,
     "untestedCount": 34,
     "coveragePercent": "74.2",
@@ -200,6 +200,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/zz-diag-tree.test.ts",
+      "test/unit/process-group.test.ts",
       "test/unit/process-guard.test.ts"
     ],
     "src/browser/profile.ts": [
@@ -768,7 +769,6 @@
     ],
     "src/tex/wasm.ts": [],
     "src/timer.ts": [
-      "test/integration/browser-lifetime.test.ts",
       "test/integration/zz-diag-tree.test.ts",
       "test/unit/options-contract.test.ts"
     ],
@@ -868,7 +868,6 @@
       "src/types.ts",
       "src/browser/profile.ts",
       "src/browser/processes.ts",
-      "src/timer.ts",
       "src/worker/run.ts"
     ],
     "test/integration/browser-navigation.test.ts": [
@@ -1461,6 +1460,9 @@
     "test/unit/plot-ticks.test.ts": [
       "src/errors.ts",
       "src/plot/ticks.ts"
+    ],
+    "test/unit/process-group.test.ts": [
+      "src/browser/processes.ts"
     ],
     "test/unit/process-guard.test.ts": [
       "src/browser/processes.ts"

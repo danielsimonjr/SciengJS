@@ -1,11 +1,11 @@
 {
-  "totalFiles": 403,
+  "totalFiles": 404,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 126,
     "test-only": 0,
     "orphan": 7,
-    "test": 229,
+    "test": 230,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 133,
-    "tests": 229
+    "tests": 230
   },
   "byPackage": {
-    "(root)": 277,
+    "(root)": 278,
     "@danielsimonjr/sciengjs": 126
   },
   "files": [
@@ -124,7 +124,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 144
+      "loc": 239
     },
     {
       "file": "src/browser/profile.ts",
@@ -929,7 +929,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 305
+      "loc": 313
     },
     {
       "file": "test/corpus/gallery.ts",
@@ -985,7 +985,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 134
+      "loc": 114
     },
     {
       "file": "test/integration/browser-navigation.test.ts",
@@ -1118,7 +1118,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 46
+      "loc": 61
     },
     {
       "file": "test/mutation/run-mutants.mjs",
@@ -2234,6 +2234,13 @@
       "loc": 93
     },
     {
+      "file": "test/unit/process-group.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 96
+    },
+    {
       "file": "test/unit/process-guard.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2280,7 +2287,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 180
+      "loc": 240
     },
     {
       "file": "test/unit/render-bom.test.ts",

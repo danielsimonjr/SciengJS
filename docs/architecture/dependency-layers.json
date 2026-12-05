@@ -774,9 +774,22 @@
             "imports": [
               "spawnSync"
             ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readdirSync",
+              "readFileSync"
+            ]
           }
         ],
         "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "sleep"
+            ]
+          },
           {
             "file": "./profile.ts",
             "imports": [
@@ -794,10 +807,16 @@
           "processesHoldingFolder",
           "processesHolding",
           "isRecordedBrowser",
-          "killProcessTrees"
+          "killProcessTrees",
+          "parseProcStat",
+          "liveInGroup",
+          "groupHasLiveProcess",
+          "waitForGroupsGone"
         ],
         "interfaces": [
-          "ProcessEntry"
+          "ProcessEntry",
+          "ProcStat",
+          "ProcTable"
         ],
         "functions": [
           "listProcesses",
@@ -807,7 +826,11 @@
           "processesHoldingFolder",
           "processesHolding",
           "isRecordedBrowser",
-          "killProcessTrees"
+          "killProcessTrees",
+          "parseProcStat",
+          "liveInGroup",
+          "groupHasLiveProcess",
+          "waitForGroupsGone"
         ]
       },
       "src/browser/profile.ts": {
@@ -6310,6 +6333,7 @@
               "isRecordedBrowser",
               "killProcessTrees",
               "processesHoldingFolder",
+              "waitForGroupsGone",
               "ProcessEntry"
             ]
           },

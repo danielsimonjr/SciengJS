@@ -368,15 +368,24 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `child_process` | `spawnSync` |
+| `fs` | `readdirSync, readFileSync` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../timer.ts` | `sleep` | Import |
 | `./profile.ts` | `BrowserRecord` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `ProcessEntry`
-- Functions: `listProcesses`, `listCommandLines`, `holdsFolder`, `isRunning`, `processesHoldingFolder`, `processesHolding`, `isRecordedBrowser`, `killProcessTrees`
+- Interfaces: `ProcessEntry`, `ProcStat`, `ProcTable`
+- Functions:
+
+  ```text
+  listProcesses, listCommandLines, holdsFolder, isRunning, processesHoldingFolder, processesHolding,
+  isRecordedBrowser, killProcessTrees, parseProcStat, liveInGroup, groupHasLiveProcess,
+  waitForGroupsGone
+  ```
+
 
 ---
 
@@ -2205,7 +2214,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/processes.ts` | `isRecordedBrowser, killProcessTrees, processesHoldingFolder, ProcessEntry` | Import |
+| `../browser/processes.ts` | `isRecordedBrowser, killProcessTrees, processesHoldingFolder, waitForGroupsGone, ProcessEntry` | Import |
 | `../browser/profile.ts` | `readBrowserRecords, removeProfile, BrowserRecord` | Import |
 | `../errors.ts` | `RenderError, withCleanupFailure` | Import |
 | `../timer.ts` | `checkDelay, sleep, startTimer` | Import |
@@ -2326,13 +2335,13 @@ The codebase is organized into the following modules:
 | `src/mermaid/common` | 2 files | 8 files |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/tex/render` | 7 files | 2 files |
+| `src/timer` | 1 file | 8 files |
 | `src/core` | 7 files | 1 file |
 | `src/math/tex` | 4 files | 4 files |
 | `src/mermaid/backend-png` | 8 files | 0 files |
 | `src/mesh/read` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
-| `src/timer` | 1 file | 7 files |
 | `src/mermaid/sequence` | 4 files | 3 files |
 | `src/mesh/finite` | 1 file | 6 files |
 | `src/mesh/threemf` | 4 files | 3 files |
@@ -2534,6 +2543,7 @@ graph TD
     N16 --> N13
     N16 --> N15
     N17 --> N3
+    N20 --> N8
     N1 --> N3
     N1 --> N0
     N1 --> N8
@@ -2596,7 +2606,6 @@ graph TD
     N39 --> N3
     N39 --> N97
     N39 --> N42
-    N41 --> N42
 ```
 
 ---
@@ -2606,14 +2615,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 403 |
+| Total Source Files | 404 |
 | Subsystems | 18 |
-| Total Lines of Code | 52261 |
-| Total Exports | 952 |
+| Total Lines of Code | 52515 |
+| Total Exports | 958 |
 | Total Re-exports | 196 |
 | Total Classes | 9 |
-| Total Interfaces | 178 |
-| Total Functions | 414 |
+| Total Interfaces | 180 |
+| Total Functions | 418 |
 | Total Type Guards | 8 |
 | Total Enums | 0 |
 | Type-only Imports | 126 |

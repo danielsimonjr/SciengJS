@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 403
+  totalFiles: 404
   totalModules: 3
-  totalExports: 952
+  totalExports: 958
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -785,7 +785,12 @@ modules:
       externalDependencies: []
       nodeDependencies:
         - node:child_process
+        - node:fs
       internalDependencies:
+        - file: src/timer.ts
+          imports:
+            - sleep
+          typeOnly: false
         - file: src/browser/profile.ts
           imports:
             - BrowserRecord
@@ -800,6 +805,12 @@ modules:
         - processesHolding
         - isRecordedBrowser
         - killProcessTrees
+        - ProcStat
+        - parseProcStat
+        - ProcTable
+        - liveInGroup
+        - groupHasLiveProcess
+        - waitForGroupsGone
     src/browser/profile.ts:
       externalDependencies: []
       nodeDependencies:
@@ -3969,6 +3980,7 @@ modules:
             - isRecordedBrowser
             - killProcessTrees
             - processesHoldingFolder
+            - waitForGroupsGone
             - ProcessEntry
           typeOnly: false
         - file: src/browser/profile.ts
@@ -4214,10 +4226,6 @@ modules:
           imports:
             - isRunning
             - listProcesses
-          typeOnly: false
-        - file: src/timer.ts
-          imports:
-            - sleep
           typeOnly: false
         - file: src/worker/run.ts
           imports:
@@ -4675,6 +4683,7 @@ modules:
       internalDependencies:
         - file: src/browser/processes.ts
           imports:
+            - groupHasLiveProcess
             - killProcessTrees
           typeOnly: false
         - file: src/timer.ts
@@ -7942,6 +7951,21 @@ modules:
             - paddedRange
           typeOnly: false
       exports: []
+    test/unit/process-group.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+      internalDependencies:
+        - file: src/browser/processes.ts
+          imports:
+            - groupHasLiveProcess
+            - liveInGroup
+            - parseProcStat
+            - waitForGroupsGone
+            - ProcTable
+          typeOnly: false
+      exports: []
     test/unit/process-guard.test.ts:
       externalDependencies:
         - bun:test
@@ -8876,11 +8900,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 403
-  totalSourceFiles: 403
+  totalTypeScriptFiles: 404
+  totalSourceFiles: 404
   totalModules: 3
-  totalLinesOfCode: 52261
-  totalExports: 952
+  totalLinesOfCode: 52515
+  totalExports: 958
   entryRoots: 125
   reachableFiles: 126
   dormantFiles: 7
@@ -8890,15 +8914,15 @@ statistics:
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 126
   noImporterFileCount: 8
-  unusedExportsCount: 68
+  unusedExportsCount: 69
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 9
-  totalInterfaces: 178
-  totalFunctions: 414
+  totalInterfaces: 180
+  totalFunctions: 418
   totalTypeGuards: 8
   totalEnums: 0
   totalConstants: 116

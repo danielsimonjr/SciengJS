@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 132 |
-| Total Test Files | 169 |
+| Total Test Files | 170 |
 | Source Files with Tests | 98 |
 | Source Files without Tests | 34 |
 | Coverage (raw, direct-import) | **74.2%** |
@@ -110,7 +110,7 @@ The following 34 source files are not directly imported by any test file:
 | `browser/input.ts` | `plot-pdf.test.ts`, `browser-element.test.ts`, `browser-input.test.ts`, `plot-pdf.test.ts` |
 | `browser/page.ts` | `browser-svg-page-policy.test.ts`, `mermaid-browser-capture.test.ts`, `browser-page.test.ts` |
 | `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
-| `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `zz-diag-tree.test.ts`, `process-guard.test.ts` |
+| `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `zz-diag-tree.test.ts`, `process-group.test.ts`, `process-guard.test.ts` |
 | `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `browser-profile.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
 | `browser/render.ts` | `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-kill-tree.test.ts`, `browser-wait-exit.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
@@ -194,7 +194,7 @@ The following 34 source files are not directly imported by any test file:
 | `tex/tfm.ts` | `tex-tfm.test.ts` |
 | `tex/type1.ts` | `tex-type1.test.ts` |
 | `tex/vfs.ts` | `tex-host-names.test.ts`, `tex-vfs.test.ts` |
-| `src/timer.ts` | `browser-lifetime.test.ts`, `zz-diag-tree.test.ts`, `options-contract.test.ts` |
+| `src/timer.ts` | `zz-diag-tree.test.ts`, `options-contract.test.ts` |
 | `src/types.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `render-bom.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
 | `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `worker-reap.test.ts` |
@@ -208,7 +208,7 @@ The following 34 source files are not directly imported by any test file:
 |-----------|---------------------|
 | `integration/browser-egress.test.ts` | 4 files |
 | `integration/browser-element.test.ts` | 4 files |
-| `integration/browser-lifetime.test.ts` | 8 files |
+| `integration/browser-lifetime.test.ts` | 7 files |
 | `integration/browser-navigation.test.ts` | 4 files |
 | `integration/browser-render.test.ts` | 7 files |
 | `integration/browser-svg-page-policy.test.ts` | 2 files |
@@ -332,6 +332,7 @@ The following 34 source files are not directly imported by any test file:
 | `unit/plot-registry.test.ts` | 2 files |
 | `unit/plot-svg.test.ts` | 2 files |
 | `unit/plot-ticks.test.ts` | 2 files |
+| `unit/process-group.test.ts` | 1 files |
 | `unit/process-guard.test.ts` | 1 files |
 | `unit/process-list.test.ts` | 0 files |
 | `unit/raster-init.test.ts` | 0 files |
