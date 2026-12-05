@@ -1,11 +1,11 @@
 {
-  "totalFiles": 370,
+  "totalFiles": 374,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 121,
     "test-only": 0,
     "orphan": 7,
-    "test": 201,
+    "test": 205,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 41,
     "src": 128,
-    "tests": 201
+    "tests": 205
   },
   "byPackage": {
-    "(root)": 249,
+    "(root)": 253,
     "@danielsimonjr/sciengjs": 121
   },
   "files": [
@@ -995,6 +995,13 @@
       "loc": 74
     },
     {
+      "file": "test/integration/mermaid-embedded-reach.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 178
+    },
+    {
       "file": "test/integration/mesh-viewer.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1219,6 +1226,13 @@
       "loc": 174
     },
     {
+      "file": "test/scripts/embedded-versions.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 63
+    },
+    {
       "file": "test/scripts/release-guard.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1317,6 +1331,13 @@
       "loc": 172
     },
     {
+      "file": "test/support/mermaid-page-probe.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 89
+    },
+    {
       "file": "test/support/network-guard.ts",
       "package": "(root)",
       "area": "tests",
@@ -1406,6 +1427,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 14
+    },
+    {
+      "file": "test/support/stubs/stub-prototype-probe.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 21
     },
     {
       "file": "test/support/svg-compare.ts",
