@@ -136,6 +136,8 @@ describe("the Dependabot reader", () => {
     "      - dependency-name: mermaid",
     '        update-types: ["version-update:semver-major"]',
     "      - dependency-name: other",
+    "      - dependency-name: manifold",
+    '        versions: [">=3.5.0", "4.x"] # a comment',
     "    commit-message:",
     '      prefix: "x"',
   ].join("\n");
@@ -157,8 +159,9 @@ describe("the Dependabot reader", () => {
 
   test("it reads each ignore rule, and a group of one block does not leak into the next", () => {
     expect(dependabotUpdates(text)[1].ignore).toEqual([
-      { name: "mermaid", updateTypes: ["version-update:semver-major"] },
-      { name: "other", updateTypes: [] },
+      { name: "mermaid", updateTypes: ["version-update:semver-major"], versions: [] },
+      { name: "other", updateTypes: [], versions: [] },
+      { name: "manifold", updateTypes: [], versions: [">=3.5.0", "4.x"] },
     ]);
     expect(dependabotUpdates(text)[0].ignore).toEqual([]);
   });
@@ -203,9 +206,20 @@ describe("the Dependabot file", () => {
     }
   });
 
-  test("an ignore rule blocks a major update only, so a minor and a patch update still arrive", () => {
-    for (const u of updates()) for (const rule of u.ignore) expect([rule.name, rule.updateTypes]).toEqual([rule.name, ["version-update:semver-major"]]);
-    expect(updates().find((u) => u.ecosystem === "bun").ignore.map((rule) => rule.name)).toContain("mermaid");
+  test("an ignore rule names a major update or a range of versions, never a whole package", () => {
+    for (const u of updates()) {
+      for (const rule of u.ignore) {
+        const major = rule.updateTypes.length === 1 && rule.updateTypes[0] === "version-update:semver-major" && rule.versions.length === 0;
+        const range = rule.updateTypes.length === 0 && rule.versions.length > 0;
+        expect([rule.name, major || range]).toEqual([rule.name, true]);
+      }
+    }
+  });
+
+  test("Mermaid stays on its major, and manifold-3d stays below 3.5.0 until a person reviews its dependency growth", () => {
+    const rules = Object.fromEntries(updates().find((u) => u.ecosystem === "bun").ignore.map((rule) => [rule.name, rule]));
+    expect(rules.mermaid.updateTypes).toEqual(["version-update:semver-major"]);
+    expect(rules["manifold-3d"].versions).toEqual([">=3.5.0"]);
   });
 
   test("it updates the workflow pins and the packages of the lockfile each week", () => {
