@@ -165,7 +165,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - The client never passes `--no-sandbox`. A host where the browser sandbox cannot start rejects the render with `E_STAGE_MISSING`.
 - The browser starts its crash handler also with `--disable-breakpad` and `--disable-crash-reporter`. The client sets `BREAKPAD_DUMP_LOCATION` to a folder in the profile, so on each system the crash database is in the job folder. The handler keeps uploads off, because a new profile gives no consent. A gate reads the settings file of the database during a render. It checks that uploads are off and that no upload was tried. It also checks that no crash folder of the user account changed.
 - The record of refused requests keeps the first `MAX_BLOCKED_URLS` (1000) addresses, each cut to 2048 characters. The field `blockedCount` of the result counts every refused request. The field is additive.
-- The client intercepts every request through the `Fetch` domain. The client fulfils two kinds of request from the process. The first is the page that the client loads. The second is each exact pinned URL in the asset list of the engine. The list holds the Mermaid, Plotly, KaTeX, WaveDrom and Three.js builds that the engine pages name. The client fulfils a pinned URL with the local copy in the engine package. The client refuses every other network request and every other `file:` request.
+- The client intercepts every request through the `Fetch` domain. The client fulfils two kinds of request from the process. The first is the page that the client loads. The second is each exact pinned URL in the asset list of the engine. The list holds the Mermaid and Three.js builds. The `html` output of `plot` names a pinned Plotly URL, but the list holds no Plotly file, so the client does not fulfil that URL. No engine page names a KaTeX build or a WaveDrom build. The client fulfils a pinned URL with the local copy in the engine package. The client refuses every other network request and every other `file:` request.
 - A page keeps its pinned CDN URLs, so the page also works in a normal browser. With the forced flags and the `Fetch` interception, a render sends no request and opens no connection out of the process. See `docs/analysis/t4-browser.md`.
 - The client adds a second layer for WebRTC. Before a page, a frame in another process or a pop-up runs, the client adds a script to each new document of that target. The script removes the WebRTC interfaces (`RTCPeerConnection`, `webkitRTCPeerConnection`, `RTCDataChannel` and the related `RTC` interfaces) and `WebTransport`. A fresh `about:blank` frame of the same process is a new document of the target too, so the script also runs there. The launch flag is the first layer. The script layer is a second layer only: a defect in one layer does not open the route.
 - The page that the client loads has an origin that is not secure (`http://sciengjs-page.invalid/`). The browser then gives the page no service worker and no `WebTransport`.
@@ -387,6 +387,8 @@ The `dxf` output is a 2D drawing of a solid, in the X-Y plane. The solid is that
 
 - With no option, the drawing is the outline of the solid, seen from above (the projection onto the X-Y plane).
 - The option `z` (a finite number) gives the section of the solid at the height `z` in place of the outline.
+- The section at `z` is the section of the solid just above the plane `z`. So the solid is closed at the bottom and open at the top. A `z` at the lowest plane of the solid gives the section of the bottom face. A `z` at the highest plane gives no contour and rejects with `E_INPUT`. A `z` below the lowest plane rejects too.
+- A `z` at the height of a horizontal step gives the section of the part above the step. The rule is the same for a CAD document and for a STEP, IGES or BREP file.
 - The triangles of each STEP, IGES or BREP mesh are welded. Each mesh is read as a solid. The union joins the solids. Touching parts merge into one outline. Disjoint parts give separate contours.
 - A mesh that is not a closed solid rejects with `E_INPUT`. The message gives the mesh name in quotes, or the mesh index when the name is empty.
 - The triangles of a solid turn outward, as in Manifold. A closed mesh with its triangles turned inward (a negative volume) rejects with `E_INPUT`.
@@ -409,6 +411,11 @@ The `pdf` output is a one-page third-angle drawing of the model on A4 landscape 
 - A solid with more than `maxDrawingFacets` triangles (default 100000) rejects with `E_LIMIT` before the views are drawn. The message names the key, the triangles and the limit. The limit is for the `pdf` output only. The largest model of the test corpus has 8772 triangles.
 - The drawing has three dimensions, in millimetres: the width (X), the depth (Y) and the height (Z).
 - The width is under the front view. The depth is right of the top view. The height is right of the right view.
+- A round hole whose axis is the X, the Y or the Z axis gets a callout. A hole is round when its wall is a closed ring of triangles on one circle. A pin, a square pocket and a hole with another axis get no callout. A model with no round hole has no callout.
+- A callout is in the view where its hole is a circle. An axis Z gives the top view, an axis Y gives the front view, and an axis X gives the right view.
+- The text of a callout is `Ø`, the diameter, and then `THRU` for a through hole. For a blind hole, the text is `Ø`, the diameter, ` x ` and the depth. The depth is the length of the wall along the axis, from the floor to the opening. The diameter and the depth are in millimetres, rounded to 2 decimals, with no trailing zero. Examples: `Ø4 THRU` and `Ø3 x 3`.
+- Holes with the same axis, diameter, through flag and depth share one callout. A count above 1 comes first, as in `2X Ø4 THRU`.
+- A leader joins a callout to the circle of the first hole of its group. The leader goes 6 millimetres to the right and 6 millimetres up on the sheet. The text is next to the end of the leader. The callouts are in one group with the id `hole-callouts`.
 - A title block at the bottom right gives the title, the scale, the unit (mm) and the projection (third angle). The title block is 90 by 24 millimetres.
 - The title text is 4.5 millimetres high. A longer title gets a smaller text height, so that the title fits the title block. A title of 80 characters is 1.4 millimetres high.
 - Each text has a fill and no stroke.
@@ -417,7 +424,7 @@ The `pdf` output is a one-page third-angle drawing of the model on A4 landscape 
 - The option `title` is a string of 1 to 80 characters. The default is the name of the model, or `model`. Any other option rejects with `E_INPUT`.
 - The render prints the drawing through the browser stage. The pdf has one page. A model with a colour gives a warning, because the pdf holds no colour.
 - A drawing with no contour rejects with `E_INPUT`. An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
-- The drawing has no section view, no cone symbol and no dimension of a single feature.
+- The drawing has no section view and no cone symbol. The callout of a round hole is the only dimension of a single feature.
 
 The `md` output is a report of the design for manufacture (DFM) of the model:
 
