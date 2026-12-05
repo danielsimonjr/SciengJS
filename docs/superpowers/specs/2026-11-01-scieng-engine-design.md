@@ -465,6 +465,19 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 
 The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Windows, `~/Library` on macOS, `XDG_CONFIG_HOME` and `XDG_CACHE_HOME` on Linux. The loader rejects an unreadable configuration file with `E_CONFIG`. The loader never falls back to the defaults.
 
+### The contract of the public call (invariant I1)
+
+- `loadConfig` is the one place that checks a configuration value. It checks each value from each source: the call option, the environment and the file. A bad value from a lower source rejects also when a higher source gives a good value.
+- Each number key is a whole number in a range. A value outside the range rejects with `E_CONFIG`, and the message names the source, the key, the range and the value.
+  - `timeoutMs` and `imageTimeoutMs`: 1 to 2147483647 (2^31-1). Node and Bun cut a longer timer delay to 1 ms, so a longer limit fires at once.
+  - `maxMemoryMb`: 16 to 2^53-1. Node ends the whole host process when a worker starts with a heap limit of 1 or 2 MB, and rejects cleanly from 3 MB. The floor of 16 MB has a margin over that measure. Bun does not apply the heap limit.
+  - The other number keys: 1 to 2^53-1.
+- A configuration that is not an object, and a call option key that the table above does not name, reject with `E_CONFIG`.
+- `render` reads the request once, before the configuration and before a worker starts. These requests reject with `E_INPUT`: a request that is not an object, and a request with a field that cannot be read. Options that are not a plain object also reject with `E_INPUT`. So do options that cannot go to a worker, for example a function or a symbol. No job folder stays after such a rejection.
+- `render` never throws synchronously. Each rejection is a `RenderError`. A thrown value of another kind maps to `E_INTERNAL` with its message.
+- Each timer of `src` goes through `src/timer.ts`. The helper refuses a delay that is not a whole number from 0 to 2^31-1. A test scans `src` for each timer call outside the helper.
+- A `png` scale that gives a side of less than 1 pixel rejects with `E_INPUT`, and the message names the option `scale`.
+
 ## Runtime
 
 - The release target is Node 22 LTS or later. Node 22 has the built-in `WebSocket` that the browser client uses.

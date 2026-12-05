@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 128,
-    "totalTestFiles": 153,
-    "testedCount": 95,
+    "totalSourceFiles": 129,
+    "totalTestFiles": 155,
+    "testedCount": 96,
     "untestedCount": 33,
-    "coveragePercent": "74.2",
+    "coveragePercent": "74.4",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 128,
-      "testedActive": 95,
+      "activeFiles": 129,
+      "testedActive": 96,
       "activeUntested": 33,
       "excludedTotal": 0,
-      "percent": "74.2",
+      "percent": "74.4",
       "breakdown": {
         "active_untested": 33
       }
@@ -144,6 +144,7 @@
     "src/tex/tfm.ts",
     "src/tex/type1.ts",
     "src/tex/vfs.ts",
+    "src/timer.ts",
     "src/types.ts",
     "src/version.ts",
     "src/worker/protocol.ts",
@@ -232,10 +233,12 @@
       "test/unit/config-assets.test.ts",
       "test/unit/config.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/heap-floor-bun.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-large.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -251,6 +254,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
@@ -289,6 +293,7 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/plot-control.test.ts",
       "test/unit/plot-reader.test.ts",
       "test/unit/plot-svg.test.ts",
@@ -362,6 +367,7 @@
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
@@ -710,6 +716,9 @@
       "test/unit/tex-vfs.test.ts"
     ],
     "src/tex/wasm.ts": [],
+    "src/timer.ts": [
+      "test/unit/options-contract.test.ts"
+    ],
     "src/types.ts": [
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -734,6 +743,7 @@
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dxf.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -765,6 +775,7 @@
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
+      "test/unit/options-contract.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -1075,6 +1086,9 @@
       "src/graph/text.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/heap-floor-bun.test.ts": [
+      "src/config.ts"
+    ],
     "test/unit/html-convert-escape.test.ts": [
       "src/html/convert.ts",
       "src/html/md.ts",
@@ -1280,6 +1294,15 @@
     ],
     "test/unit/no-bun-api.test.ts": [],
     "test/unit/no-sandbox-flag.test.ts": [],
+    "test/unit/options-contract.test.ts": [
+      "src/config.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/types.ts",
+      "src/timer.ts",
+      "src/worker/run.ts",
+      "src/core.ts"
+    ],
     "test/unit/page-checker-io.test.ts": [],
     "test/unit/plot-control.test.ts": [
       "src/errors.ts",

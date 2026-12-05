@@ -303,6 +303,8 @@
       "DEFAULT_REGISTRY",
       "ENGINE_VERSION",
       "INPUT_TYPES",
+      "MAX_TIMER_MS",
+      "MIN_MAX_MEMORY_MB",
       "OUTPUT_FORMATS",
       "PAIRS",
       "RENDER_ERROR_CODES",
@@ -313,6 +315,7 @@
       "bundledFontPathIn",
       "capabilitiesWithRegistry",
       "checkAssetsUrl",
+      "checkDelay",
       "count",
       "countCopy",
       "countRead",
@@ -323,10 +326,14 @@
       "isRenderError",
       "loadConfig",
       "readAsset",
+      "readRequest",
       "registryKey",
       "renderWithRegistry",
       "scanWork",
-      "stripByteOrderMark"
+      "sleep",
+      "startTimer",
+      "stripByteOrderMark",
+      "timeoutSignal"
     ],
     "svg": [
       "ANIMATED_ATTRIBUTES",

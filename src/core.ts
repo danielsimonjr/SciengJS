@@ -37,6 +37,56 @@ export function stripByteOrderMark(source: string): string {
  * inject them. The public `render` passes the built-in registry.
  */
 export async function renderWithRegistry(
+  request: RenderRequest,
+  options: Partial<SciengConfig>,
+  registry: Registry,
+  configDeps?: Partial<ConfigDeps>,
+): Promise<RenderResult> {
+  try {
+    return await renderChecked(readRequest(request), options, registry, configDeps);
+  } catch (err) {
+    if (isRenderError(err)) throw err;
+    throw new RenderError("E_INTERNAL", `the render failed: ${messageOf(err)}`);
+  }
+}
+
+/**
+ * Reads the request once, before any other step. A request that is not an object, a field that cannot be read,
+ * options that are not a plain object, and options that cannot pass to a worker reject with E_INPUT. The rest of the
+ * render uses this copy only, so a getter of the caller runs once and cannot change a value after its check.
+ */
+export function readRequest(req: unknown): RenderRequest {
+  if (typeof req !== "object" || req === null || Array.isArray(req)) {
+    throw new RenderError("E_INPUT", "the request must be an object with type, format and source");
+  }
+  let copy: RenderRequest;
+  try {
+    const { type, format, source, options } = req as RenderRequest;
+    copy = { type, format, source, options };
+  } catch (err) {
+    throw new RenderError("E_INPUT", `cannot read the request: ${messageOf(err)}`);
+  }
+  const opts: unknown = copy.options;
+  if (opts !== undefined) {
+    const proto: unknown = typeof opts === "object" && opts !== null ? Object.getPrototypeOf(opts) : undefined;
+    if (proto !== Object.prototype && proto !== null) {
+      throw new RenderError("E_INPUT", "the request options must be a plain object");
+    }
+    try {
+      copy.options = structuredClone(opts) as RenderOptions;
+    } catch (err) {
+      throw new RenderError("E_INPUT", `the request options cannot pass to the render worker: ${messageOf(err)}`);
+    }
+  }
+  return copy;
+}
+
+/** The message of a thrown value. A value that is not an Error gives its text. */
+function messageOf(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
+}
+
+async function renderChecked(
   req: RenderRequest,
   options: Partial<SciengConfig>,
   registry: Registry,

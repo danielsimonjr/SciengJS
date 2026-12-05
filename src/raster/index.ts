@@ -64,6 +64,11 @@ export async function svgToPng(svg: string, options: SvgToPngOptions): Promise<U
   } catch (err) {
     throw new RenderError("E_INPUT", "resvg cannot read the SVG: " + (err instanceof Error ? err.message : String(err)));
   }
+  // resvg rounds each side of the png and refuses a side of 0 px.
+  if (Math.round(resvg.width * options.scale) < 1 || Math.round(resvg.height * options.scale) < 1) {
+    resvg.free();
+    throw new RenderError("E_INPUT", `option scale ${options.scale} gives a png side of less than 1 pixel`);
+  }
   try {
     const limitMb = Math.min(options.maxMemoryMb, MAX_PNG_PIXEL_MB);
     const limitBytes = limitMb * 1048576;

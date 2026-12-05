@@ -3,6 +3,7 @@ import { request as httpRequest, type IncomingMessage } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { isIP, type LookupFunction } from "node:net";
 import type { FetchedImage, FetchImage } from "./images.ts";
+import { timeoutSignal } from "../timer.ts";
 
 /** Resolves a host name to all of its addresses, as `dns.promises.lookup(host, { all: true })` does. */
 export type LookupAll = (host: string) => Promise<readonly { address: string; family: number }[]>;
@@ -160,7 +161,7 @@ export function createImageFetcher(opts: ImageFetcherOptions): FetchImage {
   const allowLoopback = opts.allowLoopback === true;
   const lookup = checkedLookup(opts.lookup, allowLoopback);
   return async (raw: string): Promise<FetchedImage> => {
-    const signal = AbortSignal.timeout(opts.timeoutMs);
+    const signal = timeoutSignal(opts.timeoutMs);
     let url = new URL(raw);
     for (let hop = 0; ; hop += 1) {
       await checkTarget(url, opts.lookup, allowLoopback);

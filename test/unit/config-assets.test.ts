@@ -78,7 +78,7 @@ describe("the loader reads no package file at run time", () => {
     const root = mkdtempSync(join(tmpdir(), "scieng-loader-"));
     try {
       mkdirSync(join(root, "src"));
-      for (const name of ["config.ts", "errors.ts", "version.ts", "assets.ts"]) {
+      for (const name of ["config.ts", "errors.ts", "version.ts", "assets.ts", "timer.ts"]) {
         copyFileSync(fileURLToPath(new URL(`../../src/${name}`, import.meta.url)), join(root, "src", name));
       }
       const script = [

@@ -1,0 +1,25 @@
+{
+  "mutants": [
+    { "id": "oc-1", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "  timeoutMs: [1, MAX_TIMER_MS],", "replacement": "  timeoutMs: [1, Number.MAX_SAFE_INTEGER],", "equivalent": null },
+    { "id": "oc-2", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "  imageTimeoutMs: [1, MAX_TIMER_MS],", "replacement": "  imageTimeoutMs: [1, Number.MAX_SAFE_INTEGER],", "equivalent": null },
+    { "id": "oc-3", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "export const MIN_MAX_MEMORY_MB = 16;", "replacement": "export const MIN_MAX_MEMORY_MB = 1;", "equivalent": null },
+    { "id": "oc-4", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "  maxMemoryMb: [MIN_MAX_MEMORY_MB, Number.MAX_SAFE_INTEGER],", "replacement": "  maxMemoryMb: [1, Number.MAX_SAFE_INTEGER],", "equivalent": null },
+    { "id": "oc-5", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "value < low || value > high", "replacement": "value < low", "equivalent": null },
+    { "id": "oc-6", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "value < low || value > high", "replacement": "value <= low || value > high", "equivalent": null },
+    { "id": "oc-7", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "value < low || value > high", "replacement": "value < low || value >= high", "equivalent": null },
+    { "id": "oc-8", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "!Number.isInteger(value) || value < low", "replacement": "value < low", "equivalent": null },
+    { "id": "oc-9", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "    if (!(key in ENV_KEYS)) throw new RenderError(\"E_CONFIG\", `call option: unknown key ${key}`);", "replacement": "", "equivalent": null },
+    { "id": "oc-10", "file": "src/config.ts", "test": "test/unit/options-contract.test.ts", "original": "if (typeof options !== \"object\" || options === null || Array.isArray(options)) {", "replacement": "if (options === null) {", "equivalent": null },
+    { "id": "oc-11", "file": "src/timer.ts", "test": "test/unit/options-contract.test.ts", "original": "ms < 0 || ms > MAX_TIMER_MS", "replacement": "ms < 0", "equivalent": null },
+    { "id": "oc-12", "file": "src/timer.ts", "test": "test/unit/options-contract.test.ts", "original": "if (!Number.isInteger(ms) || ms < 0", "replacement": "if (ms < 0", "equivalent": null },
+    { "id": "oc-13", "file": "src/timer.ts", "test": "test/unit/options-contract.test.ts", "original": "ms < 0 || ms > MAX_TIMER_MS", "replacement": "ms <= 0 || ms > MAX_TIMER_MS", "equivalent": null },
+    { "id": "oc-14", "file": "src/worker/run.ts", "test": "test/unit/options-contract.test.ts", "original": "await sleep(REAP_POLL_MS);", "replacement": "await new Promise<void>((resolve) => setTimeout(resolve, REAP_POLL_MS));", "equivalent": null },
+    { "id": "oc-15", "file": "src/core.ts", "test": "test/unit/options-contract.test.ts", "original": "  if (typeof req !== \"object\" || req === null || Array.isArray(req)) {", "replacement": "  if (req === null) {", "equivalent": null },
+    { "id": "oc-16", "file": "src/core.ts", "test": "test/unit/options-contract.test.ts", "original": "    if (proto !== Object.prototype && proto !== null) {", "replacement": "    if (proto === undefined) {", "equivalent": null },
+    { "id": "oc-17", "file": "src/core.ts", "test": "test/unit/options-contract.test.ts", "original": "      copy.options = structuredClone(opts) as RenderOptions;", "replacement": "      copy.options = opts as RenderOptions;", "equivalent": null },
+    { "id": "oc-18", "file": "src/core.ts", "test": "test/unit/options-contract.test.ts", "original": "    copy = { type, format, source, options };\n  } catch (err) {\n    throw new RenderError(\"E_INPUT\", `cannot read the request: ${messageOf(err)}`);", "replacement": "    copy = { type, format, source, options };\n  } catch (err) {\n    throw err;", "equivalent": null },
+    { "id": "oc-19", "file": "src/core.ts", "test": "test/unit/options-contract.test.ts", "original": "    if (isRenderError(err)) throw err;\n    throw new RenderError(\"E_INTERNAL\", `the render failed: ${messageOf(err)}`);", "replacement": "    throw err;", "equivalent": null },
+    { "id": "oc-20", "file": "src/worker/run.ts", "test": "test/unit/options-contract.test.ts", "original": "      rmdirSync(jobDir);\n      throw new RenderError(\"E_INTERNAL\", `cannot start the render worker", "replacement": "      throw new RenderError(\"E_INTERNAL\", `cannot start the render worker", "equivalent": null },
+    { "id": "oc-21", "file": "src/raster/index.ts", "test": "test/unit/options-contract.test.ts", "original": "Math.round(resvg.width * options.scale) < 1 || Math.round(resvg.height * options.scale) < 1", "replacement": "false", "equivalent": null }
+  ]
+}
