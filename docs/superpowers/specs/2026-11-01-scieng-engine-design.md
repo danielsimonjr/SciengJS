@@ -482,6 +482,18 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Each timer of `src` goes through `src/timer.ts`. The helper refuses a delay that is not a whole number from 0 to 2^31-1. A test scans `src` for each timer call outside the helper.
 - A `png` scale that gives a side of less than 1 pixel rejects with `E_INPUT`, and the message names the option `scale`.
 
+
+### Nesting and the call stack (invariant I3)
+
+- No source can fill the call stack of a walk, and no walk pays a cost that grows with the square of the depth.
+- The bound is `MAX_NESTING`, 256 levels (`src/nesting.ts`). A deeper source rejects with `E_LIMIT`. The message names the construct and the bound.
+- Each stage that walks a nested source with recursion checks the depth first, in one linear pass:
+  - SysML: the braces of the token list, before the parser runs.
+  - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
+  - Math: the groups in braces, the `\left` and `\right` pairs and the environments, before MathJax parses the source. The name of an environment adds no level. An escaped brace is not a group.
+  - HTML: a scan of the tags before the HTML parser, because the parser takes a time that grows with the square of the depth. The scan counts each start tag of an element that adds a level. It skips void elements, elements that the parser closes by itself, comments and the text of `script`, `style` and similar elements. After the parser, a check of the tree finds the exact depth. The elements `html`, `head` and `body` add no level.
+- The walk that lists the descendants of an element uses an explicit stack and one array, so its work is linear.
+- A full call stack in the render worker maps to `E_LIMIT` at the worker boundary, not to `E_INTERNAL`. The worker reads it from a `RangeError` with the text "Maximum call stack size exceeded".
 ## Runtime
 
 - The release target is Node 22 LTS or later. Node 22 has the built-in `WebSocket` that the browser client uses.
