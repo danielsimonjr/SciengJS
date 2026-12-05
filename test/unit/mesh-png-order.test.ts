@@ -12,9 +12,10 @@ import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { makeAssetsFolder, makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
+import { LIMITS } from "../support/limits.ts";
 
 // The limit of each test of this file, in milliseconds. Each render builds a solid in a fresh worker. The longest test took 1.9 s alone and 41.9 s beside 48 busy loops on 12 cores. The bun default of 5 s is less than the loaded time.
-setDefaultTimeout(180000);
+setDefaultTimeout(LIMITS.heavyFileDefaultMs);
 
 const root = makeScratch("scieng-png-order-");
 afterAll(() => removeScratch(root));

@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { LIMITS } from "../support/limits.ts";
 
 const ROOT = join(import.meta.dir, "..", "..");
 const THIS_FILE = "test/unit/no-sandbox-flag.test.ts";
@@ -24,7 +25,7 @@ function trackedFiles(): string[] {
  * The limit of the scan. It reads about 450 files: 0.3 s alone, 2.8 s beside 48 busy loops on 12 cores, and 12.7 s in one
  * full run on a loaded machine. The bun default of 5 s is less than that.
  */
-const SCAN_LIMIT_MS = 60000;
+const SCAN_LIMIT_MS = LIMITS.sourceScanMs;
 
 test("no file in src/ or test/ names the flag that turns the browser sandbox off", () => {
   const hits: string[] = [];

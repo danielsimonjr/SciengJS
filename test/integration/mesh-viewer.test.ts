@@ -14,6 +14,7 @@ import { decodePng } from "../support/png-decode.ts";
 import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { readGlb } from "../support/glb-reader.ts";
 import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
+import { LIMITS } from "../support/limits.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -110,7 +111,7 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
 
   test("the png of the step sample shows the red cube and the blue cylinder", async () => {
     // The step png ended at 60 s once on a loaded machine: the render limit is below the test limit, so the test limit decides.
-    const result = await render({ type: "step", source: STEP, format: "png", options: {} }, { browser: browserPath, assetsUrl: ASSETS, timeoutMs: 170000 });
+    const result = await render({ type: "step", source: STEP, format: "png", options: {} }, { browser: browserPath, assetsUrl: ASSETS, timeoutMs: LIMITS.browserRenderMs });
     const { rgba } = decodePng(result.bytes);
     let red = 0;
     let blue = 0;
@@ -121,7 +122,7 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
     }
     expect(red).toBeGreaterThan(500);
     expect(blue).toBeGreaterThan(500);
-  }, 180000);
+  }, LIMITS.browserTestMs);
 
   test("the render requests no address except the pinned modules", async () => {
     const out = await drawWith("");

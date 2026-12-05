@@ -10,6 +10,7 @@ import { JOB_PREFIX, PROFILE_PREFIX, removeProfile, setProfileRoot } from "../..
 import { processesHolding as processesOf } from "../../src/browser/processes.ts";
 import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 import { withPrivateTmp } from "../support/private-tmp.ts";
+import { LIMITS } from "../support/limits.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -48,8 +49,8 @@ function pngSize(bytes: Uint8Array): { width: number; height: number } {
  * 50 s once on a loaded machine (the default render limit of 60 s, of which the page gets 80 percent). The test limit is 10 s
  * more, so the render ends first and its cleanup runs inside the test.
  */
-const RENDER_LIMIT_MS = 170000;
-const TEST_LIMIT_MS = 180000;
+const RENDER_LIMIT_MS = LIMITS.browserRenderMs;
+const TEST_LIMIT_MS = LIMITS.browserTestMs;
 
 describe.skipIf(!haveBrowser)("browser stage", () => {
   test("renders a page to png at the requested device pixels", async () => {

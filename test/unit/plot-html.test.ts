@@ -8,9 +8,10 @@ import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { LIMITS } from "../support/limits.ts";
 
 // The limit of each test of this file, in milliseconds. Each render runs in a fresh worker. The longest test took 0.2 s alone and 12.7 s beside 48 busy loops on 12 cores. The bun default of 5 s is less than the loaded time.
-setDefaultTimeout(60000);
+setDefaultTimeout(LIMITS.lightFileDefaultMs);
 
 const ROOT = join(import.meta.dir, "..", "..");
 
