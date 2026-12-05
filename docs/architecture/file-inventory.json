@@ -1,23 +1,23 @@
 {
-  "totalFiles": 464,
+  "totalFiles": 466,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 278,
-    "tool": 44,
+    "test": 279,
+    "tool": 45,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 44,
+    "tools": 45,
     "src": 142,
-    "tests": 278
+    "tests": 279
   },
   "byPackage": {
-    "(root)": 329,
+    "(root)": 331,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -62,6 +62,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 760
+    },
+    {
+      "file": "scripts/sync-pins.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 248
     },
     {
       "file": "src/assets.ts",
@@ -1485,6 +1492,13 @@
       "loc": 53
     },
     {
+      "file": "test/scripts/sync-pins.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 263
+    },
+    {
       "file": "test/scripts/temp-leaks.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1496,7 +1510,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 227
+      "loc": 241
     },
     {
       "file": "test/smoke/smoke.mjs",
@@ -1790,7 +1804,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 170
+      "loc": 171
     },
     {
       "file": "test/support/xml-wellformed.ts",

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 464,
+    "totalFiles": 466,
     "totalModules": 3,
-    "totalExports": 1065
+    "totalExports": 1069
   },
   "modules": {
     "tools": {
@@ -101,6 +101,22 @@
           "checkTarball",
           "runGuard",
           "readBundleUrl"
+        ]
+      },
+      "scripts/sync-pins.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "stripTrailingCommas",
+          "lockfileVersions",
+          "plan",
+          "main"
         ]
       },
       "tools/options-readme.ts": {
@@ -8117,6 +8133,29 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/scripts/sync-pins.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/sync-pins.mjs",
+            "imports": [
+              "lockfileVersions",
+              "stripTrailingCommas"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/scripts/temp-leaks.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -15342,11 +15381,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 464,
-    "totalSourceFiles": 464,
+    "totalTypeScriptFiles": 466,
+    "totalSourceFiles": 466,
     "totalModules": 3,
-    "totalLinesOfCode": 59857,
-    "totalExports": 1065,
+    "totalLinesOfCode": 60383,
+    "totalExports": 1069,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -15364,7 +15403,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 11,
     "totalInterfaces": 195,
-    "totalFunctions": 473,
+    "totalFunctions": 477,
     "totalTypeGuards": 9,
     "totalEnums": 0,
     "totalConstants": 132,
