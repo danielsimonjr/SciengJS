@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 135 |
-| Total Test Files | 178 |
+| Total Test Files | 179 |
 | Source Files with Tests | 99 |
 | Source Files without Tests | 36 |
 | Coverage (raw, direct-import) | **73.3%** |
@@ -181,7 +181,7 @@ The following 36 source files are not directly imported by any test file:
 | `src/scan-work.ts` | `math-char-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mesh-unit-scan.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts` |
 | `svg/safe.ts` | `mermaid-xml.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/parse.ts` | `nesting.test.ts`, `sysml-parse.test.ts`, `sysml-views.test.ts` |
-| `sysml/render.ts` | `sysml-corpus.test.ts`, `sysml-views.test.ts` |
+| `sysml/render.ts` | `sysml-bdd-inherited.test.ts`, `sysml-corpus.test.ts`, `sysml-views.test.ts` |
 | `sysml/tokens.ts` | `sysml-parse.test.ts` |
 | `sysml/views.ts` | `sysml-views.test.ts` |
 | `tex/backend-svg.ts` | `tex-wiring.test.ts` |
@@ -360,6 +360,7 @@ The following 36 source files are not directly imported by any test file:
 | `unit/svg-output-safety.test.ts` | 5 files |
 | `unit/svg-sanitize.test.ts` | 2 files |
 | `unit/sysml-backends.test.ts` | 0 files |
+| `unit/sysml-bdd-inherited.test.ts` | 1 files |
 | `unit/sysml-corpus.test.ts` | 1 files |
 | `unit/sysml-parse.test.ts` | 2 files |
 | `unit/sysml-views.test.ts` | 3 files |

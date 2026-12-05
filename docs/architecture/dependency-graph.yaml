@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 422
+  totalFiles: 423
   totalModules: 3
   totalExports: 980
 modules:
@@ -8560,6 +8560,24 @@ modules:
             - renderIsolated
           typeOnly: false
       exports: []
+    test/unit/sysml-bdd-inherited.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/sysml/render.ts
+          imports:
+            - renderSysmlSvg
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+      exports: []
     test/unit/sysml-corpus.test.ts:
       externalDependencies:
         - bun:test
@@ -9154,10 +9172,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 422
-  totalSourceFiles: 422
+  totalTypeScriptFiles: 423
+  totalSourceFiles: 423
   totalModules: 3
-  totalLinesOfCode: 54609
+  totalLinesOfCode: 54821
   totalExports: 980
   entryRoots: 128
   reachableFiles: 129

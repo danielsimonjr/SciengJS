@@ -7,7 +7,7 @@ import { stepsOf, usesOf } from "../support/workflow-policy.mjs";
 
 const root = resolve(import.meta.dir, "..", "..");
 const listFolder = join(root, "test", "mutation");
-const workflow = readFileSync(join(root, ".github", "workflows", "mutation.yml"), "utf8");
+const workflow = readFileSync(join(root, ".github", "workflows", "mutation.yml"), "utf8").replace(/\r\n/g, "\n");
 const listFiles = readdirSync(listFolder).filter((name) => name.endsWith("-mutants.json") || name === "mutants.json");
 
 /** The lines of the workflow that are not comments. */
