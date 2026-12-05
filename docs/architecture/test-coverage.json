@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 132,
-    "totalTestFiles": 169,
-    "testedCount": 98,
-    "untestedCount": 34,
-    "coveragePercent": "74.2",
+    "totalSourceFiles": 134,
+    "totalTestFiles": 170,
+    "testedCount": 99,
+    "untestedCount": 35,
+    "coveragePercent": "73.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 132,
-      "testedActive": 98,
-      "activeUntested": 34,
+      "activeFiles": 134,
+      "testedActive": 99,
+      "activeUntested": 35,
       "excludedTotal": 0,
-      "percent": "74.2",
+      "percent": "73.9",
       "breakdown": {
-        "active_untested": 34
+        "active_untested": 35
       }
     }
   },
@@ -45,6 +45,7 @@
     "src/tex/run.ts",
     "src/tex/wasm.ts",
     "src/worker/entry.ts",
+    "src/worker/wasm-limit.ts",
     "trials/t1-graph/compare-layout.mjs",
     "trials/t1-graph/make-sources.mjs",
     "trials/t1-graph/measure.mjs",
@@ -151,7 +152,8 @@
     "src/types.ts",
     "src/version.ts",
     "src/worker/protocol.ts",
-    "src/worker/run.ts"
+    "src/worker/run.ts",
+    "src/worker/thrown.ts"
   ],
   "coverageMap": {
     "src/assets.ts": [
@@ -835,8 +837,13 @@
       "test/unit/reap-job.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
-      "test/unit/worker-run.test.ts"
+      "test/unit/worker-run.test.ts",
+      "test/unit/worker-wasm-limit.test.ts"
     ],
+    "src/worker/thrown.ts": [
+      "test/unit/worker-wasm-limit.test.ts"
+    ],
+    "src/worker/wasm-limit.ts": [],
     "trials/t1-graph/compare-layout.mjs": [],
     "trials/t1-graph/make-sources.mjs": [],
     "trials/t1-graph/measure.mjs": [],
@@ -1611,6 +1618,10 @@
     "test/unit/worker-run.test.ts": [
       "src/worker/run.ts",
       "src/errors.ts"
+    ],
+    "test/unit/worker-wasm-limit.test.ts": [
+      "src/worker/run.ts",
+      "src/worker/thrown.ts"
     ]
   },
   "classifiedUntested": [
@@ -1720,6 +1731,10 @@
     },
     {
       "file": "src/worker/entry.ts",
+      "category": null
+    },
+    {
+      "file": "src/worker/wasm-limit.ts",
       "category": null
     },
     {

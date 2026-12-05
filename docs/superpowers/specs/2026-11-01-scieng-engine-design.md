@@ -83,7 +83,7 @@ export function render(req: RenderRequest, config?: Partial<SciengConfig>): Prom
 export function capabilities(config?: Partial<SciengConfig>): Promise<Capability[]>;
 ```
 
-- `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers two resource limits: the source size (`maxSourceBytes`) and the heap of the render worker (`maxMemoryMb`).
+- `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers the resource limits, for example the source size (`maxSourceBytes`) and the memory of the render worker (`maxMemoryMb`: the heap and the WebAssembly memory).
 - A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges` and `brep` are bytes, and `render` does not change them.
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
@@ -458,7 +458,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `texBundleUrl` | `SCIENG_TEX_BUNDLE_URL` | the release asset URL of the engine version | the base URL of the TeX bundles |
 | `timeoutMs` | `SCIENG_TIMEOUT_MS` | 60000 | the time limit of one render |
 | `maxSourceBytes` | `SCIENG_MAX_SOURCE_BYTES` | 10485760 | the size limit of one source |
-| `maxMemoryMb` | `SCIENG_MAX_MEMORY_MB` | 2048 | the heap limit of the worker of one render |
+| `maxMemoryMb` | `SCIENG_MAX_MEMORY_MB` | 2048 | the heap limit of the worker of one render, and the limit of its WebAssembly memory |
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` | the network uses that are allowed: `none`, `tex-bundles`, or `tex-bundles,images` |
 | `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 | the time limit of one remote image download, for all its redirects |
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 | the size limit of the body of one remote image |
@@ -507,6 +507,26 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
   - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
   - The math packages hold no command that defines a macro, so no other command name reaches mhchem.
+
+### The memory of a render and thrown values (invariant I2)
+
+- A render cannot grow the process past its memory limit through WebAssembly memory. A thrown value that is not an `Error` still gives a readable typed message.
+- The heap limit of a worker (`resourceLimits.maxOldGenerationSizeMb`) does not count WebAssembly memory. `worker.getHeapStatistics()` does not count it either. So the worker bounds WebAssembly memory itself (`src/worker/wasm-limit.ts`).
+  - Before the backend module loads, the worker wraps `WebAssembly.Memory.prototype.grow`. A growth that takes the sum of the WebAssembly memories of the worker past `maxMemoryMb` throws a `RangeError`, and the worker records the refusal.
+  - When the render then fails, the worker rejects with `E_LIMIT`, and the message names the limit. A render that recovers from the refusal keeps its result.
+  - The modules and the bound:
+
+| Module | How its memory grows | Bound |
+|---|---|---|
+| Graphviz (`@viz-js/viz`, Emscripten) | `Memory.grow` from JavaScript | the wrapped method |
+| manifold (`manifold-3d`, Emscripten) | `Memory.grow` from JavaScript | the wrapped method |
+| `occt-import-js` (Emscripten) | `Memory.grow` from JavaScript | the wrapped method |
+| the TeX engine (`src/tex`) | fixed memory, no growth | the size of the module |
+| resvg (`@resvg/resvg-wasm`, wasm-bindgen) | the `memory.grow` instruction inside the module | the pixel buffer check of the raster stage |
+
+  - No module takes a maximum as an option, so the wrapped method is the control. A parent-side sample of the process RSS is not used: the RSS belongs to the whole process, so with two renders at the same time the growth of one render would end the other.
+  - The bound per render is about two times `maxMemoryMb` (the heap and the WebAssembly memory), plus the base of the worker.
+- The worker boundary has one formatter for thrown values (`src/worker/thrown.ts`). Both crossings use it: the error of a backend in the worker, and the `error` event of the worker in the parent. An `Error` gives its message, or its name when the message is empty. Any other value gives its kind and its content: a string, a number or a symbol as text, `undefined` and `null` by name, and an object as its class name and its fields in JSON. A field that refers back reads `[cycle]`. A `bigint` reads as its digits. The text has at most 1000 characters.
 
 ## Runtime
 

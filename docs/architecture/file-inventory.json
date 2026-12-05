@@ -1,11 +1,11 @@
 {
-  "totalFiles": 403,
+  "totalFiles": 410,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 126,
+    "build-entry": 128,
     "test-only": 0,
     "orphan": 7,
-    "test": 229,
+    "test": 234,
     "tool": 41,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 41,
-    "src": 133,
-    "tests": 229
+    "src": 135,
+    "tests": 234
   },
   "byPackage": {
-    "(root)": 277,
-    "@danielsimonjr/sciengjs": 126
+    "(root)": 282,
+    "@danielsimonjr/sciengjs": 128
   },
   "files": [
     {
@@ -915,21 +915,35 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 36
+      "loc": 42
     },
     {
       "file": "src/worker/protocol.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 72
+      "loc": 74
     },
     {
       "file": "src/worker/run.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 313
+      "loc": 314
+    },
+    {
+      "file": "src/worker/thrown.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 47
+    },
+    {
+      "file": "src/worker/wasm-limit.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 43
     },
     {
       "file": "test/corpus/gallery.ts",
@@ -1170,6 +1184,20 @@
       "loc": 35
     },
     {
+      "file": "test/node/backends/throws.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 27
+    },
+    {
+      "file": "test/node/backends/wasm-grow.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 15
+    },
+    {
       "file": "test/node/browser-gates.mjs",
       "package": "(root)",
       "area": "tests",
@@ -1245,6 +1273,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 48
+    },
+    {
+      "file": "test/node/wasm-limit.node.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 37
     },
     {
       "file": "test/node/worker-execargv.node.mjs",
@@ -1553,6 +1588,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 51
+    },
+    {
+      "file": "test/support/wasm-growth-child.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
     },
     {
       "file": "test/support/xml-wellformed.ts",
@@ -2533,6 +2575,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 97
+    },
+    {
+      "file": "test/unit/worker-wasm-limit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 152
     },
     {
       "file": "tools/tex/add-bundle-package.mjs",

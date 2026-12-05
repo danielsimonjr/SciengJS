@@ -1,0 +1,21 @@
+{
+  "mutants": [
+    { "id": "wl-1", "file": "src/worker/wasm-limit.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    if (total > limitBytes) {", "replacement": "    if (total >= limitBytes) {", "equivalent": null },
+    { "id": "wl-2", "file": "src/worker/wasm-limit.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    let total = delta * 65536;", "replacement": "    let total = 0;", "equivalent": null },
+    { "id": "wl-3", "file": "src/worker/wasm-limit.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    memories.add(this);\n", "replacement": "", "equivalent": null },
+    { "id": "wl-4", "file": "src/worker/wasm-limit.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "      refused = true;\n", "replacement": "", "equivalent": null },
+    { "id": "wl-5", "file": "src/worker/entry.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    if (wasm?.tripped()) {", "replacement": "    if (false) {", "equivalent": null },
+    { "id": "wl-6", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "{ ...job, jobDir, maxMemoryMb: limits.maxMemoryMb }", "replacement": "{ ...job, jobDir }", "equivalent": null },
+    { "id": "wl-7", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "        if (open.includes(field)) return \"[cycle]\";\n", "replacement": "", "equivalent": null },
+    { "id": "wl-8", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "      if (typeof field === \"bigint\") return field.toString();\n", "replacement": "", "equivalent": null },
+    { "id": "wl-9", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "  if (value instanceof Error) return value.message !== \"\" ? value.message : value.name;", "replacement": "  if (value instanceof Error) return value.message;", "equivalent": null },
+    { "id": "wl-10", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "name !== \"Object\" ? name : \"object\"", "replacement": "true ? name : \"object\"", "equivalent": null },
+    { "id": "wl-11", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "  return cut(describe(value));", "replacement": "  return describe(value);", "equivalent": null },
+    { "id": "wl-12", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "  return describeThrown(err);", "replacement": "  return err instanceof Error ? err.message : String(err);", "equivalent": null },
+    { "id": "wl-13", "file": "src/worker/entry.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    return { ok: false, code: \"E_INTERNAL\", message: describeThrown(err) };", "replacement": "    return { ok: false, code: \"E_INTERNAL\", message: err instanceof Error ? err.message : String(err) };", "equivalent": null },
+    { "id": "wl-14", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "  if (typeof value === \"symbol\") return `a thrown symbol: ${value.description ?? \"\"}`;", "replacement": "  if (typeof value === \"symbol\") return \"a thrown symbol: \";", "equivalent": null },
+    { "id": "wl-15", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "      while (open.length > 0 && open[open.length - 1] !== this) open.pop();\n", "replacement": "", "equivalent": null },
+    { "id": "wl-16", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "          reject(new RenderError(\"E_INTERNAL\", `render worker failed: ${messageOf(err)}`));", "replacement": "          reject(new RenderError(\"E_INTERNAL\", `render worker failed: ${(err as Error).message}`));", "equivalent": null },
+    { "id": "wl-17", "file": "src/worker/entry.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);", "replacement": "const wasm = undefined as WasmLimit | undefined;", "equivalent": null }
+  ]
+}

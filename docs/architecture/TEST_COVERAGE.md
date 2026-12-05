@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 132 |
-| Total Test Files | 169 |
-| Source Files with Tests | 98 |
-| Source Files without Tests | 34 |
-| Coverage (raw, direct-import) | **74.2%** |
+| Total Source Files | 134 |
+| Total Test Files | 170 |
+| Source Files with Tests | 99 |
+| Source Files without Tests | 35 |
+| Coverage (raw, direct-import) | **73.9%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 34 source files are not directly imported by any test file:
+The following 35 source files are not directly imported by any test file:
 
 ### browser/
 
@@ -75,6 +75,7 @@ The following 34 source files are not directly imported by any test file:
 ### worker/
 
 - `src/worker/entry.ts`
+- `src/worker/wasm-limit.ts`
 
 ### t1-graph/
 
@@ -198,7 +199,8 @@ The following 34 source files are not directly imported by any test file:
 | `src/types.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-dxf.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `render-bom.test.ts`, `render.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `version.test.ts` |
 | `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `plot-pdf.test.ts`, `worker-reap.test.ts` |
-| `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts` |
+| `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
+| `worker/thrown.ts` | `worker-wasm-limit.test.ts` |
 
 ---
 
@@ -375,3 +377,4 @@ The following 34 source files are not directly imported by any test file:
 | `unit/worker-exec-argv.test.ts` | 1 files |
 | `unit/worker-reap.test.ts` | 3 files |
 | `unit/worker-run.test.ts` | 2 files |
+| `unit/worker-wasm-limit.test.ts` | 2 files |

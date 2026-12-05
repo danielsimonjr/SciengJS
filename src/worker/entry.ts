@@ -3,12 +3,15 @@ import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } 
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { setProfileRoot } from "../browser/profile.ts";
 import { stackOverflowError } from "../nesting.ts";
+import { describeThrown } from "./thrown.ts";
+import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
 
 /**
  * The worker side of a render. The worker loads the backend module, runs one request and posts one message.
- * A backend error that is a RenderError keeps its code. A full call stack maps to E_LIMIT. Any other error maps to E_INTERNAL.
+ * A backend error that is a RenderError keeps its code. A refused WebAssembly growth and a full call stack map to
+ * E_LIMIT. Any other thrown value maps to E_INTERNAL, with a message that names its kind and its content.
  */
-async function run(job: WorkerJob): Promise<WorkerMessage> {
+async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerMessage> {
   try {
     const mod = (await import(job.moduleUrl)) as { render?: (req: WorkerJob["request"]) => BackendOutput | Promise<BackendOutput> };
     if (typeof mod.render !== "function") {
@@ -17,19 +20,22 @@ async function run(job: WorkerJob): Promise<WorkerMessage> {
     const out = await mod.render(job.request);
     return { ok: true, bytes: out.bytes, warnings: out.warnings ?? [], backend: out.backend, assets: out.assets };
   } catch (err) {
+    if (wasm?.tripped()) {
+      return { ok: false, code: "E_LIMIT", message: `render exceeded the WebAssembly memory limit of ${wasm.limitMb} MB` };
+    }
     const overflow = stackOverflowError(err);
     if (overflow !== undefined) return { ok: false, code: overflow.code, message: overflow.message };
     if (isRenderError(err)) {
       return { ok: false, code: err.code, message: err.message, line: err.line, column: err.column };
     }
-    const message = err instanceof Error ? err.message : String(err);
-    return { ok: false, code: "E_INTERNAL", message };
+    return { ok: false, code: "E_INTERNAL", message: describeThrown(err) };
   }
 }
 
 const job = workerData as WorkerJob;
 setProfileRoot(job.jobDir);
-const message = await run(job);
+const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);
+const message = await run(job, wasm);
 if (!message.ok && !(RENDER_ERROR_CODES as readonly string[]).includes(message.code)) {
   message.code = "E_INTERNAL" satisfies RenderErrorCode;
 }

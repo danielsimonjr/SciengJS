@@ -461,7 +461,10 @@
     "trials": [],
     "worker": [
       "JOB_PREFIX",
+      "MAX_THROWN_TEXT",
       "constructWorker",
+      "describeThrown",
+      "installWasmLimit",
       "reapJob",
       "runInWorker",
       "workerExecArgv"

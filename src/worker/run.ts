@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { RenderError, withCleanupFailure } from "../errors.ts";
 import { checkDelay, sleep, startTimer } from "../timer.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
+import { describeThrown } from "./thrown.ts";
 
 /** The exit of one worker. The exit code is the code that `Worker.terminate` reports. */
 export interface WorkerExit {
@@ -217,7 +218,7 @@ function stopWorker(worker: Worker, waitMs: number): Promise<number> {
 }
 
 function messageOf(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
+  return describeThrown(err);
 }
 
 /**
@@ -246,7 +247,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     const jobDir = mkdtempSync(join(tmpdir(), JOB_PREFIX));
     let worker: Worker;
     try {
-      worker = create(entryUrl(), { ...job, jobDir }, limits.maxMemoryMb);
+      worker = create(entryUrl(), { ...job, jobDir, maxMemoryMb: limits.maxMemoryMb }, limits.maxMemoryMb);
     } catch (err) {
       // No worker exists, so the folder is empty and goes now.
       rmdirSync(jobDir);
@@ -297,12 +298,12 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         }
       }, !msg.ok);
     });
-    worker.once("error", (err: Error & { code?: string }) => {
+    worker.once("error", (err: unknown) => {
       settle((problems) => {
-        if (err.code === "ERR_WORKER_OUT_OF_MEMORY") {
+        if ((err as { code?: unknown } | null)?.code === "ERR_WORKER_OUT_OF_MEMORY") {
           reject(withReapProblems(new RenderError("E_LIMIT", `render exceeded the heap limit of ${limits.maxMemoryMb} MB`), problems));
         } else {
-          reject(withReapProblems(new RenderError("E_INTERNAL", `render worker failed: ${err.message}`), problems));
+          reject(withReapProblems(new RenderError("E_INTERNAL", `render worker failed: ${messageOf(err)}`), problems));
         }
       }, true);
     });
