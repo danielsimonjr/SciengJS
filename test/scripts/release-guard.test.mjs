@@ -441,8 +441,9 @@ function fakeIo(over = {}) {
     mtime: () => 1,
     sourceExists: () => true,
     packDryRun: () => ["package.json", "dist/index.js", "dist/index.d.ts", ...requirements.requiredFiles],
-    git: (args) => (calls.push(["git", ...args]), args[0] === "status" ? "" : "abc123\n"),
+    git: (args) => (calls.push(["git", ...args]), args[0] === "status" ? "" : args[0] === "cat-file" ? "tag\n" : "abc123\n"),
     npmView: () => (calls.push(["npmView"]), { status: 0, stdout: '["1.0.0"]', stderr: "" }),
+    npmViewLatest: () => (calls.push(["npmViewLatest"]), { status: 0, stdout: "2.0.0\n", stderr: "" }),
     fetchAsset: async (url) => {
       calls.push(["fetch", url]);
       const body = url.endsWith("/xcolor.dtx") ? dtx : bundle;
@@ -572,10 +573,30 @@ describe("runGuard", () => {
   });
 
   test("the tag must point at HEAD and the tree must be clean", async () => {
-    const wrongTag = fakeIo({ git: (args) => (args[0] === "status" ? "" : args.join(" ").includes("HEAD") ? "head111\n" : "tag222\n") });
+    const wrongTag = fakeIo({ git: (args) => (args[0] === "status" ? "" : args[0] === "cat-file" ? "tag\n" : args.join(" ").includes("HEAD") ? "head111\n" : "tag222\n") });
     expect((await guard(wrongTag)).lines.join("\n")).toMatch(/tag v2\.0\.0.*HEAD|HEAD.*tag v2\.0\.0/s);
     const dirty = fakeIo({ git: (args) => (args[0] === "status" ? " M src/index.ts\n" : "abc\n") });
     expect((await guard(dirty)).lines.join("\n")).toContain("src/index.ts");
+  });
+
+  test("a lightweight tag fails, and the message tells how to make an annotated tag", async () => {
+    const io = fakeIo({ git: (args) => (args[0] === "status" ? "" : args[0] === "cat-file" ? "commit\n" : "abc123\n") });
+    const { ok, lines } = await guard(io);
+    expect(ok).toBe(false);
+    expect(lines.join("\n")).toMatch(/v2\.0\.0 is a lightweight tag.*git tag -a/s);
+  });
+
+  test("the guard asks git for the kind of the tag of this version, and for nothing else about it", async () => {
+    const io = fakeIo();
+    await guard(io);
+    expect(io.calls.filter((c) => c[0] === "git" && c[1] === "cat-file")).toEqual([["git", "cat-file", "-t", "v2.0.0"]]);
+  });
+
+  test("a tag that does not exist is reported once, as missing, and git is not asked for its kind", async () => {
+    const io = fakeIo({ git: (args) => { if (args.join(" ").includes("v2.0.0")) throw new Error("unknown revision"); return args[0] === "status" ? "" : "abc\n"; } });
+    const { lines } = await guard(io);
+    expect(lines.filter((line) => line.includes("does not exist"))).toHaveLength(1);
+    expect(lines.join("\n")).not.toContain("lightweight");
   });
 
   test("a missing tag fails", async () => {
@@ -658,6 +679,22 @@ describe("runGuard --after-publish", () => {
     const { ok, lines } = await guard(registry({}, 1), ["--after-publish", "pkg.tgz"]);
     expect(ok).toBe(false);
     expect(lines.join("\n")).toContain("ENOTFOUND");
+  });
+  test("the latest tag of the registry must name the released version", async () => {
+    const io = fakeIo({ readBinary: () => tar, npmViewDist: () => ({ status: 0, stdout: JSON.stringify({ shasum, integrity }), stderr: "" }), npmViewLatest: () => ({ status: 0, stdout: "1.0.8\n", stderr: "" }) });
+    const { ok, lines } = await guard(io, ["--after-publish", "pkg.tgz"]);
+    expect(ok).toBe(false);
+    expect(lines.join("\n")).toMatch(/latest.*1\.0\.8.*2\.0\.0/s);
+  });
+  test("a latest tag that cannot be read fails closed, and the release stays open", async () => {
+    const io = fakeIo({ readBinary: () => tar, npmViewDist: () => ({ status: 0, stdout: JSON.stringify({ shasum, integrity }), stderr: "" }), npmViewLatest: () => ({ status: 1, stdout: "", stderr: "npm error code E503" }) });
+    const { ok, lines } = await guard(io, ["--after-publish", "pkg.tgz"]);
+    expect(ok).toBe(false);
+    expect(lines.join("\n")).toMatch(/E503.*fails closed|fails closed.*E503/s);
+  });
+  test("a good registry names the version as latest in the report", async () => {
+    const { lines } = await guard(registry({ shasum, integrity }), ["--after-publish", "pkg.tgz"]);
+    expect(lines.join("\n")).toContain("latest is 2.0.0");
   });
   test("the option needs a tarball", async () => {
     expect((await guard(registry({ shasum, integrity }), ["--after-publish"])).ok).toBe(false);
