@@ -36,6 +36,15 @@ describe("the release procedure", () => {
     expect(steps.map((line) => Number.parseInt(line, 10))).toEqual(steps.map((_, index) => index + 1));
   });
 
+  test("the check step compares the release sources with their pins, and the upload step lists them", () => {
+    const check = steps.find((line) => /tools\/tex\/check-bundles\.mjs/.test(line)) ?? "";
+    const upload = steps.find((line) => /GitHub release/.test(line)) ?? "";
+    expect(check).toContain("release-sources.json");
+    expect(upload).toContain("src/tex/release-sources.json");
+    expect(upload).toContain("xcolor.dtx");
+    expect(upload).toContain("src/tex/bundles.json");
+  });
+
   test("the steps name the release actions in order", () => {
     const text = steps.join("\n");
     const order = ["bun run clean", "bun run typecheck", "repo-tools check", "## [Unreleased]", "annotated tag", "tex-build", "tools/tex/check-bundles.mjs", "GitHub release", "npm pack", "bun run check:release", "npm publish <tarball> --ignore-scripts --access public", "bun run check:published", "npm install"];

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 383,
+    "totalFiles": 384,
     "totalModules": 3,
-    "totalExports": 912
+    "totalExports": 914
   },
   "modules": {
     "tools": {
@@ -183,7 +183,9 @@
         "exports": [
           "MAGIC",
           "packBundle",
-          "unpackBundle"
+          "unpackBundle",
+          "RELEASE_SOURCES_LIST",
+          "packReleaseSources"
         ]
       },
       "tools/tex/check-bundles.mjs": {
@@ -7806,6 +7808,28 @@
         ],
         "exports": []
       },
+      "test/tex-tools/release-sources.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:crypto",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "tools/tex/bundles.mjs",
+            "imports": [
+              "packReleaseSources"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/tex-tools/tangle.test.mjs": {
         "externalDependencies": [
           "bun:test"
@@ -12493,11 +12517,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 383,
-    "totalSourceFiles": 383,
+    "totalTypeScriptFiles": 384,
+    "totalSourceFiles": 384,
     "totalModules": 3,
-    "totalLinesOfCode": 49500,
-    "totalExports": 912,
+    "totalLinesOfCode": 49836,
+    "totalExports": 914,
     "entryRoots": 122,
     "reachableFiles": 123,
     "dormantFiles": 7,
@@ -12515,10 +12539,10 @@
     "typeOnlyFilesInCycles": 0,
     "totalClasses": 8,
     "totalInterfaces": 173,
-    "totalFunctions": 388,
+    "totalFunctions": 389,
     "totalTypeGuards": 7,
     "totalEnums": 0,
-    "totalConstants": 108,
+    "totalConstants": 109,
     "totalReExports": 196
   },
   "reachability": {

@@ -88,9 +88,9 @@ jobs:
           node tools/tex/bundles.mjs fetch .tex-build/src
           node tools/tex/bundles.mjs pack .tex-build/src .tex-build .tex-build/bundles
 
-      - name: Check the bundles against src/tex/bundles.json
+      - name: Check the bundles and the release sources against their pins
         if: matrix.runtime == 'node'
-        run: node tools/tex/check-bundles.mjs .tex-build/bundles/bundles.json src/tex/bundles.json
+        run: node tools/tex/check-bundles.mjs .tex-build/bundles/bundles.json src/tex/bundles.json .tex-build/bundles/release-sources.json src/tex/release-sources.json
 
       - name: Upload the WASM files and the format
         if: matrix.os == 'ubuntu-latest' && matrix.runtime == 'node'
@@ -105,6 +105,8 @@ jobs:
             .tex-build/out/fmt/scieng.fmt
             .tex-build/bundles/*.sctb
             .tex-build/bundles/bundles.json
+            .tex-build/bundles/release-sources.json
+            .tex-build/bundles/xcolor.dtx
           if-no-files-found: error
           retention-days: 14
 

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 129,
-    "totalTestFiles": 154,
+    "totalTestFiles": 155,
     "testedCount": 96,
     "untestedCount": 33,
     "coveragePercent": "74.4",
@@ -932,6 +932,7 @@
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],
     "test/tex-tools/primitives.test.mjs": [],
+    "test/tex-tools/release-sources.test.mjs": [],
     "test/tex-tools/tangle.test.mjs": [],
     "test/tex-tools/trip-gate.test.mjs": [],
     "test/unit/assets.test.ts": [

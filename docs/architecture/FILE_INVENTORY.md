@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 383
+**Total files**: 384
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 123 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 212 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 213 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 41 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **383** | |
+| **Total** | **384** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 130 |
-| `tests` | 212 |
+| `tests` | 213 |
 | `tools` | 41 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 260 |
+| `(root)` | 261 |
 | `@danielsimonjr/sciengjs` | 123 |
 
 ## All files
@@ -47,7 +47,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 99 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 41 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 110 |
-| `scripts/release-guard.mjs` | (root) | tools | tool | 706 |
+| `scripts/release-guard.mjs` | (root) | tools | tool | 742 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 23 |
@@ -218,11 +218,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
 | `test/node/worker.node.mjs` | (root) | tests | test | 45 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 107 |
-| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 174 |
+| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 179 |
 | `test/scripts/embedded-versions.test.mjs` | (root) | tests | test | 63 |
-| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 745 |
-| `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 111 |
-| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 117 |
+| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 811 |
+| `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
+| `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 100 |
 | `test/smoke/smoke.mjs` | (root) | tests | test | 244 |
@@ -262,6 +262,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tex-tools/etrip-gate.test.mjs` | (root) | tests | test | 149 |
 | `test/tex-tools/library-table.test.mjs` | (root) | tests | test | 97 |
 | `test/tex-tools/primitives.test.mjs` | (root) | tests | test | 22 |
+| `test/tex-tools/release-sources.test.mjs` | (root) | tests | test | 157 |
 | `test/tex-tools/tangle.test.mjs` | (root) | tests | test | 21 |
 | `test/tex-tools/trip-gate.test.mjs` | (root) | tests | test | 80 |
 | `test/unit/assets.test.ts` | (root) | tests | test | 131 |
@@ -387,8 +388,8 @@ This report lists each source file that the map census finds, with a disposition
 | `tools/tex/build-lib.mjs` | (root) | tools | tool | 71 |
 | `tools/tex/build.mjs` | (root) | tools | tool | 88 |
 | `tools/tex/bundle-tree.mjs` | (root) | tools | tool | 27 |
-| `tools/tex/bundles.mjs` | (root) | tools | tool | 121 |
-| `tools/tex/check-bundles.mjs` | (root) | tools | tool | 24 |
+| `tools/tex/bundles.mjs` | (root) | tools | tool | 155 |
+| `tools/tex/check-bundles.mjs` | (root) | tools | tool | 45 |
 | `tools/tex/check-format.mjs` | (root) | tools | tool | 19 |
 | `tools/tex/compare-builds.mjs` | (root) | tools | tool | 13 |
 | `tools/tex/compile-cli.mjs` | (root) | tools | tool | 18 |
