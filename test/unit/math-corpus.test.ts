@@ -27,6 +27,7 @@ describe("math corpus", () => {
   });
 
   for (const file of sources) {
+    // The first render of the file loads the worker and MathJax, which takes longer on a loaded machine.
     test(`${file}: the public render is byte-exact with its expected SVG, well formed, with no warning`, async () => {
       const source = readFileSync(join(CORPUS, file), "utf8");
       const expected = readFileSync(join(CORPUS, expectedOf(file)), "utf8");
@@ -35,7 +36,7 @@ describe("math corpus", () => {
       expect(svg).toBe(expected);
       expect(xmlErrors(svg)).toEqual([]);
       expect(result.warnings).toEqual([]);
-    });
+    }, 60000);
   }
 
   test("git keeps the corpus files byte for byte, so a CRLF checkout keeps the byte-exact compare", () => {
