@@ -2,11 +2,9 @@
 // E_LIMIT under a limit of 64 MB and the host stays under 600 MB; a wide graph renders under the default limit.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { lastJsonLine, spawnWithOwnTemp } from "../support/own-temp-child.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const child = join(here, "..", "support", "wasm-growth-child.mjs");
@@ -14,15 +12,9 @@ const index = join(here, "..", "..", "dist", "index.js");
 
 // Each child gets its own temporary folder, so that no count of the shared folder is involved.
 function run(which, mb) {
-  const temp = mkdtempSync(join(tmpdir(), "scieng-wasm-limit-"));
-  let out;
-  try {
-    out = spawnSync(process.execPath, [child, index, which, String(mb)], { encoding: "utf8", timeout: 150000, env: { ...process.env, TMP: temp, TEMP: temp, TMPDIR: temp } });
-  } finally {
-    rmSync(temp, { recursive: true, force: true });
-  }
+  const out = spawnWithOwnTemp([child, index, which, String(mb)], { prefix: "scieng-wasm-limit-", timeoutMs: 150000 });
   assert.equal(out.status, 0, `the child ended: ${out.stdout} ${out.stderr.slice(0, 400)}`);
-  return JSON.parse(out.stdout.trim().split("\n").pop());
+  return lastJsonLine(out.stdout);
 }
 
 test("the dense graph under 64 MB ends with E_LIMIT and the host stays under 600 MB", () => {

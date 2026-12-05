@@ -1,7 +1,7 @@
 // Unit tests of the browser probes. They run under Node 22 with node:test, not under bun test.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { externalSockets, lsofArgs, noSandboxAmong, parseCim, parseLsof, parseNetTcp, parsePs, parseSs, parseWindowsSample, rendererCount, windowsSampleScript } from "./browser-probe.mjs";
+import { externalSockets, jsonRows, lsofArgs, noSandboxAmong, parseCim, parseLsof, parseNetTcp, parsePs, parseSs, parseWindowsSample, rendererCount, windowsSampleScript } from "./browser-probe.mjs";
 
 const NO_SANDBOX = ["no", "sandbox"].join("-");
 
@@ -33,6 +33,15 @@ test("Get-NetTCPConnection JSON: a listener on 0.0.0.0 or :: is not external", (
   assert.deepEqual(externalSockets(parseNetTcp(json)).map((s) => s.pid), [13]);
   assert.deepEqual(parseNetTcp(""), []);
   assert.deepEqual(parseNetTcp(JSON.stringify({ OwningProcess: 7, RemoteAddress: "::1" })), [{ pid: 7, host: "::1" }]);
+});
+
+test("jsonRows: an empty text holds no row, one object is one row, an array keeps its rows, and bad JSON throws", () => {
+  assert.deepEqual(jsonRows(""), []);
+  assert.deepEqual(jsonRows("  \n\t "), []);
+  assert.deepEqual(jsonRows("[]"), []);
+  assert.deepEqual(jsonRows('{"a":1}'), [{ a: 1 }]);
+  assert.deepEqual(jsonRows('[{"a":1},{"a":2}]'), [{ a: 1 }, { a: 2 }]);
+  assert.throws(() => jsonRows("{"), SyntaxError);
 });
 
 test("process lists: ps and CIM rows parse, and the sandbox flag and renderers are counted", () => {

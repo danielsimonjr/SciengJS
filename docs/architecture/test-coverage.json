@@ -1,19 +1,19 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 206,
-    "testedCount": 105,
-    "untestedCount": 36,
-    "coveragePercent": "74.5",
+    "totalTestFiles": 209,
+    "testedCount": 107,
+    "untestedCount": 34,
+    "coveragePercent": "75.9",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 141,
-      "testedActive": 105,
-      "activeUntested": 36,
+      "testedActive": 107,
+      "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "74.5",
+      "percent": "75.9",
       "breakdown": {
-        "active_untested": 36
+        "active_untested": 34
       }
     }
   },
@@ -37,11 +37,9 @@
     "src/plot/backend-svg.ts",
     "src/plot/index.ts",
     "src/sysml/backend-pdf.ts",
-    "src/sysml/backend-png.ts",
     "src/sysml/backend-svg.ts",
     "src/sysml/index.ts",
     "src/tex/backend-pdf.ts",
-    "src/tex/backend-png.ts",
     "src/tex/index.ts",
     "src/tex/run.ts",
     "src/tex/wasm.ts",
@@ -139,10 +137,12 @@
     "src/registry.ts",
     "src/scan-work.ts",
     "src/svg/safe.ts",
+    "src/sysml/backend-png.ts",
     "src/sysml/parse.ts",
     "src/sysml/render.ts",
     "src/sysml/tokens.ts",
     "src/sysml/views.ts",
+    "src/tex/backend-png.ts",
     "src/tex/backend-svg.ts",
     "src/tex/bundles.ts",
     "src/tex/detect.ts",
@@ -367,6 +367,7 @@
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
+      "test/unit/svg-stage-png.test.ts",
       "test/unit/tex-bundle-service.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
@@ -375,7 +376,8 @@
     ],
     "src/graph/backend-pdf.ts": [],
     "src/graph/backend-png.ts": [
-      "test/unit/graph-png.test.ts"
+      "test/unit/graph-png.test.ts",
+      "test/unit/svg-stage-png.test.ts"
     ],
     "src/graph/backend-svg.ts": [
       "test/unit/graph-svg-backend.test.ts"
@@ -812,7 +814,9 @@
       "test/unit/tex-svg-sanitize.test.ts"
     ],
     "src/sysml/backend-pdf.ts": [],
-    "src/sysml/backend-png.ts": [],
+    "src/sysml/backend-png.ts": [
+      "test/unit/svg-stage-png.test.ts"
+    ],
     "src/sysml/backend-svg.ts": [],
     "src/sysml/index.ts": [],
     "src/sysml/parse.ts": [
@@ -832,7 +836,9 @@
       "test/unit/sysml-views.test.ts"
     ],
     "src/tex/backend-pdf.ts": [],
-    "src/tex/backend-png.ts": [],
+    "src/tex/backend-png.ts": [
+      "test/unit/svg-stage-png.test.ts"
+    ],
     "src/tex/backend-svg.ts": [
       "test/unit/tex-wiring.test.ts"
     ],
@@ -963,6 +969,7 @@
       "test/unit/mesh-png-order.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/stage-network.test.ts",
+      "test/unit/svg-stage-png.test.ts",
       "test/unit/worker-reap.test.ts"
     ],
     "src/worker/run.ts": [
@@ -1160,6 +1167,7 @@
     "test/scripts/embedded-versions.test.mjs": [],
     "test/scripts/mutation-ci.test.mjs": [],
     "test/scripts/mutation-plan.test.mjs": [],
+    "test/scripts/own-temp-child.test.mjs": [],
     "test/scripts/package-scripts.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
@@ -1800,6 +1808,13 @@
       "src/errors.ts",
       "src/svg/safe.ts"
     ],
+    "test/unit/svg-stage-png.test.ts": [
+      "src/errors.ts",
+      "src/graph/backend-png.ts",
+      "src/sysml/backend-png.ts",
+      "src/tex/backend-png.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/sysml-backends.test.ts": [],
     "test/unit/sysml-bdd-inherited.test.ts": [
       "src/sysml/render.ts"
@@ -1861,6 +1876,7 @@
     "test/unit/tex-dvi.test.ts": [
       "src/tex/dvi.ts"
     ],
+    "test/unit/tex-folder.test.ts": [],
     "test/unit/tex-font-missing.test.ts": [
       "src/tex/render.ts"
     ],
@@ -2013,10 +2029,6 @@
       "category": null
     },
     {
-      "file": "src/sysml/backend-png.ts",
-      "category": null
-    },
-    {
       "file": "src/sysml/backend-svg.ts",
       "category": null
     },
@@ -2026,10 +2038,6 @@
     },
     {
       "file": "src/tex/backend-pdf.ts",
-      "category": null
-    },
-    {
-      "file": "src/tex/backend-png.ts",
       "category": null
     },
     {

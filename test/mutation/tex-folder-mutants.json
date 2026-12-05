@@ -1,0 +1,52 @@
+{
+  "mutants": [
+    {
+      "id": "tex-folder-1",
+      "file": "test/support/tex-folder.ts",
+      "test": "test/unit/tex-folder.test.ts",
+      "original": "if (e.isDirectory()) addFolder(tree, p);",
+      "replacement": "if (e.isDirectory()) void p;",
+      "equivalent": null
+    },
+    {
+      "id": "tex-folder-2",
+      "file": "test/support/tex-folder.ts",
+      "test": "test/unit/tex-folder.test.ts",
+      "original": "else tree.add(e.name, () => new Uint8Array(readFileSync(p)));",
+      "replacement": "else tree.add(p, () => new Uint8Array(readFileSync(p)));",
+      "equivalent": null
+    },
+    {
+      "id": "tex-folder-3",
+      "file": "test/support/tex-folder.ts",
+      "test": "test/unit/tex-folder.test.ts",
+      "original": "else tree.add(e.name, () => new Uint8Array(readFileSync(p)));",
+      "replacement": "else { const b = new Uint8Array(readFileSync(p)); tree.add(e.name, () => b); }",
+      "equivalent": null
+    },
+    {
+      "id": "tex-folder-4",
+      "file": "test/support/tex-folder.ts",
+      "test": "test/unit/tex-folder.test.ts",
+      "original": "else tree.add(e.name, () => new Uint8Array(readFileSync(p)));",
+      "replacement": "else tree.add(e.name.toUpperCase(), () => new Uint8Array(readFileSync(p)));",
+      "equivalent": null
+    },
+    {
+      "id": "tex-folder-5",
+      "file": "test/support/tex-folder.ts",
+      "test": "test/unit/tex-folder.test.ts",
+      "original": "else tree.add(e.name, () => new Uint8Array(readFileSync(p)));",
+      "replacement": "else tree.add(e.name, () => new Uint8Array(0));",
+      "equivalent": null
+    },
+    {
+      "id": "tex-folder-6",
+      "file": "test/support/tex-folder.ts",
+      "test": "test/unit/tex-folder.test.ts",
+      "original": "else tree.add(e.name, () => new Uint8Array(readFileSync(p)));",
+      "replacement": "else void p;",
+      "equivalent": null
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { MAX_SCALE } from "../browser/input.ts";
 import { RenderError } from "../errors.ts";
 import { bundledFontPathIn } from "../assets.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
@@ -36,6 +37,13 @@ export function readScale(options: Record<string, unknown>): number {
   if (value === undefined) return 1;
   if (typeof value === "number" && Number.isFinite(value) && value > 0) return value;
   throw new RenderError("E_INPUT", "option scale must be a finite number greater than 0");
+}
+
+/** Reads the option scale of a png that a backend takes up to MAX_SCALE: readScale, then the upper limit, which rejects with E_INPUT. */
+export function readCappedScale(options: Record<string, unknown>): number {
+  const scale = readScale(options);
+  if (scale > MAX_SCALE) throw new RenderError("E_INPUT", `option scale must not be more than ${MAX_SCALE}`);
+  return scale;
 }
 
 /** Renders dot to png: the SVG of the graph, then the PNG of that SVG at the option scale. The bundled font comes from the assets folder named in the settings. */
@@ -78,4 +86,20 @@ export async function svgDocumentToPng(svg: string, request: WorkerJob["request"
     assetsUrl: request.settings.assetsUrl,
   });
   return { bytes, warnings: rasterWarnings(svg, font) };
+}
+
+/**
+ * Renders a backend whose stage draws one SVG document: the option scale is read and checked first, the draw step gets the
+ * other options, and the raster stage turns the SVG into a PNG at the scale. The warnings of the draw step come first.
+ * The sysml, tikz and native Mermaid PNG backends use this function.
+ */
+export async function renderSvgStageToPng(
+  request: WorkerJob["request"],
+  draw: (options: Record<string, unknown>) => Promise<{ svg: string; warnings: string[] }>,
+): Promise<BackendOutput> {
+  const { scale: _scale, ...rest } = request.options;
+  const scale = readCappedScale(request.options);
+  const svg = await draw(rest);
+  const png = await svgDocumentToPng(svg.svg, request, scale);
+  return { bytes: png.bytes, warnings: [...svg.warnings, ...(png.warnings ?? [])] };
 }

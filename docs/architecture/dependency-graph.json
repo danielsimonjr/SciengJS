@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 470,
+    "totalFiles": 475,
     "totalModules": 3,
-    "totalExports": 1080
+    "totalExports": 1087
   },
   "modules": {
     "tools": {
@@ -1691,6 +1691,13 @@
         ],
         "internalDependencies": [
           {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_SCALE"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
@@ -1744,9 +1751,11 @@
         ],
         "exports": [
           "readScale",
+          "readCappedScale",
           "render",
           "renderPng",
-          "svgDocumentToPng"
+          "svgDocumentToPng",
+          "renderSvgStageToPng"
         ]
       },
       "src/graph/backend-svg.ts": {
@@ -2522,24 +2531,10 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "readCappedScale",
+              "renderSvgStageToPng"
             ],
             "typeOnly": false
           },
@@ -5028,24 +5023,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "renderSvgStageToPng"
             ],
             "typeOnly": false
           },
@@ -5384,24 +5364,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "renderSvgStageToPng"
             ],
             "typeOnly": false
           },
@@ -7690,7 +7655,15 @@
           "node:fs",
           "node:path"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/tex-folder.ts",
+            "imports": [
+              "addFolder"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "render"
         ]
@@ -7762,6 +7735,7 @@
           "isExternal",
           "parseSs",
           "parseLsof",
+          "jsonRows",
           "parseNetTcp",
           "parsePs",
           "parseCim",
@@ -7786,6 +7760,7 @@
             "file": "test/node/browser-probe.mjs",
             "imports": [
               "externalSockets",
+              "jsonRows",
               "lsofArgs",
               "noSandboxAmong",
               "parseCim",
@@ -7827,14 +7802,20 @@
         "externalDependencies": [],
         "nodeDependencies": [
           "node:assert/strict",
-          "node:child_process",
-          "node:fs",
-          "node:os",
           "node:path",
           "node:test",
           "node:url"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/own-temp-child.mjs",
+            "imports": [
+              "lastJsonLine",
+              "spawnWithOwnTemp"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/node/math.node.mjs": {
@@ -7896,14 +7877,20 @@
         "externalDependencies": [],
         "nodeDependencies": [
           "node:assert/strict",
-          "node:child_process",
-          "node:fs",
-          "node:os",
           "node:path",
           "node:test",
           "node:url"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/own-temp-child.mjs",
+            "imports": [
+              "lastJsonLine",
+              "spawnWithOwnTemp"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/node/worker-execargv.node.mjs": {
@@ -8086,6 +8073,27 @@
             "imports": [
               "matrixOf",
               "needsOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/scripts/own-temp-child.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/own-temp-child.mjs",
+            "imports": [
+              "lastJsonLine",
+              "spawnWithOwnTemp"
             ],
             "typeOnly": false
           }
@@ -8610,6 +8618,20 @@
         "internalDependencies": [],
         "exports": []
       },
+      "test/support/own-temp-child.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "spawnWithOwnTemp",
+          "lastJsonLine"
+        ]
+      },
       "test/support/page-checker.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -9009,6 +9031,13 @@
               "TexTree"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/tex-folder.ts",
+            "imports": [
+              "addFolder"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -9030,6 +9059,18 @@
           "buildType1",
           "buildTfm",
           "DviBuilder"
+        ]
+      },
+      "test/support/tex-folder.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "FileTree",
+          "addFolder"
         ]
       },
       "test/support/tex-render-gate.mjs": {
@@ -14316,6 +14357,83 @@
         ],
         "exports": []
       },
+      "test/unit/svg-stage-png.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "readCappedScale",
+              "renderSvgStageToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "decodePng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/sysml-backends.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -14894,6 +15012,33 @@
               "buildType1",
               "charstring",
               "DviBuilder"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/tex-folder.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/tex-folder.ts",
+            "imports": [
+              "addFolder"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeScratch",
+              "removeScratch"
             ],
             "typeOnly": false
           }
@@ -15495,11 +15640,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 470,
-    "totalSourceFiles": 470,
+    "totalTypeScriptFiles": 475,
+    "totalSourceFiles": 475,
     "totalModules": 3,
-    "totalLinesOfCode": 61010,
-    "totalExports": 1080,
+    "totalLinesOfCode": 61365,
+    "totalExports": 1087,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -15507,17 +15652,17 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 144,
+    "totalTypeOnlyImports": 145,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 73,
+    "unusedExportsCount": 71,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 12,
-    "totalInterfaces": 195,
-    "totalFunctions": 484,
+    "totalInterfaces": 196,
+    "totalFunctions": 490,
     "totalTypeGuards": 9,
     "totalEnums": 0,
     "totalConstants": 135,

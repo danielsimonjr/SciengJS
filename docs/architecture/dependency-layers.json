@@ -1390,6 +1390,12 @@
         ],
         "internalDependencies": [
           {
+            "file": "../browser/input.ts",
+            "imports": [
+              "MAX_SCALE"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -1438,15 +1444,19 @@
         "workspaceDependencies": [],
         "exports": [
           "readScale",
+          "readCappedScale",
           "render",
           "renderPng",
-          "svgDocumentToPng"
+          "svgDocumentToPng",
+          "renderSvgStageToPng"
         ],
         "functions": [
           "readScale",
+          "readCappedScale",
           "render",
           "renderPng",
-          "svgDocumentToPng"
+          "svgDocumentToPng",
+          "renderSvgStageToPng"
         ]
       },
       "src/graph/backend-svg.ts": {
@@ -2571,22 +2581,10 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ]
-          },
-          {
-            "file": "../errors.ts",
-            "imports": [
-              "RenderError"
-            ]
-          },
-          {
             "file": "../graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "readCappedScale",
+              "renderSvgStageToPng"
             ]
           },
           {
@@ -5343,22 +5341,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ]
-          },
-          {
-            "file": "../errors.ts",
-            "imports": [
-              "RenderError"
-            ]
-          },
-          {
             "file": "../graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "renderSvgStageToPng"
             ]
           },
           {
@@ -5747,22 +5732,9 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../browser/input.ts",
-            "imports": [
-              "MAX_SCALE"
-            ]
-          },
-          {
-            "file": "../errors.ts",
-            "imports": [
-              "RenderError"
-            ]
-          },
-          {
             "file": "../graph/backend-png.ts",
             "imports": [
-              "readScale",
-              "svgDocumentToPng"
+              "renderSvgStageToPng"
             ]
           },
           {

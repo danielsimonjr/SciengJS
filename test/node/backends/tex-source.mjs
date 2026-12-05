@@ -1,17 +1,10 @@
 // Test-only backend, loaded by path under Node. It renders the request source with the TeX build of
 // SCIENG_TEX_BUILD_DIR (the layout is described in test/support/tex-engine.ts). It is not in the published registry.
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderTex } from "../../../dist/tex/render.js";
 import { TexTree } from "../../../dist/tex/vfs.js";
-
-function addFolder(tree, dir) {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) addFolder(tree, p);
-    else tree.add(e.name, () => new Uint8Array(readFileSync(p)));
-  }
-}
+import { addFolder } from "../../support/tex-folder.ts";
 
 export async function render(request) {
   const dir = process.env.SCIENG_TEX_BUILD_DIR;

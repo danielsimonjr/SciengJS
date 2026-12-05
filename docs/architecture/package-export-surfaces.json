@@ -118,9 +118,11 @@
       "dotToSvg",
       "escapeDot",
       "escapeRecord",
+      "readCappedScale",
       "readScale",
       "render",
       "renderPng",
+      "renderSvgStageToPng",
       "sourceText",
       "stripImageAttributes",
       "svgDocumentToPng"
