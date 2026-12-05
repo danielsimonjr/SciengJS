@@ -142,6 +142,7 @@ async function renderChecked(
     maxCadFacets: cfg.maxCadFacets,
     maxChemChars: cfg.maxChemChars,
     maxMathChars: cfg.maxMathChars,
+    maxDrawingFacets: cfg.maxDrawingFacets,
     maxImageBytes: cfg.maxImageBytes,
     cacheDir: cfg.cacheDir,
     texBundleUrl: cfg.texBundleUrl,

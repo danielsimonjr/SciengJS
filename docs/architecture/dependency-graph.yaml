@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 441
+  totalFiles: 442
   totalModules: 3
   totalExports: 1038
 modules:
@@ -7696,6 +7696,48 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/mesh-drawing-limit.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/config.ts
+          imports:
+            - loadConfig
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-dxf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-pdf.ts
+          imports:
+            - cadDrawingSvg
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - buildCad
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - parseCadDocument
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/mesh-drawing.test.ts:
       externalDependencies:
         - bun:test
@@ -9629,10 +9671,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 441
-  totalSourceFiles: 441
+  totalTypeScriptFiles: 442
+  totalSourceFiles: 442
   totalModules: 3
-  totalLinesOfCode: 57390
+  totalLinesOfCode: 57526
   totalExports: 1038
   entryRoots: 134
   reachableFiles: 135
@@ -9641,7 +9683,7 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 138
+  totalTypeOnlyImports: 139
   noImporterFileCount: 8
   unusedExportsCount: 73
   circularDepsTruncated: false
