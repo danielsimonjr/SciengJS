@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 197,
+    "totalTestFiles": 199,
     "testedCount": 105,
     "untestedCount": 36,
     "coveragePercent": "74.5",
@@ -313,6 +313,7 @@
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/tex-bundle-download.test.ts",
+      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts"
     ],
     "src/errors.ts": [
@@ -363,6 +364,7 @@
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
+      "test/unit/tex-bundle-service.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/worker-reap.test.ts",
@@ -782,6 +784,7 @@
       "test/unit/render-bom.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
+      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
@@ -830,12 +833,16 @@
     "src/tex/bundles.ts": [
       "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundle-download.test.ts",
+      "test/unit/tex-bundle-service.test.ts",
+      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-bundles.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-libraries.test.ts"
     ],
     "src/tex/detect.ts": [
       "test/integration/tex-libraries.test.ts",
+      "test/unit/tex-bundle-service.test.ts",
+      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/tex-detect.test.ts",
       "test/unit/tex-libraries.test.ts",
@@ -862,6 +869,7 @@
       "test/unit/tex-specials.test.ts"
     ],
     "src/tex/stage.ts": [
+      "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-preamble.test.ts",
       "test/unit/tex-wiring.test.ts"
@@ -1788,6 +1796,18 @@
       "src/core.ts",
       "src/registry.ts",
       "src/tex/bundles.ts"
+    ],
+    "test/unit/tex-bundle-service.test.ts": [
+      "src/errors.ts",
+      "src/tex/bundles.ts",
+      "src/tex/detect.ts"
+    ],
+    "test/unit/tex-bundle-wiring.test.ts": [
+      "src/core.ts",
+      "src/registry.ts",
+      "src/tex/bundles.ts",
+      "src/tex/stage.ts",
+      "src/tex/detect.ts"
     ],
     "test/unit/tex-bundles.test.ts": [
       "src/tex/bundles.ts"
