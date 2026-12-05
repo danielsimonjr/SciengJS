@@ -1778,9 +1778,9 @@
             "typeOnly": true
           },
           {
-            "file": "./tex.ts",
+            "file": "./source.ts",
             "imports": [
-              "mathToSvg"
+              "requestToSvg"
             ]
           }
         ],
@@ -1819,9 +1819,9 @@
             "typeOnly": true
           },
           {
-            "file": "./tex.ts",
+            "file": "./source.ts",
             "imports": [
-              "mathToSvg"
+              "requestToSvg"
             ]
           }
         ],
@@ -1853,9 +1853,9 @@
             "typeOnly": true
           },
           {
-            "file": "./tex.ts",
+            "file": "./source.ts",
             "imports": [
-              "mathToSvg"
+              "requestToSvg"
             ]
           }
         ],
@@ -2076,6 +2076,41 @@
         "reExported": [
           "mathToSvg",
           "MathOptions"
+        ]
+      },
+      "src/math/source.ts": {
+        "description": "Rejects with E_LIMIT a math source that holds more than `maxMathChars` characters (UTF-16 code units). MathJax pays a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./tex.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "checkMathChars",
+          "requestToSvg"
+        ],
+        "functions": [
+          "checkMathChars",
+          "requestToSvg"
         ]
       },
       "src/math/tex.ts": {
@@ -6728,6 +6763,7 @@
         "src/math/backend-svg.ts",
         "src/math/font-ranges.ts",
         "src/math/index.ts",
+        "src/math/source.ts",
         "src/math/tex.ts"
       ]
     },

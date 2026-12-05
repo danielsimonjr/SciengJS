@@ -32,6 +32,7 @@ describe("the range of each number key, from each source", () => {
     ["maxCadNodes", 1, Number.MAX_SAFE_INTEGER],
     ["maxCadFacets", 1, Number.MAX_SAFE_INTEGER],
     ["maxChemChars", 1, Number.MAX_SAFE_INTEGER],
+    ["maxMathChars", 1, Number.MAX_SAFE_INTEGER],
   ];
   for (const [key, low, high] of cases) {
     test(`${key} takes ${low} and ${high}, and refuses ${low - 1} and ${high + 1} with a message that names the bound`, async () => {
