@@ -82,10 +82,10 @@
   },
   {
    "id": "drw-11",
-   "file": "src/mesh/backend-pdf.ts",
+   "file": "src/options.ts",
    "test": "test/unit/mesh-drawing.test.ts",
-   "original": "const TITLE_MAX = 80;",
-   "replacement": "const TITLE_MAX = 800;",
+   "original": "export const TITLE_MAX = 80;",
+   "replacement": "export const TITLE_MAX = 800;",
    "equivalent": null
   },
   {

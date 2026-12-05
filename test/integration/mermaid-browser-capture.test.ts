@@ -62,9 +62,9 @@ describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser s
   }, 180000);
 
   test("a png option other than scale and lenient rejects with E_INPUT that names the option", async () => {
-    await expect(render({ type: "mermaid", source: WIDE_GANTT, format: "png", options: { width: 800 } }, settings)).rejects.toMatchObject({
+    await expect(render({ type: "mermaid", source: WIDE_GANTT, format: "png", options: { width: 800 } as never }, settings)).rejects.toMatchObject({
       code: "E_INPUT",
-      message: "mermaid takes no option width",
+      message: "mermaid to png takes no option width; the options are lenient, scale",
     });
   });
 
