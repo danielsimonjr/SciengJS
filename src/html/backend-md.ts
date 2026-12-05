@@ -40,7 +40,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
       profileRemoveMs: request.settings.profileRemoveMs,
     });
     html = new TextDecoder().decode(dom.bytes);
-    warnings.push(...blockedWarnings(dom.blocked));
+    warnings.push(...blockedWarnings(dom.blocked, dom.blockedCount));
   }
   const page = await convertPage(html, {
     downloadImages: options.downloadImages,

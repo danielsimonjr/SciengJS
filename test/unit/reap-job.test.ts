@@ -186,13 +186,38 @@ describe("reapJob with the id of each browser recorded in the job folder", () =>
     expect(exists(jobDir)).toBe(false);
   });
 
-  test("a check of the id that cannot run does not skip the kill", async () => {
+  test("a check of the id that cannot run kills by the job folder, never by the bare id", async () => {
     const { jobDir } = makeJobFolder();
     writeRecord(jobDir, ID, "chrome.exe");
     const kills: number[][] = [];
-    const problems = await reapJob(jobDir, 2000, fakeDeps(kills, { isRecordedBrowser: () => undefined }));
+    const listed: string[] = [];
+    const holder = { pid: 4242, commandLine: `chrome --user-data-dir=${jobDir}` };
+    const problems = await reapJob(
+      jobDir,
+      2000,
+      fakeDeps(kills, { isRecordedBrowser: () => undefined, listHolding: (folder) => (listed.push(folder), [holder]) }),
+    );
     expect(problems).toEqual([]);
-    expect(kills).toEqual([[ID]]);
+    expect(listed).toEqual([jobDir]);
+    expect(kills).toEqual([[4242]]);
+  });
+
+  test("a check that cannot run and a listing that fails are both reported, and no id is killed", async () => {
+    const { jobDir } = makeJobFolder();
+    writeRecord(jobDir, ID, "chrome.exe");
+    const kills: number[][] = [];
+    const problems = await reapJob(
+      jobDir,
+      2000,
+      fakeDeps(kills, {
+        isRecordedBrowser: () => undefined,
+        listHolding: () => {
+          throw new Error("no listing");
+        },
+      }),
+    );
+    expect(kills).toEqual([]);
+    expect(problems.some((text) => text.includes("no listing"))).toBe(true);
   });
 
   test("a record that cannot be read is reported, and the other records are killed", async () => {
@@ -226,15 +251,22 @@ describe("reapJob with the id of each browser recorded in the job folder", () =>
 });
 
 describe("reapJob with the real process tools", () => {
-  test("a recorded process is killed and the folder goes while no process listing tool is on the PATH", async () => {
+  test("with no process listing tool on the PATH, Linux kills the recorded process and other systems report the job and kill no bare id", async () => {
     const { jobDir, profile } = makeJobFolder();
     const child = startStandIn(profile);
     // The record is the only link between the job folder and the process: the folder names it nowhere else.
     writeRecord(jobDir, child.pid!, STAND_IN_IMAGE);
     await new Promise((resolve) => setTimeout(resolve, 500));
     const problems = await withoutListingTool(() => reapJob(jobDir, 20000));
-    await waitForExit(child);
-    expect(problems).toEqual([]);
-    expect(existsSync(jobDir)).toBe(false);
+    if (process.platform === "linux") {
+      // Linux reads the command line of the id in /proc, so the guard needs no tool.
+      await waitForExit(child);
+      expect(problems).toEqual([]);
+      expect(existsSync(jobDir)).toBe(false);
+    } else {
+      // The guard cannot read the process, so the bare id is not killed: the reap reports the job instead.
+      expect(child.exitCode).toBeNull();
+      expect(problems.some((text) => text.includes("cannot find the processes that hold the job folder"))).toBe(true);
+    }
   }, 60000);
 });

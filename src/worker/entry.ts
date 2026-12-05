@@ -2,6 +2,7 @@ import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { setProfileRoot } from "../browser/profile.ts";
+import { parentLauncher, setBrowserLauncher } from "../browser/launcher.ts";
 import { stackOverflowError } from "../nesting.ts";
 import { describeThrown } from "./thrown.ts";
 import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
@@ -34,6 +35,8 @@ async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerM
 
 const job = workerData as WorkerJob;
 setProfileRoot(job.jobDir);
+// The parent starts each browser, so that the parent reads its exit after this worker ends at any point.
+if (parentPort !== null) setBrowserLauncher(parentLauncher(parentPort));
 const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);
 const message = await run(job, wasm);
 if (!message.ok && !(RENDER_ERROR_CODES as readonly string[]).includes(message.code)) {

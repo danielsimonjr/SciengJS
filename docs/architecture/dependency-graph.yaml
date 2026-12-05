@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 427
+  totalFiles: 432
   totalModules: 3
-  totalExports: 1003
+  totalExports: 1022
 modules:
   tools:
     scripts/check-audit.mjs:
@@ -779,6 +779,29 @@ modules:
         - htmlSource
         - browserPathOf
         - blockedWarnings
+    src/browser/launcher.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:events
+        - node:worker_threads
+      internalDependencies:
+        - file: src/timer.ts
+          imports:
+            - startTimer
+          typeOnly: false
+      exports:
+        - BrowserProcess
+        - BrowserLauncher
+        - spawnHere
+        - setBrowserLauncher
+        - launchBrowser
+        - LaunchRequest
+        - LaunchEvent
+        - isLaunchRequest
+        - parentLauncher
+        - serveLaunch
+        - waitForExits
     src/browser/page.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -856,9 +879,11 @@ modules:
             - sleep
           typeOnly: false
       exports:
+        - JOB_PREFIX
         - PROFILE_PREFIX
         - setProfileRoot
         - hasProfileRoot
+        - makeOwnJobFolder
         - makeProfile
         - BrowserRecord
         - UnreadableRecord
@@ -876,6 +901,36 @@ modules:
       exports:
         - RefusingProxy
         - startRefusingProxy
+    src/browser/reap.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/timer.ts
+          imports:
+            - sleep
+          typeOnly: false
+        - file: src/browser/processes.ts
+          imports:
+            - isRecordedBrowser
+            - killProcessTrees
+            - processesHoldingFolder
+            - waitForGroupsGone
+            - ProcessEntry
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - readBrowserRecords
+            - removeProfile
+            - BrowserRecord
+          typeOnly: false
+        - file: src/worker/thrown.ts
+          imports:
+            - describeThrown
+          typeOnly: false
+      exports:
+        - ReapDeps
+        - reapJob
     src/browser/render.ts:
       externalDependencies: []
       nodeDependencies:
@@ -916,13 +971,28 @@ modules:
             - MAX_DEVICE_PIXELS
             - MAX_SIDE
           typeOnly: false
+        - file: src/browser/launcher.ts
+          imports:
+            - launchBrowser
+            - BrowserProcess
+          typeOnly: false
+        - file: src/browser/processes.ts
+          imports:
+            - groupHasLiveProcess
+            - waitForGroupsGone
+          typeOnly: false
         - file: src/browser/profile.ts
           imports:
             - forgetBrowser
             - hasProfileRoot
+            - makeOwnJobFolder
             - makeProfile
             - recordBrowser
             - removeProfile
+          typeOnly: false
+        - file: src/browser/reap.ts
+          imports:
+            - reapJob
           typeOnly: false
         - file: src/browser/proxy.ts
           imports:
@@ -930,6 +1000,8 @@ modules:
             - RefusingProxy
           typeOnly: false
       exports:
+        - MAX_BLOCKED_URLS
+        - MAX_BLOCKED_URL_CHARS
         - PAGE_URL
         - HtmlFormat
         - PinnedBytes
@@ -939,6 +1011,7 @@ modules:
         - capturePage
         - waitForExit
         - killTree
+        - browserEnv
         - RenderDeps
         - renderHtmlPage
     src/config.ts:
@@ -4072,6 +4145,11 @@ modules:
           imports:
             - setProfileRoot
           typeOnly: false
+        - file: src/browser/launcher.ts
+          imports:
+            - parentLauncher
+            - setBrowserLauncher
+          typeOnly: false
         - file: src/nesting.ts
           imports:
             - stackOverflowError
@@ -4113,26 +4191,13 @@ modules:
     src/worker/run.ts:
       externalDependencies: []
       nodeDependencies:
+        - node:child_process
         - node:fs
         - node:os
         - node:path
         - node:url
         - node:worker_threads
       internalDependencies:
-        - file: src/browser/processes.ts
-          imports:
-            - isRecordedBrowser
-            - killProcessTrees
-            - processesHoldingFolder
-            - waitForGroupsGone
-            - ProcessEntry
-          typeOnly: false
-        - file: src/browser/profile.ts
-          imports:
-            - readBrowserRecords
-            - removeProfile
-            - BrowserRecord
-          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4141,7 +4206,6 @@ modules:
         - file: src/timer.ts
           imports:
             - checkDelay
-            - sleep
             - startTimer
           typeOnly: false
         - file: src/worker/protocol.ts
@@ -4154,12 +4218,36 @@ modules:
           imports:
             - describeThrown
           typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - JOB_PREFIX
+          typeOnly: false
+        - file: src/browser/reap.ts
+          imports:
+            - reapJob
+            - ReapDeps
+          typeOnly: false
+        - file: src/browser/reap.ts
+          imports:
+            - reapJob
+            - ReapDeps
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - JOB_PREFIX
+          typeOnly: false
+        - file: src/browser/launcher.ts
+          imports:
+            - isLaunchRequest
+            - serveLaunch
+            - waitForExits
+          typeOnly: false
       exports:
         - WorkerExit
         - WorkerLimits
         - JOB_PREFIX
-        - ReapDeps
         - reapJob
+        - ReapDeps
         - workerExecArgv
         - constructWorker
         - runInWorker
@@ -4338,6 +4426,7 @@ modules:
         - node:dgram
         - node:fs
         - node:net
+        - node:os
       internalDependencies:
         - file: src/index.ts
           imports:
@@ -4429,10 +4518,12 @@ modules:
           typeOnly: false
         - file: src/browser/render.ts
           imports:
+            - MAX_BLOCKED_URLS
             - renderHtmlPage
           typeOnly: false
         - file: src/browser/profile.ts
           imports:
+            - JOB_PREFIX
             - PROFILE_PREFIX
             - removeProfile
             - setProfileRoot
@@ -4855,6 +4946,12 @@ modules:
         - node:path
       internalDependencies: []
       exports: []
+    test/node/backends/browser-hang.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - render
     test/node/backends/browser-oom.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -4913,6 +5010,7 @@ modules:
         - node:os
         - node:path
         - node:url
+        - node:util
       internalDependencies:
         - file: test/node/browser-probe.mjs
           imports:
@@ -5979,6 +6077,17 @@ modules:
             - renderIsolated
           typeOnly: false
       exports: []
+    test/unit/browser-env.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:path
+      internalDependencies:
+        - file: src/browser/render.ts
+          imports:
+            - browserEnv
+          typeOnly: false
+      exports: []
     test/unit/browser-flags.test.ts:
       externalDependencies:
         - bun:test
@@ -6020,6 +6129,22 @@ modules:
         - file: src/browser/render.ts
           imports:
             - killTree
+          typeOnly: false
+      exports: []
+    test/unit/browser-launcher.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:worker_threads
+      internalDependencies:
+        - file: src/browser/launcher.ts
+          imports:
+            - isLaunchRequest
+            - parentLauncher
+            - serveLaunch
+            - waitForExits
+            - LaunchEvent
           typeOnly: false
       exports: []
     test/unit/browser-page.test.ts:
@@ -8558,6 +8683,7 @@ modules:
           typeOnly: false
         - file: src/browser/profile.ts
           imports:
+            - JOB_PREFIX
             - setProfileRoot
           typeOnly: false
         - file: src/browser/render.ts
@@ -9342,13 +9468,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 427
-  totalSourceFiles: 427
+  totalTypeScriptFiles: 432
+  totalSourceFiles: 432
   totalModules: 3
-  totalLinesOfCode: 55104
-  totalExports: 1003
-  entryRoots: 130
-  reachableFiles: 131
+  totalLinesOfCode: 55730
+  totalExports: 1022
+  entryRoots: 132
+  reachableFiles: 133
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
@@ -9356,19 +9482,19 @@ statistics:
   typeOnlyCircularDeps: 1
   totalTypeOnlyImports: 134
   noImporterFileCount: 8
-  unusedExportsCount: 70
+  unusedExportsCount: 74
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 9
-  totalInterfaces: 187
-  totalFunctions: 440
-  totalTypeGuards: 8
+  totalInterfaces: 189
+  totalFunctions: 449
+  totalTypeGuards: 9
   totalEnums: 0
-  totalConstants: 123
-  totalReExports: 200
+  totalConstants: 126
+  totalReExports: 203
 reachability:
   roots:
     - src/index.ts
@@ -9389,11 +9515,13 @@ reachability:
     - src/browser/element.ts
     - src/browser/flags.ts
     - src/browser/input.ts
+    - src/browser/launcher.ts
     - src/browser/page.ts
     - src/browser/pinned.ts
     - src/browser/processes.ts
     - src/browser/profile.ts
     - src/browser/proxy.ts
+    - src/browser/reap.ts
     - src/browser/render.ts
     - src/config.ts
     - src/core.ts
@@ -9501,7 +9629,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 131
+  reachableCount: 133
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs
