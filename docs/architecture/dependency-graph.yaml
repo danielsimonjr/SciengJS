@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 367
+  totalFiles: 370
   totalModules: 3
-  totalExports: 886
+  totalExports: 890
 modules:
   tools:
     scripts/check-temp-leaks.mjs:
@@ -4614,6 +4614,22 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/scripts/ci-coverage.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/ci-coverage.mjs
+          imports:
+            - findUncovered
+            - jobBlock
+            - kindOf
+            - staleReferences
+          typeOnly: false
+      exports: []
     test/scripts/docs-truth.test.mjs:
       externalDependencies:
         - bun:test
@@ -4685,6 +4701,15 @@ modules:
           imports:
             - '*'
           typeOnly: false
+      exports: []
+    test/scripts/repo-tools-pin.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies: []
       exports: []
     test/scripts/temp-leaks.test.mjs:
       externalDependencies:
@@ -4782,6 +4807,15 @@ modules:
             - checkCadDocument
           typeOnly: false
       exports: []
+    test/support/ci-coverage.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - kindOf
+        - jobBlock
+        - findUncovered
+        - staleReferences
     test/support/edge-parts.ts:
       externalDependencies: []
       nodeDependencies:
@@ -7972,15 +8006,15 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 367
-  totalSourceFiles: 367
+  totalTypeScriptFiles: 370
+  totalSourceFiles: 370
   totalModules: 3
-  totalLinesOfCode: 47586
-  totalExports: 886
+  totalLinesOfCode: 47831
+  totalExports: 890
   entryRoots: 120
-  reachableFiles: 120
-  dormantFiles: 8
-  orphanedFiles: 8
+  reachableFiles: 121
+  dormantFiles: 7
+  orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
@@ -7994,7 +8028,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 8
   totalInterfaces: 171
-  totalFunctions: 372
+  totalFunctions: 376
   totalTypeGuards: 7
   totalEnums: 0
   totalConstants: 101
@@ -8121,10 +8155,9 @@ reachability:
     - src/worker/entry.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
-  reachableCount: 120
-  dormantCount: 8
+  reachableCount: 121
+  dormantCount: 7
   orphaned:
-    - src/mesh/occt-import-js.d.ts
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
     - trials/t1-graph/measure.mjs

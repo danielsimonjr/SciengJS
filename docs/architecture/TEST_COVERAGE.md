@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 127 |
-| Total Test Files | 146 |
+| Total Test Files | 148 |
 | Source Files with Tests | 94 |
 | Source Files without Tests | 33 |
 | Coverage (raw, direct-import) | **74.0%** |
@@ -222,10 +222,12 @@ The following 33 source files are not directly imported by any test file:
 | `integration/tikz-render.test.ts` | 4 files |
 | `integration/viewer-watch.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
+| `scripts/ci-coverage.test.mjs` | 0 files |
 | `scripts/docs-truth.test.mjs` | 2 files |
 | `scripts/release-guard.test.mjs` | 0 files |
 | `scripts/release-procedure.test.mjs` | 0 files |
 | `scripts/release-requirements.test.mjs` | 1 files |
+| `scripts/repo-tools-pin.test.mjs` | 0 files |
 | `scripts/temp-leaks.test.mjs` | 0 files |
 | `tex-tools/etrip-gate.test.mjs` | 0 files |
 | `tex-tools/library-table.test.mjs` | 0 files |

@@ -9,10 +9,10 @@ export interface PairSpec {
   note?: string;
 }
 
-/** The pairs of the design section "Scope". A pair missing here is unsupported. */
 /** The note of the Mermaid svg and png pairs, whose stage depends on the diagram type. */
 const MERMAID_NOTE = "types other than class, state and sequence need the browser stage";
 
+/** The pairs of the design section "Scope". A pair missing here is unsupported. */
 export const PAIRS: readonly PairSpec[] = [
   { type: "dot", format: "svg", stage: "graph" },
   { type: "dot", format: "png", stage: "graph" },

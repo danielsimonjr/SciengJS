@@ -166,6 +166,7 @@ export interface CheckedCadDocument {
 export const DEFAULT_SEGMENTS = 32;
 /** The range of a segments value. */
 export const MIN_SEGMENTS = 3;
+/** The largest segments value of a CAD document. */
 export const MAX_SEGMENTS = 1024;
 
 type Json = Record<string, unknown>;

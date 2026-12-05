@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 127,
-    "totalTestFiles": 146,
+    "totalTestFiles": 148,
     "testedCount": 94,
     "untestedCount": 33,
     "coveragePercent": "74.0",
@@ -883,6 +883,7 @@
     ],
     "test/integration/viewer-watch.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
+    "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
       "src/types.ts",
       "src/pairs.ts"
@@ -892,6 +893,7 @@
     "test/scripts/release-requirements.test.mjs": [
       "src/config.ts"
     ],
+    "test/scripts/repo-tools-pin.test.mjs": [],
     "test/scripts/temp-leaks.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],
