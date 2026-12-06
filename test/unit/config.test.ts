@@ -295,3 +295,74 @@ describe("platform defaults are resolved only when needed", () => {
     expect(err.message).toContain("LOCALAPPDATA");
   });
 });
+
+describe("the platform base folders of the config file and of the cache", () => {
+  /** The path that the loader reads for the config file, and the cache folder that it resolves, for one platform. */
+  async function foldersOf(partial: Partial<ConfigDeps>): Promise<{ configPath: string | undefined; cacheDir: string }> {
+    let configPath: string | undefined;
+    const readFile = async (path: string): Promise<string> => {
+      configPath = path;
+      const err = new Error("ENOENT") as NodeJS.ErrnoException;
+      err.code = "ENOENT";
+      throw err;
+    };
+    const cfg = await loadConfig({}, deps({ ...partial, readFile }));
+    return { configPath, cacheDir: cfg.cacheDir };
+  }
+
+  /** A home folder for the tests of the platforms other than Windows. The loader only joins folder names to it. */
+  const HOME = "/h";
+  const WIN = { platform: "win32", homedir: "C:\\R" } as const;
+  const WIN_ENV = { APPDATA: "C:\\R\\Roaming", LOCALAPPDATA: "C:\\R\\Local" };
+
+  test("Windows uses APPDATA for the config file and LOCALAPPDATA for the cache", async () => {
+    expect(await foldersOf({ ...WIN, env: WIN_ENV })).toEqual({
+      configPath: "C:\\R\\Roaming\\scieng\\config.json",
+      cacheDir: "C:\\R\\Local\\scieng",
+    });
+  });
+
+  test("macOS uses the Library folders", async () => {
+    expect(await foldersOf({ platform: "darwin", homedir: HOME })).toEqual({
+      configPath: `${HOME}/Library/Application Support/scieng/config.json`,
+      cacheDir: `${HOME}/Library/Caches/scieng`,
+    });
+  });
+
+  test("Linux follows XDG_CONFIG_HOME and XDG_CACHE_HOME", async () => {
+    const env = { XDG_CONFIG_HOME: "/x/cfg", XDG_CACHE_HOME: "/x/cache" };
+    expect(await foldersOf({ env })).toEqual({ configPath: "/x/cfg/scieng/config.json", cacheDir: "/x/cache/scieng" });
+  });
+
+  test("Linux falls back to the dot folders of the home folder when the XDG variable is unset or empty", async () => {
+    const fallback = { configPath: `${HOME}/.config/scieng/config.json`, cacheDir: `${HOME}/.cache/scieng` };
+    expect(await foldersOf({ env: {}, homedir: HOME })).toEqual(fallback);
+    expect(await foldersOf({ env: { XDG_CONFIG_HOME: "", XDG_CACHE_HOME: "" }, homedir: HOME })).toEqual(fallback);
+  });
+
+  test("each XDG variable sets only its own folder", async () => {
+    expect(await foldersOf({ env: { XDG_CONFIG_HOME: "/x/cfg" }, homedir: HOME })).toEqual({
+      configPath: "/x/cfg/scieng/config.json",
+      cacheDir: `${HOME}/.cache/scieng`,
+    });
+    expect(await foldersOf({ env: { XDG_CACHE_HOME: "/x/cache" }, homedir: HOME })).toEqual({
+      configPath: `${HOME}/.config/scieng/config.json`,
+      cacheDir: "/x/cache/scieng",
+    });
+  });
+
+  test("Windows without APPDATA, or with an empty APPDATA, fails loudly and names the variable", async () => {
+    for (const env of [{ LOCALAPPDATA: "C:\\R\\Local" }, { APPDATA: "", LOCALAPPDATA: "C:\\R\\Local" }]) {
+      const err = await rejectionOf(loadConfig({}, deps({ ...WIN, env })));
+      expect(err.code).toBe("E_CONFIG");
+      expect(err.message).toContain("APPDATA is not set");
+      expect(err.message).toContain("Windows");
+    }
+  });
+
+  test("Windows with an empty LOCALAPPDATA fails loudly and names the variable", async () => {
+    const err = await rejectionOf(loadConfig({}, deps({ ...WIN, env: { APPDATA: "C:\\R\\Roaming", LOCALAPPDATA: "" } })));
+    expect(err.code).toBe("E_CONFIG");
+    expect(err.message).toContain("LOCALAPPDATA is not set");
+  });
+});

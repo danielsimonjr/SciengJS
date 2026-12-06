@@ -697,12 +697,19 @@ export function impulse(input: unknown, options: TimeOptions = {}): ControlResul
   };
 }
 
-/** Pole-zero map: poles as crosses, zeros as circles. */
-export function poleZero(input: unknown): ControlResult<PoleZeroNumbers> {
-  const tf = checkTransferFunction(input);
-  const poles = polynomialRoots(tf.den);
-  const zeros = polynomialRoots(tf.num);
-  const data: Array<Record<string, unknown>> = [];
+/**
+ * The figure of an s-plane plot: Re(s) on the x axis and Im(s) on the y axis.
+ * The traces in `leading` come first. Then come the zeros as circles and the poles as crosses.
+ * A group with no entries gets no trace.
+ */
+function sPlaneFigure(
+  title: string,
+  leading: Array<Record<string, unknown>>,
+  zeros: readonly Complex[],
+  poles: readonly Complex[],
+  poleName: string,
+): ControlFigure {
+  const data = [...leading];
   if (zeros.length > 0) {
     data.push({
       type: "scatter",
@@ -719,21 +726,26 @@ export function poleZero(input: unknown): ControlResult<PoleZeroNumbers> {
       mode: "markers",
       x: poles.map((p) => p.re),
       y: poles.map((p) => p.im),
-      name: "poles",
+      name: poleName,
       marker: { symbol: "x", size: 12, color: "#b22222" },
     });
   }
   return {
-    figure: {
-      data,
-      layout: {
-        title: { text: "Pole-zero map" },
-        xaxis: { title: { text: "Re(s)" } },
-        yaxis: { title: { text: "Im(s)" } },
-      },
+    data,
+    layout: {
+      title: { text: title },
+      xaxis: { title: { text: "Re(s)" } },
+      yaxis: { title: { text: "Im(s)" } },
     },
-    numbers: { poles, zeros },
   };
+}
+
+/** Pole-zero map: poles as crosses, zeros as circles. */
+export function poleZero(input: unknown): ControlResult<PoleZeroNumbers> {
+  const tf = checkTransferFunction(input);
+  const poles = polynomialRoots(tf.den);
+  const zeros = polynomialRoots(tf.num);
+  return { figure: sPlaneFigure("Pole-zero map", [], zeros, poles, "poles"), numbers: { poles, zeros } };
 }
 
 /** Minimum of f on [lo, hi] by golden-section search. f must be unimodal on the interval. */
@@ -904,35 +916,5 @@ export function rootLocus(input: unknown, options: RootLocusOptions = {}): Contr
   }));
   const poles = polynomialRoots(tf.den);
   const zeros = polynomialRoots(tf.num);
-  if (zeros.length > 0) {
-    data.push({
-      type: "scatter",
-      mode: "markers",
-      x: zeros.map((z) => z.re),
-      y: zeros.map((z) => z.im),
-      name: "zeros",
-      marker: { symbol: "circle", size: 10, color: "#1f4e79" },
-    });
-  }
-  if (poles.length > 0) {
-    data.push({
-      type: "scatter",
-      mode: "markers",
-      x: poles.map((p) => p.re),
-      y: poles.map((p) => p.im),
-      name: "open-loop poles",
-      marker: { symbol: "x", size: 12, color: "#b22222" },
-    });
-  }
-  return {
-    figure: {
-      data,
-      layout: {
-        title: { text: "Root locus" },
-        xaxis: { title: { text: "Re(s)" } },
-        yaxis: { title: { text: "Im(s)" } },
-      },
-    },
-    numbers: { breakawayPoints },
-  };
+  return { figure: sPlaneFigure("Root locus", data, zeros, poles, "open-loop poles"), numbers: { breakawayPoints } };
 }
