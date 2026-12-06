@@ -208,7 +208,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 322
+      "loc": 332
     },
     {
       "file": "src/core.ts",
@@ -733,7 +733,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 938
+      "loc": 920
     },
     {
       "file": "src/plot/index.ts",
@@ -838,7 +838,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 660
+      "loc": 658
     },
     {
       "file": "src/sysml/render.ts",
@@ -2126,7 +2126,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 297
+      "loc": 366
     },
     {
       "file": "test/unit/corpus-coverage.test.ts",
@@ -2630,7 +2630,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 361
+      "loc": 428
     },
     {
       "file": "test/unit/plot-corpus.test.ts",
@@ -2868,7 +2868,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 288
+      "loc": 307
     },
     {
       "file": "test/unit/sysml-views.test.ts",

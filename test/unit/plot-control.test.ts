@@ -147,6 +147,73 @@ describe("rootLocus", () => {
   });
 });
 
+describe("the s-plane figures of poleZero and rootLocus", () => {
+  const ZERO_MARKER = { symbol: "circle", size: 10, color: "#1f4e79" };
+  const POLE_MARKER = { symbol: "x", size: 12, color: "#b22222" };
+
+  function expectSPlaneLayout(layout: Record<string, unknown>, title: string): void {
+    expect(layout).toEqual({
+      title: { text: title },
+      xaxis: { title: { text: "Re(s)" } },
+      yaxis: { title: { text: "Im(s)" } },
+    });
+  }
+
+  test("poleZero draws the zeros as circles, then the poles as crosses", () => {
+    const { figure, numbers } = poleZero(C);
+    expect(figure.data).toEqual([
+      { type: "scatter", mode: "markers", x: numbers.zeros.map((z) => z.re), y: numbers.zeros.map((z) => z.im), name: "zeros", marker: ZERO_MARKER },
+      { type: "scatter", mode: "markers", x: numbers.poles.map((p) => p.re), y: numbers.poles.map((p) => p.im), name: "poles", marker: POLE_MARKER },
+    ]);
+    expectSPlaneLayout(figure.layout, "Pole-zero map");
+  });
+
+  test("poleZero draws no zeros trace for a function with no zeros", () => {
+    const { figure, numbers } = poleZero(B);
+    expect(numbers.zeros).toEqual([]);
+    expect(figure.data.map((t) => t.name)).toEqual(["poles"]);
+  });
+
+  test("poleZero of a constant gain draws no trace", () => {
+    const { figure } = poleZero({ num: [1], den: [1] });
+    expect(figure.data).toEqual([]);
+    expectSPlaneLayout(figure.layout, "Pole-zero map");
+  });
+
+  test("rootLocus draws the branches, then the zeros, then the open-loop poles", () => {
+    const { figure } = rootLocus(C, { kMax: 10, points: 60 });
+    const names = figure.data.map((t) => String(t.name));
+    const branchCount = names.length - 2;
+    expect(branchCount).toBeGreaterThanOrEqual(1);
+    expect(names.slice(0, branchCount).every((n, i) => n === `branch ${i + 1}`)).toBe(true);
+    expect(names.slice(branchCount)).toEqual(["zeros", "open-loop poles"]);
+    const { zeros, poles } = poleZero(C).numbers;
+    expect(figure.data[branchCount]).toEqual({
+      type: "scatter",
+      mode: "markers",
+      x: zeros.map((z) => z.re),
+      y: zeros.map((z) => z.im),
+      name: "zeros",
+      marker: ZERO_MARKER,
+    });
+    expect(figure.data[branchCount + 1]).toEqual({
+      type: "scatter",
+      mode: "markers",
+      x: poles.map((p) => p.re),
+      y: poles.map((p) => p.im),
+      name: "open-loop poles",
+      marker: POLE_MARKER,
+    });
+    expectSPlaneLayout(figure.layout, "Root locus");
+  });
+
+  test("rootLocus draws no zeros trace for a function with no zeros", () => {
+    const { figure } = rootLocus({ num: [1], den: [1, 2, 0] }, { kMax: 10, points: 60 });
+    expect(figure.data.map((t) => String(t.name))).toEqual(["branch 1", "branch 2", "open-loop poles"]);
+    expectSPlaneLayout(figure.layout, "Root locus");
+  });
+});
+
 describe("root finder", () => {
   test("roots of s^3 + 6 s^2 + 11 s + 6 are -1, -2, -3", () => {
     const roots = polynomialRoots([1, 6, 11, 6]).map((r) => r.re).sort((x, y) => x - y);

@@ -360,31 +360,29 @@ class Parser {
     return this.name("a base name");
   }
 
-  private partDef(at: Pos): void {
+  /**
+   * Reads the name of a definition and records it, builds the definition with `make`, adds it to `list` and reads its body.
+   * The name is recorded before `make` runs. A second definition of a name rejects before `make` reads a base.
+   */
+  private namedDef<D extends { name: string }>(kind: Kind, place: Place, list: D[], make: (name: string) => D): void {
     const nameAt = this.nameToken();
-    const name = nameAt.value;
-    this.define(name, "part def", nameAt);
-    const def: PartDef = { name, base: this.base(), attributes: [], parts: [], ports: [], connections: [], line: at.line, column: at.column };
-    this.model.partDefs.push(def);
-    this.bodyOrEnd("part def", def);
+    this.define(nameAt.value, kind, nameAt);
+    const def = make(nameAt.value);
+    list.push(def);
+    this.bodyOrEnd(place, def);
+  }
+
+  private partDef(at: Pos): void {
+    this.namedDef("part def", "part def", this.model.partDefs, (name): PartDef => ({ name, base: this.base(), attributes: [], parts: [], ports: [], connections: [], line: at.line, column: at.column }));
   }
 
   private plainDef(kind: "port def" | "interface def", at: Pos): void {
-    const nameAt = this.nameToken();
-    const name = nameAt.value;
-    this.define(name, kind, nameAt);
-    const def: PlainDef = { name, attributes: [], line: at.line };
-    (kind === "port def" ? this.model.portDefs : this.model.interfaceDefs).push(def);
-    this.bodyOrEnd(kind, def);
+    const list = kind === "port def" ? this.model.portDefs : this.model.interfaceDefs;
+    this.namedDef(kind, kind, list, (name): PlainDef => ({ name, attributes: [], line: at.line }));
   }
 
   private requirementDef(at: Pos): void {
-    const nameAt = this.nameToken();
-    const name = nameAt.value;
-    this.define(name, "requirement def", nameAt);
-    const def: RequirementDef = { name, base: this.base(), attributes: [], children: [], line: at.line, column: at.column };
-    this.model.requirementDefs.push(def);
-    this.bodyOrEnd("requirement", def);
+    this.namedDef("requirement def", "requirement", this.model.requirementDefs, (name): RequirementDef => ({ name, base: this.base(), attributes: [], children: [], line: at.line, column: at.column }));
   }
 
   private requirement(owner: Owner | undefined, at: Pos): void {

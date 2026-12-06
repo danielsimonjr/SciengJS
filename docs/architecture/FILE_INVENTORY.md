@@ -70,7 +70,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 835 |
-| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 322 |
+| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 332 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 229 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
 | `src/graph/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
@@ -145,7 +145,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/plot/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 24 |
 | `src/plot/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 13 |
 | `src/plot/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
-| `src/plot/control.ts` | @danielsimonjr/sciengjs | src | build-entry | 938 |
+| `src/plot/control.ts` | @danielsimonjr/sciengjs | src | build-entry | 920 |
 | `src/plot/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 7 |
 | `src/plot/plotter.ts` | @danielsimonjr/sciengjs | src | build-entry | 568 |
 | `src/plot/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 282 |
@@ -160,7 +160,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/sysml/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/sysml/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
-| `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 660 |
+| `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 658 |
 | `src/sysml/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/sysml/tokens.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/sysml/views.ts` | @danielsimonjr/sciengjs | src | build-entry | 197 |
@@ -344,7 +344,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/capability-routes.test.ts` | (root) | tests | test | 179 |
 | `test/unit/cleanup-failure.test.ts` | (root) | tests | test | 30 |
 | `test/unit/config-assets.test.ts` | (root) | tests | test | 111 |
-| `test/unit/config.test.ts` | (root) | tests | test | 297 |
+| `test/unit/config.test.ts` | (root) | tests | test | 366 |
 | `test/unit/corpus-coverage.test.ts` | (root) | tests | test | 89 |
 | `test/unit/error-column.test.ts` | (root) | tests | test | 219 |
 | `test/unit/errors.test.ts` | (root) | tests | test | 69 |
@@ -416,7 +416,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/options-table.test.ts` | (root) | tests | test | 214 |
 | `test/unit/options-types-gate.test.ts` | (root) | tests | test | 20 |
 | `test/unit/page-checker-io.test.ts` | (root) | tests | test | 148 |
-| `test/unit/plot-control.test.ts` | (root) | tests | test | 361 |
+| `test/unit/plot-control.test.ts` | (root) | tests | test | 428 |
 | `test/unit/plot-corpus.test.ts` | (root) | tests | test | 32 |
 | `test/unit/plot-html.test.ts` | (root) | tests | test | 91 |
 | `test/unit/plot-pdf.test.ts` | (root) | tests | test | 117 |
@@ -450,7 +450,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/sysml-backends.test.ts` | (root) | tests | test | 51 |
 | `test/unit/sysml-bdd-inherited.test.ts` | (root) | tests | test | 157 |
 | `test/unit/sysml-corpus.test.ts` | (root) | tests | test | 69 |
-| `test/unit/sysml-parse.test.ts` | (root) | tests | test | 288 |
+| `test/unit/sysml-parse.test.ts` | (root) | tests | test | 307 |
 | `test/unit/sysml-views.test.ts` | (root) | tests | test | 183 |
 | `test/unit/teardown.test.ts` | (root) | tests | test | 33 |
 | `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 273 |

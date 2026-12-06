@@ -220,6 +220,25 @@ describe("sysml rejections", () => {
     rejects("part def V { attribute a; part a : V; }", 1, "a is defined twice");
   });
 
+  test("a second definition of a name rejects before its base is read", () => {
+    rejects("part def A;\npart def A :> ;", 2, "A is defined twice");
+    rejects("requirement def R;\nrequirement def R :> ;", 2, "R is defined twice");
+    rejects("part def A;\nrequirement def A :> ;", 2, "A is defined twice");
+  });
+
+  test("a part def and a requirement def keep the name, the base and the position of their keyword", () => {
+    const m = accepted("part def A;\n  part def B :> A { attribute x; }\nrequirement def R;\n  requirement def S :> R;");
+    expect(m.partDefs.map((d) => [d.name, d.base, d.line, d.column])).toEqual([["A", undefined, 1, 1], ["B", "A", 2, 3]]);
+    expect(m.requirementDefs.map((d) => [d.name, d.base, d.line, d.column])).toEqual([["R", undefined, 3, 1], ["S", "R", 4, 3]]);
+    expect(m.partDefs[1]!.attributes.map((a) => a.name)).toEqual(["x"]);
+  });
+
+  test("a requirement def holds requirements and a part def holds parts, each in its own body", () => {
+    const m = accepted("requirement def R { requirement q; }\npart def P { part p : P; }");
+    expect(m.requirementDefs[0]!.children.map((c) => c.name)).toEqual(["q"]);
+    expect(m.partDefs[0]!.parts.map((p) => p.name)).toEqual(["p"]);
+  });
+
   test("a type that names no definition of the correct kind rejects", () => {
     rejects("part def V {\n part e : E; }", 2, "E names no part def");
     rejects("port def P;\npart def V {\n part e : P; }", 3, "P names no part def");

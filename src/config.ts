@@ -86,18 +86,28 @@ const APP_FOLDER = "scieng";
 
 type ConfigKey = keyof SciengConfig;
 
-/** The platform folder for configuration. A missing platform variable fails loudly. */
-function configBaseDir(d: ConfigDeps): string {
-  if (d.platform === "win32") return requireVar(d.env, "APPDATA", "Windows");
-  if (d.platform === "darwin") return path.posix.join(d.homedir, "Library", "Application Support");
-  return nonEmpty(d.env.XDG_CONFIG_HOME) ?? path.posix.join(d.homedir, ".config");
+/**
+ * Where one kind of folder lives on each platform: the environment variable on Windows, the folder
+ * under the home folder on macOS, and the XDG variable with its fallback under the home folder elsewhere.
+ */
+interface BaseDirRule {
+  readonly windowsVar: string;
+  readonly macOs: readonly string[];
+  readonly xdgVar: string;
+  readonly xdgFallback: string;
 }
 
-/** The platform folder for the cache. A missing platform variable fails loudly. */
-function cacheBaseDir(d: ConfigDeps): string {
-  if (d.platform === "win32") return requireVar(d.env, "LOCALAPPDATA", "Windows");
-  if (d.platform === "darwin") return path.posix.join(d.homedir, "Library", "Caches");
-  return nonEmpty(d.env.XDG_CACHE_HOME) ?? path.posix.join(d.homedir, ".cache");
+const BASE_DIRS = {
+  config: { windowsVar: "APPDATA", macOs: ["Library", "Application Support"], xdgVar: "XDG_CONFIG_HOME", xdgFallback: ".config" },
+  cache: { windowsVar: "LOCALAPPDATA", macOs: ["Library", "Caches"], xdgVar: "XDG_CACHE_HOME", xdgFallback: ".cache" },
+} as const satisfies Record<string, BaseDirRule>;
+
+/** The platform folder for the configuration or for the cache. A missing platform variable fails loudly. */
+function platformBaseDir(d: ConfigDeps, kind: keyof typeof BASE_DIRS): string {
+  const rule: BaseDirRule = BASE_DIRS[kind];
+  if (d.platform === "win32") return requireVar(d.env, rule.windowsVar, "Windows");
+  if (d.platform === "darwin") return path.posix.join(d.homedir, ...rule.macOs);
+  return nonEmpty(d.env[rule.xdgVar]) ?? path.posix.join(d.homedir, rule.xdgFallback);
 }
 
 function requireVar(env: Record<string, string | undefined>, name: string, platform: string): string {
@@ -145,7 +155,7 @@ function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" 
 
 function defaultConfigPath(d: ConfigDeps): string {
   const p = d.platform === "win32" ? path.win32 : path.posix;
-  return p.join(configBaseDir(d), APP_FOLDER, CONFIG_FILE_NAME);
+  return p.join(platformBaseDir(d, "config"), APP_FOLDER, CONFIG_FILE_NAME);
 }
 
 /**
@@ -316,7 +326,7 @@ export async function loadConfig(
   // The cache folder depends on the platform. Resolve it only when no source gave a value.
   if (resolved.cacheDir === undefined) {
     const p = d.platform === "win32" ? path.win32 : path.posix;
-    resolved.cacheDir = p.join(cacheBaseDir(d), APP_FOLDER);
+    resolved.cacheDir = p.join(platformBaseDir(d, "cache"), APP_FOLDER);
   }
   return resolved as unknown as SciengConfig;
 }
