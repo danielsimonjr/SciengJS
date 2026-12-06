@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { CdpConnection, type CdpSocket } from "../../src/browser/cdp.ts";
-import { capturePage, type HtmlPageRequest } from "../../src/browser/render.ts";
+import { capturePage, describeCaptureTimeout, type HtmlPageRequest } from "../../src/browser/render.ts";
 import { RenderError } from "../../src/errors.ts";
 
 type Sent = { id: number; method: string; params?: unknown; sessionId?: string };
@@ -130,5 +130,52 @@ describe("capturePage: a guard fault after the session is known is named by the 
   test("no fault: the timeout message names no rejection", async () => {
     const err = await captureError(new ScriptedBrowser());
     expect(err.message).not.toContain("rejected");
+  });
+});
+
+describe("describeCaptureTimeout: the message gives the facts that tell a stalled capture from a slow start", () => {
+  const facts = {
+    step: "the output of the page",
+    stepMs: 14700,
+    done: [
+      { name: "Target.setAutoAttach", ms: 120 },
+      { name: "Page.navigate", ms: 33900 },
+    ],
+    elapsedMs: 48600,
+    leftAtStartMs: 48000,
+    lateMs: 612.4,
+    context: "the browser published its port 1.0 s after the launch, the socket opened 0.4 s later, and the browser is still running",
+  };
+
+  test("names the step, each earlier step, the time against the budget, the late timer and the start of the browser", () => {
+    expect(describeCaptureTimeout(facts)).toBe(
+      'the page did not load in time: the capture was at the step "the output of the page" for 14.7 s' +
+        "; earlier steps: Target.setAutoAttach 0.1 s, Page.navigate 33.9 s" +
+        "; the capture ran 48.6 s of the 48.0 s that were left when it began" +
+        "; the timer fired 612 ms after the deadline" +
+        "; the browser published its port 1.0 s after the launch, the socket opened 0.4 s later, and the browser is still running",
+    );
+  });
+
+  test("the first refused page request follows the step, as before", () => {
+    const message = describeCaptureTimeout({ ...facts, fault: "Fetch.enable refused" });
+    expect(message).toContain('for 14.7 s; the browser rejected a page request: Fetch.enable refused; earlier steps:');
+  });
+
+  test("no earlier step and no context leave out those parts, and a timer that fired early gives no negative time", () => {
+    const message = describeCaptureTimeout({ step: "Target.setAutoAttach", stepMs: 30, done: [], elapsedMs: 30, leftAtStartMs: 30, lateMs: -2 });
+    expect(message).toBe(
+      'the page did not load in time: the capture was at the step "Target.setAutoAttach" for 0.0 s' +
+        "; the capture ran 0.0 s of the 0.0 s that were left when it began; the timer fired 0 ms after the deadline",
+    );
+  });
+});
+
+describe("capturePage: the timeout message lists the steps that ended", () => {
+  test("a page with no load event: each step before the wait is listed with its time", async () => {
+    const err = await captureError(new ScriptedBrowser());
+    expect(err.message).toMatch(/earlier steps: Target\.setAutoAttach \d+\.\d s, Target\.createTarget \d+\.\d s, the guard of the page session \d+\.\d s,/);
+    expect(err.message).toMatch(/Page\.navigate \d+\.\d s; the capture ran \d+\.\d s of the \d+\.\d s that were left when it began/);
+    expect(err.message).toMatch(/the timer fired \d+ ms after the deadline/);
   });
 });
