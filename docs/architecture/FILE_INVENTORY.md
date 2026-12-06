@@ -344,7 +344,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/capability-routes.test.ts` | (root) | tests | test | 179 |
 | `test/unit/cleanup-failure.test.ts` | (root) | tests | test | 30 |
 | `test/unit/config-assets.test.ts` | (root) | tests | test | 111 |
-| `test/unit/config.test.ts` | (root) | tests | test | 366 |
+| `test/unit/config.test.ts` | (root) | tests | test | 368 |
 | `test/unit/corpus-coverage.test.ts` | (root) | tests | test | 89 |
 | `test/unit/error-column.test.ts` | (root) | tests | test | 219 |
 | `test/unit/errors.test.ts` | (root) | tests | test | 69 |

@@ -2126,7 +2126,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 366
+      "loc": 368
     },
     {
       "file": "test/unit/corpus-coverage.test.ts",
