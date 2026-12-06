@@ -227,10 +227,10 @@ describe("the Dependabot file", () => {
     }
   });
 
-  test("Mermaid stays on its major, and manifold-3d stays below 3.5.0 until a person reviews its dependency growth", () => {
+  test("Mermaid stays on its major, and no other package has an ignore rule", () => {
     const rules = Object.fromEntries(updates().find((u) => u.ecosystem === "bun").ignore.map((rule) => [rule.name, rule]));
     expect(rules.mermaid.updateTypes).toEqual(["version-update:semver-major"]);
-    expect(rules["manifold-3d"].versions).toEqual([">=3.5.0"]);
+    expect(Object.keys(rules)).toEqual(["mermaid"]);
   });
 
   test("it updates the workflow pins and the packages of the lockfile each week", () => {

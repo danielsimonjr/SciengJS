@@ -40,10 +40,5 @@ updates:
     ignore:
       - dependency-name: mermaid
         update-types: ["version-update:semver-major"]
-      # Version 3.5.5 of manifold-3d declares 11 dependencies and brings an image library with native binaries into
-      # the lockfile. The engine needs no feature of it, so the growth of the dependency tree and of the supply chain
-      # has no use. A deliberate review of the dependency growth lifts this rule (see the tracker row).
-      - dependency-name: manifold-3d
-        versions: [">=3.5.0"]
     commit-message:
       prefix: "chore(deps)"
