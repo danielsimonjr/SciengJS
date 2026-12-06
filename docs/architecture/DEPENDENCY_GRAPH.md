@@ -536,9 +536,9 @@ The codebase is organized into the following modules:
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
-- Interfaces: `PinnedBytes`, `HtmlPageResult`, `RenderDeps`
+- Interfaces: `PinnedBytes`, `HtmlPageResult`, `StepRecord`, `CaptureTimeoutFacts`, `RenderDeps`
 - Types: `HtmlFormat`, `HtmlPageRequest`
-- Functions: `capturePage`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
+- Functions: `capturePage`, `describeCaptureTimeout`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
 - Constants: `MAX_BLOCKED_URLS`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`
 
 ---
@@ -2787,12 +2787,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 482 |
 | Subsystems | 18 |
-| Total Lines of Code | 62431 |
-| Total Exports | 1099 |
+| Total Lines of Code | 62545 |
+| Total Exports | 1102 |
 | Total Re-exports | 204 |
 | Total Classes | 13 |
-| Total Interfaces | 196 |
-| Total Functions | 499 |
+| Total Interfaces | 198 |
+| Total Functions | 500 |
 | Total Type Guards | 10 |
 | Total Enums | 0 |
 | Type-only Imports | 145 |

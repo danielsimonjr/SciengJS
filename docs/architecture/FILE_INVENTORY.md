@@ -69,7 +69,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 148 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 835 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 902 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 332 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 229 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
@@ -320,7 +320,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tex-tools/trip-gate.test.mjs` | (root) | tests | test | 80 |
 | `test/types/options-types.check.ts` | (root) | tests | test | 96 |
 | `test/unit/assets.test.ts` | (root) | tests | test | 131 |
-| `test/unit/browser-capture.test.ts` | (root) | tests | test | 134 |
+| `test/unit/browser-capture.test.ts` | (root) | tests | test | 181 |
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
 | `test/unit/browser-env.test.ts` | (root) | tests | test | 8 |

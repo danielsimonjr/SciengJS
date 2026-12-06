@@ -201,7 +201,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 835
+      "loc": 902
     },
     {
       "file": "src/config.ts",
@@ -1958,7 +1958,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 134
+      "loc": 181
     },
     {
       "file": "test/unit/browser-cdp.test.ts",

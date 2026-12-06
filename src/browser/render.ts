@@ -324,19 +324,71 @@ class Interceptor {
  * to the browser carries the deadline, and the whole capture runs under it. The load wait keys on the loader of
  * the navigation, so a load event of an earlier document does not count.
  */
-export async function capturePage(cdp: CdpConnection, req: HtmlPageRequest, deadline: number): Promise<HtmlPageResult> {
-  const step: CaptureStep = { name: "Target.setAutoAttach", at: Date.now(), faults: [], away: () => undefined };
+export async function capturePage(
+  cdp: CdpConnection,
+  req: HtmlPageRequest,
+  deadline: number,
+  context?: () => string,
+): Promise<HtmlPageResult> {
+  const began = Date.now();
+  const step: CaptureStep = { name: "Target.setAutoAttach", at: began, began, done: [], faults: [], away: () => undefined };
   const away = new Promise<never>((_, reject) => {
     step.away = reject;
   });
   // A capture that ends first leaves the promise pending. A capture that fails first must not leave a rejection unhandled.
   away.catch(() => undefined);
   return withDeadline(Promise.race([capture(cdp, req, step), away]), deadline, () => {
-    const seconds = ((Date.now() - step.at) / 1000).toFixed(1);
-    const fault = step.faults[0];
-    const cause = fault === undefined ? "" : `; the browser rejected a page request: ${fault.message}`;
-    return `the page did not load in time: the capture was at the step "${step.name}" for ${seconds} s${cause}`;
+    const now = Date.now();
+    return describeCaptureTimeout({
+      step: step.name,
+      stepMs: now - step.at,
+      done: step.done,
+      elapsedMs: now - began,
+      leftAtStartMs: deadline - began,
+      lateMs: now - deadline,
+      fault: step.faults[0]?.message,
+      context: context?.(),
+    });
   });
+}
+
+/** A step of a capture that has ended, with the time that it took in milliseconds. */
+export interface StepRecord {
+  name: string;
+  ms: number;
+}
+
+/** The facts of a capture that ran out of time. Each time is in milliseconds. */
+export interface CaptureTimeoutFacts {
+  /** The step that ran at the deadline, and the time that it ran. */
+  step: string;
+  stepMs: number;
+  /** The steps that ended before it, in order. */
+  done: StepRecord[];
+  /** The time since the capture began, and the time that was left at that moment. */
+  elapsedMs: number;
+  leftAtStartMs: number;
+  /** The time between the deadline and the moment that the timer fired. A large value means that the process was starved. */
+  lateMs: number;
+  /** The text of the first request that the guard of the page refused. */
+  fault?: string | undefined;
+  /** The facts of the start of the browser, from the caller. */
+  context?: string | undefined;
+}
+
+/**
+ * The message of a capture that did not end before the deadline. It names the step at the deadline, the time of each
+ * earlier step, the time of the capture against the time that was left when it began, and how late the timer fired.
+ * Then a failure of the capture can be told apart: a slow early step, a stalled step, or a process that did not run.
+ */
+export function describeCaptureTimeout(facts: CaptureTimeoutFacts): string {
+  const seconds = (ms: number): string => (Math.max(0, ms) / 1000).toFixed(1);
+  const cause = facts.fault === undefined ? "" : `; the browser rejected a page request: ${facts.fault}`;
+  const earlier = facts.done.length === 0 ? "" : `; earlier steps: ${facts.done.map((d) => `${d.name} ${seconds(d.ms)} s`).join(", ")}`;
+  const budget = `; the capture ran ${seconds(facts.elapsedMs)} s of the ${seconds(facts.leftAtStartMs)} s that were left when it began`;
+  const late = `; the timer fired ${Math.max(0, Math.round(facts.lateMs))} ms after the deadline`;
+  const more = facts.context === undefined ? "" : `; ${facts.context}`;
+  return `the page did not load in time: the capture was at the step "${facts.step}" for ${seconds(facts.stepMs)} s${cause}${earlier}${budget}${late}${more}`;
 }
 
 /**
@@ -346,6 +398,10 @@ export async function capturePage(cdp: CdpConnection, req: HtmlPageRequest, dead
 interface CaptureStep {
   name: string;
   at: number;
+  /** The time that the capture began. */
+  began: number;
+  /** The steps that ended, with their times. */
+  done: StepRecord[];
   faults: Error[];
   /** Ends the capture at once with the error of a page that navigates away. */
   away: (err: RenderError) => void;
@@ -366,8 +422,10 @@ function samePage(url: string): boolean {
 
 async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureStep): Promise<HtmlPageResult> {
   const enter = (name: string): void => {
+    const now = Date.now();
+    step.done.push({ name: step.name, ms: now - step.at });
     step.name = name;
-    step.at = Date.now();
+    step.at = now;
   };
   const guard = new Interceptor(cdp, req.html, req.pinned ?? new Map(), req.policy);
   step.faults = guard.faults;
@@ -767,14 +825,23 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     state = watchChild(child, req.browser);
     const launched = Date.now();
     const address = await waitForBrowser(profile, state, deadline);
-    const portSeconds = ((Date.now() - launched) / 1000).toFixed(1);
+    const portMs = Date.now() - launched;
+    const portSeconds = (portMs / 1000).toFixed(1);
     const launch = state;
+    const browserState = (): string => (launch.exited ? `exited with ${launch.code ?? launch.signal}` : "is still running");
+    const connecting = Date.now();
     cdp = await connectCdp(address, deadline, undefined, () => {
       const browser = launch.exited ? `exited with ${launch.code ?? launch.signal}` : "is still running";
       return `the browser published its port ${portSeconds} s after the launch, and the browser ${browser}`;
     });
+    const socketSeconds = ((Date.now() - connecting) / 1000).toFixed(1);
     cdp.setDeadline(deadline);
-    result = await capturePage(cdp, req, deadline);
+    result = await capturePage(
+      cdp,
+      req,
+      deadline,
+      () => `the browser published its port ${portSeconds} s after the launch, the socket opened ${socketSeconds} s later, and the browser ${browserState()}`,
+    );
   } catch (err) {
     failed = true;
     primary = err;

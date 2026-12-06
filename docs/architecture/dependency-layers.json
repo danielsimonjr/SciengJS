@@ -1305,6 +1305,7 @@
           "PAGE_URL",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
+          "describeCaptureTimeout",
           "waitForExit",
           "killTree",
           "browserEnv",
@@ -1313,10 +1314,13 @@
         "interfaces": [
           "PinnedBytes",
           "HtmlPageResult",
+          "StepRecord",
+          "CaptureTimeoutFacts",
           "RenderDeps"
         ],
         "functions": [
           "capturePage",
+          "describeCaptureTimeout",
           "waitForExit",
           "killTree",
           "browserEnv",
