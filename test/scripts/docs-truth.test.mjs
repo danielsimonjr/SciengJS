@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { OUTPUT_FORMATS, INPUT_TYPES } from "../../src/types.ts";
 import { PAIRS } from "../../src/pairs.ts";
 import { runtimeClosure } from "../support/runtime-closure.mjs";
+import { entriesOf, entryProblems, importedNames, listedExports, moduleSpecifiers } from "../support/entry-points.mjs";
 
 const root = resolve(import.meta.dir, "..", "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -55,6 +57,97 @@ describe("the README", () => {
     const registry = (type) => PAIRS.filter((p) => p.type === type).map((p) => p.format).sort();
     expect(formatsOf("| STEP, IGES, BREP |")).toEqual(registry("step"));
     expect(formatsOf("| CAD document |")).toEqual(registry("cad"));
+  });
+});
+
+describe("the finder of module entries that the README does not document", () => {
+  const PKG = {
+    name: "@a/b",
+    exports: { ".": { default: "./dist/index.js" }, "./graph": { default: "./dist/graph/index.js" }, "./package.json": "./package.json" },
+  };
+  const entry = (specifier, name = "x") =>
+    `### \`${specifier}\`\n\n\`\`\`js\nimport { ${name} } from "${specifier}";\n\`\`\`\n\nMain exports: \`${name}\`.\n\nUse it when you need ${name}.\n`;
+  const COMPLETE = `${entry("@a/b")}\n${entry("@a/b/graph")}`;
+  const problems = (section, readme = section) => entryProblems({ pkg: PKG, section, readme });
+
+  test("a module entry is a key of exports with an object target, and a file entry is not", () => {
+    expect(moduleSpecifiers(PKG)).toEqual(["@a/b", "@a/b/graph"]);
+  });
+
+  test("a section with one entry for each module entry has no problem", () => {
+    expect(problems(COMPLETE)).toEqual([]);
+  });
+
+  test("a module entry with no entry in the section is reported", () => {
+    expect(problems(entry("@a/b"))).toEqual(["@a/b/graph: the section has no entry"]);
+  });
+
+  test("a name outside the section does not count as an entry", () => {
+    const outside = `${entry("@a/b")}\nThe subpath @a/b/graph is not here.`;
+    expect(problems(outside, `${outside}\n${entry("@a/b/graph")}`)).toEqual(["@a/b/graph: the section has no entry"]);
+  });
+
+  test("an entry for a longer name does not stand for a shorter name", () => {
+    const longer = `${entry("@a/b")}\n${entry("@a/b/graphs")}`;
+    expect(problems(longer)).toContain("@a/b/graph: the section has no entry");
+  });
+
+  test("an entry with no import line, no list of exports or no sentence about the use is reported", () => {
+    const bare = `${entry("@a/b")}\n### \`@a/b/graph\`\n\nThe text of an entry.\n`;
+    expect(problems(bare)).toEqual([
+      "@a/b/graph: the entry has no import line that names an export",
+      '@a/b/graph: the entry has no "Main exports:" paragraph with a name',
+      '@a/b/graph: the entry has no "Use it when" sentence',
+    ]);
+  });
+
+  test("an import line of another specifier does not count", () => {
+    const wrong = `${entry("@a/b")}\n${entry("@a/b/graph").replace('from "@a/b/graph"', 'from "@a/b"')}`;
+    expect(problems(wrong)).toEqual(["@a/b/graph: the entry has no import line that names an export"]);
+  });
+
+  test("a specifier that the README names and package.json does not export is reported", () => {
+    expect(problems(COMPLETE, `${COMPLETE}\nSee @a/b/gone for more.`)).toEqual(["@a/b/gone: the README names it, but package.json does not export it"]);
+  });
+
+  test("the readers take the names of the import line and of the list", () => {
+    const text = entry("@a/b/graph", "dotToSvg, other");
+    expect(importedNames(text, "@a/b/graph")).toEqual(["dotToSvg", "other"]);
+    expect(importedNames(text, "@a/b")).toBeUndefined();
+    expect(listedExports("Main exports: `a`, `b`\nand `c`.\n\nUse `d`.")).toEqual(["a", "b", "c"]);
+    expect([...entriesOf(`intro\n${COMPLETE}`).keys()]).toEqual(["@a/b", "@a/b/graph"]);
+  });
+});
+
+describe("the package entry points of the README", () => {
+  const entryPoints = section(readme, "## Package entry points");
+  const entries = entriesOf(entryPoints);
+  /** The source index of a module entry: `./dist/graph/index.js` is `src/graph/index.ts`. */
+  const sourceOf = (specifier) => {
+    const key = specifier === packageJson.name ? "." : `.${specifier.slice(packageJson.name.length)}`;
+    return packageJson.exports[key].default.replace(/^\.\/dist\//, "src/").replace(/\.js$/, ".ts");
+  };
+
+  test("each module entry of package.json has an entry, and the README names no other entry", () => {
+    expect(entryProblems({ pkg: packageJson, section: entryPoints, readme })).toEqual([]);
+  });
+
+  test("each name of an import line is a value export of the module", async () => {
+    const missing = [];
+    for (const [specifier, text] of entries) {
+      const module = await import(pathToFileURL(join(root, sourceOf(specifier))).href);
+      for (const name of importedNames(text, specifier) ?? []) if (!(name in module)) missing.push(`${specifier}: ${name}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  test("each name of a list of main exports appears in the index of the module", () => {
+    const missing = [];
+    for (const [specifier, text] of entries) {
+      const index = read(sourceOf(specifier));
+      for (const name of listedExports(text) ?? []) if (!new RegExp(`\\b${name}\\b`).test(index)) missing.push(`${specifier}: ${name}`);
+    }
+    expect(missing).toEqual([]);
   });
 });
 
