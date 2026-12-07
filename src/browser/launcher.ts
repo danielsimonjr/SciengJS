@@ -2,6 +2,7 @@ import { spawn, type ChildProcess, type SpawnOptions } from "node:child_process"
 import { EventEmitter } from "node:events";
 import type { MessagePort } from "node:worker_threads";
 import { startTimer } from "../timer.ts";
+import type { BrowserRecord } from "./profile.ts";
 
 /**
  * The part of a started browser process that the render reads: its id, its exit and its start error. A `ChildProcess`
@@ -148,4 +149,22 @@ export async function waitForExits(children: readonly ChildProcess[], deadline: 
     ),
   );
   return open.filter((child) => child.exitCode === null && child.signalCode === null).map((child) => child.pid as number);
+}
+
+/** The check that tells whether the id of a record still names the browser of a job. `undefined` means that it could not run. */
+export type RecordCheck = (record: BrowserRecord, folder: string) => boolean | undefined;
+
+/**
+ * The record check of a parent that started the browsers of a job. A child whose exit the parent has not read is the
+ * browser of the record: the system cannot give its id to another process while the parent holds the process (Windows
+ * keeps the handle open, POSIX keeps the zombie). A child whose exit the parent read is gone, so no kill. Only an id that
+ * no child of the parent has goes to `fallback`, which lists the processes. On a loaded host a listing through PowerShell
+ * takes seconds and blocks the event loop of the parent, so the reap avoids it when the parent knows the answer.
+ */
+export function parentRecordCheck(children: readonly BrowserProcess[], fallback: RecordCheck): RecordCheck {
+  return (record, folder) => {
+    const child = children.find((entry) => entry.pid === record.pid);
+    if (child === undefined) return fallback(record, folder);
+    return child.exitCode === null && child.signalCode === null;
+  };
 }

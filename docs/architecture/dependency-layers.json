@@ -847,6 +847,13 @@
             "imports": [
               "startTimer"
             ]
+          },
+          {
+            "file": "./profile.ts",
+            "imports": [
+              "BrowserRecord"
+            ],
+            "typeOnly": true
           }
         ],
         "workspaceDependencies": [],
@@ -857,7 +864,8 @@
           "isLaunchRequest",
           "parentLauncher",
           "serveLaunch",
-          "waitForExits"
+          "waitForExits",
+          "parentRecordCheck"
         ],
         "interfaces": [
           "BrowserProcess",
@@ -869,7 +877,8 @@
           "isLaunchRequest",
           "parentLauncher",
           "serveLaunch",
-          "waitForExits"
+          "waitForExits",
+          "parentRecordCheck"
         ],
         "constants": [
           "spawnHere"
@@ -1198,6 +1207,7 @@
           {
             "module": "fs",
             "imports": [
+              "readdirSync",
               "readFileSync",
               "existsSync"
             ]
@@ -1262,6 +1272,7 @@
             "file": "./launcher.ts",
             "imports": [
               "launchBrowser",
+              "parentRecordCheck",
               "BrowserProcess"
             ]
           },
@@ -1269,6 +1280,7 @@
             "file": "./processes.ts",
             "imports": [
               "groupHasLiveProcess",
+              "isRecordedBrowser",
               "waitForGroupsGone"
             ]
           },
@@ -1303,6 +1315,7 @@
           "MAX_BLOCKED_URLS",
           "MAX_BLOCKED_URL_CHARS",
           "PAGE_URL",
+          "portTimeoutMessage",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
           "describeCaptureTimeout",
@@ -1314,11 +1327,13 @@
         "interfaces": [
           "PinnedBytes",
           "HtmlPageResult",
+          "PortWait",
           "StepRecord",
           "CaptureTimeoutFacts",
           "RenderDeps"
         ],
         "functions": [
+          "portTimeoutMessage",
           "capturePage",
           "describeCaptureTimeout",
           "waitForExit",
@@ -6881,8 +6896,15 @@
             "file": "../browser/launcher.ts",
             "imports": [
               "isLaunchRequest",
+              "parentRecordCheck",
               "serveLaunch",
               "waitForExits"
+            ]
+          },
+          {
+            "file": "../browser/processes.ts",
+            "imports": [
+              "isRecordedBrowser"
             ]
           }
         ],

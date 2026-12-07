@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 491,
     "totalModules": 3,
-    "totalExports": 1118
+    "totalExports": 1122
   },
   "modules": {
     "tools": {
@@ -1222,6 +1222,13 @@
               "startTimer"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "BrowserRecord"
+            ],
+            "typeOnly": true
           }
         ],
         "exports": [
@@ -1235,7 +1242,9 @@
           "isLaunchRequest",
           "parentLauncher",
           "serveLaunch",
-          "waitForExits"
+          "waitForExits",
+          "RecordCheck",
+          "parentRecordCheck"
         ]
       },
       "src/browser/page.ts": {
@@ -1477,6 +1486,7 @@
             "file": "src/browser/launcher.ts",
             "imports": [
               "launchBrowser",
+              "parentRecordCheck",
               "BrowserProcess"
             ],
             "typeOnly": false
@@ -1485,6 +1495,7 @@
             "file": "src/browser/processes.ts",
             "imports": [
               "groupHasLiveProcess",
+              "isRecordedBrowser",
               "waitForGroupsGone"
             ],
             "typeOnly": false
@@ -1526,6 +1537,8 @@
           "PinnedBytes",
           "HtmlPageRequest",
           "HtmlPageResult",
+          "PortWait",
+          "portTimeoutMessage",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
           "StepRecord",
@@ -6375,8 +6388,16 @@
             "file": "src/browser/launcher.ts",
             "imports": [
               "isLaunchRequest",
+              "parentRecordCheck",
               "serveLaunch",
               "waitForExits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/processes.ts",
+            "imports": [
+              "isRecordedBrowser"
             ],
             "typeOnly": false
           }
@@ -9901,9 +9922,18 @@
             "imports": [
               "isLaunchRequest",
               "parentLauncher",
+              "parentRecordCheck",
               "serveLaunch",
               "waitForExits",
+              "BrowserProcess",
               "LaunchEvent"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "portTimeoutMessage"
             ],
             "typeOnly": false
           }
@@ -16077,8 +16107,8 @@
     "totalTypeScriptFiles": 491,
     "totalSourceFiles": 491,
     "totalModules": 3,
-    "totalLinesOfCode": 63521,
-    "totalExports": 1118,
+    "totalLinesOfCode": 63676,
+    "totalExports": 1122,
     "entryRoots": 135,
     "reachableFiles": 136,
     "dormantFiles": 7,
@@ -16086,17 +16116,17 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 145,
+    "totalTypeOnlyImports": 146,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 70,
+    "unusedExportsCount": 72,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 199,
-    "totalFunctions": 508,
+    "totalInterfaces": 200,
+    "totalFunctions": 510,
     "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 138,

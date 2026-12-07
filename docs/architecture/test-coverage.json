@@ -253,6 +253,7 @@
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-env.test.ts",
       "test/unit/browser-kill-tree.test.ts",
+      "test/unit/browser-launcher.test.ts",
       "test/unit/browser-wait-exit.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts"
@@ -1247,7 +1248,8 @@
       "src/browser/render.ts"
     ],
     "test/unit/browser-launcher.test.ts": [
-      "src/browser/launcher.ts"
+      "src/browser/launcher.ts",
+      "src/browser/render.ts"
     ],
     "test/unit/browser-page.test.ts": [
       "src/browser/page.ts",

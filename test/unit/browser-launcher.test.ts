@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import type { ChildProcess } from "node:child_process";
 import { MessageChannel } from "node:worker_threads";
-import { isLaunchRequest, parentLauncher, serveLaunch, waitForExits, type LaunchEvent } from "../../src/browser/launcher.ts";
+import { isLaunchRequest, parentLauncher, parentRecordCheck, serveLaunch, waitForExits, type BrowserProcess, type LaunchEvent } from "../../src/browser/launcher.ts";
+import { portTimeoutMessage } from "../../src/browser/render.ts";
 
 /** A parent side on the other end of the channel: it serves each launch request and keeps each started process. */
 function parentSide(): { launch: ReturnType<typeof parentLauncher>; started: ChildProcess[]; close: () => void } {
@@ -64,4 +65,33 @@ describe("the launcher of a worker: the parent starts the browser and sends its 
       side.close();
     }
   }, 30000);
+});
+
+describe("parentRecordCheck: the parent answers for the browsers that it started", () => {
+  const child = (pid: number, exitCode: number | null) => ({ pid, exitCode, signalCode: null }) as unknown as BrowserProcess;
+  const refuse = (): boolean | undefined => {
+    throw new Error("the check listed the processes");
+  };
+  test("a child with no exit is the browser, and the fallback does not run", () => {
+    expect(parentRecordCheck([child(41, null)], refuse)({ pid: 41, image: "chrome.exe" }, "job")).toBe(true);
+  });
+  test("a child whose exit the parent read is not the browser, and the fallback does not run", () => {
+    expect(parentRecordCheck([child(42, 0)], refuse)({ pid: 42, image: "chrome.exe" }, "job")).toBe(false);
+  });
+  test("an id that no child has goes to the fallback", () => {
+    expect(parentRecordCheck([child(43, null)], () => undefined)({ pid: 44, image: "chrome.exe" }, "job")).toBeUndefined();
+  });
+});
+
+describe("portTimeoutMessage: the port wait tells a slow start from a hung one", () => {
+  test("the message names the launch delay, the wait, the port file, the browser state and the profile", () => {
+    const text = portTimeoutMessage({ launchMs: 1234, waitedMs: 46766, fileSeen: true, readError: "EBUSY", running: true, entries: ["Default", "Local State"] });
+    expect(text).toBe(
+      "the browser did not publish its DevTools port in time: the launch came 1.2 s after the render start, the wait took 46.8 s, " +
+        "the port file existed (last read error EBUSY), the browser is still running, and the profile holds: Default, Local State",
+    );
+    expect(portTimeoutMessage({ launchMs: 0, waitedMs: 0, fileSeen: false, running: false, entries: [] })).toContain(
+      "the port file never existed, the browser has exited, and the profile holds: none",
+    );
+  });
 });

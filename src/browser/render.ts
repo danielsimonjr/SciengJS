@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { DEFAULT_PROFILE_REMOVE_MS } from "../config.ts";
 import { RenderError, withCleanupFailure } from "../errors.ts";
@@ -8,8 +8,8 @@ import { CdpConnection, connectCdp } from "./cdp.ts";
 import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
 import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
-import { launchBrowser, type BrowserProcess } from "./launcher.ts";
-import { groupHasLiveProcess, waitForGroupsGone } from "./processes.ts";
+import { launchBrowser, parentRecordCheck, type BrowserProcess } from "./launcher.ts";
+import { groupHasLiveProcess, isRecordedBrowser, waitForGroupsGone } from "./processes.ts";
 import { forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
 import { reapJob, type ReapDeps } from "./reap.ts";
 import { startRefusingProxy, type RefusingProxy } from "./proxy.ts";
@@ -139,9 +139,46 @@ function watchChild(child: BrowserProcess, browser: string): LaunchState {
   return state;
 }
 
-/** Waits for the DevTools port file. Returns the WebSocket address of the browser. */
-async function waitForBrowser(profile: string, state: LaunchState, deadline: number): Promise<string> {
+/** What the wait for the port file saw. The E_TIMEOUT message of the wait reports it. */
+export interface PortWait {
+  /** Milliseconds from the start of the render to the launch of the browser. */
+  launchMs: number;
+  /** Milliseconds from the launch to the deadline. */
+  waitedMs: number;
+  /** True when the port file existed at one look. */
+  fileSeen: boolean;
+  /** The code of the last read of the port file that failed, if any. */
+  readError?: string;
+  /** True when the browser process still ran at the deadline. */
+  running: boolean;
+  /** The entries of the profile folder at the deadline. */
+  entries: readonly string[];
+}
+
+/** The E_TIMEOUT message of the wait for the port file. It names each fact that tells a slow start from a hung one. */
+export function portTimeoutMessage(wait: PortWait): string {
+  const file = wait.fileSeen ? `the port file existed${wait.readError === undefined ? "" : ` (last read error ${wait.readError})`}` : "the port file never existed";
+  const entries = wait.entries.length === 0 ? "none" : wait.entries.slice(0, 20).join(", ");
+  return (
+    `the browser did not publish its DevTools port in time: the launch came ${(wait.launchMs / 1000).toFixed(1)} s after the render start, ` +
+    `the wait took ${(wait.waitedMs / 1000).toFixed(1)} s, ${file}, the browser ${wait.running ? "is still running" : "has exited"}, and the profile holds: ${entries}`
+  );
+}
+
+function profileEntries(profile: string): string[] {
+  try {
+    return readdirSync(profile);
+  } catch (err) {
+    return [`(cannot read: ${(err as NodeJS.ErrnoException).code ?? "error"})`];
+  }
+}
+
+/** Waits for the DevTools port file. Returns the WebSocket address of the browser. `launchMs` is the launch delay for the message. */
+async function waitForBrowser(profile: string, state: LaunchState, deadline: number, launchMs: number): Promise<string> {
   const file = join(profile, PORT_FILE);
+  const started = Date.now();
+  let fileSeen = false;
+  let readError: string | undefined;
   for (;;) {
     if (state.error !== undefined) {
       throw new RenderError("E_STAGE_MISSING", `cannot start the browser at ${state.browser}: ${state.error.message}`);
@@ -153,6 +190,7 @@ async function waitForBrowser(profile: string, state: LaunchState, deadline: num
       );
     }
     if (existsSync(file)) {
+      fileSeen = true;
       try {
         const lines = readFileSync(file, "utf8").split(/\r?\n/);
         const port = Number(lines[0]);
@@ -160,11 +198,14 @@ async function waitForBrowser(profile: string, state: LaunchState, deadline: num
           return `ws://127.0.0.1:${port}${lines[1]}`;
         }
       } catch (err) {
-        if (!HELD_READ_CODES.has((err as NodeJS.ErrnoException).code ?? "")) throw err;
+        readError = (err as NodeJS.ErrnoException).code ?? "";
+        if (!HELD_READ_CODES.has(readError)) throw err;
       }
     }
     if (Date.now() >= deadline) {
-      throw new RenderError("E_TIMEOUT", "the browser did not publish its DevTools port in time");
+      const wait: PortWait = { launchMs, waitedMs: Date.now() - started, fileSeen, running: !state.exited, entries: profileEntries(profile) };
+      if (readError !== undefined) wait.readError = readError;
+      throw new RenderError("E_TIMEOUT", portTimeoutMessage(wait));
     }
     await sleep(POLL_MS);
   }
@@ -824,7 +865,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     }
     state = watchChild(child, req.browser);
     const launched = Date.now();
-    const address = await waitForBrowser(profile, state, deadline);
+    const address = await waitForBrowser(profile, state, deadline, launched - (deadline - pageBudgetMs));
     const portMs = Date.now() - launched;
     const portSeconds = (portMs / 1000).toFixed(1);
     const launch = state;
@@ -891,7 +932,10 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     // recorded id, and the folder goes. A problem of that reap is a failure of the cleanup, with the path of the folder.
     const job = ownJob;
     await step(async () => {
-      const problems = await (deps.reapJob ?? reapJob)(job, profileRemoveMs, { mustSweep: !IS_WINDOWS });
+      const problems = await (deps.reapJob ?? reapJob)(job, profileRemoveMs, {
+        mustSweep: !IS_WINDOWS,
+        isRecordedBrowser: parentRecordCheck(started === undefined ? [] : [started], isRecordedBrowser),
+      });
       if (problems.length > 0) throw new RenderError("E_INTERNAL", `cleanup of the job folder ${job} failed: ${problems.join("; ")}`);
     });
   }
