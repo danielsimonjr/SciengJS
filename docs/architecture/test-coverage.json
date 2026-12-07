@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 214,
+    "totalTestFiles": 215,
     "testedCount": 107,
     "untestedCount": 34,
     "coveragePercent": "75.9",
@@ -1904,6 +1904,7 @@
       "src/tex/preamble.ts",
       "src/tex/stage.ts"
     ],
+    "test/unit/tex-render-budget.test.ts": [],
     "test/unit/tex-render-gate.test.ts": [],
     "test/unit/tex-specials.test.ts": [
       "src/tex/specials.ts"

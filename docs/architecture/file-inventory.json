@@ -1,11 +1,11 @@
 {
-  "totalFiles": 483,
+  "totalFiles": 484,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 293,
+    "test": 294,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 142,
-    "tests": 293
+    "tests": 294
   },
   "byPackage": {
-    "(root)": 348,
+    "(root)": 349,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -2988,6 +2988,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 289
+    },
+    {
+      "file": "test/unit/tex-render-budget.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
     },
     {
       "file": "test/unit/tex-render-gate.test.ts",
