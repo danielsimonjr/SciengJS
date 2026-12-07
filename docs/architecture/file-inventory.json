@@ -1,11 +1,11 @@
 {
-  "totalFiles": 490,
+  "totalFiles": 491,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 136,
     "test-only": 0,
     "orphan": 7,
-    "test": 299,
+    "test": 300,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 143,
-    "tests": 299
+    "tests": 300
   },
   "byPackage": {
-    "(root)": 354,
+    "(root)": 355,
     "@danielsimonjr/sciengjs": 136
   },
   "files": [
@@ -1489,7 +1489,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 158
+      "loc": 251
     },
     {
       "file": "test/scripts/embedded-version-lib.test.mjs",
@@ -1665,6 +1665,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 62
+    },
+    {
+      "file": "test/support/entry-points.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 63
     },
     {
       "file": "test/support/gallery.ts",

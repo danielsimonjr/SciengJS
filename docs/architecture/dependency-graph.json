@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 490,
+    "totalFiles": 491,
     "totalModules": 3,
-    "totalExports": 1113
+    "totalExports": 1118
   },
   "modules": {
     "tools": {
@@ -8221,7 +8221,8 @@
         ],
         "nodeDependencies": [
           "node:fs",
-          "node:path"
+          "node:path",
+          "node:url"
         ],
         "internalDependencies": [
           {
@@ -8243,6 +8244,17 @@
             "file": "test/support/runtime-closure.mjs",
             "imports": [
               "runtimeClosure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/entry-points.mjs",
+            "imports": [
+              "entriesOf",
+              "entryProblems",
+              "importedNames",
+              "listedExports",
+              "moduleSpecifiers"
             ],
             "typeOnly": false
           }
@@ -8734,6 +8746,18 @@
         "exports": [
           "starPrism",
           "EDGE_PARTS"
+        ]
+      },
+      "test/support/entry-points.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "moduleSpecifiers",
+          "entriesOf",
+          "importedNames",
+          "listedExports",
+          "entryProblems"
         ]
       },
       "test/support/gallery.ts": {
@@ -16050,11 +16074,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 490,
-    "totalSourceFiles": 490,
+    "totalTypeScriptFiles": 491,
+    "totalSourceFiles": 491,
     "totalModules": 3,
-    "totalLinesOfCode": 63365,
-    "totalExports": 1113,
+    "totalLinesOfCode": 63521,
+    "totalExports": 1118,
     "entryRoots": 135,
     "reachableFiles": 136,
     "dormantFiles": 7,
@@ -16072,7 +16096,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
     "totalInterfaces": 199,
-    "totalFunctions": 503,
+    "totalFunctions": 508,
     "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 138,

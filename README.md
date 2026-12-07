@@ -197,9 +197,11 @@ await render({ type: "dot", source, format: "png" }, { timeoutMs: 10000, maxMemo
 
 The heap limit holds under Node. Bun runs the engine, but Bun does not enforce the heap limit of a worker.
 
-## Stage subpaths
+## Package entry points
 
-A caller that needs only one stage can import the subpath of that stage:
+The root entry holds `render`. Each other module entry of `package.json` holds the functions of one stage. The entry `./package.json` exports the file `package.json` and holds no module.
+
+A caller that needs only one stage can import the entry of that stage:
 
 ```js
 import { dotToSvg } from "@danielsimonjr/sciengjs/graph";
@@ -210,6 +212,116 @@ const png = await svgToPng(svg, { scale: 1, maxMemoryMb: 512 });
 ```
 
 A subpath call runs in the calling thread, without the worker and its limits. Use `render` for input that you do not trust.
+
+### `@danielsimonjr/sciengjs`
+
+```js
+import { render, capabilities } from "@danielsimonjr/sciengjs";
+```
+
+Main exports: `render`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
+
+Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
+
+### `@danielsimonjr/sciengjs/graph`
+
+```js
+import { dotToSvg } from "@danielsimonjr/sciengjs/graph";
+```
+
+Main exports: `dotToSvg` and the type `DotSvgResult`.
+
+Use it when you need only the SVG of a DOT graph. `dotToSvg` gives `{ svg, warnings }`. The call uses no worker and returns no `RenderResult`.
+
+### `@danielsimonjr/sciengjs/raster`
+
+```js
+import { svgToPng } from "@danielsimonjr/sciengjs/raster";
+```
+
+Main exports: `svgToPng`, `isFontFile`, `MAX_PNG_PIXEL_MB` and the type `SvgToPngOptions`.
+
+Use it when you already hold SVG text from any source and want PNG bytes. `svgToPng` needs the options `scale` and `maxMemoryMb`. The option `font` takes the bytes of one font file. A PNG that needs more pixel memory than `maxMemoryMb` or `MAX_PNG_PIXEL_MB` rejects with `E_LIMIT`.
+
+### `@danielsimonjr/sciengjs/browser`
+
+```js
+import { renderHtmlPage } from "@danielsimonjr/sciengjs/browser";
+```
+
+Main exports: `renderHtmlPage`, `CdpConnection`, `forcedBrowserFlags`, `startRefusingProxy` and the types `HtmlPageRequest` and `HtmlPageResult`.
+
+Use it when you draw one HTML page with a browser that you name. The request of `renderHtmlPage` holds the path of the browser (`browser`), the time limit (`timeoutMs`) and the format: `png`, `pdf`, `svg` or `dom`. The client refuses each request that is not the page. The result holds the bytes and the refused URLs.
+
+### `@danielsimonjr/sciengjs/mermaid`
+
+```js
+import { renderMermaidSvg } from "@danielsimonjr/sciengjs/mermaid";
+```
+
+Main exports: `renderMermaidSvg`, `prepare`, `parseClassDiagram`, `parseStateDiagram`, `parseSequenceDiagram`, `layoutSequence`, `classToDot` and `stateToDot`.
+
+Use it when you draw a class, state or sequence diagram without a browser, or when you read the model of such a diagram. `renderMermaidSvg` gives `{ svg, warnings }`. A Mermaid type that the native layouts do not draw rejects with `E_UNSUPPORTED`. `render` sends those types to the browser stage.
+
+### `@danielsimonjr/sciengjs/math`
+
+```js
+import { mathToSvg } from "@danielsimonjr/sciengjs/math";
+```
+
+Main exports: `mathToSvg` and the type `MathOptions`.
+
+Use it when you need the SVG of one formula in inline style. `render` always draws display style. `mathToSvg(source, { display: false })` draws inline style and returns the SVG text.
+
+### `@danielsimonjr/sciengjs/plot`
+
+```js
+import { plotToSvg, bode } from "@danielsimonjr/sciengjs/plot";
+```
+
+Main exports: `plotToSvg`, `readPlotFigure`, `bode`, `step`, `impulse`, `poleZero`, `nyquist`, `rootLocus`, `linearTicks` and `logTicks`.
+
+Use it when you compute a control plot or read a Plotly figure in your own code. Each control helper returns `{ figure, numbers }`. See [Control helpers](#control-helpers). `plotToSvg` returns the SVG text of a figure and its warnings.
+
+### `@danielsimonjr/sciengjs/html`
+
+```js
+import { htmlToMarkdown } from "@danielsimonjr/sciengjs/html";
+```
+
+Main exports: `htmlToMarkdown`.
+
+Use it when you need only the Markdown text of an HTML string. `htmlToMarkdown(html)` reads the page with parse5 and starts no browser. The option `assetPrefix` sets the path prefix of each asset link.
+
+### `@danielsimonjr/sciengjs/mesh`
+
+```js
+import { cad, readCad, writeGlb } from "@danielsimonjr/sciengjs/mesh";
+```
+
+Main exports: `cad`, `readCad`, `writeGlb`, `writeStl`, `write3mf`, `writeDxf`, `buildCad`, `drawCad`, `measureCad` and `parseCadDocument`.
+
+Use it when you build a CAD document with the `cad` builder, or when you read STEP, IGES or BREP bytes to meshes. `writeGlb`, `writeStl` and `write3mf` turn meshes into bytes. `writeDxf` turns contours into DXF bytes. `buildCad`, `drawCad` and `measureCad` run a CAD document without the worker.
+
+### `@danielsimonjr/sciengjs/sysml`
+
+```js
+import { parseSysml, renderSysmlSvg } from "@danielsimonjr/sciengjs/sysml";
+```
+
+Main exports: `renderSysmlSvg`, `parseSysml`, `sysmlToDot`, `readSysmlOptions`, `tokenize` and `baseChain`.
+
+Use it when you read a SysML source into a model for your own tool, or when you draw a view without the worker. `parseSysml` gives a `SysmlModel`. `renderSysmlSvg` takes the options `view`, `root` and `lenient`.
+
+### `@danielsimonjr/sciengjs/tex`
+
+```js
+import { renderTikzSvg, detectBundles } from "@danielsimonjr/sciengjs/tex";
+```
+
+Main exports: `renderTikzSvg`, `renderTex`, `detectBundles`, `loadBundles`, `TexTree`, `TexHost`, `runProgram` and `dviToSvg`.
+
+Use it when you run the TeX engine in your own program. `renderTikzSvg(source, options, settings)` takes the bundle folder, the bundle URL, `allowNetwork` and the time limit as arguments. The other exports give the engine parts: the file tree, the host, the DVI reader and the bundle manager.
 
 ## Mermaid
 

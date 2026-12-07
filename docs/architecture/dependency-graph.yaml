@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 490
+  totalFiles: 491
   totalModules: 3
-  totalExports: 1113
+  totalExports: 1118
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -5644,6 +5644,7 @@ modules:
       nodeDependencies:
         - node:fs
         - node:path
+        - node:url
       internalDependencies:
         - file: src/types.ts
           imports:
@@ -5657,6 +5658,14 @@ modules:
         - file: test/support/runtime-closure.mjs
           imports:
             - runtimeClosure
+          typeOnly: false
+        - file: test/support/entry-points.mjs
+          imports:
+            - entriesOf
+            - entryProblems
+            - importedNames
+            - listedExports
+            - moduleSpecifiers
           typeOnly: false
       exports: []
     test/scripts/embedded-version-lib.test.mjs:
@@ -6005,6 +6014,16 @@ modules:
       exports:
         - starPrism
         - EDGE_PARTS
+    test/support/entry-points.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - moduleSpecifiers
+        - entriesOf
+        - importedNames
+        - listedExports
+        - entryProblems
     test/support/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -10639,11 +10658,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 490
-  totalSourceFiles: 490
+  totalTypeScriptFiles: 491
+  totalSourceFiles: 491
   totalModules: 3
-  totalLinesOfCode: 63365
-  totalExports: 1113
+  totalLinesOfCode: 63521
+  totalExports: 1118
   entryRoots: 135
   reachableFiles: 136
   dormantFiles: 7
@@ -10661,7 +10680,7 @@ statistics:
   typeOnlyFilesInCycles: 2
   totalClasses: 13
   totalInterfaces: 199
-  totalFunctions: 503
+  totalFunctions: 508
   totalTypeGuards: 10
   totalEnums: 0
   totalConstants: 138
