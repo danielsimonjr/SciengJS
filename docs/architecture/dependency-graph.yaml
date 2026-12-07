@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 483
+  totalFiles: 484
   totalModules: 3
   totalExports: 1102
 modules:
@@ -10219,6 +10219,18 @@ modules:
             - wrapSource
           typeOnly: false
       exports: []
+    test/unit/tex-render-budget.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/tex-render-gate.mjs
+          imports:
+            - median
+          typeOnly: false
+      exports: []
     test/unit/tex-render-gate.test.ts:
       externalDependencies:
         - bun:test
@@ -10493,10 +10505,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 483
-  totalSourceFiles: 483
+  totalTypeScriptFiles: 484
+  totalSourceFiles: 484
   totalModules: 3
-  totalLinesOfCode: 62669
+  totalLinesOfCode: 62753
   totalExports: 1102
   entryRoots: 134
   reachableFiles: 135
