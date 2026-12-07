@@ -71,7 +71,7 @@ test("the notices name every runtime dependency of the pinned Mermaid build, and
 
 const SPEC = join(ROOT, "docs", "superpowers", "specs", "2026-11-01-scieng-engine-design.md");
 
-/** The package name in the jsDelivr URL of a pinned build: `mermaid` for .../npm/mermaid@11.17.2/... */
+/** The package name in the jsDelivr URL of a pinned build: `mermaid` for .../npm/mermaid@<version>/... */
 const packageOf = (url: string): string => /\/npm\/([^@/]+)@/.exec(url)![1]!;
 
 test("the design names the libraries of the asset list that the client fulfils: Mermaid and Three.js", () => {

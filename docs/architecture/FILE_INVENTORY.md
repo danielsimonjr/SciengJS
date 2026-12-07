@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 482
+**Total files**: 483
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 135 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 292 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 293 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **482** | |
+| **Total** | **483** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 142 |
-| `tests` | 292 |
+| `tests` | 293 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 347 |
+| `(root)` | 348 |
 | `@danielsimonjr/sciengjs` | 135 |
 
 ## All files
@@ -232,7 +232,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/backends/tex-source.mjs` | (root) | tests | test | 28 |
 | `test/node/backends/throws.mjs` | (root) | tests | test | 27 |
 | `test/node/backends/wasm-grow.mjs` | (root) | tests | test | 15 |
-| `test/node/browser-gates.mjs` | (root) | tests | test | 277 |
+| `test/node/browser-gates.mjs` | (root) | tests | test | 292 |
 | `test/node/browser-lifetime.node.mjs` | (root) | tests | test | 34 |
 | `test/node/browser-probe.mjs` | (root) | tests | test | 207 |
 | `test/node/browser-probe.node.mjs` | (root) | tests | test | 82 |
@@ -258,6 +258,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/mutation-plan.test.mjs` | (root) | tests | test | 93 |
 | `test/scripts/own-temp-child.test.mjs` | (root) | tests | test | 82 |
 | `test/scripts/package-scripts.test.mjs` | (root) | tests | test | 65 |
+| `test/scripts/pin-literals.test.mjs` | (root) | tests | test | 108 |
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 848 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
@@ -328,7 +329,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
 | `test/unit/browser-launcher.test.ts` | (root) | tests | test | 67 |
-| `test/unit/browser-page.test.ts` | (root) | tests | test | 46 |
+| `test/unit/browser-page.test.ts` | (root) | tests | test | 47 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
 | `test/unit/browser-pinned.test.ts` | (root) | tests | test | 99 |
 | `test/unit/browser-profile.test.ts` | (root) | tests | test | 125 |

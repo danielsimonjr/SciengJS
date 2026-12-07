@@ -131,6 +131,21 @@ const net = await renderSampled("network-png", { format: "png", html: NETWORK_PA
 const netSize = pngSize(net.result.bytes);
 gate("network-page-refused", net.result.blocked.length === 2 && netSize.width === 400 && netSize.height === 300, { blocked: net.result.blocked.length, ...netSize });
 await renderSampled("network-pdf", { format: "pdf", html: NETWORK_PAGE, width: 400, height: 300, scale: 1 });
+// A real pinned page. The page names the CDN address of the pinned Mermaid build, and the client answers that address
+// from the copy in the package. The render needs no route off the host. In the namespace it passes only when the
+// client serves the local copy, so the gate shows a render with the network off.
+const { mermaidPageHtml } = await import(pathToFileURL(join(distDir, "browser", "page.js")).href);
+const { MERMAID_CDN_URL } = await import(pathToFileURL(join(distDir, "browser", "pinned.js")).href);
+const { pinnedMermaid } = await import(pathToFileURL(join(distDir, "mermaid", "browser.js")).href);
+const { DEFAULT_ASSETS_URL } = await import(pathToFileURL(join(distDir, "config.js")).href);
+const pinnedRender = await renderSampled("mermaid-pinned", {
+  format: "svg",
+  awaitDone: true,
+  html: mermaidPageHtml("flowchart LR\nA --> B", MERMAID_CDN_URL),
+  pinned: pinnedMermaid(DEFAULT_ASSETS_URL),
+});
+const pinnedSvg = Buffer.from(pinnedRender.result.bytes).toString("utf8");
+gate("mermaid-pinned-offline", pinnedRender.result.blockedCount === 0 && pinnedSvg.includes("<svg"), { blocked: pinnedRender.result.blockedCount, bytes: pinnedRender.result.bytes.length });
 const big = await renderSampled("large-png", { format: "png", html: BIG_PAGE, width: 2000, height: 1500, scale: 2 });
 gate("large-tree-renderers", big.renderers > 0, { renderers: big.renderers });
 const size = pngSize(big.result.bytes);

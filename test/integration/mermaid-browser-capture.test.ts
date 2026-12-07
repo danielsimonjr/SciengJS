@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { render } from "../../src/index.ts";
 import { mermaidPageHtml } from "../../src/browser/page.ts";
-import { MERMAID_CDN_URL } from "../../src/browser/pinned.ts";
+import { MERMAID_CDN_URL, MERMAID_VERSION } from "../../src/browser/pinned.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
 import { pinnedMermaid } from "../../src/mermaid/browser.ts";
 import { mermaidAssets } from "../support/assets-fixture.ts";
@@ -91,7 +91,7 @@ describe.skipIf(!haveBrowser)("the capture of a Mermaid diagram in the browser s
   }, 120000);
 
   test("a URL other than the pinned one is refused while a pinned map is present", async () => {
-    const other = MERMAID_CDN_URL.replace("11.17.2", "11.0.0");
+    const other = MERMAID_CDN_URL.replace(MERMAID_VERSION, "0.0.0");
     const html =
       `<!DOCTYPE html><html><body><script src="${other}"></script>` +
       "<script>window.__sciengDone = { ok: true, svg: typeof mermaid };</script></body></html>";

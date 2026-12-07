@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 482,
+    "totalFiles": 483,
     "totalModules": 3,
     "totalExports": 1102
   },
@@ -6972,7 +6972,8 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "MERMAID_CDN_URL"
+              "MERMAID_CDN_URL",
+              "MERMAID_VERSION"
             ],
             "typeOnly": false
           },
@@ -8237,6 +8238,27 @@
           "node:path"
         ],
         "internalDependencies": [],
+        "exports": []
+      },
+      "test/scripts/pin-literals.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/sync-pins.mjs",
+            "imports": [
+              "lockfileVersions",
+              "plan"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/scripts/release-guard.test.mjs": {
@@ -9724,6 +9746,13 @@
               "mermaidPageHtml",
               "scriptJson",
               "svgPageHtml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/pinned.ts",
+            "imports": [
+              "MERMAID_CDN_URL"
             ],
             "typeOnly": false
           }
@@ -15800,10 +15829,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 482,
-    "totalSourceFiles": 482,
+    "totalTypeScriptFiles": 483,
+    "totalSourceFiles": 483,
     "totalModules": 3,
-    "totalLinesOfCode": 62545,
+    "totalLinesOfCode": 62669,
     "totalExports": 1102,
     "entryRoots": 134,
     "reachableFiles": 135,
