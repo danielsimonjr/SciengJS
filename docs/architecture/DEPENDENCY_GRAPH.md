@@ -779,7 +779,7 @@ The codebase is organized into the following modules:
 
 ## Entry Dependencies
 
-### `src/index.ts` - Package entry point for src (re-exports 21 symbols)
+### `src/index.ts` - Package entry point for src (re-exports 27 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -789,7 +789,7 @@ The codebase is organized into the following modules:
 | `./config.ts` | `SciengConfig` | Import (type-only) |
 | `./types.ts` | `Capability, InputType, OutputFormat, RenderRequest, RenderResult, TypedRenderRequest` | Import (type-only) |
 | `./errors.ts` | `RenderError, RENDER_ERROR_CODES, RenderErrorCode` | Re-export |
-| `./options.ts` | `OptionsFor, OptionsOf, PairKey` | Re-export (type-only) |
+| `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, Capability, CapabilityRoute` | Re-export |
 
@@ -798,10 +798,10 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  RenderError, RENDER_ERROR_CODES, RenderErrorCode, OptionsFor, OptionsOf, PairKey, loadConfig,
-  SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType,
-  OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset,
-  Capability, CapabilityRoute
+  RenderError, RENDER_ERROR_CODES, RenderErrorCode, OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec,
+  OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec, loadConfig, SciengConfig, NetworkPolicy,
+  INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions,
+  RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, Capability, CapabilityRoute
   ```
 
 
@@ -2785,17 +2785,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 484 |
+| Total Source Files | 485 |
 | Subsystems | 18 |
-| Total Lines of Code | 62753 |
-| Total Exports | 1102 |
-| Total Re-exports | 204 |
+| Total Lines of Code | 62821 |
+| Total Exports | 1108 |
+| Total Re-exports | 210 |
 | Total Classes | 13 |
 | Total Interfaces | 198 |
 | Total Functions | 500 |
 | Total Type Guards | 10 |
 | Total Enums | 0 |
-| Type-only Imports | 145 |
+| Type-only Imports | 144 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

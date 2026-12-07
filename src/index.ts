@@ -4,7 +4,17 @@ import type { SciengConfig } from "./config.ts";
 import type { Capability, InputType, OutputFormat, RenderRequest, RenderResult, TypedRenderRequest } from "./types.ts";
 
 export { RenderError, RENDER_ERROR_CODES, type RenderErrorCode } from "./errors.ts";
-export type { OptionsFor, OptionsOf, PairKey } from "./options.ts";
+export {
+  OPTION_TABLE,
+  type BooleanSpec,
+  type EnumSpec,
+  type NumberSpec,
+  type OptionSpec,
+  type OptionsFor,
+  type OptionsOf,
+  type PairKey,
+  type StringSpec,
+} from "./options.ts";
 export { loadConfig, type SciengConfig, type NetworkPolicy } from "./config.ts";
 export {
   INPUT_TYPES,

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 484,
+    "totalFiles": 485,
     "totalModules": 3,
-    "totalExports": 1102
+    "totalExports": 1108
   },
   "modules": {
     "tools": {
@@ -2187,11 +2187,17 @@
           {
             "file": "src/options.ts",
             "imports": [
+              "OPTION_TABLE",
+              "BooleanSpec",
+              "EnumSpec",
+              "NumberSpec",
+              "OptionSpec",
               "OptionsFor",
               "OptionsOf",
-              "PairKey"
+              "PairKey",
+              "StringSpec"
             ],
-            "typeOnly": true
+            "typeOnly": false
           },
           {
             "file": "src/config.ts",
@@ -2225,9 +2231,15 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "OPTION_TABLE",
+          "BooleanSpec",
+          "EnumSpec",
+          "NumberSpec",
+          "OptionSpec",
           "OptionsFor",
           "OptionsOf",
           "PairKey",
+          "StringSpec",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -13410,6 +13422,38 @@
         ],
         "exports": []
       },
+      "test/unit/options-export.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "OPTION_TABLE",
+              "OptionSpec"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "checkOptions",
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/options-render.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -15848,11 +15892,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 484,
-    "totalSourceFiles": 484,
+    "totalTypeScriptFiles": 485,
+    "totalSourceFiles": 485,
     "totalModules": 3,
-    "totalLinesOfCode": 62753,
-    "totalExports": 1102,
+    "totalLinesOfCode": 62821,
+    "totalExports": 1108,
     "entryRoots": 134,
     "reachableFiles": 135,
     "dormantFiles": 7,
@@ -15860,9 +15904,9 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 145,
+    "totalTypeOnlyImports": 144,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 73,
+    "unusedExportsCount": 69,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
@@ -15874,7 +15918,7 @@
     "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 137,
-    "totalReExports": 204
+    "totalReExports": 210
   },
   "reachability": {
     "roots": [

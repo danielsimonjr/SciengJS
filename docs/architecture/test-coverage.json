@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 215,
+    "totalTestFiles": 216,
     "testedCount": 107,
     "untestedCount": 34,
     "coveragePercent": "75.9",
@@ -291,6 +291,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/options-export.test.ts",
       "test/unit/readme-config.test.ts",
       "test/unit/render.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -359,6 +360,7 @@
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/options-export.test.ts",
       "test/unit/plot-control.test.ts",
       "test/unit/plot-reader.test.ts",
       "test/unit/plot-svg.test.ts",
@@ -455,6 +457,7 @@
       "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/options-export.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
@@ -720,6 +723,7 @@
       "test/unit/mesh-drawing-limit.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/options-export.test.ts",
       "test/unit/options-table.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -732,6 +736,7 @@
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-dxf.test.ts",
+      "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
       "test/unit/options-table.test.ts",
       "test/unit/plot-pdf.test.ts",
@@ -937,6 +942,7 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
+      "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
@@ -1693,6 +1699,14 @@
       "src/browser/profile.ts",
       "src/browser/reap.ts",
       "src/core.ts"
+    ],
+    "test/unit/options-export.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/options.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/pairs.ts"
     ],
     "test/unit/options-render.test.ts": [
       "src/pairs.ts",
