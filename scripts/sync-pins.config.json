@@ -8,7 +8,8 @@
     }
   ],
   "texts": [
-    { "file": "README.md", "package": "plotly.js-dist-min", "pattern": "Plotly (\\d+\\.\\d+\\.\\d+), the pinned build" }
+    { "file": "README.md", "package": "plotly.js-dist-min", "pattern": "Plotly (\\d+\\.\\d+\\.\\d+), the pinned build" },
+    { "file": "README.md", "package": "mermaid", "pattern": "The pinned Mermaid (\\d+\\.\\d+\\.\\d+) build" }
   ],
   "constants": [
     { "file": "src/browser/pinned.ts", "name": "MERMAID_VERSION", "package": "mermaid", "kind": "version" },

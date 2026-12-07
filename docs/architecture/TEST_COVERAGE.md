@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 141 |
-| Total Test Files | 213 |
+| Total Test Files | 214 |
 | Source Files with Tests | 107 |
 | Source Files without Tests | 34 |
 | Coverage (raw, direct-import) | **75.9%** |
@@ -110,7 +110,7 @@ The following 34 source files are not directly imported by any test file:
 | `browser/input.ts` | `plot-pdf.test.ts`, `browser-element.test.ts`, `browser-input.test.ts`, `plot-pdf.test.ts` |
 | `browser/launcher.ts` | `browser-launcher.test.ts` |
 | `browser/page.ts` | `browser-svg-page-policy.test.ts`, `mermaid-browser-capture.test.ts`, `browser-page.test.ts` |
-| `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
+| `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-page.test.ts`, `browser-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
 | `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `process-group.test.ts`, `process-guard.test.ts` |
 | `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `mermaid-embedded-reach.test.ts`, `browser-profile.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `profile-singleton.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
@@ -252,6 +252,7 @@ The following 34 source files are not directly imported by any test file:
 | `scripts/mutation-plan.test.mjs` | 0 files |
 | `scripts/own-temp-child.test.mjs` | 0 files |
 | `scripts/package-scripts.test.mjs` | 0 files |
+| `scripts/pin-literals.test.mjs` | 0 files |
 | `scripts/release-guard.test.mjs` | 0 files |
 | `scripts/release-procedure.test.mjs` | 0 files |
 | `scripts/release-requirements.test.mjs` | 1 files |
@@ -275,7 +276,7 @@ The following 34 source files are not directly imported by any test file:
 | `unit/browser-input.test.ts` | 1 files |
 | `unit/browser-kill-tree.test.ts` | 1 files |
 | `unit/browser-launcher.test.ts` | 1 files |
-| `unit/browser-page.test.ts` | 1 files |
+| `unit/browser-page.test.ts` | 2 files |
 | `unit/browser-pdf-pairs.test.ts` | 3 files |
 | `unit/browser-pinned.test.ts` | 2 files |
 | `unit/browser-profile.test.ts` | 1 files |

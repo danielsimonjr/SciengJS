@@ -1,11 +1,11 @@
 {
-  "totalFiles": 482,
+  "totalFiles": 483,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 135,
     "test-only": 0,
     "orphan": 7,
-    "test": 292,
+    "test": 293,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 142,
-    "tests": 292
+    "tests": 293
   },
   "byPackage": {
-    "(root)": 347,
+    "(root)": 348,
     "@danielsimonjr/sciengjs": 135
   },
   "files": [
@@ -1342,7 +1342,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 277
+      "loc": 292
     },
     {
       "file": "test/node/browser-lifetime.node.mjs",
@@ -1518,6 +1518,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 65
+    },
+    {
+      "file": "test/scripts/pin-literals.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 108
     },
     {
       "file": "test/scripts/release-guard.test.mjs",
@@ -2014,7 +2021,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 46
+      "loc": 47
     },
     {
       "file": "test/unit/browser-pdf-pairs.test.ts",

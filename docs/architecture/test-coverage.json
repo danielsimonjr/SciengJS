@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 213,
+    "totalTestFiles": 214,
     "testedCount": 107,
     "untestedCount": 34,
     "coveragePercent": "75.9",
@@ -202,6 +202,7 @@
     "src/browser/pinned.ts": [
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/unit/browser-page.test.ts",
       "test/unit/browser-pinned.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-viewer.test.ts",
@@ -1172,6 +1173,7 @@
     "test/scripts/mutation-plan.test.mjs": [],
     "test/scripts/own-temp-child.test.mjs": [],
     "test/scripts/package-scripts.test.mjs": [],
+    "test/scripts/pin-literals.test.mjs": [],
     "test/scripts/release-guard.test.mjs": [],
     "test/scripts/release-procedure.test.mjs": [],
     "test/scripts/release-requirements.test.mjs": [
@@ -1223,7 +1225,8 @@
       "src/browser/launcher.ts"
     ],
     "test/unit/browser-page.test.ts": [
-      "src/browser/page.ts"
+      "src/browser/page.ts",
+      "src/browser/pinned.ts"
     ],
     "test/unit/browser-pdf-pairs.test.ts": [
       "src/core.ts",

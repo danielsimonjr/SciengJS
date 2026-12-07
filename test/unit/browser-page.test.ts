@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { mermaidPageHtml, scriptJson, svgPageHtml } from "../../src/browser/page.ts";
+import { MERMAID_CDN_URL } from "../../src/browser/pinned.ts";
 
 test("scriptJson escapes a closing script tag so that the source cannot end the page script", () => {
   const text = scriptJson("A --> B</script><script>alert(1)");
@@ -22,7 +23,7 @@ test("svgPageHtml puts the diagram in the named host element with no margin", ()
 });
 
 test("mermaidPageHtml loads the pinned URL, renders the source with strict security and reports the result", () => {
-  const url = "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js";
+  const url = MERMAID_CDN_URL;
   const html = mermaidPageHtml("flowchart LR\nA --> B</script>", url);
   expect(html).toContain(`<script src="${url}"></script>`);
   expect(html).toContain("securityLevel: \"strict\"");
