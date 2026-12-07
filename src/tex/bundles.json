@@ -2,8 +2,8 @@
   {
     "name": "core",
     "file": "scieng-tex-core.sctb",
-    "sha256": "20b7654bbf6da695eed7eef7895f3a59533f99e675cdb10e48f73d22ac47f43c",
-    "bytes": 9383293
+    "sha256": "2c5fa50ec02599dce699524ea9d1617cb60fa929124b5d00b2455d9440ff9420",
+    "bytes": 9385399
   },
   {
     "name": "diagrams",
@@ -44,7 +44,7 @@
   {
     "name": "lmodern",
     "file": "scieng-tex-lmodern.sctb",
-    "sha256": "041567d9edd886d8841507b5a6eba96e9d673bce780072f150e7e4aa6cc7ed50",
-    "bytes": 7581022
+    "sha256": "35f7181d7166e55fc491345609ae0184933faf40c0fb24afa48bfb5b1ff912cb",
+    "bytes": 7578899
   }
 ]

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 142,
-    "totalTestFiles": 219,
+    "totalTestFiles": 220,
     "testedCount": 108,
     "untestedCount": 34,
     "coveragePercent": "76.1",
@@ -850,6 +850,7 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/bundles.ts": [
+      "test/integration/tex-fontenc.test.ts",
       "test/integration/tex-latin-modern.test.ts",
       "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundle-download.test.ts",
@@ -860,6 +861,7 @@
       "test/unit/tex-libraries.test.ts"
     ],
     "src/tex/detect.ts": [
+      "test/integration/tex-fontenc.test.ts",
       "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundle-service.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
@@ -1145,6 +1147,10 @@
       "src/options.ts",
       "src/config.ts",
       "src/types.ts"
+    ],
+    "test/integration/tex-fontenc.test.ts": [
+      "src/tex/bundles.ts",
+      "src/tex/detect.ts"
     ],
     "test/integration/tex-latin-modern.test.ts": [
       "src/tex/bundles.ts",
