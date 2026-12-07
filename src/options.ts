@@ -42,6 +42,15 @@ export const SYSML_VIEWS = ["bdd", "ibd", "requirements"] as const;
 /** The longest title of a CAD drawing, in characters. */
 export const TITLE_MAX = 80;
 
+/** Freezes a value and each object that it holds. A frozen object that it meets again ends the walk of that branch. */
+function freezeDeep<T>(value: T): T {
+  if (typeof value === "object" && value !== null && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const child of Object.values(value)) freezeDeep(child);
+  }
+  return value;
+}
+
 const bool = (doc: string): BooleanSpec => ({ kind: "boolean", doc });
 const num = (range: NumberRange, doc: string): NumberSpec => ({ kind: "number", ...range, doc });
 const str = (minLength: number | undefined, maxLength: number | undefined, doc: string): StringSpec => ({
@@ -74,9 +83,10 @@ const Z = num({}, "The height of a section of the solid, in millimeters. Without
 /**
  * The options of each pair of input type and output format. The table is the one source of the TypeScript type of the
  * options, of the check that `render` runs, and of the option tables of the README. A pair with no option has an
- * empty row. A rule that spans several options stays in the backend.
+ * empty row. A rule that spans several options stays in the backend. The package exports the table, so that an adapter
+ * can read the options of a pair. The table is frozen at every level, so that a consumer cannot change a check.
  */
-export const OPTION_TABLE = {
+export const OPTION_TABLE = freezeDeep({
   "dot:svg": NONE,
   "dot:png": { scale: SCALE },
   "dot:pdf": NONE,
@@ -129,7 +139,7 @@ export const OPTION_TABLE = {
     browser: bool("Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run."),
     downloadImages: bool("Saves each image as an asset. The download follows the network rules of the configuration."),
   },
-} as const satisfies Record<string, Record<string, OptionSpec>>;
+} as const satisfies Record<string, Record<string, OptionSpec>>);
 
 /** The key of one supported pair, as `type:format`. */
 export type PairKey = keyof typeof OPTION_TABLE;

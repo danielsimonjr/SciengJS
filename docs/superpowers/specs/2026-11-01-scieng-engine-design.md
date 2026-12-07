@@ -537,6 +537,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - The message names the option and what the option allows.
 - A key with the value `undefined` counts as absent. A key that the table does not list rejects also when its value is `undefined`.
 - A pair that the table lists with no option takes no option.
+- The package exports the table as `OPTION_TABLE`, with the types of its specs (`OptionSpec` and the four kinds). The export is deeply frozen, so that a consumer cannot change a check. An adapter reads the table to write the option schema of each pair. The export is not a second source: the type, the check and the README read the same value.
 - The checks of `render` run in a fixed order, and the first check that fails gives the error:
   - the shape of the request (`E_INPUT`);
   - the configuration (`E_CONFIG`);

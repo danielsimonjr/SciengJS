@@ -1918,7 +1918,7 @@
     },
     "entry": {
       "src/index.ts": {
-        "description": "Package entry point for src (re-exports 21 symbols)",
+        "description": "Package entry point for src (re-exports 27 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1966,12 +1966,17 @@
           {
             "file": "./options.ts",
             "imports": [
+              "OPTION_TABLE",
+              "BooleanSpec",
+              "EnumSpec",
+              "NumberSpec",
+              "OptionSpec",
               "OptionsFor",
               "OptionsOf",
-              "PairKey"
+              "PairKey",
+              "StringSpec"
             ],
-            "reExport": true,
-            "typeOnly": true
+            "reExport": true
           },
           {
             "file": "./config.ts",
@@ -2006,9 +2011,15 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "OPTION_TABLE",
+          "BooleanSpec",
+          "EnumSpec",
+          "NumberSpec",
+          "OptionSpec",
           "OptionsFor",
           "OptionsOf",
           "PairKey",
+          "StringSpec",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -2031,9 +2042,15 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "OPTION_TABLE",
+          "BooleanSpec",
+          "EnumSpec",
+          "NumberSpec",
+          "OptionSpec",
           "OptionsFor",
           "OptionsOf",
           "PairKey",
+          "StringSpec",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",

@@ -108,7 +108,7 @@ for (const pair of await capabilities()) {
 
 ## Options
 
-Each pair takes its own options. The type of `options` follows the pair, so an unknown name is a compile error. The engine also checks the options at run time.
+Each pair takes its own options. The type of `options` follows the pair, so an unknown name is a compile error. The engine also checks the options at run time. The package exports the table as `OPTION_TABLE`, frozen at every level, so that an adapter can read the options of a pair.
 
 <!-- options:start -->
 The table below comes from the options table of the engine (`src/options.ts`). A test compares it with the README. Run `node tools/options-readme.ts --write` to update it.
