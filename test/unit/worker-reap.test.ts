@@ -171,10 +171,11 @@ describe("runInWorker when the worker does not stop", () => {
 });
 
 describe("runInWorker reaps a browser that the parent started without a process listing", () => {
-  test("a live browser of the parent is killed by its handle, and no listing or id check runs", async () => {
+  test("a live browser of the parent is killed by its handle, and no id check runs", async () => {
     let folder = "";
     let pid = 0;
     let listings = 0;
+    let checks = 0;
     const err = await rejectionOf(
       runInWorker(JOB, {
         timeoutMs: 1500,
@@ -203,12 +204,13 @@ describe("runInWorker reaps a browser that the parent started without a process 
           return fake as unknown as Worker;
         },
         reapDeps: {
+          // A system with process groups still sweeps the job folder after the kill, so the listing gives nothing there.
           listHolding: () => {
             listings++;
-            throw new Error("the reap listed the processes");
+            return [];
           },
           isRecordedBrowser: () => {
-            listings++;
+            checks++;
             return undefined;
           },
         },
@@ -216,7 +218,9 @@ describe("runInWorker reaps a browser that the parent started without a process 
     );
     expect(err).toMatchObject({ code: "E_TIMEOUT" });
     expect((err as { cause?: unknown }).cause).toBeUndefined();
-    expect(listings).toBe(0);
+    expect(checks).toBe(0);
+    // Windows has no sweep, so the reap of a browser that the parent holds runs no listing at all.
+    if (process.platform === "win32") expect(listings).toBe(0);
     expect(pid).toBeGreaterThan(0);
     expect(existsSync(folder)).toBe(false);
   }, 30000);

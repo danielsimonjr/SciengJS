@@ -487,7 +487,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/three-pinned.test.ts` | (root) | tests | test | 64 |
 | `test/unit/version.test.ts` | (root) | tests | test | 23 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
-| `test/unit/worker-reap.test.ts` | (root) | tests | test | 223 |
+| `test/unit/worker-reap.test.ts` | (root) | tests | test | 227 |
 | `test/unit/worker-run.test.ts` | (root) | tests | test | 106 |
 | `test/unit/worker-wasm-limit.test.ts` | (root) | tests | test | 153 |
 | `tools/options-readme.ts` | (root) | tools | tool | 67 |
