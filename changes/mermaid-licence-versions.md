@@ -1,3 +1,0 @@
-kind: Changed
-
-The licence file `assets/licenses/mermaid-bundle.txt` names `dompurify` 3.4.12, the version that the shipped Mermaid build holds. Before, it named 3.4.17, the version of the installed package. The script `scripts/mermaid-licenses.mjs` reads the versions of `dompurify` and `katex` from the build, with the patterns of `test/support/embedded-floors.json`. The script stops with an error when the build holds no version string or two different version strings for one of them. The new options `--floors` and `--out` name the list and the output file. A test compares the licence file with the build.
