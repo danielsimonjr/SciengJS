@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 486
+  totalFiles: 489
   totalModules: 3
-  totalExports: 1108
+  totalExports: 1113
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -466,6 +466,11 @@ modules:
         - file: tools/tex/bundle-tree.mjs
           imports:
             - collectTree
+          typeOnly: false
+        - file: src/tex/fontmap.ts
+          imports:
+            - FONT_MAP_FILES
+            - parseFontMap
           typeOnly: false
       exports: []
     tools/tex/sizes.mjs:
@@ -3867,6 +3872,20 @@ modules:
         - DviOptions
         - DviSvg
         - dviToSvg
+    src/tex/fontmap.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/tex/dvi.ts
+          imports:
+            - FontFiles
+          typeOnly: true
+      exports:
+        - FONT_MAP_FILES
+        - MapEntry
+        - parseFontMap
+        - parseEncoding
+        - fontLookup
     src/tex/host.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4068,6 +4087,10 @@ modules:
           imports:
             - dviToSvg
             - DviSvg
+          typeOnly: false
+        - file: src/tex/fontmap.ts
+          imports:
+            - fontLookup
           typeOnly: false
         - file: src/tex/run.ts
           imports:
@@ -5083,6 +5106,38 @@ modules:
         - file: test/support/tikz-corpus.ts
           imports:
             - renderTikzSvg
+          typeOnly: false
+      exports: []
+    test/integration/tex-latin-modern.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/bundles.ts
+          imports:
+            - unpackBundle
+          typeOnly: false
+        - file: src/tex/fontmap.ts
+          imports:
+            - parseEncoding
+            - parseFontMap
+          typeOnly: false
+        - file: src/tex/type1.ts
+          imports:
+            - readType1
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - BUNDLE_DIR_VAR
+            - renderTikzSvg
+            - svgCounts
+            - texConfig
           typeOnly: false
       exports: []
     test/integration/tex-libraries.test.ts:
@@ -10176,6 +10231,18 @@ modules:
             - fontNotLoadable
           typeOnly: false
       exports: []
+    test/unit/tex-fontmap.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/tex/fontmap.ts
+          imports:
+            - fontLookup
+            - parseEncoding
+            - parseFontMap
+          typeOnly: false
+      exports: []
     test/unit/tex-host-names.test.ts:
       externalDependencies:
         - bun:test
@@ -10549,32 +10616,32 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 486
-  totalSourceFiles: 486
+  totalTypeScriptFiles: 489
+  totalSourceFiles: 489
   totalModules: 3
-  totalLinesOfCode: 62864
-  totalExports: 1108
-  entryRoots: 134
-  reachableFiles: 135
+  totalLinesOfCode: 63296
+  totalExports: 1113
+  entryRoots: 135
+  reachableFiles: 136
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 144
+  totalTypeOnlyImports: 145
   noImporterFileCount: 8
-  unusedExportsCount: 69
+  unusedExportsCount: 70
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 198
-  totalFunctions: 500
+  totalInterfaces: 199
+  totalFunctions: 503
   totalTypeGuards: 10
   totalEnums: 0
-  totalConstants: 137
+  totalConstants: 138
   totalReExports: 210
 reachability:
   roots:
@@ -10694,6 +10761,7 @@ reachability:
     - src/tex/bundles.ts
     - src/tex/detect.ts
     - src/tex/dvi.ts
+    - src/tex/fontmap.ts
     - src/tex/host.ts
     - src/tex/preamble.ts
     - src/tex/render.ts
@@ -10712,7 +10780,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 135
+  reachableCount: 136
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 69
+- **Potentially unused exports**: 70
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 64
+  - **Referenced in their own module**: 65
   - **Not classified**: 0
 
 ## Caveats
@@ -116,6 +116,7 @@ No other file imports these names, but their own module uses them.
 - `src/sysml/backend-svg.ts`: `render`
 - `src/sysml/parse.ts`: `Specializable`
 - `src/tex/bundles.ts`: `BundleFiles`
+- `src/tex/fontmap.ts`: `MapEntry`
 - `src/tex/stage.ts`: `LoadedCore`
 - `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`

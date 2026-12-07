@@ -6016,6 +6016,38 @@
           "dviToSvg"
         ]
       },
+      "src/tex/fontmap.ts": {
+        "description": "Reads the text of a dvips map file. Each line holds a TFM name, a PostScript name, an optional quoted PostScript part an",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./dvi.ts",
+            "imports": [
+              "FontFiles"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FONT_MAP_FILES",
+          "parseFontMap",
+          "parseEncoding",
+          "fontLookup"
+        ],
+        "interfaces": [
+          "MapEntry"
+        ],
+        "functions": [
+          "parseFontMap",
+          "parseEncoding",
+          "fontLookup"
+        ],
+        "constants": [
+          "FONT_MAP_FILES"
+        ]
+      },
       "src/tex/host.ts": {
         "description": "The default bound on the bytes that one run writes, in the terminal output and in the output files together.",
         "externalDependencies": [],
@@ -6353,6 +6385,12 @@
             "imports": [
               "dviToSvg",
               "DviSvg"
+            ]
+          },
+          {
+            "file": "./fontmap.ts",
+            "imports": [
+              "fontLookup"
             ]
           },
           {
@@ -7315,6 +7353,7 @@
         "src/tex/bundles.ts",
         "src/tex/detect.ts",
         "src/tex/dvi.ts",
+        "src/tex/fontmap.ts",
         "src/tex/host.ts",
         "src/tex/index.ts",
         "src/tex/preamble.ts",

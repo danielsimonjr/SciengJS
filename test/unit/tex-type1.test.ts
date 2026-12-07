@@ -147,6 +147,23 @@ describe("tex type1 font", () => {
     expect(f.glyph(32)!.advance).toBe(250);
   });
 
+  test("an encoding argument replaces the encoding of the file, and the argument is copied", () => {
+    const pfb = buildType1({ encoding: ENCODING, glyphs: GLYPHS, subrs: SUBRS });
+    const over = new Array<string | undefined>(256);
+    over[200] = "A";
+    over[65] = "B";
+    const f = readType1(pfb, over);
+    over[201] = "B";
+    expect(f.glyph(200)!.name).toBe("A");
+    expect(f.glyph(65)!.name).toBe("B");
+    expect(f.glyph(66)).toBeNull();
+    expect(f.glyph(201)).toBeNull();
+    expect(f.encoding[200]).toBe("A");
+    expect(f.encoding.length).toBe(256);
+    expect(readType1(pfb).glyph(200)).toBeNull();
+    expect(readType1(pfb).glyph(65)!.name).toBe("A");
+  });
+
   test("lenIV 0 and lenIV -1 (no charstring encryption) read the same glyph", () => {
     expect(font({ lenIV: 0 }).glyph(65)!.d).toBe("M 100 0 L 300 0 L 300 300 L 100 300 Z");
     expect(font({ lenIV: -1 }).glyph(65)!.d).toBe("M 100 0 L 300 0 L 300 300 L 100 300 Z");

@@ -63,6 +63,9 @@ async function coreOf(files: ReadonlyMap<string, Uint8Array>): Promise<LoadedCor
   return value;
 }
 
+/** The default families of the Latin Modern fonts, as in the first lines of `lmodern.sty`. */
+const LATIN_MODERN_DEFAULTS = "\\renewcommand{\\rmdefault}{lmr}\\renewcommand{\\sfdefault}{lmss}\\renewcommand{\\ttdefault}{lmtt}";
+
 /** The first `\documentclass` of a clean text, with its option list and its class name. */
 const DOCUMENT_CLASS = /\\documentclass\s*(?:\[([^\]]*)\])?(\s*\{[^}]*\})?/;
 
@@ -76,10 +79,17 @@ const DOCUMENT_CLASS = /\\documentclass\s*(?:\[([^\]]*)\])?(\s*\{[^}]*\})?/;
  *
  * `colorTables` lists the xcolor name tables that the source asks for. The format holds xcolor, so the options of a class
  * or of `\PassOptionsToPackage` do not reach it. The function loads xcolor again with the tables.
+ *
+ * `latinModern` is true for a source that asks for the T1 or TS1 encoding. The `fontenc` package loads the font of its
+ * encoding at once, in the default family. The family `cmr` of T1 needs the EC metric files, and no bundle holds them.
+ * So the wrapper sets the Latin Modern families as the defaults, right after the class line and the colour tables and before
+ * any line of the source. This is the setting that the first lines of `lmodern.sty` make. The math fonts stay as they are,
+ * unless the source loads the package `lmodern` itself.
  */
-export function wrapSource(source: string, packages: readonly string[], colorTables: readonly string[] = []): string {
+export function wrapSource(source: string, packages: readonly string[], colorTables: readonly string[] = [], latinModern = false): string {
   const clean = sanitize(source);
-  const tables = colorTables.length === 0 ? "" : `\\usepackage[${colorTables.join(",")}]{xcolor}`;
+  const tables =
+    (colorTables.length === 0 ? "" : `\\usepackage[${colorTables.join(",")}]{xcolor}`) + (latinModern ? LATIN_MODERN_DEFAULTS : "");
   const doc = DOCUMENT_CLASS.exec(clean);
   if (doc !== null) {
     const list = (doc[1] ?? "").split(",").map((s) => s.trim()).filter((s) => s !== "");
@@ -142,7 +152,7 @@ export async function renderTikzSvg(
     engine: base.engine,
     format: base.format,
     tree,
-    source: wrapSource(source, detected.packages, detected.colorTables),
+    source: wrapSource(source, detected.packages, detected.colorTables, detected.latinModern),
     jobName: "job",
     timeoutMs: settings.timeoutMs,
     ...(margin === undefined ? {} : { margin }),

@@ -56,7 +56,7 @@ The codebase is organized into the following modules:
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
-- **tex**: 17 files
+- **tex**: 18 files
 - **worker**: 5 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -2128,6 +2128,20 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/tex/fontmap.ts` - Reads the text of a dvips map file. Each line holds a TFM name, a PostScript name, an optional quoted PostScript part an
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./dvi.ts` | `FontFiles` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `MapEntry`
+- Functions: `parseFontMap`, `parseEncoding`, `fontLookup`
+- Constants: `FONT_MAP_FILES`
+
+---
+
 ### `src/tex/host.ts` - The default bound on the bytes that one run writes, in the terminal output and in the output files together.
 
 **Internal Dependencies:**
@@ -2200,6 +2214,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `isRenderError, RenderError` | Import |
 | `./dvi.ts` | `dviToSvg, DviSvg` | Import |
+| `./fontmap.ts` | `fontLookup` | Import |
 | `./run.ts` | `runProgram, EngineSymbols` | Import |
 | `./specials.ts` | `createSpecials, SPECIAL_UNIT_PER_PT` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
@@ -2491,10 +2506,10 @@ The codebase is organized into the following modules:
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
 | `src/options` | 4 files | 6 files |
+| `src/tex/render` | 8 files | 2 files |
 | `src/core` | 8 files | 1 file |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/mesh/read` | 3 files | 6 files |
-| `src/tex/render` | 7 files | 2 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
@@ -2667,11 +2682,11 @@ graph TD
         N89[bundles]
         N90[detect]
         N91[dvi]
-        N92[host]
-        N93[index]
-        N94[preamble]
-        N95[render]
-        N96[...7 more]
+        N92[fontmap]
+        N93[host]
+        N94[index]
+        N95[preamble]
+        N96[...8 more]
     end
 
     subgraph Worker
@@ -2785,17 +2800,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 486 |
+| Total Source Files | 489 |
 | Subsystems | 18 |
-| Total Lines of Code | 62864 |
-| Total Exports | 1108 |
+| Total Lines of Code | 63296 |
+| Total Exports | 1113 |
 | Total Re-exports | 210 |
 | Total Classes | 13 |
-| Total Interfaces | 198 |
-| Total Functions | 500 |
+| Total Interfaces | 199 |
+| Total Functions | 503 |
 | Total Type Guards | 10 |
 | Total Enums | 0 |
-| Type-only Imports | 144 |
+| Type-only Imports | 145 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

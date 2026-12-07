@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 141,
-    "totalTestFiles": 217,
-    "testedCount": 107,
+    "totalSourceFiles": 142,
+    "totalTestFiles": 219,
+    "testedCount": 108,
     "untestedCount": 34,
-    "coveragePercent": "75.9",
+    "coveragePercent": "76.1",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 141,
-      "testedActive": 107,
+      "activeFiles": 142,
+      "testedActive": 108,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "75.9",
+      "percent": "76.1",
       "breakdown": {
         "active_untested": 34
       }
@@ -147,6 +147,7 @@
     "src/tex/bundles.ts",
     "src/tex/detect.ts",
     "src/tex/dvi.ts",
+    "src/tex/fontmap.ts",
     "src/tex/host.ts",
     "src/tex/preamble.ts",
     "src/tex/render.ts",
@@ -849,6 +850,7 @@
       "test/unit/tex-wiring.test.ts"
     ],
     "src/tex/bundles.ts": [
+      "test/integration/tex-latin-modern.test.ts",
       "test/integration/tex-libraries.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-service.test.ts",
@@ -868,6 +870,10 @@
     ],
     "src/tex/dvi.ts": [
       "test/unit/tex-dvi.test.ts"
+    ],
+    "src/tex/fontmap.ts": [
+      "test/integration/tex-latin-modern.test.ts",
+      "test/unit/tex-fontmap.test.ts"
     ],
     "src/tex/host.ts": [
       "test/unit/tex-host-names.test.ts",
@@ -897,6 +903,7 @@
       "test/unit/tex-tfm.test.ts"
     ],
     "src/tex/type1.ts": [
+      "test/integration/tex-latin-modern.test.ts",
       "test/unit/tex-type1.test.ts"
     ],
     "src/tex/vfs.ts": [
@@ -1138,6 +1145,11 @@
       "src/options.ts",
       "src/config.ts",
       "src/types.ts"
+    ],
+    "test/integration/tex-latin-modern.test.ts": [
+      "src/tex/bundles.ts",
+      "src/tex/fontmap.ts",
+      "src/tex/type1.ts"
     ],
     "test/integration/tex-libraries.test.ts": [
       "src/tex/bundles.ts",
@@ -1901,6 +1913,9 @@
     "test/unit/tex-folder.test.ts": [],
     "test/unit/tex-font-missing.test.ts": [
       "src/tex/render.ts"
+    ],
+    "test/unit/tex-fontmap.test.ts": [
+      "src/tex/fontmap.ts"
     ],
     "test/unit/tex-host-names.test.ts": [
       "src/tex/host.ts",

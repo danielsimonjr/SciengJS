@@ -9,6 +9,8 @@ import type { SpecialPosition, SpecialResult } from "./specials.ts";
 export interface FontFiles {
   tfm: Uint8Array;
   pfb: Uint8Array | null;
+  /** The glyph name of each code, when the font map gives an encoding that replaces the encoding of the PFB. */
+  encoding?: readonly (string | undefined)[] | null;
 }
 
 /** The options of the DVI converter. */
@@ -126,7 +128,7 @@ export function dviToSvg(dvi: Uint8Array, fontFiles: (name: string) => FontFiles
       if (!files) {
         missing.add(name);
         ld = null;
-      } else ld = { tfm: readTfm(files.tfm), t1: files.pfb ? readType1(files.pfb) : null };
+      } else ld = { tfm: readTfm(files.tfm), t1: files.pfb ? readType1(files.pfb, files.encoding ?? undefined) : null };
       loaded.set(name, ld);
     }
     fonts.set(k, { name, size: sz, ld });

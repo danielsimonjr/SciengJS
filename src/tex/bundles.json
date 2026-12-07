@@ -40,5 +40,11 @@
     "file": "scieng-tex-color.sctb",
     "sha256": "7424634c4b6e8e69a8226eea6477f6657a9ac4c13d826369d005709f997f79c1",
     "bytes": 5406
+  },
+  {
+    "name": "lmodern",
+    "file": "scieng-tex-lmodern.sctb",
+    "sha256": "041567d9edd886d8841507b5a6eba96e9d673bce780072f150e7e4aa6cc7ed50",
+    "bytes": 7581022
   }
 ]
