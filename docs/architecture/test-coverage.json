@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 141,
-    "totalTestFiles": 216,
+    "totalTestFiles": 217,
     "testedCount": 107,
     "untestedCount": 34,
     "coveragePercent": "75.9",
@@ -1189,6 +1189,7 @@
     "test/scripts/runtime-closure.test.mjs": [],
     "test/scripts/sync-pins.test.mjs": [],
     "test/scripts/temp-leaks.test.mjs": [],
+    "test/scripts/tex-gate-bundle-url.test.mjs": [],
     "test/scripts/workflow-policy.test.mjs": [],
     "test/tex-tools/etrip-gate.test.mjs": [],
     "test/tex-tools/library-table.test.mjs": [],

@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 485
+**Total files**: 486
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 135 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 295 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 296 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **485** | |
+| **Total** | **486** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 142 |
-| `tests` | 295 |
+| `tests` | 296 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 350 |
+| `(root)` | 351 |
 | `@danielsimonjr/sciengjs` | 135 |
 
 ## All files
@@ -199,7 +199,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-tikz.ts` | (root) | tests | test | 49 |
 | `test/integration/browser-egress.test.ts` | (root) | tests | test | 165 |
 | `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
-| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 114 |
+| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 118 |
 | `test/integration/browser-navigation.test.ts` | (root) | tests | test | 55 |
 | `test/integration/browser-render.test.ts` | (root) | tests | test | 196 |
 | `test/integration/browser-svg-page-policy.test.ts` | (root) | tests | test | 39 |
@@ -266,6 +266,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/runtime-closure.test.mjs` | (root) | tests | test | 81 |
 | `test/scripts/sync-pins.test.mjs` | (root) | tests | test | 263 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 131 |
+| `test/scripts/tex-gate-bundle-url.test.mjs` | (root) | tests | test | 39 |
 | `test/scripts/workflow-policy.test.mjs` | (root) | tests | test | 241 |
 | `test/smoke/smoke.mjs` | (root) | tests | test | 244 |
 | `test/support/assets-fixture.ts` | (root) | tests | test | 131 |

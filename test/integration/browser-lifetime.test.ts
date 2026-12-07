@@ -7,7 +7,9 @@ import { PROFILE_PREFIX } from "../../src/browser/profile.ts";
 import { isRunning, listProcesses } from "../../src/browser/processes.ts";
 import { JOB_PREFIX, runInWorker } from "../../src/worker/run.ts";
 import { testSettings } from "../support/settings.ts";
+import { texConfig } from "../support/tikz-corpus.ts";
 
+const bundleDir = process.env.SCIENG_TEX_BUNDLE_DIR ?? "";
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
 if (process.env.CI && !haveBrowser) {
@@ -105,9 +107,11 @@ describe.skipIf(!haveBrowser)("browser lifetime: every end of a render leaves no
     expect(leftovers()).toEqual({ folders: [], processes: [] });
   }, 90000);
 
-  test.skipIf(!process.env.SCIENG_TEX_BUNDLE_DIR)("tikz to pdf at a time limit that ends in the browser stage", async () => {
+  test.skipIf(bundleDir === "")("tikz to pdf at a time limit that ends in the browser stage", async () => {
     const source = "\\begin{tikzpicture}\\draw (0,0) -- (1,1);\\end{tikzpicture}";
-    const code = await codeOf(render({ type: "tikz", format: "pdf", source }, { browser: browserPath, timeoutMs: 3000 }));
+    // The bundles come from the folder of the build. The default URL names the release of the engine version, and that release does not exist before the release.
+    const config = { ...texConfig(bundleDir), browser: browserPath, timeoutMs: 3000 };
+    const code = await codeOf(render({ type: "tikz", format: "pdf", source }, config));
     expect(["ok", "E_TIMEOUT"]).toContain(code);
     expect(leftovers()).toEqual({ folders: [], processes: [] });
   }, 90000);

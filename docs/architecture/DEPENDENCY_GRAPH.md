@@ -2785,9 +2785,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 485 |
+| Total Source Files | 486 |
 | Subsystems | 18 |
-| Total Lines of Code | 62821 |
+| Total Lines of Code | 62864 |
 | Total Exports | 1108 |
 | Total Re-exports | 210 |
 | Total Classes | 13 |

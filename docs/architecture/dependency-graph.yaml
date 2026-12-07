@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 485
+  totalFiles: 486
   totalModules: 3
   totalExports: 1108
 modules:
@@ -4692,6 +4692,10 @@ modules:
           imports:
             - testSettings
           typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - texConfig
+          typeOnly: false
       exports: []
     test/integration/browser-navigation.test.ts:
       externalDependencies:
@@ -5787,6 +5791,14 @@ modules:
             - loadPrefixes
             - newEntries
           typeOnly: false
+      exports: []
+    test/scripts/tex-gate-bundle-url.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
       exports: []
     test/scripts/workflow-policy.test.mjs:
       externalDependencies:
@@ -10537,10 +10549,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 485
-  totalSourceFiles: 485
+  totalTypeScriptFiles: 486
+  totalSourceFiles: 486
   totalModules: 3
-  totalLinesOfCode: 62821
+  totalLinesOfCode: 62864
   totalExports: 1108
   entryRoots: 134
   reachableFiles: 135
