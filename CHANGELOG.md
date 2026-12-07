@@ -4,6 +4,16 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-07
+
+### Added
+
+- The tex stage renders `\usepackage[T1]{fontenc}`, the TS1 encoding and `\usepackage{lmodern}`. The new bundle `lmodern` (7.6 MB, GUST Font License) holds the Latin Modern fonts, the font map `lm.map` and the encoding files. It loads only for a source that asks for one of these. The renderer reads the font map, and a T1 code draws the glyph that the encoding file names. An encoding other than OT1, T1 and TS1 still rejects with `E_UNSUPPORTED`.
+
+### Fixed
+
+- The tex stage renders `\usepackage{fontenc}` and `\usepackage[OT1]{fontenc}`. Before, TeX stopped with "File `fontenc.sty' not found", because only the bundle `lmodern` held the file. The core bundle now holds `fontenc.sty`. The pins of the bundles `core` and `lmodern` change, and the six other pins stay.
+
 ## [1.1.0] - 2026-12-07
 
 ### Changed
