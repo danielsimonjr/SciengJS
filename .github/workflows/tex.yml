@@ -150,6 +150,11 @@ jobs:
       - name: Font and rdf gate
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-font-rdf.test.ts
 
+      # The T1 and TS1 encodings and the lmodern package draw from the Latin Modern bundle. A T1 code draws the glyph that the
+      # encoding file names, and an encoding that no bundle holds rejects before TeX runs.
+      - name: Latin Modern gate (T1, TS1, lmodern)
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-latin-modern.test.ts
+
       # The specials of a source cannot write markup outside the allow-list: svg, png and, where the runner has Chrome, pdf.
       # A listener on 127.0.0.1 must see no request.
       - name: Special markup gate (svg, png, pdf)

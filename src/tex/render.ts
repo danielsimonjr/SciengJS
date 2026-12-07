@@ -1,5 +1,6 @@
 import { isRenderError, RenderError } from "../errors.ts";
 import { dviToSvg, type DviSvg } from "./dvi.ts";
+import { fontLookup } from "./fontmap.ts";
 import { runProgram, type EngineSymbols } from "./run.ts";
 import { createSpecials, SPECIAL_UNIT_PER_PT } from "./specials.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
@@ -129,7 +130,7 @@ export async function renderTex(o: RenderTexOptions): Promise<RenderTexResult> {
     if (missing !== undefined) {
       throw new RenderError(
         "E_UNSUPPORTED",
-        `The TeX font ${missing.font} needs the metric file ${missing.file}.tfm, and no bundle holds it. The bundles hold the Computer Modern fonts with the OT1 encoding. A text symbol of the TS1 encoding (for example \\textdegree or \\texteuro) and the T1 encoding need other fonts.`,
+        `The TeX font ${missing.font} needs the metric file ${missing.file}.tfm, and no bundle holds it. The bundles hold the Computer Modern fonts with the OT1 encoding, and the Latin Modern fonts with the OT1, T1 and TS1 encodings. A text symbol of the TS1 encoding (for example \\textdegree or \\texteuro) needs the T1 or TS1 option of fontenc, or the lmodern package, which load the Latin Modern fonts.`,
         err.line === undefined ? {} : { line: err.line },
       );
     }
@@ -141,10 +142,7 @@ export async function renderTex(o: RenderTexOptions): Promise<RenderTexResult> {
   try {
     converted = dviToSvg(
       dvi,
-      (name) => {
-        const tfm = run.get(`${name}.tfm`);
-        return tfm ? { tfm, pfb: run.get(`${name}.pfb`) ?? null } : null;
-      },
+      fontLookup((file) => run.get(file)),
       { special: specials.special, transformed: o.skipTransformedBoxes === false ? () => false : specials.transformed, unitPerPt: SPECIAL_UNIT_PER_PT, ...(o.margin === undefined ? {} : { margin: o.margin }) },
     );
   } catch (e) {

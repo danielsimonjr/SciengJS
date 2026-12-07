@@ -13,7 +13,7 @@ describe("bundle names", () => {
   });
 
   test("an empty source needs core", () => {
-    expect(scan("")).toEqual({ bundles: ["core"], packages: [], libraries: [], colorTables: [] });
+    expect(scan("")).toEqual({ bundles: ["core"], packages: [], libraries: [], colorTables: [], latinModern: false });
   });
 
   test("core packages stay in core", () => {
@@ -268,29 +268,54 @@ describe("font encodings", () => {
     expect(scan("\\usepackage[utf8,T1]{inputenc}").packages).toEqual(["inputenc"]);
   });
 
-  test("T1 rejects with the bundled encoding and the line", () => {
-    const err = rejection(() => detectBundles("a\n\\usepackage[T1]{fontenc}"));
-    expect(err.code).toBe("E_UNSUPPORTED");
-    expect(err.message).toContain('"T1"');
-    expect(err.message).toContain("only the OT1 encoding is bundled");
-    expect(err.line).toBe(2);
-  });
-
-  test("any encoding other than OT1 rejects, also in a list of options", () => {
-    for (const option of ["T2A", "OML", "T1,OT1", "OT1, T1", "OT1,\nT1", "LY1"]) {
-      const err = rejection(() => detectBundles(`\\usepackage[${option}]{fontenc}`));
-      expect(err.code).toBe("E_UNSUPPORTED");
-      expect(err.message).toContain("only the OT1 encoding is bundled");
+  test("T1 and TS1 load the lmodern bundle and ask for the Latin Modern defaults, also in a list of options", () => {
+    for (const option of ["T1", "TS1", "OT1,T1", "OT1, T1", "OT1,\nT1", "T1,TS1", "TS1,T1"]) {
+      const d = scan(`\\usepackage[${option}]{fontenc}`);
+      expect(d.bundles).toEqual(["core", "lmodern"]);
+      expect(d.latinModern).toBe(true);
+      expect(d.packages).toEqual(["fontenc"]);
     }
   });
 
-  test("the rejection names the first encoding that is not OT1", () => {
-    expect(rejection(() => detectBundles("\\usepackage[OT1,T1,T2A]{fontenc}")).message).toContain('"T1"');
+  test("OT1 and no fontenc leave the defaults alone", () => {
+    for (const source of ["\\usepackage{fontenc}", "\\usepackage[OT1]{fontenc}", "\\usepackage{tikz}"]) {
+      expect(scan(source).latinModern).toBe(false);
+      expect(scan(source).bundles).toEqual(["core"]);
+    }
   });
 
-  test("fontenc inside a list of packages and RequirePackage reject too", () => {
-    expect(rejection(() => detectBundles("\\usepackage[T1]{tikz,fontenc}")).message).toContain("OT1");
-    expect(rejection(() => detectBundles("\\RequirePackage[T1]{fontenc}")).message).toContain("OT1");
+  test("the lmodern package loads its bundle and does not ask for the defaults", () => {
+    const d = scan("\\usepackage{lmodern}");
+    expect(d.bundles).toEqual(["core", "lmodern"]);
+    expect(d.packages).toEqual(["lmodern"]);
+    expect(d.latinModern).toBe(false);
+  });
+
+  test("T1 and the lmodern package name the bundle once", () => {
+    expect(scan("\\usepackage[T1]{fontenc}\n\\usepackage{lmodern}").bundles).toEqual(["core", "lmodern"]);
+  });
+
+  test("any other encoding rejects with the bundled encodings and the line", () => {
+    const err = rejection(() => detectBundles("a\n\\usepackage[T2A]{fontenc}"));
+    expect(err.code).toBe("E_UNSUPPORTED");
+    expect(err.message).toContain('"T2A"');
+    expect(err.message).toContain("only the OT1, T1 and TS1 encodings are bundled");
+    expect(err.line).toBe(2);
+    for (const option of ["OML", "LY1", "T1,T2A", "OT1,\nT1,LY1", "T5"]) {
+      const other = rejection(() => detectBundles(`\\usepackage[${option}]{fontenc}`));
+      expect(other.code).toBe("E_UNSUPPORTED");
+      expect(other.message).toContain("only the OT1, T1 and TS1 encodings are bundled");
+    }
+  });
+
+  test("the rejection names the first encoding that the bundles do not hold", () => {
+    expect(rejection(() => detectBundles("\\usepackage[OT1,T1,T2A,LY1]{fontenc}")).message).toContain('"T2A"');
+  });
+
+  test("fontenc inside a list of packages and RequirePackage take the T1 option too", () => {
+    expect(scan("\\usepackage[T1]{tikz,fontenc}").latinModern).toBe(true);
+    expect(scan("\\RequirePackage[T1]{fontenc}").latinModern).toBe(true);
+    expect(rejection(() => detectBundles("\\RequirePackage[T2A]{fontenc}")).message).toContain("OT1, T1 and TS1");
   });
 
   test("T1 in a comment or in verbatim text is no request", () => {
@@ -304,6 +329,6 @@ describe("font encodings", () => {
 
   test("the first bad entry in the source wins", () => {
     expect(rejection(() => detectBundles("\\usepackage{fancyhdr}\n\\usepackage[T1]{fontenc}")).message).toContain("fancyhdr");
-    expect(rejection(() => detectBundles("\\usepackage[T1]{fontenc}\n\\usepackage{fancyhdr}")).message).toContain("OT1");
+    expect(rejection(() => detectBundles("\\usepackage[T2A]{fontenc}\n\\usepackage{fancyhdr}")).message).toContain("OT1");
   });
 });

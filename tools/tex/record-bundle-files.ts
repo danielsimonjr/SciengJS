@@ -14,7 +14,7 @@ if (!srcDir || !buildDir) {
   console.error("usage: record-bundle-files.ts <sources-dir> <build-dir> [samples...]");
   process.exit(2);
 }
-const samples = names.length ? names : ["core", "diagrams", "science", "math"];
+const samples = names.length ? names : ["core", "diagrams", "science", "math", "lmodern"];
 const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const files = collectTree([join(srcDir, "texmf"), join(srcDir, "texmf-bundles")]);
 const tree = new TexTree();

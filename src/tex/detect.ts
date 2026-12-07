@@ -19,7 +19,7 @@ import { count, countRead, indexFrom } from "../scan-work.ts";
  */
 
 /** The name of a TeX bundle. */
-export type BundleName = "core" | "diagrams" | "science" | "math" | "tikzlibs" | "tikzlibs-extra" | "color";
+export type BundleName = "core" | "diagrams" | "science" | "math" | "tikzlibs" | "tikzlibs-extra" | "color" | "lmodern";
 
 /** The result of a scan. */
 export interface Detection {
@@ -31,10 +31,16 @@ export interface Detection {
   libraries: string[];
   /** The xcolor name tables that the source asks for, sorted, each one once. */
   colorTables: string[];
+  /**
+   * Whether the source asks for the T1 or TS1 font encoding. The wrapper then sets the Latin Modern families as the default
+   * families before the source loads `fontenc`, because the font of that encoding loads at once.
+   */
+  latinModern: boolean;
 }
 
 /** The allowed package names of each bundle. */
-const BUNDLE_PACKAGES: Record<"core" | "diagrams" | "science" | "math", readonly string[]> = {
+const BUNDLE_PACKAGES: Record<"core" | "diagrams" | "science" | "math" | "lmodern", readonly string[]> = {
+  lmodern: ["lmodern"],
   core: [
     "tikz", "pgf", "xcolor", "color", "circuitikz", "standalone", "graphicx", "xkeyval",
     "etoolbox", "ifthen", "array", "calc", "fontenc", "inputenc", "textcomp", "xspace",
@@ -247,19 +253,29 @@ interface Finding {
   index: number;
   /** The kind of library line, or `undefined` for a package name. */
   library?: LibraryKind;
-  /** The first font encoding of a `fontenc` line that is not OT1. */
+  /** The first font encoding of a `fontenc` line that no bundle holds. */
   encoding?: string;
+  /** Whether the `fontenc` line names the T1 or TS1 encoding, which the Latin Modern fonts of the `lmodern` bundle give. */
+  latin?: boolean;
 }
 
-/** The only font encoding that the bundles hold. Latin Modern, which T1 and the other encodings need, is in no bundle. */
-const BUNDLED_ENCODING = "OT1";
+/** The font encodings of the Latin Modern fonts in the `lmodern` bundle. */
+const LATIN_ENCODINGS: readonly string[] = ["T1", "TS1"];
 
-/** The first option of a `fontenc` line that names an encoding other than OT1, or `undefined`. */
-function foreignEncoding(options: string | undefined): string | undefined {
+/** The font encodings that the bundles hold: OT1 from the Computer Modern fonts of the core bundle, and the Latin Modern encodings. */
+const BUNDLED_ENCODINGS: readonly string[] = ["OT1", ...LATIN_ENCODINGS];
+
+/** The options of a `fontenc` line, trimmed, with no empty option. */
+function optionList(options: string | undefined): string[] {
   return (options ?? "")
     .split(",")
     .map((option) => option.trim())
-    .find((option) => option !== "" && option !== BUNDLED_ENCODING);
+    .filter((option) => option !== "");
+}
+
+/** The first option of a `fontenc` line that names an encoding that no bundle holds, or `undefined`. */
+function foreignEncoding(options: string | undefined): string | undefined {
+  return optionList(options).find((option) => !BUNDLED_ENCODINGS.includes(option));
 }
 
 /** Replaces the characters of a range with spaces and keeps the line breaks. */
@@ -366,7 +382,8 @@ function findPackages(text: string): { findings: Finding[]; tables: Set<string> 
       const name = part.trim();
       if (name !== "") {
         const encoding = name === "fontenc" ? foreignEncoding(m.options) : undefined;
-        findings.push(encoding === undefined ? { name, index: m.index } : { name, index: m.index, encoding });
+        const latin = name === "fontenc" && optionList(m.options).some((option) => LATIN_ENCODINGS.includes(option));
+        findings.push({ name, index: m.index, ...(encoding === undefined ? {} : { encoding }), ...(latin ? { latin } : {}) });
       }
     }
   }
@@ -454,7 +471,8 @@ function positionCounter(text: string): (index: number) => Position {
  * Scans a TeX source and names the bundles that it needs.
  * Throws E_UNSUPPORTED for a package with the GPL as its only licence, for a package that no bundle holds,
  * for a TikZ or pgf library that no bundle holds or that needs LuaTeX or a second program, and for a `fontenc`
- * option other than OT1. The error names the package or library, the line of the source and the column of its command.
+ * option other than OT1, T1 and TS1. The error names the package or library, the line of the source and the column of its command.
+ * The T1 and TS1 options, and the `lmodern` package, add the `lmodern` bundle. The two encodings also set `latinModern`.
  */
 export function detectBundles(source: string): Detection {
   const text = sanitize(source);
@@ -464,7 +482,8 @@ export function detectBundles(source: string): Detection {
   const packages = new Set<string>();
   const libraries = new Set<string>();
   const positionOf = positionCounter(text);
-  for (const { name, index, encoding, library } of findings) {
+  let latinModern = false;
+  for (const { name, index, encoding, library, latin } of findings) {
     if (library !== undefined) {
       const entry = checkLibrary(library, name, positionOf(index));
       for (const bundle of entry.bundles) bundles.add(bundle);
@@ -474,9 +493,13 @@ export function detectBundles(source: string): Detection {
     if (encoding !== undefined) {
       throw new RenderError(
         "E_UNSUPPORTED",
-        `Font encoding "${encoding}" is not available: only the OT1 encoding is bundled, and the Latin Modern fonts that T1 needs are in no bundle. Use the OT1 encoding or remove the fontenc option.`,
+        `Font encoding "${encoding}" is not available: only the OT1, T1 and TS1 encodings are bundled. Use one of them or remove the fontenc option.`,
         positionOf(index),
       );
+    }
+    if (latin === true) {
+      bundles.add("lmodern");
+      latinModern = true;
     }
     const replacement = Object.hasOwn(GPL_REPLACEMENTS, name) ? GPL_REPLACEMENTS[name] : undefined;
     const bundle = BUNDLE_OF.get(name);
@@ -500,5 +523,6 @@ export function detectBundles(source: string): Detection {
     packages: [...packages].sort(),
     libraries: [...libraries].sort(),
     colorTables: [...tables].sort(),
+    latinModern,
   };
 }

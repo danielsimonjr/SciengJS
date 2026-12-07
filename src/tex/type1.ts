@@ -115,8 +115,10 @@ const r2 = (v: number): string => String(Math.round(v * 100) / 100);
 /**
  * Reads a Type 1 font from the bytes of a PFB or PFA file. The function decrypts the private part at once.
  * It runs the charstring of a glyph on the first request for it and keeps the result.
+ * `encodingOverride` names the glyph of each code and replaces the encoding of the file. The function copies it to 256 codes.
+ * A font map gives such an encoding to a font whose file holds another one (see `fontLookup`).
  */
-export function readType1(pfb: Uint8Array): Type1Font {
+export function readType1(pfb: Uint8Array, encodingOverride?: readonly (string | undefined)[]): Type1Font {
   const { clear, enc } = segments(pfb);
   const priv = decryptType1(enc, 55665, 4);
   const text = latin1(priv);
@@ -129,7 +131,8 @@ export function readType1(pfb: Uint8Array): Type1Font {
   const fontBBox = nums(/\/FontBBox\s*[{[]([^}\]]*)[}\]]/) ?? [0, 0, 0, 0];
   const fontMatrix = nums(/\/FontMatrix\s*\[([^\]]*)\]/) ?? [0.001, 0, 0, 0.001, 0, 0];
   let encoding: (string | undefined)[];
-  if (/\/Encoding\s+StandardEncoding\s+def/.test(clear)) encoding = STANDARD.slice();
+  if (encodingOverride !== undefined) encoding = Array.from({ length: 256 }, (_, code) => encodingOverride[code]);
+  else if (/\/Encoding\s+StandardEncoding\s+def/.test(clear)) encoding = STANDARD.slice();
   else {
     encoding = new Array<string | undefined>(256);
     for (const m of clear.matchAll(/dup\s+(\d+)\s*\/(\S+)\s+put/g)) encoding[Number(m[1])] = m[2];

@@ -188,6 +188,32 @@ describe("the rule: which statements belong to the preamble", () => {
   });
 });
 
+describe("the Latin Modern defaults of the wrapper", () => {
+  const DEFAULTS = "\\renewcommand{\\rmdefault}{lmr}\\renewcommand{\\sfdefault}{lmss}\\renewcommand{\\ttdefault}{lmtt}";
+
+  test("a bare source gets the defaults after the class and before the packages and the source", () => {
+    expect(wrapSource("\\usepackage[T1]{fontenc}\n" + BODY, ["fontenc"], [], true)).toBe(
+      `\\documentclass[dvisvgm]{standalone}${DEFAULTS}\\usepackage[T1]{fontenc}\\begin{document}\n${BODY}\n\\end{document}\n`,
+    );
+  });
+
+  test("the defaults come after the colour tables and before another package", () => {
+    expect(wrapSource(BODY, ["amsmath"], ["svgnames"], true).startsWith(`\\documentclass[dvisvgm]{standalone}\\usepackage[svgnames]{xcolor}${DEFAULTS}\\usepackage{amsmath}`)).toBe(true);
+  });
+
+  test("a document gets the defaults on the class line and keeps its line numbers", () => {
+    const source = "\\documentclass{article}\n\\usepackage[T1]{fontenc}\n\\begin{document}x\\end{document}";
+    const out = wrapSource(source, ["fontenc"], [], true);
+    expect(out).toBe(`\\documentclass[dvisvgm]{article}${DEFAULTS}\n\\usepackage[T1]{fontenc}\n\\begin{document}x\\end{document}`);
+    expect(out.split("\n").length).toBe(source.split("\n").length);
+  });
+
+  test("a source with no T1 request gets no defaults", () => {
+    expect(wrapSource(BODY, [], [], false)).not.toContain("rmdefault");
+    expect(wrapSource(BODY, [])).not.toContain("rmdefault");
+  });
+});
+
 describe("the wrapper of a bare source", () => {
   test("a source with no preamble statement", () => {
     expect(wrapSource(BODY, [])).toBe(`\\documentclass[dvisvgm]{standalone}\\begin{document}${BODY}\n\\end{document}\n`);

@@ -136,7 +136,7 @@ if (typeof sysml.parseSysml !== "function" || typeof sysml.sysmlToDot !== "funct
 const sysmlSvg = await render({ type: "sysml", source: "part def A { part b : B; } part def B;", format: "svg" }, {});
 if (!new TextDecoder().decode(sysmlSvg.bytes).includes("<svg")) throw new Error("sysml to svg returned no svg");
 const tex = await import("@danielsimonjr/sciengjs/tex");
-if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== 7 || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
+if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== ${JSON.parse(readFileSync(join(repo, "src", "tex", "bundles.json"), "utf8")).length} || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
 const texLibraries = tex.knownLibraries();
 if (texLibraries.tikz.length < 70 || texLibraries.pgf.length < 30 || texLibraries.rejected.length !== 4) throw new Error("the tex subpath did not ship the library table");
 const texDetected = tex.detectBundles("\\\\usepackage[svgnames]{xcolor}\\n\\\\usetikzlibrary{positioning,calendar}\\n\\\\begin{tikzpicture}\\\\end{tikzpicture}");

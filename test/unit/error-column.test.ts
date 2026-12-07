@@ -207,7 +207,7 @@ describe("tikz: the column of the command that names the package or the library"
 
   test("a library that no bundle holds, and a font encoding other than OT1", async () => {
     expect(where(await failure("tikz", "\n  \\usetikzlibrary{nosuchlibrary}"))).toEqual({ code: "E_UNSUPPORTED", line: 2, column: 3 });
-    expect(where(await failure("tikz", "\\usepackage[T1]{fontenc}"))).toEqual({ code: "E_UNSUPPORTED", line: 1, column: 1 });
+    expect(where(await failure("tikz", "\\usepackage[T2A]{fontenc}"))).toEqual({ code: "E_UNSUPPORTED", line: 1, column: 1 });
   });
 });
 

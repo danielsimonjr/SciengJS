@@ -168,8 +168,8 @@ describe("SCTB1 container", () => {
 });
 
 describe("bundle list of the build", () => {
-  test("holds the seven bundles with a sha256, a size and a file name", () => {
-    expect(BUNDLES.map((b) => b.name)).toEqual(["core", "diagrams", "science", "math", "tikzlibs", "tikzlibs-extra", "color"]);
+  test("holds the eight bundles with a sha256, a size and a file name", () => {
+    expect(BUNDLES.map((b) => b.name)).toEqual(["core", "diagrams", "science", "math", "tikzlibs", "tikzlibs-extra", "color", "lmodern"]);
     for (const b of BUNDLES) {
       expect(b.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(b.bytes).toBeGreaterThan(1000);

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 486,
+  "totalFiles": 489,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 135,
+    "build-entry": 136,
     "test-only": 0,
     "orphan": 7,
-    "test": 296,
+    "test": 298,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 142,
-    "tests": 296
+    "src": 143,
+    "tests": 298
   },
   "byPackage": {
-    "(root)": 351,
-    "@danielsimonjr/sciengjs": 135
+    "(root)": 353,
+    "@danielsimonjr/sciengjs": 136
   },
   "files": [
     {
@@ -894,14 +894,21 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 504
+      "loc": 528
     },
     {
       "file": "src/tex/dvi.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 319
+      "loc": 321
+    },
+    {
+      "file": "src/tex/fontmap.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 97
     },
     {
       "file": "src/tex/host.ts",
@@ -929,7 +936,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 164
+      "loc": 162
     },
     {
       "file": "src/tex/run.ts",
@@ -950,7 +957,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 153
+      "loc": 163
     },
     {
       "file": "src/tex/tfm.ts",
@@ -964,7 +971,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 401
+      "loc": 404
     },
     {
       "file": "src/tex/vfs.ts",
@@ -1210,6 +1217,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 82
+    },
+    {
+      "file": "test/integration/tex-latin-modern.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 85
     },
     {
       "file": "test/integration/tex-libraries.test.ts",
@@ -2952,7 +2966,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 309
+      "loc": 334
     },
     {
       "file": "test/unit/tex-dvi.test.ts",
@@ -2974,6 +2988,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 81
+    },
+    {
+      "file": "test/unit/tex-fontmap.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 116
     },
     {
       "file": "test/unit/tex-host-names.test.ts",
@@ -3001,7 +3022,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 289
+      "loc": 315
     },
     {
       "file": "test/unit/tex-render-budget.test.ts",
@@ -3043,7 +3064,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 273
+      "loc": 290
     },
     {
       "file": "test/unit/tex-vfs.test.ts",
@@ -3260,7 +3281,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 49
+      "loc": 78
     },
     {
       "file": "tools/tex/sizes.mjs",

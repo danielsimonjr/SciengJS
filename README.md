@@ -248,7 +248,7 @@ The `tikz` input runs an own WASM build of `tex.web` with `etex.ch`. The output 
 - The engine adds no line break. A line number in an error is a line number of your source.
 - A package or library that no bundle holds rejects with `E_UNSUPPORTED` before TeX runs. The message names the package or library and the line.
 - Specials: the converter reads `\special{dvisvgm:raw ...}`, `dvisvgm:rawdef`, `dvisvgm:rawset`, `dvisvgm:endrawset`, `dvisvgm:rawput`, `dvisvgm:bbox` and `color push`/`color pop`. It ignores all other specials (`dvisvgm:img`, `ps:`, `html:` and the rest). The SVG goes through the shared output sanitiser (`src/svg/safe.ts`), as the SVG of the other stages does. The drawing markup of the pgf driver keeps its bytes. The sanitiser removes a script, an event handler, a `foreignObject`, an `image`, and a remote or script-scheme reference, with a warning. Markup that is not well-formed rejects with `E_INPUT`.
-- The bundles download on first use from `SCIENG_TEX_BUNDLE_URL`. Each bundle has a pinned sha256. The core bundle is 9.4 MB and loads once for each process. The other bundles are small: `tikzlibs` 123 KB, `tikzlibs-extra` 110 KB, `diagrams` 72 KB, `science` 90 KB, `math` 722 KB and `color` 5 KB.
+- The bundles download on first use from `SCIENG_TEX_BUNDLE_URL`. Each bundle has a pinned sha256. The core bundle is 9.4 MB and loads once for each process. The other bundles are small: `tikzlibs` 123 KB, `tikzlibs-extra` 110 KB, `diagrams` 72 KB, `science` 90 KB, `math` 722 KB and `color` 5 KB. The bundle `lmodern` holds the Latin Modern fonts and is 7.6 MB. It loads only for a source with the T1 or TS1 option of `fontenc`, or with the package `lmodern`.
 
 <!-- tex-libraries:start -->
 The generated lists below come from the detection table of the tex stage (`src/tex/detect.ts` and `src/tex/libraries.json`). A test compares them with the table. Run `node tools/tex/readme-libraries.ts --write` to update them.
@@ -257,6 +257,7 @@ Packages. A bundle loads only when the source needs one of its packages or libra
 
 | Bundle | Packages |
 |---|---|
+| `lmodern` | `lmodern` |
 | `core` | `array`, `calc`, `circuitikz`, `color`, `etoolbox`, `fontenc`, `graphicx`, `ifthen`, `inputenc`, `pgf`, `standalone`, `textcomp`, `tikz`, `xcolor`, `xkeyval`, `xspace` |
 | `diagrams` | `smartdiagram`, `tikz-3dplot`, `tikz-cd` |
 | `science` | `bussproofs`, `chemfig`, `chemgreek`, `l3packages`, `mhchem`, `simplekv` |

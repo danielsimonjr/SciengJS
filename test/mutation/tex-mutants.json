@@ -388,8 +388,8 @@
    "id": "tex-49",
    "file": "src/tex/dvi.ts",
    "test": "test/unit/tex-dvi.test.ts",
-   "original": "files.pfb ? readType1(files.pfb) : null",
-   "replacement": "files.pfb ? readType1(files.pfb) : readType1(files.tfm)",
+   "original": "files.pfb ? readType1(files.pfb, files.encoding ?? undefined) : null",
+   "replacement": "files.pfb ? readType1(files.pfb, files.encoding ?? undefined) : readType1(files.tfm)",
    "equivalent": null
   },
   {
