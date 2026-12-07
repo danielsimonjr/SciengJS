@@ -1,11 +1,11 @@
 {
-  "totalFiles": 489,
+  "totalFiles": 490,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 136,
     "test-only": 0,
     "orphan": 7,
-    "test": 298,
+    "test": 299,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 143,
-    "tests": 298
+    "tests": 299
   },
   "byPackage": {
-    "(root)": 353,
+    "(root)": 354,
     "@danielsimonjr/sciengjs": 136
   },
   "files": [
@@ -1217,6 +1217,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 82
+    },
+    {
+      "file": "test/integration/tex-fontenc.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 69
     },
     {
       "file": "test/integration/tex-latin-modern.test.ts",

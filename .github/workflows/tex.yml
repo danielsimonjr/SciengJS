@@ -155,6 +155,10 @@ jobs:
       - name: Latin Modern gate (T1, TS1, lmodern)
         run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-latin-modern.test.ts
 
+      # The package fontenc with no option and with the option OT1 loads the core bundle only, so the core bundle holds fontenc.sty.
+      - name: Fontenc gate (no option, OT1)
+        run: SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-fontenc.test.ts
+
       # The specials of a source cannot write markup outside the allow-list: svg, png and, where the runner has Chrome, pdf.
       # A listener on 127.0.0.1 must see no request.
       - name: Special markup gate (svg, png, pdf)

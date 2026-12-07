@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 489
+  totalFiles: 490
   totalModules: 3
   totalExports: 1113
 modules:
@@ -5106,6 +5106,29 @@ modules:
         - file: test/support/tikz-corpus.ts
           imports:
             - renderTikzSvg
+          typeOnly: false
+      exports: []
+    test/integration/tex-fontenc.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/bundles.ts
+          imports:
+            - unpackBundle
+          typeOnly: false
+        - file: src/tex/detect.ts
+          imports:
+            - detectBundles
+          typeOnly: false
+        - file: test/support/tikz-corpus.ts
+          imports:
+            - BUNDLE_DIR_VAR
+            - renderTikzSvg
+            - svgCounts
+            - texConfig
           typeOnly: false
       exports: []
     test/integration/tex-latin-modern.test.ts:
@@ -10616,10 +10639,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 489
-  totalSourceFiles: 489
+  totalTypeScriptFiles: 490
+  totalSourceFiles: 490
   totalModules: 3
-  totalLinesOfCode: 63296
+  totalLinesOfCode: 63365
   totalExports: 1113
   entryRoots: 135
   reachableFiles: 136

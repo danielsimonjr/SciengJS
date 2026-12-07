@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 142 |
-| Total Test Files | 219 |
+| Total Test Files | 220 |
 | Source Files with Tests | 108 |
 | Source Files without Tests | 34 |
 | Coverage (raw, direct-import) | **76.1%** |
@@ -191,8 +191,8 @@ The following 34 source files are not directly imported by any test file:
 | `sysml/views.ts` | `sysml-views.test.ts` |
 | `tex/backend-png.ts` | `svg-stage-png.test.ts` |
 | `tex/backend-svg.ts` | `tex-wiring.test.ts` |
-| `tex/bundles.ts` | `tex-latin-modern.test.ts`, `tex-libraries.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-service.test.ts`, `tex-bundle-wiring.test.ts`, `tex-bundles.test.ts`, `tex-core-preload.test.ts`, `tex-libraries.test.ts` |
-| `tex/detect.ts` | `tex-libraries.test.ts`, `tex-bundle-service.test.ts`, `tex-bundle-wiring.test.ts`, `tex-detect-scale.test.ts`, `tex-detect.test.ts`, `tex-libraries.test.ts`, `tex-preamble.test.ts` |
+| `tex/bundles.ts` | `tex-fontenc.test.ts`, `tex-latin-modern.test.ts`, `tex-libraries.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-service.test.ts`, `tex-bundle-wiring.test.ts`, `tex-bundles.test.ts`, `tex-core-preload.test.ts`, `tex-libraries.test.ts` |
+| `tex/detect.ts` | `tex-fontenc.test.ts`, `tex-libraries.test.ts`, `tex-bundle-service.test.ts`, `tex-bundle-wiring.test.ts`, `tex-detect-scale.test.ts`, `tex-detect.test.ts`, `tex-libraries.test.ts`, `tex-preamble.test.ts` |
 | `tex/dvi.ts` | `tex-dvi.test.ts` |
 | `tex/fontmap.ts` | `tex-latin-modern.test.ts`, `tex-fontmap.test.ts` |
 | `tex/host.ts` | `tex-host-names.test.ts`, `tex-limits.test.ts` |
@@ -233,6 +233,7 @@ The following 34 source files are not directly imported by any test file:
 | `integration/plot-pdf.test.ts` | 6 files |
 | `integration/svg-output-safety-browser.test.ts` | 5 files |
 | `integration/tex-font-rdf.test.ts` | 5 files |
+| `integration/tex-fontenc.test.ts` | 2 files |
 | `integration/tex-latin-modern.test.ts` | 3 files |
 | `integration/tex-libraries.test.ts` | 2 files |
 | `integration/tex-render.test.ts` | 1 files |
