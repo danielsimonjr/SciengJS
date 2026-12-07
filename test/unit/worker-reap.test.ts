@@ -169,3 +169,55 @@ describe("runInWorker when the worker does not stop", () => {
     expect(err.message).toContain("render worker did not stop cleanly: terminate failed");
   });
 });
+
+describe("runInWorker reaps a browser that the parent started without a process listing", () => {
+  test("a live browser of the parent is killed by its handle, and no listing or id check runs", async () => {
+    let folder = "";
+    let pid = 0;
+    let listings = 0;
+    const err = await rejectionOf(
+      runInWorker(JOB, {
+        timeoutMs: 1500,
+        maxMemoryMb: 512,
+        reapWaitMs: 15000,
+        createWorker: (_entry, data) => {
+          folder = data.jobDir!;
+          folders.push(folder);
+          const fake = new EventEmitter() as EventEmitter & { terminate: () => Promise<number>; postMessage: (event: { kind: string; pid?: number }) => void };
+          fake.terminate = () => Promise.resolve(1);
+          // The parent answers the launch with the id of the process that it started. The double records that id, as the worker does.
+          fake.postMessage = (event) => {
+            if (event.kind !== "launched" || event.pid === undefined) return;
+            pid = event.pid;
+            writeFileSync(join(folder, `browser-${pid}.pid`), JSON.stringify({ pid, image: "node.exe" }));
+          };
+          setTimeout(() => {
+            fake.emit("message", {
+              kind: "launch",
+              id: 0,
+              file: process.execPath,
+              args: ["-e", "setInterval(() => {}, 1000)"],
+              options: { stdio: "ignore", windowsHide: true },
+            });
+          }, 20);
+          return fake as unknown as Worker;
+        },
+        reapDeps: {
+          listHolding: () => {
+            listings++;
+            throw new Error("the reap listed the processes");
+          },
+          isRecordedBrowser: () => {
+            listings++;
+            return undefined;
+          },
+        },
+      }),
+    );
+    expect(err).toMatchObject({ code: "E_TIMEOUT" });
+    expect((err as { cause?: unknown }).cause).toBeUndefined();
+    expect(listings).toBe(0);
+    expect(pid).toBeGreaterThan(0);
+    expect(existsSync(folder)).toBe(false);
+  }, 30000);
+});

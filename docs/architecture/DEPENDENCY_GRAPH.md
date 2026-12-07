@@ -386,11 +386,12 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../timer.ts` | `startTimer` | Import |
+| `./profile.ts` | `BrowserRecord` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `BrowserProcess`, `LaunchRequest`
-- Types: `BrowserLauncher`, `LaunchEvent`
-- Functions: `setBrowserLauncher`, `launchBrowser`, `isLaunchRequest`, `parentLauncher`, `serveLaunch`, `waitForExits`
+- Types: `BrowserLauncher`, `LaunchEvent`, `RecordCheck`
+- Functions: `setBrowserLauncher`, `launchBrowser`, `isLaunchRequest`, `parentLauncher`, `serveLaunch`, `waitForExits`, `parentRecordCheck`
 - Constants: `spawnHere`
 
 ---
@@ -516,7 +517,7 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `child_process` | `spawnSync` |
-| `fs` | `readFileSync, existsSync` |
+| `fs` | `readdirSync, readFileSync, existsSync` |
 | `path` | `basename, join` |
 
 **Internal Dependencies:**
@@ -529,16 +530,16 @@ The codebase is organized into the following modules:
 | `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
 | `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
-| `./launcher.ts` | `launchBrowser, BrowserProcess` | Import |
-| `./processes.ts` | `groupHasLiveProcess, waitForGroupsGone` | Import |
+| `./launcher.ts` | `launchBrowser, parentRecordCheck, BrowserProcess` | Import |
+| `./processes.ts` | `groupHasLiveProcess, isRecordedBrowser, waitForGroupsGone` | Import |
 | `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
 | `./reap.ts` | `reapJob, ReapDeps` | Import |
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
-- Interfaces: `PinnedBytes`, `HtmlPageResult`, `StepRecord`, `CaptureTimeoutFacts`, `RenderDeps`
+- Interfaces: `PinnedBytes`, `HtmlPageResult`, `PortWait`, `StepRecord`, `CaptureTimeoutFacts`, `RenderDeps`
 - Types: `HtmlFormat`, `HtmlPageRequest`
-- Functions: `capturePage`, `describeCaptureTimeout`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
+- Functions: `portTimeoutMessage`, `capturePage`, `describeCaptureTimeout`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
 - Constants: `MAX_BLOCKED_URLS`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`
 
 ---
@@ -2372,7 +2373,8 @@ The codebase is organized into the following modules:
 | `../browser/reap.ts` | `reapJob, ReapDeps` | Re-export |
 | `../browser/reap.ts` | `reapJob, ReapDeps` | Import |
 | `../browser/profile.ts` | `JOB_PREFIX` | Import |
-| `../browser/launcher.ts` | `isLaunchRequest, serveLaunch, waitForExits` | Import |
+| `../browser/launcher.ts` | `isLaunchRequest, parentRecordCheck, serveLaunch, waitForExits` | Import |
+| `../browser/processes.ts` | `isRecordedBrowser` | Import |
 
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
@@ -2510,11 +2512,11 @@ The codebase is organized into the following modules:
 | `src/core` | 8 files | 1 file |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/mesh/read` | 3 files | 6 files |
+| `src/worker/run` | 8 files | 1 file |
+| `src/browser/profile` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
-| `src/worker/run` | 7 files | 1 file |
-| `src/browser/profile` | 2 files | 5 files |
 | `src/mermaid/sequence` | 4 files | 3 files |
 | `src/mesh/backend-pdf` | 7 files | 0 files |
 | `src/mesh/finite` | 1 file | 6 files |
@@ -2802,15 +2804,15 @@ graph TD
 |----------|-------|
 | Total Source Files | 491 |
 | Subsystems | 18 |
-| Total Lines of Code | 63521 |
-| Total Exports | 1118 |
+| Total Lines of Code | 63672 |
+| Total Exports | 1122 |
 | Total Re-exports | 210 |
 | Total Classes | 13 |
-| Total Interfaces | 199 |
-| Total Functions | 508 |
+| Total Interfaces | 200 |
+| Total Functions | 510 |
 | Total Type Guards | 10 |
 | Total Enums | 0 |
-| Type-only Imports | 145 |
+| Type-only Imports | 146 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

@@ -152,7 +152,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 151
+      "loc": 170
     },
     {
       "file": "src/browser/page.ts",
@@ -201,7 +201,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 902
+      "loc": 946
     },
     {
       "file": "src/config.ts",
@@ -1027,7 +1027,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 269
+      "loc": 275
     },
     {
       "file": "src/worker/thrown.ts",
@@ -2049,7 +2049,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 67
+      "loc": 97
     },
     {
       "file": "test/unit/browser-page.test.ts",
@@ -3127,7 +3127,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 171
+      "loc": 223
     },
     {
       "file": "test/unit/worker-run.test.ts",

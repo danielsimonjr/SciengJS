@@ -62,14 +62,14 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 42 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
 | `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 127 |
-| `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 151 |
+| `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 170 |
 | `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 83 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
 | `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 250 |
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 148 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 902 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 946 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 332 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 229 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
@@ -187,7 +187,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 3 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 45 |
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 86 |
-| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 269 |
+| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 275 |
 | `src/worker/thrown.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
 | `src/worker/wasm-limit.ts` | @danielsimonjr/sciengjs | src | build-entry | 43 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
@@ -333,7 +333,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-flags.test.ts` | (root) | tests | test | 34 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
-| `test/unit/browser-launcher.test.ts` | (root) | tests | test | 67 |
+| `test/unit/browser-launcher.test.ts` | (root) | tests | test | 97 |
 | `test/unit/browser-page.test.ts` | (root) | tests | test | 47 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
 | `test/unit/browser-pinned.test.ts` | (root) | tests | test | 99 |
@@ -487,7 +487,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/three-pinned.test.ts` | (root) | tests | test | 64 |
 | `test/unit/version.test.ts` | (root) | tests | test | 23 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
-| `test/unit/worker-reap.test.ts` | (root) | tests | test | 171 |
+| `test/unit/worker-reap.test.ts` | (root) | tests | test | 223 |
 | `test/unit/worker-run.test.ts` | (root) | tests | test | 106 |
 | `test/unit/worker-wasm-limit.test.ts` | (root) | tests | test | 153 |
 | `tools/options-readme.ts` | (root) | tools | tool | 67 |

@@ -46,7 +46,8 @@ export { JOB_PREFIX } from "../browser/profile.ts";
 export { reapJob, type ReapDeps } from "../browser/reap.ts";
 import { reapJob, type ReapDeps } from "../browser/reap.ts";
 import { JOB_PREFIX } from "../browser/profile.ts";
-import { isLaunchRequest, serveLaunch, waitForExits } from "../browser/launcher.ts";
+import { isLaunchRequest, parentRecordCheck, serveLaunch, waitForExits } from "../browser/launcher.ts";
+import { isRecordedBrowser } from "../browser/processes.ts";
 import type { ChildProcess } from "node:child_process";
 
 /** The text of one failed cleanup of a job, as a warning of a result or a part of the cause of an error. */
@@ -230,8 +231,13 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
       }
     };
     // On a system with process groups, a helper can leave the group of its browser, so the reap of a job that started a
-    // browser lists the processes that name the job folder too.
-    const reapDeps = (): Partial<ReapDeps> => ({ mustSweep: process.platform !== "win32" && browsers.length > 0, ...limits.reapDeps });
+    // browser lists the processes that name the job folder too. The parent holds each browser that it started, so the
+    // check of a record of such a browser needs no process listing.
+    const reapDeps = (): Partial<ReapDeps> => ({
+      mustSweep: process.platform !== "win32" && browsers.length > 0,
+      ...limits.reapDeps,
+      isRecordedBrowser: parentRecordCheck(browsers, limits.reapDeps?.isRecordedBrowser ?? isRecordedBrowser),
+    });
     const onMessage = (msg: unknown): void => {
       if (isLaunchRequest(msg)) {
         if (settled) return;
