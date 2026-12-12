@@ -116,3 +116,47 @@ describe.skipIf(!haveBrowser)("browser lifetime: every end of a render leaves no
     expect(leftovers()).toEqual({ folders: [], processes: [] });
   }, 90000);
 });
+
+/**
+ * The Microsoft Edge executable of this machine, or undefined. Edge starts itself again outside its own process tree
+ * when a Windows compatibility layer variable reaches it, so the engine must not pass that variable.
+ */
+function findEdge(): string | undefined {
+  if (process.platform !== "win32") return undefined;
+  const roots = [process.env["ProgramFiles(x86)"], process.env.ProgramFiles].filter((root): root is string => root !== undefined && root !== "");
+  return roots.map((root) => join(root, "Microsoft", "Edge", "Application", "msedge.exe")).find((path) => existsSync(path));
+}
+
+const edgePath = findEdge();
+if (edgePath === undefined) {
+  const reason = process.platform === "win32" ? "Edge is not installed in its default folder" : "Edge is a Windows browser here";
+  if (process.env.CI && process.platform === "win32") throw new Error(`the Edge lifetime tests need Edge on a Windows CI runner: ${reason}`);
+  console.log(`browser lifetime (Edge): skipped, ${reason}`);
+}
+
+/** Runs the work with the layer variable set in the environment of this process, then puts the old state back. */
+async function withCompatLayer<T>(work: () => Promise<T>): Promise<T> {
+  const name = "__COMPAT_LAYER";
+  const before = process.env[name];
+  process.env[name] = "RunAsInvoker";
+  try {
+    return await work();
+  } finally {
+    if (before === undefined) delete process.env[name];
+    else process.env[name] = before;
+  }
+}
+
+describe.skipIf(edgePath === undefined)("browser lifetime: Edge with a compatibility layer variable in the environment", () => {
+  test("a normal page draws and leaves nothing", async () => {
+    const code = await withCompatLayer(() => codeOf(render({ type: "html", format: "png", source: "<p>x</p>" }, { browser: edgePath as string })));
+    expect(code).toBe("ok");
+    expect(leftovers()).toEqual({ folders: [], processes: [] });
+  }, 120000);
+
+  test("a hung page at a short time limit ends with E_TIMEOUT and leaves nothing", async () => {
+    const code = await withCompatLayer(() => codeOf(render({ type: "html", format: "png", source: HUNG }, { browser: edgePath as string, timeoutMs: 8000 })));
+    expect(code).toBe("E_TIMEOUT");
+    expect(leftovers()).toEqual({ folders: [], processes: [] });
+  }, 120000);
+});

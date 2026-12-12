@@ -34,6 +34,11 @@ const FAVICON_URL = "http://sciengjs-page.invalid/favicon.ico";
 const PAGE_SHARE = 0.8;
 const POLL_MS = 100;
 const PORT_FILE = "DevToolsActivePort";
+/**
+ * The Windows variable that sets an application compatibility layer. Edge starts itself again outside its own process
+ * tree when the variable reaches it, and the first process exits with 0. The browser gets no copy of the variable.
+ */
+const COMPAT_LAYER_VARIABLE = "__COMPAT_LAYER";
 /** Codes of a read that Windows holds while the browser writes the port file. Such a read is polled again. */
 const HELD_READ_CODES = new Set(["EBUSY", "EPERM", "ENOENT"]);
 const IS_WINDOWS = process.platform === "win32";
@@ -794,10 +799,18 @@ async function stopBrowser(cdp: CdpConnection | undefined, child: BrowserProcess
 /**
  * The environment of the browser. Chrome on macOS and Linux keeps its crash database in the folder that
  * BREAKPAD_DUMP_LOCATION names, else in the folder of the user account. The variable puts it in the profile, so that the
- * crash handler writes nothing outside the job folder. Windows keeps the database in the profile already.
+ * crash handler writes nothing outside the job folder. Windows keeps the database in the profile already. The copy of
+ * the environment holds no compatibility layer variable, in any letter case, because Windows names a variable with no
+ * regard to the case. A host that sets the variable makes Edge start itself again outside the process tree of the
+ * render, so that the cleanup cannot reach the second browser.
  */
 export function browserEnv(profile: string, base: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
-  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, "Crashpad") };
+  const env: NodeJS.ProcessEnv = {};
+  for (const [name, value] of Object.entries(base)) {
+    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) env[name] = value;
+  }
+  env.BREAKPAD_DUMP_LOCATION = join(profile, "Crashpad");
+  return env;
 }
 
 /** The calls of `renderHtmlPage` that a test replaces. */

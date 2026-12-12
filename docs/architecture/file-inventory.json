@@ -201,7 +201,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 946
+      "loc": 959
     },
     {
       "file": "src/config.ts",
@@ -1118,7 +1118,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 118
+      "loc": 162
     },
     {
       "file": "test/integration/browser-navigation.test.ts",
@@ -2021,7 +2021,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 8
+      "loc": 13
     },
     {
       "file": "test/unit/browser-flags.test.ts",

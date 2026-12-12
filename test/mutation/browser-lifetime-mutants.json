@@ -92,16 +92,16 @@
    "id": "life-12",
    "file": "src/browser/render.ts",
    "test": "test/unit/browser-env.test.ts",
-   "original": "  return { ...base, BREAKPAD_DUMP_LOCATION: join(profile, \"Crashpad\") };",
-   "replacement": "  return { ...base };",
+   "original": "  env.BREAKPAD_DUMP_LOCATION = join(profile, \"Crashpad\");",
+   "replacement": "  void profile;",
    "equivalent": null
   },
   {
    "id": "life-13",
    "file": "src/browser/render.ts",
    "test": "test/unit/browser-env.test.ts",
-   "original": "{ ...base, BREAKPAD_DUMP_LOCATION:",
-   "replacement": "{ BREAKPAD_DUMP_LOCATION:",
+   "original": "    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) env[name] = value;",
+   "replacement": "    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) void value;",
    "equivalent": null
   },
   {
@@ -174,6 +174,38 @@
    "test": "test/unit/profile-singleton.test.ts",
    "original": "  if (singleton !== undefined) rmSync(singleton, { recursive: true, force: true });",
    "replacement": "  void singleton;",
+   "equivalent": null
+  },
+  {
+   "id": "life-25",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/browser-env.test.ts",
+   "original": "    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) env[name] = value;",
+   "replacement": "    if (name !== COMPAT_LAYER_VARIABLE) env[name] = value;",
+   "equivalent": null
+  },
+  {
+   "id": "life-26",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/browser-env.test.ts",
+   "original": "    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) env[name] = value;",
+   "replacement": "    env[name] = value;",
+   "equivalent": null
+  },
+  {
+   "id": "life-27",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/browser-env.test.ts",
+   "original": "const COMPAT_LAYER_VARIABLE = \"__COMPAT_LAYER\";",
+   "replacement": "const COMPAT_LAYER_VARIABLE = \"__COMPAT_LAYERS\";",
+   "equivalent": null
+  },
+  {
+   "id": "life-28",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/browser-env.test.ts",
+   "original": "    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) env[name] = value;",
+   "replacement": "    if (name.toUpperCase() === COMPAT_LAYER_VARIABLE) env[name] = value;",
    "equivalent": null
   }
  ]
