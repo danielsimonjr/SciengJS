@@ -69,7 +69,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 148 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 946 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 959 |
 | `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 332 |
 | `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 229 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
@@ -200,7 +200,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-tikz.ts` | (root) | tests | test | 49 |
 | `test/integration/browser-egress.test.ts` | (root) | tests | test | 165 |
 | `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
-| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 118 |
+| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 162 |
 | `test/integration/browser-navigation.test.ts` | (root) | tests | test | 55 |
 | `test/integration/browser-render.test.ts` | (root) | tests | test | 196 |
 | `test/integration/browser-svg-page-policy.test.ts` | (root) | tests | test | 39 |
@@ -329,7 +329,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-capture.test.ts` | (root) | tests | test | 181 |
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
-| `test/unit/browser-env.test.ts` | (root) | tests | test | 8 |
+| `test/unit/browser-env.test.ts` | (root) | tests | test | 13 |
 | `test/unit/browser-flags.test.ts` | (root) | tests | test | 34 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
