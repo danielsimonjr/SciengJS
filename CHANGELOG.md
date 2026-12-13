@@ -4,8 +4,6 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
-- **repo-tools 2.15.0.** The exact devDependency moves from 2.11.0. `DEPENDENCY_GRAPH.md` is regenerated: its table of contents loses one empty section. No count changes.
-
 ## [1.2.1] - 2026-12-12
 
 ### Changed
