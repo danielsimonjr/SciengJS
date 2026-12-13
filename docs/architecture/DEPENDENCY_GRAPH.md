@@ -4,7 +4,7 @@
 
 # @danielsimonjr/sciengjs - Dependency Graph
 
-**Version**: 1.2.1
+**Version**: 1.2.2
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -2819,4 +2819,4 @@ graph TD
 
 ---
 
-*Version*: 1.2.1
+*Version*: 1.2.2
