@@ -3,7 +3,7 @@ import { render as renderGlb, type GlbDeps } from "./backend-glb.ts";
 import { viewerPageHtml } from "./viewer.ts";
 
 /**
- * Renders a STEP, IGES or BREP file to html: one page with a Three.js viewer that embeds the glb. The page names the
+ * Renders a CAD document, a CAD file or a mesh file to html: one page with a Three.js viewer that embeds the glb. The page names the
  * pinned Three.js URLs. The options are the options of the glb render. The worker calls this function.
  */
 export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {

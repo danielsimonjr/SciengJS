@@ -119,6 +119,19 @@ const stlFacets = new DataView(stl.bytes.buffer, stl.bytes.byteOffset, stl.bytes
 if (stlFacets === 0 || stl.bytes.byteLength !== 84 + 50 * stlFacets) throw new Error("cad to stl returned no binary STL");
 const cadGlb = await render({ type: "cad", source: cadSource, format: "glb" }, {});
 if (cadGlb.mime !== "model/gltf-binary") throw new Error("cad to glb returned no glTF binary");
+if (typeof mesh.readStl !== "function" || typeof mesh.readGlb !== "function") throw new Error("the mesh subpath has no reader of a mesh file");
+const stlGlb = await render({ type: "stl", source: stl.bytes, format: "glb" }, {});
+if (stlGlb.mime !== "model/gltf-binary" || stlGlb.backend !== "mesh/stl+glb") throw new Error("stl to glb returned no glTF binary");
+const glbStl = await render({ type: "glb", source: cadGlb.bytes, format: "stl" }, {});
+if (new DataView(glbStl.bytes.buffer, glbStl.bytes.byteOffset, glbStl.bytes.byteLength).getUint32(80, true) !== stlFacets) throw new Error("glb to stl did not keep the facets of the model");
+let stlText = "none";
+try {
+  await render({ type: "stl", source: "solid a", format: "glb" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  stlText = err.code;
+}
+if (stlText !== "E_INPUT") throw new Error("a text source of an stl render must reject with E_INPUT, got " + stlText);
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 const cadDxf = await render({ type: "cad", source: cadSource, format: "dxf" }, {});

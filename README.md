@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 14 input types, 10 output formats and 67 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 16 input types, 10 output formats and 79 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -22,6 +22,8 @@ This release holds 14 input types, 10 output formats and 67 pairs. The section "
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF | The browser stage |
 | STEP, IGES, BREP | GLB, HTML, PNG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STL (binary or ASCII) | GLB, HTML, PNG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the DXF outline and the third-angle drawing through `manifold-3d` |
+| glTF binary (`glb`) | STL, HTML, PNG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
 | CAD document | GLB, STL, 3MF, HTML, PNG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | DOT, Mermaid (class, state, sequence), SysML v2, plots and tables | JSON | The parsed source as data, with no drawing. See the section "Structure output". |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
@@ -54,6 +56,8 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `step` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
+| `stl` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
+| `glb` | `html`, `png`, `stl`, `dxf`, `svg`, `pdf` |
 | `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `html` | `png`, `pdf`, `md` |
 
@@ -124,7 +128,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
-| `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
+| `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
 | `mermaid:svg`, `mermaid:png`, `mermaid:pdf`, `mermaid:json`, `plot:svg`, `plot:png`, `plot:pdf`, `plot:html`, `plot:json`, `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
 | `step:html`, `step:png`, `step:glb`, `iges:html`, `iges:png`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
 | `tikz:svg`, `tikz:png`, `tikz:pdf` | `margin` | a finite number of at least 0 | The margin around the picture, in points. |
@@ -133,18 +137,18 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
-| `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
+| `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
 | `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
-| `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
+| `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
-| `step:dxf`, `iges:dxf`, `brep:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
+| `step:dxf`, `iges:dxf`, `brep:dxf`, `stl:dxf`, `glb:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
 
-These pairs take no option: `dot:svg`, `dot:pdf`, `dot:json`, `math:svg`, `math:pdf`, `wavedrom:svg`, `wavedrom:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:json`, `html:pdf`.
+These pairs take no option: `dot:svg`, `dot:pdf`, `dot:json`, `math:svg`, `math:pdf`, `wavedrom:svg`, `wavedrom:pdf`, `brep:html`, `brep:glb`, `stl:html`, `stl:glb`, `glb:html`, `glb:stl`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:json`, `html:pdf`.
 <!-- options:end -->
 
 ## Errors
@@ -715,6 +719,31 @@ const { bytes } = await render({ type: "cad", source, format: "stl" }, {});
 - Every number is finite. A length is at most 1e6 mm. A `size`, a `radius`, a `height` and a scale `factor` are at least 1e-6 mm. A mirror `normal` has a length from 1e-100 to 1e100. An angle is any finite number.
 - A node that reaches more than 1e6 mm from the origin through its transforms rejects with `E_INPUT` at that node. A scale that shrinks a primitive below 1e-6 mm rejects the same way.
 - Every output format holds finite numbers only. A value that is not finite, or that a single-precision float cannot hold, rejects with `E_INPUT`. The message names the format.
+
+### Mesh files: STL and glTF binary
+
+The input types `stl` and `glb` read a mesh file. The source is the file bytes, as a `Uint8Array`.
+
+```js
+import { readFileSync } from "node:fs";
+import { render } from "@danielsimonjr/sciengjs";
+
+const part = new Uint8Array(readFileSync("part.stl"));
+const page = await render({ type: "stl", source: part, format: "html" });
+const model = await render({ type: "stl", source: part, format: "glb" });
+const print = await render({ type: "glb", source: model.bytes, format: "stl" });
+```
+
+- An `stl` file is binary or ASCII. The reader finds the kind from the byte length, because the header of a binary file can start with `solid`.
+- A `glb` file is glTF 2.0 binary with its buffer in the file. A buffer or an image with a `uri` rejects with `E_INPUT`. The reader makes no network request and reads no other file.
+- The reader of a `glb` file applies the transforms of the nodes. It keeps the colour and the name of each material.
+- These features of a `glb` file reject with `E_INPUT`: a required extension, a sparse accessor, and a primitive that is not a list of triangles.
+- The readers read no texture, no animation and no normal. They do not repair a mesh.
+- The readers keep the numbers of the file and convert no unit. The `dxf` output reads the numbers as millimeters.
+- The `dxf`, `svg` and `pdf` outputs need a closed solid. A mesh that is not closed rejects with `E_INPUT`.
+- The `svg` and `pdf` outputs are the third-angle drawing, with the option `title`.
+- The limits are `maxSourceBytes` for the file and `maxCadFacets` for the triangles. A file over a limit rejects with `E_LIMIT`.
+- The functions `readStl` and `readGlb` of `@danielsimonjr/sciengjs/mesh` give the meshes of a file. Each takes the bytes and the triangle limit.
 
 ## SysML
 

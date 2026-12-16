@@ -54,7 +54,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 7 files
 - **mermaid**: 15 files
-- **mesh**: 33 files
+- **mesh**: 35 files
 - **plot**: 12 files
 - **raster**: 2 files
 - **structure**: 3 files
@@ -1384,7 +1384,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-dxf.ts` - Renders a CAD document, or a STEP, IGES or BREP file, to a DXF drawing in the X-Y plane. The worker calls this
+### `src/mesh/backend-dxf.ts` - Renders a CAD document, a STEP, IGES or BREP file, or an STL or glTF binary file, to a DXF drawing in the X-Y plane. The
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1411,6 +1411,8 @@ The codebase is organized into the following modules:
 | `./cad-build.ts` | `buildCad` | Import |
 | `./cad-document.ts` | `parseCadDocument, CadDocument` | Import |
 | `./read.ts` | `LINEAR_UNITS, readCad, CadFormat, CadMesh, LinearUnit` | Import |
+| `./read-glb.ts` | `readGlb` | Import |
+| `./read-stl.ts` | `readStl` | Import |
 
 **Exports:**
 - Interfaces: `GlbDeps`
@@ -1419,7 +1421,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-html.ts` - Renders a STEP, IGES or BREP file to html: one page with a Three.js viewer that embeds the glb. The page names the
+### `src/mesh/backend-html.ts` - Renders a CAD document, a CAD file or a mesh file to html: one page with a Three.js viewer that embeds the glb. The page
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1471,7 +1473,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-png.ts` - Renders a STEP, IGES or BREP file to png: the viewer page in the headless browser. The client fulfils the pinned
+### `src/mesh/backend-png.ts` - Renders a CAD document, a CAD file or a mesh file to png: the viewer page in the headless browser. The client fulfils th
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1488,7 +1490,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-stl.ts` - Renders a CAD document to a binary STL file. The worker calls this function. STL holds no colour and no name,
+### `src/mesh/backend-stl.ts` - Renders a CAD document or a glTF binary file to a binary STL file. The worker calls this function. STL holds no colour a
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1696,12 +1698,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 38 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 40 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `./read.ts` | `readCad` | Re-export |
+| `./read-stl.ts` | `readStl` | Re-export |
+| `./read-glb.ts` | `readGlb` | Re-export |
 | `./read.ts` | `CadFormat, CadFace, CadMesh, LinearUnit` | Re-export (type-only) |
 | `./glb.ts` | `writeGlb` | Re-export |
 | `./backend-glb.ts` | `readMeshOptions` | Re-export |
@@ -1723,12 +1727,12 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  readCad, CadFormat, CadFace, CadMesh, LinearUnit, writeGlb, readMeshOptions, writeStl, write3mf,
-  writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument,
-  DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad,
-  drawCadViews, drawMeshes, measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing,
-  CadMeasures, CadSize, CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad,
-  solidNodes
+  readCad, readStl, readGlb, CadFormat, CadFace, CadMesh, LinearUnit, writeGlb, readMeshOptions,
+  writeStl, write3mf, writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions,
+  checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS,
+  type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes, measureCad, sizeCad,
+  WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews, ThinSection, chooseScale,
+  writeCadDrawingSvg, DrawingOptions, cad, solidNodes
   ```
 
 
@@ -1775,6 +1779,33 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/read-glb.ts` - Rejects JSON text that nests deeper than MAX_NESTING with E_LIMIT, in one pass over the bytes, before the JSON parser
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `./read.ts` | `MESH_NAME_MAX, CadFace, CadMesh` | Import |
+
+**Exports:**
+- Functions: `readGlb`
+
+---
+
+### `src/mesh/read-stl.ts` - The facet count of a binary STL file, or undefined when the bytes are not a binary file. A file is binary when its
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, inputError` | Import |
+| `./read.ts` | `MESH_NAME_MAX, CadMesh` | Import |
+
+**Exports:**
+- Functions: `binaryFacetCount`, `startsWithSolid`, `readStl`
+
+---
+
 ### `src/mesh/read.ts` - Reads a STEP, IGES or BREP file to meshes. The linear unit applies to STEP and IGES only.
 
 **Internal Dependencies:**
@@ -1788,6 +1819,7 @@ The codebase is organized into the following modules:
 - Interfaces: `CadFace`, `CadMesh`
 - Types: `CadFormat`, `LinearUnit`
 - Functions: `readCad`
+- Constants: `MESH_NAME_MAX`
 
 ---
 
@@ -2957,24 +2989,25 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 73 files |
+| `src/errors` | 0 files | 75 files |
 | `src/worker/protocol` | 4 files | 45 files |
 | `src/graph/text` | 1 file | 21 files |
 | `src/browser/render` | 12 files | 7 files |
+| `src/mesh/backend-glb` | 8 files | 10 files |
 | `src/svg/safe` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/check/stages` | 14 files | 2 files |
 | `src/mermaid/browser` | 6 files | 10 files |
-| `src/mesh/backend-glb` | 6 files | 10 files |
 | `src/graph/backend-png` | 8 files | 6 files |
+| `src/mesh/index` | 14 files | 0 files |
 | `src/graph/dot` | 5 files | 8 files |
 | `src/mermaid/common` | 3 files | 10 files |
 | `src/browser/input` | 1 file | 11 files |
 | `src/config` | 5 files | 7 files |
-| `src/mesh/index` | 12 files | 0 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/core` | 10 files | 1 file |
 | `src/mermaid/render` | 7 files | 4 files |
+| `src/mesh/read` | 3 files | 8 files |
 | `src/options` | 5 files | 6 files |
 | `src/plot/plotter` | 4 files | 7 files |
 | `src/tex/stage` | 7 files | 4 files |
@@ -2985,7 +3018,6 @@ The codebase is organized into the following modules:
 | `src/worker/run` | 9 files | 1 file |
 | `src/mermaid/sequence` | 4 files | 5 files |
 | `src/mesh/backend-pdf` | 8 files | 1 file |
-| `src/mesh/read` | 3 files | 6 files |
 | `src/structure/types` | 0 files | 9 files |
 | `src/types` | 2 files | 7 files |
 | `src/browser/profile` | 2 files | 6 files |
@@ -2994,9 +3026,9 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-json` | 8 files | 0 files |
 | `src/mesh/cad-document` | 1 file | 7 files |
 | `src/mesh/finite` | 1 file | 7 files |
+| `src/nesting` | 1 file | 7 files |
 | `src/plot/backend-svg` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
-| `src/structure/write` | 3 files | 5 files |
 
 ---
 
@@ -3116,7 +3148,7 @@ graph TD
         N66[backend-png]
         N67[backend-stl]
         N68[backend-svg]
-        N69[...23 more]
+        N69[...25 more]
     end
 
     subgraph Plot
@@ -3297,17 +3329,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 543 |
+| Total Source Files | 552 |
 | Subsystems | 21 |
-| Total Lines of Code | 70485 |
-| Total Exports | 1307 |
-| Total Re-exports | 278 |
+| Total Lines of Code | 72825 |
+| Total Exports | 1335 |
+| Total Re-exports | 280 |
 | Total Classes | 13 |
-| Total Interfaces | 236 |
-| Total Functions | 563 |
+| Total Interfaces | 239 |
+| Total Functions | 580 |
 | Total Type Guards | 11 |
 | Total Enums | 0 |
-| Type-only Imports | 178 |
+| Type-only Imports | 179 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

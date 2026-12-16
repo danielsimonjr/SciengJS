@@ -4,6 +4,8 @@ import { writeGlb } from "./glb.ts";
 import { buildCad } from "./cad-build.ts";
 import { parseCadDocument, type CadDocument } from "./cad-document.ts";
 import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit } from "./read.ts";
+import { readGlb } from "./read-glb.ts";
+import { readStl } from "./read-stl.ts";
 
 /** The default linear unit of the STEP and IGES readers. */
 const DEFAULT_LINEAR_UNIT: LinearUnit = "millimeter";
@@ -40,8 +42,11 @@ function checkGlbLimit(meshes: CadMesh[], maxMemoryMb: number): void {
   }
 }
 
-/** The input formats of this backend. */
+/** The input formats of this backend that go through occt-import-js. */
 const FORMATS: readonly CadFormat[] = ["step", "iges", "brep"];
+
+/** The readers of the mesh file inputs. Each reader takes the bytes and the triangle limit. */
+const FILE_READERS: Readonly<Record<string, (bytes: Uint8Array, maxFacets: number) => CadMesh[]>> = { stl: readStl, glb: readGlb };
 
 /**
  * Checks the options of a glb render. STEP and IGES take linearUnit. BREP takes no option.
@@ -81,7 +86,8 @@ export function readCadRequest(request: WorkerJob["request"]): CadDocument {
 /**
  * Reads the meshes of a mesh render. A CAD document is JSON text, checked against the node and facet limits and
  * built through manifold-3d. A CAD render takes no option. STEP, IGES and BREP are bytes, read through occt-import-js.
- * A source with no triangles rejects with E_INPUT.
+ * An STL file and a glTF binary file are bytes, read by the readers of the engine against the facet limit. They take no
+ * option. A source with no triangles rejects with E_INPUT.
  */
 export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<CadMesh[]> {
   const d = { ...DEFAULT_DEPS, ...deps };
@@ -89,6 +95,12 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
   if (request.type === "cad") {
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `cad takes no option ${key}`);
     meshes = [(await d.buildCad(readCadRequest(request), request.settings.maxCadFacets)).mesh];
+  } else if (Object.hasOwn(FILE_READERS, request.type)) {
+    if (!(request.source instanceof Uint8Array)) {
+      throw new RenderError("E_INPUT", `${request.type} takes bytes, not text`);
+    }
+    for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `${request.type} takes no option ${key}`);
+    meshes = FILE_READERS[request.type]!(request.source, request.settings.maxCadFacets);
   } else {
     const format = request.type as CadFormat;
     if (!FORMATS.includes(format)) {
@@ -108,7 +120,7 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
 }
 
 /**
- * Renders a CAD document, or a STEP, IGES or BREP file, to glTF binary. The worker calls this function.
+ * Renders a CAD document, a STEP, IGES or BREP file, or an STL file, to glTF binary. The worker calls this function.
  * An output over maxMemoryMb rejects with E_LIMIT before the writer starts. A value that is not finite rejects with
  * E_INPUT, and the message names the requested output format: the html and png pages embed the glb.
  */

@@ -1,0 +1,34 @@
+{
+  "cut-binary.stl": {
+    "code": "E_INPUT",
+    "message": "the stl file has 683 bytes, but a binary file of its 12 facets has 684 bytes"
+  },
+  "wrong-count.stl": {
+    "code": "E_INPUT",
+    "message": "a binary file of its 13 facets has 734 bytes"
+  },
+  "huge-count.stl": {
+    "code": "E_INPUT",
+    "message": "a binary file of its 4294967295 facets has 214748364834 bytes"
+  },
+  "nan-coordinate.stl": {
+    "code": "E_INPUT",
+    "message": "facet 12 of the stl file has the coordinate NaN"
+  },
+  "cut-ascii.stl": {
+    "code": "E_INPUT",
+    "message": "line 84: the stl file ends where \"endloop\" must be"
+  },
+  "nan-word.stl": {
+    "code": "E_INPUT",
+    "message": "the stl file has \"nan\" where a finite number must be"
+  },
+  "missing-vertex.stl": {
+    "code": "E_INPUT",
+    "message": "the stl file has \"endloop\" where \"vertex\" must be"
+  },
+  "not-stl.stl": {
+    "code": "E_INPUT",
+    "message": "an ASCII file starts with \"solid\""
+  }
+}

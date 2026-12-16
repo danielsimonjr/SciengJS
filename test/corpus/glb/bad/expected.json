@@ -1,0 +1,58 @@
+{
+  "remote-buffer.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has a uri in buffer 0; the reader reads the binary chunk only"
+  },
+  "data-uri-buffer.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has a uri in buffer 0"
+  },
+  "remote-image.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has a uri in image 0; the reader reads no other file"
+  },
+  "two-buffers.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has 2 buffers"
+  },
+  "sparse-accessor.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has the sparse accessor 0"
+  },
+  "required-extension.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file needs the extension \"KHR_draco_mesh_compression\""
+  },
+  "cut-file.glb": {
+    "code": "E_INPUT",
+    "message": "but it has 150 bytes"
+  },
+  "wrong-magic.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file does not start with the magic \"glTF\""
+  },
+  "accessor-past-view.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has accessor 0 that needs 48000000000 bytes at offset 0, but its buffer view has 96 bytes"
+  },
+  "view-past-buffer.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has buffer view 1 of 4096 bytes at offset 96, but the buffer has 168 bytes"
+  },
+  "index-past-vertices.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has the index 7 at place 8 of accessor 1, but the primitive has 6 vertices"
+  },
+  "node-cycle.glb": {
+    "code": "E_INPUT",
+    "message": "the glb file has node 0 two times in the node tree"
+  },
+  "lines-mode.glb": {
+    "code": "E_INPUT",
+    "message": "with the mode 1; the reader reads the mode 4 (triangles)"
+  },
+  "deep-json.glb": {
+    "code": "E_LIMIT",
+    "message": "the JSON chunk of the glb file nests deeper than 256 levels"
+  }
+}

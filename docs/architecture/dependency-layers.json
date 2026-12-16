@@ -4003,7 +4003,7 @@
         ]
       },
       "src/mesh/backend-dxf.ts": {
-        "description": "Renders a CAD document, or a STEP, IGES or BREP file, to a DXF drawing in the X-Y plane. The worker calls this",
+        "description": "Renders a CAD document, a STEP, IGES or BREP file, or an STL or glTF binary file, to a DXF drawing in the X-Y plane. The",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4099,6 +4099,18 @@
               "CadMesh",
               "LinearUnit"
             ]
+          },
+          {
+            "file": "./read-glb.ts",
+            "imports": [
+              "readGlb"
+            ]
+          },
+          {
+            "file": "./read-stl.ts",
+            "imports": [
+              "readStl"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -4125,7 +4137,7 @@
         ]
       },
       "src/mesh/backend-html.ts": {
-        "description": "Renders a STEP, IGES or BREP file to html: one page with a Three.js viewer that embeds the glb. The page names the",
+        "description": "Renders a CAD document, a CAD file or a mesh file to html: one page with a Three.js viewer that embeds the glb. The page",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4298,7 +4310,7 @@
         ]
       },
       "src/mesh/backend-png.ts": {
-        "description": "Renders a STEP, IGES or BREP file to png: the viewer page in the headless browser. The client fulfils the pinned",
+        "description": "Renders a CAD document, a CAD file or a mesh file to png: the viewer page in the headless browser. The client fulfils th",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4353,7 +4365,7 @@
         ]
       },
       "src/mesh/backend-stl.ts": {
-        "description": "Renders a CAD document to a binary STL file. The worker calls this function. STL holds no colour and no name,",
+        "description": "Renders a CAD document or a glTF binary file to a binary STL file. The worker calls this function. STL holds no colour a",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4997,7 +5009,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 38 symbols)",
+        "description": "Package entry point for mesh (re-exports 40 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5005,6 +5017,20 @@
             "file": "./read.ts",
             "imports": [
               "readCad"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-stl.ts",
+            "imports": [
+              "readStl"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-glb.ts",
+            "imports": [
+              "readGlb"
             ],
             "reExport": true
           },
@@ -5150,6 +5176,8 @@
         "workspaceDependencies": [],
         "exports": [
           "readCad",
+          "readStl",
+          "readGlb",
           "CadFormat",
           "CadFace",
           "CadMesh",
@@ -5189,6 +5217,8 @@
         ],
         "reExported": [
           "readCad",
+          "readStl",
+          "readGlb",
           "CadFormat",
           "CadFace",
           "CadMesh",
@@ -5307,6 +5337,73 @@
           "pinnedThree"
         ]
       },
+      "src/mesh/read-glb.ts": {
+        "description": "Rejects JSON text that nests deeper than MAX_NESTING with E_LIMIT, in one pass over the bytes, before the JSON parser",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "MESH_NAME_MAX",
+              "CadFace",
+              "CadMesh"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readGlb"
+        ],
+        "functions": [
+          "readGlb"
+        ]
+      },
+      "src/mesh/read-stl.ts": {
+        "description": "The facet count of a binary STL file, or undefined when the bytes are not a binary file. A file is binary when its",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "MESH_NAME_MAX",
+              "CadMesh"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "binaryFacetCount",
+          "startsWithSolid",
+          "readStl"
+        ],
+        "functions": [
+          "binaryFacetCount",
+          "startsWithSolid",
+          "readStl"
+        ]
+      },
       "src/mesh/read.ts": {
         "description": "Reads a STEP, IGES or BREP file to meshes. The linear unit applies to STEP and IGES only.",
         "externalDependencies": [],
@@ -5334,6 +5431,7 @@
         "workspaceDependencies": [],
         "exports": [
           "LINEAR_UNITS",
+          "MESH_NAME_MAX",
           "readCad"
         ],
         "interfaces": [
@@ -5342,6 +5440,9 @@
         ],
         "functions": [
           "readCad"
+        ],
+        "constants": [
+          "MESH_NAME_MAX"
         ]
       },
       "src/mesh/section-index.ts": {
@@ -8903,6 +9004,8 @@
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
+        "src/mesh/read-glb.ts",
+        "src/mesh/read-stl.ts",
         "src/mesh/read.ts",
         "src/mesh/section-index.ts",
         "src/mesh/stl.ts",

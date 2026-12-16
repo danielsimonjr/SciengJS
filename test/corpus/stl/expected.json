@@ -1,0 +1,74 @@
+{
+  "box-binary.stl": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1
+  },
+  "box-ascii.stl": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1
+  },
+  "solid-header.stl": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1
+  },
+  "two-solids.stl": {
+    "glb": {
+      "materials": 1,
+      "primitives": 2,
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        45,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 2
+  }
+}
