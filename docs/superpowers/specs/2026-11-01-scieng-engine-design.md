@@ -753,7 +753,7 @@ The input type `jcamp` takes one spectrum as a JCAMP-DX text (the files `.jdx` a
   - PAC: a `+` or a `-` starts a number, with or without a blank before it.
   - SQZ: a character replaces the sign and the first digit of a value. `@` is 0. `A` to `I` are +1 to +9. `a` to `i` are -1 to -9.
   - DIF: a character replaces the sign and the first digit of a difference from the value before it. `%` is 0. `J` to `R` are +1 to +9. `j` to `r` are -1 to -9.
-  - DUP: a character gives a count. `S` to `Z` are 2 to 9, and `s` is 9. More digits can follow. The value or the difference before it occurs that many times in total.
+  - DUP: a character replaces the first digit of a count. `S` to `Z` are 1 to 8, and `s` is 9. More digits can follow, so `S0` is 10. The value or the difference before it occurs that many times in total.
 - An exponent: in a number, `E` or `e` after a digit or a point, then a sign and a digit, is an exponent. Without the sign, the `E` is the SQZ character of +5.
   - This rule is a decision of this design, because the two readings of `1E-5` conflict. The owner can change it.
 - A bad data line rejects with `E_INPUT`, the line and the column. The bad lines are:
