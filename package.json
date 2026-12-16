@@ -71,7 +71,7 @@
     "docs:check": "repo-tools check . --docs=docs/architecture",
     "docs:comments": "repo-tools docs check src",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
-    "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs",
+    "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs test/node/heap-flags.node.mjs",
     "check:release": "node scripts/release-guard.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "changelog:build": "node scripts/build-changelog.mjs",

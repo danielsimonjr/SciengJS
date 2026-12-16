@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 72,
+    "unusedExportCount": 73,
     "unreferencedAnywhereCount": 5,
-    "referencedInModuleCount": 67,
+    "referencedInModuleCount": 68,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -195,6 +195,9 @@
     ],
     "src/tex/stage.ts": [
       "LoadedCore"
+    ],
+    "src/worker/heap-flags.ts": [
+      "StartedWorker"
     ],
     "src/worker/run.ts": [
       "WorkerExit",

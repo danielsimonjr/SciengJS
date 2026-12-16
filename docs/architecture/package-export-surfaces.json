@@ -527,9 +527,11 @@
       "ReapDeps",
       "constructWorker",
       "describeThrown",
+      "hostHeapFlags",
       "installWasmLimit",
       "reapJob",
       "runInWorker",
+      "startUnderOwnLimit",
       "workerExecArgv"
     ]
   }

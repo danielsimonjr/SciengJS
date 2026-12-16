@@ -8,37 +8,37 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 491
+**Total files**: 496
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 136 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
+| `build-entry` | 137 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 300 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 304 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **491** | |
+| **Total** | **496** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 143 |
-| `tests` | 300 |
+| `src` | 144 |
+| `tests` | 304 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 355 |
-| `@danielsimonjr/sciengjs` | 136 |
+| `(root)` | 359 |
+| `@danielsimonjr/sciengjs` | 137 |
 
 ## All files
 
@@ -186,8 +186,9 @@ This report lists each source file that the map census finds, with a disposition
 | `src/types.ts` | @danielsimonjr/sciengjs | src | build-entry | 107 |
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 3 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 45 |
+| `src/worker/heap-flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 89 |
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 86 |
-| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 275 |
+| `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 285 |
 | `src/worker/thrown.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
 | `src/worker/wasm-limit.ts` | @danielsimonjr/sciengjs | src | build-entry | 43 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
@@ -228,6 +229,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/mutation/run-mutants.test.ts` | (root) | tests | test | 310 |
 | `test/node/backends/browser-hang.mjs` | (root) | tests | test | 20 |
 | `test/node/backends/browser-oom.mjs` | (root) | tests | test | 18 |
+| `test/node/backends/heap-96.mjs` | (root) | tests | test | 7 |
 | `test/node/backends/heap.mjs` | (root) | tests | test | 5 |
 | `test/node/backends/loop.mjs` | (root) | tests | test | 6 |
 | `test/node/backends/ok.mjs` | (root) | tests | test | 4 |
@@ -241,6 +243,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/browser-probe.node.mjs` | (root) | tests | test | 82 |
 | `test/node/eval-render.node.mjs` | (root) | tests | test | 17 |
 | `test/node/fixtures/render-under-node-test.fixture.mjs` | (root) | tests | test | 10 |
+| `test/node/heap-flags.node.mjs` | (root) | tests | test | 44 |
 | `test/node/heap-floor.node.mjs` | (root) | tests | test | 32 |
 | `test/node/math.node.mjs` | (root) | tests | test | 32 |
 | `test/node/mesh.node.mjs` | (root) | tests | test | 36 |
@@ -282,6 +285,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/entry-points.mjs` | (root) | tests | test | 63 |
 | `test/support/gallery.ts` | (root) | tests | test | 198 |
 | `test/support/glb-reader.ts` | (root) | tests | test | 172 |
+| `test/support/heap-flags-child.mjs` | (root) | tests | test | 25 |
 | `test/support/heap-floor-child.mjs` | (root) | tests | test | 19 |
 | `test/support/limits.ts` | (root) | tests | test | 31 |
 | `test/support/mermaid-page-probe.ts` | (root) | tests | test | 90 |
@@ -487,6 +491,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/three-pinned.test.ts` | (root) | tests | test | 64 |
 | `test/unit/version.test.ts` | (root) | tests | test | 23 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
+| `test/unit/worker-heap-flags.test.ts` | (root) | tests | test | 120 |
 | `test/unit/worker-reap.test.ts` | (root) | tests | test | 227 |
 | `test/unit/worker-run.test.ts` | (root) | tests | test | 106 |
 | `test/unit/worker-wasm-limit.test.ts` | (root) | tests | test | 153 |

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 491,
+    "totalFiles": 496,
     "totalModules": 3,
-    "totalExports": 1122
+    "totalExports": 1126
   },
   "modules": {
     "tools": {
@@ -6275,6 +6275,16 @@
         ],
         "exports": []
       },
+      "src/worker/heap-flags.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "hostHeapFlags",
+          "StartedWorker",
+          "startUnderOwnLimit"
+        ]
+      },
       "src/worker/protocol.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -6319,9 +6329,18 @@
           "node:os",
           "node:path",
           "node:url",
+          "node:v8",
           "node:worker_threads"
         ],
         "internalDependencies": [
+          {
+            "file": "src/worker/heap-flags.ts",
+            "imports": [
+              "hostHeapFlags",
+              "startUnderOwnLimit"
+            ],
+            "typeOnly": false
+          },
           {
             "file": "src/errors.ts",
             "imports": [
@@ -7821,6 +7840,14 @@
           "render"
         ]
       },
+      "test/node/backends/heap-96.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "render"
+        ]
+      },
       "test/node/backends/heap.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -7998,6 +8025,18 @@
         "nodeDependencies": [
           "node:assert/strict",
           "node:test"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "test/node/heap-flags.node.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:child_process",
+          "node:path",
+          "node:test",
+          "node:url"
         ],
         "internalDependencies": [],
         "exports": []
@@ -8861,6 +8900,16 @@
           "GlbDocument",
           "readGlb"
         ]
+      },
+      "test/support/heap-flags-child.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:path",
+          "node:url",
+          "node:worker_threads"
+        ],
+        "internalDependencies": [],
+        "exports": []
       },
       "test/support/heap-floor-child.mjs": {
         "externalDependencies": [],
@@ -15950,6 +15999,23 @@
         ],
         "exports": []
       },
+      "test/unit/worker-heap-flags.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/worker/heap-flags.ts",
+            "imports": [
+              "hostHeapFlags",
+              "startUnderOwnLimit"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/worker-reap.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -16104,13 +16170,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 491,
-    "totalSourceFiles": 491,
+    "totalTypeScriptFiles": 496,
+    "totalSourceFiles": 496,
     "totalModules": 3,
-    "totalLinesOfCode": 63778,
-    "totalExports": 1122,
-    "entryRoots": 135,
-    "reachableFiles": 136,
+    "totalLinesOfCode": 64073,
+    "totalExports": 1126,
+    "entryRoots": 136,
+    "reachableFiles": 137,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
@@ -16118,15 +16184,15 @@
     "typeOnlyCircularDeps": 1,
     "totalTypeOnlyImports": 146,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 72,
+    "unusedExportsCount": 73,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 200,
-    "totalFunctions": 510,
+    "totalInterfaces": 201,
+    "totalFunctions": 513,
     "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 138,
@@ -16265,12 +16331,13 @@
       "src/types.ts",
       "src/version.ts",
       "src/worker/entry.ts",
+      "src/worker/heap-flags.ts",
       "src/worker/protocol.ts",
       "src/worker/run.ts",
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 136,
+    "reachableCount": 137,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

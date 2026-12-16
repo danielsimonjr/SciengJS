@@ -6752,6 +6752,24 @@
         "workspaceDependencies": [],
         "exports": []
       },
+      "src/worker/heap-flags.ts": {
+        "description": "The heap flags of the host process, and the start of a worker under its own heap limit.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "hostHeapFlags",
+          "startUnderOwnLimit"
+        ],
+        "interfaces": [
+          "StartedWorker"
+        ],
+        "functions": [
+          "hostHeapFlags",
+          "startUnderOwnLimit"
+        ]
+      },
       "src/worker/protocol.ts": {
         "description": "The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the",
         "externalDependencies": [],
@@ -6795,6 +6813,12 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
+            "module": "v8",
+            "imports": [
+              "setFlagsFromString"
+            ]
+          },
+          {
             "module": "worker_threads",
             "imports": [
               "Worker",
@@ -6835,6 +6859,13 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./heap-flags.ts",
+            "imports": [
+              "hostHeapFlags",
+              "startUnderOwnLimit"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -7393,6 +7424,7 @@
       "name": "Worker",
       "files": [
         "src/worker/entry.ts",
+        "src/worker/heap-flags.ts",
         "src/worker/protocol.ts",
         "src/worker/run.ts",
         "src/worker/thrown.ts",
