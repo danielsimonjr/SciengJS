@@ -1,11 +1,11 @@
 {
-  "totalFiles": 512,
+  "totalFiles": 514,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 142,
+    "build-entry": 143,
     "test-only": 0,
     "orphan": 7,
-    "test": 315,
+    "test": 316,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 149,
-    "tests": 315
+    "src": 150,
+    "tests": 316
   },
   "byPackage": {
-    "(root)": 370,
-    "@danielsimonjr/sciengjs": 142
+    "(root)": 371,
+    "@danielsimonjr/sciengjs": 143
   },
   "files": [
     {
@@ -530,7 +530,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 53
+      "loc": 57
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -545,6 +545,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 20
+    },
+    {
+      "file": "src/mesh/backend-svg.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 15
     },
     {
       "file": "src/mesh/cad-build.ts",
@@ -579,7 +586,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 340
+      "loc": 342
     },
     {
       "file": "src/mesh/dxf.ts",
@@ -712,14 +719,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 235
+      "loc": 238
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 112
+      "loc": 113
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -817,7 +824,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 105
+      "loc": 106
     },
     {
       "file": "src/sarif.ts",
@@ -1678,7 +1685,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 261
+      "loc": 264
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -2605,6 +2612,13 @@
       "loc": 114
     },
     {
+      "file": "test/unit/mesh-drawing-svg.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 160
+    },
+    {
       "file": "test/unit/mesh-drawing.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2763,7 +2777,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 223
+      "loc": 224
     },
     {
       "file": "test/unit/options-types-gate.test.ts",

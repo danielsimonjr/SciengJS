@@ -495,7 +495,7 @@ export function drawCadViews(document: CadDocument, maxFacets: number, maxDrawin
   return withSolid(document, maxFacets, (solid, build) => {
     const triangles = solid.numTri();
     if (triangles > maxDrawingFacets) {
-      throw new RenderError("E_LIMIT", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);
+      throw new RenderError("E_LIMIT", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`);
     }
     const { min, max } = solid.boundingBox();
     const top = contoursWithArea(build.keep(solid.project()).toPolygons());
