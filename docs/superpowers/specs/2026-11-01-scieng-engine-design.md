@@ -1022,7 +1022,7 @@ Each pair of `vcd` takes these options. The `png`, `webp` and `jpeg` pairs take 
 - A cell shows the value of the signal at the start of the cell. The value is that of the last change at or before that time.
 - A signal with no change at or before the start of a cell shows an unknown value there.
 - A change inside a cell shows at the start of the next cell.
-- Two or more changes of a signal inside one cell hide a value. The render gives one warning for each such signal. The warning names the signal and the start time of the first such cell.
+- Two or more changes of a signal after the start of a cell, and not after its end, hide a value. The render gives one warning for each such signal. The warning names the signal and the start time of the first such cell.
 - Two changes of a signal at one time are one change, and the last value counts. A change to the same value is no change.
 - A signal of 1 bit shows as a level: `0`, `1`, `x` (unknown) or `z` (high impedance), as in section "WaveDrom".
 - A signal of 2 or more bits shows as a bus value. The label of the value is its hex text, with no prefix.
@@ -1043,9 +1043,10 @@ The reader makes one linear scan of the source. It keeps only the changes of the
 - the kept changes of the selected signals: 65536;
 - a time, and an end of the window: 9007199254740991.
 
-The reader rejects each of these sources with `E_INPUT`, with the line and the column of the word:
+The reader rejects each of these sources with `E_INPUT`. The error has the line and the column of the word that has the fault:
 
-- a section with no `$end`, and a header with no `$enddefinitions`;
+- a section with no `$end`;
+- a header with no `$enddefinitions`. This error has no position, because no word has the fault;
 - a `$timescale` with a number or a unit outside the lists above;
 - a `$var` with a size that is not a whole number, or with no code or no name;
 - a `$var` with a word after the name that is not a range;
@@ -1056,7 +1057,7 @@ The reader rejects each of these sources with `E_INPUT`, with the line and the c
 - two variables that share one code and have different sizes;
 - a word in the body that is none of the items of section "VCD source".
 
-A dump with no variable that the diagram can show rejects with `E_INPUT`.
+A dump with no variable that the diagram can show rejects with `E_INPUT`. A fault of a selected variable has the line of its `$var` section.
 
 #### VCD outputs
 
