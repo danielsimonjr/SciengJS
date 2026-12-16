@@ -87,6 +87,23 @@ function messageOf(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
+/**
+ * Names the kind of a source for the check of the input type. Only a string is text and only a
+ * Uint8Array is bytes. Each other value gets a name that the E_INPUT message can show.
+ */
+function sourceKind(source: unknown): string {
+  if (typeof source === "string") {
+    return "text";
+  }
+  if (source instanceof Uint8Array) {
+    return "bytes";
+  }
+  if (source === null) {
+    return "null";
+  }
+  return typeof source === "object" ? "an object" : typeof source;
+}
+
 async function renderChecked(
   req: RenderRequest,
   options: Partial<SciengConfig>,
@@ -108,11 +125,12 @@ async function renderChecked(
   checkOptions(req.type, req.format, req.options ?? {});
 
   const isBinary = (BINARY_INPUT_TYPES as readonly string[]).includes(req.type);
-  if (isBinary && typeof req.source === "string") {
-    throw new RenderError("E_INPUT", `${req.type} takes bytes, not text`);
+  const kind = sourceKind(req.source);
+  if (isBinary && kind !== "bytes") {
+    throw new RenderError("E_INPUT", `${req.type} takes bytes, not ${kind}`);
   }
-  if (!isBinary && typeof req.source !== "string") {
-    throw new RenderError("E_INPUT", `${req.type} takes text, not bytes`);
+  if (!isBinary && kind !== "text") {
+    throw new RenderError("E_INPUT", `${req.type} takes text, not ${kind}`);
   }
 
   const source = typeof req.source === "string" ? stripByteOrderMark(req.source) : req.source;

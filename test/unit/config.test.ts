@@ -59,6 +59,14 @@ describe("loadConfig defaults", () => {
     expect(err).toMatchObject({ code: "E_CONFIG" });
   });
 
+  test("an environment value that is not a whole number names the variable, the range and the value", async () => {
+    for (const text of ["-1", "1.5", "abc", "1e3", " 5"]) {
+      const err = await rejectionOf(loadConfig({}, deps({ env: { SCIENG_TIMEOUT_MS: text } })));
+      expect(err.code).toBe("E_CONFIG");
+      expect(err.message).toBe(`SCIENG_TIMEOUT_MS: timeoutMs must be a whole number from 1 to 2147483647, got "${text}"`);
+    }
+  });
+
   test("the profile removal window comes from the environment, from the file, and rejects a bad value", async () => {
     const fromEnv = await loadConfig({}, deps({ env: { SCIENG_PROFILE_REMOVE_MS: "250" } }));
     expect(fromEnv.profileRemoveMs).toBe(250);
