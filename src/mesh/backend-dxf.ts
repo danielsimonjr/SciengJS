@@ -17,7 +17,7 @@ function readZ(type: string, options: Record<string, unknown>): number | undefin
 }
 
 /**
- * Renders a CAD document, or a STEP, IGES or BREP file, to a DXF drawing in the X-Y plane. The worker calls this
+ * Renders a CAD document, a STEP, IGES or BREP file, or an STL or glTF binary file, to a DXF drawing in the X-Y plane. The worker calls this
  * function. With no option, the drawing is the outline of the solid. The option z gives the section at that height.
  * DXF holds no colour, so the render warns when the model has a colour. An output over maxMemoryMb rejects with
  * E_LIMIT before the writer starts. The deps give the readers of a STEP, IGES or BREP file; a test gives fake readers.

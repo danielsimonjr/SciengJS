@@ -1,0 +1,164 @@
+{
+  "mutants": [
+    {
+      "id": "mw-1",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "(request.source, request.settings.maxCadFacets);",
+      "replacement": "(request.source, request.settings.maxCadNodes);",
+      "equivalent": null
+    },
+    {
+      "id": "mw-2",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "{ stl: readStl, glb: readGlb };",
+      "replacement": "{ stl: readStl, glb: readStl };",
+      "equivalent": null
+    },
+    {
+      "id": "mw-3",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "{ stl: readStl, glb: readGlb };",
+      "replacement": "{ stl: readGlb, glb: readGlb };",
+      "equivalent": null
+    },
+    {
+      "id": "mw-4",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "    for (const key of Object.keys(request.options)) throw new RenderError(\"E_INPUT\", `${request.type} takes no option ${key}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mw-5",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "    if (!(request.source instanceof Uint8Array)) {\n      throw new RenderError(\"E_INPUT\", `${request.type} takes bytes, not text`);\n    }\n    for",
+      "replacement": "    for",
+      "equivalent": null
+    },
+    {
+      "id": "mw-6",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  } else if (Object.hasOwn(FILE_READERS, request.type)) {",
+      "replacement": "  } else if (request.type === \"stl\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mw-7",
+      "file": "src/types.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"glb\"];",
+      "replacement": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\"];",
+      "equivalent": null
+    },
+    {
+      "id": "mw-8",
+      "file": "src/types.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"glb\"];",
+      "replacement": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"glb\"];",
+      "equivalent": null
+    },
+    {
+      "id": "mw-9",
+      "file": "src/pairs.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  { type: \"stl\", format: \"dxf\", stage: \"mesh\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mw-10",
+      "file": "src/pairs.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  { type: \"glb\", format: \"png\", stage: \"browser\" },",
+      "replacement": "  { type: \"glb\", format: \"png\", stage: \"mesh\" },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-11",
+      "file": "src/pairs.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  { type: \"glb\", format: \"stl\", stage: \"mesh\" },",
+      "replacement": "  { type: \"glb\", format: \"glb\", stage: \"mesh\" },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-12",
+      "file": "src/registry.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "\"glb:stl\": { backend: \"mesh/gltf+stl\", moduleUrl: backendUrl(\"mesh/backend-stl\") },",
+      "replacement": "\"glb:stl\": { backend: \"mesh/gltf+stl\", moduleUrl: backendUrl(\"mesh/backend-glb\") },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-13",
+      "file": "src/registry.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "\"stl:dxf\": { backend: \"mesh/stl+manifold+dxf\", moduleUrl: backendUrl(\"mesh/backend-dxf\") },",
+      "replacement": "\"stl:dxf\": { backend: \"mesh/stl+manifold+dxf\", moduleUrl: backendUrl(\"mesh/backend-glb\") },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-14",
+      "file": "src/options.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  \"stl:glb\": NONE,",
+      "replacement": "  \"stl:glb\": { linearUnit: LINEAR_UNIT },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-15",
+      "file": "src/options.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  \"glb:dxf\": { z: Z },",
+      "replacement": "  \"glb:dxf\": NONE,",
+      "equivalent": null
+    },
+    {
+      "id": "mw-16",
+      "file": "src/options.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  \"stl:png\": MODEL_PNG,",
+      "replacement": "  \"stl:png\": NONE,",
+      "equivalent": null
+    },
+    {
+      "id": "mw-17",
+      "file": "src/registry.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "\"stl:svg\": { backend: \"mesh/stl+manifold+drawing\", moduleUrl: backendUrl(\"mesh/backend-svg\") },",
+      "replacement": "\"stl:svg\": { backend: \"mesh/stl+manifold+drawing\", moduleUrl: backendUrl(\"mesh/backend-dxf\") },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-18",
+      "file": "src/options.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  \"glb:pdf\": DRAWING,",
+      "replacement": "  \"glb:pdf\": NONE,",
+      "equivalent": null
+    },
+    {
+      "id": "mw-19",
+      "file": "src/pairs.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  { type: \"stl\", format: \"pdf\", stage: \"browser\" },",
+      "replacement": "  { type: \"stl\", format: \"pdf\", stage: \"mesh\" },",
+      "equivalent": null
+    },
+    {
+      "id": "mw-20",
+      "file": "src/pairs.ts",
+      "test": "test/unit/mesh-file-render.test.ts",
+      "original": "  { type: \"glb\", format: \"svg\", stage: \"mesh\" },\n",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

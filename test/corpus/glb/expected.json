@@ -1,0 +1,50 @@
+{
+  "box.glb": {
+    "stl": {
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1
+  },
+  "two-nodes.glb": {
+    "stl": {
+      "triangles": 24,
+      "min": [
+        -15,
+        0,
+        100
+      ],
+      "max": [
+        60,
+        20,
+        130
+      ]
+    },
+    "dxfPolylines": 2
+  },
+  "strided.glb": {
+    "stl": {
+      "triangles": 12,
+      "min": [
+        -5,
+        0,
+        0
+      ],
+      "max": [
+        0,
+        4,
+        6
+      ]
+    },
+    "dxfPolylines": 1
+  }
+}

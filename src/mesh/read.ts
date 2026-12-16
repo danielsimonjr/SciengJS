@@ -11,6 +11,9 @@ export { LINEAR_UNITS };
 /** An output unit of the STEP and IGES readers. */
 export type LinearUnit = (typeof LINEAR_UNITS)[number];
 
+/** The longest name of a mesh or of a face group that a mesh file reader keeps, in characters. The rule is that of a CAD document. */
+export const MESH_NAME_MAX = 256;
+
 /** One face of a mesh. The triangles first to last (inclusive) belong to the face. */
 export interface CadFace {
   first: number;

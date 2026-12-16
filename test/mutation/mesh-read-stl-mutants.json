@@ -1,0 +1,452 @@
+{
+  "mutants": [
+    {
+      "id": "rs-1",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const FACET_BYTES = 50;",
+      "replacement": "const FACET_BYTES = 48;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-2",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const NORMAL_BYTES = 12;",
+      "replacement": "const NORMAL_BYTES = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-3",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const MIN_ASCII_FACET_BYTES = 80;",
+      "replacement": "const MIN_ASCII_FACET_BYTES = 100;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-4",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const MAX_WORD_BYTES = 64;",
+      "replacement": "const MAX_WORD_BYTES = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-5",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const MAX_WORD_BYTES = 64;",
+      "replacement": "const MAX_WORD_BYTES = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-6",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "return byte === 0x20 || (byte >= 0x09 && byte <= 0x0d);",
+      "replacement": "return byte === 0x20 || (byte >= 0x0a && byte <= 0x0d);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-7",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "return byte === 0x20 || (byte >= 0x09 && byte <= 0x0d);",
+      "replacement": "return byte === 0x20 || (byte >= 0x09 && byte <= 0x0c);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-8",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "return byte === 0x20 || (byte >= 0x09 && byte <= 0x0d);",
+      "replacement": "return byte === 0x21 || (byte >= 0x09 && byte <= 0x0d);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-9",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (bytes.byteLength < FIRST_FACET) return undefined;",
+      "replacement": "if (bytes.byteLength <= FIRST_FACET) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-10",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const count = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(HEADER_BYTES, true);",
+      "replacement": "const count = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(HEADER_BYTES, false);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-11",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const count = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(HEADER_BYTES, true);",
+      "replacement": "const count = new DataView(bytes.buffer).getUint32(HEADER_BYTES, true);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-12",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "=== bytes.byteLength ? count : undefined;",
+      "replacement": "<= bytes.byteLength ? count : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-13",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "=== bytes.byteLength ? count : undefined;",
+      "replacement": ">= bytes.byteLength ? count : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-14",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (((bytes[at + i] ?? 0) | 0x20) !== word.charCodeAt(i)) return false;",
+      "replacement": "if ((bytes[at + i] ?? 0) !== word.charCodeAt(i)) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-15",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "return after >= bytes.byteLength || isBlank(bytes[after]!);",
+      "replacement": "return true;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-16",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "return after >= bytes.byteLength || isBlank(bytes[after]!);",
+      "replacement": "return isBlank(bytes[after] ?? 0);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-17",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "  while (at < bytes.byteLength && isBlank(bytes[at]!)) at++;\n  const word",
+      "replacement": "  const word",
+      "equivalent": null
+    },
+    {
+      "id": "rs-18",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (count > maxFacets) throw facetLimit(String(count), maxFacets);",
+      "replacement": "if (count >= maxFacets) throw facetLimit(String(count), maxFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-19",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (count > maxFacets) throw facetLimit(String(count), maxFacets);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rs-20",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "  if (count === 0) return [];\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rs-21",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);\n  const positions",
+      "replacement": "const view = new DataView(bytes.buffer);\n  const positions",
+      "equivalent": null
+    },
+    {
+      "id": "rs-22",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "view.getFloat32(from + 4 * k, true);",
+      "replacement": "view.getFloat32(from + 4 * k, false);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-23",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "      if (!Number.isFinite(value)) {\n        throw new RenderError(\"E_INPUT\", `facet",
+      "replacement": "      if (Number.isNaN(value)) {\n        throw new RenderError(\"E_INPUT\", `facet",
+      "equivalent": null
+    },
+    {
+      "id": "rs-24",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "`facet ${facet + 1} of the stl file",
+      "replacement": "`facet ${facet} of the stl file",
+      "equivalent": null
+    },
+    {
+      "id": "rs-25",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "positions[facet * 9 + k] = value;",
+      "replacement": "positions[facet * 9 + 8 - k] = value;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-26",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "last: facets - 1, color: null",
+      "replacement": "last: facets, color: null",
+      "equivalent": null
+    },
+    {
+      "id": "rs-27",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "indices[i] = i;",
+      "replacement": "indices[i] = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-28",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "    if (bytes[scan.at] === LF) scan.line++;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rs-29",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "  scan.wordLine = scan.line;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rs-30",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (word.toLowerCase() !== expected) throw",
+      "replacement": "if (word !== expected) throw",
+      "equivalent": null
+    },
+    {
+      "id": "rs-31",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const NUMBER = /^[+-]?",
+      "replacement": "const NUMBER = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "rs-32",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-33",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const NUMBER = /^[+-]?",
+      "replacement": "const NUMBER = /^-?",
+      "equivalent": null
+    },
+    {
+      "id": "rs-34",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "(?:\\d+(?:\\.\\d*)?|",
+      "replacement": "(?:\\d+(?:\\.\\d+)?|",
+      "equivalent": null
+    },
+    {
+      "id": "rs-35",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "(?:\\.\\d*)?|\\.\\d+)",
+      "replacement": "(?:\\.\\d*)?)",
+      "equivalent": null
+    },
+    {
+      "id": "rs-36",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:e[+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-37",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE]-?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "rs-38",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "const value = NUMBER.test(word) ? Number(word) : NaN;",
+      "replacement": "const value = Number(word);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-39",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (!Number.isFinite(Math.fround(value))) {",
+      "replacement": "if (!Number.isFinite(value)) {",
+      "equivalent": null
+    },
+    {
+      "id": "rs-40",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": ".trim().slice(0, MESH_NAME_MAX);",
+      "replacement": ".slice(0, MESH_NAME_MAX);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-41",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": ".trim().slice(0, MESH_NAME_MAX);",
+      "replacement": ".trim();",
+      "equivalent": null
+    },
+    {
+      "id": "rs-42",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "new Float32Array(Math.min(maxFacets, Math.floor(bytes.byteLength / MIN_ASCII_FACET_BYTES)) * 9);",
+      "replacement": "new Float32Array(maxFacets * 9);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-43",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (word.toLowerCase() !== \"solid\") throw",
+      "replacement": "if (word !== \"solid\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "rs-44",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (facets >= maxFacets) throw facetLimit(",
+      "replacement": "if (facets > maxFacets) throw facetLimit(",
+      "equivalent": null
+    },
+    {
+      "id": "rs-45",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "      if (facets >= maxFacets) throw facetLimit(`more than ${maxFacets}`, maxFacets, scan.wordLine);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "rs-46",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "for (let k = 0; k < 3; k++) numberWord(scan);",
+      "replacement": "for (let k = 0; k < 2; k++) numberWord(scan);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-47",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "positions[facets * 9 + vertex * 3 + k] = numberWord(scan);",
+      "replacement": "positions[facets * 9 + vertex * 3 + 2 - k] = numberWord(scan);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-48",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "for (let vertex = 0; vertex < 3; vertex++) {",
+      "replacement": "for (let vertex = 0; vertex < 4; vertex++) {",
+      "equivalent": null
+    },
+    {
+      "id": "rs-49",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "    restOfLine(scan);\n    if (facets > first)",
+      "replacement": "    if (facets > first)",
+      "equivalent": null
+    },
+    {
+      "id": "rs-50",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (facets > first) meshes.push(",
+      "replacement": "if (facets >= first) meshes.push(",
+      "equivalent": null
+    },
+    {
+      "id": "rs-51",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "meshOf(name === \"\" ? DEFAULT_NAME : name,",
+      "replacement": "meshOf(name,",
+      "equivalent": null
+    },
+    {
+      "id": "rs-52",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "positions.slice(first * 9, facets * 9)",
+      "replacement": "positions.slice(0, facets * 9)",
+      "equivalent": null
+    },
+    {
+      "id": "rs-53",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "  if (count !== undefined) return readBinary(bytes, count, maxFacets);\n  if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);",
+      "replacement": "  if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);\n  if (count !== undefined) return readBinary(bytes, count, maxFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "rs-54",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "  if (bytes.byteLength < FIRST_FACET) {\n    throw",
+      "replacement": "  if (bytes.byteLength <= FIRST_FACET) {\n    throw",
+      "equivalent": null
+    },
+    {
+      "id": "rs-55",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "line === undefined ? {} : { line });",
+      "replacement": "{});",
+      "equivalent": null
+    },
+    {
+      "id": "rs-56",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/mesh-read-stl.test.ts",
+      "original": "if (word === undefined) throw inputError(scan.line, `the stl file ends where ${expected} must be`);",
+      "replacement": "if (word === undefined) throw inputError(scan.wordLine, `the stl file ends where ${expected} must be`);",
+      "equivalent": null
+    }
+  ]
+}

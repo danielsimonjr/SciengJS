@@ -81,6 +81,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a number given as text
   void render({ type: "brep", source: bytes, format: "png", options: { width: "100" } });
 
+  // stl and glb
+  void render({ type: "stl", source: bytes, format: "dxf", options: { z: 1.5 } });
+  void render({ type: "glb", source: bytes, format: "png", options: { width: 100, height: 100, scale: 1 } });
+  // @ts-expect-error an unknown name: stl takes no linearUnit
+  void render({ type: "stl", source: bytes, format: "glb", options: { linearUnit: "inch" } });
+  // @ts-expect-error an unknown name: glb to stl takes no option
+  void render({ type: "glb", source: bytes, format: "stl", options: { z: 1 } });
+
   // cad
   void render({ type: "cad", source: "", format: "md", options: { overhang: 40, minWall: 1, minGap: undefined } });
   // @ts-expect-error an unknown name

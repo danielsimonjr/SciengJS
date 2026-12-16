@@ -25,6 +25,8 @@ const FORMAT: Record<InputType, OutputFormat> = {
   step: "glb",
   iges: "glb",
   brep: "glb",
+  stl: "glb",
+  glb: "stl",
   cad: "glb",
   html: "md",
 };

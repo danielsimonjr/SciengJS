@@ -1,5 +1,7 @@
-/** The mesh stage: STEP, IGES and BREP through occt-import-js, CAD documents through manifold-3d, and the glTF, STL, 3MF and DXF writers. */
+/** The mesh stage: STEP, IGES and BREP through occt-import-js, CAD documents through manifold-3d, the STL and glTF readers, and the glTF, STL, 3MF and DXF writers. */
 export { readCad } from "./read.ts";
+export { readStl } from "./read-stl.ts";
+export { readGlb } from "./read-glb.ts";
 export type { CadFormat, CadFace, CadMesh, LinearUnit } from "./read.ts";
 export { writeGlb } from "./glb.ts";
 export { readMeshOptions } from "./backend-glb.ts";

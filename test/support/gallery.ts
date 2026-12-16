@@ -34,6 +34,8 @@ const GALLERY_FORMATS: Partial<Record<InputType, OutputFormat[]>> = {
   step: ["png", "glb", "dxf"],
   iges: ["png", "glb", "dxf"],
   brep: ["png", "glb", "dxf"],
+  stl: ["png", "glb", "dxf", "svg"],
+  glb: ["png", "stl", "dxf", "svg"],
   cad: ["png", "pdf", "dxf", "md"],
   html: ["md", "png"],
 };
@@ -49,6 +51,8 @@ const SOURCE_DIRS: { dir: string; byExtension: Record<string, InputType> }[] = [
   { dir: "sysml", byExtension: { ".sysml": "sysml" } },
   { dir: "wavedrom", byExtension: { ".json": "wavedrom" } },
   { dir: "mesh", byExtension: { ".step": "step", ".stp": "step", ".iges": "iges", ".igs": "iges", ".brep": "brep" } },
+  { dir: "stl", byExtension: { ".stl": "stl" } },
+  { dir: "glb", byExtension: { ".glb": "glb" } },
   { dir: "cad", byExtension: { ".json": "cad" } },
   { dir: "html", byExtension: { ".html": "html" } },
 ];

@@ -9,7 +9,7 @@ import { viewerPageHtml } from "./viewer.ts";
 const PNG_KEYS = ["width", "height", "scale"] as const;
 
 /**
- * Renders a STEP, IGES or BREP file to png: the viewer page in the headless browser. The client fulfils the pinned
+ * Renders a CAD document, a CAD file or a mesh file to png: the viewer page in the headless browser. The client fulfils the pinned
  * Three.js URLs from the assets folder, so no request leaves the process. The worker calls this function. The checks
  * of the configuration (the browser path and the pinned assets) run before the solid is built, because they cost
  * nothing and a failure needs no model. The deps give the readers of the model; a test gives fake readers.

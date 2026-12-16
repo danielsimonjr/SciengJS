@@ -4,7 +4,7 @@ import { type GlbDeps, readMeshes } from "./backend-glb.ts";
 import { stlByteLength, writeStl } from "./stl.ts";
 
 /**
- * Renders a CAD document to a binary STL file. The worker calls this function. STL holds no colour and no name,
+ * Renders a CAD document or a glTF binary file to a binary STL file. The worker calls this function. STL holds no colour and no name,
  * so the render warns when the model has a colour. An output over maxMemoryMb rejects with E_LIMIT before the
  * writer starts.
  */

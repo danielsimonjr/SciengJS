@@ -41,6 +41,8 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   step: () => bytes("mesh/red_cube_blue_cylinder.step"),
   iges: () => bytes("mesh/cube-10x10mm.igs"),
   brep: () => bytes("mesh/cylinder1.brep"),
+  stl: () => bytes("stl/box-ascii.stl"),
+  glb: () => bytes("glb/two-nodes.glb"),
   cad: () => text("cad/plate-bore.json"),
   html: () => REMOTE_PAGE,
 };
