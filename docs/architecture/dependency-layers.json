@@ -853,7 +853,7 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "./xml.ts",
+            "file": "../xml/strict.ts",
             "imports": [
               "readXml",
               "xmlAttribute",
@@ -958,7 +958,7 @@
             ]
           },
           {
-            "file": "./xml.ts",
+            "file": "../xml/strict.ts",
             "imports": [
               "readXml",
               "shownName",
@@ -1020,65 +1020,6 @@
         ],
         "functions": [
           "renderBpmnSvg"
-        ]
-      },
-      "src/bpmn/xml.ts": {
-        "description": "The strict XML reader of the BPMN input. The reader has no dependency. It reads the XML declaration, elements,",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../errors.ts",
-            "imports": [
-              "RenderError"
-            ]
-          },
-          {
-            "file": "../nesting.ts",
-            "imports": [
-              "MAX_NESTING",
-              "nestingError"
-            ]
-          },
-          {
-            "file": "../scan-work.ts",
-            "imports": [
-              "count",
-              "indexFrom"
-            ]
-          }
-        ],
-        "workspaceDependencies": [],
-        "exports": [
-          "MAX_XML_ELEMENTS",
-          "MAX_XML_ATTRIBUTES",
-          "MAX_XML_NAME",
-          "MAX_XML_VALUE",
-          "MAX_XML_TEXT",
-          "xmlPosition",
-          "xmlLines",
-          "xmlAttribute",
-          "shownName",
-          "readXml"
-        ],
-        "interfaces": [
-          "XmlAttribute",
-          "XmlElement",
-          "XmlDocument"
-        ],
-        "functions": [
-          "xmlPosition",
-          "xmlLines",
-          "xmlAttribute",
-          "shownName",
-          "readXml"
-        ],
-        "constants": [
-          "MAX_XML_ELEMENTS",
-          "MAX_XML_ATTRIBUTES",
-          "MAX_XML_NAME",
-          "MAX_XML_VALUE",
-          "MAX_XML_TEXT"
         ]
       }
     },
@@ -11570,6 +11511,67 @@
         ]
       }
     },
+    "xml": {
+      "src/xml/strict.ts": {
+        "description": "The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count",
+              "indexFrom"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_XML_ELEMENTS",
+          "MAX_XML_ATTRIBUTES",
+          "MAX_XML_NAME",
+          "MAX_XML_VALUE",
+          "MAX_XML_TEXT",
+          "xmlPosition",
+          "xmlLines",
+          "xmlAttribute",
+          "shownName",
+          "readXml"
+        ],
+        "interfaces": [
+          "XmlAttribute",
+          "XmlElement",
+          "XmlDocument"
+        ],
+        "functions": [
+          "xmlPosition",
+          "xmlLines",
+          "xmlAttribute",
+          "shownName",
+          "readXml"
+        ],
+        "constants": [
+          "MAX_XML_ELEMENTS",
+          "MAX_XML_ATTRIBUTES",
+          "MAX_XML_NAME",
+          "MAX_XML_VALUE",
+          "MAX_XML_TEXT"
+        ]
+      }
+    },
     "trials/t1-graph": {
       "trials/t1-graph/compare-layout.mjs": {
         "description": "Trial T1: compare the node layout of two Graphviz SVG files of the same DOT source.",
@@ -11821,8 +11823,7 @@
         "src/bpmn/dot.ts",
         "src/bpmn/index.ts",
         "src/bpmn/model.ts",
-        "src/bpmn/render.ts",
-        "src/bpmn/xml.ts"
+        "src/bpmn/render.ts"
       ]
     },
     {
@@ -12113,6 +12114,12 @@
         "src/worker/run.ts",
         "src/worker/thrown.ts",
         "src/worker/wasm-limit.ts"
+      ]
+    },
+    {
+      "name": "Xml",
+      "files": [
+        "src/xml/strict.ts"
       ]
     },
     {

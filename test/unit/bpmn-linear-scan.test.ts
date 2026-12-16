@@ -3,7 +3,7 @@
 // uncounted loop fails on the floor, and a construct that it reads again for each item fails on the ceiling.
 import { describe, expect, test } from "bun:test";
 import { readBpmn } from "../../src/bpmn/model.ts";
-import { MAX_XML_ATTRIBUTES, readXml } from "../../src/bpmn/xml.ts";
+import { MAX_XML_ATTRIBUTES, readXml } from "../../src/xml/strict.ts";
 import { scanWork } from "../../src/scan-work.ts";
 
 const MODEL = "http://www.omg.org/spec/BPMN/20100524/MODEL";

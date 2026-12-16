@@ -11,7 +11,7 @@ import {
   xmlLines,
   xmlPosition,
   type XmlElement,
-} from "../../src/bpmn/xml.ts";
+} from "../../src/xml/strict.ts";
 import { MAX_NESTING } from "../../src/nesting.ts";
 
 interface Caught {

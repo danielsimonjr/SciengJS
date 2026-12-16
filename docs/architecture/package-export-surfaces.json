@@ -21,9 +21,7 @@
       "readXml",
       "render",
       "renderBpmnSvg",
-      "shownName",
       "xmlAttribute",
-      "xmlLines",
       "xmlPosition"
     ],
     "browser": [
@@ -860,6 +858,18 @@
       "runInWorker",
       "startUnderOwnLimit",
       "workerExecArgv"
+    ],
+    "xml": [
+      "MAX_XML_ATTRIBUTES",
+      "MAX_XML_ELEMENTS",
+      "MAX_XML_NAME",
+      "MAX_XML_TEXT",
+      "MAX_XML_VALUE",
+      "readXml",
+      "shownName",
+      "xmlAttribute",
+      "xmlLines",
+      "xmlPosition"
     ]
   }
 }

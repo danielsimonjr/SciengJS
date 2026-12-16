@@ -14,7 +14,7 @@ export {
   type XmlAttribute,
   type XmlDocument,
   type XmlElement,
-} from "./xml.ts";
+} from "../xml/strict.ts";
 export { readBpmn, BPMN_NAMESPACE, type BpmnAttachment, type BpmnFlow, type BpmnModel, type BpmnNode, type BpmnNodeKind } from "./model.ts";
 export { bpmnToDot } from "./dot.ts";
 export { renderBpmnSvg, type BpmnSvg } from "./render.ts";

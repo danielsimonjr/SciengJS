@@ -4,7 +4,7 @@
  * name of an element, never its prefix.
  */
 import { inputError } from "../errors.ts";
-import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "./xml.ts";
+import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
 
 /** The namespace of the BPMN 2.0 model elements. */
 export const BPMN_NAMESPACE = "http://www.omg.org/spec/BPMN/20100524/MODEL";

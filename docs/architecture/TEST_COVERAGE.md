@@ -136,7 +136,6 @@ The following 46 source files are not directly imported by any test file:
 | `bpmn/dot.ts` | `bpmn-dot.test.ts` |
 | `bpmn/model.ts` | `bpmn-corpus.test.ts`, `bpmn-dot.test.ts`, `bpmn-linear-scan.test.ts`, `bpmn-model.test.ts` |
 | `bpmn/render.ts` | `bpmn-corpus.test.ts`, `bpmn-dot.test.ts` |
-| `bpmn/xml.ts` | `bpmn-linear-scan.test.ts`, `bpmn-xml.test.ts` |
 | `browser/backend-pdf.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
 | `browser/backend-png.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
 | `browser/backend-svg-image.ts` | `chem-sdf-render.test.ts` |
@@ -305,6 +304,7 @@ The following 46 source files are not directly imported by any test file:
 | `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm-reach.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `mesh-usd.test.ts`, `newick-backends.test.ts`, `plot-pdf.test.ts`, `stage-network.test.ts`, `structure-json.test.ts`, `svg-stage-png.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts`, `worker-reap.test.ts` |
 | `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `worker/thrown.ts` | `worker-wasm-limit.test.ts` |
+| `xml/strict.ts` | `bpmn-linear-scan.test.ts`, `bpmn-xml.test.ts` |
 
 ---
 
