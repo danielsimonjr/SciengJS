@@ -77,10 +77,29 @@ export interface RenderResult {
   mime: string;
   backend: string;               // the backend that rendered, for example "graph/viz"
   warnings: string[];            // each item names its source line when it has one
+  diagnostics?: Diagnostic[];    // the same warnings as diagnostics, see "Check mode"
   assets?: { name: string; bytes: Uint8Array; mime: string }[];  // extracted images (html to md)
 }
 
+export interface Diagnostic {
+  code: DiagnosticCode;          // see the table of codes in "Check mode"
+  message: string;
+  severity: "error" | "warning" | "info";
+  line?: number;                 // one-based, as the line of a RenderError
+  column?: number;               // one-based, as the column of a RenderError
+}
+
+export interface CheckRequest {
+  type: InputType;
+  source: string | Uint8Array;   // as the source of a render
+}
+
+export interface CheckResult {
+  diagnostics: Diagnostic[];
+}
+
 export function render(req: RenderRequest, config?: Partial<SciengConfig>): Promise<RenderResult>;
+export function check(req: CheckRequest, config?: Partial<SciengConfig>): Promise<CheckResult>;
 export function capabilities(config?: Partial<SciengConfig>): Promise<Capability[]>;
 ```
 
@@ -108,13 +127,72 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | DOT | the line in the message of Graphviz | none. Graphviz gives no column. |
 | Other stages | none | none |
 
+### Check mode
+
+`check` reads one source and returns its diagnostics. The call returns no output of a render. A model host calls it to correct a source before a render.
+
+- The request has a `type` and a `source`. `check` reads these two fields only, so a render request is also a check request. `check` takes no options: it reads each source with the strict grammar, as a render without `lenient`.
+- `check` reads the request and the configuration as `render` does. A request that is not an object, an unknown input type and a source of the wrong kind reject with `E_INPUT`. A bad configuration rejects with `E_CONFIG`. A defect of the engine rejects with `E_INTERNAL`.
+- Each fault of the source is a diagnostic, not a rejection. A source with no fault gives an empty list.
+- `check` removes one byte order mark, then applies `maxSourceBytes`. A source over the limit gives one `E_LIMIT` diagnostic, and no worker starts.
+- The reader of a stage runs in a worker, as a render does, with `timeoutMs` and `maxMemoryMb`. Each nesting limit and each limit of a stage (`maxMathChars`, `maxChemChars`, `maxCadNodes`, `maxCadFacets`) applies. A source over the time limit gives one `E_TIMEOUT` diagnostic.
+- `check` makes no network request and starts no browser.
+- A diagnostic with severity `error` means that a render of the source rejects. A source with no `error` diagnostic can still reject in a render, because some faults show only in a layout. The table of stages names these faults.
+- The `message` of a diagnostic is the message of the `RenderError`, or the text of the warning, that a render gives for the same fault. The `line` and the `column` follow the rules of "Error positions".
+- The diagnostics of a reader that continues are in the order of the source lines. Each warning comes after the errors.
+
+#### Diagnostic codes
+
+The list of codes is a public contract. A change or a removal of a code is a breaking change. A later release can add a code, so a caller must accept a code that it does not know. The package exports the list as `DIAGNOSTIC_CODES`.
+
+| Code | Severity | Meaning |
+|---|---|---|
+| `E_INPUT` | error | The source has a fault of syntax or of a value. |
+| `E_UNSUPPORTED` | error | The source needs a part that the stage does not hold, for example a math package. |
+| `E_LIMIT` | error | The source is over a limit: the size, the nesting, the memory or a limit of a stage. |
+| `E_TIMEOUT` | error | The check did not finish within `timeoutMs`. |
+| `W_STAGE` | warning | The stage read the source and changed or ignored a part of it. A render gives the same text in `warnings`. |
+| `I_NO_CHECK` | info | The stage of the source has no check. The diagnostic says nothing about the source. |
+
+#### The check of each stage
+
+A reader stops at its first fault, or it continues and reports each fault. This table is the result of a read of each reader.
+
+| Input | Reader | Faults in one call | Not found by the check |
+|---|---|---|---|
+| `dot` | The parser of Graphviz, with no layout (`engine` `nop`). | One. The parser stops at the first syntax error. | A warning that only the layout gives, for example an unknown arrow type. |
+| `mermaid` (class, state, sequence) | The native line readers. | Each fault. A reader continues after a line outside the grammar. | A fault of the DOT text that the class and state layouts write. |
+| `mermaid` (other types) | None. The Mermaid library reads these types in the browser. | One `I_NO_CHECK`. | All faults. |
+| `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
+| `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
+| `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
+| `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
+| `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
+| `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
+| `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
+
+#### Diagnostics of a render
+
+`render` returns its warnings in two forms. The field `warnings` holds the texts, as before. The optional field `diagnostics` holds one `W_STAGE` diagnostic for each text, in the same order. A text that starts with `line <n>:` gives that line. The field `diagnostics` is an addition: the field `warnings` does not change.
+
+#### SARIF output
+
+`toSarif(diagnostics, options?)` writes a list of diagnostics as one SARIF 2.1.0 log. The function is pure: it reads no file and it starts no worker. A caller in CI gives the log to a code scanning tool.
+
+- The log has one run. The tool driver has the name `sciengjs` and the version of the engine.
+- The driver has one rule for each code of `DIAGNOSTIC_CODES`, in the order of the list. A result names its rule with `ruleId` and `ruleIndex`.
+- The level of a result follows the severity: `error` gives `error`, `warning` gives `warning` and `info` gives `note`.
+- The option `uri` names the file of the source. With a `uri`, each result has one location with that file. A diagnostic with a line adds the region: `startLine` and, when the diagnostic has one, `startColumn`.
+- Without a `uri`, a result has no location, because a SARIF location needs a file.
+- The run has `columnKind` `utf16CodeUnits`, as the column of a diagnostic counts UTF-16 code units.
+
 ### Subpath exports
 
 The package exports one subpath per stage. A caller that imports `@danielsimonjr/sciengjs/plot` loads no WASM.
 
 | Subpath | Content |
 |---|---|
-| `.` | `render`, `capabilities`, the types, the configuration loader |
+| `.` | `render`, `check`, `capabilities`, the types, the configuration loader |
 | `./graph` | DOT to SVG through Graphviz WASM |
 | `./mermaid` | the Mermaid parsers and the native layouts |
 | `./math` | LaTeX math to SVG through MathJax |
