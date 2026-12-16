@@ -42,6 +42,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `smiles`, `mol` | a SMILES text or a V2000 Molfile, see section "Chemical structures" | svg, png, pdf | chem, browser |
+| `sdf` | an SD file of V2000 Molfiles, see section "SD files" | svg, png, pdf, json | chem, browser |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
 | `touchstone` | a Touchstone file of version 1, see section "Touchstone" | svg, png, pdf, html | plot |
 | `plot`, `csv`, `tsv`, `touchstone` | the same sources | json | plot |
@@ -75,7 +76,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn" | "touchstone" | "newick"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "bpmn" | "touchstone" | "newick"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json";
@@ -210,6 +211,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
+| `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
@@ -238,13 +240,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `cad` and `newick` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `sdf`, `cad` and `newick` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The five schemas
+#### The six schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -255,8 +257,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `plot` | `plot`, `csv`, `tsv`, `touchstone` | `traces` and `axes` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
 | `tree` | `newick` | `nodes` |
+| `records` | `sdf` | `records`, each with its data fields |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid` or `tree`. The root export has the TypeScript types of the five schemas, and the object `STRUCTURE_SCHEMAS` with the five schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree` or `records`. The root export has the TypeScript types of the six schemas, and the object `STRUCTURE_SCHEMAS` with the six schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -302,6 +305,14 @@ The `tree` schema:
 - `length` is the branch length of the source, also when the number is negative. `support` is the support value of an internal node.
 - The output has no field for the layout. The option `layout` does not apply to the `json` output.
 
+The `records` schema:
+
+- `records` is the list of the records of the SD file, in the order of the file.
+- A record has `number` (from 1), `line` (the source line of its first line), `atoms`, `bonds` and `fields`. The optional field `name` is the first line of its Molfile.
+- `atoms` and `bonds` are the counts of the Molfile scan. The output holds no atom and no bond, because the scan does not keep them.
+- A data field has `name`, `value` and `line`. The lines of a value are joined with a line feed. The list keeps the order of the record.
+- The `json` output does not load the toolkit. Thus a Molfile that only the toolkit rejects gives a `json` output.
+
 #### The version rule
 
 - The version of a schema is a positive integer. The first version is 1.
@@ -330,7 +341,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./math` | LaTeX math to SVG through MathJax |
 | `./tex` | WASM TeX, the bundle manager, DVI to SVG |
 | `./plot` | the SVG plotter and the Plotly JSON reader |
-| `./chem` | the source checks of SMILES and Molfile, and the structure drawing through OpenChemLib |
+| `./chem` | the source checks of SMILES and Molfile, the record reader of an SD file, and the structure drawing through OpenChemLib |
 | `./sysml` | the SysML v2 parser and its views |
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
@@ -339,7 +350,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid` or `tree` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree` or `records` |
 
 ## Stages
 
@@ -752,6 +763,62 @@ The checks are in `src/chem/source.ts`. Each check runs before the toolkit loads
 - The `png` output takes the option `scale`. The `svg` and `pdf` outputs take no option.
 - The `pdf` output prints the SVG in the browser stage. The page has the size of the cropped drawing.
 - The toolkit is plain JavaScript. The heap limit of the worker bounds its memory, and `timeoutMs` bounds its time. The toolkit has no asynchronous call, so the stop of the worker is the time bound.
+
+#### SD files
+
+The input type `sdf` takes an SD file (structure-data file): many V2000 Molfiles in one text, each with data fields.
+
+- The outputs are `svg`, `png`, `webp`, `jpeg` and `pdf` through the chem stage, and `json` for the data fields.
+- The owner asked for the feature, so the demand is recorded. The stage adds no dependency. The record reader is in `src/chem/sdf.ts`.
+- A record is one Molfile to its line `M  END`, then the data fields, then a line `$$$$`.
+- The last record needs no line `$$$$`. Thus one Molfile with no data field is an SD file of one record.
+- A data field starts with a header line. A header line starts with `>` and holds the field name in angle brackets, for example `>  <NAME>`.
+- The reader ignores the other text of a header line. A header line with no name in angle brackets rejects with `E_INPUT`.
+- The value of a field is each line after the header, to the first empty line or to the line `$$$$`. A value can have no line.
+- Between the fields, only an empty line is permitted. Any other line rejects with `E_INPUT`.
+- A record with no line `M  END` rejects with `E_INPUT`. A record that holds only empty lines rejects with `E_INPUT`.
+- Two fields with the same name in one record reject with `E_INPUT`. This rule is a decision that the owner can change.
+- A control character rejects with `E_INPUT`, as for a Molfile. A tab is a control character here.
+- The reader is one forward scan of the lines. A first scan counts the lines `$$$$` and keeps no record.
+- Thus a file over the record limit rejects before the reader keeps a record.
+- These limits are constants of the stage. Each rejects with `E_LIMIT`, and the message names the limit:
+
+| Limit | Value | Reason |
+|---|---|---|
+| records of one file | 1000 | A database export can hold a million records. The engine draws a figure and is not a database. |
+| data fields of one record | 64 | The `json` output holds each field. |
+| characters of a field name, and of the first line of a Molfile | 80 | The Molfile format gives 80 characters to a line. |
+| characters of a field value | 1000 | A value is a name or a measured value, not a document. |
+| records of one grid | 64 | Each structure of a grid is one drawing of the toolkit, in the one worker of the render. |
+
+- An error of the record reader has a `line`, the source line of the fault. Its message starts with `SDF line` and the line number.
+- A record whose Molfile fails a check of section "The checks before the toolkit" rejects with the code of that check.
+- The message of that error starts with `SDF record` and the number of the record. The error has the source `line` of the fault when the scan knows that line. If not, the error has the first line of the record.
+- The checks run before the toolkit loads. A render checks only the records that it draws. The `json` output and the call `check` check each record.
+
+The options of the image outputs:
+
+| Option | Kind | Meaning |
+|---|---|---|
+| `record` | an integer from 1 to 1000 | The number of the record to draw. The default is 1. |
+| `columns` | an integer from 1 to 8 | The number of columns of a grid. With it, the output is a grid of the first records. |
+| `label` | a string of 1 to 80 characters | The name of a data field. The grid shows the value of that field under each structure. |
+
+- Without `columns`, the output is the drawing of one record. Its bytes are the bytes of a `mol` render of the Molfile of that record.
+- A `record` larger than the number of records rejects with `E_INPUT`. The message names the two numbers.
+- `record` together with `columns` rejects with `E_INPUT`. `label` without `columns` rejects with `E_INPUT`. These two rules are decisions that the owner can change.
+- A grid holds the first 64 records of the file. A file with more records gives a warning that names the two numbers.
+- The grid fills each row from left to right. Each cell is 240 by 180 CSS pixels. With `label`, each cell has 24 more pixels of height for the label.
+- The toolkit draws each structure on a canvas of the cell size, cropped to the structure. The grid puts the drawing in the center of its cell.
+- Each structure is a nested `svg` element with its own `id`: `chem-1` for record 1. The style rules of a structure name that `id`. Thus no two structures share an `id` or a style rule.
+- A label is the first line of the field value. A label of more than 40 characters is cut to 37 characters and `...`.
+- Each label goes through `escapeXml`. The whole grid goes through the output sanitiser.
+- A record without the field of `label` has no label. The render gives one warning with the number of those records.
+- If no record of the grid has the field, the render rejects with `E_INPUT`, because the name is probably wrong.
+- The whole grid runs in one worker. `timeoutMs` bounds the time of the grid, and not the time of one structure.
+- The `json` output takes no option and gives each record of the file.
+- Out of scope: a V3000 block, a search in the fields and a sort of the records.
+- A grid that starts at a record after the first is also out of scope.
 
 ### SysML
 
@@ -1451,6 +1518,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - The reader reads a character a fixed number of times at most. The reads are the character check, the search for an end, and the copy.
   - A namespace prefix has a stack of its declarations. An element that closes removes its declarations, so a prefix lookup costs one step.
   - A test counts the steps of each construct at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
+- SD file: the record reader (`src/chem/sdf.ts`) splits the source into lines one time and reads each line one time. A line is not read again for a later record.
 - Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
   - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
   - The math packages hold no command that defines a macro, so no other command name reaches mhchem.
