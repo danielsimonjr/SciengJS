@@ -1,11 +1,11 @@
 {
-  "totalFiles": 614,
+  "totalFiles": 620,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 197,
+    "build-entry": 201,
     "test-only": 0,
     "orphan": 7,
-    "test": 362,
+    "test": 364,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 204,
-    "tests": 362
+    "src": 208,
+    "tests": 364
   },
   "byPackage": {
-    "(root)": 417,
-    "@danielsimonjr/sciengjs": 197
+    "(root)": 419,
+    "@danielsimonjr/sciengjs": 201
   },
   "files": [
     {
@@ -341,7 +341,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 389
+      "loc": 391
     },
     {
       "file": "src/diagnostics.ts",
@@ -750,6 +750,20 @@
       "loc": 17
     },
     {
+      "file": "src/mesh/backend-usda.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 33
+    },
+    {
+      "file": "src/mesh/backend-usdz.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 11
+    },
+    {
       "file": "src/mesh/cad-build.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -831,7 +845,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 20
+      "loc": 22
     },
     {
       "file": "src/mesh/occt-import-js.d.ts",
@@ -901,7 +915,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 216
+      "loc": 156
+    },
+    {
+      "file": "src/mesh/usd.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 313
     },
     {
       "file": "src/mesh/viewer-script.ts",
@@ -923,6 +944,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 184
+    },
+    {
+      "file": "src/mesh/zip.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 110
     },
     {
       "file": "src/nesting.ts",
@@ -992,14 +1020,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 348
+      "loc": 360
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 206
+      "loc": 218
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1118,7 +1146,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 197
+      "loc": 209
     },
     {
       "file": "src/sarif.ts",
@@ -2126,7 +2154,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 377
+      "loc": 385
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3312,6 +3340,13 @@
       "loc": 217
     },
     {
+      "file": "test/unit/mesh-usd.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 576
+    },
+    {
       "file": "test/unit/mesh-viewer-script.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -3324,6 +3359,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 153
+    },
+    {
+      "file": "test/unit/mesh-zip.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 166
     },
     {
       "file": "test/unit/nesting-scan.test.ts",
@@ -3407,7 +3449,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 315
+      "loc": 327
     },
     {
       "file": "test/unit/options-types-gate.test.ts",

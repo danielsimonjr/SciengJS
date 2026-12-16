@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 614
+  totalFiles: 620
   totalModules: 3
-  totalExports: 1551
+  totalExports: 1570
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -3624,6 +3624,58 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/mesh/backend-usda.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - GlbDeps
+            - readMeshes
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - LinearUnit
+          typeOnly: true
+        - file: src/mesh/usd.ts
+          imports:
+            - USD_METERS_PER_UNIT
+            - usdaByteLength
+            - usdzByteLength
+            - writeUsda
+            - writeUsdz
+          typeOnly: false
+      exports:
+        - renderUsd
+        - render
+    src/mesh/backend-usdz.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - GlbDeps
+          typeOnly: true
+        - file: src/mesh/backend-usda.ts
+          imports:
+            - renderUsd
+          typeOnly: false
+      exports:
+        - render
     src/mesh/cad-build.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3989,6 +4041,15 @@ modules:
           imports:
             - write3mf
           typeOnly: false
+        - file: src/mesh/usd.ts
+          imports:
+            - writeUsda
+            - writeUsdz
+          typeOnly: false
+        - file: src/mesh/usd.ts
+          imports:
+            - UsdOptions
+          typeOnly: true
         - file: src/mesh/dxf.ts
           imports:
             - writeDxf
@@ -4062,6 +4123,9 @@ modules:
         - readMeshOptions
         - writeStl
         - write3mf
+        - writeUsda
+        - writeUsdz
+        - UsdOptions
         - writeDxf
         - DFM_DEFAULTS
         - supportArea
@@ -4267,10 +4331,52 @@ modules:
           imports:
             - CadMesh
           typeOnly: true
+        - file: src/mesh/zip.ts
+          imports:
+            - writeStoredZip
+          typeOnly: false
       exports:
         - escapeAttribute
         - threemfByteLength
         - write3mf
+    src/mesh/usd.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/finite.ts
+          imports:
+            - assertFinite
+          typeOnly: false
+        - file: src/mesh/glb.ts
+          imports:
+            - DEFAULT_COLOUR
+            - materialName
+            - triangleGroups
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+            - LinearUnit
+          typeOnly: true
+        - file: src/mesh/zip.ts
+          imports:
+            - writeStoredZip
+          typeOnly: false
+      exports:
+        - USD_METERS_PER_UNIT
+        - UsdOptions
+        - floatText
+        - usdIdentifier
+        - uniqueIdentifier
+        - escapeUsdString
+        - usdaByteLength
+        - usdzByteLength
+        - writeUsda
+        - writeUsdz
     src/mesh/viewer-script.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4317,6 +4423,14 @@ modules:
         - intersectsWallIntervals
         - CurvedNotchProfiles
         - curvedNotchProfiles
+    src/mesh/zip.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - crc32
+        - ZipEntry
+        - writeStoredZip
     src/nesting.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -12040,6 +12154,85 @@ modules:
             - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
+    test/unit/mesh-usd.test.ts:
+      externalDependencies:
+        - bun:test
+        - three/examples/jsm/libs/fflate.module.js
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/mesh/backend-usda.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-usdz.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/index.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+        - file: src/mesh/usd.ts
+          imports:
+            - escapeUsdString
+            - floatText
+            - uniqueIdentifier
+            - usdaByteLength
+            - usdIdentifier
+            - usdzByteLength
+            - writeUsda
+            - writeUsdz
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - findPair
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - OUTPUT_FORMATS
+            - InputType
+            - OutputFormat
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/mesh-files.ts
+          imports:
+            - binaryStl
+            - boxGlb
+            - boxTriangles
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
     test/unit/mesh-viewer-script.test.ts:
       externalDependencies:
         - bun:test
@@ -12102,6 +12295,23 @@ modules:
         - file: test/support/limits.ts
           imports:
             - LIMITS
+          typeOnly: false
+      exports: []
+    test/unit/mesh-zip.test.ts:
+      externalDependencies:
+        - bun:test
+        - three/examples/jsm/libs/fflate.module.js
+      nodeDependencies:
+        - node:crypto
+      internalDependencies:
+        - file: src/mesh/threemf.ts
+          imports:
+            - write3mf
+          typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - crc32
+            - writeStoredZip
           typeOnly: false
       exports: []
     test/unit/nesting-scan.test.ts:
@@ -14497,33 +14707,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 614
-  totalSourceFiles: 614
+  totalTypeScriptFiles: 620
+  totalSourceFiles: 620
   totalModules: 3
-  totalLinesOfCode: 82732
-  totalExports: 1551
-  entryRoots: 196
-  reachableFiles: 197
+  totalLinesOfCode: 83941
+  totalExports: 1570
+  entryRoots: 200
+  reachableFiles: 201
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 209
+  totalTypeOnlyImports: 217
   noImporterFileCount: 8
-  unusedExportsCount: 90
+  unusedExportsCount: 91
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 270
-  totalFunctions: 648
+  totalInterfaces: 272
+  totalFunctions: 661
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 203
-  totalReExports: 343
+  totalConstants: 204
+  totalReExports: 346
 reachability:
   roots:
     - src/index.ts
@@ -14627,6 +14837,8 @@ reachability:
     - src/mesh/backend-png.ts
     - src/mesh/backend-stl.ts
     - src/mesh/backend-svg.ts
+    - src/mesh/backend-usda.ts
+    - src/mesh/backend-usdz.ts
     - src/mesh/cad-build.ts
     - src/mesh/cad-builder.ts
     - src/mesh/cad-document.ts
@@ -14647,9 +14859,11 @@ reachability:
     - src/mesh/stl.ts
     - src/mesh/structure.ts
     - src/mesh/threemf.ts
+    - src/mesh/usd.ts
     - src/mesh/viewer-script.ts
     - src/mesh/viewer.ts
     - src/mesh/wall-clearance.ts
+    - src/mesh/zip.ts
     - src/nesting.ts
     - src/newick/backend-json.ts
     - src/newick/backend-pdf.ts
@@ -14722,7 +14936,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 197
+  reachableCount: 201
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

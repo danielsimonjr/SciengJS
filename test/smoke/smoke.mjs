@@ -134,6 +134,14 @@ try {
 if (stlText !== "E_INPUT") throw new Error("a text source of an stl render must reject with E_INPUT, got " + stlText);
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
+const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
+const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
+if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
+const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
+const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
+const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
+if (cadUsdz.mime !== "model/vnd.usdz+zip" || usdzStart.getUint32(0, true) !== 0x04034b50 || usdzStart.getUint16(8, true) !== 0 || usdzData % 64 !== 0) throw new Error("cad to usdz returned no USD package with stored data at a multiple of 64 bytes");
+if (new TextDecoder().decode(cadUsdz.bytes.subarray(usdzData, usdzData + cadUsda.bytes.length)) !== cadUsdaText) throw new Error("the usdz package does not hold the usda text");
 const cadDxf = await render({ type: "cad", source: cadSource, format: "dxf" }, {});
 if (cadDxf.mime !== "image/vnd.dxf" || !new TextDecoder().decode(cadDxf.bytes).includes("POLYLINE")) throw new Error("cad to dxf returned no DXF drawing");
 const cadSvg = await render({ type: "cad", source: cadSource, format: "svg", options: { title: "smoke" } }, {});

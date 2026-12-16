@@ -1,0 +1,1092 @@
+{
+ "mutants": [
+  {
+   "id": "u-1",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "millimeter: 0.001, centimeter",
+   "replacement": "millimeter: 0.01, centimeter",
+   "equivalent": null
+  },
+  {
+   "id": "u-2",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "centimeter: 0.01",
+   "replacement": "centimeter: 0.1",
+   "equivalent": null
+  },
+  {
+   "id": "u-3",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "meter: 1, inch",
+   "replacement": "meter: 100, inch",
+   "equivalent": null
+  },
+  {
+   "id": "u-4",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "inch: 0.0254",
+   "replacement": "inch: 0.025",
+   "equivalent": null
+  },
+  {
+   "id": "u-5",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "foot: 0.3048",
+   "replacement": "foot: 0.3",
+   "equivalent": null
+  },
+  {
+   "id": "u-6",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const ROOT = \"model\";",
+   "replacement": "const ROOT = \"root\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-7",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const LOOKS = \"Looks\";",
+   "replacement": "const LOOKS = \"Materials\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-8",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const USDZ_ENTRY = \"model.usda\";",
+   "replacement": "const USDZ_ENTRY = \"scene.usda\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-9",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const USDZ_ALIGN = 64;",
+   "replacement": "const USDZ_ALIGN = 128;",
+   "equivalent": null
+  },
+  {
+   "id": "u-10",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const USDZ_ALIGN = 64;",
+   "replacement": "const USDZ_ALIGN = 32;",
+   "equivalent": "The one entry of a usdz package has the name model.usda: 30 header bytes and 10 name bytes end at byte 40. The next multiple of 32 with room for the four header bytes of the extra field is 64, the same byte as with the alignment 64. The alignment code itself has its mutants in the zip list below."
+  },
+  {
+   "id": "u-11",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const USDZ_ALIGN = 64;",
+   "replacement": "const USDZ_ALIGN = 1;",
+   "equivalent": null
+  },
+  {
+   "id": "u-12",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const MAX_IDENTIFIER = 64;",
+   "replacement": "const MAX_IDENTIFIER = 65;",
+   "equivalent": null
+  },
+  {
+   "id": "u-13",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const MAX_IDENTIFIER = 64;",
+   "replacement": "const MAX_IDENTIFIER = 63;",
+   "equivalent": null
+  },
+  {
+   "id": "u-14",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "vertex: 150",
+   "replacement": "vertex: 149",
+   "equivalent": null
+  },
+  {
+   "id": "u-15",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "triangle: 100",
+   "replacement": "triangle: 99",
+   "equivalent": null
+  },
+  {
+   "id": "u-16",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "mesh: 1024",
+   "replacement": "mesh: 1023",
+   "equivalent": null
+  },
+  {
+   "id": "u-17",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "group: 1536",
+   "replacement": "group: 1535",
+   "equivalent": null
+  },
+  {
+   "id": "u-18",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "nameUnit: 4",
+   "replacement": "nameUnit: 3",
+   "equivalent": null
+  },
+  {
+   "id": "u-19",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "fixed: 4096",
+   "replacement": "fixed: 4095",
+   "equivalent": null
+  },
+  {
+   "id": "u-20",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const USDZ_OVERHEAD = 256;",
+   "replacement": "const USDZ_OVERHEAD = 255;",
+   "equivalent": null
+  },
+  {
+   "id": "u-21",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "let digits = 6; digits < 9",
+   "replacement": "let digits = 9; digits < 9",
+   "equivalent": null
+  },
+  {
+   "id": "u-22",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "digits < 9; digits++",
+   "replacement": "digits < 8; digits++",
+   "equivalent": null
+  },
+  {
+   "id": "u-23",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (Math.fround(Number(text)) === value) return text;",
+   "replacement": "if (Number(text) === value) return text;",
+   "equivalent": null
+  },
+  {
+   "id": "u-24",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "return String(Number(value.toPrecision(9)));",
+   "replacement": "return String(Number(value.toPrecision(8)));",
+   "equivalent": null
+  },
+  {
+   "id": "u-25",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "name.slice(0, MAX_IDENTIFIER).replace(/[^A-Za-z0-9_]/g, \"_\")",
+   "replacement": "name.replace(/[^A-Za-z0-9_]/g, \"_\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-26",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": ".replace(/[^A-Za-z0-9_]/g, \"_\")",
+   "replacement": ".replace(/[^A-Za-z0-9_ ]/g, \"_\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-27",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": ".replace(/[^A-Za-z0-9_]/g, \"_\")",
+   "replacement": ".replace(/[^A-Za-z0-9_]/, \"_\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-28",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": ".replace(/[^A-Za-z0-9_]/g, \"_\")",
+   "replacement": ".replace(/[^A-Za-z0-9_\\u00e9]/g, \"_\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-29",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (safe === \"\") return \"_\";",
+   "replacement": "if (safe === \"\") return \"\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-30",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "/^[0-9]/.test(safe)",
+   "replacement": "/^[1-9]/.test(safe)",
+   "equivalent": null
+  },
+  {
+   "id": "u-31",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "/^[0-9]/.test(safe)",
+   "replacement": "/[0-9]/.test(safe)",
+   "equivalent": null
+  },
+  {
+   "id": "u-32",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "`_${safe}`.slice(0, MAX_IDENTIFIER) : safe",
+   "replacement": "`_${safe}` : safe",
+   "equivalent": null
+  },
+  {
+   "id": "u-33",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "for (let n = 1; used.has(identifier); n++)",
+   "replacement": "for (let n = 0; used.has(identifier); n++)",
+   "equivalent": null
+  },
+  {
+   "id": "u-34",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "identifier = `${base}_${n}`;",
+   "replacement": "identifier = `${base}${n}`;",
+   "equivalent": null
+  },
+  {
+   "id": "u-35",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "  used.add(identifier);\n  return identifier;",
+   "replacement": "  return identifier;",
+   "equivalent": null
+  },
+  {
+   "id": "u-36",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "text.replace(/[\\\\\"\\u0000-\\u001f\\u007f]/g",
+   "replacement": "text.replace(/[\\\\\"\\u0000-\\u001f]/g",
+   "equivalent": null
+  },
+  {
+   "id": "u-37",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "text.replace(/[\\\\\"\\u0000-\\u001f\\u007f]/g",
+   "replacement": "text.replace(/[\\\\\"\\u0000-\\u001e\\u007f]/g",
+   "equivalent": null
+  },
+  {
+   "id": "u-38",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "text.replace(/[\\\\\"\\u0000-\\u001f\\u007f]/g",
+   "replacement": "text.replace(/[\"\\u0000-\\u001f\\u007f]/g",
+   "equivalent": null
+  },
+  {
+   "id": "u-39",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "text.replace(/[\\\\\"\\u0000-\\u001f\\u007f]/g",
+   "replacement": "text.replace(/[\\\\\\u0000-\\u001f\\u007f]/g",
+   "equivalent": null
+  },
+  {
+   "id": "u-40",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "text.replace(/[\\\\\"\\u0000-\\u001f\\u007f]/g",
+   "replacement": "text.replace(/[\\\\\"\\u0001-\\u001f\\u007f]/g",
+   "equivalent": null
+  },
+  {
+   "id": "u-41",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (c === \"\\n\") return \"\\\\n\";",
+   "replacement": "if (c === \"\\n\") return \"\\n\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-42",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (c === \"\\r\") return \"\\\\r\";",
+   "replacement": "if (c === \"\\r\") return \"\\\\n\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-43",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (c === \"\\t\") return \"\\\\t\";",
+   "replacement": "if (c === \"\\t\") return \"\\t\";",
+   "equivalent": null
+  },
+  {
+   "id": "u-44",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": ".toString(16).padStart(2, \"0\")",
+   "replacement": ".toString(16)",
+   "equivalent": null
+  },
+  {
+   "id": "u-45",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": ".toString(16).padStart(2, \"0\")",
+   "replacement": ".toString(10).padStart(2, \"0\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-46",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (n > 0 || prim.props.length > 0) out.push(\"\");",
+   "replacement": "if (n > 0) out.push(\"\");",
+   "equivalent": null
+  },
+  {
+   "id": "u-47",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (n > 0 || prim.props.length > 0) out.push(\"\");",
+   "replacement": "if (prim.props.length > 0) out.push(\"\");",
+   "equivalent": null
+  },
+  {
+   "id": "u-48",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (prim.meta.length === 0) {",
+   "replacement": "if (prim.meta.length !== 0) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-49",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "${floatText(values[i + 1]!)}, ${floatText(values[i + 2]!)})`",
+   "replacement": "${floatText(values[i + 2]!)}, ${floatText(values[i + 1]!)})`",
+   "equivalent": null
+  },
+  {
+   "id": "u-50",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "for (let i = 0; i + 2 < values.length; i += 3) {",
+   "replacement": "for (let i = 0; i + 3 < values.length; i += 3) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-51",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "Math.min(1, Math.max(0, c)).toPrecision(6)",
+   "replacement": "Math.max(0, c).toPrecision(6)",
+   "equivalent": null
+  },
+  {
+   "id": "u-52",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "Math.min(1, Math.max(0, c)).toPrecision(6)",
+   "replacement": "Math.min(1, c).toPrecision(6)",
+   "equivalent": null
+  },
+  {
+   "id": "u-53",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "Math.min(1, Math.max(0, c)).toPrecision(6)",
+   "replacement": "Math.min(1, Math.max(0, c)).toPrecision(5)",
+   "equivalent": null
+  },
+  {
+   "id": "u-54",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "  if (known !== undefined) return known;\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "u-55",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "  assertFinite(format, `mesh \"${meshName}\" colour`, colour);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "u-56",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const colour = group.colour ?? DEFAULT_COLOUR;\n  assertFinite",
+   "replacement": "const colour = DEFAULT_COLOUR;\n  assertFinite",
+   "equivalent": null
+  },
+  {
+   "id": "u-57",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "meta: [`displayName = \"${escapeUsdString(name)}\"`],",
+   "replacement": "meta: [`displayName = \"${name}\"`],",
+   "equivalent": null
+  },
+  {
+   "id": "u-58",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "meta: [`displayName = \"${escapeUsdString(mesh.name)}\"`],",
+   "replacement": "meta: [`displayName = \"${mesh.name}\"`],",
+   "equivalent": null
+  },
+  {
+   "id": "u-59",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "mesh.positions, true);",
+   "replacement": "mesh.positions);",
+   "equivalent": null
+  },
+  {
+   "id": "u-60",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "normals, true);",
+   "replacement": "normals);",
+   "equivalent": null
+  },
+  {
+   "id": "u-61",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (normals !== undefined) assertFinite",
+   "replacement": "if (normals === undefined) assertFinite",
+   "equivalent": null
+  },
+  {
+   "id": "u-62",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (!(mesh.indices[i]! < vertices)) {",
+   "replacement": "if (!(mesh.indices[i]! <= vertices)) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-63",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "mesh.normals.length === mesh.positions.length ? mesh.normals : undefined",
+   "replacement": "mesh.normals.length > 0 ? mesh.normals : undefined",
+   "equivalent": null
+  },
+  {
+   "id": "u-64",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const k = i % 3;",
+   "replacement": "const k = i % 2;",
+   "equivalent": null
+  },
+  {
+   "id": "u-65",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (p[i]! < min[k]!) min[k] = p[i]!;",
+   "replacement": "if (p[i]! > min[k]!) min[k] = p[i]!;",
+   "equivalent": null
+  },
+  {
+   "id": "u-66",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (p[i]! > max[k]!) max[k] = p[i]!;",
+   "replacement": "if (p[i]! < max[k]!) max[k] = p[i]!;",
+   "equivalent": null
+  },
+  {
+   "id": "u-67",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const single = groups.length === 1;",
+   "replacement": "const single = groups.length <= 2;",
+   "equivalent": null
+  },
+  {
+   "id": "u-68",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const single = groups.length === 1;",
+   "replacement": "const single = false;",
+   "equivalent": null
+  },
+  {
+   "id": "u-69",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "fill(\"3\")",
+   "replacement": "fill(\"4\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-70",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "Array.from(mesh.indices).join(\", \")",
+   "replacement": "Array.from(mesh.indices).reverse().join(\", \")",
+   "equivalent": null
+  },
+  {
+   "id": "u-71",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "vectorList(normals)}`, \"vertex\")",
+   "replacement": "vectorList(normals)}`, \"faceVarying\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-72",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "DEFAULT_COLOUR)}]`, \"constant\")",
+   "replacement": "DEFAULT_COLOUR)}]`, \"uniform\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-73",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "colourOf.join(\", \")}]`, \"uniform\")",
+   "replacement": "colourOf.join(\", \")}]`, \"constant\")",
+   "equivalent": null
+  },
+  {
+   "id": "u-74",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "for (const t of group.triangles) colourOf[t] = colour;",
+   "replacement": "for (const t of group.triangles) colourOf[0] = colour;",
+   "equivalent": null
+  },
+  {
+   "id": "u-75",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "props.push('uniform token subdivisionScheme = \"none\"');",
+   "replacement": "props.push('uniform token subdivisionScheme = \"catmullClark\"');",
+   "equivalent": null
+  },
+  {
+   "id": "u-76",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "  if (!single) props.push('uniform token subsetFamily:materialBind:familyType = \"partition\"');\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "u-77",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "`int[] indices = [${group.triangles.join(\", \")}]`,",
+   "replacement": "`int[] indices = []`,",
+   "equivalent": null
+  },
+  {
+   "id": "u-78",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "meta: single ? [API_SCHEMAS] : [], props",
+   "replacement": "meta: [], props",
+   "equivalent": null
+  },
+  {
+   "id": "u-79",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "new Set<string>([LOOKS])",
+   "replacement": "new Set<string>()",
+   "equivalent": null
+  },
+  {
+   "id": "u-80",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "    if (mesh.indices.length < 3) continue;\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "u-81",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (solids.length === 0) throw",
+   "replacement": "if (solids.length < 0) throw",
+   "equivalent": null
+  },
+  {
+   "id": "u-82",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (!(metersPerUnit > 0 && metersPerUnit < Infinity)) {",
+   "replacement": "if (!(metersPerUnit >= 0 && metersPerUnit < Infinity)) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-83",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (!(metersPerUnit > 0 && metersPerUnit < Infinity)) {",
+   "replacement": "if (!(metersPerUnit > 0)) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-84",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "options.metersPerUnit ?? USD_METERS_PER_UNIT.millimeter",
+   "replacement": "options.metersPerUnit ?? USD_METERS_PER_UNIT.meter",
+   "equivalent": null
+  },
+  {
+   "id": "u-85",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "options.format ?? \"usda\"",
+   "replacement": "options.format ?? \"usdz\"",
+   "equivalent": null
+  },
+  {
+   "id": "u-86",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "'    upAxis = \"Z\"'",
+   "replacement": "'    upAxis = \"Y\"'",
+   "equivalent": null
+  },
+  {
+   "id": "u-87",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "children: [...solids, looks]",
+   "replacement": "children: [looks, ...solids]",
+   "equivalent": null
+  },
+  {
+   "id": "u-88",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "  out.push(\"\");\n  return out.join(\"\\n\");",
+   "replacement": "  return out.join(\"\\n\");",
+   "equivalent": null
+  },
+  {
+   "id": "u-89",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "      if (groups.has(key)) continue;\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "u-90",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const key = JSON.stringify([face.color, face.name]);",
+   "replacement": "const key = JSON.stringify([face.name]);",
+   "equivalent": null
+  },
+  {
+   "id": "u-91",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "const key = JSON.stringify([face.color, face.name]);",
+   "replacement": "const key = JSON.stringify([face.color]);",
+   "equivalent": null
+  },
+  {
+   "id": "u-92",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "    total += BOUND.group;\n  }",
+   "replacement": "  }",
+   "equivalent": null
+  },
+  {
+   "id": "u-93",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "BOUND.nameUnit * (face.name?.length ?? 0)",
+   "replacement": "BOUND.nameUnit * (face.name?.length ?? 1)",
+   "equivalent": null
+  },
+  {
+   "id": "u-94",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "BOUND.vertex * (mesh.positions.length / 3)",
+   "replacement": "BOUND.vertex * mesh.positions.length",
+   "equivalent": null
+  },
+  {
+   "id": "u-95",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "BOUND.triangle * (mesh.indices.length / 3)",
+   "replacement": "BOUND.triangle * mesh.indices.length",
+   "equivalent": null
+  },
+  {
+   "id": "u-96",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "{ ...options, format: \"usdz\" }",
+   "replacement": "{ ...options, format: \"usda\" }",
+   "equivalent": null
+  },
+  {
+   "id": "u-97",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "{ ...options, format: \"usdz\" }",
+   "replacement": "{ format: \"usdz\" }",
+   "equivalent": null
+  },
+  {
+   "id": "u-98",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (mesh.indices.length % 3 !== 0) {",
+   "replacement": "if (mesh.indices.length % 3 === 1) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-99",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (mesh.indices.length % 3 !== 0) {",
+   "replacement": "if (mesh.indices.length % 3 === 2) {",
+   "equivalent": null
+  },
+  {
+   "id": "b-1",
+   "file": "src/mesh/backend-usda.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (needed > limitBytes) {",
+   "replacement": "if (needed >= limitBytes) {",
+   "equivalent": null
+  },
+  {
+   "id": "b-2",
+   "file": "src/mesh/backend-usda.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "if (needed > limitBytes) {",
+   "replacement": "if (needed > limitBytes + 1) {",
+   "equivalent": null
+  },
+  {
+   "id": "b-3",
+   "file": "src/mesh/backend-usda.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "request.options.linearUnit ?? \"millimeter\"",
+   "replacement": "request.options.linearUnit ?? \"meter\"",
+   "equivalent": null
+  },
+  {
+   "id": "b-4",
+   "file": "src/mesh/backend-usda.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "metersPerUnit: USD_METERS_PER_UNIT[unit] }",
+   "replacement": "metersPerUnit: USD_METERS_PER_UNIT.millimeter }",
+   "equivalent": null
+  },
+  {
+   "id": "b-5",
+   "file": "src/mesh/backend-usda.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "usdz: { byteLength: usdzByteLength, write: writeUsdz }",
+   "replacement": "usdz: { byteLength: usdaByteLength, write: writeUsdz }",
+   "equivalent": null
+  },
+  {
+   "id": "b-6",
+   "file": "src/mesh/backend-usda.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "\"the \" + format + \" output needs \"",
+   "replacement": "\"the usda output needs \"",
+   "equivalent": null
+  },
+  {
+   "id": "z-1",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "const DOS_DATE = 0x0021;",
+   "replacement": "const DOS_DATE = 0x0022;",
+   "equivalent": null
+  },
+  {
+   "id": "z-2",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "const ZIP_VERSION = 20;",
+   "replacement": "const ZIP_VERSION = 10;",
+   "equivalent": null
+  },
+  {
+   "id": "z-3",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "const PADDING_ID = 0x1986;",
+   "replacement": "const PADDING_ID = 0x1987;",
+   "equivalent": null
+  },
+  {
+   "id": "z-4",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "const EXTRA_HEADER_BYTES = 4;",
+   "replacement": "const EXTRA_HEADER_BYTES = 5;",
+   "equivalent": null
+  },
+  {
+   "id": "z-5",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "const EXTRA_HEADER_BYTES = 4;",
+   "replacement": "const EXTRA_HEADER_BYTES = 3;",
+   "equivalent": null
+  },
+  {
+   "id": "z-6",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "0xedb88320 ^ (c >>> 1)",
+   "replacement": "0xedb88321 ^ (c >>> 1)",
+   "equivalent": null
+  },
+  {
+   "id": "z-7",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "for (let k = 0; k < 8; k++)",
+   "replacement": "for (let k = 0; k < 7; k++)",
+   "equivalent": null
+  },
+  {
+   "id": "z-8",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "let crc = 0xffffffff;",
+   "replacement": "let crc = 0;",
+   "equivalent": null
+  },
+  {
+   "id": "z-9",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "return (crc ^ 0xffffffff) >>> 0;",
+   "replacement": "return crc >>> 0;",
+   "equivalent": null
+  },
+  {
+   "id": "z-10",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 8)",
+   "replacement": "CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 4)",
+   "equivalent": null
+  },
+  {
+   "id": "z-11",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "(align - ((at + LOCAL_BYTES + nameLength) % align)) % align",
+   "replacement": "(align - ((LOCAL_BYTES + nameLength) % align)) % align",
+   "equivalent": null
+  },
+  {
+   "id": "z-12",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "(align - ((at + LOCAL_BYTES + nameLength) % align)) % align",
+   "replacement": "(align - ((at + nameLength) % align)) % align",
+   "equivalent": null
+  },
+  {
+   "id": "z-13",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "(align - ((at + LOCAL_BYTES + nameLength) % align)) % align",
+   "replacement": "align - ((at + LOCAL_BYTES + nameLength) % align)",
+   "equivalent": null
+  },
+  {
+   "id": "z-14",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "return gap === 0 || gap >= EXTRA_HEADER_BYTES ? gap : gap + align;",
+   "replacement": "return gap >= EXTRA_HEADER_BYTES ? gap : gap + align;",
+   "equivalent": null
+  },
+  {
+   "id": "z-15",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "return gap === 0 || gap >= EXTRA_HEADER_BYTES ? gap : gap + align;",
+   "replacement": "return gap === 0 || gap > EXTRA_HEADER_BYTES ? gap : gap + align;",
+   "equivalent": null
+  },
+  {
+   "id": "z-16",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "return gap === 0 || gap >= EXTRA_HEADER_BYTES ? gap : gap + align;",
+   "replacement": "return gap;",
+   "equivalent": null
+  },
+  {
+   "id": "z-17",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "localSize += LOCAL_BYTES + name.length + extra + entry.data.length;",
+   "replacement": "localSize += LOCAL_BYTES + name.length + entry.data.length;",
+   "equivalent": null
+  },
+  {
+   "id": "z-18",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint16(at + 28, extra, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-19",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "view.setUint16(at + LOCAL_BYTES + name.length + 2, extra - EXTRA_HEADER_BYTES, true);",
+   "replacement": "view.setUint16(at + LOCAL_BYTES + name.length + 2, extra, true);",
+   "equivalent": null
+  },
+  {
+   "id": "z-20",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    if (extra > 0) {",
+   "replacement": "    if (extra > 4) {",
+   "equivalent": null
+  },
+  {
+   "id": "z-21",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "bytes.set(data, at + LOCAL_BYTES + name.length + extra);",
+   "replacement": "bytes.set(data, at + LOCAL_BYTES + name.length);",
+   "equivalent": null
+  },
+  {
+   "id": "z-22",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint32(at + 14, crc, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-23",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint32(at + 16, crcs[n]!, true);\n",
+   "replacement": "    view.setUint32(at + 16, crcs[0]!, true);\n",
+   "equivalent": null
+  },
+  {
+   "id": "z-24",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint16(at + 6, ZIP_VERSION, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-25",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint32(at + 42, offset, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-26",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint16(at + 14, DOS_DATE, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-27",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "    view.setUint16(at + 12, DOS_DATE, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-28",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "  view.setUint16(at + 10, plan.length, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-29",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "  view.setUint16(at + 8, plan.length, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-30",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "  view.setUint32(at + 12, centralSize, true);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "z-31",
+   "file": "src/mesh/zip.ts",
+   "test": "test/unit/mesh-zip.test.ts",
+   "original": "centralSize += CENTRAL_BYTES + name.length;",
+   "replacement": "centralSize += CENTRAL_BYTES + name.length + extra;",
+   "equivalent": null
+  }
+ ]
+}

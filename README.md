@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 22 input types, 12 output formats and 141 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **BPMN 2.0** process diagrams, **Newick** trees and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 22 input types, 14 output formats and 153 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **BPMN 2.0** process diagrams, **Newick** trees and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -23,10 +23,10 @@ This release holds 22 input types, 12 output formats and 141 pairs. The section 
 | HTML | PNG, PDF | The browser stage |
 | Each input type that has PNG | WebP, JPEG | A screenshot of the browser stage. The section "WebP and JPEG" gives the rules. |
 | Markdown document with diagram blocks | HTML, PDF | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
-| STEP, IGES, BREP | GLB, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
-| STL (binary or ASCII) | GLB, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the DXF outline and the third-angle drawing through `manifold-3d` |
-| glTF binary (`glb`) | STL, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
-| CAD document | GLB, STL, 3MF, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STEP, IGES, BREP | GLB, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STL (binary or ASCII) | GLB, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
+| glTF binary (`glb`) | STL, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
+| CAD document | GLB, STL, 3MF, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the engine's own USD writer; the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | DOT, Mermaid (class, state, sequence), SysML v2, plots and tables | JSON | The parsed source as data, with no drawing. See the section "Structure output". |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
@@ -60,12 +60,12 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `bpmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `newick` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
-| `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
-| `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
-| `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
-| `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `dxf`, `svg`, `pdf` |
-| `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf`, `json` |
+| `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
+| `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
+| `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
+| `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
+| `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
+| `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `html` | `png`, `webp`, `jpeg`, `pdf`, `md` |
 | `markdown` | `html`, `pdf` |
 
@@ -179,7 +179,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
 | `newick:svg`, `newick:png`, `newick:webp`, `newick:jpeg`, `newick:pdf` | `layout` | rectangular or cladogram | The layout of the tree. `rectangular` draws each branch at the scale of its length. `cladogram` puts each leaf at the same position. The default is `rectangular`. |
 | `mermaid:svg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `mermaid:pdf`, `mermaid:json`, `plot:svg`, `plot:png`, `plot:webp`, `plot:jpeg`, `plot:pdf`, `plot:html`, `plot:json`, `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
-| `step:html`, `step:png`, `step:webp`, `step:jpeg`, `step:glb`, `iges:html`, `iges:png`, `iges:webp`, `iges:jpeg`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
+| `step:html`, `step:png`, `step:webp`, `step:jpeg`, `step:glb`, `step:usda`, `step:usdz`, `iges:html`, `iges:png`, `iges:webp`, `iges:jpeg`, `iges:glb`, `iges:usda`, `iges:usdz` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
 | `tikz:svg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `tikz:pdf` | `margin` | a finite number of at least 0 | The margin around the picture, in points. |
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
@@ -211,10 +211,10 @@ These pairs take no option:
 - `wavedrom:svg`, `wavedrom:pdf`
 - `bpmn:svg`, `bpmn:pdf`
 - `newick:json`
-- `brep:html`, `brep:glb`
-- `stl:html`, `stl:glb`
-- `glb:html`, `glb:stl`
-- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:json`
+- `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`
+- `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`
+- `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`
+- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:json`
 - `html:pdf`
 <!-- options:end -->
 
@@ -464,9 +464,9 @@ Use it when you need only the Markdown text of an HTML string. `htmlToMarkdown(h
 import { cad, readCad, writeGlb } from "@danielsimonjr/sciengjs/mesh";
 ```
 
-Main exports: `cad`, `readCad`, `writeGlb`, `writeStl`, `write3mf`, `writeDxf`, `buildCad`, `drawCad`, `measureCad` and `parseCadDocument`.
+Main exports: `cad`, `readCad`, `writeGlb`, `writeStl`, `write3mf`, `writeUsda`, `writeUsdz`, `writeDxf`, `buildCad`, `drawCad`, `measureCad` and `parseCadDocument`.
 
-Use it when you build a CAD document with the `cad` builder, or when you read STEP, IGES or BREP bytes to meshes. `writeGlb`, `writeStl` and `write3mf` turn meshes into bytes. `writeDxf` turns contours into DXF bytes. `buildCad`, `drawCad` and `measureCad` run a CAD document without the worker.
+Use it when you build a CAD document with the `cad` builder, or when you read STEP, IGES or BREP bytes to meshes. `writeGlb`, `writeStl`, `write3mf`, `writeUsda` and `writeUsdz` turn meshes into bytes. `writeDxf` turns contours into DXF bytes. `buildCad`, `drawCad` and `measureCad` run a CAD document without the worker.
 
 ### `@danielsimonjr/sciengjs/sysml`
 
@@ -886,6 +886,7 @@ const { bytes } = await render({ type: "cad", source, format: "stl" }, {});
 - The faces keep the name of the primitive that made them. A primitive takes the name of the nearest named node above it, up to a child of the root. The name of the root node is the name of the mesh. A name has 256 characters or fewer. The `glb`, `3mf`, `html` and `png` outputs carry the name of a face group as the name of its material. The other formats carry no face name.
 - STL holds no colour and no name. A coloured model gives a warning in STL.
 - `format: "3mf"` gives a 3MF package that keeps the colours and the names. The unit is millimeter.
+- `format: "usda"` gives a USD text file, and `format: "usdz"` gives a USD package. The section "USD output" gives the rules.
 - `format: "dxf"` gives a 2D drawing in the X-Y plane: the outline of the model, or with the option `z` the section at that height. Each closed contour is one closed polyline, in millimetres.
 - `format: "pdf"` gives a one-page third-angle drawing on A4 landscape: the front, top and right views, three dimensions and a title block. Each view draws the feature edges: a visible edge is a solid line and a hidden edge is a dashed line. A round hole whose axis is the X, the Y or the Z axis gets a callout, for example `Ø8 THRU` or `2X Ø4 THRU`. The option `title` (1 to 80 characters) sets the title. A long title gets a smaller text height. The browser stage prints the drawing, so the render needs `SCIENG_BROWSER`. The pdf holds no colour. A solid with more than `maxDrawingFacets` triangles rejects with `E_LIMIT` before the views are drawn.
 - `format: "svg"` gives the same drawing as an SVG, with no browser. The option `title`, the limit `maxDrawingFacets` and the warnings are those of the `pdf` output.
@@ -916,11 +917,36 @@ const print = await render({ type: "glb", source: model.bytes, format: "stl" });
 - The reader of a `glb` file applies the transforms of the nodes. It keeps the colour and the name of each material.
 - These features of a `glb` file reject with `E_INPUT`: a required extension, a sparse accessor, and a primitive that is not a list of triangles.
 - The readers read no texture, no animation and no normal. They do not repair a mesh.
-- The readers keep the numbers of the file and convert no unit. The `dxf` output reads the numbers as millimeters.
+- The readers keep the numbers of the file and convert no unit. The `dxf`, `usda` and `usdz` outputs read the numbers as millimeters.
 - The `dxf`, `svg` and `pdf` outputs need a closed solid. A mesh that is not closed rejects with `E_INPUT`.
 - The `svg` and `pdf` outputs are the third-angle drawing, with the option `title`.
 - The limits are `maxSourceBytes` for the file and `maxCadFacets` for the triangles. A file over a limit rejects with `E_LIMIT`.
 - The functions `readStl` and `readGlb` of `@danielsimonjr/sciengjs/mesh` give the meshes of a file. Each takes the bytes and the triangle limit.
+
+### USD output
+
+The output formats `usda` and `usdz` give a Universal Scene Description (USD) file. The input types are `cad`, `step`, `iges`, `brep`, `stl` and `glb`.
+
+```js
+import { writeFileSync } from "node:fs";
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = JSON.stringify({ version: 1, model: { type: "cube", size: [40, 20, 10], name: "block", color: [0.9, 0.3, 0.1] } });
+const text = await render({ type: "cad", source, format: "usda" });
+const pack = await render({ type: "cad", source, format: "usdz" });
+writeFileSync("block.usdz", pack.bytes);
+```
+
+- `usda` is USD as text. `usdz` is a ZIP package that holds the same text as the file `model.usda`.
+- The model is in millimeters with the Z axis up: the file holds `metersPerUnit = 0.001` and `upAxis = "Z"`.
+- A STEP or IGES render takes the option `linearUnit`. The value of `metersPerUnit` follows the option. The other input types take no option.
+- Each mesh is one `Xform` with one `Mesh`, below the root prim `model`. A mesh with normals keeps them.
+- A USD name holds ASCII letters, digits and the underscore only. The writer puts an underscore in the place of each other character. A second prim with the same name gets a number at its end. The first name stays as the `displayName`.
+- The colours are `primvars:displayColor` and one `UsdPreviewSurface` material for each group of faces.
+- The package entry is stored with no compression, and its data starts at byte 64. The same model always gives the same bytes.
+- The engine writes no binary USD (`usdc`), no texture, no animation, no camera and no light.
+- OpenUSD 26.11 opens both outputs, and its validators report no error. No one opened a `usdz` output with AR Quick Look on a device.
+- The functions `writeUsda` and `writeUsdz` of `@danielsimonjr/sciengjs/mesh` turn meshes into the bytes of each format.
 
 ## SysML
 
@@ -1091,8 +1117,8 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Newick trees | newick | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The Nexus container and a radial layout: not planned |
 | Touchstone files | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Version 2, noise data and a Smith chart: not released yet |
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Edge arrows, `head`, `foot` and `config`: not released yet |
-| STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet |
-| CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet |
+| STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
+| CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
 | Structure output (`json`) | graph, plot, mesh, newick | dot, mermaid (class, state, sequence), sysml, plot, csv, tsv, touchstone, cad and newick: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |

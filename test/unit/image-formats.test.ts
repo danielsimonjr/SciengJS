@@ -49,7 +49,7 @@ describe("the webp and jpeg formats", () => {
         expect(DEFAULT_REGISTRY[`${type}:${format}`]).toBeDefined();
       }
     }
-    expect(PAIRS).toHaveLength(141);
+    expect(PAIRS).toHaveLength(153);
   });
 
   test("the mermaid pairs name both routes, and both need the browser", () => {

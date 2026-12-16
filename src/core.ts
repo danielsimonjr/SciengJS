@@ -22,6 +22,8 @@ const MIME: Record<OutputFormat, string> = {
   glb: "model/gltf-binary",
   stl: "model/stl",
   "3mf": "model/3mf",
+  usda: "model/vnd.usda",
+  usdz: "model/vnd.usdz+zip",
   dxf: "image/vnd.dxf",
   json: "application/json",
 };
