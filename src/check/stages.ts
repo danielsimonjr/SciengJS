@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sysml", "bpmn", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sysml", "bpmn", "touchstone", "cad"] as const satisfies readonly InputType[];
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -92,6 +92,12 @@ const checkBpmnSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...readBpmn(source).warnings);
 };
 
+/** The Touchstone reader reads the source with the default options and builds the figure. The check draws nothing. */
+const checkTouchstoneSource: StageCheck = async (source, _limits, findings) => {
+  const { touchstoneToFigure } = await import("../plot/touchstone.ts");
+  findings.warnings.push(...touchstoneToFigure(source).warnings);
+};
+
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
 const checkCadSource: StageCheck = async (source, limits) => {
   const { parseCadDocument } = await import("../mesh/cad-document.ts");
@@ -105,6 +111,7 @@ const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
   plot: checkPlotSource,
   sysml: checkSysmlSource,
   bpmn: checkBpmnSource,
+  touchstone: checkTouchstoneSource,
   cad: checkCadSource,
 };
 

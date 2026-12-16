@@ -2,6 +2,7 @@ import { RenderError } from "../errors.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { plotToSvg } from "./plotter.ts";
 import { tableToFigure, type TableOptions } from "./table.ts";
+import { touchstoneToFigure, type TouchstoneOptions } from "./touchstone.ts";
 
 /** Reads the plot options. The only key is lenient, a boolean. Any other key rejects with E_INPUT. */
 export function readPlotOptions(options: Record<string, unknown>, allowed: readonly string[]): { lenient: boolean } {
@@ -16,27 +17,36 @@ export function readPlotOptions(options: Record<string, unknown>, allowed: reado
 }
 
 const TABLE_OPTIONS = ["x", "y", "type", "header", "title"];
+const TOUCHSTONE_OPTIONS = ["ports", "view", "params", "title"];
 
 /**
  * Reads the figure source and the options of a plot backend. A `plot` request gives its JSON text and the lenient
  * option. A `csv` or `tsv` request gives the figure of its table: its options are x, y, type, header and title, and
- * each name of `extra`. Any other key rejects with E_INPUT.
+ * each name of `extra`. A `touchstone` request gives the figure of its file: its options are ports, view, params and
+ * title, and each name of `extra`. Any other key rejects with E_INPUT. `warnings` holds the warnings of the
+ * Touchstone reader: a backend puts them before the warnings of the plotter.
  */
-export function plotInput(request: WorkerJob["request"], allowed: readonly string[], extra: readonly string[] = []): { source: string | object; lenient: boolean } {
-  if (request.type !== "csv" && request.type !== "tsv") {
-    return { source: String(request.source), lenient: readPlotOptions(request.options, allowed).lenient };
+export function plotInput(request: WorkerJob["request"], allowed: readonly string[], extra: readonly string[] = []): { source: string | object; lenient: boolean; warnings: string[] } {
+  const type = request.type;
+  if (type !== "csv" && type !== "tsv" && type !== "touchstone") {
+    return { source: String(request.source), lenient: readPlotOptions(request.options, allowed).lenient, warnings: [] };
   }
+  const names = type === "touchstone" ? TOUCHSTONE_OPTIONS : TABLE_OPTIONS;
   const options: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(request.options)) {
-    if (TABLE_OPTIONS.includes(key)) options[key] = value;
-    else if (!extra.includes(key)) throw new RenderError("E_INPUT", `${request.type} takes no option ${key}`);
+    if (names.includes(key)) options[key] = value;
+    else if (!extra.includes(key)) throw new RenderError("E_INPUT", `${type} takes no option ${key}`);
   }
-  return { source: tableToFigure(String(request.source), request.type === "tsv" ? "\t" : ",", options as TableOptions), lenient: false };
+  if (type === "touchstone") {
+    const read = touchstoneToFigure(String(request.source), options as TouchstoneOptions);
+    return { source: read.figure, lenient: false, warnings: read.warnings };
+  }
+  return { source: tableToFigure(String(request.source), type === "tsv" ? "\t" : ",", options as TableOptions), lenient: false, warnings: [] };
 }
 
-/** Renders plot, csv or tsv to svg. The option of plot is lenient only. */
+/** Renders plot, csv, tsv or touchstone to svg. The option of plot is lenient only. */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const { source, lenient } = plotInput(request, ["lenient"]);
+  const { source, lenient, warnings } = plotInput(request, ["lenient"]);
   const result = plotToSvg(source, { lenient });
-  return { bytes: new TextEncoder().encode(result.svg), warnings: result.warnings };
+  return { bytes: new TextEncoder().encode(result.svg), warnings: [...warnings, ...result.warnings] };
 }

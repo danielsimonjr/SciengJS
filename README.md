@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 20 input types, 12 output formats and 128 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **BPMN 2.0** process diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 21 input types, 12 output formats and 135 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **BPMN 2.0** process diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -58,6 +58,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `sysml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `wavedrom` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `bpmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
@@ -181,16 +182,19 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
-| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `params` | a string of 1 to 200 characters | The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view. |
+| `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `ports` | a whole number from 1 to 4 | The port count of the file. Without it, the count comes from the first data line. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
-| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `smiles:png`, `mol:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `smiles:png`, `mol:png`, `wavedrom:png`, `touchstone:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
+| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `markdown:html`, `markdown:pdf` | `strict` | true or false | Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning. |
-| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
+| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json`, `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
+| `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `view` | db, phase or vswr | The value of the vertical axis: the magnitude in dB, the phase in degrees or the VSWR. The default is `db`. |
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
@@ -266,7 +270,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `sysml`, `bpmn`, `cad`, `math` | the first fault: the reader stops there |
+| `dot`, `sysml`, `bpmn`, `touchstone`, `cad`, `math` | the first fault: the reader stops there |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
 - `check` uses the limits of `render`: `maxSourceBytes`, `timeoutMs`, `maxMemoryMb` and the nesting limit. The reader runs in a worker.
@@ -303,7 +307,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 |---|---|---|
 | `graph` | `dot`, `mermaid` (class and state diagrams), `sysml` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence diagrams) | `actors`, `messages` and `notes` |
-| `plot` | `plot`, `csv`, `tsv` | `traces` with the number of points of each trace, and `axes` |
+| `plot` | `plot`, `csv`, `tsv`, `touchstone` | `traces` with the number of points of each trace, and `axes` |
 | `solid` | `cad` | `nodes` (the CSG tree as a flat list), `bounds`, `volume` and `area` |
 
 - A field that the source does not give is absent. A field named `line` is the source line of the item.
@@ -435,7 +439,7 @@ Use it when you need the SVG of one formula in inline style. `render` always dra
 import { plotToSvg, bode } from "@danielsimonjr/sciengjs/plot";
 ```
 
-Main exports: `plotToSvg`, `readPlotFigure`, `tableToFigure`, `bode`, `step`, `impulse`, `poleZero`, `nyquist`, `rootLocus`, `linearTicks` and `logTicks`.
+Main exports: `plotToSvg`, `readPlotFigure`, `tableToFigure`, `touchstoneToFigure`, `readTouchstone`, `bode`, `step`, `impulse`, `poleZero`, `nyquist`, `rootLocus`, `linearTicks` and `logTicks`.
 
 Use it when you compute a control plot or read a Plotly figure in your own code. Each control helper returns `{ figure, numbers }`. See [Control helpers](#control-helpers). `plotToSvg` returns the SVG text of a figure and its warnings.
 
@@ -665,6 +669,35 @@ The reader follows RFC 4180. The separator of `csv` is a comma, and the separato
 A `bar` figure draws each bar as a rectangle from zero. A square marker at the top of each bar gives the series its legend entry.
 
 The function `tableToFigure` of the `./plot` subpath returns the figure of a table. Use it to change the figure before a `plot` render.
+
+### Touchstone files
+
+The `touchstone` input draws the network parameters of a Touchstone file as a plot. A network analyzer writes such a file, with the endings `.s1p` to `.s4p`. The output formats are `svg`, `png`, `webp`, `jpeg`, `pdf`, `html` and `json`, as for the `plot` input.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = "# GHz S MA R 50\n1.0 0.10 -20 0.95 -40 0.95 -40 0.12 -25\n2.0 0.30 -45 0.80 -85 0.80 -85 0.28 -50\n";
+const { bytes, warnings } = await render({ type: "touchstone", source, format: "svg", options: { view: "db", params: "S11,S21" } }, {});
+```
+
+The reader reads version 1 of the format. The horizontal axis is the frequency in the unit of the file.
+
+- The option line starts with `#`, for example `# GHz S MA R 50`. The defaults are `GHz`, `S`, `MA` and 50 ohms. The tokens can be in any order and in any case.
+- The parameter kinds are `S`, `Y` and `Z`. The number formats are `MA`, `DB` and `RI`.
+- The character `!` starts a comment.
+- `ports` gives the port count, from 1 to 4. Without it, the count comes from the count of numbers of the first data line.
+- A file of two ports has the order `S11`, `S21`, `S12`, `S22` on one line. A file of three or of four ports has the row order, with continuation lines.
+- `view` is `db` (the default), `phase` or `vswr`. The view `db` is 20 times the base-10 logarithm of the magnitude. The view `phase` is in degrees.
+- The view `vswr` is for a reflection parameter of the kind `S` only, such as `S11`. Another parameter rejects with `E_INPUT`.
+- `params` selects the parameters, for example `S11,S21`. Without it, the figure shows each parameter of the view. `title` sets the title of the figure.
+- A magnitude of 0 has no value in dB. The reader drops such a point and reports one warning with the line of the first point.
+- A fault of the source rejects with `E_INPUT` and its line. Two examples are a token that is not a number and a line with a wrong count of numbers.
+- A keyword of version 2, the kinds `G` and `H`, and noise data reject with `E_UNSUPPORTED`.
+- The limits are 100000 data records and 4096 characters in a line. More rejects with `E_LIMIT`.
+- The figure shows the numbers of the file. The reader does not scale the frequency or the values.
+
+The function `touchstoneToFigure` of the `./plot` subpath returns the figure of a file and the warnings. The function `readTouchstone` returns the numbers of the file.
 
 ### Control helpers
 
@@ -1006,10 +1039,11 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
 | BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the positions of the file: not released yet |
 | Chemical structures (SMILES, Molfile) | chem (`openchemlib`) | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage |
+| Touchstone files | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Version 2, noise data and a Smith chart: not released yet |
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Edge arrows, `head`, `foot` and `config`: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet |
-| Structure output (`json`) | graph, plot, mesh | dot, mermaid (class, state, sequence), sysml, plot, csv, tsv and cad: not released yet |
+| Structure output (`json`) | graph, plot, mesh | dot, mermaid (class, state, sequence), sysml, plot, csv, tsv, touchstone and cad: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 

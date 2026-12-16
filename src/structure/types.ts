@@ -128,11 +128,11 @@ export interface PlotAxis {
   range?: [number, number];
 }
 
-/** The `plot` schema: the output of plot, csv and tsv. */
+/** The `plot` schema: the output of plot, csv, tsv and touchstone. */
 export interface PlotStructure {
   schema: "plot";
   version: typeof STRUCTURE_VERSION;
-  source: "plot" | "csv" | "tsv";
+  source: "plot" | "csv" | "tsv" | "touchstone";
   title?: string;
   traces: PlotTrace[];
   /** Each axis that a trace uses, then each other axis of the layout. */

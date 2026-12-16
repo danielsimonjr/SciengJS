@@ -10,6 +10,7 @@ const SIZE = ["height", "scale", "width"];
 const MESH = ["linearUnit"];
 const SYSML = ["lenient", "root", "view"];
 const TABLE = ["header", "title", "type", "x", "y"];
+const TOUCHSTONE = ["params", "ports", "title", "view"];
 
 /**
  * Every option that a reader in src/ takes, for each pair. The list is written by hand from the readers of the stages
@@ -86,6 +87,13 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "bpmn:webp": ["scale", "quality"],
   "bpmn:jpeg": ["scale", "quality"],
   "bpmn:pdf": [],
+  "touchstone:svg": TOUCHSTONE,
+  "touchstone:png": [...TOUCHSTONE, "scale"],
+  "touchstone:webp": [...TOUCHSTONE, "scale", "quality"],
+  "touchstone:jpeg": [...TOUCHSTONE, "scale", "quality"],
+  "touchstone:pdf": TOUCHSTONE,
+  "touchstone:html": TOUCHSTONE,
+  "touchstone:json": TOUCHSTONE,
   "step:html": MESH,
   "step:png": [...SIZE, ...MESH],
   "step:webp": [...SIZE, ...MESH, "quality"],

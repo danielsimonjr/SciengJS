@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 194,
-    "totalTestFiles": 261,
-    "testedCount": 152,
+    "totalSourceFiles": 195,
+    "totalTestFiles": 264,
+    "testedCount": 153,
     "untestedCount": 42,
-    "coveragePercent": "78.4",
+    "coveragePercent": "78.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 194,
-      "testedActive": 152,
+      "activeFiles": 195,
+      "testedActive": 153,
       "activeUntested": 42,
       "excludedTotal": 0,
-      "percent": "78.4",
+      "percent": "78.5",
       "breakdown": {
         "active_untested": 42
       }
@@ -171,6 +171,7 @@
     "src/plot/structure.ts",
     "src/plot/table.ts",
     "src/plot/ticks.ts",
+    "src/plot/touchstone.ts",
     "src/range.ts",
     "src/raster/index.ts",
     "src/raster/warnings.ts",
@@ -344,7 +345,8 @@
     "src/check/backend.ts": [],
     "src/check/stages.ts": [
       "test/unit/check-stages.test.ts",
-      "test/unit/check.test.ts"
+      "test/unit/check.test.ts",
+      "test/unit/plot-touchstone-render.test.ts"
     ],
     "src/chem/backend-pdf.ts": [
       "test/unit/chem-render.test.ts"
@@ -441,6 +443,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
@@ -1016,6 +1019,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/options-table.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -1039,6 +1043,7 @@
       "test/unit/options-table.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/plot-touchstone-render.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
@@ -1061,7 +1066,8 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-svg.test.ts",
       "test/unit/plot-table-corpus.test.ts",
-      "test/unit/plot-table.test.ts"
+      "test/unit/plot-table.test.ts",
+      "test/unit/plot-touchstone-corpus.test.ts"
     ],
     "src/plot/reader.ts": [
       "test/unit/plot-reader.test.ts",
@@ -1076,6 +1082,10 @@
     ],
     "src/plot/ticks.ts": [
       "test/unit/plot-ticks.test.ts"
+    ],
+    "src/plot/touchstone.ts": [
+      "test/unit/plot-touchstone-corpus.test.ts",
+      "test/unit/plot-touchstone.test.ts"
     ],
     "src/range.ts": [
       "test/unit/options-table.test.ts"
@@ -1115,6 +1125,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/stage-network.test.ts",
@@ -2641,6 +2652,20 @@
     "test/unit/plot-ticks.test.ts": [
       "src/errors.ts",
       "src/plot/ticks.ts"
+    ],
+    "test/unit/plot-touchstone-corpus.test.ts": [
+      "src/plot/plotter.ts",
+      "src/plot/touchstone.ts"
+    ],
+    "test/unit/plot-touchstone-render.test.ts": [
+      "src/check/stages.ts",
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/plot-touchstone.test.ts": [
+      "src/plot/touchstone.ts"
     ],
     "test/unit/process-group.test.ts": [
       "src/browser/processes.ts"

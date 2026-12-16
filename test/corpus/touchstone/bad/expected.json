@@ -1,0 +1,18 @@
+{
+  "bad-first-line.snp": { "code": "E_INPUT", "line": 2 },
+  "formula-cell.snp": { "code": "E_INPUT", "line": 3 },
+  "frequency-order.snp": { "code": "E_INPUT", "line": 4 },
+  "h-parameters.snp": { "code": "E_UNSUPPORTED", "line": 2 },
+  "long-record.snp": { "code": "E_INPUT", "line": 4 },
+  "negative-magnitude.snp": { "code": "E_INPUT", "line": 3 },
+  "no-data.snp": { "code": "E_INPUT" },
+  "no-option-line.snp": { "code": "E_INPUT", "line": 2 },
+  "no-resistance.snp": { "code": "E_INPUT", "line": 1 },
+  "noise-data.snp": { "code": "E_UNSUPPORTED", "line": 4 },
+  "open-record.snp": { "code": "E_INPUT", "line": 5 },
+  "short-record.snp": { "code": "E_INPUT", "line": 3 },
+  "text-cell.snp": { "code": "E_INPUT", "line": 3 },
+  "two-units.snp": { "code": "E_INPUT", "line": 1 },
+  "unknown-token.snp": { "code": "E_INPUT", "line": 1 },
+  "version-2.snp": { "code": "E_UNSUPPORTED", "line": 1 }
+}

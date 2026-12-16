@@ -290,7 +290,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 38) throw new Error("capabilities must report 38 webp and jpeg pairs, got " + images.length);
+if (images.length !== 40) throw new Error("capabilities must report 40 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});
@@ -327,6 +327,13 @@ try {
   csvCell = err.code + " line " + err.line;
 }
 if (csvCell !== "E_INPUT line 3") throw new Error("a formula cell of a csv must reject with E_INPUT on line 3, got " + csvCell);
+const touchstoneSource = "# MHz S MA R 50\\n100 0.5 45\\n200 0.2 -30\\n";
+const touchstoneHtml = await render({ type: "touchstone", source: touchstoneSource, format: "html", options: { view: "vswr" } }, {});
+if (!new TextDecoder().decode(touchstoneHtml.bytes).includes('"x":[100,200]')) throw new Error("touchstone to html returned no figure of the file");
+const touchstoneJson = JSON.parse(new TextDecoder().decode((await render({ type: "touchstone", source: touchstoneSource, format: "json" }, {})).bytes));
+if (touchstoneJson.source !== "touchstone" || touchstoneJson.traces[0].name !== "S11") throw new Error("touchstone to json returned no trace S11");
+const touchstoneCheck = await check({ type: "touchstone", source: "# MHz\\n100 0.5 x\\n" }, {});
+if (touchstoneCheck.diagnostics.length !== 1 || touchstoneCheck.diagnostics[0].line !== 2) throw new Error("the check of a touchstone source must give one fault on line 2");
 let cadPdfCode = "none";
 try {
   await render({ type: "cad", source: cadSource, format: "pdf" }, {});

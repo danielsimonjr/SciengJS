@@ -105,6 +105,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // the structure output
   void render({ type: "sysml", source: "", format: "json", options: { view: "ibd", root: "A", lenient: true } });
   void render({ type: "csv", source: "", format: "json", options: { x: "t" } });
+
+  // touchstone
+  void render({ type: "touchstone", source: "", format: "svg", options: { ports: 2, view: "vswr", params: "S11", title: "t" } });
+  void render({ type: "touchstone", source: "", format: "webp", options: { view: "phase", scale: 2, quality: 80 } });
+  // @ts-expect-error a view outside the list
+  void render({ type: "touchstone", source: "", format: "svg", options: { view: "smith" } });
+  // @ts-expect-error touchstone takes no table option
+  void render({ type: "touchstone", source: "", format: "json", options: { x: "t" } });
   // @ts-expect-error dot to json takes no option
   void render({ type: "dot", source: "", format: "json", options: { scale: 2 } });
   // @ts-expect-error a png option on the json pair
