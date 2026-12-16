@@ -48,10 +48,10 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `sysml` | the SysML v2 textual subset of section "SysML" | json | graph |
 | `cad` | the CSG document of section "CAD" | json | mesh |
 | `wavedrom` | the WaveJSON subset of section "WaveDrom" | svg, png, pdf | wavedrom, browser |
-| `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf, svg, pdf | mesh, browser |
-| `stl` | STL, binary or ASCII | html, png, glb, dxf, svg, pdf | mesh, browser |
-| `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, dxf, svg, pdf | mesh, browser |
-| `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
+| `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
+| `stl` | STL, binary or ASCII | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
+| `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
+| `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, usda, usdz, dxf, md, svg, pdf | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
@@ -78,7 +78,7 @@ export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn" | "touchstone" | "newick"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
-export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
+export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json";
 
 export interface RenderRequest {
   type: InputType;
@@ -509,10 +509,11 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
 - CAD documents and glTF binary files: an STL file (`stl`).
 - CAD documents only: a 3MF file (`3mf`).
+- CAD documents, STEP, IGES, BREP, STL and glTF binary files: a USD text file (`usda`) and a USD package (`usdz`). The section "USD output" gives the rules.
 - CAD documents only: a Markdown report of the design for manufacture (`md`).
 - CAD documents, STEP, IGES, BREP, STL and glTF binary files: a DXF drawing (`dxf`).
 - CAD documents, STEP, IGES, BREP, STL and glTF binary files: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
-- Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `dxf`, `md`, `svg` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
+- Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
 
@@ -1066,7 +1067,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - The reader counts the nodes before the solid operations start. A document with more than `maxCadNodes` nodes rejects with `E_LIMIT`.
 - The depth of a document has no limit of its own. The node count bounds the depth. The check of the reader and the build of the solid keep their own stack of nodes. No walk over a document uses the call stack in proportion to its depth. So a chain of 10000 nested nodes checks and builds on every runtime and every system, whatever the size of the call stack. A new walk over a document keeps this rule.
 - The reader estimates the facets of each primitive from its segments before the solid operations start. An estimate over `maxCadFacets` rejects with `E_LIMIT`. The result of the solid operations is checked again, because an operation can add facets.
-- A `color` is three numbers from 0 to 1 (red, green, blue). A node without a colour takes the colour of the nearest parent with a colour. A face of the result keeps the colour of the primitive that made the face. Thus the cut face of a `difference` has the colour of the cutting solid. The `glb`, `html` and `png` outputs carry the colours. The `stl` output carries no colour and no name. The `3mf` output carries the colours and the names. The `dxf` output carries no colour and no name. The `md` output carries no colour and no name.
+- A `color` is three numbers from 0 to 1 (red, green, blue). A node without a colour takes the colour of the nearest parent with a colour. A face of the result keeps the colour of the primitive that made the face. Thus the cut face of a `difference` has the colour of the cutting solid. The `glb`, `html` and `png` outputs carry the colours. The `stl` output carries no colour and no name. The `3mf` output carries the colours and the names. The `usda` and `usdz` outputs carry the colours and the names. The `dxf` output carries no colour and no name. The `md` output carries no colour and no name.
 - A `name` is a string of 256 characters or fewer. An empty `name` is no name. The names follow the rule of the colours. The mesh of the document has the name of the root node, or `model`. A primitive takes the name of the nearest node with a name, from the primitive up to a child of the root. The root name is not a face name. A face of the result keeps the name of the primitive that made the face. So the cut face of a `difference` has the name of the cutting solid. The mesh stays one closed solid. The `glb` and `3mf` outputs carry the name of each group of faces as the name of its material. A group of faces with no name keeps the material name of its colour. The `html` and `png` pages embed the `glb`. The `stl`, `dxf`, `md` and `pdf` outputs carry no face name.
 
 The `3mf` output is a 3MF Core package:
@@ -1153,6 +1154,52 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
 - A part with no flat face has no frame, and the checks cut the sections of the model axes. A conical shell with a horizontal wall of 2 mm fails the wall check in the sections that cut near its side. There, a plane that nearly touches the surface cuts a thin sliver. A corpus of 13 curved parts in 4 positions gives 4 false results in 52 verdicts, all of this one part. Two groups of flat faces can have equal area and not be perpendicular. Such groups did not change a verdict in 6 positions of each of 3 test parts.
 - Any other option, or a value that is not a finite number in the range of the option, rejects with `E_INPUT`.
 - The same model and the same options always give the same bytes.
+
+#### USD output
+
+The `usda` output is a Universal Scene Description (USD) file as text. The `usdz` output is a USD package. The input types are `cad`, `step`, `iges`, `brep`, `stl` and `glb`. The writer is the code of the engine, with no other package.
+
+The stage data and the prims:
+
+- The first line is `#usda 1.0`. The stage data holds `defaultPrim = "model"`, `metersPerUnit` and `upAxis = "Z"`.
+- The mesh stage works in millimetres with the Z axis up. Thus `metersPerUnit` is `0.001`, and the writer turns no axis.
+- A STEP or IGES render takes the option `linearUnit`, as the `glb` output does. The value of `metersPerUnit` follows the option: `0.001` for `millimeter`, `0.01` for `centimeter`, `1` for `meter`, `0.0254` for `inch` and `0.3048` for `foot`.
+- The STL reader and the glTF reader convert no unit and turn no axis. The USD output reads their numbers as millimetres with Z up, as the `dxf` output does.
+- The root prim is the `Xform` with the name `model`. Each mesh with a triangle is one `Xform` under the root, with one `Mesh` prim `mesh` under it. A mesh with no triangle is not written. If no mesh has a triangle, the writer rejects with `E_INPUT`.
+- A `Mesh` holds `extent`, `faceVertexCounts`, `faceVertexIndices`, `points` and `subdivisionScheme = "none"`. Each face is a triangle, so each count is 3. The points and the triangles keep their order and their count.
+- A mesh with one normal for each vertex has `normals` with the interpolation `vertex`. A mesh from an STL file or a glTF binary file has no normals. Its `Mesh` has no `normals`, and a USD reader then finds the normals from the faces.
+- Each number of a point, a normal or the extent is the shortest decimal text that gives the same single-precision number.
+
+The names:
+
+- A USD prim name permits letters of ASCII, digits and the underscore only. Its first character is not a digit.
+- The writer makes an identifier from each name: each other character becomes an underscore. A name that starts with a digit gets an underscore in front. An empty name becomes one underscore. The identifier keeps the first 64 characters.
+- Two prims under one parent never have the same name. On a clash, the writer adds an underscore and the lowest number from 1 that makes the name free. The name `Looks` is not free under the root.
+- The first name stays as the `displayName` of the prim, as a USD string. The writer escapes a backslash and a double quote with a backslash. A line feed, a carriage return and a tab become `\n`, `\r` and `\t`. Each other control character becomes `\x` and two hexadecimal digits.
+
+The colours:
+
+- The groups of faces are those of the `glb` output: one colour and one name for each group. A face without a colour takes the default grey of the `glb` output.
+- A `Mesh` holds `primvars:displayColor`. A mesh with one group has one colour with the interpolation `constant`. A mesh with more groups has one colour for each face, with the interpolation `uniform`.
+- Each group also has a `Material` under the `Scope` with the name `Looks`. The material has one `UsdPreviewSurface` shader with the colour as `diffuseColor`. Groups with the same colour and the same name share one material. The material name is that of the `glb` output, as an identifier and as the `displayName`.
+- A mesh with one group binds its material on the `Mesh`. A mesh with more groups has one `GeomSubset` for each group, with the face indexes and the binding of the material.
+- A colour value outside the range 0 to 1 is clamped to the range.
+
+The limits:
+
+- The writer checks each position and each normal before it writes. A value that is not a finite single-precision number rejects with `E_INPUT`, and so does a colour value that is not finite. A vertex index outside the mesh also rejects with `E_INPUT`.
+- An upper bound of the output size comes from the counts and the name lengths. A bound over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
+- The output holds no date and no random value. Thus the same model always gives the same bytes.
+
+The `usdz` package:
+
+- The package is a ZIP archive with one entry, `model.usda`, which is the text of the `usda` output. The USD file is thus the first entry.
+- The entry is stored without compression and without encryption, with a fixed date and its CRC-32.
+- The data of each entry starts at a multiple of 64 bytes from the start of the package. The extra field of the local header holds the padding: the header ID `0x1986`, the length and zero bytes.
+- The ZIP code is one module of the mesh stage. The `3mf` writer and the `usdz` writer use it.
+- The package holds no texture and no second layer. The binary form `usdc`, animation, cameras, lights and instancing are out of scope.
+
+The owner can change four decisions. The root name is `model`, and the entry name is `model.usda`. An identifier has 64 characters or fewer. A mesh without normals gets no `normals`. The engine has no USD reader, so its tests check the text and the ZIP structure. No one opened a `usdz` output with AR Quick Look on a device. That measure is open.
 
 ### STEP, IGES, BREP
 
