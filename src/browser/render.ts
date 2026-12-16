@@ -858,7 +858,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     profile = makeProfile(ownJob);
     req.onProfile?.(profile);
     try {
-      child = await launchBrowser(req.browser, [...forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port }), "about:blank"], {
+      child = await launchBrowser(req.browser, [...forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port, softwareGl: req.awaitReady === true }), "about:blank"], {
         stdio: "ignore",
         windowsHide: true,
         // On POSIX the browser leads a new process group, so that the cleanup can kill the whole tree.

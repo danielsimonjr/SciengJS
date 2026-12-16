@@ -131,7 +131,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 42
+      "loc": 51
     },
     {
       "file": "src/browser/index.ts",
@@ -1769,7 +1769,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 414
+      "loc": 416
     },
     {
       "file": "test/support/pdf-inspect.ts",
@@ -2056,7 +2056,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 47
+      "loc": 62
     },
     {
       "file": "test/unit/browser-input.test.ts",

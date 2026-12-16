@@ -152,7 +152,7 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
       const result = await render({ type: "step", source: STEP, format: "html", options: {} }, {});
       const htmlPath = join(dir, "viewer.html");
       writeFileSync(htmlPath, result.bytes);
-      const check = await checkPage({ browserPath, htmlPath, pinned: pinnedThree(ASSETS), drawingSelectors: ["#sciengjs-controls"], settleMs: 1500 });
+      const check = await checkPage({ browserPath, htmlPath, pinned: pinnedThree(ASSETS), drawingSelectors: ["#sciengjs-controls"], settleMs: 1500, softwareGl: true });
       expect(check.problems).toEqual([]);
       expect(THREE_MODULES.length).toBe(pinnedThree(ASSETS).size);
       const text = new TextDecoder().decode(result.bytes);
