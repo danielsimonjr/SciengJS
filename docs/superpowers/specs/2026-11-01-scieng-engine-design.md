@@ -40,7 +40,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
-| `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf | mesh, browser |
+| `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `html` | an HTML document | png, pdf, md | browser, html |
 
@@ -334,10 +334,10 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - STEP, IGES and BREP go through `occt-import-js` (`ReadStepFile`, `ReadIgesFile`, `ReadBrepFile`). The result is a list of meshes in the form that Three.js loads.
 - A CAD document goes through `manifold-3d` for the solid operations.
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
-- CAD documents only: an STL file (`stl`), a 3MF file (`3mf`) and a PDF of the drawing (`pdf`).
+- CAD documents only: an STL file (`stl`) and a 3MF file (`3mf`).
 - CAD documents only: a Markdown report of the design for manufacture (`md`).
 - CAD documents, STEP, IGES and BREP files: a DXF drawing (`dxf`).
-- CAD documents only: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
+- CAD documents, STEP, IGES and BREP files: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
 - Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `dxf`, `md`, `svg` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
@@ -545,6 +545,11 @@ The `svg` output and the `pdf` output are the same one-page third-angle drawing 
 - The option `title` is a string of 1 to 80 characters. The default is the name of the model, or `model`. Any other option rejects with `E_INPUT`.
 - The `pdf` render prints the drawing through the browser stage. The pdf has one page. A model with a colour gives a warning, because the pdf holds no colour.
 - The `svg` render gives the SVG of the drawing and starts no browser. The SVG goes through `sanitizeSvg` before the engine returns it. The `svg` output has the option `title`, the limits and the warnings of the `pdf` output. The colour warning names the svg drawing.
+- A STEP, IGES or BREP file gets the same drawing, as `svg` and as `pdf`. The solid is that of the `dxf` output: each mesh is welded, read as a closed solid and joined by a union. A mesh that is not a closed solid rejects with `E_INPUT`.
+- The drawing of a file is in millimetres, as the `dxf` output is. The one option is `title`, and the default title is `model`. The option `linearUnit` rejects with `E_INPUT`.
+- The limits `maxCadFacets`, `maxDrawingFacets` and `maxMemoryMb` hold for the drawing of a file. The triangles of the limit `maxDrawingFacets` are those of the solid after the union.
+- The search for round holes reads the mesh of the solid. So the drawing of a file has the hole callouts of a CAD document with the same solid.
+- Measured for the drawing of a file: the STEP sample of the corpus has 292 triangles, and its views took 36 ms to 64 ms. A mesh of 51632 triangles took 0.46 s as a file mesh and 0.55 s as a CAD document. Thus the cost for each triangle is that of a CAD document.
 - A drawing with no contour rejects with `E_INPUT`. An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
 - The drawing has no section view and no cone symbol. The callout of a round hole is the only dimension of a single feature.
 
@@ -627,7 +632,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 | the longest wait to remove the profile folder of one browser after the browser was killed. The wait starts when the removal starts. The time that the page work used does not shorten it. |
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
 | `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 | the limit of the length of one math source, in characters (UTF-16 code units) |
-| `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 | the limit of the triangles of a solid for the svg or pdf drawing of a CAD model, checked after the solid operations and before the views are drawn |
+| `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 | the limit of the triangles of a solid for the svg or pdf drawing of a CAD model or a CAD file, checked after the solid operations and before the views are drawn |
 | `rasterFont` | `SCIENG_RASTER_FONT` | none (the bundled font of the raster stage) | the path of a TrueType or OpenType font for the raster stage |
 | `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, resolved from `dist/config.js` | the `file:` URL of the folder that holds `fonts/` and the resvg WASM file `index_bg.wasm`. The build copies the WASM file into that folder. A value without a trailing slash gets a trailing slash. A value that is not a `file:` URL rejects with `E_CONFIG`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. On Windows, such a URL names a network share. A value with a query or a fragment rejects with `E_CONFIG`. A value with an encoded slash or backslash in its path rejects with `E_CONFIG`. A value that the operating system cannot open as a folder path rejects the render with `E_CONFIG`. A missing or unusable file under the folder rejects the render with `E_STAGE_MISSING`. |
 
