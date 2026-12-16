@@ -10,7 +10,7 @@ sciengjs turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 14 input types, 9 output formats and 60 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 14 input types, 10 output formats and 67 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -22,7 +22,8 @@ This release holds 14 input types, 9 output formats and 60 pairs. The section "S
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF | The browser stage |
 | STEP, IGES, BREP | GLB, HTML, PNG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
-| CAD document | GLB, STL, 3MF, HTML, PNG, DXF, MD, SVG, PDF | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| CAD document | GLB, STL, 3MF, HTML, PNG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| DOT, Mermaid (class, state, sequence), SysML v2, plots and tables | JSON | The parsed source as data, with no drawing. See the section "Structure output". |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
 
@@ -41,19 +42,19 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 
 | Input type | Output formats |
 |---|---|
-| `dot` | `svg`, `png`, `pdf` |
-| `mermaid` | `svg`, `png`, `pdf` |
+| `dot` | `svg`, `png`, `pdf`, `json` |
+| `mermaid` | `svg`, `png`, `pdf`, `json` |
 | `math` | `svg`, `png`, `pdf` |
 | `tikz` | `svg`, `png`, `pdf` |
-| `plot` | `svg`, `png`, `pdf`, `html` |
-| `csv` | `svg`, `png`, `pdf`, `html` |
-| `tsv` | `svg`, `png`, `pdf`, `html` |
-| `sysml` | `svg`, `png`, `pdf` |
+| `plot` | `svg`, `png`, `pdf`, `html`, `json` |
+| `csv` | `svg`, `png`, `pdf`, `html`, `json` |
+| `tsv` | `svg`, `png`, `pdf`, `html`, `json` |
+| `sysml` | `svg`, `png`, `pdf`, `json` |
 | `wavedrom` | `svg`, `png`, `pdf` |
 | `step` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
-| `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf` |
+| `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `html` | `png`, `pdf`, `md` |
 
 ## Install
@@ -122,28 +123,28 @@ A pair is written as the input type, a colon and the output format. A name that 
 |---|---|---|---|
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
 | `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
-| `mermaid:svg`, `mermaid:png`, `mermaid:pdf`, `plot:svg`, `plot:png`, `plot:pdf`, `plot:html`, `sysml:svg`, `sysml:png`, `sysml:pdf` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
+| `mermaid:svg`, `mermaid:png`, `mermaid:pdf`, `mermaid:json`, `plot:svg`, `plot:png`, `plot:pdf`, `plot:html`, `plot:json`, `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
 | `step:html`, `step:png`, `step:glb`, `iges:html`, `iges:png`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
 | `tikz:svg`, `tikz:png`, `tikz:pdf` | `margin` | a finite number of at least 0 | The margin around the picture, in points. |
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
-| `sysml:svg`, `sysml:png`, `sysml:pdf` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
+| `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
 | `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `title` | a string of 1 to 200 characters | The title of the figure. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `type` | line, scatter or bar | The trace type. The default is `line`. |
-| `sysml:svg`, `sysml:png`, `sysml:pdf` | `view` | bdd, ibd or requirements | The view to draw. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
+| `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
 | `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
 | `step:dxf`, `iges:dxf`, `brep:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
 
-These pairs take no option: `dot:svg`, `dot:pdf`, `math:svg`, `math:pdf`, `wavedrom:svg`, `wavedrom:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `html:pdf`.
+These pairs take no option: `dot:svg`, `dot:pdf`, `dot:json`, `math:svg`, `math:pdf`, `wavedrom:svg`, `wavedrom:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:json`, `html:pdf`.
 <!-- options:end -->
 
 ## Errors
@@ -218,6 +219,39 @@ import { check, toSarif } from "@danielsimonjr/sciengjs";
 const { diagnostics } = await check({ type: "sysml", source });
 const log = toSarif(diagnostics, { uri: "model/system.sysml" });
 ```
+
+## Structure output
+
+The output format `json` gives the parsed source as data. Use it to read the nodes and the edges of a diagram, or to compare two versions of a source in a test. A tool can also write a text for a screen reader from it. The output has no layout position. The call starts no browser and makes no network request.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const result = await render({ type: "dot", source: "digraph G { a -> b [label=\"go\"]; }", format: "json" });
+const graph = JSON.parse(new TextDecoder().decode(result.bytes));
+console.log(graph.nodes, graph.edges);
+// [ { id: "a" }, { id: "b" } ] [ { from: "a", to: "b", label: "go" } ]
+```
+
+Each output is one object of one schema. The field `schema` names the schema, the field `version` holds its version and the field `source` holds the input type.
+
+| Schema | Input types | Content |
+|---|---|---|
+| `graph` | `dot`, `mermaid` (class and state diagrams), `sysml` | `directed`, `nodes`, `edges` and `groups` |
+| `sequence` | `mermaid` (sequence diagrams) | `actors`, `messages` and `notes` |
+| `plot` | `plot`, `csv`, `tsv` | `traces` with the number of points of each trace, and `axes` |
+| `solid` | `cad` | `nodes` (the CSG tree as a flat list), `bounds`, `volume` and `area` |
+
+- A field that the source does not give is absent. A field named `line` is the source line of the item.
+- A DOT subgraph is one group. The engine reads the graph through Graphviz with no layout, and maps the result to the schema.
+- A SysML source gives the graph of one view. The options are `view`, `root` and `lenient`, as for a drawing.
+- A Mermaid type of the browser stage, for example `flowchart`, rejects with `E_UNSUPPORTED`.
+- The `solid` output builds the solid, and gives its bounding box in millimeters, its volume and its surface area.
+- Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
+
+The package ships each schema as a JSON Schema file (draft 2020-12). The files are the subpaths `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json` and `schemas/solid.schema.json` of the package. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`, and the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure` and `SolidStructure`.
+
+The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 
 ## Configuration
 
@@ -760,6 +794,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Edge arrows, `head`, `foot` and `config`: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet |
+| Structure output (`json`) | graph, plot, mesh | dot, mermaid (class, state, sequence), sysml, plot, csv, tsv and cad: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.

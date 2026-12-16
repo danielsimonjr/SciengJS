@@ -1,6 +1,8 @@
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../svg/safe.ts";
+import type { GraphStructure } from "../structure/types.ts";
 import { stripImageAttributes } from "./image.ts";
+import { graphOfDotJson } from "./structure.ts";
 
 type VizModule = typeof import("@viz-js/viz");
 type Viz = Awaited<ReturnType<VizModule["instance"]>>;
@@ -79,6 +81,36 @@ export async function checkDot(source: string, getViz: () => Promise<Viz> = vizI
   if (result.status === "failure") throw failure(result.errors);
   for (const entry of result.errors) if (!NO_LAYOUT_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));
   return warnings;
+}
+
+/**
+ * The message that Graphviz gives when it has no width for a character of a label. Graphviz measures each label also
+ * with the engine `nop`. The structure output draws no text, so the message says nothing about that output.
+ */
+const TEXT_WIDTH_MESSAGE = /no value for width of non-ASCII character/;
+
+/** The graph of a DOT source, and the warnings of the read. */
+export interface DotGraphResult {
+  graph: GraphStructure;
+  warnings: string[];
+}
+
+/**
+ * Reads a DOT source as a graph: its nodes, its edges and its subgraphs. Graphviz parses the source with the engine
+ * `nop`, which does no layout, and writes its `dot_json` format. The function maps that text to the graph schema. The
+ * source goes through the same steps as before a drawing, so the removed attributes and the warnings are the same.
+ * A syntax error rejects with E_INPUT. A warning that only a layout gives is not found, and a warning about the width
+ * of a character is dropped.
+ */
+export async function dotToGraph(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<DotGraphResult> {
+  const { text, warnings } = prepareDot(source);
+  const viz = await getViz();
+  const result = viz.render(text, { format: "dot_json", engine: "nop" });
+  if (result.status === "failure") throw failure(result.errors);
+  for (const entry of result.errors) {
+    if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));
+  }
+  return { graph: graphOfDotJson(result.output), warnings };
 }
 
 /**

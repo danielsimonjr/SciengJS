@@ -17,6 +17,24 @@ export {
   type PairKey,
   type StringSpec,
 } from "./options.ts";
+export {
+  STRUCTURE_VERSION,
+  type GraphEdge,
+  type GraphGroup,
+  type GraphNode,
+  type GraphStructure,
+  type PlotAxis,
+  type PlotStructure,
+  type PlotTrace,
+  type SequenceActor,
+  type SequenceMessage,
+  type SequenceNote,
+  type SequenceStructure,
+  type SolidNode,
+  type SolidStructure,
+  type Structure,
+} from "./structure/types.ts";
+export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
 export { loadConfig, type SciengConfig, type NetworkPolicy } from "./config.ts";
 export {
   INPUT_TYPES,

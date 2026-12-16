@@ -93,7 +93,8 @@ try {
     join(app, "check.mjs"),
     `import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { capabilities, check, render, RenderError, toSarif } from "@danielsimonjr/sciengjs";
+import { capabilities, check, render, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
+import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";
@@ -185,6 +186,10 @@ const checkedMath = await check({ type: "math", source: "\\\\frac{a}{b" }, {});
 if (checkedMath.diagnostics.length !== 1 || checkedMath.diagnostics[0].code !== "E_INPUT") throw new Error("check of math returned " + JSON.stringify(checkedMath));
 if (toSarif(checked.diagnostics, { uri: "a.mmd" }).runs[0].results.length !== 2) throw new Error("toSarif returned no results");
 if (!Array.isArray(caps) || caps.length === 0) throw new Error("capabilities returned no pairs");
+const structure = await render({ type: "dot", source: "digraph G { a -> b }", format: "json" }, {});
+const dotGraph = JSON.parse(new TextDecoder().decode(structure.bytes));
+if (structure.mime !== "application/json" || dotGraph.schema !== "graph" || dotGraph.version !== 1 || dotGraph.edges.length !== 1 || dotGraph.edges[0].from !== "a") throw new Error("dot to json returned " + JSON.stringify(dotGraph));
+if (graphSchema.properties.schema.const !== "graph" || STRUCTURE_SCHEMAS.solid.properties.schema.const !== "solid") throw new Error("the package did not ship the schema files");
 const svg = await render({ type: "dot", source: "digraph G { a -> b }", format: "svg" }, {});
 if (!new TextDecoder().decode(svg.bytes).includes("<svg")) throw new Error("dot to svg returned no svg");
 const png = await render({ type: "dot", source: "digraph G { a -> b }", format: "png" }, {});
@@ -271,7 +276,7 @@ try {
   cadPdfCode = err.code;
 }
 if (cadPdfCode !== "E_STAGE_MISSING") throw new Error("cad to pdf with no browser must reject with E_STAGE_MISSING, got " + cadPdfCode);
-console.log("smoke ok: " + caps.length + " pairs; dot to svg " + svg.bytes.length + " bytes; dot to png " + png.bytes.length + " bytes; mermaid class, state and sequence to svg; mermaid sequence to png " + mermaidPng.bytes.length + " bytes; flowchart rejected with " + flowCode + "; math to svg " + mathSvg.bytes.length + " bytes; math to png " + mathPng.bytes.length + " bytes; math to pdf rejected with " + mathPdfCode + "; plot to pdf rejected with " + plotPdfCode + "; brep to glb " + glb.bytes.length + " bytes; brep to html " + viewer.bytes.length + " bytes; cad to stl " + stlFacets + " facets; cad to glb " + cadGlb.bytes.length + " bytes; cad to 3mf " + cad3mf.bytes.length + " bytes; cad to dxf " + cadDxf.bytes.length + " bytes; brep to dxf " + brepDxf.bytes.length + " bytes; cad to md " + cadDfm.bytes.length + " bytes; cad to pdf rejected with " + cadPdfCode);
+console.log("smoke ok: " + caps.length + " pairs; dot to svg " + svg.bytes.length + " bytes; dot to png " + png.bytes.length + " bytes; mermaid class, state and sequence to svg; mermaid sequence to png " + mermaidPng.bytes.length + " bytes; flowchart rejected with " + flowCode + "; math to svg " + mathSvg.bytes.length + " bytes; math to png " + mathPng.bytes.length + " bytes; math to pdf rejected with " + mathPdfCode + "; plot to pdf rejected with " + plotPdfCode + "; brep to glb " + glb.bytes.length + " bytes; brep to html " + viewer.bytes.length + " bytes; cad to stl " + stlFacets + " facets; cad to glb " + cadGlb.bytes.length + " bytes; cad to 3mf " + cad3mf.bytes.length + " bytes; cad to dxf " + cadDxf.bytes.length + " bytes; brep to dxf " + brepDxf.bytes.length + " bytes; cad to md " + cadDfm.bytes.length + " bytes; cad to pdf rejected with " + cadPdfCode + "; dot to json " + dotGraph.nodes.length + " nodes");
 `,
   );
   const out = run(process.execPath, ["check.mjs"], app);

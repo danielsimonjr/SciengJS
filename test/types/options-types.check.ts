@@ -88,6 +88,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a number given as text
   void render({ type: "cad", source: "", format: "md", options: { overhang: "40" } });
 
+  // the structure output
+  void render({ type: "sysml", source: "", format: "json", options: { view: "ibd", root: "A", lenient: true } });
+  void render({ type: "csv", source: "", format: "json", options: { x: "t" } });
+  // @ts-expect-error dot to json takes no option
+  void render({ type: "dot", source: "", format: "json", options: { scale: 2 } });
+  // @ts-expect-error a png option on the json pair
+  void render({ type: "mermaid", source: "", format: "json", options: { scale: 2 } });
+
   // html
   void render({ type: "html", source: "", format: "png", options: { selector: "#a", width: 10 } });
   // @ts-expect-error an unknown name

@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 527
+  totalFiles: 543
   totalModules: 3
-  totalExports: 1229
+  totalExports: 1307
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1326,6 +1326,34 @@ modules:
         - isRenderError
         - withCleanupFailure
         - inputError
+    src/graph/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/graph/dot.ts
+          imports:
+            - dotToGraph
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+      exports:
+        - render
     src/graph/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1436,13 +1464,23 @@ modules:
             - sanitizeSvg
             - xmlSafe
           typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - GraphStructure
+          typeOnly: true
         - file: src/graph/image.ts
           imports:
             - stripImageAttributes
           typeOnly: false
+        - file: src/graph/structure.ts
+          imports:
+            - graphOfDotJson
+          typeOnly: false
       exports:
         - DotSvgResult
         - checkDot
+        - DotGraphResult
+        - dotToGraph
         - dotToSvg
     src/graph/image.ts:
       externalDependencies: []
@@ -1459,16 +1497,43 @@ modules:
         - file: src/graph/dot.ts
           imports:
             - checkDot
+            - dotToGraph
             - dotToSvg
           typeOnly: false
         - file: src/graph/dot.ts
           imports:
+            - DotGraphResult
             - DotSvgResult
           typeOnly: true
+        - file: src/graph/structure.ts
+          imports:
+            - graphOfDotJson
+          typeOnly: false
       exports:
         - checkDot
+        - dotToGraph
         - dotToSvg
+        - DotGraphResult
         - DotSvgResult
+        - graphOfDotJson
+    src/graph/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - GraphEdge
+            - GraphGroup
+            - GraphNode
+            - GraphStructure
+          typeOnly: false
+      exports:
+        - graphOfDotJson
     src/graph/text.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1687,6 +1752,28 @@ modules:
             - PairKey
             - StringSpec
           typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - GraphEdge
+            - GraphGroup
+            - GraphNode
+            - GraphStructure
+            - PlotAxis
+            - PlotStructure
+            - PlotTrace
+            - SequenceActor
+            - SequenceMessage
+            - SequenceNote
+            - SequenceStructure
+            - SolidNode
+            - SolidStructure
+            - Structure
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
         - file: src/config.ts
           imports:
             - loadConfig
@@ -1733,6 +1820,22 @@ modules:
         - OptionsOf
         - PairKey
         - StringSpec
+        - STRUCTURE_VERSION
+        - GraphEdge
+        - GraphGroup
+        - GraphNode
+        - GraphStructure
+        - PlotAxis
+        - PlotStructure
+        - PlotTrace
+        - SequenceActor
+        - SequenceMessage
+        - SequenceNote
+        - SequenceStructure
+        - SolidNode
+        - SolidStructure
+        - Structure
+        - STRUCTURE_SCHEMAS
         - loadConfig
         - SciengConfig
         - NetworkPolicy
@@ -1945,6 +2048,30 @@ modules:
         - checkTexNesting
         - checkMath
         - mathToSvg
+    src/mermaid/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/mermaid/structure.ts
+          imports:
+            - mermaidStructure
+          typeOnly: false
+      exports:
+        - render
     src/mermaid/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2206,6 +2333,16 @@ modules:
             - renderMermaidSvg
             - MermaidSvg
           typeOnly: false
+        - file: src/mermaid/structure.ts
+          imports:
+            - classToGraph
+            - mermaidStructure
+            - sequenceToStructure
+            - stateToGraph
+            - STATE_END
+            - STATE_START
+            - MermaidStructure
+          typeOnly: false
       exports:
         - prepare
         - Source
@@ -2234,6 +2371,13 @@ modules:
         - layoutSequence
         - renderMermaidSvg
         - MermaidSvg
+        - classToGraph
+        - mermaidStructure
+        - sequenceToStructure
+        - stateToGraph
+        - STATE_END
+        - STATE_START
+        - MermaidStructure
     src/mermaid/line-reader.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2364,6 +2508,52 @@ modules:
         - StateModel
         - parseStateDiagram
         - stateToDot
+    src/mermaid/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - GraphEdge
+            - GraphNode
+            - GraphStructure
+            - SequenceMessage
+            - SequenceNote
+            - SequenceStructure
+          typeOnly: false
+        - file: src/mermaid/class.ts
+          imports:
+            - parseClassDiagram
+            - ClassModel
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - prepare
+          typeOnly: false
+        - file: src/mermaid/sequence.ts
+          imports:
+            - parseSequenceDiagram
+            - SeqEvent
+            - SequenceModel
+          typeOnly: false
+        - file: src/mermaid/state.ts
+          imports:
+            - parseStateDiagram
+            - StateModel
+          typeOnly: false
+      exports:
+        - STATE_START
+        - STATE_END
+        - classToGraph
+        - stateToGraph
+        - sequenceToStructure
+        - MermaidStructure
+        - mermaidStructure
     src/mesh/backend-3mf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2520,6 +2710,46 @@ modules:
         - file: src/mesh/viewer.ts
           imports:
             - viewerPageHtml
+          typeOnly: false
+      exports:
+        - render
+    src/mesh/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - SolidStructure
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - readCadRequest
+          typeOnly: false
+        - file: src/mesh/cad-build.ts
+          imports:
+            - sizeCad
+          typeOnly: false
+        - file: src/mesh/finite.ts
+          imports:
+            - assertFinite
+          typeOnly: false
+        - file: src/mesh/structure.ts
+          imports:
+            - solidNodes
           typeOnly: false
       exports:
         - render
@@ -2741,6 +2971,8 @@ modules:
         - ThinSection
         - CadMeasures
         - measureCad
+        - CadSize
+        - sizeCad
     src/mesh/cad-builder.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3039,6 +3271,7 @@ modules:
             - drawCadViews
             - drawMeshes
             - measureCad
+            - sizeCad
             - WALL_SECTIONS
           typeOnly: false
         - file: src/mesh/cad-build.ts
@@ -3046,6 +3279,7 @@ modules:
             - CadBuildResult
             - CadDrawing
             - CadMeasures
+            - CadSize
             - CadViews
             - ThinSection
           typeOnly: true
@@ -3061,6 +3295,10 @@ modules:
         - file: src/mesh/cad-builder.ts
           imports:
             - '*'
+          typeOnly: false
+        - file: src/mesh/structure.ts
+          imports:
+            - solidNodes
           typeOnly: false
       exports:
         - readCad
@@ -3087,16 +3325,19 @@ modules:
         - drawCadViews
         - drawMeshes
         - measureCad
+        - sizeCad
         - WALL_SECTIONS
         - CadBuildResult
         - CadDrawing
         - CadMeasures
+        - CadSize
         - CadViews
         - ThinSection
         - chooseScale
         - writeCadDrawingSvg
         - DrawingOptions
         - cad
+        - solidNodes
     src/mesh/occt-import-js.d.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3193,6 +3434,21 @@ modules:
         - stlFacetCount
         - stlByteLength
         - writeStl
+    src/mesh/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/types.ts
+          imports:
+            - SolidNode
+          typeOnly: true
+        - file: src/mesh/cad-document.ts
+          imports:
+            - CadDocument
+            - CadNode
+          typeOnly: true
+      exports:
+        - solidNodes
     src/mesh/threemf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3372,6 +3628,38 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/plot/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/plot/backend-svg.ts
+          imports:
+            - plotInput
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: src/plot/reader.ts
+          imports:
+            - readPlotFigure
+          typeOnly: false
+        - file: src/plot/structure.ts
+          imports:
+            - plotStructure
+          typeOnly: false
+      exports:
+        - render
     src/plot/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3499,6 +3787,14 @@ modules:
           imports:
             - readPlotFigure
           typeOnly: false
+        - file: src/plot/structure.ts
+          imports:
+            - plotStructure
+          typeOnly: false
+        - file: src/plot/structure.ts
+          imports:
+            - PlotFigure
+          typeOnly: true
         - file: src/plot/table.ts
           imports:
             - tableToFigure
@@ -3542,6 +3838,8 @@ modules:
         - plotToSvg
         - PlotSvg
         - readPlotFigure
+        - plotStructure
+        - PlotFigure
         - tableToFigure
         - TableFigure
         - TableOptions
@@ -3606,6 +3904,20 @@ modules:
           typeOnly: false
       exports:
         - readPlotFigure
+    src/plot/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - PlotAxis
+            - PlotStructure
+            - PlotTrace
+          typeOnly: false
+      exports:
+        - PlotFigure
+        - plotStructure
     src/plot/table.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3736,6 +4048,54 @@ modules:
         - countRead
         - countCopy
         - indexFrom
+    src/structure/schemas.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - STRUCTURE_SCHEMAS
+    src/structure/types.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - STRUCTURE_VERSION
+        - GraphNode
+        - GraphEdge
+        - GraphGroup
+        - GraphStructure
+        - SequenceActor
+        - SequenceMessage
+        - SequenceNote
+        - SequenceStructure
+        - PlotTrace
+        - PlotAxis
+        - PlotStructure
+        - SolidNode
+        - SolidStructure
+        - Structure
+    src/structure/write.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:buffer
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - xmlSafe
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - Structure
+          typeOnly: true
+      exports:
+        - StructureOutput
+        - writeStructure
+        - joinWarnings
     src/svg/safe.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3754,6 +4114,38 @@ modules:
         - SanitizeResult
         - cssSafe
         - sanitizeSvg
+    src/sysml/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/sysml/parse.ts
+          imports:
+            - parseSysml
+          typeOnly: false
+        - file: src/sysml/structure.ts
+          imports:
+            - sysmlToGraph
+          typeOnly: false
+        - file: src/sysml/views.ts
+          imports:
+            - readSysmlOptions
+          typeOnly: false
+      exports:
+        - render
     src/sysml/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3857,6 +4249,10 @@ modules:
             - renderSysmlSvg
             - SysmlSvg
           typeOnly: false
+        - file: src/sysml/structure.ts
+          imports:
+            - sysmlToGraph
+          typeOnly: false
       exports:
         - tokenize
         - Token
@@ -3880,6 +4276,7 @@ modules:
         - SysmlView
         - renderSysmlSvg
         - SysmlSvg
+        - sysmlToGraph
     src/sysml/parse.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3943,6 +4340,39 @@ modules:
       exports:
         - SysmlSvg
         - renderSysmlSvg
+    src/sysml/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - GraphEdge
+            - GraphGroup
+            - GraphNode
+            - GraphStructure
+          typeOnly: false
+        - file: src/sysml/parse.ts
+          imports:
+            - Attribute
+            - PlainDef
+            - Requirement
+            - RequirementDef
+            - SysmlModel
+          typeOnly: true
+        - file: src/sysml/views.ts
+          imports:
+            - attributeText
+            - chain
+            - inheritedAttributes
+            - SysmlOptions
+          typeOnly: false
+      exports:
+        - sysmlToGraph
     src/sysml/tokens.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3987,6 +4417,9 @@ modules:
         - SysmlOptions
         - readSysmlOptions
         - sysmlToDot
+        - attributeText
+        - inheritedAttributes
+        - chain
     src/tex/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6645,6 +7078,14 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/support/json-schema.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - Schema
+        - validate
+        - undeclaredFields
     test/support/limits.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -10618,6 +11059,122 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/structure-json.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/graph/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/graph/backend-svg.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mermaid/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/plot/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/sysml/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+          typeOnly: true
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/structure-write.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/structure.ts
+          imports:
+            - graphOfDotJson
+          typeOnly: false
+        - file: src/mesh/structure.ts
+          imports:
+            - solidNodes
+          typeOnly: false
+        - file: src/mesh/cad-document.ts
+          imports:
+            - CadDocument
+          typeOnly: true
+        - file: src/mesh/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/plot/structure.ts
+          imports:
+            - plotStructure
+          typeOnly: false
+        - file: src/mermaid/structure.ts
+          imports:
+            - sequenceToStructure
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - GraphStructure
+            - Structure
+          typeOnly: true
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/svg-animation.test.ts:
       externalDependencies:
         - bun:test
@@ -11696,33 +12253,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 527
-  totalSourceFiles: 527
+  totalTypeScriptFiles: 543
+  totalSourceFiles: 543
   totalModules: 3
-  totalLinesOfCode: 68659
-  totalExports: 1229
-  entryRoots: 149
-  reachableFiles: 150
+  totalLinesOfCode: 70485
+  totalExports: 1307
+  entryRoots: 162
+  reachableFiles: 163
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 163
+  totalTypeOnlyImports: 178
   noImporterFileCount: 8
-  unusedExportsCount: 74
+  unusedExportsCount: 75
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 218
-  totalFunctions: 541
+  totalInterfaces: 236
+  totalFunctions: 563
   totalTypeGuards: 11
   totalEnums: 0
-  totalConstants: 156
-  totalReExports: 246
+  totalConstants: 160
+  totalReExports: 278
 reachability:
   roots:
     - src/index.ts
@@ -11758,11 +12315,13 @@ reachability:
     - src/core.ts
     - src/diagnostics.ts
     - src/errors.ts
+    - src/graph/backend-json.ts
     - src/graph/backend-pdf.ts
     - src/graph/backend-png.ts
     - src/graph/backend-svg.ts
     - src/graph/dot.ts
     - src/graph/image.ts
+    - src/graph/structure.ts
     - src/graph/text.ts
     - src/html/address.ts
     - src/html/backend-md.ts
@@ -11776,6 +12335,7 @@ reachability:
     - src/math/font-ranges.ts
     - src/math/source.ts
     - src/math/tex.ts
+    - src/mermaid/backend-json.ts
     - src/mermaid/backend-pdf.ts
     - src/mermaid/backend-png.ts
     - src/mermaid/backend-svg.ts
@@ -11788,11 +12348,13 @@ reachability:
     - src/mermaid/sequence-layout.ts
     - src/mermaid/sequence.ts
     - src/mermaid/state.ts
+    - src/mermaid/structure.ts
     - src/mesh/backend-3mf.ts
     - src/mesh/backend-dfm.ts
     - src/mesh/backend-dxf.ts
     - src/mesh/backend-glb.ts
     - src/mesh/backend-html.ts
+    - src/mesh/backend-json.ts
     - src/mesh/backend-pdf.ts
     - src/mesh/backend-png.ts
     - src/mesh/backend-stl.ts
@@ -11813,6 +12375,7 @@ reachability:
     - src/mesh/read.ts
     - src/mesh/section-index.ts
     - src/mesh/stl.ts
+    - src/mesh/structure.ts
     - src/mesh/threemf.ts
     - src/mesh/viewer-script.ts
     - src/mesh/viewer.ts
@@ -11821,12 +12384,14 @@ reachability:
     - src/options.ts
     - src/pairs.ts
     - src/plot/backend-html.ts
+    - src/plot/backend-json.ts
     - src/plot/backend-pdf.ts
     - src/plot/backend-png.ts
     - src/plot/backend-svg.ts
     - src/plot/control.ts
     - src/plot/plotter.ts
     - src/plot/reader.ts
+    - src/plot/structure.ts
     - src/plot/table.ts
     - src/plot/ticks.ts
     - src/range.ts
@@ -11834,12 +12399,17 @@ reachability:
     - src/registry.ts
     - src/sarif.ts
     - src/scan-work.ts
+    - src/structure/schemas.ts
+    - src/structure/types.ts
+    - src/structure/write.ts
     - src/svg/safe.ts
+    - src/sysml/backend-json.ts
     - src/sysml/backend-pdf.ts
     - src/sysml/backend-png.ts
     - src/sysml/backend-svg.ts
     - src/sysml/parse.ts
     - src/sysml/render.ts
+    - src/sysml/structure.ts
     - src/sysml/tokens.ts
     - src/sysml/views.ts
     - src/tex/backend-pdf.ts
@@ -11874,7 +12444,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 150
+  reachableCount: 163
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

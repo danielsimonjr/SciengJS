@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/solid.schema.json",
+  "title": "The solid structure output of sciengjs: the CSG tree of a CAD document, with the bounds, the volume and the area of the built solid.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "nodes",
+    "bounds",
+    "volume",
+    "area"
+  ],
+  "properties": {
+    "schema": {
+      "const": "solid"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "cad"
+      ]
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "max": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "volume": {
+      "type": "number"
+    },
+    "area": {
+      "type": "number"
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cube",
+            "cylinder",
+            "sphere",
+            "polyhedron",
+            "rectangle",
+            "circle",
+            "polygon",
+            "extrude",
+            "revolve",
+            "union",
+            "difference",
+            "intersection",
+            "translate",
+            "rotate",
+            "scale",
+            "mirror"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "center": {
+          "type": "boolean"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "radius1": {
+          "type": "number"
+        },
+        "radius2": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "segments": {
+          "type": "integer"
+        },
+        "twist": {
+          "type": "number"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "divisions": {
+          "type": "integer"
+        },
+        "degrees": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "angles": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "normal": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "faces": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -27,3 +27,4 @@ export {
 } from "./sequence.ts";
 export { layoutSequence } from "./sequence-layout.ts";
 export { renderMermaidSvg, type MermaidSvg } from "./render.ts";
+export { classToGraph, mermaidStructure, sequenceToStructure, stateToGraph, STATE_END, STATE_START, type MermaidStructure } from "./structure.ts";

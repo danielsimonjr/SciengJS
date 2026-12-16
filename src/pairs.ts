@@ -30,6 +30,9 @@ export interface PairSpec {
 /** The note of the Mermaid svg and png pairs, whose stage depends on the diagram type. */
 const MERMAID_NOTE = "types other than class, state and sequence need the browser stage";
 
+/** The note of the Mermaid json pair, which has no route to the browser stage. */
+const MERMAID_JSON_NOTE = "class, state and sequence diagrams only; each other type rejects with E_UNSUPPORTED";
+
 /** The note of the TikZ pairs: the TeX bundles are a need of every TikZ render, and the download has a policy. */
 const TEX_NOTE = "the TeX bundles load on first use from texBundleUrl or cacheDir; a download needs allowNetwork tex-bundles";
 
@@ -49,9 +52,11 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "dot", format: "svg", stage: "graph" },
   { type: "dot", format: "png", stage: "graph" },
   { type: "dot", format: "pdf", stage: "browser" },
+  { type: "dot", format: "json", stage: "graph" },
   { type: "mermaid", format: "svg", stage: "graph", note: MERMAID_NOTE, routes: mermaidRoutes("graph") },
   { type: "mermaid", format: "png", stage: "graph", note: MERMAID_NOTE, routes: mermaidRoutes("graph") },
   { type: "mermaid", format: "pdf", stage: "browser", routes: mermaidRoutes("browser") },
+  { type: "mermaid", format: "json", stage: "graph", note: MERMAID_JSON_NOTE },
   { type: "math", format: "svg", stage: "math" },
   { type: "math", format: "png", stage: "math" },
   { type: "math", format: "pdf", stage: "browser" },
@@ -62,17 +67,21 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "plot", format: "png", stage: "plot" },
   { type: "plot", format: "pdf", stage: "browser" },
   { type: "plot", format: "html", stage: "plot" },
+  { type: "plot", format: "json", stage: "plot" },
   { type: "csv", format: "svg", stage: "plot" },
   { type: "csv", format: "png", stage: "plot" },
   { type: "csv", format: "pdf", stage: "browser" },
   { type: "csv", format: "html", stage: "plot" },
+  { type: "csv", format: "json", stage: "plot" },
   { type: "tsv", format: "svg", stage: "plot" },
   { type: "tsv", format: "png", stage: "plot" },
   { type: "tsv", format: "pdf", stage: "browser" },
   { type: "tsv", format: "html", stage: "plot" },
+  { type: "tsv", format: "json", stage: "plot" },
   { type: "sysml", format: "svg", stage: "graph" },
   { type: "sysml", format: "png", stage: "graph" },
   { type: "sysml", format: "pdf", stage: "browser" },
+  { type: "sysml", format: "json", stage: "graph" },
   { type: "wavedrom", format: "svg", stage: "wavedrom" },
   { type: "wavedrom", format: "png", stage: "wavedrom" },
   { type: "wavedrom", format: "pdf", stage: "browser" },
@@ -103,6 +112,7 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "cad", format: "md", stage: "mesh" },
   { type: "cad", format: "svg", stage: "mesh" },
   { type: "cad", format: "pdf", stage: "browser" },
+  { type: "cad", format: "json", stage: "mesh" },
   { type: "html", format: "png", stage: "browser" },
   { type: "html", format: "pdf", stage: "browser" },
   {

@@ -1,0 +1,168 @@
+/**
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of four schemas.
+ * The package ships the same four schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
+ */
+
+/** The version of each of the four schemas. A removed field, a renamed field or a changed meaning raises it. */
+export const STRUCTURE_VERSION = 1;
+
+/** One node of a graph. */
+export interface GraphNode {
+  /** The name of the node. An edge and a group name a node with it. */
+  id: string;
+  label?: string;
+  /** The kind of the node, for example `part def` of a SysML source or `start` of a state diagram. */
+  kind?: string;
+  /** The text rows of a class or of a definition. */
+  members?: string[];
+  /** The attributes of the source that have no field of their own. */
+  attributes?: Record<string, string>;
+  /** The one-based source line. */
+  line?: number;
+}
+
+/** One edge of a graph. `from` and `to` are node ids. */
+export interface GraphEdge {
+  from: string;
+  to: string;
+  label?: string;
+  /** The kind of the edge, for example the relation token of a class diagram or `satisfy` of a SysML source. */
+  kind?: string;
+  fromPort?: string;
+  toPort?: string;
+  /** The text at the start of the edge, for example a cardinality. */
+  fromLabel?: string;
+  /** The text at the end of the edge, for example a cardinality or a multiplicity. */
+  toLabel?: string;
+  attributes?: Record<string, string>;
+  line?: number;
+}
+
+/** One group of a graph: a DOT subgraph, or the root of a SysML ibd view. */
+export interface GraphGroup {
+  id: string;
+  label?: string;
+  /** The id of the group that holds this group. */
+  parent?: string;
+  /** The ids of the nodes of the group. The list includes the nodes of each group inside it. */
+  nodes: string[];
+  attributes?: Record<string, string>;
+}
+
+/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, and of sysml. */
+export interface GraphStructure {
+  schema: "graph";
+  version: typeof STRUCTURE_VERSION;
+  source: "dot" | "mermaid" | "sysml";
+  /** The name of the graph, when the source gives one. */
+  name?: string;
+  /** `class` or `state` for a Mermaid source, and the view for a SysML source. */
+  diagram?: string;
+  /** The rank direction of a Mermaid source. */
+  direction?: "TB" | "BT" | "LR" | "RL";
+  directed: boolean;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  groups: GraphGroup[];
+}
+
+/** One actor of a sequence diagram. */
+export interface SequenceActor {
+  id: string;
+  label: string;
+  line: number;
+}
+
+/** One message of a sequence diagram. `from` and `to` are actor ids. */
+export interface SequenceMessage {
+  from: string;
+  to: string;
+  text: string;
+  /** The arrow of the source, for example `->>`. */
+  token: string;
+  dashed: boolean;
+  arrowhead: boolean;
+  line: number;
+  /** The blocks around the message, the outer block first. A message outside each block has no list. */
+  blocks?: { type: "loop" | "alt" | "par"; label: string }[];
+}
+
+/** One note of a sequence diagram. */
+export interface SequenceNote {
+  position: "left" | "right" | "over";
+  /** The ids of the actors of the note. */
+  actors: string[];
+  text: string;
+  line: number;
+}
+
+/** The `sequence` schema: the output of a Mermaid sequence diagram. The messages are in the order of the source. */
+export interface SequenceStructure {
+  schema: "sequence";
+  version: typeof STRUCTURE_VERSION;
+  source: "mermaid";
+  actors: SequenceActor[];
+  messages: SequenceMessage[];
+  notes: SequenceNote[];
+}
+
+/** One trace of a figure. */
+export interface PlotTrace {
+  type: "scatter";
+  name?: string;
+  mode?: string;
+  /** The number of the points of the trace. */
+  points: number;
+  /** The id of the horizontal axis, for example `x` or `x2`. */
+  xaxis: string;
+  /** The id of the vertical axis, for example `y` or `y2`. */
+  yaxis: string;
+}
+
+/** One axis of a figure. The title and the range are present only when the source gives them. */
+export interface PlotAxis {
+  id: string;
+  type: "linear" | "log";
+  title?: string;
+  range?: [number, number];
+}
+
+/** The `plot` schema: the output of plot, csv and tsv. */
+export interface PlotStructure {
+  schema: "plot";
+  version: typeof STRUCTURE_VERSION;
+  source: "plot" | "csv" | "tsv";
+  title?: string;
+  traces: PlotTrace[];
+  /** Each axis that a trace uses, then each other axis of the layout. */
+  axes: PlotAxis[];
+}
+
+/**
+ * One node of the CSG tree. It keeps the scalar fields and the vector fields of the source under their names. `children`
+ * holds the positions of its children in the node list. `points` and `faces` are counts.
+ */
+export interface SolidNode {
+  type: string;
+  name?: string;
+  children?: number[];
+  [field: string]: unknown;
+}
+
+/** The `solid` schema: the output of cad. The node list is flat, the parent before its children, and the root is first. */
+export interface SolidStructure {
+  schema: "solid";
+  version: typeof STRUCTURE_VERSION;
+  source: "cad";
+  nodes: SolidNode[];
+  /** The corners of the bounding box of the built solid, in millimeters. */
+  bounds: { min: number[]; max: number[] };
+  /** The volume of the built solid, in cubic millimeters. */
+  volume: number;
+  /** The surface area of the built solid, in square millimeters. */
+  area: number;
+}
+
+/** One structure output. */
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure;

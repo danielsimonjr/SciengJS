@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/plot.schema.json",
+  "title": "The plot structure output of sciengjs: the traces and the axes of a figure.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "traces",
+    "axes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "plot"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "plot",
+        "csv",
+        "tsv"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "traces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trace"
+      }
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/axis"
+      }
+    }
+  },
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "required": [
+        "type",
+        "points",
+        "xaxis",
+        "yaxis"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "scatter"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "xaxis": {
+          "type": "string"
+        },
+        "yaxis": {
+          "type": "string"
+        }
+      }
+    },
+    "axis": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "linear",
+            "log"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
