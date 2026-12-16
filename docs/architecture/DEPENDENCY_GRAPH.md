@@ -56,7 +56,7 @@ The codebase is organized into the following modules:
 - **svg**: 1 file
 - **sysml**: 8 files
 - **tex**: 18 files
-- **worker**: 5 files
+- **worker**: 6 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
@@ -2334,6 +2334,14 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/worker/heap-flags.ts` - The heap flags of the host process, and the start of a worker under its own heap limit.
+
+**Exports:**
+- Interfaces: `StartedWorker`
+- Functions: `hostHeapFlags`, `startUnderOwnLimit`
+
+---
+
 ### `src/worker/protocol.ts` - The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the
 
 **Internal Dependencies:**
@@ -2354,6 +2362,7 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
+| `v8` | `setFlagsFromString` |
 | `worker_threads` | `Worker, WorkerOptions` |
 | `fs` | `mkdtempSync, rmdirSync` |
 | `os` | `tmpdir` |
@@ -2364,6 +2373,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./heap-flags.ts` | `hostHeapFlags, startUnderOwnLimit` | Import |
 | `../errors.ts` | `RenderError, withCleanupFailure` | Import |
 | `../timer.ts` | `checkDelay, startTimer` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
@@ -2508,10 +2518,10 @@ The codebase is organized into the following modules:
 | `src/timer` | 1 file | 10 files |
 | `src/options` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
+| `src/worker/run` | 9 files | 1 file |
 | `src/core` | 8 files | 1 file |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/mesh/read` | 3 files | 6 files |
-| `src/worker/run` | 8 files | 1 file |
 | `src/browser/profile` | 2 files | 6 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
@@ -2692,35 +2702,36 @@ graph TD
 
     subgraph Worker
         N97[entry]
-        N98[protocol]
-        N99[run]
-        N100[thrown]
-        N101[wasm-limit]
+        N98[heap-flags]
+        N99[protocol]
+        N100[run]
+        N101[thrown]
+        N102[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N102[compare-layout.mjs]
-        N103[make-sources.mjs]
-        N104[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N103[compare-layout.mjs]
+        N104[make-sources.mjs]
         N105[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N106[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N106[index.cjs]
+        N107[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N107[pinned.js]
-        N108[measure.mjs]
+        N108[pinned.js]
+        N109[measure.mjs]
     end
 
     N0 --> N3
-    N11 --> N98
+    N11 --> N99
     N11 --> N17
-    N12 --> N98
+    N12 --> N99
     N12 --> N17
     N13 --> N3
     N14 --> N3
@@ -2736,23 +2747,23 @@ graph TD
     N2 --> N5
     N2 --> N6
     N2 --> N8
+    N2 --> N100
     N2 --> N99
-    N2 --> N98
     N22 --> N3
-    N22 --> N98
+    N22 --> N99
     N22 --> N47
     N22 --> N25
     N22 --> N28
     N23 --> N17
     N23 --> N3
     N23 --> N0
-    N23 --> N98
+    N23 --> N99
     N23 --> N25
     N23 --> N28
     N23 --> N75
     N23 --> N76
     N24 --> N3
-    N24 --> N98
+    N24 --> N99
     N24 --> N25
     N24 --> N28
     N25 --> N3
@@ -2760,7 +2771,7 @@ graph TD
     N25 --> N26
     N27 --> N25
     N28 --> N77
-    N30 --> N98
+    N30 --> N99
     N30 --> N3
     N30 --> N17
     N30 --> N35
@@ -2780,18 +2791,18 @@ graph TD
     N36 --> N5
     N37 --> N3
     N37 --> N47
-    N37 --> N98
+    N37 --> N99
     N37 --> N42
     N38 --> N3
     N38 --> N23
-    N38 --> N98
+    N38 --> N99
     N38 --> N42
     N39 --> N3
-    N39 --> N98
+    N39 --> N99
     N39 --> N42
     N41 --> N43
     N42 --> N3
-    N42 --> N98
+    N42 --> N99
 ```
 
 ---
@@ -2801,14 +2812,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 491 |
+| Total Source Files | 496 |
 | Subsystems | 18 |
-| Total Lines of Code | 63778 |
-| Total Exports | 1122 |
+| Total Lines of Code | 64073 |
+| Total Exports | 1126 |
 | Total Re-exports | 210 |
 | Total Classes | 13 |
-| Total Interfaces | 200 |
-| Total Functions | 510 |
+| Total Interfaces | 201 |
+| Total Functions | 513 |
 | Total Type Guards | 10 |
 | Total Enums | 0 |
 | Type-only Imports | 146 |

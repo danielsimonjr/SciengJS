@@ -1,0 +1,164 @@
+{
+  "mutants": [
+    {
+      "id": "hf-1",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const tokens = [...(nodeOptions ?? \"\").split(/\\s+/), ...argv];",
+      "replacement": "const tokens = [...argv, ...(nodeOptions ?? \"\").split(/\\s+/)];",
+      "equivalent": null
+    },
+    {
+      "id": "hf-2",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const tokens = [...(nodeOptions ?? \"\").split(/\\s+/), ...argv];",
+      "replacement": "const tokens = [...(nodeOptions ?? \"\").split(\" \"), ...argv];",
+      "equivalent": null
+    },
+    {
+      "id": "hf-3",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const HEAP_FLAG = /^--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d+)$/;",
+      "replacement": "const HEAP_FLAG = /--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d+)$/;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-4",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const HEAP_FLAG = /^--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d+)$/;",
+      "replacement": "const HEAP_FLAG = /^--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d+)/;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-5",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const HEAP_FLAG = /^--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d+)$/;",
+      "replacement": "const HEAP_FLAG = /^--(max-old-space-size|max-heap-size)=(\\d+)$/;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-6",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const HEAP_FLAG = /^--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d+)$/;",
+      "replacement": "const HEAP_FLAG = /^--(max[-_]old[-_]space[-_]size|max[-_]heap[-_]size)=(\\d*)$/;",
+      "equivalent": "The text after `=` is then empty, `Number(\"\")` is 0, and a value of 0 drops out. The result is the same."
+    },
+    {
+      "id": "hf-7",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "values.set(`--${match[1]!.replace(/_/g, \"-\")}`, Number(match[2]));",
+      "replacement": "values.set(`--${match[1]!.replace(/_/, \"-\")}`, Number(match[2]));",
+      "equivalent": null
+    },
+    {
+      "id": "hf-8",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "values.set(`--${match[1]!.replace(/_/g, \"-\")}`, Number(match[2]));",
+      "replacement": "if (!values.has(`--${match[1]!.replace(/_/g, \"-\")}`)) values.set(`--${match[1]!.replace(/_/g, \"-\")}`, Number(match[2]));",
+      "equivalent": null
+    },
+    {
+      "id": "hf-9",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "if (value !== undefined && value > 0) {",
+      "replacement": "if (value !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "hf-10",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "if (value !== undefined && value > 0) {",
+      "replacement": "if (value !== undefined && value > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "hf-11",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "const HEAP_FLAG_NAMES = [\"--max-old-space-size\", \"--max-heap-size\"] as const;",
+      "replacement": "const HEAP_FLAG_NAMES = [\"--max-heap-size\", \"--max-old-space-size\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-12",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "  if (flags.length === 0) {\n    return start();\n  }",
+      "replacement": "  if (flags.length === 0) {\n    setFlag(\"\");\n    return start();\n  }",
+      "equivalent": null
+    },
+    {
+      "id": "hf-13",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "  if (starting === 0) {\n    for (const flag of flags) {\n      setFlag(`${flag.slice(0, flag.indexOf(\"=\"))}=0`);",
+      "replacement": "  if (starting >= 0) {\n    for (const flag of flags) {\n      setFlag(`${flag.slice(0, flag.indexOf(\"=\"))}=0`);",
+      "equivalent": null
+    },
+    {
+      "id": "hf-14",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "setFlag(`${flag.slice(0, flag.indexOf(\"=\"))}=0`);",
+      "replacement": "setFlag(`${flag.slice(0, flag.indexOf(\"=\"))}=1`);",
+      "equivalent": null
+    },
+    {
+      "id": "hf-15",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "    if (restored) return;",
+      "replacement": "    if (false) return;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-16",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "    if (starting === 0) {\n      for (const flag of flags) {\n        setFlag(flag);",
+      "replacement": "    if (starting >= 0) {\n      for (const flag of flags) {\n        setFlag(flag);",
+      "equivalent": null
+    },
+    {
+      "id": "hf-17",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "  } catch (err) {\n    restore();\n    throw err;",
+      "replacement": "  } catch (err) {\n    throw err;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-18",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "  worker.once(\"online\", restore);\n",
+      "replacement": "  ",
+      "equivalent": null
+    },
+    {
+      "id": "hf-19",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "  worker.once(\"error\", restore);\n",
+      "replacement": "  ",
+      "equivalent": null
+    },
+    {
+      "id": "hf-20",
+      "file": "src/worker/heap-flags.ts",
+      "test": "test/unit/worker-heap-flags.test.ts",
+      "original": "  worker.once(\"exit\", restore);\n",
+      "replacement": "  ",
+      "equivalent": null
+    }
+  ]
+}

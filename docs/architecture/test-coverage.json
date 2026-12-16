@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 142,
-    "totalTestFiles": 220,
-    "testedCount": 108,
+    "totalSourceFiles": 143,
+    "totalTestFiles": 221,
+    "testedCount": 109,
     "untestedCount": 34,
-    "coveragePercent": "76.1",
+    "coveragePercent": "76.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 142,
-      "testedActive": 108,
+      "activeFiles": 143,
+      "testedActive": 109,
       "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "76.1",
+      "percent": "76.2",
       "breakdown": {
         "active_untested": 34
       }
@@ -159,6 +159,7 @@
     "src/timer.ts",
     "src/types.ts",
     "src/version.ts",
+    "src/worker/heap-flags.ts",
     "src/worker/protocol.ts",
     "src/worker/run.ts",
     "src/worker/thrown.ts"
@@ -964,6 +965,9 @@
       "test/unit/version.test.ts"
     ],
     "src/worker/entry.ts": [],
+    "src/worker/heap-flags.ts": [
+      "test/unit/worker-heap-flags.test.ts"
+    ],
     "src/worker/protocol.ts": [
       "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts",
@@ -1976,6 +1980,9 @@
       "src/worker/run.ts",
       "src/browser/profile.ts",
       "src/browser/reap.ts"
+    ],
+    "test/unit/worker-heap-flags.test.ts": [
+      "src/worker/heap-flags.ts"
     ],
     "test/unit/worker-reap.test.ts": [
       "src/errors.ts",

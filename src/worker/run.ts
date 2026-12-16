@@ -1,3 +1,5 @@
+import { setFlagsFromString } from "node:v8";
+import { hostHeapFlags, startUnderOwnLimit } from "./heap-flags.ts";
 import { Worker, type WorkerOptions } from "node:worker_threads";
 import { mkdtempSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -124,11 +126,19 @@ export function constructWorker(
   }
 }
 
+/**
+ * The heap flags of the host, read one time. Bun has no V8 and does not apply the heap limit of a worker,
+ * so the list is empty there.
+ */
+const HOST_HEAP_FLAGS: readonly string[] = process.versions.bun === undefined ? hostHeapFlags(process.execArgv, process.env.NODE_OPTIONS) : [];
+
 function createDefaultWorker(entry: URL, data: WorkerJob, maxMemoryMb: number): Worker {
-  return constructWorker(
-    (options) => new Worker(entry, options),
-    { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb }, ...(data.ports === undefined ? {} : { transferList: [...data.ports] }) },
-    process.execArgv,
+  return startUnderOwnLimit(HOST_HEAP_FLAGS, setFlagsFromString, () =>
+    constructWorker(
+      (options) => new Worker(entry, options),
+      { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb }, ...(data.ports === undefined ? {} : { transferList: [...data.ports] }) },
+      process.execArgv,
+    ),
   );
 }
 
