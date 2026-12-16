@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="555" height="158" viewBox="0 0 555 158">
+<rect width="555" height="158" fill="#fff"/>
+<path d="M10 28H52.86M52.86 19H147.14M52.86 37H155.71M10 68.5H35.71M35.71 55H190M35.71 82H95.71M95.71 73H361.43M95.71 91H455.71M10 109H490M10 28V109M52.86 19V37M35.71 55V82M95.71 73V91" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square"/>
+<text x="153.14" y="23" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Human</text>
+<text x="161.71" y="41" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Chimpanzee</text>
+<text x="196" y="59" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Gorilla</text>
+<text x="367.43" y="77" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Orangutan</text>
+<text x="461.71" y="95" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Gibbon</text>
+<text x="496" y="113" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Macaque</text>
+<path d="M10 130H95.71M10 126V134M95.71 126V134" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="52.86" y="146" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">0.1</text>
+</svg>

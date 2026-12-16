@@ -409,6 +409,7 @@
         "exports": [
           "LINEAR_UNITS",
           "SYSML_VIEWS",
+          "NEWICK_LAYOUTS",
           "TITLE_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE",
@@ -428,6 +429,7 @@
         "constants": [
           "LINEAR_UNITS",
           "SYSML_VIEWS",
+          "NEWICK_LAYOUTS",
           "TITLE_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE"
@@ -1258,6 +1260,12 @@
           },
           {
             "file": "../bpmn/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../newick/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2163,6 +2171,12 @@
           },
           {
             "file": "../plot/touchstone.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../newick/reader.ts",
             "imports": [
               "*"
             ]
@@ -3287,6 +3301,8 @@
               "SequenceStructure",
               "SolidNode",
               "SolidStructure",
+              "TreeNode",
+              "TreeStructure",
               "Structure"
             ],
             "reExport": true
@@ -3367,6 +3383,8 @@
           "SequenceStructure",
           "SolidNode",
           "SolidStructure",
+          "TreeNode",
+          "TreeStructure",
           "Structure",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
@@ -3429,6 +3447,8 @@
           "SequenceStructure",
           "SolidNode",
           "SolidStructure",
+          "TreeNode",
+          "TreeStructure",
           "Structure",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
@@ -6934,6 +6954,423 @@
         ]
       }
     },
+    "newick": {
+      "src/newick/backend-json.ts": {
+        "description": "Renders one Newick source to json: the tree schema of the structure output. The output runs no layout, so it gives",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "TreeNode",
+              "TreeStructure"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNewick",
+              "NewickTree"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "newickToTree",
+          "render"
+        ],
+        "functions": [
+          "newickToTree",
+          "render"
+        ]
+      },
+      "src/newick/backend-pdf.ts": {
+        "description": "Renders one Newick source to pdf: the SVG of the tree, then the pdf of that SVG in the browser stage. The page has",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readNewickLayout",
+              "renderNewickSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/newick/backend-png.ts": {
+        "description": "Renders one Newick source to PNG: the SVG of the tree, then the raster stage at the option scale. The raster stage",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readNewickLayout",
+              "renderNewickSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/newick/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readNewickLayout",
+              "renderNewickSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/newick/draw.ts": {
+        "description": "The layout and the SVG writer of a Newick tree. Each step is a loop across the flat node list, with no recursion: a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "NEWICK_LAYOUTS"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "NewickNode",
+              "NewickTree"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "layoutTree",
+          "scaleBarLength",
+          "drawNewickTree"
+        ],
+        "interfaces": [
+          "TreeLayout",
+          "NewickDrawing"
+        ],
+        "functions": [
+          "layoutTree",
+          "scaleBarLength",
+          "drawNewickTree"
+        ]
+      },
+      "src/newick/index.ts": {
+        "description": "The public surface of the Newick stage. The surface holds the reader of the Newick grammar, the layout and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNewick",
+              "MAX_NAME_CHARS",
+              "MAX_NEWICK_LEAVES",
+              "MAX_NEWICK_NODES",
+              "NewickNode",
+              "NewickTree"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawNewickTree",
+              "layoutTree",
+              "scaleBarLength",
+              "NewickDrawing",
+              "NewickLayout",
+              "TreeLayout"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readNewickLayout",
+              "renderNewickSvg",
+              "NewickSvg"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "NEWICK_LAYOUTS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./backend-json.ts",
+            "imports": [
+              "newickToTree"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readNewick",
+          "MAX_NAME_CHARS",
+          "MAX_NEWICK_LEAVES",
+          "MAX_NEWICK_NODES",
+          "NewickNode",
+          "NewickTree",
+          "drawNewickTree",
+          "layoutTree",
+          "scaleBarLength",
+          "NewickDrawing",
+          "NewickLayout",
+          "TreeLayout",
+          "readNewickLayout",
+          "renderNewickSvg",
+          "NewickSvg",
+          "NEWICK_LAYOUTS",
+          "newickToTree"
+        ],
+        "reExported": [
+          "readNewick",
+          "MAX_NAME_CHARS",
+          "MAX_NEWICK_LEAVES",
+          "MAX_NEWICK_NODES",
+          "NewickNode",
+          "NewickTree",
+          "drawNewickTree",
+          "layoutTree",
+          "scaleBarLength",
+          "NewickDrawing",
+          "NewickLayout",
+          "TreeLayout",
+          "readNewickLayout",
+          "renderNewickSvg",
+          "NewickSvg",
+          "NEWICK_LAYOUTS",
+          "newickToTree"
+        ]
+      },
+      "src/newick/reader.ts": {
+        "description": "The reader of the Newick grammar of the design section \"Newick\". The reader is one loop with its own stack of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_NEWICK_LEAVES",
+          "MAX_NEWICK_NODES",
+          "MAX_NAME_CHARS",
+          "readNewick"
+        ],
+        "interfaces": [
+          "NewickNode",
+          "NewickTree"
+        ],
+        "functions": [
+          "readNewick"
+        ],
+        "constants": [
+          "MAX_NEWICK_LEAVES",
+          "MAX_NEWICK_NODES",
+          "MAX_NAME_CHARS"
+        ]
+      },
+      "src/newick/render.ts": {
+        "description": "Renders one Newick source to SVG: the reader, the drawing, then the sanitiser of the SVG output. The warnings of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "NEWICK_LAYOUTS"
+            ]
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawNewickTree",
+              "NewickLayout"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNewick"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readNewickLayout",
+          "renderNewickSvg"
+        ],
+        "interfaces": [
+          "NewickSvg"
+        ],
+        "functions": [
+          "readNewickLayout",
+          "renderNewickSvg"
+        ]
+      }
+    },
     "plot": {
       "src/plot/backend-html.ts": {
         "description": "backend-html module",
@@ -7751,7 +8188,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of four schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of five schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -7772,7 +8209,9 @@
           "PlotAxis",
           "PlotStructure",
           "SolidNode",
-          "SolidStructure"
+          "SolidStructure",
+          "TreeNode",
+          "TreeStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -10415,6 +10854,19 @@
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",
         "src/mesh/wall-clearance.ts"
+      ]
+    },
+    {
+      "name": "Newick",
+      "files": [
+        "src/newick/backend-json.ts",
+        "src/newick/backend-pdf.ts",
+        "src/newick/backend-png.ts",
+        "src/newick/backend-svg.ts",
+        "src/newick/draw.ts",
+        "src/newick/index.ts",
+        "src/newick/reader.ts",
+        "src/newick/render.ts"
       ]
     },
     {

@@ -82,11 +82,20 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     }),
     options: { lenient: true },
   }),
+  // A name in quotes holds each character. The source cuts a long payload below the name limit.
+  "newick rectangular": (p) => ({ type: "newick", source: newickSource(p) }),
+  "newick cladogram": (p) => ({ type: "newick", source: newickSource(p), options: { layout: "cladogram" } }),
   wavedrom: (p) => ({
     type: "wavedrom",
     source: JSON.stringify({ signal: [[p.slice(0, 256), { name: p.slice(0, 256), wave: "=3x", data: [p.slice(0, 256), p.slice(0, 256)] }]], [p.slice(0, 64)]: p }),
   }),
 };
+
+/** A Newick source that puts the payload into the name of a leaf, of a group and of the root. */
+function newickSource(p: string): string {
+  const name = `'${p.slice(0, 120).replace(/'/g, "''")}'`;
+  return `((${name}:1,B:2)${name}:1,C:3)${name};`;
+}
 
 /** An XML attribute value that the reader decodes to the payload. A tab and a line end are references, so the name keeps them. */
 const xmlValue = (p: string): string =>
@@ -186,6 +195,7 @@ describe("F15: one rule for a character that XML 1.0 forbids, in every stage", (
     ["sysml", { type: "sysml", source: `part def V { attribute n = "a${C1}b"; }` }],
     ["plot", { type: "plot", source: JSON.stringify({ data: [{ type: "scatter", x: [1], y: [1] }], layout: { title: { text: `a${C1}b` } } }) }],
     ["wavedrom", { type: "wavedrom", source: JSON.stringify({ signal: [{ name: `a${C1}b`, wave: "0" }] }) }],
+    ["newick", { type: "newick", source: `('a${C1}b':1,C:2);` }],
   ];
   for (const [stage, req] of cases) {
     test(`${stage}: the character becomes U+FFFD with one warning`, async () => {

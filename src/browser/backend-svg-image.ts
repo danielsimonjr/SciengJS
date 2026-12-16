@@ -27,6 +27,7 @@ export const SVG_BACKENDS: Partial<Record<InputType, () => Promise<SvgBackend>>>
   wavedrom: () => import("../wavedrom/backend-svg.ts"),
   bpmn: () => import("../bpmn/backend-svg.ts"),
   touchstone: () => import("../plot/backend-svg.ts"),
+  newick: () => import("../newick/backend-svg.ts"),
 };
 
 /**

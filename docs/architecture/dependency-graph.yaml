@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 601
+  totalFiles: 614
   totalModules: 3
-  totalExports: 1509
+  totalExports: 1551
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1054,6 +1054,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/newick/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
       exports:
         - SVG_BACKENDS
         - render
@@ -1508,6 +1512,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/plot/touchstone.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/newick/reader.ts
           imports:
             - '*'
           typeOnly: false
@@ -2272,6 +2280,8 @@ modules:
             - SequenceStructure
             - SolidNode
             - SolidStructure
+            - TreeNode
+            - TreeStructure
             - Structure
           typeOnly: false
         - file: src/structure/schemas.ts
@@ -2339,6 +2349,8 @@ modules:
         - SequenceStructure
         - SolidNode
         - SolidStructure
+        - TreeNode
+        - TreeStructure
         - Structure
         - STRUCTURE_SCHEMAS
         - loadConfig
@@ -4317,6 +4329,248 @@ modules:
         - MAX_NESTING
         - nestingError
         - stackOverflowError
+    src/newick/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - TreeNode
+            - TreeStructure
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/newick/reader.ts
+          imports:
+            - readNewick
+            - NewickTree
+          typeOnly: false
+      exports:
+        - newickToTree
+        - render
+    src/newick/backend-pdf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - MAX_SIDE
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/newick/render.ts
+          imports:
+            - readNewickLayout
+            - renderNewickSvg
+          typeOnly: false
+      exports:
+        - render
+    src/newick/backend-png.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/backend-png.ts
+          imports:
+            - readScale
+            - svgDocumentToPng
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/newick/render.ts
+          imports:
+            - readNewickLayout
+            - renderNewickSvg
+          typeOnly: false
+      exports:
+        - render
+    src/newick/backend-svg.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/newick/render.ts
+          imports:
+            - readNewickLayout
+            - renderNewickSvg
+          typeOnly: false
+      exports:
+        - render
+    src/newick/draw.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - NEWICK_LAYOUTS
+          typeOnly: true
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+          typeOnly: false
+        - file: src/newick/reader.ts
+          imports:
+            - NewickNode
+            - NewickTree
+          typeOnly: true
+      exports:
+        - NewickLayout
+        - TreeLayout
+        - NewickDrawing
+        - layoutTree
+        - scaleBarLength
+        - drawNewickTree
+    src/newick/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/newick/reader.ts
+          imports:
+            - readNewick
+            - MAX_NAME_CHARS
+            - MAX_NEWICK_LEAVES
+            - MAX_NEWICK_NODES
+            - NewickNode
+            - NewickTree
+          typeOnly: false
+        - file: src/newick/draw.ts
+          imports:
+            - drawNewickTree
+            - layoutTree
+            - scaleBarLength
+            - NewickDrawing
+            - NewickLayout
+            - TreeLayout
+          typeOnly: false
+        - file: src/newick/render.ts
+          imports:
+            - readNewickLayout
+            - renderNewickSvg
+            - NewickSvg
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - NEWICK_LAYOUTS
+          typeOnly: false
+        - file: src/newick/backend-json.ts
+          imports:
+            - newickToTree
+          typeOnly: false
+      exports:
+        - readNewick
+        - MAX_NAME_CHARS
+        - MAX_NEWICK_LEAVES
+        - MAX_NEWICK_NODES
+        - NewickNode
+        - NewickTree
+        - drawNewickTree
+        - layoutTree
+        - scaleBarLength
+        - NewickDrawing
+        - NewickLayout
+        - TreeLayout
+        - readNewickLayout
+        - renderNewickSvg
+        - NewickSvg
+        - NEWICK_LAYOUTS
+        - newickToTree
+    src/newick/reader.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/nesting.ts
+          imports:
+            - MAX_NESTING
+            - nestingError
+          typeOnly: false
+      exports:
+        - MAX_NEWICK_LEAVES
+        - MAX_NEWICK_NODES
+        - MAX_NAME_CHARS
+        - NewickNode
+        - NewickTree
+        - readNewick
+    src/newick/render.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - holdsForbiddenChar
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - NEWICK_LAYOUTS
+          typeOnly: false
+        - file: src/newick/draw.ts
+          imports:
+            - drawNewickTree
+            - NewickLayout
+          typeOnly: false
+        - file: src/newick/reader.ts
+          imports:
+            - readNewick
+          typeOnly: false
+      exports:
+        - NewickSvg
+        - readNewickLayout
+        - renderNewickSvg
     src/options.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4359,6 +4613,7 @@ modules:
         - OptionSpec
         - LINEAR_UNITS
         - SYSML_VIEWS
+        - NEWICK_LAYOUTS
         - TITLE_MAX
         - TABLE_TITLE_MAX
         - OPTION_TABLE
@@ -4925,6 +5180,8 @@ modules:
         - PlotStructure
         - SolidNode
         - SolidStructure
+        - TreeNode
+        - TreeStructure
         - Structure
     src/structure/write.ts:
       externalDependencies: []
@@ -6449,6 +6706,30 @@ modules:
         - file: test/support/test-registry.ts
           imports:
             - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-newick.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/newick/backend-json.ts
+          imports:
+            - newickToTree
+          typeOnly: false
+        - file: src/newick/reader.ts
+          imports:
+            - readNewick
+          typeOnly: false
+        - file: src/newick/render.ts
+          imports:
+            - renderNewickSvg
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - writeStructure
           typeOnly: false
       exports: []
     test/corpus/regenerate-sysml.ts:
@@ -11901,6 +12182,165 @@ modules:
             - rejectionOf
           typeOnly: false
       exports: []
+    test/unit/newick-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - MAX_SIDE
+          typeOnly: false
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/newick/backend-json.ts
+          imports:
+            - newickToTree
+            - render
+          typeOnly: false
+        - file: src/newick/backend-pdf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/newick/backend-svg.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/newick/reader.ts
+          imports:
+            - readNewick
+          typeOnly: false
+        - file: src/newick/render.ts
+          imports:
+            - renderNewickSvg
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/newick-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/newick/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/newick/render.ts
+          imports:
+            - renderNewickSvg
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
+    test/unit/newick-draw.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/newick/draw.ts
+          imports:
+            - drawNewickTree
+            - layoutTree
+            - scaleBarLength
+          typeOnly: false
+        - file: src/newick/reader.ts
+          imports:
+            - readNewick
+          typeOnly: false
+        - file: src/newick/render.ts
+          imports:
+            - readNewickLayout
+            - renderNewickSvg
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
+    test/unit/newick-reader.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/nesting.ts
+          imports:
+            - MAX_NESTING
+          typeOnly: false
+        - file: src/newick/reader.ts
+          imports:
+            - MAX_NAME_CHARS
+            - MAX_NEWICK_LEAVES
+            - MAX_NEWICK_NODES
+            - readNewick
+            - NewickNode
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
     test/unit/no-bun-api.test.ts:
       externalDependencies:
         - bun:test
@@ -14057,33 +14497,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 601
-  totalSourceFiles: 601
+  totalTypeScriptFiles: 614
+  totalSourceFiles: 614
   totalModules: 3
-  totalLinesOfCode: 81142
-  totalExports: 1509
-  entryRoots: 188
-  reachableFiles: 189
+  totalLinesOfCode: 82732
+  totalExports: 1551
+  entryRoots: 196
+  reachableFiles: 197
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 202
+  totalTypeOnlyImports: 209
   noImporterFileCount: 8
-  unusedExportsCount: 89
+  unusedExportsCount: 90
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 263
-  totalFunctions: 637
+  totalInterfaces: 270
+  totalFunctions: 648
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 199
-  totalReExports: 324
+  totalConstants: 203
+  totalReExports: 343
 reachability:
   roots:
     - src/index.ts
@@ -14099,6 +14539,7 @@ reachability:
     - src/sysml/index.ts
     - src/wavedrom/index.ts
     - src/bpmn/index.ts
+    - src/newick/index.ts
     - src/tex/index.ts
     - src/assets.ts
     - src/batch.ts
@@ -14210,6 +14651,13 @@ reachability:
     - src/mesh/viewer.ts
     - src/mesh/wall-clearance.ts
     - src/nesting.ts
+    - src/newick/backend-json.ts
+    - src/newick/backend-pdf.ts
+    - src/newick/backend-png.ts
+    - src/newick/backend-svg.ts
+    - src/newick/draw.ts
+    - src/newick/reader.ts
+    - src/newick/render.ts
     - src/options.ts
     - src/pairs.ts
     - src/plot/backend-html.ts
@@ -14274,7 +14722,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 189
+  reachableCount: 197
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

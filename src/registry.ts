@@ -183,6 +183,12 @@ export const DEFAULT_REGISTRY: Registry = {
   "touchstone:pdf": { backend: "plot/svg+browser/chromium", moduleUrl: backendUrl("plot/backend-pdf") },
   "touchstone:html": { backend: "plot/plotly", moduleUrl: backendUrl("plot/backend-html") },
   "touchstone:json": { backend: "plot/structure", moduleUrl: backendUrl("plot/backend-json") },
+  "newick:svg": { backend: "newick/svg", moduleUrl: backendUrl("newick/backend-svg") },
+  "newick:png": { backend: "newick/svg+raster/resvg", moduleUrl: backendUrl("newick/backend-png") },
+  "newick:pdf": { backend: "newick/svg+browser/chromium", moduleUrl: backendUrl("newick/backend-pdf") },
+  "newick:webp": { backend: "newick/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "newick:jpeg": { backend: "newick/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "newick:json": { backend: "newick/structure", moduleUrl: backendUrl("newick/backend-json") },
 };
 
 /** Builds the registry key of a pair. */

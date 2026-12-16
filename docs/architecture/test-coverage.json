@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 195,
-    "totalTestFiles": 264,
-    "testedCount": 153,
-    "untestedCount": 42,
-    "coveragePercent": "78.5",
+    "totalSourceFiles": 203,
+    "totalTestFiles": 268,
+    "testedCount": 159,
+    "untestedCount": 44,
+    "coveragePercent": "78.3",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 195,
-      "testedActive": 153,
-      "activeUntested": 42,
+      "activeFiles": 203,
+      "testedActive": 159,
+      "activeUntested": 44,
       "excludedTotal": 0,
-      "percent": "78.5",
+      "percent": "78.3",
       "breakdown": {
-        "active_untested": 42
+        "active_untested": 44
       }
     }
   },
@@ -38,6 +38,8 @@
     "src/mermaid/index.ts",
     "src/mermaid/line-reader.ts",
     "src/mesh/holes.ts",
+    "src/newick/backend-png.ts",
+    "src/newick/index.ts",
     "src/plot/backend-html.ts",
     "src/plot/backend-png.ts",
     "src/plot/backend-svg.ts",
@@ -161,6 +163,12 @@
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
     "src/nesting.ts",
+    "src/newick/backend-json.ts",
+    "src/newick/backend-pdf.ts",
+    "src/newick/backend-svg.ts",
+    "src/newick/draw.ts",
+    "src/newick/reader.ts",
+    "src/newick/render.ts",
     "src/options.ts",
     "src/pairs.ts",
     "src/plot/backend-json.ts",
@@ -269,6 +277,7 @@
       "test/unit/browser-element.test.ts",
       "test/unit/browser-input.test.ts",
       "test/unit/image-formats.test.ts",
+      "test/unit/newick-backends.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -346,6 +355,7 @@
     "src/check/stages.ts": [
       "test/unit/check-stages.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/newick-backends.test.ts",
       "test/unit/plot-touchstone-render.test.ts"
     ],
     "src/chem/backend-pdf.ts": [
@@ -438,6 +448,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/newick-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
@@ -975,7 +986,33 @@
       "test/unit/markdown-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/newick-reader.test.ts",
       "test/unit/wavedrom-reader.test.ts"
+    ],
+    "src/newick/backend-json.ts": [
+      "test/unit/newick-backends.test.ts",
+      "test/unit/newick-corpus.test.ts"
+    ],
+    "src/newick/backend-pdf.ts": [
+      "test/unit/newick-backends.test.ts"
+    ],
+    "src/newick/backend-png.ts": [],
+    "src/newick/backend-svg.ts": [
+      "test/unit/newick-backends.test.ts"
+    ],
+    "src/newick/draw.ts": [
+      "test/unit/newick-draw.test.ts"
+    ],
+    "src/newick/index.ts": [],
+    "src/newick/reader.ts": [
+      "test/unit/newick-backends.test.ts",
+      "test/unit/newick-draw.test.ts",
+      "test/unit/newick-reader.test.ts"
+    ],
+    "src/newick/render.ts": [
+      "test/unit/newick-backends.test.ts",
+      "test/unit/newick-corpus.test.ts",
+      "test/unit/newick-draw.test.ts"
     ],
     "src/options.ts": [
       "test/integration/browser-egress.test.ts",
@@ -1121,6 +1158,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/newick-backends.test.ts",
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
@@ -1226,6 +1264,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/newick-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
@@ -1285,6 +1324,7 @@
       "test/unit/mermaid-xml.test.ts",
       "test/unit/mesh-drawing-svg.test.ts",
       "test/unit/mesh-file-drawing.test.ts",
+      "test/unit/newick-draw.test.ts",
       "test/unit/structure-json.test.ts",
       "test/unit/structure-write.test.ts",
       "test/unit/svg-animation.test.ts",
@@ -1501,6 +1541,7 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
+      "test/unit/newick-backends.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/structure-json.test.ts",
@@ -2559,6 +2600,33 @@
       "src/browser/reap.ts",
       "src/mermaid/common.ts"
     ],
+    "test/unit/newick-backends.test.ts": [
+      "src/browser/input.ts",
+      "src/check/stages.ts",
+      "src/core.ts",
+      "src/newick/backend-json.ts",
+      "src/newick/backend-pdf.ts",
+      "src/newick/backend-svg.ts",
+      "src/newick/reader.ts",
+      "src/newick/render.ts",
+      "src/registry.ts",
+      "src/structure/schemas.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/newick-corpus.test.ts": [
+      "src/newick/backend-json.ts",
+      "src/newick/render.ts"
+    ],
+    "test/unit/newick-draw.test.ts": [
+      "src/newick/draw.ts",
+      "src/newick/reader.ts",
+      "src/newick/render.ts",
+      "src/svg/safe.ts"
+    ],
+    "test/unit/newick-reader.test.ts": [
+      "src/nesting.ts",
+      "src/newick/reader.ts"
+    ],
     "test/unit/no-bun-api.test.ts": [],
     "test/unit/no-sandbox-flag.test.ts": [],
     "test/unit/options-contract.test.ts": [
@@ -3049,6 +3117,14 @@
     },
     {
       "file": "src/mesh/holes.ts",
+      "category": null
+    },
+    {
+      "file": "src/newick/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/newick/index.ts",
       "category": null
     },
     {

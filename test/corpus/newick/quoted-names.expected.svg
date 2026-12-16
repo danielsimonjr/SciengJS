@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="653" height="140" viewBox="0 0 653 140">
+<rect width="653" height="140" fill="#fff"/>
+<path d="M10 19H330M10 37H490M10 64H170M170 55H330M170 73H410M10 91H90M10 19V91M170 55V73" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square"/>
+<text x="13" y="58.5" text-anchor="start" font-family="sans-serif" font-size="10" fill="#000">the root</text>
+<text x="336" y="23" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Homo sapiens</text>
+<text x="496" y="41" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">it&apos;s &lt;b&gt;&amp;amp;&lt;/b&gt; &quot;x&quot;</text>
+<text x="173" y="67.5" text-anchor="start" font-family="sans-serif" font-size="10" fill="#000">inner name</text>
+<text x="336" y="59" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">Pan troglodytes</text>
+<text x="416" y="77" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">under_score (kept)</text>
+<path d="M10 112H90M10 108V116M90 108V116" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="50" y="128" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">0.05</text>
+</svg>

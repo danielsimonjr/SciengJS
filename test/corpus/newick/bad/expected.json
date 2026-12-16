@@ -1,0 +1,19 @@
+{
+  "bad-length.nwk": { "code": "E_INPUT", "message": "line 2: a \":\" needs a branch length, a decimal number", "line": 2, "column": 4 },
+  "comma-outside.nwk": { "code": "E_INPUT", "message": "line 1: \",\" outside a group", "line": 1, "column": 10 },
+  "deep-nesting.nwk": { "code": "E_LIMIT", "message": "the Newick tree nests deeper than 256 levels", "line": 1, "column": 257 },
+  "empty.nwk": { "code": "E_INPUT", "message": "line 2: the tree does not end with \";\"", "line": 2, "column": 1 },
+  "extra-close.nwk": { "code": "E_INPUT", "message": "line 1: \")\" with no open group", "line": 1, "column": 10 },
+  "infinite-length.nwk": { "code": "E_INPUT", "message": "line 1: the branch length 1e400 is not a finite number", "line": 1, "column": 4 },
+  "long-name.nwk": { "code": "E_LIMIT", "message": "a name has more than 256 characters", "line": 1, "column": 4 },
+  "nexus.nwk": { "code": "E_INPUT", "message": "line 2: unexpected \"b\" after a node; a \",\", a \")\" or a \";\" must follow", "line": 2, "column": 1 },
+  "no-end-mark.nwk": { "code": "E_INPUT", "message": "line 2: the tree does not end with \";\"", "line": 2, "column": 1 },
+  "no-length.nwk": { "code": "E_INPUT", "message": "line 1: a \":\" needs a branch length, a decimal number", "line": 1, "column": 4 },
+  "open-comment.nwk": { "code": "E_INPUT", "message": "line 1: a comment has no closing \"]\"", "line": 1, "column": 6 },
+  "open-group.nwk": { "code": "E_INPUT", "message": "line 1: a group is not closed at \";\"", "line": 1, "column": 17 },
+  "open-quote.nwk": { "code": "E_INPUT", "message": "line 2: a name in quotes has no closing quote", "line": 2, "column": 2 },
+  "too-many-leaves.nwk": { "code": "E_LIMIT", "message": "the tree has more than 2000 leaves", "line": 1, "column": 10892 },
+  "too-many-nodes.nwk": { "code": "E_LIMIT", "message": "the tree has more than 8000 nodes", "line": 1, "column": 15996 },
+  "two-names.nwk": { "code": "E_INPUT", "message": "line 2: unexpected \"C\" after a node; a \",\", a \")\" or a \";\" must follow", "line": 2, "column": 4 },
+  "two-trees.nwk": { "code": "E_INPUT", "message": "line 2: text after the \";\" of the tree; a source holds one tree", "line": 2, "column": 1 }
+}

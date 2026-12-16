@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sysml", "bpmn", "touchstone", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sysml", "bpmn", "touchstone", "newick", "cad"] as const satisfies readonly InputType[];
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -98,6 +98,12 @@ const checkTouchstoneSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...touchstoneToFigure(source).warnings);
 };
 
+/** The Newick reader reads the source, with no layout. The reader stops at the first fault. */
+const checkNewickSource: StageCheck = async (source) => {
+  const { readNewick } = await import("../newick/reader.ts");
+  readNewick(source);
+};
+
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
 const checkCadSource: StageCheck = async (source, limits) => {
   const { parseCadDocument } = await import("../mesh/cad-document.ts");
@@ -112,6 +118,7 @@ const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
   sysml: checkSysmlSource,
   bpmn: checkBpmnSource,
   touchstone: checkTouchstoneSource,
+  newick: checkNewickSource,
   cad: checkCadSource,
 };
 

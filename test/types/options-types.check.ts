@@ -59,6 +59,17 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "wavedrom", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error a number given as a text
   void render({ type: "wavedrom", source: "", format: "png", options: { scale: "2" } });
+  // newick
+  void render({ type: "newick", source: "", format: "svg", options: { layout: "cladogram" } });
+  void render({ type: "newick", source: "", format: "png", options: { layout: "rectangular", scale: 2 } });
+  void render({ type: "newick", source: "", format: "webp", options: { layout: "cladogram", scale: 2, quality: 80 } });
+  void render({ type: "newick", source: "", format: "json", options: {} });
+  // @ts-expect-error layout is rectangular or cladogram
+  void render({ type: "newick", source: "", format: "svg", options: { layout: "radial" } });
+  // @ts-expect-error newick:json takes no option
+  void render({ type: "newick", source: "", format: "json", options: { layout: "cladogram" } });
+  // @ts-expect-error newick:svg takes no scale
+  void render({ type: "newick", source: "", format: "svg", options: { scale: 2 } });
   // bpmn
   void render({ type: "bpmn", source: "", format: "png", options: { scale: 2 } });
   // @ts-expect-error bpmn:svg takes no option

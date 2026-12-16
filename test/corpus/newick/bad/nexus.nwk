@@ -1,0 +1,4 @@
+#NEXUS
+begin trees;
+  tree t = (A,B);
+end;

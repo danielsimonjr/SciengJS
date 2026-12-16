@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/tree.schema.json",
+  "title": "The tree structure output of sciengjs: the nodes of a Newick tree as a flat list, the root first and a parent before its children.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "nodes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tree"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "newick"
+      ]
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "length": {
+          "type": "number"
+        },
+        "support": {
+          "type": "number"
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

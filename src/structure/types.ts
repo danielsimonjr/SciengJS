@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of four schemas.
- * The package ships the same four schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of five schemas.
+ * The package ships the same five schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the four schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the five schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -164,5 +164,23 @@ export interface SolidStructure {
   area: number;
 }
 
+/** One node of a tree. `children` holds the positions of its children in the node list. A node with no `children` is a leaf. */
+export interface TreeNode {
+  name?: string;
+  /** The branch length of the source. The number can be negative. */
+  length?: number;
+  /** The support value of an internal node. */
+  support?: number;
+  children?: number[];
+}
+
+/** The `tree` schema: the output of newick. The node list is flat, the parent before its children, and the root is first. */
+export interface TreeStructure {
+  schema: "tree";
+  version: typeof STRUCTURE_VERSION;
+  source: "newick";
+  nodes: TreeNode[];
+}
+
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure;

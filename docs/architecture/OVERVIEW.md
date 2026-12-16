@@ -2,14 +2,14 @@
 
 `@danielsimonjr/sciengjs` is a TypeScript library. The library renders science and engineering sources to SVG, PNG, PDF, HTML, Markdown, GLB, STL, 3MF and DXF. The library runs on the local machine. The library sends no source to a web service.
 
-Status: each stage of the design exists. The stages are graph, raster, mermaid, math, plot, sysml, bpmn, wavedrom, tex, browser, html and mesh. The registry `src/pairs.ts` lists each pair of an input type and an output format. A pair with no backend rejects with `E_UNSUPPORTED`. A pair that needs the browser stage rejects with `E_STAGE_MISSING` when no browser is set. `capabilities` tells which pairs are ready on the host.
+Status: each stage of the design exists. The stages are graph, raster, mermaid, math, plot, sysml, bpmn, wavedrom, newick, tex, browser, html and mesh. The registry `src/pairs.ts` lists each pair of an input type and an output format. A pair with no backend rejects with `E_UNSUPPORTED`. A pair that needs the browser stage rejects with `E_STAGE_MISSING` when no browser is set. `capabilities` tells which pairs are ready on the host.
 
 ## What the engine does
 
 - It accepts a source and an output format. The render returns the bytes, the MIME type, the backend name and the warnings.
 - It rejects an unsupported pair with `E_UNSUPPORTED`. It never falls back to another format.
 - The engine draws Mermaid class, state and sequence diagrams itself. The graph stage draws a class diagram and a state diagram. The engine draws a sequence diagram with its own layout. Other Mermaid diagram types go to the browser stage, which runs the pinned Mermaid build.
-- It treats each source as untrusted. The graph, mermaid, plot, wavedrom and tex stages pass each SVG that they make through `sanitizeSvg` in `src/svg/safe.ts`. The sysml and bpmn stages reach it through the graph stage. The browser stage blocks every network request except the page and the pinned assets.
+- It treats each source as untrusted. The graph, mermaid, plot, wavedrom, newick and tex stages pass each SVG that they make through `sanitizeSvg` in `src/svg/safe.ts`. The sysml and bpmn stages reach it through the graph stage. The browser stage blocks every network request except the page and the pinned assets.
 - It runs each render in a worker thread. A render that passes its time limit ends with `E_TIMEOUT`. A render that passes its heap limit ends with `E_LIMIT`.
 - It reads its settings from a configuration file, from environment variables and from the call options. The precedence is: call option, environment, file, default.
 
@@ -35,6 +35,7 @@ Status: each stage of the design exists. The stages are graph, raster, mermaid, 
 | `src/plot/` | The plot stage: the reader of the Plotly JSON subset, the tick algorithm, the control plots, and the SVG, PNG, PDF and HTML backends. |
 | `src/sysml/` | The SysML stage: the tokenizer and parser of the SysML v2 subset, the bdd, ibd and requirements views to DOT, the SVG render, and the SVG, PNG and PDF backends. |
 | `src/bpmn/` | The BPMN stage: the strict XML reader, the mapper of the BPMN 2.0 subset, the DOT writer, the SVG render, and the SVG, PNG and PDF backends. |
+| `src/newick/` | The Newick stage: the reader of the Newick grammar, the layout and the SVG writer of a tree, and the SVG, PNG, PDF and JSON backends. |
 | `src/wavedrom/` | The WaveDrom stage: the reader of the WaveJSON subset, the layout and the SVG writer of a timing diagram, and the SVG, PNG and PDF backends. |
 | `src/tex/` | The tex stage: the own WASM build of `tex.web` with `etex.ch`, the bundle download and check, the package detection, the preamble reader, the file tree and host of the engine, the DVI to SVG converter, and the SVG, PNG and PDF backends. `bundles.json` pins the bundles. `libraries.json` lists the TikZ and pgf libraries. |
 | `src/browser/` | The browser stage: the Chrome DevTools Protocol client, the browser flags and profile, the refusing proxy, the pinned Mermaid and Three.js assets, the page render, and the PNG and PDF backends. |
@@ -66,9 +67,9 @@ The table lists `repo-tools map` metrics. `repo-tools map` parses each source fi
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 601 | repo-tools map |
-| totalLinesOfCode | 81142 | repo-tools map |
-| totalExports | 1509 | repo-tools map |
-| totalTypeOnlyImports | 202 | repo-tools map |
+| totalSourceFiles | 614 | repo-tools map |
+| totalLinesOfCode | 82732 | repo-tools map |
+| totalExports | 1551 | repo-tools map |
+| totalTypeOnlyImports | 209 | repo-tools map |
 | totalModules | 3 | repo-tools map |
-| entryRoots | 188 | repo-tools map |
+| entryRoots | 196 | repo-tools map |
