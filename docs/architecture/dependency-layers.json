@@ -3849,7 +3849,7 @@
         ]
       },
       "src/mesh/backend-pdf.ts": {
-        "description": "Draws the SVG of the third-angle drawing of a CAD document. The views come from one solid build. A model that does",
+        "description": "Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -3889,13 +3889,17 @@
           {
             "file": "./backend-glb.ts",
             "imports": [
-              "readCadRequest"
+              "GlbDeps",
+              "readCadRequest",
+              "readMeshes"
             ]
           },
           {
             "file": "./cad-build.ts",
             "imports": [
-              "drawCadViews"
+              "CadViews",
+              "drawCadViews",
+              "drawMeshViews"
             ]
           },
           {
@@ -4015,7 +4019,7 @@
         ]
       },
       "src/mesh/backend-svg.ts": {
-        "description": "Renders a CAD document to the SVG of the third-angle drawing. The worker calls this function. The drawing is the one",
+        "description": "Renders a CAD document, or a STEP, IGES or BREP file, to the SVG of the third-angle drawing. The worker calls this",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4030,6 +4034,13 @@
             "imports": [
               "BackendOutput",
               "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "GlbDeps"
             ],
             "typeOnly": true
           },
@@ -4166,6 +4177,7 @@
           "drawCad",
           "drawMeshes",
           "drawCadViews",
+          "drawMeshViews",
           "WALL_SECTIONS",
           "measureCad"
         ],
@@ -4182,6 +4194,7 @@
           "drawCad",
           "drawMeshes",
           "drawCadViews",
+          "drawMeshViews",
           "measureCad"
         ],
         "constants": [

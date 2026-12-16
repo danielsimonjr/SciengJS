@@ -125,6 +125,8 @@ if (cadDxf.mime !== "image/vnd.dxf" || !new TextDecoder().decode(cadDxf.bytes).i
 const cadSvg = await render({ type: "cad", source: cadSource, format: "svg", options: { title: "smoke" } }, {});
 const cadSvgText = new TextDecoder().decode(cadSvg.bytes);
 if (cadSvg.mime !== "image/svg+xml" || !cadSvgText.startsWith("<svg") || !cadSvgText.includes(">smoke<")) throw new Error("cad to svg returned no SVG drawing");
+const brepSvg = await render({ type: "brep", source: brep, format: "svg" }, {});
+if (brepSvg.mime !== "image/svg+xml" || !new TextDecoder().decode(brepSvg.bytes).includes('<g id="view-front"')) throw new Error("brep to svg returned no SVG drawing");
 const brepDxf = await render({ type: "brep", source: brep, format: "dxf" }, {});
 if (brepDxf.mime !== "image/vnd.dxf" || !new TextDecoder().decode(brepDxf.bytes).includes("POLYLINE")) throw new Error("brep to dxf returned no DXF drawing");
 const cadDfm = await render({ type: "cad", source: cadSource, format: "md" }, {});

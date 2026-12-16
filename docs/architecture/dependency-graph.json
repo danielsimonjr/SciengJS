@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 514,
+    "totalFiles": 515,
     "totalModules": 3,
-    "totalExports": 1185
+    "totalExports": 1186
   },
   "modules": {
     "tools": {
@@ -3694,14 +3694,18 @@
           {
             "file": "src/mesh/backend-glb.ts",
             "imports": [
-              "readCadRequest"
+              "GlbDeps",
+              "readCadRequest",
+              "readMeshes"
             ],
             "typeOnly": false
           },
           {
             "file": "src/mesh/cad-build.ts",
             "imports": [
-              "drawCadViews"
+              "CadViews",
+              "drawCadViews",
+              "drawMeshViews"
             ],
             "typeOnly": false
           },
@@ -3831,6 +3835,13 @@
             "imports": [
               "BackendOutput",
               "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "GlbDeps"
             ],
             "typeOnly": true
           },
@@ -3973,6 +3984,7 @@
           "drawMeshes",
           "CadViews",
           "drawCadViews",
+          "drawMeshViews",
           "WALL_SECTIONS",
           "ThinSection",
           "CadMeasures",
@@ -13424,6 +13436,120 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-file-drawing.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-pdf.ts",
+            "imports": [
+              "cadDrawingSvg",
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-build.ts",
+            "imports": [
+              "buildCad",
+              "drawCadViews",
+              "drawMeshViews"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "parseCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "findPair"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "registryKey"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-finite.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -17042,11 +17168,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 514,
-    "totalSourceFiles": 514,
+    "totalTypeScriptFiles": 515,
+    "totalSourceFiles": 515,
     "totalModules": 3,
-    "totalLinesOfCode": 66764,
-    "totalExports": 1185,
+    "totalLinesOfCode": 67057,
+    "totalExports": 1186,
     "entryRoots": 142,
     "reachableFiles": 143,
     "dormantFiles": 7,
@@ -17054,7 +17180,7 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 155,
+    "totalTypeOnlyImports": 158,
     "noImporterFileCount": 8,
     "unusedExportsCount": 72,
     "circularDepsTruncated": false,
@@ -17064,7 +17190,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
     "totalInterfaces": 212,
-    "totalFunctions": 533,
+    "totalFunctions": 534,
     "totalTypeGuards": 11,
     "totalEnums": 0,
     "totalConstants": 148,

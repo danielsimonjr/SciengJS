@@ -1356,7 +1356,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-pdf.ts` - Draws the SVG of the third-angle drawing of a CAD document. The views come from one solid build. A model that does
+### `src/mesh/backend-pdf.ts` - Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1366,8 +1366,8 @@ The codebase is organized into the following modules:
 | `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-glb.ts` | `readCadRequest` | Import |
-| `./cad-build.ts` | `drawCadViews` | Import |
+| `./backend-glb.ts` | `GlbDeps, readCadRequest, readMeshes` | Import |
+| `./cad-build.ts` | `CadViews, drawCadViews, drawMeshViews` | Import |
 | `./drawing.ts` | `drawingByteLength, layoutViews, writeCadDrawingSvg` | Import |
 
 **Exports:**
@@ -1407,13 +1407,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-svg.ts` - Renders a CAD document to the SVG of the third-angle drawing. The worker calls this function. The drawing is the one
+### `src/mesh/backend-svg.ts` - Renders a CAD document, or a STEP, IGES or BREP file, to the SVG of the third-angle drawing. The worker calls this
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `GlbDeps` | Import (type-only) |
 | `./backend-pdf.ts` | `cadDrawingSvg` | Import |
 
 **Exports:**
@@ -1443,7 +1444,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
-- Functions: `loadManifold`, `buildCad`, `drawCad`, `drawMeshes`, `drawCadViews`, `measureCad`
+- Functions: `loadManifold`, `buildCad`, `drawCad`, `drawMeshes`, `drawCadViews`, `drawMeshViews`, `measureCad`
 - Constants: `WALL_SECTIONS`
 
 ---
@@ -2625,8 +2626,8 @@ The codebase is organized into the following modules:
 | `src/graph/text` | 1 file | 15 files |
 | `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
+| `src/mesh/backend-glb` | 6 files | 9 files |
 | `src/svg/safe` | 1 file | 14 files |
-| `src/mesh/backend-glb` | 6 files | 8 files |
 | `src/graph/backend-png` | 8 files | 5 files |
 | `src/config` | 5 files | 7 files |
 | `src/mermaid/common` | 3 files | 9 files |
@@ -2937,17 +2938,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 514 |
+| Total Source Files | 515 |
 | Subsystems | 19 |
-| Total Lines of Code | 66764 |
-| Total Exports | 1185 |
+| Total Lines of Code | 67057 |
+| Total Exports | 1186 |
 | Total Re-exports | 226 |
 | Total Classes | 13 |
 | Total Interfaces | 212 |
-| Total Functions | 533 |
+| Total Functions | 534 |
 | Total Type Guards | 11 |
 | Total Enums | 0 |
-| Type-only Imports | 155 |
+| Type-only Imports | 158 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
