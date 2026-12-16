@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Roadmap: twelve formats that reuse a stage. `docs/ROADMAP.md` has a second table, ranks 18 to 29, with the tracking issues #222 to #233. The first six are SDF, MathML, Touchstone, VCD, Newick and JCAMP-DX. The others are GraphML and GEXF, SCXML, Jupyter notebooks, GeoJSON, the 3D molecule files and DXF input. No code changes.
+- five-axis (roadmap: twelve formats). Speed: no code. Stability: no code. Reliability: each issue names the stage that it reuses, and each such stage is on `main`. Security: each issue plans an own reader with limits and no new dependency. Maintainability: the second table has its own order, so the ranks of the first table do not move. Left for later: the twelve features. The demand for each is an assumption.
+
 - [x] Roadmap: USD, FITS and CDF. `docs/ROADMAP.md` has four more features. USD output is rank 11 (#217), and FITS is rank 12 (#220). CDF is rank 15 (#221), and USD input is rank 16 (#218). DMN, CMMN and Modelica move to ranks 13, 14 and 17. No code changes.
 - five-axis (roadmap: USD, FITS and CDF). Speed: no code. Stability: no code. Reliability: the rank of the output follows from the ZIP code of the 3MF writer, which is on `main`. No one checked a `usdz` file with a text `usda` on a device, and the issue says so. Security: the input issue permits stored ZIP entries only and reads no second file. Maintainability: one table holds the seventeen features. Left for later: the four features.
 
