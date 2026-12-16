@@ -5,7 +5,7 @@
 import { assertFinite } from "./finite.ts";
 import type { CadViews } from "./cad-build.ts";
 import type { Hole } from "./holes.ts";
-import { escapeXml } from "./threemf.ts";
+import { escapeXml } from "../svg/safe.ts";
 
 /** The sheet in millimetres, and the parts of the sheet. The drawing area is the sheet inside the margins, above the title block. */
 export const SHEET = { width: 297, height: 210, margin: 10, gap: 15, title: { width: 90, height: 24 } } as const;

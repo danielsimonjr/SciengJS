@@ -4,6 +4,7 @@
  * compression, with a fixed date, so the same meshes always give the same bytes.
  */
 import { RenderError } from "../errors.ts";
+import { escapeXml } from "../svg/safe.ts";
 import { assertFinite } from "./finite.ts";
 import { DEFAULT_COLOUR, materialName, triangleGroups } from "./glb.ts";
 import type { CadMesh } from "./read.ts";
@@ -38,9 +39,6 @@ const ZIP_VERSION = 20;
  */
 const BOUND = { vertex: 120, triangle: 80, mesh: 200, colour: 100, nameUnit: 6, fixed: 4096 };
 
-/** A character that XML 1.0 does not allow, or a lone surrogate. */
-const NOT_XML = /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
-
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
@@ -59,17 +57,11 @@ function crc32(data: Uint8Array): number {
 }
 
 /**
- * Escapes the characters that have a meaning in an XML attribute value. A tab and a line end become character
- * references, so a reader keeps them. A character that XML does not allow becomes U+FFFD.
+ * Escapes a text for an attribute value of the 3MF model: the escape of `escapeXml`, and then a tab and a line
+ * end become character references, so a reader keeps them. A character that XML does not allow becomes U+FFFD.
  */
-export function escapeXml(text: string): string {
-  return text
-    .replace(NOT_XML, "\uFFFD")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;")
+export function escapeAttribute(text: string): string {
+  return escapeXml(text)
     .replace(/\t/g, "&#9;")
     .replace(/\n/g, "&#10;")
     .replace(/\r/g, "&#13;");
@@ -123,7 +115,7 @@ function modelXml(meshes: CadMesh[]): string {
       for (const t of group.triangles) keyOf[t] = group.key;
       if (!baseOf.has(group.key)) {
         baseOf.set(group.key, bases.length);
-        bases.push(`<base name="${escapeXml(materialName(group))}" displaycolor="${displayColor(group.colour ?? DEFAULT_COLOUR)}"/>`);
+        bases.push(`<base name="${escapeAttribute(materialName(group))}" displaycolor="${displayColor(group.colour ?? DEFAULT_COLOUR)}"/>`);
       }
     }
     const p = mesh.positions;
@@ -137,7 +129,7 @@ function modelXml(meshes: CadMesh[]): string {
     }
     const id = nextId++;
     objects.push(
-      `<object id="${id}" type="model" name="${escapeXml(mesh.name)}" pid="1" pindex="${baseOf.get(keyOf[0]!)}">` +
+      `<object id="${id}" type="model" name="${escapeAttribute(mesh.name)}" pid="1" pindex="${baseOf.get(keyOf[0]!)}">` +
         `<mesh><vertices>${vertices.join("")}</vertices><triangles>${faces.join("")}</triangles></mesh></object>`,
     );
     items.push(`<item objectid="${id}"/>`);

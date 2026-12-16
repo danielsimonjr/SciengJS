@@ -196,6 +196,22 @@ describe("cad to pdf drawing", () => {
     expect(SHEET.height).toBe(210);
   });
 
+  test("T6b a title or a model name with a character that XML 1.0 forbids shows U+FFFD, with one warning", async () => {
+    const bad = String.fromCharCode(1);
+    const shown = `a${String.fromCharCode(0xfffd)}b`;
+    const warning = "each character outside the XML 1.0 range is shown as U+FFFD";
+    const byTitle = await cadDrawingSvg(request(PLATE, { title: `a${bad}b` }));
+    expect(byTitle.svg).toContain(`>${shown}<`);
+    expect(byTitle.svg).not.toContain(bad);
+    expect(byTitle.warnings.filter((w) => w === warning)).toHaveLength(1);
+    const byName = await cadDrawingSvg(request({ version: 1, segments: 64, model: { type: "cube", size: [1, 1, 1], name: `a${bad}b` } }));
+    expect(byName.svg).toContain(`>${shown}<`);
+    expect(byName.warnings.filter((w) => w === warning)).toHaveLength(1);
+    const clean = await cadDrawingSvg(request(PLATE, { title: "a\tb" }));
+    expect(clean.warnings).not.toContain(warning);
+    expect(clean.svg).toContain(">a\tb<");
+  });
+
   test("T7 an unknown option, a non-string title and a title of the wrong length reject with E_INPUT", async () => {
     const unknown = await rejectionOf(cadDrawingSvg(request(PLATE, { foo: 1 })));
     expect(unknown.code).toBe("E_INPUT");

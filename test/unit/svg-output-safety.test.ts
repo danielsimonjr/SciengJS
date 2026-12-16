@@ -1,3 +1,4 @@
+import { rejectionOf } from "../support/rejections.ts";
 import { afterAll, describe, expect, test } from "bun:test";
 import { render } from "../../src/index.ts";
 import { RenderError } from "../../src/errors.ts";
@@ -170,6 +171,18 @@ describe("F15: one rule for a character that XML 1.0 forbids, in every stage", (
       expect(svg).toContain(`a${REPLACEMENT}b`);
       expect(svg).not.toContain(C1);
       expect(out.warnings.filter((w) => w.endsWith(WARNING))).toHaveLength(1);
+    });
+  }
+
+  // The math stage draws each character as a glyph of the math font. The font holds no glyph for a forbidden
+  // character, so the stage rejects and writes no SVG.
+  for (const [name, bad] of [["a C0 control", C1], ["U+FFFE", String.fromCharCode(0xfffe)], ["a lone surrogate", String.fromCharCode(0xd800)]] as const) {
+    test(`math: ${name} rejects with E_UNSUPPORTED, bare and in a text box`, async () => {
+      for (const source of [`x${bad}y`, `\\text{a${bad}b}`]) {
+        const err = await rejectionOf(render({ type: "math", format: "svg", source } as never));
+        expect(err.code).toBe("E_UNSUPPORTED");
+        expect(err.message).toContain("the math font holds no glyph for");
+      }
     });
   }
 });
