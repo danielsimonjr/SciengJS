@@ -1,0 +1,8 @@
+{
+  "entries": [
+    { "source": "bars.csv", "options": { "x": "month", "type": "bar", "title": "Bars of two columns" } },
+    { "source": "quotes.csv", "options": { "x": "time, s" } },
+    { "source": "signs.csv", "options": {} },
+    { "source": "text-column.csv", "options": { "y": "v", "type": "scatter" } }
+  ]
+}

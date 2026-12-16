@@ -7,6 +7,8 @@ export const INPUT_TYPES = [
   "math",
   "tikz",
   "plot",
+  "csv",
+  "tsv",
   "sysml",
   "step",
   "iges",

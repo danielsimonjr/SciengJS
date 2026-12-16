@@ -1,11 +1,11 @@
 {
-  "totalFiles": 500,
+  "totalFiles": 505,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 137,
+    "build-entry": 138,
     "test-only": 0,
     "orphan": 7,
-    "test": 308,
+    "test": 312,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 144,
-    "tests": 308
+    "src": 145,
+    "tests": 312
   },
   "byPackage": {
-    "(root)": 363,
-    "@danielsimonjr/sciengjs": 137
+    "(root)": 367,
+    "@danielsimonjr/sciengjs": 138
   },
   "files": [
     {
@@ -691,14 +691,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 217
+      "loc": 235
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 104
+      "loc": 112
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -726,7 +726,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 22
+      "loc": 42
     },
     {
       "file": "src/plot/control.ts",
@@ -740,14 +740,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 7
+      "loc": 9
     },
     {
       "file": "src/plot/plotter.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 568
+      "loc": 569
     },
     {
       "file": "src/plot/reader.ts",
@@ -755,6 +755,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 282
+    },
+    {
+      "file": "src/plot/table.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 290
     },
     {
       "file": "src/plot/ticks.ts",
@@ -789,7 +796,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 94
+      "loc": 102
     },
     {
       "file": "src/scan-work.ts",
@@ -999,7 +1006,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 107
+      "loc": 109
     },
     {
       "file": "src/version.ts",
@@ -1098,6 +1105,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 46
+    },
+    {
+      "file": "test/corpus/regenerate-table.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 21
     },
     {
       "file": "test/corpus/regenerate-tikz.ts",
@@ -1636,7 +1650,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 244
+      "loc": 256
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -1699,7 +1713,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 198
+      "loc": 202
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -2203,7 +2217,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 89
+      "loc": 91
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -2707,7 +2721,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 214
+      "loc": 223
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -2771,6 +2785,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 553
+    },
+    {
+      "file": "test/unit/plot-table-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 56
+    },
+    {
+      "file": "test/unit/plot-table-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 152
+    },
+    {
+      "file": "test/unit/plot-table.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 452
     },
     {
       "file": "test/unit/plot-ticks.test.ts",
@@ -2861,7 +2896,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 98
+      "loc": 100
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -2896,7 +2931,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 137
+      "loc": 139
     },
     {
       "file": "test/unit/svg-animation.test.ts",

@@ -51,7 +51,7 @@ The codebase is organized into the following modules:
 - **math**: 7 files
 - **mermaid**: 13 files
 - **mesh**: 30 files
-- **plot**: 9 files
+- **plot**: 10 files
 - **raster**: 2 files
 - **svg**: 1 file
 - **sysml**: 8 files
@@ -164,13 +164,14 @@ The codebase is organized into the following modules:
 | `./browser/input.ts` | `MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE` | Import |
 | `./errors.ts` | `RenderError` | Import |
 | `./range.ts` | `describeNumber, inRange, NumberRange` | Import |
+| `./plot/table.ts` | `TABLE_TYPES` | Import |
 | `./types.ts` | `RenderOptions` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `BooleanSpec`, `NumberSpec`, `StringSpec`, `EnumSpec`
 - Types: `OptionSpec`, `PairKey`, `OptionsOf`, `OptionsFor`
 - Functions: `describeSpec`, `checkOptions`
-- Constants: `LINEAR_UNITS`, `SYSML_VIEWS`, `TITLE_MAX`, `OPTION_TABLE`
+- Constants: `LINEAR_UNITS`, `SYSML_VIEWS`, `TITLE_MAX`, `TABLE_TITLE_MAX`, `OPTION_TABLE`
 
 ---
 
@@ -1687,7 +1688,7 @@ The codebase is organized into the following modules:
 | `../browser/page.ts` | `plotlyPageHtml` | Import |
 | `../browser/pinned.ts` | `PLOTLY_CDN_URL, PLOTLY_SRI` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-svg.ts` | `readPlotOptions` | Import |
+| `./backend-svg.ts` | `plotInput` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
 
 **Exports:**
@@ -1695,7 +1696,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/backend-pdf.ts` - Renders plot to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of
+### `src/plot/backend-pdf.ts` - Renders plot, csv or tsv to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the 
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1704,7 +1705,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./backend-svg.ts` | `readPlotOptions` | Import |
+| `./backend-svg.ts` | `plotInput` | Import |
 | `./plotter.ts` | `plotToSvg` | Import |
 
 **Exports:**
@@ -1720,14 +1721,14 @@ The codebase is organized into the following modules:
 | `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./plotter.ts` | `plotToSvg` | Import |
-| `./backend-svg.ts` | `readPlotOptions` | Import |
+| `./backend-svg.ts` | `plotInput` | Import |
 
 **Exports:**
 - Functions: `render`
 
 ---
 
-### `src/plot/backend-svg.ts` - backend-svg module
+### `src/plot/backend-svg.ts` - Reads the figure source and the options of a plot backend. A `plot` request gives its JSON text and the lenient
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1735,9 +1736,10 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./plotter.ts` | `plotToSvg` | Import |
+| `./table.ts` | `tableToFigure, TableOptions` | Import |
 
 **Exports:**
-- Functions: `readPlotOptions`, `render`
+- Functions: `readPlotOptions`, `plotInput`, `render`
 
 ---
 
@@ -1761,7 +1763,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/index.ts` - Package entry point for plot (re-exports 24 symbols)
+### `src/plot/index.ts` - Package entry point for plot (re-exports 27 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1769,6 +1771,8 @@ The codebase is organized into the following modules:
 | `./plotter.ts` | `plotToSvg` | Re-export |
 | `./plotter.ts` | `PlotSvg` | Re-export (type-only) |
 | `./reader.ts` | `readPlotFigure` | Re-export |
+| `./table.ts` | `tableToFigure` | Re-export |
+| `./table.ts` | `TableFigure, TableOptions` | Re-export (type-only) |
 | `./ticks.ts` | `linearTicks, logTicks, paddedRange` | Re-export |
 | `./control.ts` | `bode, step, impulse, poleZero, nyquist, rootLocus, checkTransferFunction, polynomialRoots` | Re-export |
 | `./control.ts` | `TransferFunction, Complex, ControlFigure, ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers` | Re-export (type-only) |
@@ -1777,10 +1781,10 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  plotToSvg, PlotSvg, readPlotFigure, linearTicks, logTicks, paddedRange, bode, step, impulse,
-  poleZero, nyquist, rootLocus, checkTransferFunction, polynomialRoots, TransferFunction, Complex,
-  ControlFigure, ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers,
-  NyquistNumbers, RootLocusNumbers
+  plotToSvg, PlotSvg, readPlotFigure, tableToFigure, TableFigure, TableOptions, linearTicks, logTicks,
+  paddedRange, bode, step, impulse, poleZero, nyquist, rootLocus, checkTransferFunction,
+  polynomialRoots, TransferFunction, Complex, ControlFigure, ControlResult, BodeNumbers, StepNumbers,
+  ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers
   ```
 
 
@@ -1799,6 +1803,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `PlotSvg`
 - Functions: `plotToSvg`
+- Constants: `defaultColor`
 
 ---
 
@@ -1811,6 +1816,21 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `readPlotFigure`
+
+---
+
+### `src/plot/table.ts` - Reads a table by RFC 4180 and gives each record to `onRecord` with the line of its start. The reader reads each
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./plotter.ts` | `defaultColor` | Import |
+
+**Exports:**
+- Interfaces: `TableOptions`, `TableFigure`
+- Functions: `scanTable`, `parseCell`, `tableToFigure`
+- Constants: `MAX_TABLE_ROWS`, `MAX_TABLE_COLUMNS`, `MAX_FIELD_CHARS`, `MAX_BARS`, `TABLE_TYPES`
 
 ---
 
@@ -2501,7 +2521,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 63 files |
+| `src/errors` | 0 files | 64 files |
 | `src/worker/protocol` | 3 files | 35 files |
 | `src/browser/render` | 12 files | 7 files |
 | `src/graph/text` | 1 file | 15 files |
@@ -2516,22 +2536,23 @@ The codebase is organized into the following modules:
 | `src/mermaid/common` | 3 files | 8 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
+| `src/options` | 5 files | 6 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
-| `src/options` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
 | `src/worker/run` | 9 files | 1 file |
 | `src/core` | 8 files | 1 file |
 | `src/graph/dot` | 3 files | 6 files |
 | `src/mesh/read` | 3 files | 6 files |
+| `src/plot/plotter` | 4 files | 5 files |
 | `src/browser/profile` | 2 files | 6 files |
 | `src/mesh/backend-pdf` | 8 files | 0 files |
-| `src/plot/plotter` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/mermaid/sequence` | 4 files | 3 files |
 | `src/mesh/finite` | 1 file | 6 files |
 | `src/mesh/threemf` | 5 files | 2 files |
+| `src/plot/backend-svg` | 4 files | 3 files |
 | `src/sysml/parse` | 4 files | 3 files |
 | `src/tex/bundles` | 4 files | 3 files |
 | `src/types` | 1 file | 6 files |
@@ -2540,7 +2561,6 @@ The codebase is organized into the following modules:
 | `src/browser/reap` | 4 files | 2 files |
 | `src/html/backend-md` | 6 files | 0 files |
 | `src/index` | 6 files | 0 files |
-| `src/math/source` | 3 files | 3 files |
 
 ---
 
@@ -2665,75 +2685,76 @@ graph TD
         N71[index]
         N72[plotter]
         N73[reader]
-        N74[ticks]
+        N74[table]
+        N75[ticks]
     end
 
     subgraph Raster
-        N75[index]
-        N76[warnings]
+        N76[index]
+        N77[warnings]
     end
 
     subgraph Svg
-        N77[safe]
+        N78[safe]
     end
 
     subgraph Sysml
-        N78[backend-pdf]
-        N79[backend-png]
-        N80[backend-svg]
-        N81[index]
-        N82[parse]
-        N83[render]
-        N84[tokens]
-        N85[views]
+        N79[backend-pdf]
+        N80[backend-png]
+        N81[backend-svg]
+        N82[index]
+        N83[parse]
+        N84[render]
+        N85[tokens]
+        N86[views]
     end
 
     subgraph Tex
-        N86[backend-pdf]
-        N87[backend-png]
-        N88[backend-svg]
-        N89[bundles]
-        N90[detect]
-        N91[dvi]
-        N92[fontmap]
-        N93[host]
-        N94[index]
-        N95[preamble]
-        N96[...8 more]
+        N87[backend-pdf]
+        N88[backend-png]
+        N89[backend-svg]
+        N90[bundles]
+        N91[detect]
+        N92[dvi]
+        N93[fontmap]
+        N94[host]
+        N95[index]
+        N96[preamble]
+        N97[...8 more]
     end
 
     subgraph Worker
-        N97[entry]
-        N98[heap-flags]
-        N99[protocol]
-        N100[run]
-        N101[thrown]
-        N102[wasm-limit]
+        N98[entry]
+        N99[heap-flags]
+        N100[protocol]
+        N101[run]
+        N102[thrown]
+        N103[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N103[compare-layout.mjs]
-        N104[make-sources.mjs]
-        N105[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N104[compare-layout.mjs]
+        N105[make-sources.mjs]
         N106[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N107[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N107[index.cjs]
+        N108[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N108[pinned.js]
-        N109[measure.mjs]
+        N109[pinned.js]
+        N110[measure.mjs]
     end
 
     N0 --> N3
-    N11 --> N99
+    N11 --> N100
     N11 --> N17
-    N12 --> N99
+    N12 --> N100
     N12 --> N17
     N13 --> N3
     N14 --> N3
@@ -2749,31 +2770,31 @@ graph TD
     N2 --> N5
     N2 --> N6
     N2 --> N8
+    N2 --> N101
     N2 --> N100
-    N2 --> N99
     N22 --> N3
-    N22 --> N99
+    N22 --> N100
     N22 --> N47
     N22 --> N25
     N22 --> N28
     N23 --> N17
     N23 --> N3
     N23 --> N0
-    N23 --> N99
+    N23 --> N100
     N23 --> N25
     N23 --> N28
-    N23 --> N75
     N23 --> N76
+    N23 --> N77
     N24 --> N3
-    N24 --> N99
+    N24 --> N100
     N24 --> N25
     N24 --> N28
     N25 --> N3
-    N25 --> N77
+    N25 --> N78
     N25 --> N26
     N27 --> N25
-    N28 --> N77
-    N30 --> N99
+    N28 --> N78
+    N30 --> N100
     N30 --> N3
     N30 --> N17
     N30 --> N35
@@ -2793,18 +2814,18 @@ graph TD
     N36 --> N5
     N37 --> N3
     N37 --> N47
-    N37 --> N99
+    N37 --> N100
     N37 --> N42
     N38 --> N3
     N38 --> N23
-    N38 --> N99
+    N38 --> N100
     N38 --> N42
     N39 --> N3
-    N39 --> N99
+    N39 --> N100
     N39 --> N42
     N41 --> N43
     N42 --> N3
-    N42 --> N99
+    N42 --> N100
 ```
 
 ---
@@ -2814,17 +2835,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 500 |
+| Total Source Files | 505 |
 | Subsystems | 18 |
-| Total Lines of Code | 64475 |
-| Total Exports | 1127 |
-| Total Re-exports | 210 |
+| Total Lines of Code | 65536 |
+| Total Exports | 1143 |
+| Total Re-exports | 213 |
 | Total Classes | 13 |
-| Total Interfaces | 201 |
-| Total Functions | 514 |
+| Total Interfaces | 203 |
+| Total Functions | 518 |
 | Total Type Guards | 10 |
 | Total Enums | 0 |
-| Type-only Imports | 146 |
+| Type-only Imports | 147 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

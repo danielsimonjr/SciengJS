@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 143,
-    "totalTestFiles": 225,
-    "testedCount": 113,
+    "totalSourceFiles": 144,
+    "totalTestFiles": 228,
+    "testedCount": 114,
     "untestedCount": 30,
-    "coveragePercent": "79.0",
+    "coveragePercent": "79.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 143,
-      "testedActive": 113,
+      "activeFiles": 144,
+      "testedActive": 114,
       "activeUntested": 30,
       "excludedTotal": 0,
-      "percent": "79.0",
+      "percent": "79.2",
       "breakdown": {
         "active_untested": 30
       }
@@ -128,6 +128,7 @@
     "src/plot/control.ts",
     "src/plot/plotter.ts",
     "src/plot/reader.ts",
+    "src/plot/table.ts",
     "src/plot/ticks.ts",
     "src/range.ts",
     "src/raster/index.ts",
@@ -317,6 +318,7 @@
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
+      "test/unit/plot-table-render.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/tex-bundle-download.test.ts",
@@ -733,6 +735,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-table.test.ts",
+      "test/unit/plot-table-render.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
     ],
@@ -748,6 +751,7 @@
       "test/unit/options-render.test.ts",
       "test/unit/options-table.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/plot-table-render.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-wiring.test.ts"
     ],
@@ -765,10 +769,17 @@
       "test/unit/plot-control.test.ts",
       "test/unit/plot-corpus.test.ts",
       "test/unit/plot-pdf.test.ts",
-      "test/unit/plot-svg.test.ts"
+      "test/unit/plot-svg.test.ts",
+      "test/unit/plot-table-corpus.test.ts",
+      "test/unit/plot-table.test.ts"
     ],
     "src/plot/reader.ts": [
-      "test/unit/plot-reader.test.ts"
+      "test/unit/plot-reader.test.ts",
+      "test/unit/plot-table.test.ts"
+    ],
+    "src/plot/table.ts": [
+      "test/unit/plot-table-corpus.test.ts",
+      "test/unit/plot-table.test.ts"
     ],
     "src/plot/ticks.ts": [
       "test/unit/plot-ticks.test.ts"
@@ -803,6 +814,7 @@
       "test/unit/plot-html.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
+      "test/unit/plot-table-render.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
@@ -1795,6 +1807,21 @@
     "test/unit/plot-svg.test.ts": [
       "src/errors.ts",
       "src/plot/plotter.ts"
+    ],
+    "test/unit/plot-table-corpus.test.ts": [
+      "src/plot/plotter.ts",
+      "src/plot/table.ts"
+    ],
+    "test/unit/plot-table-render.test.ts": [
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/plot-table.test.ts": [
+      "src/plot/table.ts",
+      "src/plot/plotter.ts",
+      "src/plot/reader.ts"
     ],
     "test/unit/plot-ticks.test.ts": [
       "src/errors.ts",

@@ -301,6 +301,12 @@
             ]
           },
           {
+            "file": "./plot/table.ts",
+            "imports": [
+              "TABLE_TYPES"
+            ]
+          },
+          {
             "file": "./types.ts",
             "imports": [
               "RenderOptions"
@@ -313,6 +319,7 @@
           "LINEAR_UNITS",
           "SYSML_VIEWS",
           "TITLE_MAX",
+          "TABLE_TITLE_MAX",
           "OPTION_TABLE",
           "describeSpec",
           "checkOptions"
@@ -331,6 +338,7 @@
           "LINEAR_UNITS",
           "SYSML_VIEWS",
           "TITLE_MAX",
+          "TABLE_TITLE_MAX",
           "OPTION_TABLE"
         ]
       },
@@ -4818,7 +4826,7 @@
           {
             "file": "./backend-svg.ts",
             "imports": [
-              "readPlotOptions"
+              "plotInput"
             ]
           },
           {
@@ -4837,7 +4845,7 @@
         ]
       },
       "src/plot/backend-pdf.ts": {
-        "description": "Renders plot to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of",
+        "description": "Renders plot, csv or tsv to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the ",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4870,7 +4878,7 @@
           {
             "file": "./backend-svg.ts",
             "imports": [
-              "readPlotOptions"
+              "plotInput"
             ]
           },
           {
@@ -4917,7 +4925,7 @@
           {
             "file": "./backend-svg.ts",
             "imports": [
-              "readPlotOptions"
+              "plotInput"
             ]
           }
         ],
@@ -4930,7 +4938,7 @@
         ]
       },
       "src/plot/backend-svg.ts": {
-        "description": "backend-svg module",
+        "description": "Reads the figure source and the options of a plot backend. A `plot` request gives its JSON text and the lenient",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4953,15 +4961,24 @@
             "imports": [
               "plotToSvg"
             ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "tableToFigure",
+              "TableOptions"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "readPlotOptions",
+          "plotInput",
           "render"
         ],
         "functions": [
           "readPlotOptions",
+          "plotInput",
           "render"
         ]
       },
@@ -5015,7 +5032,7 @@
         ]
       },
       "src/plot/index.ts": {
-        "description": "Package entry point for plot (re-exports 24 symbols)",
+        "description": "Package entry point for plot (re-exports 27 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5040,6 +5057,22 @@
               "readPlotFigure"
             ],
             "reExport": true
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "tableToFigure"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "TableFigure",
+              "TableOptions"
+            ],
+            "reExport": true,
+            "typeOnly": true
           },
           {
             "file": "./ticks.ts",
@@ -5087,6 +5120,9 @@
           "plotToSvg",
           "PlotSvg",
           "readPlotFigure",
+          "tableToFigure",
+          "TableFigure",
+          "TableOptions",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -5113,6 +5149,9 @@
           "plotToSvg",
           "PlotSvg",
           "readPlotFigure",
+          "tableToFigure",
+          "TableFigure",
+          "TableOptions",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -5174,6 +5213,7 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "defaultColor",
           "plotToSvg"
         ],
         "interfaces": [
@@ -5181,6 +5221,9 @@
         ],
         "functions": [
           "plotToSvg"
+        ],
+        "constants": [
+          "defaultColor"
         ]
       },
       "src/plot/reader.ts": {
@@ -5201,6 +5244,52 @@
         ],
         "functions": [
           "readPlotFigure"
+        ]
+      },
+      "src/plot/table.ts": {
+        "description": "Reads a table by RFC 4180 and gives each record to `onRecord` with the line of its start. The reader reads each",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./plotter.ts",
+            "imports": [
+              "defaultColor"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_TABLE_ROWS",
+          "MAX_TABLE_COLUMNS",
+          "MAX_FIELD_CHARS",
+          "MAX_BARS",
+          "TABLE_TYPES",
+          "scanTable",
+          "parseCell",
+          "tableToFigure"
+        ],
+        "interfaces": [
+          "TableOptions",
+          "TableFigure"
+        ],
+        "functions": [
+          "scanTable",
+          "parseCell",
+          "tableToFigure"
+        ],
+        "constants": [
+          "MAX_TABLE_ROWS",
+          "MAX_TABLE_COLUMNS",
+          "MAX_FIELD_CHARS",
+          "MAX_BARS",
+          "TABLE_TYPES"
         ]
       },
       "src/plot/ticks.ts": {
@@ -7381,6 +7470,7 @@
         "src/plot/index.ts",
         "src/plot/plotter.ts",
         "src/plot/reader.ts",
+        "src/plot/table.ts",
         "src/plot/ticks.ts"
       ]
     },

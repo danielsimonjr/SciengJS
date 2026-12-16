@@ -1,0 +1,13 @@
+{
+  "date-cell.csv": { "code": "E_INPUT", "line": 2 },
+  "empty-cell.csv": { "code": "E_INPUT", "line": 2 },
+  "formula-cell.csv": { "code": "E_INPUT", "line": 2 },
+  "long-record.csv": { "code": "E_INPUT", "line": 2 },
+  "no-data.csv": { "code": "E_INPUT" },
+  "open-quote.csv": { "code": "E_INPUT", "line": 3 },
+  "quote-in-field.csv": { "code": "E_INPUT", "line": 3 },
+  "semicolons.csv": { "code": "E_INPUT", "line": 2 },
+  "short-record.csv": { "code": "E_INPUT", "line": 3 },
+  "text-after-quote.csv": { "code": "E_INPUT", "line": 2 },
+  "text-cell.csv": { "code": "E_INPUT", "line": 3 }
+}

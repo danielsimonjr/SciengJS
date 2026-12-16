@@ -10,7 +10,7 @@ sciengjs turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 11 input types, 9 output formats and 42 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. The other input types are **SysML v2** (a textual subset) and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 13 input types, 9 output formats and 50 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset) and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -46,6 +46,8 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `math` | `svg`, `png`, `pdf` |
 | `tikz` | `svg`, `png`, `pdf` |
 | `plot` | `svg`, `png`, `pdf`, `html` |
+| `csv` | `svg`, `png`, `pdf`, `html` |
+| `tsv` | `svg`, `png`, `pdf`, `html` |
 | `sysml` | `svg`, `png`, `pdf` |
 | `step` | `html`, `png`, `glb`, `dxf` |
 | `iges` | `html`, `png`, `glb`, `dxf` |
@@ -119,6 +121,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 |---|---|---|---|
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
 | `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
 | `mermaid:svg`, `mermaid:png`, `mermaid:pdf`, `plot:svg`, `plot:png`, `plot:pdf`, `plot:html`, `sysml:svg`, `sysml:png`, `sysml:pdf` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
 | `step:html`, `step:png`, `step:glb`, `iges:html`, `iges:png`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
@@ -127,12 +130,16 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `sysml:svg`, `sysml:png`, `sysml:pdf` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
-| `dot:png`, `math:png`, `plot:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
+| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
 | `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `title` | a string of 1 to 200 characters | The title of the figure. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `type` | line, scatter or bar | The trace type. The default is `line`. |
 | `sysml:svg`, `sysml:png`, `sysml:pdf` | `view` | bdd, ibd or requirements | The view to draw. |
 | `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
+| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
 | `step:dxf`, `iges:dxf`, `brep:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
 
 These pairs take no option: `dot:svg`, `dot:pdf`, `math:svg`, `math:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `html:pdf`.
@@ -279,7 +286,7 @@ Use it when you need the SVG of one formula in inline style. `render` always dra
 import { plotToSvg, bode } from "@danielsimonjr/sciengjs/plot";
 ```
 
-Main exports: `plotToSvg`, `readPlotFigure`, `bode`, `step`, `impulse`, `poleZero`, `nyquist`, `rootLocus`, `linearTicks` and `logTicks`.
+Main exports: `plotToSvg`, `readPlotFigure`, `tableToFigure`, `bode`, `step`, `impulse`, `poleZero`, `nyquist`, `rootLocus`, `linearTicks` and `logTicks`.
 
 Use it when you compute a control plot or read a Plotly figure in your own code. Each control helper returns `{ figure, numbers }`. See [Control helpers](#control-helpers). `plotToSvg` returns the SVG text of a figure and its warnings.
 
@@ -449,6 +456,36 @@ The reader applies these rules:
 - One axis has 1000 ticks at most. A `dtick` that gives more ticks rejects with `E_INPUT` and the key path, for example `layout.xaxis.dtick`.
 
 A tick label that needs more than 20 decimals uses exponent form, for example `1e-300`. A log axis that spans too many decades for minor ticks shows major ticks only.
+
+### Tables: CSV and TSV
+
+The `csv` and `tsv` inputs draw a table of numbers as a plot. The output formats are `svg`, `png`, `pdf` and `html`, as for the `plot` input.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = "time,force,temperature\n0,1.5,20\n1,2.5,21\n2,2.0,22\n";
+const { bytes } = await render({ type: "csv", source, format: "svg", options: { x: "time", y: "force,temperature", type: "line" } }, {});
+```
+
+The reader follows RFC 4180. The separator of `csv` is a comma, and the separator of `tsv` is a tab. The reader does not guess the separator.
+
+- The first record holds the column names. Set `header` to `false` for a table with no names. The name of column N is then `column N`.
+- `x` selects the column of the horizontal axis. Without `x`, the horizontal value is the record number, from 1.
+- `y` selects one or more columns. Write the columns as one CSV record, for example `force,"load, max"`. Without `y`, the figure shows each column that is not the `x` column.
+- A selector is a column name, or a column number from 1. A name that agrees with a column has priority over a number.
+- `type` is `line` (the default), `scatter` or `bar`. `title` sets the title of the figure.
+- Each cell of a selected column must be a decimal number, such as `12`, `-0.5` or `1.5e-3`. A cell that is not a number rejects with `E_INPUT` and its line.
+- The reader does not read a column that is not selected. That column can hold text.
+- The reader never evaluates a cell. A cell that starts with `=`, `+`, `-` or `@` is text or a number, and never a formula.
+- The plot stage has no date axis. A selected column of dates rejects with `E_INPUT`. Convert each date to a number first.
+- A field in double quotes can hold the separator, a line end and a quote pair. A bad quote rejects with `E_INPUT` and its line.
+- Each record must have the field count of the first record.
+- The limits are 100000 data records, 256 fields in a record, 1024 characters in a field and 5000 bars. More rejects with `E_LIMIT`.
+
+A `bar` figure draws each bar as a rectangle from zero. A square marker at the top of each bar gives the series its legend entry.
+
+The function `tableToFigure` of the `./plot` subpath returns the figure of a table. Use it to change the figure before a `plot` render.
 
 ### Control helpers
 

@@ -67,7 +67,8 @@ interface Context {
 
 // The default Plotly colorway. A trace with no colour takes the entry of its trace index.
 const COLORWAY = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"];
-const defaultColor = (index: number): string => COLORWAY[index % COLORWAY.length]!;
+/** The default colour of a trace: the colorway entry of its index. */
+export const defaultColor = (index: number): string => COLORWAY[index % COLORWAY.length]!;
 const DEFAULT_AXIS_LINE = "#444444";
 const FRAME = { left: 70, right: 20, top: 20, bottom: 60, gap: 60 };
 const DASH: Record<string, string> = {

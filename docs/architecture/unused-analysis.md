@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 73
+- **Potentially unused exports**: 75
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 68
+  - **Referenced in their own module**: 70
   - **Not classified**: 0
 
 ## Caveats
@@ -105,7 +105,9 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/threemf.ts`: `escapeAttribute`
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
+- `src/options.ts`: `TABLE_TITLE_MAX`
 - `src/pairs.ts`: `RouteSpec`
+- `src/plot/backend-svg.ts`: `readPlotOptions`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`

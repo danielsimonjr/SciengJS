@@ -226,6 +226,18 @@ try {
   plotPdfCode = err.code;
 }
 if (plotPdfCode !== "E_STAGE_MISSING") throw new Error("plot to pdf with no browser must reject with E_STAGE_MISSING, got " + plotPdfCode);
+const csvSvg = await render({ type: "csv", source: "t,v\\n0,1\\n1,3\\n", format: "svg", options: { x: "t", type: "bar" } }, {});
+if (!new TextDecoder().decode(csvSvg.bytes).includes("<rect")) throw new Error("csv to svg returned no bar");
+const tsvHtml = await render({ type: "tsv", source: "t\\tv\\n0\\t1\\n1\\t3\\n", format: "html", options: { x: "t" } }, {});
+if (!new TextDecoder().decode(tsvHtml.bytes).includes('"y":[1,3]')) throw new Error("tsv to html returned no figure of the table");
+let csvCell = "none";
+try {
+  await render({ type: "csv", source: "v\\n1\\n=1+1\\n", format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  csvCell = err.code + " line " + err.line;
+}
+if (csvCell !== "E_INPUT line 3") throw new Error("a formula cell of a csv must reject with E_INPUT on line 3, got " + csvCell);
 let cadPdfCode = "none";
 try {
   await render({ type: "cad", source: cadSource, format: "pdf" }, {});

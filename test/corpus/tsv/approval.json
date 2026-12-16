@@ -1,0 +1,6 @@
+{
+  "entries": [
+    { "source": "plain.tsv", "options": { "x": "t", "title": "Step input and output" } },
+    { "source": "scatter.tsv", "options": { "x": "1", "type": "scatter" } }
+  ]
+}
