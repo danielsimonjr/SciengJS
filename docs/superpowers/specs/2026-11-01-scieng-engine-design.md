@@ -40,6 +40,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
+| `wavedrom` | the WaveJSON subset of section "WaveDrom" | svg, png, pdf | wavedrom, browser |
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `html` | an HTML document | png, pdf, md | browser, html |
@@ -60,7 +61,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml" | "wavedrom"
   | "step" | "iges" | "brep" | "cad" | "html";
 
 export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf";
@@ -199,6 +200,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./tex` | WASM TeX, the bundle manager, DVI to SVG |
 | `./plot` | the SVG plotter and the Plotly JSON reader |
 | `./sysml` | the SysML v2 parser and its views |
+| `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
@@ -218,6 +220,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | raster | `@resvg/resvg-wasm` | MPL-2.0 | the call wrapper |
 | html | `parse5` | MIT | the HTML to Markdown converter |
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
+| wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 
 `three` (MIT) loads inside the viewer page. `three` is not a Node dependency of the engine.
 
@@ -268,7 +271,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -468,6 +471,76 @@ Each rejection gives `E_INPUT` with the line and, when the stage knows it, the c
 - a `root` that names no `part def`, `ibd` without `root`, or an unknown `view`.
 
 With `lenient: true`, the engine skips a statement with an unknown keyword to its `;` or to its closed block, and reports a warning. The other rejections stay errors in lenient mode.
+
+### WaveDrom
+
+The input type `wavedrom` draws a timing diagram of digital signals from a WaveJSON source.
+
+#### WaveDrom decisions
+
+- The owner of the project accepted the demand. No user request is on record.
+- The engine has its own renderer: a reader, a layout and an SVG writer in `src/wavedrom`. The package `wavedrom` is not approved, and the stage adds no dependency.
+- The source is strict JSON. The reader uses `JSON.parse` only. The engine executes no code from the source.
+- A source that is JavaScript object text, for example with a key that has no quotes, rejects with `E_INPUT`. The message tells that the source must be JSON.
+- The look of the diagram is the look of the engine. The diagram differs from the diagram of the original tool in details.
+
+#### WaveDrom source
+
+- The source is one JSON object. The key `signal` is necessary. Its value is the list of the rows.
+- A row is one of three items:
+  - a signal: an object with the keys `name`, `wave`, `data`, `period` and `phase`, each optional;
+  - a spacer: an object with no `wave` and no `name`, which gives one empty row;
+  - a group: an array whose first item is the name of the group, a text. The other items are rows, and a row can be a group.
+- `name` is a text. The name column of the diagram has the width of the longest name.
+- `wave` is a text. Each character is one cell of the row:
+  - `0` and `1`: a low level and a high level, with a slope at a change;
+  - `l` and `h`: a low level and a high level, with a vertical edge at a change;
+  - `d` and `u`: a low level and a high level as a dashed line, for a line that a resistor pulls down or up;
+  - `x`: an unknown value, drawn as a hatched band;
+  - `z`: high impedance, drawn as a line at mid height;
+  - `=` and `2` to `9`: a bus value, drawn as a band. `=` and `2` have a white fill. `3` to `9` each have their own fill color;
+  - `p` and `n`: one cycle of a clock. `p` starts with the high half and `n` starts with the low half;
+  - `P` and `N`: the same clocks with an arrow, on the edge up of `P` and on the edge down of `N`;
+  - `.`: the cell continues the cell before it. A bus value or an unknown value becomes longer, and a clock repeats its cycle;
+  - `|`: the cell continues the cell before it and shows a gap mark, for a time that the diagram does not show.
+- A `.` or a `|` at the start of a wave continues an unknown value.
+- The same level, unknown or clock character again continues its run. A bus character again starts a new bus value.
+- `data` gives the labels of the bus values, in sequence. `data` is a list of texts and numbers, or one text with a space between the labels.
+- Each label is at the center of its bus value. A label that has no bus value gives a warning.
+- `period` is a number above 0 and not more than 64. The default is 1. A cell of the row is `period` columns wide.
+- `phase` is a number from -1024 to 1024, in columns. The default is 0. A phase above 0 moves the wave to the left, and the part before the first column is cut off.
+- The diagram is as wide as the longest row, in full columns. A light vertical line shows the start of each column.
+- A group draws a bracket on the left of its rows, with the name of the group along the bracket. A group with no signal draws nothing.
+
+#### WaveDrom limits and rejections
+
+The reader checks each limit before the layout runs. A source over a limit rejects with `E_LIMIT`:
+
+- the nesting of the JSON text: `MAX_NESTING` levels, checked in one linear scan before `JSON.parse`;
+- the nesting of the groups: 8 levels;
+- the rows of the diagram (signals, spacers and groups): 256;
+- the characters of one `wave`: 1024;
+- the labels of one `data`: 1024;
+- the cells of all waves together: 32768;
+- the width of the diagram: 4096 columns;
+- the characters of one name and of one label: 256.
+
+The reader rejects each of these sources with `E_INPUT`:
+
+- a text that is not JSON. The message tells that the source must be JSON, and it gives the detail of the JSON parser;
+- a source that is not an object, and a source with no `signal` list;
+- a wave character outside the list above. The message names the signal and the position of the character, from 1;
+- a key of a signal with a value of the wrong type or outside its range. The message names the signal and the key.
+
+A top-level key other than `signal` gives a warning, not an error, and the diagram ignores the key. This rule includes the keys `edge`, `head`, `foot` and `config`, which this release does not draw. A key of a signal that the reader does not know, for example `node`, also gives a warning.
+
+#### WaveDrom outputs
+
+- The `svg` output comes from the SVG writer. Each text goes through `escapeXml`, and the document goes through `sanitizeSvg`. The output is the same for the same source.
+- The `png` output comes from the raster stage. It takes the option `scale`, a number above 0. The default is 1.
+- The `pdf` output prints the SVG in the browser stage, on one page of the diagram size. A side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. A render with no browser path rejects with `E_STAGE_MISSING`.
+- The `svg` and `pdf` outputs take no option.
+- The edge arrows, the `head` and `foot` texts and the `config` scale are part 2 of the feature. The `reg` and `assign` diagrams are out of scope.
 
 ### CAD
 
@@ -686,6 +759,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Each stage that walks a nested source with recursion checks the depth first, in one linear pass:
   - SysML: the braces of the token list, before the parser runs.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
+  - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Math: the groups in braces, the `\left` and `\right` pairs and the environments, before MathJax parses the source. The name of an environment adds no level. An escaped brace is not a group.
   - HTML: a scan of the tags before the HTML parser, because the parser takes a time that grows with the square of the depth. The scan counts each start tag of an element that adds a level. It skips void elements, elements that the parser closes by itself, comments and the text of `script`, `style` and similar elements. After the parser, a check of the tree finds the exact depth. The elements `html`, `head` and `body` add no level.
 - The walk that lists the descendants of an element uses an explicit stack and one array, so its work is linear.
