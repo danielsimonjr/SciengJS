@@ -1187,7 +1187,8 @@ The colours:
 
 The limits:
 
-- The writer checks each position and each normal before it writes. A value that is not a finite single-precision number rejects with `E_INPUT`, and so does a colour value that is not finite. A vertex index outside the mesh also rejects with `E_INPUT`.
+- The writer checks each position and each normal before it writes. A value that is not a finite single-precision number rejects with `E_INPUT`, and so does a colour value that is not finite. A vertex index outside the mesh also rejects with `E_INPUT`. So does a count of indexes that is not a multiple of 3.
+- The functions `writeUsda` and `writeUsdz` take `metersPerUnit` as an option. A value that is not a finite number larger than 0 rejects with `E_INPUT`.
 - An upper bound of the output size comes from the counts and the name lengths. A bound over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
 - The output holds no date and no random value. Thus the same model always gives the same bytes.
 
