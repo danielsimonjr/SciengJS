@@ -52,6 +52,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
+| each input type that has `png` | as its row above | webp, jpeg | browser |
 
 `png` of an SVG that the engine draws comes from the raster stage (resvg), with no browser. `png` of an SVG that the browser stage draws comes from a browser screenshot. Those SVGs can hold `foreignObject` labels, and resvg does not render them. `pdf` needs the browser stage. The stage column of the table names the stage that decides whether a pair is ready on a machine. A pair that needs the browser stage lists `browser`. Any other pair lists the stage that draws its vector output, and a `png` that comes from the raster stage needs no other stage. So `dot` to `png` lists `graph`, and `dot` to `pdf` lists `browser`.
 
@@ -72,7 +73,7 @@ export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml" | "wavedrom"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
-export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
+export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
 
 export interface RenderRequest {
   type: InputType;
@@ -110,12 +111,36 @@ export interface CheckResult {
 export function render(req: RenderRequest, config?: Partial<SciengConfig>): Promise<RenderResult>;
 export function check(req: CheckRequest, config?: Partial<SciengConfig>): Promise<CheckResult>;
 export function capabilities(config?: Partial<SciengConfig>): Promise<Capability[]>;
+
+export type RenderSettled = { ok: true; result: RenderResult } | { ok: false; error: RenderError };
+export function renderAll(requests: readonly RenderRequest[], config?: Partial<SciengConfig>): Promise<RenderSettled[]>;
 ```
 
 - `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers the resource limits, for example the source size (`maxSourceBytes`) and the memory of the render worker (`maxMemoryMb`: the heap and the WebAssembly memory).
 - A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges`, `brep`, `stl` and `glb` are bytes, and `render` does not change them.
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
+
+### The batch call
+
+- `renderAll` renders a list of requests. It resolves with one settled result for each request, in the order of the requests.
+- A settled result is `{ ok: true, result }` or `{ ok: false, error }`. The `result` is the `RenderResult` of `render`. The `error` is the `RenderError` of `render`.
+- One request that fails does not stop the other requests. A failure of one request never rejects the call.
+- Each request is one call of `render` with the same configuration. So each request has its own worker, its own time limit and its own memory limit.
+- The time limit of a request starts when its render starts, not when the call starts.
+- The call itself rejects in three cases only:
+  - The value of `requests` is not an array, or the array cannot be read: `E_INPUT`.
+  - The configuration is bad: `E_CONFIG`.
+  - The list has more requests than `maxBatchRequests`: `E_LIMIT`. No request of the list then runs.
+- The call reads the list once, before the first render. A change of the list after the call does not change the batch.
+- An empty list resolves with an empty list.
+- Not more than `batchConcurrency` renders run at one time. A new render starts when one render ends.
+  - The default is 4. Each render can hold a worker of `maxMemoryMb` and one browser, so the bound limits the memory of a batch.
+  - A value of 1 gives one render after the other.
+- A browser that requests share is out of scope. Each request that needs the browser stage starts its own browser with its own profile.
+  - A shared browser keeps state between two renders: the cache, the storage and the process of the renderer.
+  - The cleanup contract removes one profile for one render, and the parent reaps the browser of one job. A shared browser breaks both rules.
+  - So the batch call saves no start time of the browser. It saves the wait of the caller, because renders run at the same time.
 
 ### Error positions
 
@@ -362,6 +387,37 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
 - A pdf of a page that the engine builds from its own SVG gets the page size of the diagram box. The caller gives this fact as data with the request. A user page of `render_html` that holds the element `sciengjs-diagram` keeps the default page size. A diagram box with a side over 16384 CSS pixels rejects with `E_LIMIT` before the print.
+
+#### WebP and JPEG output
+
+- The measure of issue 202 looked for a path to WebP and JPEG with no new dependency.
+  - The raster stage (resvg) writes PNG only. An encoder in WASM is a new dependency, so that path is closed.
+  - The browser writes both formats: `Page.captureScreenshot` of the DevTools protocol takes `format` and `quality`. That path needs no dependency.
+- Measured with Chromium on the development machine: one `dot` graph of 40 nodes, drawn at 2607 by 1363 pixels.
+
+| Output | Path | Bytes | Time | First bytes |
+|---|---|---|---|---|
+| png | raster stage | 266307 | 0.6 s to 1.2 s | `89 50 4E 47` |
+| png | browser | 322911 | 0.9 s to 1.4 s | `89 50 4E 47` |
+| webp, quality 90 | browser | 151314 | 2.1 s to 2.2 s | `RIFF`, then `WEBP` at byte 8 |
+| jpeg, quality 90 | browser | 288184 | 1.2 s to 1.5 s | `FF D8 FF` |
+
+- The formats `webp` and `jpeg` exist for each input type that has `png`. Each such pair needs the browser stage. With no browser, the pair rejects with `E_STAGE_MISSING`.
+- Some pairs get their `png` as a browser screenshot: `html`, `step`, `iges`, `brep`, `cad` and the Mermaid types of the browser. Such a pair captures the same page in the other format.
+- A pair whose `png` comes from the raster stage draws the SVG of its stage first. The browser then shows that SVG on an engine page and captures the box of the diagram.
+  - The engine page is the page of the `pdf` pairs. The page has the same Content-Security-Policy, so no script runs and no resource loads.
+  - The browser draws text with the fonts of the host, as for `pdf`. The `png` of the raster stage uses the bundled font, so the glyphs can differ.
+  - The raster stage counts 72 units for each inch. The browser counts 96. The capture multiplies a root size in `pt`, `pc`, `in`, `mm` or `cm` by 0.75. So the image has the pixel size of the `png`, to one pixel for each side.
+- The background of the page is white. JPEG has no transparency, so each pixel that the diagram does not paint is white. WebP gets the same white background, so that the two formats agree.
+- Options: each option of the `png` pair, and `quality`.
+  - `quality` is a whole number from 1 to 100. The default is 90. A larger number gives a larger file with less loss.
+  - `scale` is a number above 0 and not more than 8, for each input type. The default is 1. The raster stage has no such upper limit, but the scale is here the device scale of the browser.
+- Limits. Each limit rejects before the capture:
+  - An image of more than 67108864 device pixels rejects with `E_INPUT`, as a `png` of the browser stage.
+  - An image whose RGBA pixels need more than `maxMemoryMb` megabytes rejects with `E_LIMIT`, as a `png` of the raster stage.
+  - A `webp` side of more than 16383 pixels rejects with `E_LIMIT`. A `jpeg` side of more than 65535 pixels rejects with `E_LIMIT`. The two formats cannot hold a longer side.
+  - A side of less than 1 pixel rejects with `E_INPUT`, and the message names the option `scale`.
+- The MIME types are `image/webp` and `image/jpeg`.
 
 ### math
 
@@ -913,6 +969,8 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
 | `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 | the limit of the length of one math source, in characters (UTF-16 code units) |
 | `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 | the limit of the triangles of a solid for the svg or pdf drawing of a CAD model or a CAD file, checked after the solid operations and before the views are drawn |
+| `maxBatchRequests` | `SCIENG_MAX_BATCH_REQUESTS` | 100 | the limit of the number of requests of one `renderAll` call |
+| `batchConcurrency` | `SCIENG_BATCH_CONCURRENCY` | 4 | the largest number of renders of one `renderAll` call that run at one time |
 | `rasterFont` | `SCIENG_RASTER_FONT` | none (the bundled font of the raster stage) | the path of a TrueType or OpenType font for the raster stage |
 | `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, resolved from `dist/config.js` | the `file:` URL of the folder that holds `fonts/` and the resvg WASM file `index_bg.wasm`. The build copies the WASM file into that folder. A value without a trailing slash gets a trailing slash. A value that is not a `file:` URL rejects with `E_CONFIG`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. On Windows, such a URL names a network share. A value with a query or a fragment rejects with `E_CONFIG`. A value with an encoded slash or backslash in its path rejects with `E_CONFIG`. A value that the operating system cannot open as a folder path rejects the render with `E_CONFIG`. A missing or unusable file under the folder rejects the render with `E_STAGE_MISSING`. |
 
