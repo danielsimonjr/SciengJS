@@ -213,7 +213,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `plot` | `plot`, `csv`, `tsv` | `traces` and `axes` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12): `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json` and `schemas/solid.schema.json`. The package exports each file as the subpath `./schemas/<name>.schema.json`. The root export has the TypeScript types of the four schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot` or `solid`. The root export has the TypeScript types of the four schemas, and the object `STRUCTURE_SCHEMAS` with the four schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
