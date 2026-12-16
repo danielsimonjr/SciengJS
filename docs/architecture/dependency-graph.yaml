@@ -6211,6 +6211,9 @@ modules:
         - bun:test
       nodeDependencies:
         - node:fs
+        - node:module
+        - node:path
+        - node:url
       internalDependencies:
         - file: src/index.ts
           imports:
@@ -6222,6 +6225,14 @@ modules:
             - InputType
             - RenderRequest
           typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - makeThreeAssetsFolder
+            - realFiles
+            - removeScratch
+          typeOnly: false
         - file: test/support/image-size.ts
           imports:
             - isJpeg
@@ -13162,7 +13173,7 @@ statistics:
   totalTypeScriptFiles: 569
   totalSourceFiles: 569
   totalModules: 3
-  totalLinesOfCode: 75910
+  totalLinesOfCode: 75922
   totalExports: 1398
   entryRoots: 173
   reachableFiles: 174
