@@ -4,7 +4,7 @@ The status of each released input type is in the [README](../README.md#roadmap).
 
 ## Planned features
 
-The table ranks thirteen features by feasibility. Rank 1 is the most feasible: it needs the least new code and no new dependency. Each feature has a tracking issue with the problem statement, the plan and the gates. No feature has a release date.
+The first table ranks seventeen features by feasibility. Rank 1 is the most feasible: it needs the least new code and no new dependency. Each feature has a tracking issue with the problem statement, the plan and the gates. No feature has a release date.
 
 | Rank | Feature | Formats | Feasibility | Issue |
 |---|---|---|---|---|
@@ -18,13 +18,38 @@ The table ranks thirteen features by feasibility. Rank 1 is the most feasible: i
 | 8 | WebP and JPEG output, and a batch call | `webp`, `jpeg`; the call `renderAll` | Medium to low. The feature starts with a measure and can stop there. | [#202](https://github.com/danielsimonjr/sciengjs/issues/202) |
 | 9 | BPMN 2.0 process diagrams | `bpmn` to `svg`, `png`, `pdf` | Low. XML from outside is a new attack surface. | [#203](https://github.com/danielsimonjr/sciengjs/issues/203) |
 | 10 | Chemical structures | `smiles`, `mol` to `svg`, `png`, `pdf` | Low. The feature needs a new runtime dependency and its approval. | [#204](https://github.com/danielsimonjr/sciengjs/issues/204) |
-| 11 | DMN 1.3 decision tables and decision requirements diagrams | `dmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` and `md` | Medium to high. The XML reader of the BPMN stage reads the file; the table drawing is new. | [#213](https://github.com/danielsimonjr/sciengjs/issues/213) |
-| 12 | CMMN 1.1 case diagrams | `cmmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` | Medium to low. The XML reader is in the code; the layout of a case plan is new work. | [#214](https://github.com/danielsimonjr/sciengjs/issues/214) |
-| 13 | Modelica models: components and connections | `modelica` to `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` | Low. An own parser of a subset of a full language; no simulation. | [#215](https://github.com/danielsimonjr/sciengjs/issues/215) |
+| 11 | USD output from the mesh stage | `usda`, `usdz` for `cad`, `step`, `iges`, `brep`, `stl`, `glb` | High. One text writer, and the ZIP code of the 3MF writer. | [#217](https://github.com/danielsimonjr/sciengjs/issues/217) |
+| 12 | FITS files: images and tables | `fits` to `png`, `webp`, `jpeg`; tables to `svg`, `png`, `pdf`, `html`; headers to `json` | Medium to high. Blocks of 2880 bytes with text headers; an own reader and an own PNG writer. | [#220](https://github.com/danielsimonjr/sciengjs/issues/220) |
+| 13 | DMN 1.3 decision tables and decision requirements diagrams | `dmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` and `md` | Medium to high. The XML reader of the BPMN stage reads the file; the table drawing is new. | [#213](https://github.com/danielsimonjr/sciengjs/issues/213) |
+| 14 | CMMN 1.1 case diagrams | `cmmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` | Medium to low. The XML reader is in the code; the layout of a case plan is new work. | [#214](https://github.com/danielsimonjr/sciengjs/issues/214) |
+| 15 | CDF files: variables as plots | `cdf` to `svg`, `png`, `pdf`, `html`, `json` | Medium to low. Many record kinds, a time encoding of its own and compressed variables. | [#221](https://github.com/danielsimonjr/sciengjs/issues/221) |
+| 16 | USD input | `usda` (a subset), `usdz` that holds it | Low to medium. An own parser of a subset; the binary form `usdc` is out of scope. | [#218](https://github.com/danielsimonjr/sciengjs/issues/218) |
+| 17 | Modelica models: components and connections | `modelica` to `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` | Low. An own parser of a subset of a full language; no simulation. | [#215](https://github.com/danielsimonjr/sciengjs/issues/215) |
 
-Status on 2026-12-16, not released yet. Ranks 1, 2, 3, 4, 7, 8 and 10 are on `main`. Ranks 5, 6 and 9 are on `main` in part: the issue of each rank names the part that is open. Ranks 11, 12 and 13 have no code.
+Status on 2026-12-16, not released yet. Ranks 1, 2, 3, 4, 7, 8 and 10 are on `main`. Ranks 5, 6 and 9 are on `main` in part: the issue of each rank names the part that is open. Ranks 11 to 17 have no code.
 
-Ranks 11 and 12 use the strict XML reader of rank 9. Ranks 12 and 13 each start with a record of the demand or a decision of the owner. Rank 13 draws the structure of a model only: the engine does not simulate a model.
+Ranks 13 and 14 use the strict XML reader of rank 9. Ranks 14, 15, 16 and 17 each start with a record of the demand or a decision of the owner. Rank 12 shows the pixels of an image, with no coordinate axes. Rank 16 reads the text form of USD only. Rank 17 draws the structure of a model only: the engine does not simulate a model.
+
+### Formats that reuse a stage
+
+The second table holds twelve more formats. Each one reuses a stage that is in the code and needs an own reader, with no new dependency. The ranks continue from the first table. The order inside this table is by feasibility; the two tables are not merged into one order. Ranks 18 to 29 have no code.
+
+| Rank | Feature | Formats | Feasibility | Issue |
+|---|---|---|---|---|
+| 18 | SDF files: many molecules in one file | `sdf` through the chem stage | High. A row of Molfiles, which the chem stage reads. | [#222](https://github.com/danielsimonjr/sciengjs/issues/222) |
+| 19 | MathML: an output of the math stage, and an input | `math` to `mathml`; `mathml` to `svg`, `png`, `pdf` | High for the output. MathJax converts and reads MathML. | [#223](https://github.com/danielsimonjr/sciengjs/issues/223) |
+| 20 | Touchstone files: S-parameters as plots | `touchstone` through the plot stage | High. Lines of numbers after one option line. | [#224](https://github.com/danielsimonjr/sciengjs/issues/224) |
+| 21 | VCD files: simulator waveforms | `vcd` through the WaveDrom stage | Medium to high. A window of a dump becomes timing cells. | [#225](https://github.com/danielsimonjr/sciengjs/issues/225) |
+| 22 | Newick trees | `newick` to `svg`, `png`, `pdf`, `json` | Medium to high. A small reader and an own tree layout. | [#226](https://github.com/danielsimonjr/sciengjs/issues/226) |
+| 23 | JCAMP-DX files: spectra as plots | `jcamp` through the plot stage | Medium. The compressed number forms need care. | [#227](https://github.com/danielsimonjr/sciengjs/issues/227) |
+| 24 | GraphML and GEXF: network graphs | `graphml`, `gexf` through the graph stage | Medium. The XML reader is in the code; the attribute mapping is the work. | [#228](https://github.com/danielsimonjr/sciengjs/issues/228) |
+| 25 | SCXML state charts | `scxml` through the graph stage | Medium. Nested and parallel states map to clusters. | [#229](https://github.com/danielsimonjr/sciengjs/issues/229) |
+| 26 | Jupyter notebooks | `ipynb` to `html`, `pdf`, `md` | Medium. The Markdown document stage builds the page; the stored outputs are the work. | [#230](https://github.com/danielsimonjr/sciengjs/issues/230) |
+| 27 | GeoJSON maps as SVG | `geojson` to `svg`, `png`, `pdf`; later `wkt`, `gpx` | Medium. A projection, a fit to the page and a path writer. | [#231](https://github.com/danielsimonjr/sciengjs/issues/231) |
+| 28 | XYZ, PDB and CIF in the 3D viewer | `xyz`, `pdb`, `cif` to `html`, `png`, `glb` | Medium to low. A ball-and-stick mesh and the detection of bonds. | [#232](https://github.com/danielsimonjr/sciengjs/issues/232) |
+| 29 | DXF input: 2D drawings as SVG | `dxf` to `svg`, `png`, `pdf`, `json` | Medium to low. Many entity kinds, blocks and text styles. | [#233](https://github.com/danielsimonjr/sciengjs/issues/233) |
+
+The demand for each format of the second table is an assumption. The engine has 20 input types on `main` and no release of them yet. Each new type adds a reader, a corpus, a mutant list and a review of its limits.
 
 ## Implemented
 
