@@ -1,11 +1,11 @@
 {
-  "totalFiles": 514,
+  "totalFiles": 515,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 143,
     "test-only": 0,
     "orphan": 7,
-    "test": 316,
+    "test": 317,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 150,
-    "tests": 316
+    "tests": 317
   },
   "byPackage": {
-    "(root)": 371,
+    "(root)": 372,
     "@danielsimonjr/sciengjs": 143
   },
   "files": [
@@ -530,7 +530,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 57
+      "loc": 77
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -551,14 +551,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 15
+      "loc": 17
     },
     {
       "file": "src/mesh/cad-build.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 990
+      "loc": 1018
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -719,14 +719,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 238
+      "loc": 244
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 113
+      "loc": 119
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -824,7 +824,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 106
+      "loc": 112
     },
     {
       "file": "src/sarif.ts",
@@ -1685,7 +1685,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 264
+      "loc": 266
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -2647,6 +2647,13 @@
       "loc": 122
     },
     {
+      "file": "test/unit/mesh-file-drawing.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 217
+    },
+    {
       "file": "test/unit/mesh-finite.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2777,7 +2784,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 224
+      "loc": 230
     },
     {
       "file": "test/unit/options-types-gate.test.ts",

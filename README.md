@@ -10,7 +10,7 @@ sciengjs turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 13 input types, 9 output formats and 51 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset) and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 13 input types, 9 output formats and 57 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset) and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -21,7 +21,7 @@ This release holds 13 input types, 9 output formats and 51 pairs. The section "S
 | Mermaid (all other types) | SVG, PNG, PDF | The pinned Mermaid 11.17.2 build in the browser stage. The engine serves the build from the package. |
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF | The browser stage |
-| STEP, IGES, BREP | GLB, HTML, PNG, DXF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d` |
+| STEP, IGES, BREP | GLB, HTML, PNG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | CAD document | GLB, STL, 3MF, HTML, PNG, DXF, MD, SVG, PDF | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
@@ -49,9 +49,9 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `csv` | `svg`, `png`, `pdf`, `html` |
 | `tsv` | `svg`, `png`, `pdf`, `html` |
 | `sysml` | `svg`, `png`, `pdf` |
-| `step` | `html`, `png`, `glb`, `dxf` |
-| `iges` | `html`, `png`, `glb`, `dxf` |
-| `brep` | `html`, `png`, `glb`, `dxf` |
+| `step` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
+| `iges` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
+| `brep` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf` |
 | `html` | `png`, `pdf`, `md` |
 
@@ -133,8 +133,8 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
 | `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
-| `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `title` | a string of 1 to 200 characters | The title of the figure. |
+| `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `type` | line, scatter or bar | The trace type. The default is `line`. |
 | `sysml:svg`, `sysml:png`, `sysml:pdf` | `view` | bdd, ibd or requirements | The view to draw. |
 | `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
@@ -663,6 +663,7 @@ const { bytes } = await render({ type: "cad", source, format: "stl" }, {});
 - `format: "dxf"` gives a 2D drawing in the X-Y plane: the outline of the model, or with the option `z` the section at that height. Each closed contour is one closed polyline, in millimetres.
 - `format: "pdf"` gives a one-page third-angle drawing on A4 landscape: the front, top and right views, three dimensions and a title block. Each view draws the feature edges: a visible edge is a solid line and a hidden edge is a dashed line. A round hole whose axis is the X, the Y or the Z axis gets a callout, for example `Ø8 THRU` or `2X Ø4 THRU`. The option `title` (1 to 80 characters) sets the title. A long title gets a smaller text height. The browser stage prints the drawing, so the render needs `SCIENG_BROWSER`. The pdf holds no colour. A solid with more than `maxDrawingFacets` triangles rejects with `E_LIMIT` before the views are drawn.
 - `format: "svg"` gives the same drawing as an SVG, with no browser. The option `title`, the limit `maxDrawingFacets` and the warnings are those of the `pdf` output.
+- A STEP, IGES or BREP file also renders to `svg` and to `pdf`, as the same third-angle drawing. The drawing is in millimeters, and its one option is `title`. Each mesh of the file must be a closed solid.
 - `format: "md"` gives a report of the design for manufacture in Markdown: the size, the volume and the surface area, and three checks. The overhang check gives the area that needs support for a print along +Z (option `overhang`, default 45 degrees from the vertical). The wall check finds the walls thinner than the option `minWall` (default 0.8 mm) in 32 sections on each axis. The sections use a frame from the flat faces of the part, so the verdicts do not change when the model is turned or moved. The gap check finds the slots, holes and clearances narrower than the option `minGap` (default 0.5 mm) in the same sections. A failed check does not reject the render.
 - A document with more than `maxCadNodes` nodes rejects with `E_LIMIT` before the solid operations start. The depth of a document has no limit of its own: no walk over the document uses the call stack in proportion to its depth. A model with more than `maxCadFacets` facets also rejects with `E_LIMIT`.
 - A bad value rejects with `E_INPUT`. The message gives the JSON path, for example `model.children[1].radius`.
@@ -703,7 +704,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
-| STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8 |
+| STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 

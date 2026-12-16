@@ -382,18 +382,26 @@ function contoursAt(solid: Solid, build: Build, z?: number): number[][][] {
  * with E_LIMIT. Every error is a rejection of the returned promise.
  */
 export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: number): Promise<CadDrawing> {
-  const triangles = meshes.reduce((n, mesh) => n + mesh.indices.length / 3, 0);
-  if (triangles > maxFacets) {
-    throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`);
-  }
-  checkMeshExtent(meshes);
-  const colored = meshes.some((mesh) => mesh.faces.some((face) => face.color !== null));
+  const colored = checkImported(meshes, maxFacets);
   return withSolidOf(
     DEFAULT_SEGMENTS,
     maxFacets,
     (build) => importedSolid(build, meshes),
     (solid, build) => ({ contours: contoursAt(solid, build, z), colored }),
   );
+}
+
+/**
+ * Checks imported meshes before any WASM call, and tells if a face has a colour. A triangle count of all meshes over
+ * maxFacets rejects with E_LIMIT. A coordinate outside the numeric contract rejects with E_INPUT.
+ */
+function checkImported(meshes: CadMesh[], maxFacets: number): boolean {
+  const triangles = meshes.reduce((n, mesh) => n + mesh.indices.length / 3, 0);
+  if (triangles > maxFacets) {
+    throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`);
+  }
+  checkMeshExtent(meshes);
+  return meshes.some((mesh) => mesh.faces.some((face) => face.color !== null));
 }
 
 /** The name of an imported mesh in a message: the name in quotes, or the index when the name is empty. */
@@ -485,14 +493,14 @@ function shoelace(points: number[][]): number {
 }
 
 /**
- * Draws the three views of a checked document in one build. The front view projects the solid turned by -90 degrees
+ * Gives the reader that draws the three views of a built solid. The front view projects the solid turned by -90 degrees
  * about X, so that Z is up in the view. The right view turns the solid by -90 degrees about Z, then by -90 degrees
- * about X, so that Y is to the right. A result over maxFacets rejects with E_LIMIT. A result over maxDrawingFacets
- * triangles also rejects with E_LIMIT, before the views are drawn, because the drawing costs time in step with the
- * triangles. The limit of the drawing is the limit of the build when the caller gives none.
+ * about X, so that Y is to the right. A solid over maxDrawingFacets triangles rejects with E_LIMIT, before the views
+ * are drawn, because the drawing costs time in step with the triangles. The function colored tells if the model has
+ * a colour.
  */
-export function drawCadViews(document: CadDocument, maxFacets: number, maxDrawingFacets: number = maxFacets): Promise<CadViews> {
-  return withSolid(document, maxFacets, (solid, build) => {
+function viewsReader(maxDrawingFacets: number, colored: (build: Build) => boolean): (solid: Solid, build: Build) => CadViews {
+  return (solid, build) => {
     const triangles = solid.numTri();
     if (triangles > maxDrawingFacets) {
       throw new RenderError("E_LIMIT", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`);
@@ -502,11 +510,31 @@ export function drawCadViews(document: CadDocument, maxFacets: number, maxDrawin
     const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());
     const turned = build.keep(solid.rotate([0, 0, -90]));
     const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());
-    const colored = [...build.colors.values()].some((c) => c !== null);
     const mesh = positionsOf(solid);
     const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };
-    return { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };
-  });
+    return { top, front, right, min: [...min], max: [...max], colored: colored(build), edges, holes: findHoles(mesh) };
+  };
+}
+
+/**
+ * Draws the three views of a checked document in one build. A result over maxFacets rejects with E_LIMIT. A result
+ * over maxDrawingFacets triangles also rejects with E_LIMIT, before the views are drawn. The limit of the drawing is
+ * the limit of the build when the caller gives none.
+ */
+export function drawCadViews(document: CadDocument, maxFacets: number, maxDrawingFacets: number = maxFacets): Promise<CadViews> {
+  return withSolid(document, maxFacets, viewsReader(maxDrawingFacets, (build) => [...build.colors.values()].some((c) => c !== null)));
+}
+
+/**
+ * Draws the three views of the solid of imported meshes (STEP, IGES or BREP), as drawCadViews does for a CAD document.
+ * The meshes become one solid as in drawMeshes: each mesh is welded, read as a closed solid and joined by a union.
+ * The triangle count of all meshes is checked before any WASM call. A mesh that is not a closed solid rejects with
+ * E_INPUT. A count or a result over maxFacets rejects with E_LIMIT. A solid over maxDrawingFacets triangles also
+ * rejects with E_LIMIT, before the views are drawn.
+ */
+export async function drawMeshViews(meshes: CadMesh[], maxFacets: number, maxDrawingFacets: number = maxFacets): Promise<CadViews> {
+  const colored = checkImported(meshes, maxFacets);
+  return withSolidOf(DEFAULT_SEGMENTS, maxFacets, (build) => importedSolid(build, meshes), viewsReader(maxDrawingFacets, () => colored));
 }
 
 /**

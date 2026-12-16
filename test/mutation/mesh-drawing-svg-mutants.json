@@ -1,0 +1,244 @@
+{
+  "mutants": [
+    {
+      "id": "ds-1",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "request.format === \"svg\" ? \"svg\" : \"pdf\"",
+      "replacement": "request.format !== \"svg\" ? \"svg\" : \"pdf\"",
+      "equivalent": null
+    },
+    {
+      "id": "ds-2",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "\"the \" + format + \" output needs \"",
+      "replacement": "\"the pdf output needs \"",
+      "equivalent": null
+    },
+    {
+      "id": "ds-3",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "(format === \"svg\" ? \"the svg drawing\" : \"pdf\")",
+      "replacement": "\"pdf\"",
+      "equivalent": null
+    },
+    {
+      "id": "ds-4",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "writeCadDrawingSvg(views, { title, format })",
+      "replacement": "writeCadDrawingSvg(views, { title })",
+      "equivalent": "The views of a build hold finite numbers only, so the writer never reads the format on this path. No test can reach the message through the backend. Test S10 holds the format of the message at the writer."
+    },
+    {
+      "id": "ds-5",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "const pair = `${request.type} to ${format}`;",
+      "replacement": "const pair = `cad to ${format}`;",
+      "equivalent": null
+    },
+    {
+      "id": "ds-6",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "const pair = `${request.type} to ${format}`;",
+      "replacement": "const pair = `${request.type} to pdf`;",
+      "equivalent": null
+    },
+    {
+      "id": "ds-7",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "  if (request.type === \"cad\") {\n    const document = readCadRequest(request);",
+      "replacement": "  if (request.type !== \"cad\") {\n    const document = readCadRequest(request);",
+      "equivalent": null
+    },
+    {
+      "id": "ds-8",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "readMeshes({ ...request, options: {} }, deps)",
+      "replacement": "readMeshes(request, deps)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-9",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "readMeshes({ ...request, options: {} }, deps)",
+      "replacement": "readMeshes({ ...request, options: {} })",
+      "equivalent": null
+    },
+    {
+      "id": "ds-10",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "readTitle(pair, request.options, \"model\")",
+      "replacement": "readTitle(pair, request.options, \"file\")",
+      "equivalent": null
+    },
+    {
+      "id": "ds-11",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "readTitle(pair, request.options, document.model.name ?? \"model\")",
+      "replacement": "readTitle(pair, request.options, \"model\")",
+      "equivalent": null
+    },
+    {
+      "id": "ds-12",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "drawMeshViews(meshes, maxCadFacets, maxDrawingFacets)",
+      "replacement": "drawMeshViews(meshes, maxCadFacets)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-13",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "drawMeshViews(meshes, maxCadFacets, maxDrawingFacets)",
+      "replacement": "drawMeshViews(meshes, maxDrawingFacets, maxDrawingFacets)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-14",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "if (key !== \"title\") throw",
+      "replacement": "if (key === \"title\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "ds-15",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "if (views.top.length === 0) throw",
+      "replacement": "if (views.top.length !== 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ds-16",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "if (needed > limitBytes) {",
+      "replacement": "if (needed < limitBytes) {",
+      "equivalent": null
+    },
+    {
+      "id": "ds-17",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "if (!layoutViews(views).fits) warnings.push",
+      "replacement": "if (layoutViews(views).fits) warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "ds-18",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ds-19",
+      "file": "src/mesh/backend-svg.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "const safe = sanitizeSvg(drawing.svg);",
+      "replacement": "const safe = { svg: drawing.svg, warnings: [] as string[] };",
+      "equivalent": "The writer escapes each text of the drawing, so the sanitiser changes no byte and gives no warning. The pass is a second control. Test S2 holds that the sanitiser keeps each byte of the drawing."
+    },
+    {
+      "id": "ds-20",
+      "file": "src/mesh/backend-svg.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "new TextEncoder().encode(safe.svg)",
+      "replacement": "new TextEncoder().encode(\"\")",
+      "equivalent": null
+    },
+    {
+      "id": "ds-21",
+      "file": "src/mesh/backend-svg.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "[...new Set([...drawing.warnings, ...safe.warnings])]",
+      "replacement": "safe.warnings",
+      "equivalent": null
+    },
+    {
+      "id": "ds-22",
+      "file": "src/mesh/backend-svg.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "cadDrawingSvg(request, deps)",
+      "replacement": "cadDrawingSvg(request)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-23",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "viewsReader(maxDrawingFacets, () => colored)",
+      "replacement": "viewsReader(maxDrawingFacets, () => false)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-24",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "viewsReader(maxDrawingFacets, () => colored)",
+      "replacement": "viewsReader(maxDrawingFacets, () => !colored)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-25",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-file-drawing.test.ts",
+      "original": "viewsReader(maxDrawingFacets, () => colored)",
+      "replacement": "viewsReader(maxFacets, () => colored)",
+      "equivalent": null
+    },
+    {
+      "id": "ds-26",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "colored: colored(build), edges",
+      "replacement": "colored: false, edges",
+      "equivalent": null
+    },
+    {
+      "id": "ds-27",
+      "file": "src/mesh/cad-build.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "(build) => [...build.colors.values()].some((c) => c !== null)));",
+      "replacement": "() => true));",
+      "equivalent": null
+    },
+    {
+      "id": "ds-28",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "assertViewsFinite(views, options.format ?? \"pdf\")",
+      "replacement": "assertViewsFinite(views, options.format ?? \"svg\")",
+      "equivalent": null
+    },
+    {
+      "id": "ds-29",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "assertViewsFinite(views, options.format ?? \"pdf\")",
+      "replacement": "assertViewsFinite(views, \"pdf\")",
+      "equivalent": null
+    },
+    {
+      "id": "ds-30",
+      "file": "src/mesh/drawing.ts",
+      "test": "test/unit/mesh-drawing-svg.test.ts",
+      "original": "assertFinite(format, \"the bounding box minimum\", views.min);",
+      "replacement": "assertFinite(\"pdf\", \"the bounding box minimum\", views.min);",
+      "equivalent": null
+    }
+  ]
+}
