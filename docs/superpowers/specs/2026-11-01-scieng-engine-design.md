@@ -38,6 +38,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `mermaid` (class, state, sequence) | Mermaid `classDiagram`, `stateDiagram-v2`, `sequenceDiagram` | json | graph |
 | `mermaid` (all other types) | Mermaid | svg, png, pdf | browser |
 | `math` | LaTeX math | svg, png, pdf | math |
+| `math` | LaTeX math | mathml | math |
+| `mathml` | the presentation MathML subset of section "MathML" | svg, png, pdf | math |
 | `tikz` | a `tikzpicture` or a picture environment of a supported package | svg, png, pdf | tex |
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
@@ -80,9 +82,10 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 ```ts
 export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick" | "dmn"
+  | "mathml"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
-export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json";
+export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
@@ -223,6 +226,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `jcamp` | The JCAMP-DX reader, then the plotter. The check drops the SVG. | One. The reader stops at the first fault. | None that is known. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
+| `mathml` | The strict XML reader and the MathML checker, with no MathJax load. | One. The reader and the checker stop at the first fault. | A glyph that the math font does not hold, and a fault that only MathJax finds. |
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
@@ -357,7 +361,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `.` | `render`, `check`, `capabilities`, the types, the configuration loader |
 | `./graph` | DOT to SVG through Graphviz WASM |
 | `./mermaid` | the Mermaid parsers and the native layouts |
-| `./math` | LaTeX math to SVG through MathJax |
+| `./math` | LaTeX math to SVG and to MathML through MathJax, the MathML checker and MathML to SVG |
 | `./tex` | WASM TeX, the bundle manager, DVI to SVG |
 | `./plot` | the SVG plotter and the Plotly JSON reader |
 | `./chem` | the source checks of SMILES and Molfile, the record reader of an SD file, and the structure drawing through OpenChemLib |
@@ -441,7 +445,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -482,6 +486,110 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
 - Input: LaTeX math. Output: standalone SVG with the glyphs as paths.
 - The `mhchem` extension handles `\ce{}`. Plain math never goes to the tex stage.
+
+#### MathML
+
+- MathML is the W3C standard for a formula as data. The stage writes MathML from LaTeX math, and it reads MathML.
+- The output format `mathml` exists for the input type `math` only. Its MIME type is `application/mathml+xml`.
+- The input type `mathml` takes presentation MathML as XML text. The outputs are `svg`, `png` and `pdf`. The browser stage adds `webp` and `jpeg`.
+- MathJax holds a MathML input and a MathML serializer. The feature adds no dependency.
+- Out of scope: content MathML, and MathML in a Markdown document.
+- Decisions of this increment. The owner can change each decision:
+  - The owner asked for the feature. That request is the record of the demand.
+  - The output has `display="block"` on its root, because the math stage draws each formula in display style.
+  - A named entity such as `&InvisibleTimes;` rejects. The stage holds no table of entity names.
+  - An `annotation` element rejects, and the stage does not remove it with a warning.
+  - The element limit and the text limit use the configuration value `maxMathChars`. The stage adds no configuration name.
+
+##### The measure of the MathJax output
+
+- The measure of issue 223 wrote the internal tree of MathJax as MathML, for the 6 sources of the math corpus and 12 more sources.
+- The 6 corpus sources give 11568 characters with 20 element names. The names are `math`, `mrow`, `mi`, `mn`, `mo`, `mtext`, `mspace`, `mfrac`, `msqrt`, `mstyle`, `mpadded`, `mphantom`, `msub`, `msup`, `msubsup`, `munder`, `munderover`, `mtable`, `mtr` and `mtd`.
+- The other sources add `mover`, `mroot`, `menclose` and `mlabeledtr`. The command `\tag` gives `mlabeledtr`.
+- The serializer writes each character outside ASCII as a numeric reference, for example `&#x2211;`. The output is ASCII text.
+- The tree holds items that have no meaning for another reader. The output must not hold them:
+  - Each element has `data-latex` with its TeX source. Many elements have a `data-mjx-` attribute, for example `data-mjx-texclass`.
+  - `\eqref` and `\ref` give an `mrow` with `href` and `class`. A row with a tag gives an `mtd` with `id`.
+  - A TeX error gives an `merror` element with the message. No exception comes from MathJax.
+  - mhchem writes its arrows as private-use characters, for example U+E429 for the arrow of `->`.
+- The MathML input of MathJax accepts more than the stage permits:
+  - It reads `href` and gives a link in the SVG. It reads `mglyph` and gives an `image` element with the `src` value.
+  - `maction` fails with a `TypeError`. An entity name that MathJax does not hold starts a file load.
+  - A wrong number of children gives an `merror` element. An unknown element name gives an exception.
+  - Some bad values give an SVG with no size, for example `scriptlevel="x"`, `mathsize="0"` and `form="zz"`.
+  - Inline math breaks into more than one SVG at a line break.
+- So the stage checks each element, each attribute and each value before MathJax reads the source.
+
+##### The output `mathml`
+
+- The backend runs the checks of the `math` input: the length check, the nesting scan and the package check. It then runs the TeX parser, as the SVG backend does.
+- A TeX error rejects with `E_INPUT`, as for `svg`. The output never holds an `merror` element.
+- The output is presentation MathML. The root is `math` with `xmlns="http://www.w3.org/1998/Math/MathML"` and `display="block"`.
+- The writer keeps an attribute only when the attribute table of the input holds its name and accepts its value.
+  - So the output holds no `href`, no `class`, no `id`, no `style`, no event attribute and no `data-` attribute.
+  - The output holds no `maction` element and no script.
+- The writer replaces each private-use arrow of mhchem with the standard arrow that the SVG draws for it.
+  - Each other private-use character (U+E000 to U+F8FF) rejects with `E_UNSUPPORTED`. Such a character has no meaning for another reader.
+- The output goes through the forbidden-character rule. A changed character gives the warning of that rule.
+- The output does not show a glyph that the math font does not hold. Only the SVG output finds that fault.
+- The pair takes no option.
+- A test reads each output of the corpus with the strict XML reader and with the MathML checker of the input.
+
+##### The input `mathml`
+
+- The strict XML reader of section "The XML reader" reads the source first. So a DOCTYPE, each entity declaration and each processing instruction reject.
+  - A named entity rejects with `E_INPUT`. The message tells the writer to use the character or a numeric reference, for example `&#x2062;`.
+- The checker (`src/math/mathml.ts`) then walks the tree with an explicit stack. It loads no MathJax module.
+- Each rejection of the checker gives `E_INPUT` with the line and the column of the element.
+- The root must be `math` in the namespace `http://www.w3.org/1998/Math/MathML`. Each element must be in that namespace. The checker never compares a prefix.
+- The permitted elements are these 29:
+  - `math`, `semantics`, `mrow`, `mstyle`, `mpadded`, `mphantom`, `mfenced`, `menclose`, `msqrt`, `mroot`, `mfrac`;
+  - the token elements `mi`, `mn`, `mo`, `mtext` and `ms`, and the empty elements `mspace`, `none` and `mprescripts`;
+  - `msub`, `msup`, `msubsup`, `munder`, `mover`, `munderover`, `mmultiscripts`;
+  - `mtable`, `mtr` and `mtd`.
+- Each other element rejects. Some examples are `maction`, `annotation`, `annotation-xml`, `mglyph`, `merror`, `mlabeledtr`, `mstack` and each content element.
+- The structure rules:
+  - `math` is the root only. A `semantics` element has one child, so each annotation rejects.
+  - A token element has text and no child element. An empty element has no text and no child.
+  - Each other element has no text, only white space.
+  - `mfrac`, `mroot`, `msub`, `msup`, `munder` and `mover` have 2 children. `msubsup` and `munderover` have 3.
+  - `mtr` is a child of `mtable` only, and `mtd` is a child of `mtr` only. An `mtable` holds only `mtr`, and an `mtr` holds only `mtd`.
+  - `none` and `mprescripts` are children of `mmultiscripts` only. An `mmultiscripts` has a base first, and not more than one `mprescripts`.
+- An attribute must have no namespace, and the attribute table must hold its name. The table has 53 names in 8 kinds:
+
+| Kind | Value | Attributes |
+|---|---|---|
+| boolean | `true` or `false` | `displaystyle`, `stretchy`, `symmetric`, `fence`, `separator`, `accent`, `accentunder`, `movablelimits`, `largeop`, `bevelled`, `equalrows`, `equalcolumns` |
+| integer | a whole number of 1 to 3 digits; `scriptlevel` can have a sign | `scriptlevel`, `rowspan`, `columnspan` |
+| length | 1 to 64 items with spaces between them; each item is a number with an optional sign and an optional unit, or a space name | `width`, `height`, `depth`, `lspace`, `rspace`, `voffset`, `minsize`, `maxsize`, `linethickness`, `rowspacing`, `columnspacing`, `columnwidth`, `framespacing`, `indentshift` |
+| size | one number above 0 with an optional unit, or `small`, `normal` or `big` | `mathsize` |
+| words | 1 to 64 items with spaces between them; each item is a word of small letters and hyphens, or a whole number with an optional sign | `columnalign`, `rowalign`, `columnlines`, `rowlines`, `frame`, `notation`, `linebreak`, `side`, `align`, `numalign`, `denomalign`, `indentalign` |
+| one of a list | `display`: `block`, `inline`. `dir`: `ltr`, `rtl`. `form`: `prefix`, `infix`, `postfix`. `mathvariant`: the 14 names below. | `display`, `dir`, `form`, `mathvariant` |
+| colour | `#` and 3, 4, 6 or 8 hexadecimal digits, or a name of 1 to 32 letters | `mathcolor`, `mathbackground` |
+| text | not more than 16 characters | `open`, `close`, `separators`, `lquote`, `rquote` |
+
+- A number has not more than 6 digits before and after its point. The units are `em`, `ex`, `px`, `pt`, `pc`, `in`, `cm`, `mm`, `%`, `width`, `height` and `depth`.
+- The space names are `thin`, `medium`, `thick`, `infinity`, `auto`, `fit` and the 14 names of MathML that end with `mathspace`.
+- The 14 names of `mathvariant` are `normal`, `bold`, `italic`, `bold-italic`, `double-struck`, `bold-fraktur`, `script`, `bold-script`, `fraktur`, `sans-serif`, `bold-sans-serif`, `sans-serif-italic`, `sans-serif-bold-italic` and `monospace`. The math font holds no other variant.
+- So each of these rejects: `href`, `xlink:href`, `id`, `class`, `style`, `alttext`, `src` and each event attribute such as `onclick`.
+- `display` is an attribute of the root only.
+- The limits. Each one rejects with `E_LIMIT`:
+  - The limits of the XML reader apply: 256 nested elements, and the lengths of a name, a value and a text.
+  - A source with more than `maxMathChars` elements rejects. The default is 8000.
+  - The text of all token elements has not more than `maxMathChars` characters in sum.
+  - Measured on the development machine: a row of 8000 `mo` elements draws in 1.3 s. A table of 2600 rows draws in 0.6 s.
+  - Measured: 250 nested `msqrt`, `msup`, `mfrac` or `mrow` elements draw in less than 0.3 s.
+- The checker writes the checked tree as new MathML text. MathJax reads that text, and never the source.
+  - The text holds only the permitted elements and attributes. The writer escapes `&`, `<`, `>` and `"` in each text and each value.
+  - The root of the text always has `display="block"`. An `mstyle` element in the root holds the display style of the source.
+  - So a source with no `display="block"` gets the inline style of MathML, and a line break gives one SVG.
+- MathJax then draws the SVG with the font of the `math` input. The load of an entity file is off.
+  - A character that the math font holds no glyph for rejects with `E_UNSUPPORTED`, as for the `math` input.
+  - An `merror` element in the tree of MathJax rejects with `E_INPUT`. An exception of MathJax rejects with `E_INPUT`.
+  - An SVG with no size rejects with `E_INPUT`. The message tells the writer to examine the attribute values.
+- The SVG goes through `sanitizeSvg`.
+- The `mathml` pairs take no option, except `scale` for the `png` output, as for the `math` input.
+- `check` on a `mathml` source runs the reader and the checker. It loads no MathJax module and draws nothing.
 
 ### tex
 
@@ -1878,6 +1986,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Each stage that walks a nested source with recursion checks the depth first, in one linear pass:
   - SysML: the braces of the token list, before the parser runs.
   - BPMN and DMN: the open elements of the XML source, as the reader opens each element. The reader has an explicit stack and no recursion.
+  - MathML: the same XML reader bounds the open elements. The checker walks the tree with an explicit stack.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
