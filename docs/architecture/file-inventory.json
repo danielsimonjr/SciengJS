@@ -1,11 +1,11 @@
 {
-  "totalFiles": 497,
+  "totalFiles": 500,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 137,
     "test-only": 0,
     "orphan": 7,
-    "test": 305,
+    "test": 308,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 144,
-    "tests": 305
+    "tests": 308
   },
   "byPackage": {
-    "(root)": 360,
+    "(root)": 363,
     "@danielsimonjr/sciengjs": 137
   },
   "files": [
@@ -1111,7 +1111,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 165
+      "loc": 171
     },
     {
       "file": "test/integration/browser-element.test.ts",
@@ -2056,7 +2056,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 34
+      "loc": 47
     },
     {
       "file": "test/unit/browser-input.test.ts",
@@ -2374,6 +2374,13 @@
       "loc": 48
     },
     {
+      "file": "test/unit/math-font-ranges.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 88
+    },
+    {
       "file": "test/unit/math-registry.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -2631,6 +2638,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 217
+    },
+    {
+      "file": "test/unit/mesh-viewer-script.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
     },
     {
       "file": "test/unit/mesh-viewer.test.ts",
@@ -3086,6 +3100,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 115
+    },
+    {
+      "file": "test/unit/tex-run.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 97
     },
     {
       "file": "test/unit/tex-specials.test.ts",

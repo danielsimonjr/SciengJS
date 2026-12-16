@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 497
+**Total files**: 500
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 137 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 305 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 308 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **497** | |
+| **Total** | **500** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 144 |
-| `tests` | 305 |
+| `tests` | 308 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 360 |
+| `(root)` | 363 |
 | `@danielsimonjr/sciengjs` | 137 |
 
 ## All files
@@ -199,7 +199,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-mesh.ts` | (root) | tests | test | 23 |
 | `test/corpus/regenerate-sysml.ts` | (root) | tests | test | 46 |
 | `test/corpus/regenerate-tikz.ts` | (root) | tests | test | 49 |
-| `test/integration/browser-egress.test.ts` | (root) | tests | test | 165 |
+| `test/integration/browser-egress.test.ts` | (root) | tests | test | 171 |
 | `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
 | `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 162 |
 | `test/integration/browser-navigation.test.ts` | (root) | tests | test | 55 |
@@ -334,7 +334,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
 | `test/unit/browser-env.test.ts` | (root) | tests | test | 13 |
-| `test/unit/browser-flags.test.ts` | (root) | tests | test | 34 |
+| `test/unit/browser-flags.test.ts` | (root) | tests | test | 47 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
 | `test/unit/browser-launcher.test.ts` | (root) | tests | test | 97 |
@@ -380,6 +380,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/math-char-limit.test.ts` | (root) | tests | test | 72 |
 | `test/unit/math-chem-limit.test.ts` | (root) | tests | test | 85 |
 | `test/unit/math-corpus.test.ts` | (root) | tests | test | 48 |
+| `test/unit/math-font-ranges.test.ts` | (root) | tests | test | 88 |
 | `test/unit/math-registry.test.ts` | (root) | tests | test | 34 |
 | `test/unit/math-svg.test.ts` | (root) | tests | test | 134 |
 | `test/unit/mermaid-browser-route.test.ts` | (root) | tests | test | 22 |
@@ -417,6 +418,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-section-index.test.ts` | (root) | tests | test | 174 |
 | `test/unit/mesh-unit-scan.test.ts` | (root) | tests | test | 211 |
 | `test/unit/mesh-units.test.ts` | (root) | tests | test | 217 |
+| `test/unit/mesh-viewer-script.test.ts` | (root) | tests | test | 42 |
 | `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 153 |
 | `test/unit/nesting-scan.test.ts` | (root) | tests | test | 17 |
 | `test/unit/nesting.test.ts` | (root) | tests | test | 158 |
@@ -482,6 +484,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/tex-preamble.test.ts` | (root) | tests | test | 315 |
 | `test/unit/tex-render-budget.test.ts` | (root) | tests | test | 84 |
 | `test/unit/tex-render-gate.test.ts` | (root) | tests | test | 115 |
+| `test/unit/tex-run.test.ts` | (root) | tests | test | 97 |
 | `test/unit/tex-specials.test.ts` | (root) | tests | test | 128 |
 | `test/unit/tex-svg-sanitize.test.ts` | (root) | tests | test | 105 |
 | `test/unit/tex-tfm.test.ts` | (root) | tests | test | 55 |

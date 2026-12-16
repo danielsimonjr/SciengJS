@@ -32,3 +32,16 @@ test("the flags stop the requests that the browser makes by itself", () => {
     expect(flags).toContain(flag);
   }
 });
+
+test("the flags stop the crash handler and each extension", () => {
+  // A crash handler is a second process that can stay after the browser, and it can send a report.
+  const flags = forcedBrowserFlags({ profileDir: "C:/tmp/profile", proxyPort: 12345 });
+  for (const flag of ["--disable-breakpad", "--disable-crash-reporter", "--disable-extensions", "--no-first-run", "--no-default-browser-check", "--do-not-de-elevate"]) {
+    expect(flags).toContain(flag);
+  }
+});
+
+test("each flag is in the list one time", () => {
+  const flags = forcedBrowserFlags({ profileDir: "C:/tmp/profile", proxyPort: 12345 });
+  expect(new Set(flags).size).toBe(flags.length);
+});
