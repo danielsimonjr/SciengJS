@@ -1,0 +1,68 @@
+{
+  "schema": "tree",
+  "version": 1,
+  "source": "newick",
+  "nodes": [
+    {
+      "children": [
+        1,
+        4,
+        13
+      ]
+    },
+    {
+      "children": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "raccoon"
+    },
+    {
+      "name": "bear"
+    },
+    {
+      "children": [
+        5,
+        8
+      ]
+    },
+    {
+      "children": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "sea lion"
+    },
+    {
+      "name": "seal"
+    },
+    {
+      "children": [
+        9,
+        12
+      ]
+    },
+    {
+      "children": [
+        10,
+        11
+      ]
+    },
+    {
+      "name": "monkey"
+    },
+    {
+      "name": "cat"
+    },
+    {
+      "name": "weasel"
+    },
+    {
+      "name": "dog"
+    }
+  ]
+}

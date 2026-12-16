@@ -1,0 +1,6 @@
+[&R] [a tree with comments, with [a comment in a comment] and with line ends]
+(
+  A:0.10[&&NHX:S=human:E=1.1.1.1],
+  B : [a length follows] 0.20 [&&NHX:S=mouse],
+  ( C:0.05, D:0.15 )[&&NHX:D=Y:B=100] : 0.30
+)[the root] ;

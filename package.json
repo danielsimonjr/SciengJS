@@ -61,6 +61,10 @@
       "types": "./dist/bpmn/index.d.ts",
       "default": "./dist/bpmn/index.js"
     },
+    "./newick": {
+      "types": "./dist/newick/index.d.ts",
+      "default": "./dist/newick/index.js"
+    },
     "./tex": {
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"
@@ -69,6 +73,7 @@
     "./schemas/sequence.schema.json": "./dist/structure/schemas/sequence.schema.json",
     "./schemas/plot.schema.json": "./dist/structure/schemas/plot.schema.json",
     "./schemas/solid.schema.json": "./dist/structure/schemas/solid.schema.json",
+    "./schemas/tree.schema.json": "./dist/structure/schemas/tree.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

@@ -17,6 +17,7 @@ export const INPUT_TYPES = [
   "wavedrom",
   "bpmn",
   "touchstone",
+  "newick",
   "step",
   "iges",
   "brep",

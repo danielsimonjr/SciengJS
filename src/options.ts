@@ -41,6 +41,9 @@ export const LINEAR_UNITS = ["millimeter", "centimeter", "meter", "inch", "foot"
 /** The views of a SysML render. */
 export const SYSML_VIEWS = ["bdd", "ibd", "requirements"] as const;
 
+/** The layouts of a Newick tree. */
+export const NEWICK_LAYOUTS = ["rectangular", "cladogram"] as const;
+
 /** The longest title of a CAD drawing, in characters. */
 export const TITLE_MAX = 80;
 
@@ -85,6 +88,9 @@ const SYSML = {
   view: oneOf(SYSML_VIEWS, "The view to draw."),
   root: str(1, undefined, "The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it."),
   lenient: LENIENT,
+} as const;
+const NEWICK = {
+  layout: oneOf(NEWICK_LAYOUTS, "The layout of the tree. `rectangular` draws each branch at the scale of its length. `cladogram` puts each leaf at the same position. The default is `rectangular`."),
 } as const;
 /** The longest title of a table figure, in characters. */
 export const TABLE_TITLE_MAX = 200;
@@ -192,6 +198,12 @@ export const OPTION_TABLE = freezeDeep({
   "touchstone:pdf": TOUCHSTONE,
   "touchstone:html": TOUCHSTONE,
   "touchstone:json": TOUCHSTONE,
+  "newick:svg": NEWICK,
+  "newick:png": { ...NEWICK, scale: SCALE },
+  "newick:webp": { ...NEWICK, ...IMAGE },
+  "newick:jpeg": { ...NEWICK, ...IMAGE },
+  "newick:pdf": NEWICK,
+  "newick:json": NONE,
   "step:html": { linearUnit: LINEAR_UNIT },
   "step:png": { ...MODEL_PNG, linearUnit: LINEAR_UNIT },
   "step:webp": { ...MODEL_PNG, quality: QUALITY, linearUnit: LINEAR_UNIT },

@@ -1,0 +1,852 @@
+{
+  "mutants": [
+    {
+      "id": "nd-1",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const MARGIN = 10;",
+      "replacement": "const MARGIN = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-2",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const ROW = 18;",
+      "replacement": "const ROW = 19;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-3",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const TREE_WIDTH = 480;",
+      "replacement": "const TREE_WIDTH = 481;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-4",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const NAME_GAP = 6;",
+      "replacement": "const NAME_GAP = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-5",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const CHAR_WIDTH = 7;",
+      "replacement": "const CHAR_WIDTH = 8;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-6",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const NAME_SIZE = 12;",
+      "replacement": "const NAME_SIZE = 13;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-7",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const LABEL_CHAR = 6;",
+      "replacement": "const LABEL_CHAR = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-8",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const LABEL_SIZE = 10;",
+      "replacement": "const LABEL_SIZE = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-9",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const BASELINE = 4;",
+      "replacement": "const BASELINE = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-10",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const LABEL_SHIFT_X = 3;",
+      "replacement": "const LABEL_SHIFT_X = 4;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-11",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const LABEL_BASELINE = 3.5;",
+      "replacement": "const LABEL_BASELINE = 4.5;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-12",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "y + LABEL_BASELINE, \"start\", LABEL_SIZE, label));",
+      "replacement": "y - LABEL_BASELINE, \"start\", LABEL_SIZE, label));",
+      "equivalent": null
+    },
+    {
+      "id": "nd-13",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const BAR_SPACE = 30;",
+      "replacement": "const BAR_SPACE = 31;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-14",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const BAR_DROP = 12;",
+      "replacement": "const BAR_DROP = 13;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-15",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const BAR_TICK = 4;",
+      "replacement": "const BAR_TICK = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-16",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const BAR_TEXT_DROP = 16;",
+      "replacement": "const BAR_TEXT_DROP = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-17",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "const INK = \"#000\";",
+      "replacement": "const INK = \"#001\";",
+      "equivalent": null
+    },
+    {
+      "id": "nd-18",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if ((nodes[index] as NewickNode).children.length === 0) {\n      row[index] = leaf;",
+      "replacement": "    if ((nodes[index] as NewickNode).children.length !== 0) {\n      row[index] = leaf;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-19",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      leaf += 1;",
+      "replacement": "      leaf += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-20",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (children.length > 0) row[index] = ((row[children[0] as number] as number) + (row[children[children.length - 1] as number] as number)) / 2;",
+      "replacement": "    if (children.length > 0) row[index] = ((row[children[0] as number] as number) + (row[children[1] as number] as number)) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-21",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "(row[children[children.length - 1] as number] as number)) / 2;",
+      "replacement": "(row[children[children.length - 1] as number] as number)) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-22",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (children.length > 0) row[index] = ((row[children[0] as number] as number) +",
+      "replacement": "    if (children.length > 0) row[index] = ((row[children[children.length - 1] as number] as number) +",
+      "equivalent": null
+    },
+    {
+      "id": "nd-23",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  for (let index = count - 1; index >= 0; index -= 1) {\n    const children",
+      "replacement": "  for (let index = count - 1; index >= 1; index -= 1) {\n    const children",
+      "equivalent": null
+    },
+    {
+      "id": "nd-24",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (layout === \"cladogram\") {",
+      "replacement": "  if (layout !== \"cladogram\") {",
+      "equivalent": null
+    },
+    {
+      "id": "nd-25",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    for (let index = count - 1; index >= 1; index -= 1) {\n      const parent",
+      "replacement": "    for (let index = count - 1; index >= 2; index -= 1) {\n      const parent",
+      "equivalent": null
+    },
+    {
+      "id": "nd-26",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      height[parent] = Math.max(height[parent] as number, (height[index] as number) + 1);",
+      "replacement": "      height[parent] = Math.max(height[parent] as number, (height[index] as number) + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-27",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      height[parent] = Math.max(height[parent] as number, (height[index] as number) + 1);",
+      "replacement": "      height[parent] = Math.min(height[parent] as number, (height[index] as number) + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-28",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      height[parent] = Math.max(height[parent] as number, (height[index] as number) + 1);",
+      "replacement": "      height[parent] = (height[index] as number) + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-29",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "x[index] = (height[0] as number) - (height[index] as number);",
+      "replacement": "x[index] = (height[0] as number) + (height[index] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-30",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "x[index] = (height[0] as number) - (height[index] as number);",
+      "replacement": "x[index] = (height[index] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-31",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    scaled = nodes.some((node, index) => index > 0 && node.length !== undefined);",
+      "replacement": "    scaled = nodes.some((node, index) => index >= 0 && node.length !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-32",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    scaled = nodes.some((node, index) => index > 0 && node.length !== undefined);",
+      "replacement": "    scaled = nodes.every((node, index) => index > 0 && node.length !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-33",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    scaled = nodes.some((node, index) => index > 0 && node.length !== undefined);",
+      "replacement": "    scaled = nodes.some((node, index) => index > 0 && node.length === undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-34",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    scaled = nodes.some((node, index) => index > 0 && node.length !== undefined);",
+      "replacement": "    scaled = nodes.some((node, index) => index > 0 && Boolean(node.length));",
+      "equivalent": null
+    },
+    {
+      "id": "nd-35",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    for (let index = 1; index < count; index += 1) {\n      const node",
+      "replacement": "    for (let index = 0; index < count; index += 1) {\n      const node",
+      "equivalent": null
+    },
+    {
+      "id": "nd-36",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      let length = node.length ?? (scaled ? 0 : 1);",
+      "replacement": "      let length = node.length ?? (scaled ? 1 : 0);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-37",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      let length = node.length ?? (scaled ? 0 : 1);",
+      "replacement": "      let length = node.length ?? (scaled ? 0 : 2);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-38",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      let length = node.length ?? (scaled ? 0 : 1);",
+      "replacement": "      let length = node.length ?? 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-39",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (node.length === undefined && scaled) absent += 1;",
+      "replacement": "      if (node.length === undefined) absent += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-40",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (node.length === undefined && scaled) absent += 1;",
+      "replacement": "      if (scaled) absent += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-41",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (node.length === undefined && scaled) absent += 1;",
+      "replacement": "      if (node.length === undefined && scaled) absent += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-42",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (length < 0) {",
+      "replacement": "      if (length <= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "nd-43",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (length < 0) {",
+      "replacement": "      if (length < -1) {",
+      "equivalent": null
+    },
+    {
+      "id": "nd-44",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "        negative += 1;\n        length = 0;",
+      "replacement": "        negative += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-45",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "        negative += 1;\n        length = 0;",
+      "replacement": "        length = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-46",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      x[index] = (x[node.parent] as number) + length;",
+      "replacement": "      x[index] = length;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-47",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (absent > 0) warnings.push(",
+      "replacement": "    if (absent > 1) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "nd-48",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (negative > 0) warnings.push(",
+      "replacement": "    if (negative > 1) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "nd-49",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (absent > 0) warnings.push(`branches with no length: ${absent}; each of them counts as 0`);\n    if (negative > 0) warnings.push(`branches with a negative length: ${negative}; each of them draws as 0`);",
+      "replacement": "    if (negative > 0) warnings.push(`branches with a negative length: ${negative}; each of them draws as 0`);\n    if (absent > 0) warnings.push(`branches with no length: ${absent}; each of them counts as 0`);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-50",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  for (const value of x) span = Math.max(span, value);",
+      "replacement": "  for (const value of x) span = Math.min(span, value);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-51",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  for (const value of x) span = Math.max(span, value);",
+      "replacement": "  for (const value of x) span = value;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-52",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (!Number.isFinite(span)) throw new RenderError(",
+      "replacement": "  if (Number.isNaN(span)) throw new RenderError(",
+      "equivalent": null
+    },
+    {
+      "id": "nd-53",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (!Number.isFinite(span)) throw new RenderError(\"E_INPUT\",",
+      "replacement": "  if (!Number.isFinite(span)) throw new RenderError(\"E_LIMIT\",",
+      "equivalent": null
+    },
+    {
+      "id": "nd-54",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return { x, row, span, scaled: scaled && span > 0, warnings };",
+      "replacement": "  return { x, row, span, scaled, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "nd-55",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return { x, row, span, scaled: scaled && span > 0, warnings };",
+      "replacement": "  return { x, row, span, scaled: scaled && span >= 0, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "nd-56",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return { x, row, span, scaled: scaled && span > 0, warnings };",
+      "replacement": "  return { x, row, span, scaled: scaled || span > 0, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "nd-57",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const target = span / 4;",
+      "replacement": "  const target = span / 5;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-58",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const target = span / 4;",
+      "replacement": "  const target = span / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-59",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (!(target > 0)) return 0;",
+      "replacement": "  if (!(target >= 0)) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-60",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (!(target > 0)) return 0;",
+      "replacement": "  if (target < 0) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-61",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const first = Number(lead);",
+      "replacement": "  const first = Math.round(Number(lead));",
+      "equivalent": null
+    },
+    {
+      "id": "nd-62",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const first = Number(lead);",
+      "replacement": "  const first = Math.floor(Number(lead)) + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-63",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first > 5 ? 5 : first >= 2 ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-64",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 5 ? 5 : first > 2 ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-65",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 5 ? 5 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-66",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 2 ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-67",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : first;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-68",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return Number(`${digit}e${power}`);",
+      "replacement": "  return Number(`${digit}e${Number(power) + 1}`);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-69",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return Number(`${digit}e${power}`);",
+      "replacement": "  return digit * 10 ** Number(power);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-70",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(Math.round(value * 10) / 10);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-71",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(Math.floor(value * 100) / 100);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-72",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(value);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-73",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "fill=\"${INK}\">${escapeXml(value)}</text>`;",
+      "replacement": "fill=\"${INK}\">${value}</text>`;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-74",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return node.name ?? (node.support === undefined ? \"\" : String(node.support));",
+      "replacement": "  return node.name ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "nd-75",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return node.name ?? (node.support === undefined ? \"\" : String(node.support));",
+      "replacement": "  return node.support === undefined ? (node.name ?? \"\") : String(node.support);",
+      "equivalent": "The reader gives a group a name or a support value, never the two. Thus the sequence of the two reads does not change the text."
+    },
+    {
+      "id": "nd-76",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const unit = placed.span > 0 ? TREE_WIDTH / placed.span : 0;",
+      "replacement": "  const unit = TREE_WIDTH / placed.span;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-77",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const unit = placed.span > 0 ? TREE_WIDTH / placed.span : 0;",
+      "replacement": "  const unit = placed.span > 0 ? TREE_WIDTH / placed.span : 1;",
+      "equivalent": "With a span of 0, each position is 0 and the scale bar has the length 0. The unit multiplies only those numbers, so each finite unit gives the same drawing."
+    },
+    {
+      "id": "nd-78",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "((placed.row[index] as number) + 0.5) * ROW;",
+      "replacement": "((placed.row[index] as number) + 1) * ROW;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-79",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const bar = placed.scaled ? scaleBarLength(placed.span) : 0;",
+      "replacement": "  const bar = scaleBarLength(placed.span);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-80",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (index > 0) lines += `M",
+      "replacement": "    if (index >= 0) lines += `M",
+      "equivalent": null
+    },
+    {
+      "id": "nd-81",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    if (index > 0) lines += `M${fmt(px(node.parent))} ${fmt(y)}H${fmt(x)}`;",
+      "replacement": "    if (index > 0) lines += `M${fmt(px(node.parent))} ${fmt(py(node.parent))}H${fmt(x)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-82",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (node.name !== undefined) {\n        texts.push(text(x + NAME_GAP, y + BASELINE, \"start\", NAME_SIZE, node.name));",
+      "replacement": "      if (true) {\n        texts.push(text(x + NAME_GAP, y + BASELINE, \"start\", NAME_SIZE, node.name ?? \"\"));",
+      "equivalent": null
+    },
+    {
+      "id": "nd-83",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "        end = x + NAME_GAP + node.name.length * CHAR_WIDTH;",
+      "replacement": "        end = x + node.name.length * CHAR_WIDTH;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-84",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "        end = x + NAME_GAP + node.name.length * CHAR_WIDTH;",
+      "replacement": "        end = NAME_GAP + node.name.length * CHAR_WIDTH;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-85",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (first !== last) joins +=",
+      "replacement": "      if (true) joins +=",
+      "equivalent": null
+    },
+    {
+      "id": "nd-86",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "joins += `M${fmt(x)} ${fmt(py(first))}V${fmt(py(last))}`;",
+      "replacement": "joins += `M${fmt(x)} ${fmt(py(first))}V${fmt(y)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-87",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "      if (label !== \"\") {",
+      "replacement": "      if (true) {",
+      "equivalent": null
+    },
+    {
+      "id": "nd-88",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "        end = x + LABEL_SHIFT_X + label.length * LABEL_CHAR;",
+      "replacement": "        end = x + label.length * LABEL_CHAR;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-89",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "        end = x + LABEL_SHIFT_X + label.length * LABEL_CHAR;",
+      "replacement": "        end = x + LABEL_SHIFT_X + label.length * CHAR_WIDTH;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-90",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    right = Math.max(right, end);",
+      "replacement": "    right = end;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-91",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    right = Math.max(right, end);",
+      "replacement": "    right = Math.max(right, x);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-92",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const rows = MARGIN + tree.leaves * ROW;",
+      "replacement": "  const rows = MARGIN + nodes.length * ROW;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-93",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const width = right + MARGIN;",
+      "replacement": "  const width = right;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-94",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const height = rows + (bar > 0 ? BAR_SPACE : 0) + MARGIN;",
+      "replacement": "  const height = rows + BAR_SPACE + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-95",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  const height = rows + (bar > 0 ? BAR_SPACE : 0) + MARGIN;",
+      "replacement": "  const height = rows + (bar > 0 ? BAR_SPACE : 0);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-96",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (lines !== \"\") out.push(`<path d=\"${lines}${joins}\"",
+      "replacement": "  if (true) out.push(`<path d=\"${lines}${joins}\"",
+      "equivalent": null
+    },
+    {
+      "id": "nd-97",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (lines !== \"\") out.push(`<path d=\"${lines}${joins}\"",
+      "replacement": "  if (lines !== \"\") out.push(`<path d=\"${joins}${lines}\"",
+      "equivalent": null
+    },
+    {
+      "id": "nd-98",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "stroke-width=\"1.5\" stroke-linecap=\"square\"/>`);",
+      "replacement": "stroke-width=\"1.5\" stroke-linecap=\"round\"/>`);",
+      "equivalent": null
+    },
+    {
+      "id": "nd-99",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  if (bar > 0) {\n    const y",
+      "replacement": "  if (bar >= 0) {\n    const y",
+      "equivalent": null
+    },
+    {
+      "id": "nd-100",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    const x1 = MARGIN + bar * unit;",
+      "replacement": "    const x1 = bar * unit;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-101",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    const ticks = `V${fmt(y + BAR_TICK)}`;",
+      "replacement": "    const ticks = `V${fmt(y)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "nd-102",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "M${MARGIN} ${fmt(y - BAR_TICK)}${ticks}M${fmt(x1)} ${fmt(y - BAR_TICK)}${ticks}\"",
+      "replacement": "M${MARGIN} ${fmt(y - BAR_TICK)}${ticks}M${fmt(x1)} ${fmt(y)}${ticks}\"",
+      "equivalent": null
+    },
+    {
+      "id": "nd-103",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    out.push(text((MARGIN + x1) / 2, y + BAR_TEXT_DROP, \"middle\", LABEL_SIZE, String(bar)));",
+      "replacement": "    out.push(text(x1 / 2, y + BAR_TEXT_DROP, \"middle\", LABEL_SIZE, String(bar)));",
+      "equivalent": null
+    },
+    {
+      "id": "nd-104",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "    out.push(text((MARGIN + x1) / 2, y + BAR_TEXT_DROP, \"middle\", LABEL_SIZE, String(bar)));",
+      "replacement": "    out.push(text((MARGIN + x1) / 2, y + BAR_TEXT_DROP, \"middle\", LABEL_SIZE, String(placed.span)));",
+      "equivalent": null
+    },
+    {
+      "id": "nd-105",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return { svg: out.join(\"\\n\") + \"\\n\", width, height, warnings: placed.warnings };",
+      "replacement": "  return { svg: out.join(\"\\n\") + \"\\n\", width, height, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "nd-106",
+      "file": "src/newick/draw.ts",
+      "test": "test/unit/newick-draw.test.ts",
+      "original": "  return { svg: out.join(\"\\n\") + \"\\n\", width, height, warnings: placed.warnings };",
+      "replacement": "  return { svg: out.join(\"\\n\"), width, height, warnings: placed.warnings };",
+      "equivalent": null
+    }
+  ]
+}

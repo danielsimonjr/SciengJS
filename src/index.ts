@@ -32,6 +32,8 @@ export {
   type SequenceStructure,
   type SolidNode,
   type SolidStructure,
+  type TreeNode,
+  type TreeStructure,
   type Structure,
 } from "./structure/types.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";

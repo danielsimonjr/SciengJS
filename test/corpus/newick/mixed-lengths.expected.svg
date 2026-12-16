@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="513" height="158" viewBox="0 0 513 158">
+<rect width="513" height="158" fill="#fff"/>
+<path d="M10 37H130M130 19H370M130 37H130M130 55H130M10 82H10M10 73H10M10 91H370M10 109H490M10 37V109M130 19V55M10 73V91" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square"/>
+<text x="376" y="23" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">A</text>
+<text x="136" y="41" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">B</text>
+<text x="136" y="59" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">C</text>
+<text x="16" y="77" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">D</text>
+<text x="376" y="95" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">E</text>
+<text x="496" y="113" text-anchor="start" font-family="sans-serif" font-size="12" fill="#000">F</text>
+<path d="M10 130H130M10 126V134M130 126V134" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="70" y="146" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">1</text>
+</svg>

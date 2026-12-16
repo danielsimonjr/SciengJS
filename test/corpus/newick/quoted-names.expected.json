@@ -1,0 +1,43 @@
+{
+  "schema": "tree",
+  "version": 1,
+  "source": "newick",
+  "nodes": [
+    {
+      "name": "the root",
+      "children": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "name": "Homo sapiens",
+      "length": 0.2
+    },
+    {
+      "name": "it's <b>&amp;</b> \"x\"",
+      "length": 0.3
+    },
+    {
+      "name": "inner name",
+      "length": 0.1,
+      "children": [
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Pan troglodytes",
+      "length": 0.1
+    },
+    {
+      "name": "under_score (kept)",
+      "length": 0.15
+    },
+    {
+      "length": 0.05
+    }
+  ]
+}

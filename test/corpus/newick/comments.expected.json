@@ -1,0 +1,37 @@
+{
+  "schema": "tree",
+  "version": 1,
+  "source": "newick",
+  "nodes": [
+    {
+      "children": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "A",
+      "length": 0.1
+    },
+    {
+      "name": "B",
+      "length": 0.2
+    },
+    {
+      "length": 0.3,
+      "children": [
+        4,
+        5
+      ]
+    },
+    {
+      "name": "C",
+      "length": 0.05
+    },
+    {
+      "name": "D",
+      "length": 0.15
+    }
+  ]
+}

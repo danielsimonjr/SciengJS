@@ -182,6 +182,18 @@ try {
   bpmnCode = err.code + " line " + err.line;
 }
 if (bpmnCode !== "E_INPUT line 1") throw new Error("a bpmn source with a DOCTYPE must reject with E_INPUT on line 1, got " + bpmnCode);
+const newick = await import("@danielsimonjr/sciengjs/newick");
+if (typeof newick.readNewick !== "function" || typeof newick.renderNewickSvg !== "function") throw new Error("the newick subpath did not load");
+const newickSource = "((Human:0.11,Chimpanzee:0.12)95:0.05,Macaque:0.56);";
+const newickSvg = await render({ type: "newick", source: newickSource, format: "svg", options: { layout: "cladogram" } }, {});
+if (!new TextDecoder().decode(newickSvg.bytes).includes(">Chimpanzee</text>")) throw new Error("newick to svg returned no leaf name");
+const newickPng = await render({ type: "newick", source: newickSource, format: "png" }, {});
+if (newickPng.bytes[1] !== 0x50 || newickPng.bytes[2] !== 0x4e) throw new Error("newick to png returned no png");
+const newickTree = JSON.parse(new TextDecoder().decode((await render({ type: "newick", source: newickSource, format: "json" }, {})).bytes));
+if (newickTree.schema !== "tree" || newickTree.nodes.length !== 5 || newickTree.nodes[1].support !== 95) throw new Error("newick to json returned " + JSON.stringify(newickTree));
+if (STRUCTURE_SCHEMAS.tree.properties.schema.const !== "tree") throw new Error("the package did not ship the tree schema");
+const newickCheck = await check({ type: "newick", source: "(A,\\n B C);" }, {});
+if (newickCheck.diagnostics.length !== 1 || newickCheck.diagnostics[0].code !== "E_INPUT" || newickCheck.diagnostics[0].line !== 2 || newickCheck.diagnostics[0].column !== 4) throw new Error("check of newick returned " + JSON.stringify(newickCheck));
 const wavedrom = await import("@danielsimonjr/sciengjs/wavedrom");
 if (typeof wavedrom.readWaveJson !== "function" || typeof wavedrom.renderWavedromSvg !== "function") throw new Error("the wavedrom subpath did not load");
 const waveSource = JSON.stringify({ signal: [{ name: "clk", wave: "p..." }, { name: "bus", wave: "x=.x", data: ["word"] }] });
@@ -290,7 +302,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 40) throw new Error("capabilities must report 40 webp and jpeg pairs, got " + images.length);
+if (images.length !== 42) throw new Error("capabilities must report 42 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

@@ -1,0 +1,59 @@
+{
+  "schema": "tree",
+  "version": 1,
+  "source": "newick",
+  "nodes": [
+    {
+      "children": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "length": 0.05,
+      "children": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Human",
+      "length": 0.11
+    },
+    {
+      "name": "Chimpanzee",
+      "length": 0.12
+    },
+    {
+      "length": 0.03,
+      "children": [
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Gorilla",
+      "length": 0.18
+    },
+    {
+      "length": 0.07,
+      "children": [
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Orangutan",
+      "length": 0.31
+    },
+    {
+      "name": "Gibbon",
+      "length": 0.42
+    },
+    {
+      "name": "Macaque",
+      "length": 0.56
+    }
+  ]
+}

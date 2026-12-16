@@ -1,0 +1,540 @@
+{
+  "mutants": [
+    {
+      "id": "nr-1",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "export const MAX_NEWICK_LEAVES = 2000;",
+      "replacement": "export const MAX_NEWICK_LEAVES = 2001;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-2",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "export const MAX_NEWICK_NODES = 8000;",
+      "replacement": "export const MAX_NEWICK_NODES = 8001;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-3",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "export const MAX_NAME_CHARS = 256;",
+      "replacement": "export const MAX_NAME_CHARS = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-4",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:",
+      "replacement": "const NUMBER_AT = /[-]?(?:",
+      "equivalent": null
+    },
+    {
+      "id": "nr-5",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*)(?:[eE][+-]?\\d+)?/y;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-6",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-7",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[e][+-]?\\d+)?/y;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-8",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-]?\\d+)?/y;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-9",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)/y;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-10",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/g;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-11",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_ONLY = /^[+-]?",
+      "replacement": "const NUMBER_ONLY = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "nr-12",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-13",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_ONLY = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)",
+      "replacement": "const NUMBER_ONLY = /^[+-]?(?:\\d+\\.?\\d*)",
+      "equivalent": null
+    },
+    {
+      "id": "nr-14",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const NUMBER_ONLY = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)",
+      "replacement": "const NUMBER_ONLY = /^[+]?(?:\\d+\\.?\\d*|\\.\\d+)",
+      "equivalent": null
+    },
+    {
+      "id": "nr-15",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const MARKS = \"()[]':;,\";",
+      "replacement": "const MARKS = \"()[]:;,\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-16",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const MARKS = \"()[]':;,\";",
+      "replacement": "const MARKS = \"()[':;,\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-17",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const MARKS = \"()[]':;,\";",
+      "replacement": "const MARKS = \"()[]';,\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-18",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "const MARKS = \"()[]':;,\";",
+      "replacement": "const MARKS = \"()[]':;,.\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-19",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "char === \" \" || char === \"\\t\" || char === \"\\n\" || char === \"\\r\";",
+      "replacement": "char === \" \" || char === \"\\t\" || char === \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-20",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "char === \" \" || char === \"\\t\" || char === \"\\n\" || char === \"\\r\";",
+      "replacement": "char === \" \" || char === \"\\n\" || char === \"\\r\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-21",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "char === \" \" || char === \"\\t\" || char === \"\\n\" || char === \"\\r\";",
+      "replacement": "char === \" \" || char === \"\\t\" || char === \"\\r\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-22",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    let line = 1;",
+      "replacement": "    let line = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-23",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "next !== -1 && next < index; next",
+      "replacement": "next !== -1 && next <= index; next",
+      "equivalent": "The reader gives a position after it skips the whitespace, at a quote, at a bracket or at the end of the text. Thus no position of a fault is a line feed, and the two comparisons give the same line."
+    },
+    {
+      "id": "nr-24",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "next = source.indexOf(\"\\n\", next + 1)) {",
+      "replacement": "next = source.indexOf(\"\\n\", next + 2)) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-25",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      start = next + 1;",
+      "replacement": "      start = next;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-26",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    return { line, column: index - start + 1 };",
+      "replacement": "    return { line, column: index - start };",
+      "equivalent": null
+    },
+    {
+      "id": "nr-27",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (at < end && isBlank(char)) {",
+      "replacement": "      if (at < end && !isBlank(char)) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-28",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "        let depth = 0;",
+      "replacement": "        let depth = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-29",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "          if (at >= end) throw fault(start, 'a comment has no closing \"]\"');",
+      "replacement": "          if (at >= end) throw fault(at, 'a comment has no closing \"]\"');",
+      "equivalent": null
+    },
+    {
+      "id": "nr-30",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "          if (source[at] === \"[\") depth += 1;",
+      "replacement": "          if (source[at] === \"[\") depth = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-31",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "          else if (source[at] === \"]\") depth -= 1;",
+      "replacement": "          else if (source[at] === \"]\") depth = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-32",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "        } while (depth > 0);",
+      "replacement": "        } while (depth > 1);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-33",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    if (nodes.length >= MAX_NEWICK_NODES) throw",
+      "replacement": "    if (nodes.length > MAX_NEWICK_NODES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "nr-34",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    const parent = open.length === 0 ? -1 : (open[open.length - 1] as number);",
+      "replacement": "    const parent = open.length === 0 ? -1 : (open[0] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-35",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    const parent = open.length === 0 ? -1 : (open[open.length - 1] as number);",
+      "replacement": "    const parent = open.length === 0 ? 0 : (open[open.length - 1] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-36",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    if (parent !== -1) (nodes[parent] as NewickNode).children.push(place);",
+      "replacement": "    if (parent !== -1) (nodes[parent] as NewickNode).children.unshift(place);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-37",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (at >= end) throw fault(start, \"a name in quotes has no closing quote\");",
+      "replacement": "      if (at >= end) throw fault(at, \"a name in quotes has no closing quote\");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-38",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "        if (source[at] !== \"'\") return name;",
+      "replacement": "        if (source[at] !== \"'\" || true) return name;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-39",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (name.length >= MAX_NAME_CHARS) throw limit(start, `a name",
+      "replacement": "      if (name.length > MAX_NAME_CHARS) throw limit(start, `a name",
+      "equivalent": null
+    },
+    {
+      "id": "nr-40",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (name.length >= MAX_NAME_CHARS) throw limit(start, `a name",
+      "replacement": "      if (name.length >= MAX_NAME_CHARS) throw limit(at, `a name",
+      "equivalent": null
+    },
+    {
+      "id": "nr-41",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (name !== \"\") node.name = name;",
+      "replacement": "      node.name = name;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-42",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "        if (at - start >= MAX_NAME_CHARS) throw limit(start,",
+      "replacement": "        if (at - start > MAX_NAME_CHARS) throw limit(start,",
+      "equivalent": null
+    },
+    {
+      "id": "nr-43",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "        if (at - start >= MAX_NAME_CHARS) throw limit(start,",
+      "replacement": "        if (at - start >= MAX_NAME_CHARS) throw limit(at,",
+      "equivalent": null
+    },
+    {
+      "id": "nr-44",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      while (at < end && !isBlank(source[at] as string) && !MARKS.includes(source[at] as string)) {",
+      "replacement": "      while (at < end && !MARKS.includes(source[at] as string)) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-45",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      const value = group && NUMBER_ONLY.test(text) ? Number(text) : Number.NaN;",
+      "replacement": "      const value = NUMBER_ONLY.test(text) ? Number(text) : Number.NaN;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-46",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      const value = group && NUMBER_ONLY.test(text) ? Number(text) : Number.NaN;",
+      "replacement": "      const value = group ? Number(text) : Number.NaN;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-47",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (Number.isFinite(value)) node.support = value;",
+      "replacement": "      if (!Number.isNaN(value)) node.support = value;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-48",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");",
+      "replacement": "      else if (text !== \"\") node.name = text.replace(/_/, \" \");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-49",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");",
+      "replacement": "      else if (text !== \"\") node.name = text;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-50",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");",
+      "replacement": "      else node.name = text.replace(/_/g, \" \");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-51",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    if (source[at] !== \":\") return;\n    at += 1;\n    skip();",
+      "replacement": "    if (source[at] !== \":\") return;\n    at += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-52",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");\n    }\n    skip();",
+      "replacement": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");\n    }",
+      "equivalent": null
+    },
+    {
+      "id": "nr-53",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    NUMBER_AT.lastIndex = at;",
+      "replacement": "    NUMBER_AT.lastIndex = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-54",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    if (!Number.isFinite(length)) throw fault(at, `the branch length",
+      "replacement": "    if (Number.isNaN(length)) throw fault(at, `the branch length",
+      "equivalent": null
+    },
+    {
+      "id": "nr-55",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    at += match[0].length;",
+      "replacement": "    at += match[0].length - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-56",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "        if (open.length >= MAX_NESTING) {",
+      "replacement": "        if (open.length > MAX_NESTING) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-57",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "          throw nestingError(\"Newick tree\", line, column);",
+      "replacement": "          throw nestingError(\"Newick tree\", line);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-58",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (leaves >= MAX_NEWICK_LEAVES) throw limit(at,",
+      "replacement": "      if (leaves > MAX_NEWICK_LEAVES) throw limit(at,",
+      "equivalent": null
+    },
+    {
+      "id": "nr-59",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      leaves += 1;",
+      "replacement": "      leaves += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-60",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      label(nodes[add()] as NewickNode, false);",
+      "replacement": "      label(nodes[add()] as NewickNode, true);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-61",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      label(nodes[group] as NewickNode, true);",
+      "replacement": "      label(nodes[group] as NewickNode, false);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-62",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (open.length === 0) throw fault(at, '\",\" outside a group');",
+      "replacement": "      if (open.length === 1) throw fault(at, '\",\" outside a group');",
+      "equivalent": null
+    },
+    {
+      "id": "nr-63",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "      if (open.length > 0) throw fault(at, 'a group is not closed at \";\"');",
+      "replacement": "      if (open.length > 1) throw fault(at, 'a group is not closed at \";\"');",
+      "equivalent": null
+    },
+    {
+      "id": "nr-64",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "  while (at < end && isBlank(source[at] as string)) at += 1;\n  if (at < end) throw",
+      "replacement": "  if (at < end) throw",
+      "equivalent": null
+    },
+    {
+      "id": "nr-65",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "  if (at < end) throw fault(at, 'text after",
+      "replacement": "  if (at < end - 1) throw fault(at, 'text after",
+      "equivalent": null
+    },
+    {
+      "id": "nr-66",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "  const limit = (index: number, message: string): RenderError => new RenderError(\"E_LIMIT\", message, where(index));",
+      "replacement": "  const limit = (index: number, message: string): RenderError => new RenderError(\"E_INPUT\", message, where(index));",
+      "equivalent": null
+    },
+    {
+      "id": "nr-67",
+      "file": "src/newick/reader.ts",
+      "test": "test/unit/newick-reader.test.ts",
+      "original": "    return inputError(line, message, column);",
+      "replacement": "    return inputError(line, message);",
+      "equivalent": null
+    }
+  ]
+}
