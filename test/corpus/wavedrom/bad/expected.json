@@ -1,0 +1,13 @@
+{
+  "bad-character.json": { "code": "E_INPUT", "message": "signal \"d\" at signal[0]: unknown wave character \"Q\" at position 3" },
+  "bad-label.json": { "code": "E_INPUT", "message": "signal \"d\" at signal[0]: data[1] must be a text or a number" },
+  "bad-period.json": { "code": "E_INPUT", "message": "signal \"d\" at signal[0]: period must be a number above 0 and not more than 64" },
+  "bad-phase.json": { "code": "E_INPUT", "message": "signal \"d\" at signal[0]: phase must be a number from -1024 to 1024" },
+  "deep-groups.json": { "code": "E_LIMIT", "message": "the groups of the wavedrom source nest deeper than 8 levels" },
+  "group-with-no-name.json": { "code": "E_INPUT", "message": "signal[0] is a group, and its first item must be the name of the group" },
+  "no-signal-list.json": { "code": "E_INPUT", "message": "the key signal of the wavedrom source must be a list of rows" },
+  "not-an-object.json": { "code": "E_INPUT", "message": "the wavedrom source must be a JSON object with the key signal" },
+  "too-wide.json": { "code": "E_LIMIT", "message": "signal \"e\" at signal[1]: the row is wider than 4096 columns" },
+  "trailing-comma.json": { "code": "E_INPUT", "message": "the wavedrom source must be JSON, with each key in double quotes: " },
+  "unquoted-keys.json": { "code": "E_INPUT", "message": "the wavedrom source must be JSON, with each key in double quotes: " }
+}

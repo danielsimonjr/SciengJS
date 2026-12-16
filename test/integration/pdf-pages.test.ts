@@ -34,6 +34,7 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "dot", request: { type: "dot", format: "pdf", source: "digraph G { a -> b }" } },
   { name: "mermaid", request: { type: "mermaid", format: "pdf", source: "graph TD; A-->B" } },
   { name: "sysml", request: { type: "sysml", format: "pdf", source: "part def A { part b : B; } part def B;" } },
+  { name: "wavedrom", request: { type: "wavedrom", format: "pdf", source: JSON.stringify({ signal: [{ name: "clk", wave: "p.." }, { name: "d", wave: "x=x", data: ["a"] }] }) } },
   { name: "math", request: { type: "math", format: "pdf", source: String.raw`\frac{a+b}{c-d}` } },
   { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
 ];

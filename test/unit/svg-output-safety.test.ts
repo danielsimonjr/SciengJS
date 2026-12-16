@@ -81,6 +81,10 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     }),
     options: { lenient: true },
   }),
+  wavedrom: (p) => ({
+    type: "wavedrom",
+    source: JSON.stringify({ signal: [[p.slice(0, 256), { name: p.slice(0, 256), wave: "=3x", data: [p.slice(0, 256), p.slice(0, 256)] }]], [p.slice(0, 64)]: p }),
+  }),
 };
 
 async function resvgError(svg: string): Promise<string> {
@@ -163,6 +167,7 @@ describe("F15: one rule for a character that XML 1.0 forbids, in every stage", (
     ["mermaid state", { type: "mermaid", source: `stateDiagram-v2\n[*] --> S\nS --> T : a${C1}b` }],
     ["sysml", { type: "sysml", source: `part def V { attribute n = "a${C1}b"; }` }],
     ["plot", { type: "plot", source: JSON.stringify({ data: [{ type: "scatter", x: [1], y: [1] }], layout: { title: { text: `a${C1}b` } } }) }],
+    ["wavedrom", { type: "wavedrom", source: JSON.stringify({ signal: [{ name: `a${C1}b`, wave: "0" }] }) }],
   ];
   for (const [stage, req] of cases) {
     test(`${stage}: the character becomes U+FFFD with one warning`, async () => {

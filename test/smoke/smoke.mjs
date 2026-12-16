@@ -140,6 +140,21 @@ const sysml = await import("@danielsimonjr/sciengjs/sysml");
 if (typeof sysml.parseSysml !== "function" || typeof sysml.sysmlToDot !== "function") throw new Error("the sysml subpath did not load");
 const sysmlSvg = await render({ type: "sysml", source: "part def A { part b : B; } part def B;", format: "svg" }, {});
 if (!new TextDecoder().decode(sysmlSvg.bytes).includes("<svg")) throw new Error("sysml to svg returned no svg");
+const wavedrom = await import("@danielsimonjr/sciengjs/wavedrom");
+if (typeof wavedrom.readWaveJson !== "function" || typeof wavedrom.renderWavedromSvg !== "function") throw new Error("the wavedrom subpath did not load");
+const waveSource = JSON.stringify({ signal: [{ name: "clk", wave: "p..." }, { name: "bus", wave: "x=.x", data: ["word"] }] });
+const waveSvg = await render({ type: "wavedrom", source: waveSource, format: "svg" }, {});
+if (!new TextDecoder().decode(waveSvg.bytes).includes(">word</text>")) throw new Error("wavedrom to svg returned no bus label");
+const wavePng = await render({ type: "wavedrom", source: waveSource, format: "png" }, {});
+if (wavePng.bytes[1] !== 0x50 || wavePng.bytes[2] !== 0x4e) throw new Error("wavedrom to png returned no png");
+let waveCode = "none";
+try {
+  await render({ type: "wavedrom", source: "{ signal: [] }", format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  waveCode = err.code;
+}
+if (waveCode !== "E_INPUT") throw new Error("a wavedrom source that is not JSON must reject with E_INPUT, got " + waveCode);
 const tex = await import("@danielsimonjr/sciengjs/tex");
 if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== ${JSON.parse(readFileSync(join(repo, "src", "tex", "bundles.json"), "utf8")).length} || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
 const texLibraries = tex.knownLibraries();

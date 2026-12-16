@@ -1,0 +1,15 @@
+{
+  "signal": [
+    { "name": "levels 0 1", "wave": "0101.0.." },
+    { "name": "levels l h", "wave": "lhlh.l.." },
+    { "name": "pulls d u", "wave": "dudu.d.." },
+    { "name": "unknown x", "wave": "x.1x0.x." },
+    { "name": "high-Z z", "wave": "z.1z0.z." },
+    { "name": "bus =", "wave": "=.==..x=", "data": ["a", "b", "c", "d"] },
+    { "name": "clock p", "wave": "p......." },
+    { "name": "clock n", "wave": "n......." },
+    { "name": "clock P", "wave": "P......." },
+    { "name": "clock N", "wave": "N......." },
+    { "name": "mixed", "wave": "01p.z=nx", "data": ["v"] }
+  ]
+}

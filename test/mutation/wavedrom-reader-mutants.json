@@ -1,0 +1,1084 @@
+{
+  "mutants": [
+    {
+      "id": "wr-1",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_GROUP_DEPTH = 8;",
+      "replacement": "export const MAX_GROUP_DEPTH = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-2",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_ROWS = 256;",
+      "replacement": "export const MAX_ROWS = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-3",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_WAVE_CHARS = 1024;",
+      "replacement": "export const MAX_WAVE_CHARS = 1025;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-4",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_TOTAL_CELLS = 32768;",
+      "replacement": "export const MAX_TOTAL_CELLS = 32769;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-5",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_COLUMNS = 4096;",
+      "replacement": "export const MAX_COLUMNS = 4097;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-6",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_TEXT_CHARS = 256;",
+      "replacement": "export const MAX_TEXT_CHARS = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-7",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_PERIOD = 64;",
+      "replacement": "export const MAX_PERIOD = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-8",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "export const MAX_PHASE = 1024;",
+      "replacement": "export const MAX_PHASE = 1025;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-9",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"0\", \"low\"],",
+      "replacement": "[\"0\", \"high\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-10",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"1\", \"high\"],",
+      "replacement": "[\"1\", \"low\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-11",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"l\", \"lowSharp\"],",
+      "replacement": "[\"l\", \"low\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-12",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"h\", \"highSharp\"],",
+      "replacement": "[\"h\", \"high\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-13",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"d\", \"pullDown\"],",
+      "replacement": "[\"d\", \"low\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-14",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"u\", \"pullUp\"],",
+      "replacement": "[\"u\", \"high\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-15",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"x\", \"unknown\"],",
+      "replacement": "[\"x\", \"highZ\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-16",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"z\", \"highZ\"],",
+      "replacement": "[\"z\", \"unknown\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-17",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"p\", \"clockPos\"],",
+      "replacement": "[\"p\", \"clockNeg\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-18",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "[\"n\", \"clockNeg\"],",
+      "replacement": "[\"n\", \"clockPos\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wr-19",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"P\") return { kind: \"clockPos\", start, length: 1, gaps: [], fill: 0, arrow: true };",
+      "replacement": "if (char === \"P\") return { kind: \"clockPos\", start, length: 1, gaps: [], fill: 0, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-20",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"P\") return { kind: \"clockPos\", start, length: 1, gaps: [], fill: 0, arrow: true };",
+      "replacement": "if (char === \"P\") return { kind: \"clockNeg\", start, length: 1, gaps: [], fill: 0, arrow: true };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-21",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"N\") return { kind: \"clockNeg\", start, length: 1, gaps: [], fill: 0, arrow: true };",
+      "replacement": "if (char === \"N\") return { kind: \"clockNeg\", start, length: 1, gaps: [], fill: 0, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-22",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"N\") return { kind: \"clockNeg\", start, length: 1, gaps: [], fill: 0, arrow: true };",
+      "replacement": "if (char === \"n\") return { kind: \"clockNeg\", start, length: 1, gaps: [], fill: 0, arrow: true };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-23",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"=\") return { kind: \"bus\", start, length: 1, gaps: [], fill: 2, arrow: false };",
+      "replacement": "if (char === \"=\") return { kind: \"bus\", start, length: 1, gaps: [], fill: 0, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-24",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char >= \"2\" && char <= \"9\")",
+      "replacement": "if (char > \"2\" && char <= \"9\")",
+      "equivalent": null
+    },
+    {
+      "id": "wr-25",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char >= \"2\" && char <= \"9\")",
+      "replacement": "if (char >= \"2\" && char < \"9\")",
+      "equivalent": null
+    },
+    {
+      "id": "wr-26",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char >= \"2\" && char <= \"9\")",
+      "replacement": "if (char >= \"1\" && char <= \"9\")",
+      "equivalent": "The level table reads the characters 0 and 1 before this line. The lower bound 1 admits no character that reaches the line."
+    },
+    {
+      "id": "wr-27",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char >= \"2\" && char <= \"9\")",
+      "replacement": "if (char >= \"2\" && char <= \":\")",
+      "equivalent": null
+    },
+    {
+      "id": "wr-28",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char >= \"2\" && char <= \"9\")",
+      "replacement": "if (char >= \"2\" || char <= \"9\")",
+      "equivalent": null
+    },
+    {
+      "id": "wr-29",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char >= \"2\" && char <= \"9\") return { kind: \"bus\", start, length: 1, gaps: [], fill: Number(char), arrow: false };",
+      "replacement": "if (char >= \"2\" && char <= \"9\") return { kind: \"bus\", start, length: 1, gaps: [], fill: 2, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-30",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (level !== undefined) return { kind: level, start, length: 1, gaps: [], fill: 0, arrow: false };",
+      "replacement": "if (level !== undefined) return { kind: level, start: 0, length: 1, gaps: [], fill: 0, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-31",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \".\" || char === \"|\") {",
+      "replacement": "if (char === \".\") {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-32",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \".\" || char === \"|\") {",
+      "replacement": "if (char === \"|\") {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-33",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "last = { kind: \"unknown\", start: 0, length: 0, gaps: [], fill: 0, arrow: false };",
+      "replacement": "last = { kind: \"unknown\", start: 0, length: 1, gaps: [], fill: 0, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-34",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "last = { kind: \"unknown\", start: 0, length: 0, gaps: [], fill: 0, arrow: false };",
+      "replacement": "last = { kind: \"highZ\", start: 0, length: 0, gaps: [], fill: 0, arrow: false };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-35",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "        runs.push(last);\n      }",
+      "replacement": "      }",
+      "equivalent": null
+    },
+    {
+      "id": "wr-36",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "      last.length += 1;\n      if (char === \"|\")",
+      "replacement": "      last.length += 2;\n      if (char === \"|\")",
+      "equivalent": null
+    },
+    {
+      "id": "wr-37",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"|\") last.gaps.push(index);",
+      "replacement": "if (char === \".\") last.gaps.push(index);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-38",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (char === \"|\") last.gaps.push(index);",
+      "replacement": "if (char === \"|\") last.gaps.push(index + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-39",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "at position ${index + 1}`);",
+      "replacement": "at position ${index}`);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-40",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "throw inputError(`${owner}: unknown wave character",
+      "replacement": "throw limitError(`${owner}: unknown wave character",
+      "equivalent": null
+    },
+    {
+      "id": "wr-41",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (last !== undefined && next.kind !== \"bus\" && last.kind === next.kind && last.arrow === next.arrow) {",
+      "replacement": "if (last !== undefined && last.kind === next.kind && last.arrow === next.arrow) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-42",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (last !== undefined && next.kind !== \"bus\" && last.kind === next.kind && last.arrow === next.arrow) {",
+      "replacement": "if (last !== undefined && next.kind !== \"bus\" && last.arrow === next.arrow) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-43",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (last !== undefined && next.kind !== \"bus\" && last.kind === next.kind && last.arrow === next.arrow) {",
+      "replacement": "if (last !== undefined && next.kind !== \"bus\" && last.kind === next.kind) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-44",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (last !== undefined && next.kind !== \"bus\" && last.kind === next.kind && last.arrow === next.arrow) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-45",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "      last.length += 1;\n      continue;\n    }\n    runs.push(next);",
+      "replacement": "      last.length += 2;\n      continue;\n    }\n    runs.push(next);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-46",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "    runs.push(next);\n    last = next;",
+      "replacement": "    runs.push(next);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-47",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "      if (code === 92) index += 1;",
+      "replacement": "      if (code === 92) index += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-48",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "      if (code === 92) index += 1;",
+      "replacement": "      if (code === 93) index += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-49",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "else if (code === 34) inString = false;",
+      "replacement": "else if (code === 34) inString = true;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-50",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "    } else if (code === 34) {\n      inString = true;",
+      "replacement": "    } else if (code === 34) {\n      inString = false;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-51",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "} else if (code === 91 || code === 123) {",
+      "replacement": "} else if (code === 91) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-52",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "} else if (code === 91 || code === 123) {",
+      "replacement": "} else if (code === 123) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-53",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"WaveJSON source\");",
+      "replacement": "if (depth >= MAX_NESTING) throw nestingError(\"WaveJSON source\");",
+      "equivalent": null
+    },
+    {
+      "id": "wr-54",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"WaveJSON source\");",
+      "replacement": "if (depth > MAX_NESTING + 1) throw nestingError(\"WaveJSON source\");",
+      "equivalent": null
+    },
+    {
+      "id": "wr-55",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "} else if (code === 93 || code === 125) {\n      depth -= 1;",
+      "replacement": "} else if (code === 93 || code === 125) {\n      depth -= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-56",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "} else if (code === 93 || code === 125) {",
+      "replacement": "} else if (code === 125) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-57",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "  checkNesting(source);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wr-58",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && value !== null;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-59",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && !Array.isArray(value);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-60",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "labels = value.split(/\\s+/).filter((word) => word !== \"\");",
+      "replacement": "labels = value.split(/\\s+/);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-61",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "labels = value.split(/\\s+/).filter((word) => word !== \"\");",
+      "replacement": "labels = value.split(\" \").filter((word) => word !== \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "wr-62",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof item === \"number\") return String(item);",
+      "replacement": "if (typeof item === \"number\") return item as unknown as string;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-63",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "      if (typeof item === \"number\") return String(item);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wr-64",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "throw inputError(`${owner}: data[${index}] must be a text or a number`);",
+      "replacement": "throw inputError(`${owner}: data[${index + 1}] must be a text or a number`);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-65",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (labels.length > MAX_WAVE_CHARS) throw limitError(`${owner}: data has more than",
+      "replacement": "if (labels.length >= MAX_WAVE_CHARS) throw limitError(`${owner}: data has more than",
+      "equivalent": null
+    },
+    {
+      "id": "wr-66",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (labels.length > MAX_WAVE_CHARS) throw limitError(`${owner}: data has more than",
+      "replacement": "if (labels.length > MAX_WAVE_CHARS) throw inputError(`${owner}: data has more than",
+      "equivalent": null
+    },
+    {
+      "id": "wr-67",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (label.length > MAX_TEXT_CHARS) throw limitError(`${owner}: data[${index}] has",
+      "replacement": "if (label.length >= MAX_TEXT_CHARS) throw limitError(`${owner}: data[${index}] has",
+      "equivalent": null
+    },
+    {
+      "id": "wr-68",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (label.length > MAX_TEXT_CHARS) throw limitError(`${owner}: data[${index}] has",
+      "replacement": "if (label.length > MAX_TEXT_CHARS) throw inputError(`${owner}: data[${index}] has",
+      "equivalent": null
+    },
+    {
+      "id": "wr-69",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const name: unknown = source.name ?? \"\";",
+      "replacement": "const name: unknown = source.name ?? \"n\";",
+      "equivalent": null
+    },
+    {
+      "id": "wr-70",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (name.length > MAX_TEXT_CHARS) throw limitError(`${path}: name has more than",
+      "replacement": "if (name.length >= MAX_TEXT_CHARS) throw limitError(`${path}: name has more than",
+      "equivalent": null
+    },
+    {
+      "id": "wr-71",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (name.length > MAX_TEXT_CHARS) throw limitError(`${path}: name has more than",
+      "replacement": "if (name.length > MAX_TEXT_CHARS) throw inputError(`${path}: name has more than",
+      "equivalent": null
+    },
+    {
+      "id": "wr-72",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (!SIGNAL_KEYS.includes(key)) state.warnings.push",
+      "replacement": "if (SIGNAL_KEYS.includes(key)) state.warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "wr-73",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\"];",
+      "replacement": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\", \"node\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wr-74",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\"];",
+      "replacement": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wr-75",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const TOP_KEYS: readonly string[] = [\"signal\"];",
+      "replacement": "const TOP_KEYS: readonly string[] = [\"signal\", \"edge\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wr-76",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const TOP_KEYS: readonly string[] = [\"signal\"];",
+      "replacement": "const TOP_KEYS: readonly string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "wr-77",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (wave.length > MAX_WAVE_CHARS) throw limitError(",
+      "replacement": "if (wave.length >= MAX_WAVE_CHARS) throw limitError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-78",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (wave.length > MAX_WAVE_CHARS) throw limitError(`${owner}: wave has more than ${MAX_WAVE_CHARS} characters`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wr-79",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "  state.cells += wave.length;",
+      "replacement": "  state.cells = wave.length;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-80",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (state.cells > MAX_TOTAL_CELLS) throw limitError(",
+      "replacement": "if (state.cells >= MAX_TOTAL_CELLS) throw limitError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-81",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (state.cells > MAX_TOTAL_CELLS) throw limitError(",
+      "replacement": "if (state.cells > MAX_TOTAL_CELLS) throw inputError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-82",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const period: unknown = source.period === undefined ? 1 : source.period;",
+      "replacement": "const period: unknown = source.period === undefined ? 2 : source.period;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-83",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const period: unknown = source.period === undefined ? 1 : source.period;",
+      "replacement": "const period: unknown = source.period ?? 1;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-84",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof period !== \"number\" || !(period > 0) || !(period <= MAX_PERIOD)) {",
+      "replacement": "if (typeof period !== \"number\" || !(period >= 0) || !(period <= MAX_PERIOD)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-85",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof period !== \"number\" || !(period > 0) || !(period <= MAX_PERIOD)) {",
+      "replacement": "if (typeof period !== \"number\" || !(period > 0) || !(period < MAX_PERIOD)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-86",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof period !== \"number\" || !(period > 0) || !(period <= MAX_PERIOD)) {",
+      "replacement": "if (typeof period !== \"number\" || !(period > 0)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-87",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof period !== \"number\" || !(period > 0) || !(period <= MAX_PERIOD)) {",
+      "replacement": "if (!((period as number) > 0) || !((period as number) <= MAX_PERIOD)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-88",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const phase: unknown = source.phase === undefined ? 0 : source.phase;",
+      "replacement": "const phase: unknown = source.phase === undefined ? 1 : source.phase;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-89",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const phase: unknown = source.phase === undefined ? 0 : source.phase;",
+      "replacement": "const phase: unknown = source.phase ?? 0;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-90",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE) || !(phase <= MAX_PHASE)) {",
+      "replacement": "if (typeof phase !== \"number\" || !(phase > -MAX_PHASE) || !(phase <= MAX_PHASE)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-91",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE) || !(phase <= MAX_PHASE)) {",
+      "replacement": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE) || !(phase < MAX_PHASE)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-92",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE) || !(phase <= MAX_PHASE)) {",
+      "replacement": "if (typeof phase !== \"number\" || !(phase <= MAX_PHASE)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-93",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE) || !(phase <= MAX_PHASE)) {",
+      "replacement": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-94",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof phase !== \"number\" || !(phase >= -MAX_PHASE) || !(phase <= MAX_PHASE)) {",
+      "replacement": "if (!((phase as number) >= -MAX_PHASE) || !((phase as number) <= MAX_PHASE)) {",
+      "equivalent": null
+    },
+    {
+      "id": "wr-95",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "  if (wave.length > 0) {\n",
+      "replacement": "  if (wave.length >= 0) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "wr-96",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const span = Math.ceil(wave.length * period - phase - 1e-9);",
+      "replacement": "const span = Math.ceil(wave.length * period - phase);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-97",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const span = Math.ceil(wave.length * period - phase - 1e-9);",
+      "replacement": "const span = Math.floor(wave.length * period - phase - 1e-9);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-98",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const span = Math.ceil(wave.length * period - phase - 1e-9);",
+      "replacement": "const span = Math.ceil(wave.length * period + phase - 1e-9);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-99",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const span = Math.ceil(wave.length * period - phase - 1e-9);",
+      "replacement": "const span = Math.ceil(wave.length - phase - 1e-9);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-100",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const span = Math.ceil(wave.length * period - phase - 1e-9);",
+      "replacement": "const span = Math.ceil(wave.length * period - phase * period - 1e-9);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-101",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (span > MAX_COLUMNS) throw limitError(",
+      "replacement": "if (span >= MAX_COLUMNS) throw limitError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-102",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (span > MAX_COLUMNS) throw limitError(",
+      "replacement": "if (span > MAX_COLUMNS) throw inputError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-103",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "state.columns = Math.max(state.columns, span);",
+      "replacement": "state.columns = span;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-104",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "state.columns = Math.max(state.columns, span);",
+      "replacement": "state.columns = Math.min(state.columns, span);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-105",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const buses = runs.filter((run) => run.kind === \"bus\");",
+      "replacement": "const buses = runs.filter((run) => run.kind !== \"unknown\");",
+      "equivalent": null
+    },
+    {
+      "id": "wr-106",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const label = labels[index];\n",
+      "replacement": "const label = labels[index + 1];\n",
+      "equivalent": null
+    },
+    {
+      "id": "wr-107",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const spare = labels.length - buses.length;",
+      "replacement": "const spare = labels.length - runs.length;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-108",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "    if (spare > 0) state.warnings.push",
+      "replacement": "    if (spare >= 0) state.warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "wr-109",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "${spare === 1 ? \"label of data has\" : \"labels of data have\"}",
+      "replacement": "${spare <= 2 ? \"label of data has\" : \"labels of data have\"}",
+      "equivalent": null
+    },
+    {
+      "id": "wr-110",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "return { type: \"signal\", name, runs, cells: wave.length, period, phase };",
+      "replacement": "return { type: \"signal\", name, runs, cells: runs.length, period, phase };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-111",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "    state.rows += 1;\n",
+      "replacement": "    state.rows += 0;\n",
+      "equivalent": null
+    },
+    {
+      "id": "wr-112",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (state.rows > MAX_ROWS) throw limitError(",
+      "replacement": "if (state.rows >= MAX_ROWS) throw limitError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-113",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (state.rows > MAX_ROWS) throw limitError(",
+      "replacement": "if (state.rows > MAX_ROWS) throw inputError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-114",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const name: unknown = item[0];",
+      "replacement": "const name: unknown = item[1];",
+      "equivalent": null
+    },
+    {
+      "id": "wr-115",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (typeof name !== \"string\") throw inputError(`${place} is a group",
+      "replacement": "if (typeof name !== \"string\") throw limitError(`${place} is a group",
+      "equivalent": null
+    },
+    {
+      "id": "wr-116",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (name.length > MAX_TEXT_CHARS) throw limitError(`${place}: the name of the group",
+      "replacement": "if (name.length >= MAX_TEXT_CHARS) throw limitError(`${place}: the name of the group",
+      "equivalent": null
+    },
+    {
+      "id": "wr-117",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (name.length > MAX_TEXT_CHARS) throw limitError(`${place}: the name of the group has more than ${MAX_TEXT_CHARS} characters`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wr-118",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (depth + 1 > MAX_GROUP_DEPTH) throw limitError(",
+      "replacement": "if (depth + 1 >= MAX_GROUP_DEPTH) throw limitError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-119",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (depth + 1 > MAX_GROUP_DEPTH) throw limitError(",
+      "replacement": "if (depth > MAX_GROUP_DEPTH) throw limitError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-120",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (depth + 1 > MAX_GROUP_DEPTH) throw limitError(",
+      "replacement": "if (depth + 1 > MAX_GROUP_DEPTH) throw inputError(",
+      "equivalent": null
+    },
+    {
+      "id": "wr-121",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "state.groupDepth = Math.max(state.groupDepth, depth + 1);",
+      "replacement": "state.groupDepth = depth + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "wr-122",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "state.groupDepth = Math.max(state.groupDepth, depth + 1);",
+      "replacement": "state.groupDepth = Math.max(state.groupDepth, depth);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-123",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "rows: readRows(item, place, 1, depth + 1, state) });",
+      "replacement": "rows: readRows(item, place, 0, depth + 1, state) });",
+      "equivalent": null
+    },
+    {
+      "id": "wr-124",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "rows: readRows(item, place, 1, depth + 1, state) });",
+      "replacement": "rows: readRows(item, place, 1, depth, state) });",
+      "equivalent": null
+    },
+    {
+      "id": "wr-125",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "rows: readRows(item, place, 1, depth + 1, state) });",
+      "replacement": "rows: readRows(item, path, 1, depth + 1, state) });",
+      "equivalent": null
+    },
+    {
+      "id": "wr-126",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "throw inputError(`${place} must be a signal object or a group list`);",
+      "replacement": "throw limitError(`${place} must be a signal object or a group list`);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-127",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "throw inputError(`the wavedrom source must be JSON, with each key in double quotes: ${detail}`);",
+      "replacement": "throw limitError(`the wavedrom source must be JSON, with each key in double quotes: ${detail}`);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-128",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "throw inputError(`the wavedrom source must be JSON, with each key in double quotes: ${detail}`);",
+      "replacement": "throw inputError(`the wavedrom source must be JSON, with each key in double quotes: `);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-129",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (!isRecord(parsed)) throw inputError(\"the wavedrom source must be a JSON object with the key signal\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wr-130",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
+      "replacement": "const state: ReadState = { rows: 0, cells: 0, columns: 0, groupDepth: 0, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-131",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
+      "replacement": "const state: ReadState = { rows: 1, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-132",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
+      "replacement": "const state: ReadState = { rows: 0, cells: 1, columns: 1, groupDepth: 0, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "wr-133",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "if (!TOP_KEYS.includes(key)) state.warnings.push",
+      "replacement": "if (TOP_KEYS.includes(key)) state.warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "wr-134",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const rows = readRows(signal, \"signal\", 0, 0, state);",
+      "replacement": "const rows = readRows(signal, \"signal\", 0, 1, state);",
+      "equivalent": null
+    },
+    {
+      "id": "wr-135",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-reader.test.ts",
+      "original": "const rows = readRows(signal, \"signal\", 0, 0, state);",
+      "replacement": "const rows = readRows(signal, \"signal\", 1, 0, state);",
+      "equivalent": null
+    }
+  ]
+}

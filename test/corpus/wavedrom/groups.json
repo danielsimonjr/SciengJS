@@ -1,0 +1,16 @@
+{
+  "signal": [
+    { "name": "clk", "wave": "p......." },
+    ["master",
+      ["ctrl",
+        { "name": "valid", "wave": "01...0.." },
+        { "name": "ready", "wave": "0..1.0.." }
+      ],
+      { "name": "wdata", "wave": "x3...x..", "data": ["D0"] }
+    ],
+    {},
+    ["slave",
+      { "name": "resp", "wave": "x....4x.", "data": ["OK"] }
+    ]
+  ]
+}

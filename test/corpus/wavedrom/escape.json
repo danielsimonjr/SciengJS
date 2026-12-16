@@ -1,0 +1,8 @@
+{
+  "signal": [
+    ["<g> & \"group\"",
+      { "name": "a<b & 'c'", "wave": "=.=.", "data": ["<tag>", "x & y"] },
+      { "name": "größe µs", "wave": "01.0" }
+    ]
+  ]
+}
