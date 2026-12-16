@@ -51,6 +51,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `html` | an HTML document | png, pdf, md | browser, html |
+| `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 
 `png` of an SVG that the engine draws comes from the raster stage (resvg), with no browser. `png` of an SVG that the browser stage draws comes from a browser screenshot. Those SVGs can hold `foreignObject` labels, and resvg does not render them. `pdf` needs the browser stage. The stage column of the table names the stage that decides whether a pair is ready on a machine. A pair that needs the browser stage lists `browser`. Any other pair lists the stage that draws its vector output, and a `png` that comes from the raster stage needs no other stage. So `dot` to `png` lists `graph`, and `dot` to `pdf` lists `browser`.
 
@@ -69,7 +70,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 ```ts
 export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml" | "wavedrom"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
 
@@ -305,6 +306,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | html | `parse5` | MIT | the HTML to Markdown converter |
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
+| markdown | (none) | (none) | the Markdown reader and the document builder |
 
 `three` (MIT) loads inside the viewer page. `three` is not a Node dependency of the engine.
 
@@ -820,6 +822,75 @@ glTF binary:
   - The lookup is inside the time limit `imageTimeoutMs` of the download. A lookup that does not answer ends with the limit, and the image gives a warning.
   - The remote images of one page download at most 4 at a time. A stalled host costs its own image the limit, not the whole render. The asset names keep the document order. A failed image keeps its URL and gives a warning.
 
+### Markdown documents
+
+The `markdown` input is one Markdown document with diagram blocks. One call renders the text and each diagram. The outputs are `html` and `pdf`.
+
+Decisions of this increment (issue 201). The owner can change each one:
+
+- The engine has its own Markdown reader. The reader adds no dependency.
+- The reader takes a stated subset of CommonMark, not all of CommonMark.
+- A fenced block with the language `dot`, `mermaid`, `math`, `sysml`, `plot` or `wavedrom` is a diagram block. A diagram block becomes an inline SVG.
+- A diagram block that fails becomes an error box and a warning. The option `strict: true` makes the failure a rejection.
+
+#### The Markdown subset
+
+- A heading: 1 to 6 `#` characters, then a space, then the text. A closing sequence of `#` characters is removed. Each heading gets an `id` from its text, so that a fragment link can point to it.
+- A paragraph: the lines up to a blank line or the start of another block. A line that ends with two spaces or a backslash gives a line break.
+- Emphasis with `*` or `_`, strong text with `**` or `__`, and both with `***`. A marker with no closing marker is text. The rule is a subset of the CommonMark rule.
+- Inline code between two runs of backticks of the same length.
+- A fenced code block: a fence of 3 or more backticks or tildes, with an optional info string. The first word of the info string is the language. A fence with no closing fence runs to the end of its container.
+- A block quote: each line starts with `>`. A block quote holds blocks. A line with no `>` ends the quote.
+- An unordered list (`-`, `*` or `+`) and an ordered list (a number, then `.` or `)`). An ordered list keeps its start number.
+- A list item holds text and one nested list. An item with an indent of 2 or more spaces is in the nested list. A deeper item stays in the nested list.
+- A link `[text](url)`. The reader keeps the text and the URL.
+- A thematic break: 3 or more `*`, `-` or `_` characters on one line.
+- A pipe table: a header row, a delimiter row and the body rows. The delimiter row sets the alignment of each column. A blank line ends the table.
+- A backslash before an ASCII punctuation character makes that character text.
+
+These constructs are outside the subset. Each one is shown as text: setext headings, indented code blocks, link reference definitions, autolinks, link titles and character references.
+
+#### Links, images and raw HTML
+
+- A link becomes a hyperlink only when its URL starts with `http://`, `https://`, `mailto:` or `#`. Any other link becomes its text, with a warning.
+- The engine loads no image. An image `![alt](url)` becomes its alt text, with a warning.
+- Raw HTML in the source is text. The builder escapes each `<`, `>`, `&` and quote character, so the page shows the tag and never runs it.
+
+#### Diagram blocks
+
+- The language of the fence selects the stage. The comparison ignores the case of the letters.
+- A `mermaid` block takes the class, state and sequence diagrams only. Any other Mermaid type needs the browser stage, so that block fails with `E_UNSUPPORTED`.
+- The builder calls the SVG function of each stage directly, inside the one worker of the render. The builder starts no nested worker. Each block renders with the default options of its pair.
+- Each SVG goes through `sanitizeSvg` again before the page holds it. The builder removes the XML declaration and the DOCTYPE.
+- The sanitiser removes a `data-latex` attribute of a math SVG when its value has a backslash. The document gives no warning for that attribute.
+- The builder removes each comment of an SVG and writes each CDATA section as escaped text. An HTML parser reads the page, and it ends those constructs at other places than an XML parser.
+- The builder adds a prefix to each `id` of an SVG and to each reference to that `id`. Two diagrams of one page thus cannot share an `id`. The references are `href`, `xlink:href`, `url(#…)`, `aria-labelledby` and `aria-describedby`.
+- Each diagram is in a `div` with `data-scieng-type` and `data-scieng-source`. The HTML to Markdown converter thus gives the fenced block again. An error box has the same attributes.
+- A fenced block with any other language is a normal code block.
+- The call `check` has no check for a `markdown` source. The call gives one `I_NO_CHECK` diagnostic.
+- A block fails when its stage rejects with `E_INPUT`, `E_UNSUPPORTED` or `E_LIMIT`. The page then shows an error box with the language, the line, the code and the message. The result has a warning with the same facts.
+- With `strict: true`, the first block that fails rejects the render. The error has the code of the block error. The `line` of the error is the line of the opening fence in the document. The message starts with that line.
+- Any other error of a block rejects the render, with or without `strict`. Examples are `E_INTERNAL` and `E_STAGE_MISSING`.
+
+#### The page
+
+- The `html` output is one self-contained file. The file holds each diagram as inline SVG and one inline `style` element.
+- The file holds no script and no remote reference. A `meta` element gives the Content-Security-Policy of the engine pages: `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:`.
+- The title of the page is the text of the first heading, or `document`.
+- The `pdf` output prints the same page in the browser stage. The client also sends the policy as a response header. The network block of the browser stage applies.
+- Both pairs take one option, `strict`, a boolean.
+
+#### Limits
+
+- The source obeys `maxSourceBytes`, as each input type does.
+- The whole document renders in one worker. The limits `timeoutMs` and `maxMemoryMb` of the call apply to the sum of all blocks.
+- A document holds 64 diagram blocks or fewer (`MAX_DIAGRAM_BLOCKS`). One more block rejects with `E_LIMIT` and the line of that block. The reader counts the blocks before the first block renders.
+- The page holds 33554432 bytes or fewer (`MAX_DOCUMENT_BYTES`). A larger page rejects with `E_LIMIT`. The builder checks the sum after each block.
+- The result holds 100 warnings or fewer (`MAX_DOCUMENT_WARNINGS`). One last warning gives the number of the warnings that are not shown.
+- Block quotes nest to `MAX_NESTING` levels (invariant I3). The emphasis markers nest to a fixed depth, because a marker cannot open inside a span of the same marker.
+- The reader scans each inline text in linear time (invariant I4). Each search for a closing marker moves forward only, and a cursor for each marker keeps the last answer.
+- The limits are constants in this increment. Configuration keys for them are left for later.
+
 ## Configuration
 
 One loader reads the configuration. Each key has one default, in the loader. An environment variable overrides the configuration file. A call option overrides both.
@@ -896,6 +967,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - SysML: the braces of the token list, before the parser runs.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
+  - Markdown: the block quotes, as the reader opens them.
   - Math: the groups in braces, the `\left` and `\right` pairs and the environments, before MathJax parses the source. The name of an environment adds no level. An escaped brace is not a group.
   - HTML: a scan of the tags before the HTML parser, because the parser takes a time that grows with the square of the depth. The scan counts each start tag of an element that adds a level. It skips void elements, elements that the parser closes by itself, comments and the text of `script`, `style` and similar elements. After the parser, a check of the tree finds the exact depth. The elements `html`, `head` and `body` add no level.
 - The walk that lists the descendants of an element uses an explicit stack and one array, so its work is linear.
@@ -965,6 +1037,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage that writes the text of the source into an SVG, with a warning, so that the SVG stays valid XML. The math stage draws each character as a glyph of the math font. The font holds no glyph for such a character, so the math stage rejects with `E_UNSUPPORTED` and writes no SVG. |
 | TeX file access or shell escape | a virtual file system; `\write18` off |
 | An HTML page that fetches a resource | the browser stage blocks every request except the loaded page |
+| Markdown that holds raw HTML, a script URL or a remote image | the builder escapes all source text; a link keeps only an `http`, `https`, `mailto` or fragment URL; no image loads; the page has a Content-Security-Policy with no script source |
+| A Markdown document that starts many renders | one worker for the whole document, so one time limit and one heap limit; a limit of the diagram blocks and of the page size |
 | A tampered TeX bundle | a pinned sha256 per bundle; the download stops at the pinned size; no file is written before the check |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
