@@ -1,12 +1,12 @@
-# sciengjs
+# SciengJS
 
 > A local rendering engine for science and engineering diagrams, in TypeScript.
 
-[![npm](https://img.shields.io/npm/v/@danielsimonjr/sciengjs)](https://www.npmjs.com/package/@danielsimonjr/sciengjs)
+[![npm](https://img.shields.io/npm/v/@danielsimonjr/SciengJS)](https://www.npmjs.com/package/@danielsimonjr/SciengJS)
 [![CI](https://github.com/danielsimonjr/sciengjs/actions/workflows/ci.yml/badge.svg)](https://github.com/danielsimonjr/sciengjs/actions/workflows/ci.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-sciengjs turns diagram source into images on your own machine. It sends no source to a web service. Each render runs in a worker thread with a time limit and a memory limit, so a bad input cannot hang or crash the caller.
+SciengJS turns diagram source into images on your own machine. It sends no source to a web service. Each render runs in a worker thread with a time limit and a memory limit, so a bad input cannot hang or crash the caller.
 
 ## What this release does
 
@@ -60,7 +60,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 ## Install
 
 ```sh
-npm install @danielsimonjr/sciengjs
+npm install @danielsimonjr/SciengJS
 ```
 
 The package needs Node 22 or later. The package is an ES module.
@@ -69,7 +69,7 @@ The package needs Node 22 or later. The package is an ES module.
 
 ```js
 import { writeFile } from "node:fs/promises";
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = `digraph G {
   rankdir=LR;
@@ -101,7 +101,7 @@ The `png` format takes one option, `scale` (a number greater than 0, default 1).
 ## Check what this machine can render
 
 ```js
-import { capabilities } from "@danielsimonjr/sciengjs";
+import { capabilities } from "@danielsimonjr/SciengJS";
 
 for (const pair of await capabilities()) {
   if (pair.ready) console.log(pair.type, "->", pair.format);
@@ -150,7 +150,7 @@ These pairs take no option: `dot:svg`, `dot:pdf`, `dot:json`, `math:svg`, `math:
 ## Errors
 
 ```js
-import { render, RenderError } from "@danielsimonjr/sciengjs";
+import { render, RenderError } from "@danielsimonjr/SciengJS";
 
 try {
   await render({ type: "dot", source: "digraph { a -> }", format: "svg" });
@@ -177,7 +177,7 @@ An error can also carry `line` and `column`. Both are one-based. The column coun
 The call `check` reads a source and returns its faults as a list of diagnostics. The call makes no output file. Use it to correct a source before a render, in an editor or in CI.
 
 ```js
-import { check } from "@danielsimonjr/sciengjs";
+import { check } from "@danielsimonjr/SciengJS";
 
 const { diagnostics } = await check({ type: "mermaid", source: "classDiagram\n  ??? one\n  class A\n  !!! two\n" });
 for (const d of diagnostics) console.log(d.severity, d.code, d.line, d.column, d.message);
@@ -214,7 +214,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 `toSarif` writes a list of diagnostics as a SARIF 2.1.0 log, for a code scanning tool:
 
 ```js
-import { check, toSarif } from "@danielsimonjr/sciengjs";
+import { check, toSarif } from "@danielsimonjr/SciengJS";
 
 const { diagnostics } = await check({ type: "sysml", source });
 const log = toSarif(diagnostics, { uri: "model/system.sysml" });
@@ -225,7 +225,7 @@ const log = toSarif(diagnostics, { uri: "model/system.sysml" });
 The output format `json` gives the parsed source as data. Use it to read the nodes and the edges of a diagram, or to compare two versions of a source in a test. A tool can also write a text for a screen reader from it. The output has no layout position. The call starts no browser and makes no network request.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const result = await render({ type: "dot", source: "digraph G { a -> b [label=\"go\"]; }", format: "json" });
 const graph = JSON.parse(new TextDecoder().decode(result.bytes));
@@ -303,10 +303,10 @@ const png = await svgToPng(svg, { scale: 1, maxMemoryMb: 512 });
 
 A subpath call runs in the calling thread, without the worker and its limits. Use `render` for input that you do not trust.
 
-### `@danielsimonjr/sciengjs`
+### `@danielsimonjr/SciengJS`
 
 ```js
-import { render, capabilities } from "@danielsimonjr/sciengjs";
+import { render, capabilities } from "@danielsimonjr/SciengJS";
 ```
 
 Main exports: `render`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
@@ -430,7 +430,7 @@ The `mermaid` input draws class, state and sequence diagrams without a browser. 
 Other Mermaid types, for example `flowchart` and `gantt`, need the browser stage. A `png` takes the option `scale` (above 0, not more than 8, default 1) on both paths. The browser path sizes the page from the `viewBox` of the diagram. The `svg` of the browser path has an explicit `width` and `height`. Any other `png` option rejects with `E_INPUT`.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = "sequenceDiagram\nAlice->>Bob: Hello Bob\nBob-->>Alice: Hi Alice";
 const { bytes, warnings } = await render({ type: "mermaid", source, format: "svg" }, {});
@@ -445,7 +445,7 @@ The `math` input renders LaTeX math through MathJax. The output draws each glyph
 A `png` takes the option `scale` (a finite number above 0, default 1). The `svg` takes no option.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const svg = await render({ type: "math", source: "\\frac{a}{b}", format: "svg" });
 const png = await render({ type: "math", source: "\\ce{H2O + CO2 -> H2CO3}", format: "png", options: { scale: 2 } });
@@ -528,7 +528,7 @@ A library that is in no bundle rejects with `E_UNSUPPORTED` in the same way.
 The `plot` input draws a chart from JSON. The source is a JSON text with the keys `data` and `layout`. The output formats are `svg`, `png`, `pdf` and `html`. The `svg` and `png` outputs make no network request. The `pdf` output prints the figure in the browser stage, so the render needs `SCIENG_BROWSER`. The pdf has one page with the size of the figure: `layout.width` by `layout.height`, 700 by 450 CSS pixels by default. The page holds vector paths and text, and no image. A figure side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = JSON.stringify({
   data: [{ type: "scatter", mode: "lines+markers", x: [0, 1, 2], y: [0, 1, 4], name: "y = x^2" }],
@@ -555,7 +555,7 @@ A tick label that needs more than 20 decimals uses exponent form, for example `1
 The `csv` and `tsv` inputs draw a table of numbers as a plot. The output formats are `svg`, `png`, `pdf` and `html`, as for the `plot` input.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = "time,force,temperature\n0,1.5,20\n1,2.5,21\n2,2.0,22\n";
 const { bytes } = await render({ type: "csv", source, format: "svg", options: { x: "time", y: "force,temperature", type: "line" } }, {});
@@ -647,7 +647,7 @@ const { figure, numbers } = rootLocus({ num: [1], den: [1, 3, 2] });
 To draw a helper figure, pass it to `render`:
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 import { bode } from "@danielsimonjr/sciengjs/plot";
 
 const { figure } = bode({ num: [10], den: [1, 1, 0] });
@@ -661,7 +661,7 @@ The `html` input is an HTML document. The `png` and `pdf` outputs use the browse
 The `png` output takes the options `width` and `height`. They set the viewport in CSS pixels (800 by 600 by default, at most 16384). The option `scale` sets the device scale (1 by default, at most 8). The option `selector` takes a CSS selector of 1 to 512 characters. The png then shows the box of the first element that matches, at the option `scale`, and not the page.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = '<div id="card" style="width:120px;height:80px;background:#c00"></div>';
 const { bytes } = await render({ type: "html", source, format: "png", options: { selector: "#card", scale: 2 } }, {});
@@ -691,7 +691,7 @@ The builder functions of the `./mesh` subpath write the same document from a Typ
 
 ```js
 import { cad } from "@danielsimonjr/sciengjs/mesh";
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const plate = cad.difference([
   cad.cube([40, 20, 4], { color: [0.7, 0.7, 0.7] }),
@@ -727,7 +727,7 @@ The option `view` selects the drawing:
 - `requirements`: the requirements and the `satisfy` relations.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = "part def Car { part wheels : Wheel [4]; } part def Wheel;";
 const { bytes } = await render({ type: "sysml", source, format: "svg" }, {});
@@ -742,7 +742,7 @@ const { bytes } = await render({ type: "sysml", source, format: "svg" }, {});
 The `wavedrom` input draws a timing diagram of digital signals from a WaveJSON source. The engine has its own renderer, so the diagram differs from the diagram of the original tool in details. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) gives the subset and the limits.
 
 ```js
-import { render } from "@danielsimonjr/sciengjs";
+import { render } from "@danielsimonjr/SciengJS";
 
 const source = JSON.stringify({
   signal: [
