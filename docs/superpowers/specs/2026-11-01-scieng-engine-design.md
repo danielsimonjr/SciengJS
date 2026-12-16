@@ -41,7 +41,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf | mesh, browser |
-| `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, pdf | mesh, browser |
+| `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `html` | an HTML document | png, pdf, md | browser, html |
 
 `png` of an SVG that the engine draws comes from the raster stage (resvg), with no browser. `png` of an SVG that the browser stage draws comes from a browser screenshot. Those SVGs can hold `foreignObject` labels, and resvg does not render them. `pdf` needs the browser stage. The stage column of the table names the stage that decides whether a pair is ready on a machine. A pair that needs the browser stage lists `browser`. Any other pair lists the stage that draws its vector output, and a `png` that comes from the raster stage needs no other stage. So `dot` to `png` lists `graph`, and `dot` to `pdf` lists `browser`.
@@ -337,8 +337,8 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - CAD documents only: an STL file (`stl`), a 3MF file (`3mf`) and a PDF of the drawing (`pdf`).
 - CAD documents only: a Markdown report of the design for manufacture (`md`).
 - CAD documents, STEP, IGES and BREP files: a DXF drawing (`dxf`).
-- CAD documents only: a one-page third-angle drawing (`pdf`).
-- Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `dxf`, `md` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
+- CAD documents only: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
+- Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `dxf`, `md`, `svg` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
 
@@ -520,7 +520,7 @@ The `dxf` output is a 2D drawing of a solid, in the X-Y plane. The solid is that
 - A drawing with no contour, for example a section above the model, rejects with `E_INPUT`.
 - An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
 
-The `pdf` output is a one-page third-angle drawing of the model on A4 landscape paper (297 by 210 millimetres):
+The `svg` output and the `pdf` output are the same one-page third-angle drawing of the model. The sheet is A4 landscape paper (297 by 210 millimetres):
 
 - The drawing has three views: the front view, the top view and the right view. The front view is at the bottom left. The top view is directly above the front view. The right view is directly to the right of the front view. The gap between two views is 15 millimetres.
 - The front view shows the X axis to the right and the Z axis up. The top view shows the X axis to the right and the Y axis up. The right view shows the Y axis to the right and the Z axis up.
@@ -529,7 +529,7 @@ The `pdf` output is a one-page third-angle drawing of the model on A4 landscape 
 - A visible feature edge is a solid line. An edge that a nearer face covers is a hidden line, drawn dashed and thinner. So a blind hole, a pocket or a step inside the outline of a view shows as a hidden line.
 - The edge pass cuts each feature edge into at most 32 pieces. A piece that lies on a piece already drawn is not drawn again, and a visible piece wins over a hidden piece. The test is geometric: two edges on one line cover each other, also when their end points differ. The pass is linear in the number of pieces.
 - The drawing costs time in step with the triangles of the solid, and for some shapes faster. The projection, the edge pass and the search for holes run on the whole mesh. A twisted extrusion with 20500 triangles took 3.3 s, with 82000 triangles 15.4 s, with 102400 triangles 34.2 s and with 206800 triangles 80.6 s. A sphere with 147000 triangles took 4.2 s. The default `timeoutMs` is 60 s.
-- A solid with more than `maxDrawingFacets` triangles (default 100000) rejects with `E_LIMIT` before the views are drawn. The message names the key, the triangles and the limit. The limit is for the `pdf` output only. The largest model of the test corpus has 8772 triangles.
+- A solid with more than `maxDrawingFacets` triangles (default 100000) rejects with `E_LIMIT` before the views are drawn. The message names the key, the triangles and the limit. The limit is for the `svg` output and the `pdf` output only. The largest model of the test corpus has 8772 triangles.
 - The drawing has three dimensions, in millimetres: the width (X), the depth (Y) and the height (Z).
 - The width is under the front view. The depth is right of the top view. The height is right of the right view.
 - A round hole whose axis is the X, the Y or the Z axis gets a callout. A hole is round when its wall is a closed ring of triangles on one circle. A pin, a square pocket and a hole with another axis get no callout. A model with no round hole has no callout.
@@ -543,7 +543,8 @@ The `pdf` output is a one-page third-angle drawing of the model on A4 landscape 
 - The drawing area is the sheet inside a margin of 10 millimetres, above the title block. The width dimension has 12 millimetres below the front view. The height dimension has 20 millimetres right of the right view. No dimension line or number crosses the title block or the margin.
 - The scales are 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02 and 0.01. The drawing uses the first scale at which the views and the dimensions fit the drawing area. A model that does not fit at 1:100 keeps the scale 1:100 and gives a warning.
 - The option `title` is a string of 1 to 80 characters. The default is the name of the model, or `model`. Any other option rejects with `E_INPUT`.
-- The render prints the drawing through the browser stage. The pdf has one page. A model with a colour gives a warning, because the pdf holds no colour.
+- The `pdf` render prints the drawing through the browser stage. The pdf has one page. A model with a colour gives a warning, because the pdf holds no colour.
+- The `svg` render gives the SVG of the drawing and starts no browser. The SVG goes through `sanitizeSvg` before the engine returns it. The `svg` output has the option `title`, the limits and the warnings of the `pdf` output. The colour warning names the svg drawing.
 - A drawing with no contour rejects with `E_INPUT`. An output over `maxMemoryMb` rejects with `E_LIMIT` before the writer starts.
 - The drawing has no section view and no cone symbol. The callout of a round hole is the only dimension of a single feature.
 
@@ -626,7 +627,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 | the longest wait to remove the profile folder of one browser after the browser was killed. The wait starts when the removal starts. The time that the page work used does not shorten it. |
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
 | `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 | the limit of the length of one math source, in characters (UTF-16 code units) |
-| `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 | the limit of the triangles of a solid for the pdf drawing of a CAD model, checked after the solid operations and before the views are drawn |
+| `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 | the limit of the triangles of a solid for the svg or pdf drawing of a CAD model, checked after the solid operations and before the views are drawn |
 | `rasterFont` | `SCIENG_RASTER_FONT` | none (the bundled font of the raster stage) | the path of a TrueType or OpenType font for the raster stage |
 | `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, resolved from `dist/config.js` | the `file:` URL of the folder that holds `fonts/` and the resvg WASM file `index_bg.wasm`. The build copies the WASM file into that folder. A value without a trailing slash gets a trailing slash. A value that is not a `file:` URL rejects with `E_CONFIG`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. On Windows, such a URL names a network share. A value with a query or a fragment rejects with `E_CONFIG`. A value with an encoded slash or backslash in its path rejects with `E_CONFIG`. A value that the operating system cannot open as a folder path rejects the render with `E_CONFIG`. A missing or unusable file under the folder rejects the render with `E_STAGE_MISSING`. |
 
