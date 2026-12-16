@@ -57,6 +57,10 @@
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"
     },
+    "./schemas/graph.schema.json": "./dist/structure/schemas/graph.schema.json",
+    "./schemas/sequence.schema.json": "./dist/structure/schemas/sequence.schema.json",
+    "./schemas/plot.schema.json": "./dist/structure/schemas/plot.schema.json",
+    "./schemas/solid.schema.json": "./dist/structure/schemas/solid.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

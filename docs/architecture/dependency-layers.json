@@ -1603,6 +1603,53 @@
       }
     },
     "graph": {
+      "src/graph/backend-json.ts": {
+        "description": "Renders dot to json: the graph schema of the structure output. The backend takes no options, so any option is an",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "dotToGraph"
+            ]
+          },
+          {
+            "file": "./text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/graph/backend-pdf.ts": {
         "description": "backend-pdf module",
         "externalDependencies": [],
@@ -1791,22 +1838,38 @@
             ]
           },
           {
+            "file": "../structure/types.ts",
+            "imports": [
+              "GraphStructure"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "./image.ts",
             "imports": [
               "stripImageAttributes"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "graphOfDotJson"
             ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "checkDot",
+          "dotToGraph",
           "dotToSvg"
         ],
         "interfaces": [
-          "DotSvgResult"
+          "DotSvgResult",
+          "DotGraphResult"
         ],
         "functions": [
           "checkDot",
+          "dotToGraph",
           "dotToSvg"
         ]
       },
@@ -1828,7 +1891,7 @@
         ]
       },
       "src/graph/index.ts": {
-        "description": "Package entry point for graph (re-exports 3 symbols)",
+        "description": "Package entry point for graph (re-exports 6 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1836,6 +1899,7 @@
             "file": "./dot.ts",
             "imports": [
               "checkDot",
+              "dotToGraph",
               "dotToSvg"
             ],
             "reExport": true
@@ -1843,22 +1907,66 @@
           {
             "file": "./dot.ts",
             "imports": [
+              "DotGraphResult",
               "DotSvgResult"
             ],
             "reExport": true,
             "typeOnly": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "graphOfDotJson"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "checkDot",
+          "dotToGraph",
           "dotToSvg",
-          "DotSvgResult"
+          "DotGraphResult",
+          "DotSvgResult",
+          "graphOfDotJson"
         ],
         "reExported": [
           "checkDot",
+          "dotToGraph",
           "dotToSvg",
-          "DotSvgResult"
+          "DotGraphResult",
+          "DotSvgResult",
+          "graphOfDotJson"
+        ]
+      },
+      "src/graph/structure.ts": {
+        "description": "The attributes of Graphviz that hold a position or a size. The structure output gives no layout, so these names are",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "graphOfDotJson"
+        ],
+        "functions": [
+          "graphOfDotJson"
         ]
       },
       "src/graph/text.ts": {
@@ -2277,6 +2385,34 @@
             "reExport": true
           },
           {
+            "file": "./structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure",
+              "PlotAxis",
+              "PlotStructure",
+              "PlotTrace",
+              "SequenceActor",
+              "SequenceMessage",
+              "SequenceNote",
+              "SequenceStructure",
+              "SolidNode",
+              "SolidStructure",
+              "Structure"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure/schemas.ts",
+            "imports": [
+              "STRUCTURE_SCHEMAS"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./config.ts",
             "imports": [
               "loadConfig",
@@ -2330,6 +2466,22 @@
           "OptionsOf",
           "PairKey",
           "StringSpec",
+          "STRUCTURE_VERSION",
+          "GraphEdge",
+          "GraphGroup",
+          "GraphNode",
+          "GraphStructure",
+          "PlotAxis",
+          "PlotStructure",
+          "PlotTrace",
+          "SequenceActor",
+          "SequenceMessage",
+          "SequenceNote",
+          "SequenceStructure",
+          "SolidNode",
+          "SolidStructure",
+          "Structure",
+          "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -2374,6 +2526,22 @@
           "OptionsOf",
           "PairKey",
           "StringSpec",
+          "STRUCTURE_VERSION",
+          "GraphEdge",
+          "GraphGroup",
+          "GraphNode",
+          "GraphStructure",
+          "PlotAxis",
+          "PlotStructure",
+          "PlotTrace",
+          "SequenceActor",
+          "SequenceMessage",
+          "SequenceNote",
+          "SequenceStructure",
+          "SolidNode",
+          "SolidStructure",
+          "Structure",
+          "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
@@ -2881,6 +3049,47 @@
       }
     },
     "mermaid": {
+      "src/mermaid/backend-json.ts": {
+        "description": "Renders one Mermaid source to json: the graph schema for a class or state diagram, and the sequence schema for a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "mermaidStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mermaid/backend-pdf.ts": {
         "description": "Renders one Mermaid source to pdf in the browser stage. A native diagram is laid out first, then its SVG is",
         "externalDependencies": [],
@@ -3301,6 +3510,19 @@
               "MermaidSvg"
             ],
             "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "classToGraph",
+              "mermaidStructure",
+              "sequenceToStructure",
+              "stateToGraph",
+              "STATE_END",
+              "STATE_START",
+              "MermaidStructure"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -3331,7 +3553,14 @@
           "BlockEvent",
           "layoutSequence",
           "renderMermaidSvg",
-          "MermaidSvg"
+          "MermaidSvg",
+          "classToGraph",
+          "mermaidStructure",
+          "sequenceToStructure",
+          "stateToGraph",
+          "STATE_END",
+          "STATE_START",
+          "MermaidStructure"
         ],
         "reExported": [
           "prepare",
@@ -3360,7 +3589,14 @@
           "BlockEvent",
           "layoutSequence",
           "renderMermaidSvg",
-          "MermaidSvg"
+          "MermaidSvg",
+          "classToGraph",
+          "mermaidStructure",
+          "sequenceToStructure",
+          "stateToGraph",
+          "STATE_END",
+          "STATE_START",
+          "MermaidStructure"
         ]
       },
       "src/mermaid/line-reader.ts": {
@@ -3576,6 +3812,81 @@
         "functions": [
           "parseStateDiagram",
           "stateToDot"
+        ]
+      },
+      "src/mermaid/structure.ts": {
+        "description": "The graph of a parsed state diagram: each state is a node and each transition is an edge. A transition from `[*]`",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphNode",
+              "GraphStructure",
+              "SequenceMessage",
+              "SequenceNote",
+              "SequenceStructure"
+            ]
+          },
+          {
+            "file": "./class.ts",
+            "imports": [
+              "parseClassDiagram",
+              "ClassModel"
+            ]
+          },
+          {
+            "file": "./common.ts",
+            "imports": [
+              "prepare"
+            ]
+          },
+          {
+            "file": "./sequence.ts",
+            "imports": [
+              "parseSequenceDiagram",
+              "SeqEvent",
+              "SequenceModel"
+            ]
+          },
+          {
+            "file": "./state.ts",
+            "imports": [
+              "parseStateDiagram",
+              "StateModel"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "STATE_START",
+          "STATE_END",
+          "classToGraph",
+          "stateToGraph",
+          "sequenceToStructure",
+          "mermaidStructure"
+        ],
+        "interfaces": [
+          "MermaidStructure"
+        ],
+        "functions": [
+          "classToGraph",
+          "stateToGraph",
+          "sequenceToStructure",
+          "mermaidStructure"
+        ],
+        "constants": [
+          "STATE_START",
+          "STATE_END"
         ]
       }
     },
@@ -3837,6 +4148,71 @@
             "file": "./viewer.ts",
             "imports": [
               "viewerPageHtml"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/mesh/backend-json.ts": {
+        "description": "Renders a CAD document to json: the solid schema of the structure output. The output gives the CSG tree as a flat",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "SolidStructure"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "readCadRequest"
+            ]
+          },
+          {
+            "file": "./cad-build.ts",
+            "imports": [
+              "sizeCad"
+            ]
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "solidNodes"
             ]
           }
         ],
@@ -4179,14 +4555,16 @@
           "drawCadViews",
           "drawMeshViews",
           "WALL_SECTIONS",
-          "measureCad"
+          "measureCad",
+          "sizeCad"
         ],
         "interfaces": [
           "CadBuildResult",
           "CadDrawing",
           "CadViews",
           "ThinSection",
-          "CadMeasures"
+          "CadMeasures",
+          "CadSize"
         ],
         "functions": [
           "loadManifold",
@@ -4195,7 +4573,8 @@
           "drawMeshes",
           "drawCadViews",
           "drawMeshViews",
-          "measureCad"
+          "measureCad",
+          "sizeCad"
         ],
         "constants": [
           "WALL_SECTIONS"
@@ -4618,7 +4997,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 35 symbols)",
+        "description": "Package entry point for mesh (re-exports 38 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4719,6 +5098,7 @@
               "drawCadViews",
               "drawMeshes",
               "measureCad",
+              "sizeCad",
               "WALL_SECTIONS"
             ],
             "reExport": true
@@ -4729,6 +5109,7 @@
               "CadBuildResult",
               "CadDrawing",
               "CadMeasures",
+              "CadSize",
               "CadViews",
               "ThinSection"
             ],
@@ -4755,6 +5136,13 @@
             "file": "./cad-builder.ts",
             "imports": [
               "*"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "solidNodes"
             ],
             "reExport": true
           }
@@ -4785,16 +5173,19 @@
           "drawCadViews",
           "drawMeshes",
           "measureCad",
+          "sizeCad",
           "WALL_SECTIONS",
           "CadBuildResult",
           "CadDrawing",
           "CadMeasures",
+          "CadSize",
           "CadViews",
           "ThinSection",
           "chooseScale",
           "writeCadDrawingSvg",
           "DrawingOptions",
-          "cad"
+          "cad",
+          "solidNodes"
         ],
         "reExported": [
           "readCad",
@@ -4822,16 +5213,19 @@
           "drawCadViews",
           "drawMeshes",
           "measureCad",
+          "sizeCad",
           "WALL_SECTIONS",
           "CadBuildResult",
           "CadDrawing",
           "CadMeasures",
+          "CadSize",
           "CadViews",
           "ThinSection",
           "chooseScale",
           "writeCadDrawingSvg",
           "DrawingOptions",
-          "cad"
+          "cad",
+          "solidNodes"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -5016,6 +5410,35 @@
           "writeStl"
         ]
       },
+      "src/mesh/structure.ts": {
+        "description": "The flat node list of a checked CAD document: the parent before its children, the root first. Each node keeps its",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "SolidNode"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./cad-document.ts",
+            "imports": [
+              "CadDocument",
+              "CadNode"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "solidNodes"
+        ],
+        "functions": [
+          "solidNodes"
+        ]
+      },
       "src/mesh/threemf.ts": {
         "description": "The 3MF writer of the mesh stage (design section \"CAD\"). The output is a 3MF Core package: a ZIP archive with",
         "externalDependencies": [],
@@ -5193,6 +5616,59 @@
             "file": "./reader.ts",
             "imports": [
               "readPlotFigure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/plot/backend-json.ts": {
+        "description": "Renders plot, csv or tsv to json: the plot schema of the structure output. The reader checks the figure. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-svg.ts",
+            "imports": [
+              "plotInput"
+            ]
+          },
+          {
+            "file": "./plotter.ts",
+            "imports": [
+              "plotToSvg"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readPlotFigure"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "plotStructure"
             ]
           }
         ],
@@ -5392,7 +5868,7 @@
         ]
       },
       "src/plot/index.ts": {
-        "description": "Package entry point for plot (re-exports 27 symbols)",
+        "description": "Package entry point for plot (re-exports 29 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5417,6 +5893,21 @@
               "readPlotFigure"
             ],
             "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "plotStructure"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "PlotFigure"
+            ],
+            "reExport": true,
+            "typeOnly": true
           },
           {
             "file": "./table.ts",
@@ -5480,6 +5971,8 @@
           "plotToSvg",
           "PlotSvg",
           "readPlotFigure",
+          "plotStructure",
+          "PlotFigure",
           "tableToFigure",
           "TableFigure",
           "TableOptions",
@@ -5509,6 +6002,8 @@
           "plotToSvg",
           "PlotSvg",
           "readPlotFigure",
+          "plotStructure",
+          "PlotFigure",
           "tableToFigure",
           "TableFigure",
           "TableOptions",
@@ -5604,6 +6099,32 @@
         ],
         "functions": [
           "readPlotFigure"
+        ]
+      },
+      "src/plot/structure.ts": {
+        "description": "The structure of a checked figure. A trace gives its type, its name and its mode when the source gives them, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "PlotAxis",
+              "PlotStructure",
+              "PlotTrace"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "plotStructure"
+        ],
+        "interfaces": [
+          "PlotFigure"
+        ],
+        "functions": [
+          "plotStructure"
         ]
       },
       "src/plot/table.ts": {
@@ -5751,6 +6272,95 @@
         ]
       }
     },
+    "structure": {
+      "src/structure/schemas.ts": {
+        "description": "The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "STRUCTURE_SCHEMAS"
+        ],
+        "constants": [
+          "STRUCTURE_SCHEMAS"
+        ]
+      },
+      "src/structure/types.ts": {
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of four schemas.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "STRUCTURE_VERSION"
+        ],
+        "interfaces": [
+          "GraphNode",
+          "GraphEdge",
+          "GraphGroup",
+          "GraphStructure",
+          "SequenceActor",
+          "SequenceMessage",
+          "SequenceNote",
+          "SequenceStructure",
+          "PlotTrace",
+          "PlotAxis",
+          "PlotStructure",
+          "SolidNode",
+          "SolidStructure"
+        ],
+        "constants": [
+          "STRUCTURE_VERSION"
+        ]
+      },
+      "src/structure/write.ts": {
+        "description": "Copies a value for the JSON text. Each string and each key goes through the forbidden-character rule. A number that",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "buffer",
+            "imports": [
+              "Buffer"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "xmlSafe"
+            ]
+          },
+          {
+            "file": "./types.ts",
+            "imports": [
+              "Structure"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "writeStructure",
+          "joinWarnings"
+        ],
+        "interfaces": [
+          "StructureOutput"
+        ],
+        "functions": [
+          "writeStructure",
+          "joinWarnings"
+        ]
+      }
+    },
     "svg": {
       "src/svg/safe.ts": {
         "description": "The SVG output safety of the engine: one text escape and one output sanitiser.",
@@ -5793,6 +6403,59 @@
       }
     },
     "sysml": {
+      "src/sysml/backend-json.ts": {
+        "description": "Renders one SysML source to json: the graph schema, with the graph of the selected view. The options are those of",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./parse.ts",
+            "imports": [
+              "parseSysml"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "sysmlToGraph"
+            ]
+          },
+          {
+            "file": "./views.ts",
+            "imports": [
+              "readSysmlOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/sysml/backend-pdf.ts": {
         "description": "backend-pdf module",
         "externalDependencies": [],
@@ -5957,6 +6620,13 @@
               "SysmlSvg"
             ],
             "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "sysmlToGraph"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -5982,7 +6652,8 @@
           "SysmlOptions",
           "SysmlView",
           "renderSysmlSvg",
-          "SysmlSvg"
+          "SysmlSvg",
+          "sysmlToGraph"
         ],
         "reExported": [
           "tokenize",
@@ -6006,7 +6677,8 @@
           "SysmlOptions",
           "SysmlView",
           "renderSysmlSvg",
-          "SysmlSvg"
+          "SysmlSvg",
+          "sysmlToGraph"
         ]
       },
       "src/sysml/parse.ts": {
@@ -6109,6 +6781,56 @@
           "renderSysmlSvg"
         ]
       },
+      "src/sysml/structure.ts": {
+        "description": "The bdd view: each part def, port def and interface def is a node. The rows of a part def are its attributes, its",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure"
+            ]
+          },
+          {
+            "file": "./parse.ts",
+            "imports": [
+              "Attribute",
+              "PlainDef",
+              "Requirement",
+              "RequirementDef",
+              "SysmlModel"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./views.ts",
+            "imports": [
+              "attributeText",
+              "chain",
+              "inheritedAttributes",
+              "SysmlOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "sysmlToGraph"
+        ],
+        "functions": [
+          "sysmlToGraph"
+        ]
+      },
       "src/sysml/tokens.ts": {
         "description": "Splits a SysML source into tokens. The function skips comments and white space. An unclosed comment, an unclosed string",
         "externalDependencies": [],
@@ -6172,14 +6894,20 @@
         "workspaceDependencies": [],
         "exports": [
           "readSysmlOptions",
-          "sysmlToDot"
+          "sysmlToDot",
+          "attributeText",
+          "inheritedAttributes",
+          "chain"
         ],
         "interfaces": [
           "SysmlOptions"
         ],
         "functions": [
           "readSysmlOptions",
-          "sysmlToDot"
+          "sysmlToDot",
+          "attributeText",
+          "inheritedAttributes",
+          "chain"
         ]
       }
     },
@@ -8086,12 +8814,14 @@
     {
       "name": "Graph",
       "files": [
+        "src/graph/backend-json.ts",
         "src/graph/backend-pdf.ts",
         "src/graph/backend-png.ts",
         "src/graph/backend-svg.ts",
         "src/graph/dot.ts",
         "src/graph/image.ts",
         "src/graph/index.ts",
+        "src/graph/structure.ts",
         "src/graph/text.ts"
       ]
     },
@@ -8128,6 +8858,7 @@
     {
       "name": "Mermaid",
       "files": [
+        "src/mermaid/backend-json.ts",
         "src/mermaid/backend-pdf.ts",
         "src/mermaid/backend-png.ts",
         "src/mermaid/backend-svg.ts",
@@ -8140,7 +8871,8 @@
         "src/mermaid/render.ts",
         "src/mermaid/sequence-layout.ts",
         "src/mermaid/sequence.ts",
-        "src/mermaid/state.ts"
+        "src/mermaid/state.ts",
+        "src/mermaid/structure.ts"
       ]
     },
     {
@@ -8151,6 +8883,7 @@
         "src/mesh/backend-dxf.ts",
         "src/mesh/backend-glb.ts",
         "src/mesh/backend-html.ts",
+        "src/mesh/backend-json.ts",
         "src/mesh/backend-pdf.ts",
         "src/mesh/backend-png.ts",
         "src/mesh/backend-stl.ts",
@@ -8173,6 +8906,7 @@
         "src/mesh/read.ts",
         "src/mesh/section-index.ts",
         "src/mesh/stl.ts",
+        "src/mesh/structure.ts",
         "src/mesh/threemf.ts",
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",
@@ -8183,6 +8917,7 @@
       "name": "Plot",
       "files": [
         "src/plot/backend-html.ts",
+        "src/plot/backend-json.ts",
         "src/plot/backend-pdf.ts",
         "src/plot/backend-png.ts",
         "src/plot/backend-svg.ts",
@@ -8190,6 +8925,7 @@
         "src/plot/index.ts",
         "src/plot/plotter.ts",
         "src/plot/reader.ts",
+        "src/plot/structure.ts",
         "src/plot/table.ts",
         "src/plot/ticks.ts"
       ]
@@ -8202,6 +8938,14 @@
       ]
     },
     {
+      "name": "Structure",
+      "files": [
+        "src/structure/schemas.ts",
+        "src/structure/types.ts",
+        "src/structure/write.ts"
+      ]
+    },
+    {
       "name": "Svg",
       "files": [
         "src/svg/safe.ts"
@@ -8210,12 +8954,14 @@
     {
       "name": "Sysml",
       "files": [
+        "src/sysml/backend-json.ts",
         "src/sysml/backend-pdf.ts",
         "src/sysml/backend-png.ts",
         "src/sysml/backend-svg.ts",
         "src/sysml/index.ts",
         "src/sysml/parse.ts",
         "src/sysml/render.ts",
+        "src/sysml/structure.ts",
         "src/sysml/tokens.ts",
         "src/sysml/views.ts"
       ]

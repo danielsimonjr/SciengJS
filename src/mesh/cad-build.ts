@@ -631,6 +631,27 @@ export function measureCad(document: CadDocument, maxFacets: number, minWall: nu
   });
 }
 
+/** The size of a built solid: the corners of its bounding box, its volume and its surface area. */
+export interface CadSize {
+  min: number[];
+  max: number[];
+  volume: number;
+  area: number;
+}
+
+/**
+ * Builds the solid of a checked document and returns its size. The function cuts no section and reads no mesh, so its
+ * cost is the cost of the build. A model with no solid rejects with E_INPUT.
+ */
+export function sizeCad(document: CadDocument, maxFacets: number): Promise<CadSize> {
+  return withSolid(document, maxFacets, (solid) => {
+    const triangles = solid.numTri();
+    if (triangles < 1) throw new RenderError("E_INPUT", "the model holds no solid");
+    const { min, max } = solid.boundingBox();
+    return { min: [...min], max: [...max], volume: solid.volume(), area: solid.surfaceArea() };
+  });
+}
+
 /**
  * A solid in its part frame: the solid turned to the axes of partAxes and moved so that its bounding box starts at
  * the origin. The size is the size of the box on the frame axes. The origin is the start of the box in the frame

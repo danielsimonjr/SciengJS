@@ -2,6 +2,8 @@
 export { plotToSvg } from "./plotter.ts";
 export type { PlotSvg } from "./plotter.ts";
 export { readPlotFigure } from "./reader.ts";
+export { plotStructure } from "./structure.ts";
+export type { PlotFigure } from "./structure.ts";
 export { tableToFigure } from "./table.ts";
 export type { TableFigure, TableOptions } from "./table.ts";
 export { linearTicks, logTicks, paddedRange } from "./ticks.ts";

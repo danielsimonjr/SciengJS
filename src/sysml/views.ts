@@ -53,7 +53,8 @@ export function sysmlToDot(model: SysmlModel, options: SysmlOptions): string {
 
 const q = (text: string): string => `"${escapeDot(text)}"`;
 
-function attributeText(a: Attribute): string {
+/** The text row of an attribute: its name, then its type and its value when the source gives them. */
+export function attributeText(a: Attribute): string {
   return `${a.name}${a.type === undefined ? "" : ` : ${a.type}`}${a.value === undefined ? "" : ` = ${a.value}`}`;
 }
 
@@ -79,7 +80,7 @@ function htmlText(text: string): string {
  * The attributes that a part def inherits from its base chain, nearest base first. An attribute whose name the part
  * def or a nearer base declares is skipped, so a redefined attribute shows once, as the nearest one.
  */
-function inheritedAttributes(model: SysmlModel, def: PartDef): { attribute: Attribute; from: string }[] {
+export function inheritedAttributes(model: SysmlModel, def: PartDef): { attribute: Attribute; from: string }[] {
   const shown = new Set(def.attributes.map((a) => a.name));
   const out: { attribute: Attribute; from: string }[] = [];
   for (const base of chain(model, def).slice(1)) {
@@ -128,7 +129,8 @@ function bdd(model: SysmlModel, out: string[]): void {
   }
 }
 
-function chain(model: SysmlModel, def: PartDef): PartDef[] {
+/** A part def and its bases, the part def first. */
+export function chain(model: SysmlModel, def: PartDef): PartDef[] {
   return baseChain(model.partDefs, def);
 }
 

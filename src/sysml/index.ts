@@ -20,3 +20,4 @@ export {
 } from "./parse.ts";
 export { readSysmlOptions, sysmlToDot, type SysmlOptions, type SysmlView } from "./views.ts";
 export { renderSysmlSvg, type SysmlSvg } from "./render.ts";
+export { sysmlToGraph } from "./structure.ts";

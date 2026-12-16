@@ -20,6 +20,7 @@ const MIME: Record<OutputFormat, string> = {
   stl: "model/stl",
   "3mf": "model/3mf",
   dxf: "image/vnd.dxf",
+  json: "application/json",
 };
 
 const encoder = new TextEncoder();

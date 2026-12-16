@@ -24,19 +24,20 @@ This document provides a comprehensive dependency graph of all files, components
 10. [Mesh Dependencies](#mesh-dependencies)
 11. [Plot Dependencies](#plot-dependencies)
 12. [Raster Dependencies](#raster-dependencies)
-13. [Svg Dependencies](#svg-dependencies)
-14. [Sysml Dependencies](#sysml-dependencies)
-15. [Tex Dependencies](#tex-dependencies)
-16. [Wavedrom Dependencies](#wavedrom-dependencies)
-17. [Worker Dependencies](#worker-dependencies)
-18. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-19. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-20. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-21. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-22. [Dependency Matrix](#dependency-matrix)
-23. [Circular Dependency Analysis](#circular-dependency-analysis)
-24. [Visual Dependency Graph](#visual-dependency-graph)
-25. [Summary Statistics](#summary-statistics)
+13. [Structure Dependencies](#structure-dependencies)
+14. [Svg Dependencies](#svg-dependencies)
+15. [Sysml Dependencies](#sysml-dependencies)
+16. [Tex Dependencies](#tex-dependencies)
+17. [Wavedrom Dependencies](#wavedrom-dependencies)
+18. [Worker Dependencies](#worker-dependencies)
+19. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+20. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+21. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+22. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+23. [Dependency Matrix](#dependency-matrix)
+24. [Circular Dependency Analysis](#circular-dependency-analysis)
+25. [Visual Dependency Graph](#visual-dependency-graph)
+26. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -48,16 +49,17 @@ The codebase is organized into the following modules:
 - **root**: 15 files
 - **browser**: 15 files
 - **check**: 2 files
-- **graph**: 7 files
+- **graph**: 9 files
 - **html**: 7 files
 - **entry**: 1 file
 - **math**: 7 files
-- **mermaid**: 13 files
-- **mesh**: 31 files
-- **plot**: 10 files
+- **mermaid**: 15 files
+- **mesh**: 33 files
+- **plot**: 12 files
 - **raster**: 2 files
+- **structure**: 3 files
 - **svg**: 1 file
-- **sysml**: 8 files
+- **sysml**: 10 files
 - **tex**: 18 files
 - **wavedrom**: 7 files
 - **worker**: 6 files
@@ -628,6 +630,22 @@ The codebase is organized into the following modules:
 
 ## Graph Dependencies
 
+### `src/graph/backend-json.ts` - Renders dot to json: the graph schema of the structure output. The backend takes no options, so any option is an
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./dot.ts` | `dotToGraph` | Import |
+| `./text.ts` | `sourceText` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/graph/backend-pdf.ts` - backend-pdf module
 
 **Internal Dependencies:**
@@ -690,11 +708,13 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe` | Import |
+| `../structure/types.ts` | `GraphStructure` | Import (type-only) |
 | `./image.ts` | `stripImageAttributes` | Import |
+| `./structure.ts` | `graphOfDotJson` | Import |
 
 **Exports:**
-- Interfaces: `DotSvgResult`
-- Functions: `checkDot`, `dotToSvg`
+- Interfaces: `DotSvgResult`, `DotGraphResult`
+- Functions: `checkDot`, `dotToGraph`, `dotToSvg`
 
 ---
 
@@ -706,16 +726,30 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/graph/index.ts` - Package entry point for graph (re-exports 3 symbols)
+### `src/graph/index.ts` - Package entry point for graph (re-exports 6 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./dot.ts` | `checkDot, dotToSvg` | Re-export |
-| `./dot.ts` | `DotSvgResult` | Re-export (type-only) |
+| `./dot.ts` | `checkDot, dotToGraph, dotToSvg` | Re-export |
+| `./dot.ts` | `DotGraphResult, DotSvgResult` | Re-export (type-only) |
+| `./structure.ts` | `graphOfDotJson` | Re-export |
 
 **Exports:**
-- Re-exports: `checkDot`, `dotToSvg`, `DotSvgResult`
+- Re-exports: `checkDot`, `dotToGraph`, `dotToSvg`, `DotGraphResult`, `DotSvgResult`, `graphOfDotJson`
+
+---
+
+### `src/graph/structure.ts` - The attributes of Graphviz that hold a position or a size. The structure output gives no layout, so these names are
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure` | Import |
+
+**Exports:**
+- Functions: `graphOfDotJson`
 
 ---
 
@@ -873,6 +907,8 @@ The codebase is organized into the following modules:
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
+| `./structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure, PlotAxis, PlotStructure, PlotTrace, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, Structure` | Re-export |
+| `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
 
@@ -884,9 +920,12 @@ The codebase is organized into the following modules:
   RenderError, RENDER_ERROR_CODES, RenderErrorCode, DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode,
   DiagnosticSeverity, toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule,
   OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey,
-  StringSpec, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES,
-  OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest,
-  RenderResult, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
+  StringSpec, STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure, PlotAxis,
+  PlotStructure, PlotTrace, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure,
+  SolidNode, SolidStructure, Structure, STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy,
+  INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions,
+  RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, CheckRequest, CheckResult, Capability,
+  CapabilityRoute
   ```
 
 
@@ -1055,6 +1094,21 @@ The codebase is organized into the following modules:
 
 ## Mermaid Dependencies
 
+### `src/mermaid/backend-json.ts` - Renders one Mermaid source to json: the graph schema for a class or state diagram, and the sequence schema for a
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./structure.ts` | `mermaidStructure` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/mermaid/backend-pdf.ts` - Renders one Mermaid source to pdf in the browser stage. A native diagram is laid out first, then its SVG is
 
 **Internal Dependencies:**
@@ -1180,6 +1234,7 @@ The codebase is organized into the following modules:
 | `./sequence.ts` | `parseSequenceDiagram, SequenceModel, SeqEvent, Participant, MessageEvent, NoteEvent, ActivateEvent, DeactivateEvent, Branch, BlockEvent` | Re-export |
 | `./sequence-layout.ts` | `layoutSequence` | Re-export |
 | `./render.ts` | `renderMermaidSvg, MermaidSvg` | Re-export |
+| `./structure.ts` | `classToGraph, mermaidStructure, sequenceToStructure, stateToGraph, STATE_END, STATE_START, MermaidStructure` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -1188,7 +1243,8 @@ The codebase is organized into the following modules:
   prepare, Source, parseClassDiagram, classToDot, ClassModel, ClassDef, ClassRelation, ClassArrow,
   Marker, parseStateDiagram, stateToDot, StateModel, StateDef, StateTransition, parseSequenceDiagram,
   SequenceModel, SeqEvent, Participant, MessageEvent, NoteEvent, ActivateEvent, DeactivateEvent,
-  Branch, BlockEvent, layoutSequence, renderMermaidSvg, MermaidSvg
+  Branch, BlockEvent, layoutSequence, renderMermaidSvg, MermaidSvg, classToGraph, mermaidStructure,
+  sequenceToStructure, stateToGraph, STATE_END, STATE_START, MermaidStructure
   ```
 
 
@@ -1268,6 +1324,25 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `StateDef`, `StateTransition`, `StateModel`
 - Functions: `parseStateDiagram`, `stateToDot`
+
+---
+
+### `src/mermaid/structure.ts` - The graph of a parsed state diagram: each state is a node and each transition is an edge. A transition from `[*]`
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphNode, GraphStructure, SequenceMessage, SequenceNote, SequenceStructure` | Import |
+| `./class.ts` | `parseClassDiagram, ClassModel` | Import |
+| `./common.ts` | `prepare` | Import |
+| `./sequence.ts` | `parseSequenceDiagram, SeqEvent, SequenceModel` | Import |
+| `./state.ts` | `parseStateDiagram, StateModel` | Import |
+
+**Exports:**
+- Interfaces: `MermaidStructure`
+- Functions: `classToGraph`, `stateToGraph`, `sequenceToStructure`, `mermaidStructure`
+- Constants: `STATE_START`, `STATE_END`
 
 ---
 
@@ -1352,6 +1427,25 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `render, GlbDeps` | Import |
 | `./viewer.ts` | `viewerPageHtml` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/mesh/backend-json.ts` - Renders a CAD document to json: the solid schema of the structure output. The output gives the CSG tree as a flat
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION, SolidStructure` | Import |
+| `../structure/write.ts` | `writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `readCadRequest` | Import |
+| `./cad-build.ts` | `sizeCad` | Import |
+| `./finite.ts` | `assertFinite` | Import |
+| `./structure.ts` | `solidNodes` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -1445,8 +1539,8 @@ The codebase is organized into the following modules:
 | `./section-index.ts` | `Box` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`
-- Functions: `loadManifold`, `buildCad`, `drawCad`, `drawMeshes`, `drawCadViews`, `drawMeshViews`, `measureCad`
+- Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`, `CadSize`
+- Functions: `loadManifold`, `buildCad`, `drawCad`, `drawMeshes`, `drawCadViews`, `drawMeshViews`, `measureCad`, `sizeCad`
 - Constants: `WALL_SECTIONS`
 
 ---
@@ -1602,7 +1696,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 35 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 38 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1618,11 +1712,12 @@ The codebase is organized into the following modules:
 | `./dfm.ts` | `DfmOptions` | Re-export (type-only) |
 | `./cad-document.ts` | `checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS` | Re-export |
 | `./cad-document.ts` | `*` | Re-export (type-only) |
-| `./cad-build.ts` | `buildCad, drawCad, drawCadViews, drawMeshes, measureCad, WALL_SECTIONS` | Re-export |
-| `./cad-build.ts` | `CadBuildResult, CadDrawing, CadMeasures, CadViews, ThinSection` | Re-export (type-only) |
+| `./cad-build.ts` | `buildCad, drawCad, drawCadViews, drawMeshes, measureCad, sizeCad, WALL_SECTIONS` | Re-export |
+| `./cad-build.ts` | `CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews, ThinSection` | Re-export (type-only) |
 | `./drawing.ts` | `chooseScale, writeCadDrawingSvg` | Re-export |
 | `./drawing.ts` | `DrawingOptions` | Re-export (type-only) |
 | `./cad-builder.ts` | `*` | Re-export |
+| `./structure.ts` | `solidNodes` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -1631,8 +1726,9 @@ The codebase is organized into the following modules:
   readCad, CadFormat, CadFace, CadMesh, LinearUnit, writeGlb, readMeshOptions, writeStl, write3mf,
   writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument,
   DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad,
-  drawCadViews, drawMeshes, measureCad, WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures,
-  CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad
+  drawCadViews, drawMeshes, measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing,
+  CadMeasures, CadSize, CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad,
+  solidNodes
   ```
 
 
@@ -1723,6 +1819,19 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/structure.ts` - The flat node list of a checked CAD document: the parent before its children, the root first. Each node keeps its
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/types.ts` | `SolidNode` | Import (type-only) |
+| `./cad-document.ts` | `CadDocument, CadNode` | Import (type-only) |
+
+**Exports:**
+- Functions: `solidNodes`
+
+---
+
 ### `src/mesh/threemf.ts` - The 3MF writer of the mesh stage (design section "CAD"). The output is a 3MF Core package: a ZIP archive with
 
 **Internal Dependencies:**
@@ -1789,6 +1898,23 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-svg.ts` | `plotInput` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/plot/backend-json.ts` - Renders plot, csv or tsv to json: the plot schema of the structure output. The reader checks the figure. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-svg.ts` | `plotInput` | Import |
+| `./plotter.ts` | `plotToSvg` | Import |
+| `./reader.ts` | `readPlotFigure` | Import |
+| `./structure.ts` | `plotStructure` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -1862,7 +1988,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/index.ts` - Package entry point for plot (re-exports 27 symbols)
+### `src/plot/index.ts` - Package entry point for plot (re-exports 29 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1870,6 +1996,8 @@ The codebase is organized into the following modules:
 | `./plotter.ts` | `plotToSvg` | Re-export |
 | `./plotter.ts` | `PlotSvg` | Re-export (type-only) |
 | `./reader.ts` | `readPlotFigure` | Re-export |
+| `./structure.ts` | `plotStructure` | Re-export |
+| `./structure.ts` | `PlotFigure` | Re-export (type-only) |
 | `./table.ts` | `tableToFigure` | Re-export |
 | `./table.ts` | `TableFigure, TableOptions` | Re-export (type-only) |
 | `./ticks.ts` | `linearTicks, logTicks, paddedRange` | Re-export |
@@ -1880,10 +2008,10 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  plotToSvg, PlotSvg, readPlotFigure, tableToFigure, TableFigure, TableOptions, linearTicks, logTicks,
-  paddedRange, bode, step, impulse, poleZero, nyquist, rootLocus, checkTransferFunction,
-  polynomialRoots, TransferFunction, Complex, ControlFigure, ControlResult, BodeNumbers, StepNumbers,
-  ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers
+  plotToSvg, PlotSvg, readPlotFigure, plotStructure, PlotFigure, tableToFigure, TableFigure,
+  TableOptions, linearTicks, logTicks, paddedRange, bode, step, impulse, poleZero, nyquist, rootLocus,
+  checkTransferFunction, polynomialRoots, TransferFunction, Complex, ControlFigure, ControlResult,
+  BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers
   ```
 
 
@@ -1915,6 +2043,19 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `readPlotFigure`
+
+---
+
+### `src/plot/structure.ts` - The structure of a checked figure. A trace gives its type, its name and its mode when the source gives them, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/types.ts` | `STRUCTURE_VERSION, PlotAxis, PlotStructure, PlotTrace` | Import |
+
+**Exports:**
+- Interfaces: `PlotFigure`
+- Functions: `plotStructure`
 
 ---
 
@@ -1980,6 +2121,52 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="structure-dependencies"></a>
+
+## Structure Dependencies
+
+### `src/structure/schemas.ts` - The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the
+
+**Exports:**
+- Constants: `STRUCTURE_SCHEMAS`
+
+---
+
+### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of four schemas.
+
+**Exports:**
+- Interfaces:
+
+  ```text
+  GraphNode, GraphEdge, GraphGroup, GraphStructure, SequenceActor, SequenceMessage, SequenceNote,
+  SequenceStructure, PlotTrace, PlotAxis, PlotStructure, SolidNode, SolidStructure
+  ```
+
+- Types: `Structure`
+- Constants: `STRUCTURE_VERSION`
+
+---
+
+### `src/structure/write.ts` - Copies a value for the JSON text. Each string and each key goes through the forbidden-character rule. A number that
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `buffer` | `Buffer` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
+| `./types.ts` | `Structure` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `StructureOutput`
+- Functions: `writeStructure`, `joinWarnings`
+
+---
+
 <a id="svg-dependencies"></a>
 
 ## Svg Dependencies
@@ -2001,6 +2188,23 @@ The codebase is organized into the following modules:
 <a id="sysml-dependencies"></a>
 
 ## Sysml Dependencies
+
+### `src/sysml/backend-json.ts` - Renders one SysML source to json: the graph schema, with the graph of the selected view. The options are those of
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./parse.ts` | `parseSysml` | Import |
+| `./structure.ts` | `sysmlToGraph` | Import |
+| `./views.ts` | `readSysmlOptions` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
 
 ### `src/sysml/backend-pdf.ts` - backend-pdf module
 
@@ -2055,6 +2259,7 @@ The codebase is organized into the following modules:
 | `./parse.ts` | `parseSysml, baseChain, SysmlModel, PartDef, PlainDef, PartUsage, PortUsage, Attribute, Connection, End, Requirement, RequirementDef, Satisfy` | Re-export |
 | `./views.ts` | `readSysmlOptions, sysmlToDot, SysmlOptions, SysmlView` | Re-export |
 | `./render.ts` | `renderSysmlSvg, SysmlSvg` | Re-export |
+| `./structure.ts` | `sysmlToGraph` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -2062,7 +2267,7 @@ The codebase is organized into the following modules:
   ```text
   tokenize, Token, TokenKind, parseSysml, baseChain, SysmlModel, PartDef, PlainDef, PartUsage,
   PortUsage, Attribute, Connection, End, Requirement, RequirementDef, Satisfy, readSysmlOptions,
-  sysmlToDot, SysmlOptions, SysmlView, renderSysmlSvg, SysmlSvg
+  sysmlToDot, SysmlOptions, SysmlView, renderSysmlSvg, SysmlSvg, sysmlToGraph
   ```
 
 
@@ -2106,6 +2311,21 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/sysml/structure.ts` - The bdd view: each part def, port def and interface def is a node. The rows of a part def are its attributes, its
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure` | Import |
+| `./parse.ts` | `Attribute, PlainDef, Requirement, RequirementDef, SysmlModel` | Import (type-only) |
+| `./views.ts` | `attributeText, chain, inheritedAttributes, SysmlOptions` | Import |
+
+**Exports:**
+- Functions: `sysmlToGraph`
+
+---
+
 ### `src/sysml/tokens.ts` - Splits a SysML source into tokens. The function skips comments and white space. An unclosed comment, an unclosed string
 
 **Internal Dependencies:**
@@ -2133,7 +2353,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `SysmlOptions`
 - Types: `SysmlView`
-- Functions: `readSysmlOptions`, `sysmlToDot`
+- Functions: `readSysmlOptions`, `sysmlToDot`, `attributeText`, `inheritedAttributes`, `chain`
 
 ---
 
@@ -2737,46 +2957,46 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 67 files |
-| `src/worker/protocol` | 4 files | 40 files |
+| `src/errors` | 0 files | 73 files |
+| `src/worker/protocol` | 4 files | 45 files |
+| `src/graph/text` | 1 file | 21 files |
 | `src/browser/render` | 12 files | 7 files |
-| `src/graph/text` | 1 file | 18 files |
-| `src/svg/safe` | 1 file | 16 files |
+| `src/svg/safe` | 1 file | 17 files |
+| `src/mesh/cad-build` | 9 files | 8 files |
 | `src/check/stages` | 14 files | 2 files |
 | `src/mermaid/browser` | 6 files | 10 files |
-| `src/mesh/cad-build` | 9 files | 7 files |
-| `src/mesh/backend-glb` | 6 files | 9 files |
+| `src/mesh/backend-glb` | 6 files | 10 files |
 | `src/graph/backend-png` | 8 files | 6 files |
+| `src/graph/dot` | 5 files | 8 files |
+| `src/mermaid/common` | 3 files | 10 files |
 | `src/browser/input` | 1 file | 11 files |
 | `src/config` | 5 files | 7 files |
-| `src/mermaid/common` | 3 files | 9 files |
+| `src/mesh/index` | 12 files | 0 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/core` | 10 files | 1 file |
 | `src/mermaid/render` | 7 files | 4 files |
-| `src/mesh/index` | 11 files | 0 files |
 | `src/options` | 5 files | 6 files |
+| `src/plot/plotter` | 4 files | 7 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
-| `src/graph/dot` | 3 files | 7 files |
-| `src/plot/plotter` | 4 files | 6 files |
+| `src/index` | 10 files | 0 files |
+| `src/sysml/parse` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
 | `src/worker/run` | 9 files | 1 file |
+| `src/mermaid/sequence` | 4 files | 5 files |
 | `src/mesh/backend-pdf` | 8 files | 1 file |
 | `src/mesh/read` | 3 files | 6 files |
+| `src/structure/types` | 0 files | 9 files |
 | `src/types` | 2 files | 7 files |
 | `src/browser/profile` | 2 files | 6 files |
-| `src/index` | 8 files | 0 files |
-| `src/mermaid/sequence` | 4 files | 4 files |
+| `src/mermaid/class` | 4 files | 4 files |
+| `src/mermaid/structure` | 6 files | 2 files |
+| `src/mesh/backend-json` | 8 files | 0 files |
+| `src/mesh/cad-document` | 1 file | 7 files |
+| `src/mesh/finite` | 1 file | 7 files |
+| `src/plot/backend-svg` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
-| `src/sysml/parse` | 4 files | 4 files |
-| `src/sysml/render` | 4 files | 4 files |
-| `src/diagnostics` | 1 file | 6 files |
-| `src/math/source` | 3 files | 4 files |
-| `src/math/tex` | 4 files | 3 files |
-| `src/mermaid/class` | 4 files | 3 files |
-| `src/mesh/cad-document` | 1 file | 6 files |
-| `src/mesh/finite` | 1 file | 6 files |
-| `src/mesh/threemf` | 5 files | 2 files |
+| `src/structure/write` | 3 files | 5 files |
 
 ---
 
@@ -2836,156 +3056,167 @@ graph TD
     end
 
     subgraph Graph
-        N24[backend-pdf]
-        N25[backend-png]
-        N26[backend-svg]
-        N27[dot]
-        N28[image]
-        N29[index]
-        N30[text]
+        N24[backend-json]
+        N25[backend-pdf]
+        N26[backend-png]
+        N27[backend-svg]
+        N28[dot]
+        N29[image]
+        N30[index]
+        N31[structure]
+        N32[text]
     end
 
     subgraph Html
-        N31[address]
-        N32[backend-md]
-        N33[convert]
-        N34[fetch-image]
-        N35[images]
-        N36[index]
-        N37[md]
+        N33[address]
+        N34[backend-md]
+        N35[convert]
+        N36[fetch-image]
+        N37[images]
+        N38[index]
+        N39[md]
     end
 
     subgraph Entry
-        N38[index]
+        N40[index]
     end
 
     subgraph Math
-        N39[backend-pdf]
-        N40[backend-png]
-        N41[backend-svg]
-        N42[font-ranges]
-        N43[index]
-        N44[source]
-        N45[tex]
+        N41[backend-pdf]
+        N42[backend-png]
+        N43[backend-svg]
+        N44[font-ranges]
+        N45[index]
+        N46[source]
+        N47[tex]
     end
 
     subgraph Mermaid
-        N46[backend-pdf]
-        N47[backend-png]
-        N48[backend-svg]
-        N49[browser]
-        N50[class]
-        N51[common]
-        N52[diagrams]
-        N53[index]
-        N54[line-reader]
-        N55[render]
-        N56[...3 more]
+        N48[backend-json]
+        N49[backend-pdf]
+        N50[backend-png]
+        N51[backend-svg]
+        N52[browser]
+        N53[class]
+        N54[common]
+        N55[diagrams]
+        N56[index]
+        N57[line-reader]
+        N58[...5 more]
     end
 
     subgraph Mesh
-        N57[backend-3mf]
-        N58[backend-dfm]
-        N59[backend-dxf]
-        N60[backend-glb]
-        N61[backend-html]
-        N62[backend-pdf]
-        N63[backend-png]
-        N64[backend-stl]
-        N65[backend-svg]
-        N66[cad-build]
-        N67[...21 more]
+        N59[backend-3mf]
+        N60[backend-dfm]
+        N61[backend-dxf]
+        N62[backend-glb]
+        N63[backend-html]
+        N64[backend-json]
+        N65[backend-pdf]
+        N66[backend-png]
+        N67[backend-stl]
+        N68[backend-svg]
+        N69[...23 more]
     end
 
     subgraph Plot
-        N68[backend-html]
-        N69[backend-pdf]
-        N70[backend-png]
-        N71[backend-svg]
-        N72[control]
-        N73[index]
-        N74[plotter]
-        N75[reader]
-        N76[table]
-        N77[ticks]
+        N70[backend-html]
+        N71[backend-json]
+        N72[backend-pdf]
+        N73[backend-png]
+        N74[backend-svg]
+        N75[control]
+        N76[index]
+        N77[plotter]
+        N78[reader]
+        N79[structure]
+        N80[...2 more]
     end
 
     subgraph Raster
-        N78[index]
-        N79[warnings]
+        N81[index]
+        N82[warnings]
+    end
+
+    subgraph Structure
+        N83[schemas]
+        N84[types]
+        N85[write]
     end
 
     subgraph Svg
-        N80[safe]
+        N86[safe]
     end
 
     subgraph Sysml
-        N81[backend-pdf]
-        N82[backend-png]
-        N83[backend-svg]
-        N84[index]
-        N85[parse]
-        N86[render]
-        N87[tokens]
-        N88[views]
+        N87[backend-json]
+        N88[backend-pdf]
+        N89[backend-png]
+        N90[backend-svg]
+        N91[index]
+        N92[parse]
+        N93[render]
+        N94[structure]
+        N95[tokens]
+        N96[views]
     end
 
     subgraph Tex
-        N89[backend-pdf]
-        N90[backend-png]
-        N91[backend-svg]
-        N92[bundles]
-        N93[detect]
-        N94[dvi]
-        N95[fontmap]
-        N96[host]
-        N97[index]
-        N98[preamble]
-        N99[...8 more]
+        N97[backend-pdf]
+        N98[backend-png]
+        N99[backend-svg]
+        N100[bundles]
+        N101[detect]
+        N102[dvi]
+        N103[fontmap]
+        N104[host]
+        N105[index]
+        N106[preamble]
+        N107[...8 more]
     end
 
     subgraph Wavedrom
-        N100[backend-pdf]
-        N101[backend-png]
-        N102[backend-svg]
-        N103[draw]
-        N104[index]
-        N105[reader]
-        N106[render]
+        N108[backend-pdf]
+        N109[backend-png]
+        N110[backend-svg]
+        N111[draw]
+        N112[index]
+        N113[reader]
+        N114[render]
     end
 
     subgraph Worker
-        N107[entry]
-        N108[heap-flags]
-        N109[protocol]
-        N110[run]
-        N111[thrown]
-        N112[wasm-limit]
+        N115[entry]
+        N116[heap-flags]
+        N117[protocol]
+        N118[run]
+        N119[thrown]
+        N120[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N113[compare-layout.mjs]
-        N114[make-sources.mjs]
-        N115[measure.mjs]
+        N121[compare-layout.mjs]
+        N122[make-sources.mjs]
+        N123[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N116[measure.mjs]
+        N124[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N117[index.cjs]
+        N125[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N118[pinned.js]
-        N119[measure.mjs]
+        N126[pinned.js]
+        N127[measure.mjs]
     end
 
     N0 --> N4
-    N11 --> N109
+    N11 --> N117
     N11 --> N17
-    N12 --> N109
+    N12 --> N117
     N12 --> N17
     N13 --> N4
     N14 --> N4
@@ -2993,18 +3224,18 @@ graph TD
     N16 --> N13
     N16 --> N15
     N17 --> N4
-    N22 --> N109
+    N22 --> N117
     N22 --> N23
     N23 --> N4
     N23 --> N3
-    N23 --> N27
-    N23 --> N51
-    N23 --> N50
-    N23 --> N44
-    N23 --> N45
-    N23 --> N75
-    N23 --> N74
-    N23 --> N85
+    N23 --> N28
+    N23 --> N54
+    N23 --> N53
+    N23 --> N46
+    N23 --> N47
+    N23 --> N78
+    N23 --> N77
+    N23 --> N92
     N1 --> N4
     N1 --> N0
     N1 --> N8
@@ -3015,48 +3246,48 @@ graph TD
     N2 --> N9
     N2 --> N3
     N2 --> N23
-    N2 --> N110
-    N2 --> N109
+    N2 --> N118
+    N2 --> N117
     N3 --> N4
     N24 --> N4
-    N24 --> N109
-    N24 --> N49
-    N24 --> N27
-    N24 --> N30
-    N25 --> N17
+    N24 --> N85
+    N24 --> N117
+    N24 --> N28
+    N24 --> N32
     N25 --> N4
-    N25 --> N0
-    N25 --> N109
-    N25 --> N27
-    N25 --> N30
-    N25 --> N78
-    N25 --> N79
+    N25 --> N117
+    N25 --> N52
+    N25 --> N28
+    N25 --> N32
+    N26 --> N17
     N26 --> N4
-    N26 --> N109
-    N26 --> N27
-    N26 --> N30
+    N26 --> N0
+    N26 --> N117
+    N26 --> N28
+    N26 --> N32
+    N26 --> N81
+    N26 --> N82
     N27 --> N4
-    N27 --> N80
+    N27 --> N117
     N27 --> N28
-    N29 --> N27
-    N30 --> N80
-    N32 --> N109
-    N32 --> N4
-    N32 --> N17
-    N32 --> N37
-    N32 --> N34
-    N33 --> N5
-    N34 --> N35
-    N34 --> N31
-    N36 --> N33
-    N37 --> N33
-    N37 --> N35
-    N37 --> N1
-    N38 --> N2
-    N38 --> N9
-    N38 --> N1
-    N38 --> N4
-    N38 --> N3
+    N27 --> N32
+    N28 --> N4
+    N28 --> N86
+    N28 --> N84
+    N28 --> N29
+    N28 --> N31
+    N30 --> N28
+    N30 --> N31
+    N31 --> N4
+    N31 --> N84
+    N32 --> N86
+    N34 --> N117
+    N34 --> N4
+    N34 --> N17
+    N34 --> N39
+    N34 --> N36
+    N35 --> N5
+    N36 --> N37
 ```
 
 ---
@@ -3066,17 +3297,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 527 |
-| Subsystems | 20 |
-| Total Lines of Code | 68659 |
-| Total Exports | 1229 |
-| Total Re-exports | 246 |
+| Total Source Files | 543 |
+| Subsystems | 21 |
+| Total Lines of Code | 70485 |
+| Total Exports | 1307 |
+| Total Re-exports | 278 |
 | Total Classes | 13 |
-| Total Interfaces | 218 |
-| Total Functions | 541 |
+| Total Interfaces | 236 |
+| Total Functions | 563 |
 | Total Type Guards | 11 |
 | Total Enums | 0 |
-| Type-only Imports | 163 |
+| Type-only Imports | 178 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

@@ -1,0 +1,628 @@
+{
+ "mutants": [
+  {
+   "id": "sw-1",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (safe !== value) walk.changed = true;",
+   "replacement": "if (safe === value) walk.changed = true;",
+   "equivalent": null
+  },
+  {
+   "id": "sw-2",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "    return safe;\n",
+   "replacement": "    return value;\n",
+   "equivalent": null
+  },
+  {
+   "id": "sw-3",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (!Number.isFinite(value)) throw",
+   "replacement": "if (Number.isNaN(value)) throw",
+   "equivalent": null
+  },
+  {
+   "id": "sw-4",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (item === undefined) continue;",
+   "replacement": "if (item === null) continue;",
+   "equivalent": null
+  },
+  {
+   "id": "sw-5",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "Object.defineProperty(out, safeCopy(key, path, walk) as string, {",
+   "replacement": "Object.defineProperty(out, key, {",
+   "equivalent": null
+  },
+  {
+   "id": "sw-6",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "JSON.stringify(safeCopy(structure, \"$\", walk), null, 2) + \"\\n\"",
+   "replacement": "JSON.stringify(safeCopy(structure, \"$\", walk), null, 2)",
+   "equivalent": null
+  },
+  {
+   "id": "sw-7",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "JSON.stringify(safeCopy(structure, \"$\", walk), null, 2)",
+   "replacement": "JSON.stringify(safeCopy(structure, \"$\", walk))",
+   "equivalent": null
+  },
+  {
+   "id": "sw-8",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (size > limitBytes) {",
+   "replacement": "if (size >= limitBytes) {",
+   "equivalent": null
+  },
+  {
+   "id": "sw-9",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const size = Buffer.byteLength(text, \"utf8\");",
+   "replacement": "const size = text.length;",
+   "equivalent": null
+  },
+  {
+   "id": "sw-10",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "Math.floor(maxMemoryMb * 1048576)",
+   "replacement": "Math.floor(maxMemoryMb * 1000000)",
+   "equivalent": null
+  },
+  {
+   "id": "sw-11",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "warnings: walk.changed ? [FORBIDDEN_CHAR_WARNING] : []",
+   "replacement": "warnings: walk.changed ? [] : [FORBIDDEN_CHAR_WARNING]",
+   "equivalent": null
+  },
+  {
+   "id": "sw-12",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "!reader.some((given) => given.includes(warning))",
+   "replacement": "!reader.includes(warning)",
+   "equivalent": null
+  },
+  {
+   "id": "sw-13",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "...writer.filter((warning) => !reader.some((given) => given.includes(warning)))]",
+   "replacement": "...writer]",
+   "equivalent": null
+  },
+  {
+   "id": "sw-14",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "value.map((item, index) => safeCopy(item, `${path}[${index}]`, walk))",
+   "replacement": "value.map((item, index) => safeCopy(item, `${path}.${index}`, walk))",
+   "equivalent": null
+  },
+  {
+   "id": "sw-15",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "{ value: safeCopy(item, `${path}.${key}`, walk), enumerable: true,",
+   "replacement": "{ value: safeCopy(item, `${path}`, walk), enumerable: true,",
+   "equivalent": null
+  },
+  {
+   "id": "sw-16",
+   "file": "src/structure/write.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (typeof value === \"boolean\") return value;",
+   "replacement": "if (typeof value === \"boolean\") return !value;",
+   "equivalent": null
+  },
+  {
+   "id": "gd-1",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "new Set([\"pos\", \"bb\", \"width\",",
+   "replacement": "new Set([\"bb\", \"width\",",
+   "equivalent": null
+  },
+  {
+   "id": "gd-2",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "\"lp\", \"lwidth\", \"lheight\", \"rects\", \"xlp\", \"head_lp\", \"tail_lp\"]);",
+   "replacement": "\"lwidth\", \"lheight\", \"rects\", \"xlp\", \"head_lp\", \"tail_lp\"]);",
+   "equivalent": null
+  },
+  {
+   "id": "gd-3",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "!key.startsWith(\"_\"),",
+   "replacement": "true,",
+   "equivalent": null
+  },
+  {
+   "id": "gd-4",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "typeof value === \"string\" && !OWN_KEYS.has(key)",
+   "replacement": "!OWN_KEYS.has(key)",
+   "equivalent": null
+  },
+  {
+   "id": "gd-5",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "return entries.length === 0 ? undefined : Object.fromEntries(entries);",
+   "replacement": "return Object.fromEntries(entries);",
+   "equivalent": null
+  },
+  {
+   "id": "gd-6",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "return typeof value === \"string\" && value !== \"\" ? value : undefined;",
+   "replacement": "return typeof value === \"string\" ? value : undefined;",
+   "equivalent": null
+  },
+  {
+   "id": "gd-7",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const ANONYMOUS_GRAPH = /^%\\d+$/;",
+   "replacement": "const ANONYMOUS_GRAPH = /^%\\d+/;",
+   "equivalent": null
+  },
+  {
+   "id": "gd-8",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const ANONYMOUS_GRAPH = /^%\\d+$/;",
+   "replacement": "const ANONYMOUS_GRAPH = /%\\d+$/;",
+   "equivalent": null
+  },
+  {
+   "id": "gd-9",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const object = typeof index === \"number\" ? objects[index] : undefined;",
+   "replacement": "const object = objects[index as number];",
+   "equivalent": null
+  },
+  {
+   "id": "gd-10",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (object === undefined || typeof object.name !== \"string\") throw",
+   "replacement": "if (object === undefined) throw",
+   "equivalent": null
+  },
+  {
+   "id": "gd-11",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (index >= subgraphCount) {",
+   "replacement": "if (index > subgraphCount) {",
+   "equivalent": null
+  },
+  {
+   "id": "gd-12",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "label === undefined || label === DEFAULT_NODE_LABEL ? {} : { label }",
+   "replacement": "label === undefined ? {} : { label }",
+   "equivalent": null
+  },
+  {
+   "id": "gd-13",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "objects.slice(0, subgraphCount).forEach((object, index) => {",
+   "replacement": "objects.slice(0, 0).forEach((object, index) => {",
+   "equivalent": null
+  },
+  {
+   "id": "gd-14",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "from: nameAt(objects, edge.tail),\n      to: nameAt(objects, edge.head),",
+   "replacement": "from: nameAt(objects, edge.head),\n      to: nameAt(objects, edge.tail),",
+   "equivalent": null
+  },
+  {
+   "id": "gd-15",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const fromPort = textOf(edge, \"tailport\");",
+   "replacement": "const fromPort = textOf(edge, \"headport\");",
+   "equivalent": null
+  },
+  {
+   "id": "gd-16",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "directed: root.directed === true,",
+   "replacement": "directed: root.directed !== false,",
+   "equivalent": null
+  },
+  {
+   "id": "gd-17",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (!isRecord(root)) throw malformed(\"no object at the top\");",
+   "replacement": "if (root === null) throw malformed(\"no object at the top\");",
+   "equivalent": null
+  },
+  {
+   "id": "gd-18",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (!objects.every(isRecord) || !rawEdges.every(isRecord)) throw",
+   "replacement": "if (!objects.every(isRecord)) throw",
+   "equivalent": null
+  },
+  {
+   "id": "gd-19",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "nodes: members.map((member) => nameAt(objects, member)),",
+   "replacement": "nodes: [],",
+   "equivalent": null
+  },
+  {
+   "id": "gd-20",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "...(parent === undefined ? {} : { parent }),",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "gd-21",
+   "file": "src/graph/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "name === undefined || ANONYMOUS_GRAPH.test(name) ? {} : { name }",
+   "replacement": "name === undefined ? {} : { name }",
+   "equivalent": null
+  },
+  {
+   "id": "ps-1",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "Array.isArray(trace.y) ? trace.y.length : Array.isArray(trace.x) ? trace.x.length : 0",
+   "replacement": "Array.isArray(trace.x) ? trace.x.length : Array.isArray(trace.y) ? trace.y.length : 0",
+   "equivalent": null
+  },
+  {
+   "id": "ps-2",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (!ids.includes(id)) ids.push(id);",
+   "replacement": "ids.push(id);",
+   "equivalent": null
+  },
+  {
+   "id": "ps-3",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const match = /^([xy])axis(\\d*)$/.exec(key);",
+   "replacement": "const match = /([xy])axis(\\d*)$/.exec(key);",
+   "equivalent": null
+  },
+  {
+   "id": "ps-4",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const match = /^([xy])axis(\\d*)$/.exec(key);",
+   "replacement": "const match = /^([xy])axis(\\d*)/.exec(key);",
+   "equivalent": null
+  },
+  {
+   "id": "ps-5",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "return `${id[0]}axis${id.slice(1)}`;",
+   "replacement": "return `${id[0]}axis`;",
+   "equivalent": null
+  },
+  {
+   "id": "ps-6",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "config.range.length === 2 ?",
+   "replacement": "config.range.length >= 2 ?",
+   "equivalent": null
+  },
+  {
+   "id": "ps-7",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "type: config.type === \"log\" ? \"log\" : \"linear\"",
+   "replacement": "type: config.type === \"log\" ? \"linear\" : \"log\"",
+   "equivalent": null
+  },
+  {
+   "id": "ps-8",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "return typeof value === \"string\" && value !== \"\" ? value : undefined;",
+   "replacement": "return typeof value === \"string\" ? value : undefined;",
+   "equivalent": null
+  },
+  {
+   "id": "ps-9",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const xaxis = use(text(trace.xaxis) ?? \"x\");\n    const yaxis = use(text(trace.yaxis) ?? \"y\");",
+   "replacement": "const yaxis = use(text(trace.yaxis) ?? \"y\");\n    const xaxis = use(text(trace.xaxis) ?? \"x\");",
+   "equivalent": null
+  },
+  {
+   "id": "ps-10",
+   "file": "src/plot/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "    if (id !== undefined) use(id);",
+   "replacement": "    if (id !== undefined) ids.unshift(id);",
+   "equivalent": null
+  },
+  {
+   "id": "sn-1",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "for (let i = children.length - 1; i >= 0; i--) stack.push({ node: children[i]!, parent: entry });",
+   "replacement": "for (let i = 0; i < children.length; i++) stack.push({ node: children[i]!, parent: entry });",
+   "equivalent": null
+  },
+  {
+   "id": "sn-2",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "(parent.children ??= []).push(out.length);",
+   "replacement": "(parent.children ??= []).push(out.length + 1);",
+   "equivalent": null
+  },
+  {
+   "id": "sn-3",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "return Array.isArray(value) ? [...(value as unknown[])] : value;",
+   "replacement": "return value;",
+   "equivalent": null
+  },
+  {
+   "id": "sn-4",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (node.color !== undefined) entry.color = [...node.color];",
+   "replacement": "if (node.color !== undefined) entry.color = node.color;",
+   "equivalent": null
+  },
+  {
+   "id": "sn-5",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "entry[field] = (source[field] as unknown[]).length;",
+   "replacement": "entry[field] = source[field];",
+   "equivalent": null
+  },
+  {
+   "id": "sn-6",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "return holder.child === undefined ? [] : [holder.child];",
+   "replacement": "return [];",
+   "equivalent": null
+  },
+  {
+   "id": "sn-7",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "if (Array.isArray(holder.children)) return holder.children;",
+   "replacement": "if (Array.isArray(holder.children)) return [];",
+   "equivalent": null
+  },
+  {
+   "id": "sn-8",
+   "file": "src/mesh/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "const KEPT_FIELDS = [\"size\", \"center\", \"radius\", \"radius1\", \"radius2\", \"height\",",
+   "replacement": "const KEPT_FIELDS = [\"size\", \"center\", \"radius\", \"height\", \"radius1\", \"radius2\",",
+   "equivalent": null
+  },
+  {
+   "id": "cj-1",
+   "file": "src/mesh/backend-json.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "assertFinite(\"json\", \"the bounding box minimum\", size.min);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "cj-2",
+   "file": "src/mesh/backend-json.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "assertFinite(\"json\", \"the bounding box maximum\", size.max);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "cj-3",
+   "file": "src/mesh/backend-json.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "assertFinite(\"json\", \"the volume and the area\", [size.volume, size.area]);",
+   "replacement": "assertFinite(\"json\", \"the volume and the area\", [size.volume]);",
+   "equivalent": null
+  },
+  {
+   "id": "cj-4",
+   "file": "src/mesh/backend-json.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "bounds: { min: size.min, max: size.max },",
+   "replacement": "bounds: { min: size.max, max: size.min },",
+   "equivalent": null
+  },
+  {
+   "id": "cj-5",
+   "file": "src/mesh/backend-json.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "    volume: size.volume,\n    area: size.area,",
+   "replacement": "    volume: size.area,\n    area: size.volume,",
+   "equivalent": null
+  },
+  {
+   "id": "ms-1",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "stroke: rel.arrow.dashed ? \"dashed\" : \"solid\"",
+   "replacement": "stroke: rel.arrow.dashed ? \"solid\" : \"dashed\"",
+   "equivalent": null
+  },
+  {
+   "id": "ms-2",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "from: transition.from === \"[*]\" ? STATE_START : transition.from,",
+   "replacement": "from: transition.from,",
+   "equivalent": null
+  },
+  {
+   "id": "ms-3",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "to: transition.to === \"[*]\" ? STATE_END : transition.to,",
+   "replacement": "to: transition.to,",
+   "equivalent": null
+  },
+  {
+   "id": "ms-4",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "if (model.transitions.some((transition) => transition.to === \"[*]\")) nodes.push",
+   "replacement": "if (model.transitions.some((transition) => transition.from === \"[*]\")) nodes.push",
+   "equivalent": null
+  },
+  {
+   "id": "ms-5",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "walk(branch.events, [...blocks, { type: event.type, label: branch.label }]);",
+   "replacement": "walk(branch.events, [{ type: event.type, label: branch.label }]);",
+   "equivalent": null
+  },
+  {
+   "id": "ms-6",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-write.test.ts",
+   "original": "} else if (event.kind === \"block\") {",
+   "replacement": "} else {",
+   "equivalent": null
+  },
+  {
+   "id": "ms-7",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "...(blocks.length === 0 ? {} : { blocks: blocks.map((block) => ({ ...block })) }),",
+   "replacement": "blocks: blocks.map((block) => ({ ...block })),",
+   "equivalent": null
+  },
+  {
+   "id": "ms-8",
+   "file": "src/mermaid/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "fromLabel: rel.fromCardinality })",
+   "replacement": "fromLabel: rel.toCardinality })",
+   "equivalent": null
+  },
+  {
+   "id": "ss-1",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "directed: options.view !== \"ibd\"",
+   "replacement": "directed: true",
+   "equivalent": null
+  },
+  {
+   "id": "ss-2",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "from: from.part === undefined ? `port:${from.port}` : `part:${from.part}`,",
+   "replacement": "from: `part:${from.part}`,",
+   "equivalent": null
+  },
+  {
+   "id": "ss-3",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "...(to.part === undefined ? {} : { toPort: to.port }),",
+   "replacement": "toPort: to.port,",
+   "equivalent": null
+  },
+  {
+   "id": "ss-4",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "if (!seen.has(s.path)) {",
+   "replacement": "if (true) {",
+   "equivalent": null
+  },
+  {
+   "id": "ss-5",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "if (owner !== undefined) out.edges.push({ from: id(owner), to: id(r.address), kind: \"contains\", line: r.line });",
+   "replacement": "if (owner !== undefined) out.edges.push({ from: id(r.address), to: id(owner), kind: \"contains\", line: r.line });",
+   "equivalent": null
+  },
+  {
+   "id": "ss-6",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "return rows.length === 0 ? {} : { members: rows };",
+   "replacement": "return { members: rows };",
+   "equivalent": null
+  },
+  {
+   "id": "ss-7",
+   "file": "src/sysml/structure.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "...(part.multiplicity === undefined ? {} : { toLabel: part.multiplicity }), line: part.line });",
+   "replacement": "line: part.line });",
+   "equivalent": null
+  },
+  {
+   "id": "dg-1",
+   "file": "src/graph/dot.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
+   "replacement": "if (!NO_LAYOUT_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
+   "equivalent": null
+  },
+  {
+   "id": "dg-2",
+   "file": "src/graph/dot.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
+   "replacement": "if (!TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
+   "equivalent": null
+  },
+  {
+   "id": "dg-3",
+   "file": "src/graph/dot.ts",
+   "test": "test/unit/structure-json.test.ts",
+   "original": "const result = viz.render(text, { format: \"dot_json\", engine: \"nop\" });\n  if (result.status === \"failure\") throw failure(result.errors);",
+   "replacement": "const result = viz.render(text, { format: \"dot_json\", engine: \"nop\" });",
+   "equivalent": null
+  }
+ ]
+}
