@@ -38,6 +38,10 @@ export {
   type TreeStructure,
   type Structure,
   type StructureRecord,
+  type WaveformScope,
+  type WaveformSignal,
+  type WaveformStructure,
+  type WaveformVariable,
 } from "./structure/types.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
 export { loadConfig, type SciengConfig, type NetworkPolicy } from "./config.ts";

@@ -148,6 +148,12 @@ export const DEFAULT_REGISTRY: Registry = {
   "wavedrom:svg": { backend: "wavedrom/svg", moduleUrl: backendUrl("wavedrom/backend-svg") },
   "wavedrom:png": { backend: "wavedrom/svg+raster/resvg", moduleUrl: backendUrl("wavedrom/backend-png") },
   "wavedrom:pdf": { backend: "wavedrom/svg+browser/chromium", moduleUrl: backendUrl("wavedrom/backend-pdf") },
+  "vcd:svg": { backend: "wavedrom/vcd", moduleUrl: backendUrl("vcd/backend-svg") },
+  "vcd:png": { backend: "wavedrom/vcd+raster/resvg", moduleUrl: backendUrl("vcd/backend-png") },
+  "vcd:pdf": { backend: "wavedrom/vcd+browser/chromium", moduleUrl: backendUrl("vcd/backend-pdf") },
+  "vcd:json": { backend: "wavedrom/vcd+structure", moduleUrl: backendUrl("vcd/backend-json") },
+  "vcd:webp": { backend: "wavedrom/vcd+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "vcd:jpeg": { backend: "wavedrom/vcd+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "markdown:html": { backend: "markdown/document", moduleUrl: backendUrl("markdown/backend-html") },
   "markdown:pdf": { backend: "markdown/document+browser/chromium", moduleUrl: backendUrl("markdown/backend-pdf") },
   // The webp and jpeg pairs. The backend reads the format of the request.

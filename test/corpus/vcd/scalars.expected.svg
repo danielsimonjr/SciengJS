@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="427.5" height="180" viewBox="0 0 427.5 180">
+<rect width="427.5" height="180" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="57.5" y="0" width="360" height="180"/></clipPath><pattern id="wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M3 0V6" stroke="#888" stroke-width="1.5"/></pattern></defs>
+<path d="M57.5 10V170M97.5 10V170M137.5 10V170M177.5 10V170M217.5 10V170M257.5 10V170M297.5 10V170M337.5 10V170M377.5 10V170M417.5 10V170" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="47.5" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="47.5" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">rst_n</text>
+<text x="47.5" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">req</text>
+<text x="47.5" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">pad</text>
+<g clip-path="url(#wd-clip)">
+<path d="M57.5 40L94.5 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M94.5 40L100.5 20L134.5 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M134.5 20L140.5 40L174.5 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M174.5 40L180.5 20L214.5 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M214.5 20L220.5 40L254.5 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M254.5 40L260.5 20L294.5 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M294.5 20L300.5 40L334.5 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M334.5 40L340.5 20L374.5 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M374.5 20L380.5 40L417.5 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M57.5 80L134.5 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M134.5 80L140.5 60L417.5 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="57.5,100 174.5,100 180.5,100 174.5,120 57.5,120" fill="url(#wd-hatch)"/>
+<path d="M57.5 100L174.5 100L180.5 100M57.5 120L174.5 120L180.5 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M180.5 100L254.5 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M254.5 100L260.5 120L417.5 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M57.5 150L214.5 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M214.5 150L220.5 160L294.5 160" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M294.5 160L300.5 140L417.5 140" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+</svg>

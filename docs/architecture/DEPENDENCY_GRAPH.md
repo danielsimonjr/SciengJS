@@ -32,16 +32,17 @@ This document provides a comprehensive dependency graph of all files, components
 18. [Svg Dependencies](#svg-dependencies)
 19. [Sysml Dependencies](#sysml-dependencies)
 20. [Tex Dependencies](#tex-dependencies)
-21. [Wavedrom Dependencies](#wavedrom-dependencies)
-22. [Worker Dependencies](#worker-dependencies)
-23. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-24. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-25. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-26. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-27. [Dependency Matrix](#dependency-matrix)
-28. [Circular Dependency Analysis](#circular-dependency-analysis)
-29. [Visual Dependency Graph](#visual-dependency-graph)
-30. [Summary Statistics](#summary-statistics)
+21. [Vcd Dependencies](#vcd-dependencies)
+22. [Wavedrom Dependencies](#wavedrom-dependencies)
+23. [Worker Dependencies](#worker-dependencies)
+24. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+25. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+26. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+27. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+28. [Dependency Matrix](#dependency-matrix)
+29. [Circular Dependency Analysis](#circular-dependency-analysis)
+30. [Visual Dependency Graph](#visual-dependency-graph)
+31. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -69,6 +70,7 @@ The codebase is organized into the following modules:
 - **svg**: 1 file
 - **sysml**: 10 files
 - **tex**: 18 files
+- **vcd**: 9 files
 - **wavedrom**: 7 files
 - **worker**: 6 files
 - **trials/t1-graph**: 3 files
@@ -205,6 +207,7 @@ The codebase is organized into the following modules:
 | `./range.ts` | `describeNumber, inRange, NumberRange` | Import |
 | `./plot/table.ts` | `TABLE_TYPES` | Import |
 | `./plot/touchstone.ts` | `MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS` | Import |
+| `./vcd/reader.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS` | Import |
 | `./types.ts` | `RenderOptions` | Import (type-only) |
 
 **Exports:**
@@ -501,6 +504,7 @@ The codebase is organized into the following modules:
 | `../chem/backend-svg.ts` | `*` | Import |
 | `../sysml/backend-svg.ts` | `*` | Import |
 | `../wavedrom/backend-svg.ts` | `*` | Import |
+| `../vcd/backend-svg.ts` | `*` | Import |
 | `../bpmn/backend-svg.ts` | `*` | Import |
 | `../newick/backend-svg.ts` | `*` | Import |
 
@@ -807,6 +811,8 @@ The codebase is organized into the following modules:
 | `../bpmn/model.ts` | `*` | Import |
 | `../plot/touchstone.ts` | `*` | Import |
 | `../newick/reader.ts` | `*` | Import |
+| `../vcd/reader.ts` | `*` | Import |
+| `../vcd/sample.ts` | `*` | Import |
 | `../mesh/cad-document.ts` | `*` | Import |
 
 **Exports:**
@@ -1258,7 +1264,7 @@ The codebase is organized into the following modules:
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
-| `./structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, Structure, StructureRecord` | Re-export |
+| `./structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
@@ -1274,10 +1280,10 @@ The codebase is organized into the following modules:
   StringSpec, STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure, PlotAxis,
   PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage,
   SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, Structure,
-  StructureRecord, STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES,
-  BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest,
-  TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability,
-  CapabilityRoute
+  StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable,
+  STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES,
+  OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest,
+  RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
   ```
 
 
@@ -2854,7 +2860,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of six schemas.
+### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of seven schemas.
 
 **Exports:**
 - Interfaces:
@@ -2862,7 +2868,8 @@ The codebase is organized into the following modules:
   ```text
   GraphNode, GraphEdge, GraphGroup, GraphStructure, SequenceActor, SequenceMessage, SequenceNote,
   SequenceStructure, PlotTrace, PlotAxis, PlotStructure, SolidNode, SolidStructure, TreeNode,
-  TreeStructure, RecordField, StructureRecord, RecordsStructure
+  TreeStructure, RecordField, StructureRecord, RecordsStructure, WaveformScope, WaveformVariable,
+  WaveformSignal, WaveformStructure
   ```
 
 - Types: `Structure`
@@ -3374,11 +3381,166 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="vcd-dependencies"></a>
+
+## Vcd Dependencies
+
+### `src/vcd/backend-json.ts` - Renders one VCD source to json: the waveform schema, with the scopes, the variables and the sample of the window.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./reader.ts` | `readVcd` | Import |
+| `./render.ts` | `readVcdOptions` | Import |
+| `./sample.ts` | `sampleVcd` | Import |
+| `./structure.ts` | `vcdToStructure` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/vcd/backend-pdf.ts` - Renders one VCD source to pdf: the SVG of the window, then the pdf of that SVG in the browser stage. The page has
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../wavedrom/backend-pdf.ts` | `timingDiagramToPdf` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `readVcdOptions, renderVcdSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/vcd/backend-png.ts` - Renders one VCD source to PNG: the SVG of the window, then the raster stage at the option scale. The raster stage
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `readVcdOptions, renderVcdSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/vcd/backend-svg.ts` - backend-svg module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `readVcdOptions, renderVcdSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/vcd/index.ts` - The public surface of the VCD reader. The surface holds the reader of the four-state value change dump, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./reader.ts` | `readVcd, DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_CELLS, MAX_VCD_CHANGES, MAX_VCD_DECLARATIONS, MAX_VCD_SCOPE_DEPTH, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS, MAX_VCD_VECTOR_BITS, MAX_VCD_WORD_CHARS, VcdDump, VcdOptions, VcdScope, VcdSignal, VcdTimescale, VcdVariable, VcdWindow` | Re-export |
+| `./sample.ts` | `hexOf, sampleToDiagram, sampleVcd, waveText, VcdSample, VcdSampleRow, VcdWaveText` | Re-export |
+| `./render.ts` | `readVcdOptions, renderVcdSvg` | Re-export |
+| `./structure.ts` | `vcdToStructure` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  readVcd, DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_CELLS, MAX_VCD_CHANGES,
+  MAX_VCD_DECLARATIONS, MAX_VCD_SCOPE_DEPTH, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS,
+  MAX_VCD_VECTOR_BITS, MAX_VCD_WORD_CHARS, VcdDump, VcdOptions, VcdScope, VcdSignal, VcdTimescale,
+  VcdVariable, VcdWindow, hexOf, sampleToDiagram, sampleVcd, waveText, VcdSample, VcdSampleRow,
+  VcdWaveText, readVcdOptions, renderVcdSvg, vcdToStructure
+  ```
+
+
+---
+
+### `src/vcd/reader.ts` - The reader of the four-state value change dump of the design section "VCD". The reader makes one forward scan of the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, RenderError` | Import |
+| `../scan-work.ts` | `countRead` | Import |
+
+**Exports:**
+- Interfaces: `VcdOptions`, `VcdTimescale`, `VcdScope`, `VcdVariable`, `VcdSignal`, `VcdWindow`, `VcdDump`
+- Functions: `readVcd`
+- Constants:
+
+  ```text
+  MAX_VCD_SCOPE_DEPTH, MAX_VCD_DECLARATIONS, MAX_VCD_WORD_CHARS, MAX_VCD_SIGNALS, MAX_VCD_VECTOR_BITS,
+  MAX_VCD_CELLS, MAX_VCD_CHANGES, DEFAULT_VCD_SIGNALS, DEFAULT_VCD_CELLS, MAX_VCD_SIGNALS_CHARS
+  ```
+
+
+---
+
+### `src/vcd/render.ts` - Reads the options of the window from the options of a request: `signals`, `from`, `to` and `step`. Each other name
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../types.ts` | `RenderOptions` | Import (type-only) |
+| `../wavedrom/render.ts` | `renderWaveDiagramSvg, WavedromSvg` | Import |
+| `./reader.ts` | `readVcd, VcdOptions` | Import |
+| `./sample.ts` | `sampleToDiagram, sampleVcd` | Import |
+
+**Exports:**
+- Functions: `readVcdOptions`, `renderVcdSvg`
+
+---
+
+### `src/vcd/sample.ts` - The sampling of a VCD window: one cell for each step of each selected signal. The sample becomes the rows of a
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../wavedrom/reader.ts` | `SignalRow, WaveDiagram, WaveKind, WaveRun` | Import (type-only) |
+| `./reader.ts` | `VcdDump, VcdSignal, VcdWindow` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `VcdSampleRow`, `VcdSample`, `VcdWaveText`
+- Functions: `hexOf`, `sampleVcd`, `waveText`, `sampleToDiagram`
+
+---
+
+### `src/vcd/structure.ts` - Gives a dump and its sample as the waveform schema of the structure output: the timescale, the flat scope list,
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/types.ts` | `STRUCTURE_VERSION, WaveformStructure` | Import |
+| `./reader.ts` | `VcdDump` | Import (type-only) |
+| `./sample.ts` | `waveText, VcdSample` | Import |
+
+**Exports:**
+- Functions: `vcdToStructure`
+
+---
+
 <a id="wavedrom-dependencies"></a>
 
 ## Wavedrom Dependencies
 
-### `src/wavedrom/backend-pdf.ts` - Renders one WaveJSON source to pdf: the SVG of the diagram, then the pdf of that SVG in the browser stage. The page
+### `src/wavedrom/backend-pdf.ts` - Prints the SVG of one timing diagram to pdf in the browser stage. The page has the size of the diagram. A side over
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3386,12 +3548,12 @@ The codebase is organized into the following modules:
 | `../browser/input.ts` | `MAX_SIDE` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
-| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../mermaid/browser.ts` | `drawSvgToPdf, BrowserSettings` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./render.ts` | `renderWavedromSvg` | Import |
+| `./render.ts` | `renderWavedromSvg, WavedromSvg` | Import |
 
 **Exports:**
-- Functions: `render`
+- Functions: `timingDiagramToPdf`, `render`
 
 ---
 
@@ -3445,7 +3607,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./reader.ts` | `readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE, MAX_ROWS, MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram, WaveKind, WaveRow, WaveRun` | Re-export |
 | `./draw.ts` | `drawWaveDiagram, WaveDrawing` | Re-export |
-| `./render.ts` | `renderWavedromSvg, WavedromSvg` | Re-export |
+| `./render.ts` | `renderWaveDiagramSvg, renderWavedromSvg, WavedromSvg` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -3453,7 +3615,7 @@ The codebase is organized into the following modules:
   ```text
   readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE, MAX_ROWS,
   MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram, WaveKind,
-  WaveRow, WaveRun, drawWaveDiagram, WaveDrawing, renderWavedromSvg, WavedromSvg
+  WaveRow, WaveRun, drawWaveDiagram, WaveDrawing, renderWaveDiagramSvg, renderWavedromSvg, WavedromSvg
   ```
 
 
@@ -3475,18 +3637,18 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/wavedrom/render.ts` - Renders one WaveJSON source to SVG: the reader, the drawing, then the sanitiser of the SVG output. The warnings of
+### `src/wavedrom/render.ts` - Renders one diagram to SVG: the drawing, then the sanitiser of the SVG output. The warnings of the diagram come
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg` | Import |
 | `./draw.ts` | `drawWaveDiagram` | Import |
-| `./reader.ts` | `readWaveJson` | Import |
+| `./reader.ts` | `readWaveJson, WaveDiagram` | Import |
 
 **Exports:**
 - Interfaces: `WavedromSvg`
-- Functions: `renderWavedromSvg`
+- Functions: `renderWaveDiagramSvg`, `renderWavedromSvg`
 
 ---
 
@@ -3680,46 +3842,46 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 94 files |
-| `src/worker/protocol` | 4 files | 63 files |
-| `src/graph/text` | 1 file | 34 files |
+| `src/errors` | 0 files | 96 files |
+| `src/worker/protocol` | 4 files | 67 files |
+| `src/graph/text` | 1 file | 38 files |
 | `src/svg/safe` | 1 file | 24 files |
+| `src/check/stages` | 20 files | 2 files |
 | `src/browser/render` | 12 files | 8 files |
-| `src/check/stages` | 18 files | 2 files |
 | `src/mermaid/browser` | 6 files | 14 files |
 | `src/mesh/backend-glb` | 8 files | 12 files |
-| `src/browser/backend-svg-image` | 18 files | 0 files |
-| `src/graph/backend-png` | 8 files | 10 files |
+| `src/browser/backend-svg-image` | 19 files | 0 files |
+| `src/graph/backend-png` | 8 files | 11 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
+| `src/options` | 7 files | 9 files |
 | `src/browser/input` | 1 file | 14 files |
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/mesh/index` | 15 files | 0 files |
-| `src/options` | 6 files | 9 files |
 | `src/graph/dot` | 5 files | 9 files |
 | `src/nesting` | 1 file | 13 files |
 | `src/mesh/read` | 3 files | 10 files |
+| `src/types` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/markdown/blocks` | 11 files | 1 file |
+| `src/structure/types` | 0 files | 12 files |
 | `src/tex/index` | 12 files | 0 files |
-| `src/types` | 3 files | 9 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/plot/backend-svg` | 5 files | 6 files |
 | `src/plot/plotter` | 4 files | 7 files |
-| `src/structure/types` | 0 files | 11 files |
+| `src/structure/write` | 3 files | 8 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
 | `src/index` | 10 files | 0 files |
-| `src/structure/write` | 3 files | 7 files |
+| `src/scan-work` | 0 files | 10 files |
 | `src/sysml/parse` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
+| `src/vcd/render` | 5 files | 5 files |
 | `src/worker/run` | 9 files | 1 file |
 | `src/mermaid/sequence` | 4 files | 5 files |
 | `src/mesh/backend-pdf` | 8 files | 1 file |
 | `src/mesh/finite` | 1 file | 8 files |
-| `src/newick/render` | 5 files | 4 files |
-| `src/scan-work` | 0 files | 9 files |
 
 ---
 
@@ -3942,54 +4104,66 @@ graph TD
         N139[...8 more]
     end
 
-    subgraph Wavedrom
-        N140[backend-pdf]
-        N141[backend-png]
-        N142[backend-svg]
-        N143[draw]
+    subgraph Vcd
+        N140[backend-json]
+        N141[backend-pdf]
+        N142[backend-png]
+        N143[backend-svg]
         N144[index]
         N145[reader]
         N146[render]
+        N147[sample]
+        N148[structure]
+    end
+
+    subgraph Wavedrom
+        N149[backend-pdf]
+        N150[backend-png]
+        N151[backend-svg]
+        N152[draw]
+        N153[index]
+        N154[reader]
+        N155[render]
     end
 
     subgraph Worker
-        N147[entry]
-        N148[heap-flags]
-        N149[protocol]
-        N150[run]
-        N151[thrown]
-        N152[wasm-limit]
+        N156[entry]
+        N157[heap-flags]
+        N158[protocol]
+        N159[run]
+        N160[thrown]
+        N161[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N153[compare-layout.mjs]
-        N154[make-sources.mjs]
-        N155[measure.mjs]
+        N162[compare-layout.mjs]
+        N163[make-sources.mjs]
+        N164[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N156[measure.mjs]
+        N165[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N157[index.cjs]
+        N166[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N158[pinned.js]
-        N159[measure.mjs]
+        N167[pinned.js]
+        N168[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N76
     N11 --> N49
-    N11 --> N149
+    N11 --> N158
     N11 --> N17
     N12 --> N43
     N12 --> N49
-    N12 --> N149
+    N12 --> N158
     N12 --> N17
-    N13 --> N149
+    N13 --> N158
     N13 --> N49
     N13 --> N17
     N14 --> N49
@@ -4005,16 +4179,16 @@ graph TD
     N17 --> N16
     N18 --> N5
     N18 --> N6
-    N19 --> N149
+    N19 --> N158
     N19 --> N26
-    N20 --> N149
+    N20 --> N158
     N20 --> N26
     N21 --> N43
     N21 --> N49
     N21 --> N5
     N21 --> N76
     N21 --> N78
-    N21 --> N149
+    N21 --> N158
     N21 --> N26
     N21 --> N44
     N21 --> N75
@@ -4023,7 +4197,8 @@ graph TD
     N21 --> N106
     N21 --> N35
     N21 --> N122
-    N21 --> N142
+    N21 --> N151
+    N21 --> N143
     N21 --> N13
     N21 --> N97
     N22 --> N5
@@ -4032,7 +4207,7 @@ graph TD
     N25 --> N22
     N25 --> N24
     N26 --> N5
-    N30 --> N149
+    N30 --> N158
     N30 --> N31
     N31 --> N5
     N31 --> N4
@@ -4047,14 +4222,13 @@ graph TD
     N31 --> N124
     N31 --> N16
     N31 --> N100
+    N31 --> N145
+    N31 --> N147
     N32 --> N5
     N32 --> N49
     N32 --> N116
     N32 --> N117
-    N32 --> N149
-    N32 --> N39
-    N33 --> N76
-    N33 --> N149
+    N32 --> N158
 ```
 
 ---
@@ -4064,17 +4238,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 626 |
-| Subsystems | 25 |
-| Total Lines of Code | 85551 |
-| Total Exports | 1614 |
-| Total Re-exports | 363 |
+| Total Source Files | 640 |
+| Subsystems | 26 |
+| Total Lines of Code | 87646 |
+| Total Exports | 1685 |
+| Total Re-exports | 396 |
 | Total Classes | 13 |
-| Total Interfaces | 280 |
-| Total Functions | 670 |
+| Total Interfaces | 294 |
+| Total Functions | 684 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 222 |
+| Type-only Imports | 232 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

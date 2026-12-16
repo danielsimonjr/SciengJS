@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="465" height="220" viewBox="0 0 465 220">
+<rect width="465" height="220" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="95" y="0" width="360" height="220"/></clipPath></defs>
+<path d="M95 10V210M135 10V210M175 10V210M215 10V210M255 10V210M295 10V210M335 10V210M375 10V210M415 10V210M455 10V210" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="85" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="85" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">data[7:0]</text>
+<text x="85" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">state[3:0]</text>
+<text x="85" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">odd</text>
+<text x="85" y="194" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">alias[7:0]</text>
+<g clip-path="url(#wd-clip)">
+<path d="M95 40L132 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M132 40L138 20L172 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M172 20L178 40L212 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M212 40L218 20L252 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M252 20L258 40L292 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M292 40L298 20L332 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M332 20L338 40L372 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M372 40L378 20L412 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M412 20L418 40L455 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="95,60 132,60 135,70 132,80 95,80" fill="#fff"/>
+<path d="M95 60L132 60L135 70M95 80L132 80L135 70" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="115" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">xx</text>
+<polygon points="135,70 138,60 212,60 215,70 212,80 138,80" fill="#fff"/>
+<path d="M135 70L138 60L212 60L215 70M135 70L138 80L212 80L215 70" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="175" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">a5</text>
+<polygon points="215,70 218,60 292,60 295,70 292,80 218,80" fill="#fff"/>
+<path d="M215 70L218 60L292 60L295 70M215 70L218 80L292 80L295 70" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="255" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">0x</text>
+<polygon points="295,70 298,60 455,60 455,80 298,80" fill="#fff"/>
+<path d="M295 70L298 60L455 60M295 70L298 80L455 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="375" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">ff</text>
+<polygon points="95,100 132,100 135,110 132,120 95,120" fill="#fff"/>
+<path d="M95 100L132 100L135 110M95 120L132 120L135 110" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="115" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">0</text>
+<polygon points="135,110 138,100 212,100 215,110 212,120 138,120" fill="#fff"/>
+<path d="M135 110L138 100L212 100L215 110M135 110L138 120L212 120L215 110" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="175" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">1</text>
+<polygon points="215,110 218,100 292,100 295,110 292,120 218,120" fill="#fff"/>
+<path d="M215 110L218 100L292 100L295 110M215 110L218 120L292 120L295 110" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="255" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">2</text>
+<polygon points="295,110 298,100 455,100 455,120 298,120" fill="#fff"/>
+<path d="M295 110L298 100L455 100M295 110L298 120L455 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="375" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">1</text>
+<polygon points="95,140 172,140 175,150 172,160 95,160" fill="#fff"/>
+<path d="M95 140L172 140L175 150M95 160L172 160L175 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="135" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">zz</text>
+<polygon points="175,150 178,140 252,140 255,150 252,160 178,160" fill="#fff"/>
+<path d="M175 150L178 140L252 140L255 150M175 150L178 160L252 160L255 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="215" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">0f</text>
+<polygon points="255,150 258,140 332,140 335,150 332,160 258,160" fill="#fff"/>
+<path d="M255 150L258 140L332 140L335 150M255 150L258 160L332 160L335 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="295" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">z0</text>
+<polygon points="335,150 338,140 455,140 455,160 338,160" fill="#fff"/>
+<path d="M335 150L338 140L455 140M335 150L338 160L455 160" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="395" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">xx</text>
+<polygon points="95,180 132,180 135,190 132,200 95,200" fill="#fff"/>
+<path d="M95 180L132 180L135 190M95 200L132 200L135 190" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="115" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">xx</text>
+<polygon points="135,190 138,180 212,180 215,190 212,200 138,200" fill="#fff"/>
+<path d="M135 190L138 180L212 180L215 190M135 190L138 200L212 200L215 190" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="175" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">a5</text>
+<polygon points="215,190 218,180 292,180 295,190 292,200 218,200" fill="#fff"/>
+<path d="M215 190L218 180L292 180L295 190M215 190L218 200L292 200L295 190" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="255" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">0x</text>
+<polygon points="295,190 298,180 455,180 455,200 298,200" fill="#fff"/>
+<path d="M295 190L298 180L455 180M295 190L298 200L455 200" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="375" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">ff</text>
+</g>
+</svg>

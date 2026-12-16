@@ -228,6 +228,25 @@ try {
   waveCode = err.code;
 }
 if (waveCode !== "E_INPUT") throw new Error("a wavedrom source that is not JSON must reject with E_INPUT, got " + waveCode);
+const vcd = await import("@danielsimonjr/sciengjs/vcd");
+if (typeof vcd.readVcd !== "function" || typeof vcd.renderVcdSvg !== "function") throw new Error("the vcd subpath did not load");
+const vcdSource = "$timescale 1ns $end $scope module top $end $var wire 1 ! clk $end $var wire 8 # bus [7:0] $end $upscope $end $enddefinitions $end\\n#0 0! b0 #\\n#5 1! b10100101 #\\n#10 0!\\n";
+const vcdSvg = await render({ type: "vcd", source: vcdSource, format: "svg", options: { signals: "top.bus,clk" } }, {});
+if (!new TextDecoder().decode(vcdSvg.bytes).includes(">a5</text>")) throw new Error("vcd to svg returned no hex label");
+const vcdPng = await render({ type: "vcd", source: vcdSource, format: "png" }, {});
+if (vcdPng.bytes[1] !== 0x50 || vcdPng.bytes[2] !== 0x4e) throw new Error("vcd to png returned no png");
+const vcdJson = JSON.parse(new TextDecoder().decode((await render({ type: "vcd", source: vcdSource, format: "json" }, {})).bytes));
+if (vcdJson.schema !== "waveform" || vcdJson.signals[0].wave !== "010" || STRUCTURE_SCHEMAS.waveform.properties.schema.const !== "waveform") throw new Error("vcd to json returned no waveform");
+let vcdCode = "none";
+try {
+  await render({ type: "vcd", source: vcdSource + "#11\\nU!\\n", format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  vcdCode = err.code + " line " + err.line;
+}
+if (vcdCode !== "E_INPUT line 6") throw new Error("a vcd source with a nine-state value must reject with E_INPUT on line 6, got " + vcdCode);
+const vcdCheck = await check({ type: "vcd", source: vcdSource + "#11\\nU!\\n" }, {});
+if (vcdCheck.diagnostics.length !== 1 || vcdCheck.diagnostics[0].line !== 6 || vcdCheck.diagnostics[0].column !== 1) throw new Error("the check of a vcd source returned no position");
 const tex = await import("@danielsimonjr/sciengjs/tex");
 if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== ${JSON.parse(readFileSync(join(repo, "src", "tex", "bundles.json"), "utf8")).length} || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
 const texLibraries = tex.knownLibraries();
@@ -321,7 +340,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 44) throw new Error("capabilities must report 44 webp and jpeg pairs, got " + images.length);
+if (images.length !== 46) throw new Error("capabilities must report 46 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

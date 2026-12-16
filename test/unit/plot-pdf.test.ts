@@ -33,7 +33,7 @@ describe("the plot to pdf pair in the registry", () => {
   test("every pair of the design table has a backend, and no backend has a pair outside the table", () => {
     const pairKeys = PAIRS.map((p) => registryKey(p.type, p.format)).sort();
     expect(Object.keys(DEFAULT_REGISTRY).sort()).toEqual(pairKeys);
-    expect(pairKeys.length).toBe(159);
+    expect(pairKeys.length).toBe(165);
   });
 
   test("capabilities reports the pair not ready without a browser path and ready with one", async () => {

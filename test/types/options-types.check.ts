@@ -70,6 +70,16 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "newick", source: "", format: "json", options: { layout: "cladogram" } });
   // @ts-expect-error newick:svg takes no scale
   void render({ type: "newick", source: "", format: "svg", options: { scale: 2 } });
+  // vcd
+  void render({ type: "vcd", source: "", format: "svg", options: { signals: "a,b", from: 0, to: 10, step: 2 } });
+  void render({ type: "vcd", source: "", format: "png", options: { signals: "a", scale: 2 } });
+  void render({ type: "vcd", source: "", format: "json", options: { step: 5 } });
+  // @ts-expect-error the svg pair takes no scale
+  void render({ type: "vcd", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error a time given as a text
+  void render({ type: "vcd", source: "", format: "svg", options: { from: "0" } });
+  // @ts-expect-error a list of signals given as an array
+  void render({ type: "vcd", source: "", format: "pdf", options: { signals: ["a"] } });
   // bpmn
   void render({ type: "bpmn", source: "", format: "png", options: { scale: 2 } });
   // @ts-expect-error bpmn:svg takes no option

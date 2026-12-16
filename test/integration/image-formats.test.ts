@@ -48,6 +48,7 @@ const SVG_SOURCES: [InputType, string][] = [
   ["touchstone", "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40"],
   ["newick", "((A:1,B:2):1,C:4);"],
   ["wavedrom", '{"signal":[{"name":"clk","wave":"p..."},{"name":"d","wave":"01.0"}]}'],
+  ["vcd", "$var wire 1 ! clk $end $var wire 4 # d $end $enddefinitions $end #0 0! b0 # #5 1! b1010 # #10 0!"],
   ["mermaid", "classDiagram\nclass Animal\nclass Dog\nAnimal <|-- Dog"],
 ];
 

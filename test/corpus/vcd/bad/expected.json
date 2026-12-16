@@ -1,0 +1,22 @@
+{
+  "bad-range.vcd": { "code": "E_INPUT", "message": "line 1: the word \"b\" after the name of a $var must be a range in square brackets", "line": 1, "column": 17 },
+  "bad-size.vcd": { "code": "E_INPUT", "message": "line 1: the size \"one\" of a $var must be a whole number", "line": 1, "column": 11 },
+  "bad-time.vcd": { "code": "E_INPUT", "message": "line 5: the time \"#1.5\" must be # and a whole number", "line": 5, "column": 1 },
+  "bad-timescale.vcd": { "code": "E_INPUT", "message": "line 1: the $timescale must be 1, 10 or 100 and one of the units s, ms, us, ns, ps and fs; this one is \"5ns\"", "line": 1, "column": 1 },
+  "bad-value.vcd": { "code": "E_INPUT", "message": "line 4: the value \"b10u1\" holds the character \"u\"; a value holds 0, 1, x and z only", "line": 4, "column": 1 },
+  "deep-scopes.vcd": { "code": "E_LIMIT", "message": "line 33: the scopes nest deeper than 32 levels", "line": 33, "column": 1 },
+  "huge-time.vcd": { "code": "E_LIMIT", "message": "line 3: the time \"#9007199254740992\" is more than 9007199254740991", "line": 3, "column": 1 },
+  "long-name.vcd": { "code": "E_LIMIT", "message": "line 1: a word of the header has more than 256 characters", "line": 1, "column": 15 },
+  "nine-state.vcd": { "code": "E_INPUT", "message": "line 4: the word \"U!\" is not a time, a value change or a dump command", "line": 4, "column": 1 },
+  "no-code.vcd": { "code": "E_INPUT", "message": "line 4: the value change \"0\" has no identifier code", "line": 4, "column": 1 },
+  "no-enddefinitions.vcd": { "code": "E_INPUT", "message": "the header has no $enddefinitions section" },
+  "only-real.vcd": { "code": "E_INPUT", "message": "the dump declares no variable that the diagram can show" },
+  "open-section.vcd": { "code": "E_INPUT", "message": "line 2: the section $comment has no $end", "line": 2, "column": 1 },
+  "shared-size.vcd": { "code": "E_INPUT", "message": "line 2: the code \"!\" has a variable of 4 bits already; this variable has 8", "line": 2, "column": 13 },
+  "short-scope.vcd": { "code": "E_INPUT", "message": "line 1: a $scope needs a kind and a name", "line": 1, "column": 1 },
+  "short-var.vcd": { "code": "E_INPUT", "message": "line 2: a $var needs a type, a size, a code and a name", "line": 2, "column": 1 },
+  "time-back.vcd": { "code": "E_INPUT", "message": "line 5: the time 5 is less than the time 10 before it", "line": 5, "column": 1 },
+  "unknown-code.vcd": { "code": "E_INPUT", "message": "line 5: no variable has the identifier code \"\\\"\"", "line": 5, "column": 3 },
+  "upscope.vcd": { "code": "E_INPUT", "message": "line 3: this $upscope closes no scope", "line": 3, "column": 1 },
+  "wide-value.vcd": { "code": "E_INPUT", "message": "line 4: the value \"b10101\" has 5 bits, but the variable has 4", "line": 4, "column": 1 }
+}

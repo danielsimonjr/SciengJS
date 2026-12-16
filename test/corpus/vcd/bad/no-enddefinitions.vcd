@@ -1,0 +1,2 @@
+$timescale 1ns $end
+$var wire 1 ! a $end

@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sdf", "sysml", "bpmn", "touchstone", "newick", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sdf", "sysml", "bpmn", "touchstone", "newick", "vcd", "cad"] as const satisfies readonly InputType[];
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -120,6 +120,13 @@ const checkNewickSource: StageCheck = async (source) => {
   readNewick(source);
 };
 
+/** The VCD reader and the sampling of the default window read the source. The reader stops at the first fault. The check draws nothing. */
+const checkVcdSource: StageCheck = async (source, _limits, findings) => {
+  const { readVcd } = await import("../vcd/reader.ts");
+  const { sampleVcd } = await import("../vcd/sample.ts");
+  findings.warnings.push(...sampleVcd(readVcd(source)).warnings);
+};
+
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
 const checkCadSource: StageCheck = async (source, limits) => {
   const { parseCadDocument } = await import("../mesh/cad-document.ts");
@@ -136,6 +143,7 @@ const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
   bpmn: checkBpmnSource,
   touchstone: checkTouchstoneSource,
   newick: checkNewickSource,
+  vcd: checkVcdSource,
   cad: checkCadSource,
 };
 

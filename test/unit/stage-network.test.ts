@@ -54,6 +54,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   sdf: () => text("sdf/three.sdf"),
   sysml: () => text("sysml/bdd-vehicle.sysml"),
   wavedrom: () => text("wavedrom/spi-read.json"),
+  vcd: () => text("vcd/vectors.vcd"),
   bpmn: () => text("bpmn/order.bpmn"),
   touchstone: () => text("touchstone/filter-ma.snp"),
   newick: () => text("newick/lengths.nwk"),

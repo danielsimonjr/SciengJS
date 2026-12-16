@@ -11,6 +11,7 @@ const MESH = ["linearUnit"];
 const SYSML = ["lenient", "root", "view"];
 const TABLE = ["header", "title", "type", "x", "y"];
 const TOUCHSTONE = ["params", "ports", "title", "view"];
+const VCD = ["from", "signals", "step", "to"];
 
 /**
  * Every option that a reader in src/ takes, for each pair. The list is written by hand from the readers of the stages
@@ -88,6 +89,12 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "wavedrom:webp": ["scale", "quality"],
   "wavedrom:jpeg": ["scale", "quality"],
   "wavedrom:pdf": [],
+  "vcd:svg": VCD,
+  "vcd:png": [...VCD, "scale"],
+  "vcd:webp": [...VCD, "scale", "quality"],
+  "vcd:jpeg": [...VCD, "scale", "quality"],
+  "vcd:pdf": VCD,
+  "vcd:json": VCD,
   "bpmn:svg": [],
   "bpmn:png": ["scale"],
   "bpmn:webp": ["scale", "quality"],

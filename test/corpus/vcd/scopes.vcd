@@ -1,0 +1,50 @@
+$timescale 1 us $end
+$var wire 1 ! top_level $end
+$scope module soc $end
+$var wire 1 " clk $end
+$scope module cpu $end
+$var wire 1 " clk $end
+$var reg 2 # mode [1:0] $end
+$scope begin fetch $end
+$var wire 1 $ valid $end
+$upscope $end
+$scope task <report&log> $end
+$var integer 32 % n<1&2 $end
+$upscope $end
+$upscope $end
+$scope module uart $end
+$var wire 1 & clk $end
+$var wire 1 ' tx $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#100
+$dumpvars
+1!
+0"
+b0 #
+0$
+b0 %
+0&
+1'
+$end
+#101
+1"
+#102
+0"
+1$
+b11 #
+1&
+#103
+1"
+b1100 %
+0'
+#104
+0"
+0$
+0&
+#105
+1"
+1'
+#106
+0"

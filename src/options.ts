@@ -3,6 +3,7 @@ import { RenderError } from "./errors.ts";
 import { describeNumber, inRange, type NumberRange } from "./range.ts";
 import { TABLE_TYPES } from "./plot/table.ts";
 import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "./plot/touchstone.ts";
+import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
 import type { RenderOptions } from "./types.ts";
 
 /** An option that is true or false. */
@@ -117,6 +118,14 @@ const SDF = {
   columns: num({ integer: true, min: 1, max: 8 }, "The number of columns of a grid. With it, the image is a grid of the first 64 records."),
   label: str(1, 80, "The name of a data field. The grid shows the value of that field under each structure. It needs `columns`."),
 } as const;
+/** The options of the window of a VCD render. A time is a whole number of the timescale units of the dump. */
+const TIME = { integer: true, max: Number.MAX_SAFE_INTEGER } as const;
+const VCD = {
+  signals: str(1, MAX_VCD_SIGNALS_CHARS, `The signals to show, as a comma list of names or of paths such as \`top.cpu.clk\`: ${MAX_VCD_SIGNALS} at most. The default is the first ${DEFAULT_VCD_SIGNALS} signals of the dump.`),
+  from: num({ ...TIME, min: 0 }, "The first time of the window, in the time units of the dump. The default is the first time of the dump."),
+  to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
+  step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
+} as const;
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
 } as const;
@@ -202,6 +211,12 @@ export const OPTION_TABLE = freezeDeep({
   "wavedrom:webp": IMAGE,
   "wavedrom:jpeg": IMAGE,
   "wavedrom:pdf": NONE,
+  "vcd:svg": VCD,
+  "vcd:png": { ...VCD, scale: SCALE },
+  "vcd:webp": { ...VCD, ...IMAGE },
+  "vcd:jpeg": { ...VCD, ...IMAGE },
+  "vcd:pdf": VCD,
+  "vcd:json": VCD,
   "bpmn:svg": NONE,
   "bpmn:png": { scale: SCALE_CAPPED },
   "bpmn:webp": IMAGE,

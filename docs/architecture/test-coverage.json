@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 210,
-    "totalTestFiles": 273,
-    "testedCount": 167,
-    "untestedCount": 43,
-    "coveragePercent": "79.5",
+    "totalSourceFiles": 219,
+    "totalTestFiles": 277,
+    "testedCount": 173,
+    "untestedCount": 46,
+    "coveragePercent": "79.0",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 210,
-      "testedActive": 167,
-      "activeUntested": 43,
+      "activeFiles": 219,
+      "testedActive": 173,
+      "activeUntested": 46,
       "excludedTotal": 0,
-      "percent": "79.5",
+      "percent": "79.0",
       "breakdown": {
-        "active_untested": 43
+        "active_untested": 46
       }
     }
   },
@@ -49,6 +49,9 @@
     "src/sysml/structure.ts",
     "src/tex/backend-pdf.ts",
     "src/tex/index.ts",
+    "src/vcd/backend-png.ts",
+    "src/vcd/index.ts",
+    "src/vcd/structure.ts",
     "src/wavedrom/backend-png.ts",
     "src/wavedrom/backend-svg.ts",
     "src/wavedrom/index.ts",
@@ -221,6 +224,12 @@
     "src/tex/wasm.ts",
     "src/timer.ts",
     "src/types.ts",
+    "src/vcd/backend-json.ts",
+    "src/vcd/backend-pdf.ts",
+    "src/vcd/backend-svg.ts",
+    "src/vcd/reader.ts",
+    "src/vcd/render.ts",
+    "src/vcd/sample.ts",
     "src/version.ts",
     "src/wavedrom/backend-pdf.ts",
     "src/wavedrom/draw.ts",
@@ -288,6 +297,7 @@
       "test/unit/image-formats.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/browser/launcher.ts": [
@@ -460,7 +470,8 @@
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
@@ -495,6 +506,7 @@
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
+      "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/diagnostics.ts": [
@@ -539,7 +551,8 @@
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/errors.ts": [
       "test/integration/browser-egress.test.ts",
@@ -605,6 +618,7 @@
       "test/unit/tex-bundle-service.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -707,7 +721,8 @@
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/markdown/backend-html.ts": [],
     "src/markdown/backend-pdf.ts": [
@@ -1126,7 +1141,8 @@
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
@@ -1241,6 +1257,7 @@
       "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-wiring.test.ts",
+      "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/sarif.ts": [
@@ -1284,7 +1301,8 @@
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/scan-work.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
@@ -1296,7 +1314,8 @@
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/tex-core-preload.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-reader.test.ts"
     ],
     "src/structure/schemas.ts": [
       "test/integration/browser-egress.test.ts",
@@ -1341,7 +1360,8 @@
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/structure/types.ts": [
       "test/integration/browser-egress.test.ts",
@@ -1385,7 +1405,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/structure-write.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
     "src/structure/write.ts": [
       "test/unit/structure-write.test.ts"
@@ -1560,8 +1581,34 @@
       "test/unit/sarif.test.ts",
       "test/unit/structure-json.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/tex-detect-scale.test.ts"
+      "test/unit/tex-detect-scale.test.ts",
+      "test/unit/vcd-backends.test.ts"
     ],
+    "src/vcd/backend-json.ts": [
+      "test/unit/vcd-backends.test.ts"
+    ],
+    "src/vcd/backend-pdf.ts": [
+      "test/unit/vcd-backends.test.ts"
+    ],
+    "src/vcd/backend-png.ts": [],
+    "src/vcd/backend-svg.ts": [
+      "test/unit/vcd-backends.test.ts"
+    ],
+    "src/vcd/index.ts": [],
+    "src/vcd/reader.ts": [
+      "test/unit/vcd-corpus.test.ts",
+      "test/unit/vcd-reader.test.ts",
+      "test/unit/vcd-sample.test.ts"
+    ],
+    "src/vcd/render.ts": [
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/vcd-corpus.test.ts"
+    ],
+    "src/vcd/sample.ts": [
+      "test/unit/vcd-corpus.test.ts",
+      "test/unit/vcd-sample.test.ts"
+    ],
+    "src/vcd/structure.ts": [],
     "src/version.ts": [
       "test/unit/config-assets.test.ts",
       "test/unit/sarif.test.ts",
@@ -1577,6 +1624,7 @@
     ],
     "src/wavedrom/index.ts": [],
     "src/wavedrom/reader.ts": [
+      "test/unit/vcd-sample.test.ts",
       "test/unit/wavedrom-draw.test.ts",
       "test/unit/wavedrom-reader.test.ts"
     ],
@@ -1620,6 +1668,7 @@
       "test/unit/stage-network.test.ts",
       "test/unit/structure-json.test.ts",
       "test/unit/svg-stage-png.test.ts",
+      "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts",
       "test/unit/worker-reap.test.ts"
     ],
@@ -3123,6 +3172,39 @@
     "test/unit/three-pinned.test.ts": [
       "src/browser/pinned.ts"
     ],
+    "test/unit/vcd-backends.test.ts": [
+      "src/browser/input.ts",
+      "src/core.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/registry.ts",
+      "src/vcd/backend-json.ts",
+      "src/vcd/backend-pdf.ts",
+      "src/vcd/backend-svg.ts",
+      "src/vcd/render.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/vcd-corpus.test.ts": [
+      "src/vcd/reader.ts",
+      "src/vcd/render.ts",
+      "src/vcd/sample.ts"
+    ],
+    "test/unit/vcd-reader.test.ts": [
+      "src/scan-work.ts",
+      "src/vcd/reader.ts"
+    ],
+    "test/unit/vcd-sample.test.ts": [
+      "src/vcd/reader.ts",
+      "src/vcd/sample.ts",
+      "src/wavedrom/reader.ts"
+    ],
     "test/unit/version.test.ts": [
       "src/version.ts"
     ],
@@ -3297,6 +3379,18 @@
     },
     {
       "file": "src/tex/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/vcd/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/vcd/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/vcd/structure.ts",
       "category": null
     },
     {

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340">
+<rect width="400" height="340" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="110" y="0" width="280" height="340"/></clipPath></defs>
+<path d="M110 10V330M150 10V330M190 10V330M230 10V330M270 10V330M310 10V330M350 10V330M390 10V330" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="100" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">top_level</text>
+<text x="100" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">soc.clk</text>
+<text x="100" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">soc.cpu.clk</text>
+<text x="100" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">mode[1:0]</text>
+<text x="100" y="194" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">valid</text>
+<text x="100" y="234" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">n&lt;1&amp;2</text>
+<text x="100" y="274" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">soc.uart.clk</text>
+<text x="100" y="314" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">tx</text>
+<g clip-path="url(#wd-clip)">
+<path d="M110 20L390 20" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M110 80L147 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M147 80L153 60L187 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M187 60L193 80L227 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M227 80L233 60L267 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M267 60L273 80L307 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M307 80L313 60L347 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M347 60L353 80L390 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M110 120L147 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M147 120L153 100L187 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M187 100L193 120L227 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M227 120L233 100L267 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M267 100L273 120L307 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M307 120L313 100L347 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M347 100L353 120L390 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="110,140 187,140 190,150 187,160 110,160" fill="#fff"/>
+<path d="M110 140L187 140L190 150M110 160L187 160L190 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="150" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">0</text>
+<polygon points="190,150 193,140 390,140 390,160 193,160" fill="#fff"/>
+<path d="M190 150L193 140L390 140M190 150L193 160L390 160" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="290" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">3</text>
+<path d="M110 200L187 200" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M187 200L193 180L267 180" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M267 180L273 200L390 200" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="110,220 227,220 230,230 227,240 110,240" fill="#fff"/>
+<path d="M110 220L227 220L230 230M110 240L227 240L230 230" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="170" y="234" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">00000000</text>
+<polygon points="230,230 233,220 390,220 390,240 233,240" fill="#fff"/>
+<path d="M230 230L233 220L390 220M230 230L233 240L390 240" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="310" y="234" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">0000000c</text>
+<path d="M110 280L187 280" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M187 280L193 260L267 260" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M267 260L273 280L390 280" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M110 300L227 300" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M227 300L233 320L307 320" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M307 320L313 300L390 300" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+</svg>
