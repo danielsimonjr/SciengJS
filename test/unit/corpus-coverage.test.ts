@@ -36,6 +36,8 @@ const ROWS: Record<InputType, CorpusRow> = {
   math: { folders: ["math"], extension: ".tex", expect: SVG },
   tikz: { folders: ["tikz"], extension: ".tex", expect: SVG },
   plot: { folders: ["plot"], extension: ".json", expect: SVG },
+  csv: { folders: ["csv"], extension: ".csv", expect: SVG },
+  tsv: { folders: ["tsv"], extension: ".tsv", expect: SVG },
   sysml: { folders: ["sysml"], extension: ".sysml", expect: SVG },
   step: { folders: ["mesh"], extension: ".step", expect: { kind: "entry", json: "expected.json" } },
   iges: { folders: ["mesh"], extension: ".igs", expect: { kind: "entry", json: "expected.json" } },

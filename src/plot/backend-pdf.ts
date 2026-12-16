@@ -2,17 +2,17 @@ import { MAX_SIDE } from "../browser/input.ts";
 import { RenderError } from "../errors.ts";
 import { drawSvgToPdf } from "../mermaid/browser.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
-import { readPlotOptions } from "./backend-svg.ts";
+import { plotInput } from "./backend-svg.ts";
 import { plotToSvg } from "./plotter.ts";
 
 /**
- * Renders plot to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of
+ * Renders plot, csv or tsv to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of
  * the figure, so the pdf holds one page of vector paths and text. The only option is lenient. A figure side over
  * MAX_SIDE CSS pixels rejects with E_LIMIT before the browser starts: the browser prints a page of that size with no cause.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const { lenient } = readPlotOptions(request.options, ["lenient"]);
-  const plot = plotToSvg(String(request.source), { lenient });
+  const { source, lenient } = plotInput(request, ["lenient"]);
+  const plot = plotToSvg(source, { lenient });
   if (plot.width > MAX_SIDE || plot.height > MAX_SIDE) {
     throw new RenderError(
       "E_LIMIT",

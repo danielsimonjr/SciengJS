@@ -34,6 +34,8 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   mermaid: () => text("mermaid/class-inheritance.mmd"),
   math: () => "\\frac{a+b}{c-d}",
   plot: () => text("plot/line.json"),
+  csv: () => text("csv/quotes.csv"),
+  tsv: () => text("tsv/plain.tsv"),
   sysml: () => text("sysml/bdd-vehicle.sysml"),
   step: () => bytes("mesh/red_cube_blue_cylinder.step"),
   iges: () => bytes("mesh/cube-10x10mm.igs"),

@@ -1,0 +1,3 @@
+kind: Added
+
+The input types `csv` and `tsv` draw a table of numbers as a plot, to `svg`, `png`, `pdf` and `html` (#197). The table reader follows RFC 4180, with quotes, a quote pair and a line end in a field. The options are `x`, `y`, `type` (`line`, `scatter` or `bar`), `header` and `title`. A cell of a selected column that is not a number rejects with `E_INPUT` and its line, and the reader never evaluates a formula. A selected column of dates rejects, because the plot stage has no date axis. The limits are 100000 data records, 256 fields in a record, 1024 characters in a field and 5000 bars. The `./plot` subpath exports `tableToFigure`. The release now has 13 input types and 50 pairs.

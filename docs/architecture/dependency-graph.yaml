@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 500
+  totalFiles: 505
   totalModules: 3
-  totalExports: 1127
+  totalExports: 1143
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -3114,6 +3114,10 @@ modules:
             - inRange
             - NumberRange
           typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - TABLE_TYPES
+          typeOnly: false
         - file: src/types.ts
           imports:
             - RenderOptions
@@ -3127,6 +3131,7 @@ modules:
         - LINEAR_UNITS
         - SYSML_VIEWS
         - TITLE_MAX
+        - TABLE_TITLE_MAX
         - OPTION_TABLE
         - PairKey
         - OptionsOf
@@ -3172,7 +3177,7 @@ modules:
           typeOnly: true
         - file: src/plot/backend-svg.ts
           imports:
-            - readPlotOptions
+            - plotInput
           typeOnly: false
         - file: src/plot/reader.ts
           imports:
@@ -3203,7 +3208,7 @@ modules:
           typeOnly: true
         - file: src/plot/backend-svg.ts
           imports:
-            - readPlotOptions
+            - plotInput
           typeOnly: false
         - file: src/plot/plotter.ts
           imports:
@@ -3231,7 +3236,7 @@ modules:
           typeOnly: false
         - file: src/plot/backend-svg.ts
           imports:
-            - readPlotOptions
+            - plotInput
           typeOnly: false
       exports:
         - render
@@ -3252,8 +3257,14 @@ modules:
           imports:
             - plotToSvg
           typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - tableToFigure
+            - TableOptions
+          typeOnly: false
       exports:
         - readPlotOptions
+        - plotInput
         - render
     src/plot/control.ts:
       externalDependencies: []
@@ -3301,6 +3312,15 @@ modules:
           imports:
             - readPlotFigure
           typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - tableToFigure
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - TableFigure
+            - TableOptions
+          typeOnly: true
         - file: src/plot/ticks.ts
           imports:
             - linearTicks
@@ -3335,6 +3355,9 @@ modules:
         - plotToSvg
         - PlotSvg
         - readPlotFigure
+        - tableToFigure
+        - TableFigure
+        - TableOptions
         - linearTicks
         - logTicks
         - paddedRange
@@ -3383,6 +3406,7 @@ modules:
             - paddedRange
           typeOnly: false
       exports:
+        - defaultColor
         - PlotSvg
         - plotToSvg
     src/plot/reader.ts:
@@ -3395,6 +3419,29 @@ modules:
           typeOnly: false
       exports:
         - readPlotFigure
+    src/plot/table.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - defaultColor
+          typeOnly: false
+      exports:
+        - MAX_TABLE_ROWS
+        - MAX_TABLE_COLUMNS
+        - MAX_FIELD_CHARS
+        - MAX_BARS
+        - TABLE_TYPES
+        - TableOptions
+        - TableFigure
+        - scanTable
+        - parseCell
+        - tableToFigure
     src/plot/ticks.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4662,6 +4709,23 @@ modules:
           imports:
             - escapeHtml
             - reviewPage
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-table.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - tableToFigure
+            - TableOptions
           typeOnly: false
       exports: []
     test/corpus/regenerate-tikz.ts:
@@ -9466,6 +9530,88 @@ modules:
             - plotToSvg
           typeOnly: false
       exports: []
+    test/unit/plot-table-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - tableToFigure
+            - TableOptions
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
+    test/unit/plot-table-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - findPair
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - realFiles
+          typeOnly: false
+      exports: []
+    test/unit/plot-table.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/plot/table.ts
+          imports:
+            - MAX_BARS
+            - MAX_FIELD_CHARS
+            - MAX_TABLE_COLUMNS
+            - MAX_TABLE_ROWS
+            - parseCell
+            - scanTable
+            - tableToFigure
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: src/plot/reader.ts
+          imports:
+            - readPlotFigure
+          typeOnly: false
+      exports: []
     test/unit/plot-ticks.test.ts:
       externalDependencies:
         - bun:test
@@ -10800,33 +10946,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 500
-  totalSourceFiles: 500
+  totalTypeScriptFiles: 505
+  totalSourceFiles: 505
   totalModules: 3
-  totalLinesOfCode: 64475
-  totalExports: 1127
-  entryRoots: 136
-  reachableFiles: 137
+  totalLinesOfCode: 65536
+  totalExports: 1143
+  entryRoots: 137
+  reachableFiles: 138
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 146
+  totalTypeOnlyImports: 147
   noImporterFileCount: 8
-  unusedExportsCount: 73
+  unusedExportsCount: 75
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 201
-  totalFunctions: 514
+  totalInterfaces: 203
+  totalFunctions: 518
   totalTypeGuards: 10
   totalEnums: 0
-  totalConstants: 138
-  totalReExports: 210
+  totalConstants: 145
+  totalReExports: 213
 reachability:
   roots:
     - src/index.ts
@@ -10926,6 +11072,7 @@ reachability:
     - src/plot/control.ts
     - src/plot/plotter.ts
     - src/plot/reader.ts
+    - src/plot/table.ts
     - src/plot/ticks.ts
     - src/range.ts
     - src/raster/warnings.ts
@@ -10965,7 +11112,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 137
+  reachableCount: 138
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

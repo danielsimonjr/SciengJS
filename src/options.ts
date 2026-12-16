@@ -1,6 +1,7 @@
 import { MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE } from "./browser/input.ts";
 import { RenderError } from "./errors.ts";
 import { describeNumber, inRange, type NumberRange } from "./range.ts";
+import { TABLE_TYPES } from "./plot/table.ts";
 import type { RenderOptions } from "./types.ts";
 
 /** An option that is true or false. */
@@ -77,6 +78,15 @@ const SYSML = {
   root: str(1, undefined, "The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it."),
   lenient: LENIENT,
 } as const;
+/** The longest title of a table figure, in characters. */
+export const TABLE_TITLE_MAX = 200;
+const TABLE = {
+  x: str(1, undefined, "The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number."),
+  y: str(1, undefined, "One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column."),
+  type: oneOf(TABLE_TYPES, "The trace type. The default is `line`."),
+  header: bool("The first record holds the column names. The default is true. Without a header, the name of column N is `column N`."),
+  title: str(1, TABLE_TITLE_MAX, "The title of the figure."),
+} as const;
 const MARGIN = num({ min: 0 }, "The margin around the picture, in points.");
 const Z = num({}, "The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid.");
 
@@ -103,6 +113,14 @@ export const OPTION_TABLE = freezeDeep({
   "plot:png": { lenient: LENIENT, scale: SCALE },
   "plot:pdf": { lenient: LENIENT },
   "plot:html": { lenient: LENIENT },
+  "csv:svg": TABLE,
+  "csv:png": { ...TABLE, scale: SCALE },
+  "csv:pdf": TABLE,
+  "csv:html": TABLE,
+  "tsv:svg": TABLE,
+  "tsv:png": { ...TABLE, scale: SCALE },
+  "tsv:pdf": TABLE,
+  "tsv:html": TABLE,
   "sysml:svg": SYSML,
   "sysml:png": { ...SYSML, scale: SCALE_CAPPED },
   "sysml:pdf": SYSML,

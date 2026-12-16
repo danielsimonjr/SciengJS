@@ -1,0 +1,620 @@
+{
+  "mutants": [
+    {
+      "id": "tb-1",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;",
+      "replacement": "let i = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-2",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const isEnd = (c: string | undefined): boolean => c === \"\\n\" || c === \"\\r\";",
+      "replacement": "const isEnd = (c: string | undefined): boolean => c === \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "tb-3",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "    if (isEnd(text[i])) {\n      i += text[i] === \"\\r\" && text[i + 1] === \"\\n\" ? 2 : 1;\n      line += 1;\n      continue;",
+      "replacement": "    if (isEnd(text[i])) {\n      i += 1;\n      line += 1;\n      continue;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-4",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (fields.length === MAX_TABLE_COLUMNS) {",
+      "replacement": "if (fields.length === MAX_TABLE_COLUMNS - 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-5",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (text[i + 1] !== '\"') break;",
+      "replacement": "if (true) break;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-6",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "done += text.slice(start, i + 1);",
+      "replacement": "done += text.slice(start, i);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-7",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "done += text.slice(start, i + 1);",
+      "replacement": "done += text.slice(start, i + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-8",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (c === \"\\n\" || (c === \"\\r\" && text[i + 1] !== \"\\n\")) line += 1;",
+      "replacement": "if (c === \"\\n\" || c === \"\\r\") line += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-9",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (c === \"\\n\" || (c === \"\\r\" && text[i + 1] !== \"\\n\")) line += 1;",
+      "replacement": "if (c === \"\\n\") line += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-10",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "          length += 1;\n          if (length > MAX_FIELD_CHARS) {",
+      "replacement": "          length += 1;\n          if (length >= MAX_FIELD_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-11",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "          length += 1;\n          if (length > MAX_FIELD_CHARS) {",
+      "replacement": "          length += 1;\n          if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-12",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "throw limitError(`a field that starts on line ${quoteLine} has more than ${MAX_FIELD_CHARS} characters`, quoteLine);",
+      "replacement": "throw inputError(`a field that starts on line ${quoteLine} has more than ${MAX_FIELD_CHARS} characters`, quoteLine);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-13",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i >= n) throw inputError(`the quote that opens on line ${quoteLine} does not close`, quoteLine);",
+      "replacement": "if (i >= n) throw inputError(`the quote that opens on line ${quoteLine} does not close`, line);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-14",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i < n && text[i] !== separator && !isEnd(text[i])) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-15",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i < n && text[i] !== separator && !isEnd(text[i])) {",
+      "replacement": "if (i < n && text[i] !== separator) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-16",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i < n && text[i] !== separator && !isEnd(text[i])) {",
+      "replacement": "if (i < n && !isEnd(text[i])) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-17",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (text[i] === '\"') throw inputError(`line ${line} has a quote in a field with no quotes`, line);",
+      "replacement": "if (false) throw inputError(`line ${line} has a quote in a field with no quotes`, line);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-18",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i - start > MAX_FIELD_CHARS) {",
+      "replacement": "if (i - start >= MAX_FIELD_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-19",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i - start > MAX_FIELD_CHARS) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-20",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "while (i < n && text[i] !== separator && !isEnd(text[i])) {",
+      "replacement": "while (i < n && text[i] !== \",\" && !isEnd(text[i])) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-21",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (i >= n || text[i] !== separator) break;",
+      "replacement": "if (i >= n || text[i] !== \",\") break;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-22",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "    if (i < n) {\n      i += text[i] === \"\\r\" && text[i + 1] === \"\\n\" ? 2 : 1;\n      line += 1;\n    }\n    onRecord(fields, recordLine);",
+      "replacement": "    if (i < n) {\n      i += 1;\n      line += 1;\n    }\n    onRecord(fields, recordLine);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-23",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "onRecord(fields, recordLine);",
+      "replacement": "onRecord(fields, line);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-24",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const NUMBER_PATTERN = /[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-25",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-26",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*)([eE][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-27",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d*)([eE][+-]?\\d+)?$/;",
+      "equivalent": "The new pattern also accepts a point with no digit, such as \".\" or \"+.e5\". Number() reads each such text as NaN, and the finite check then gives undefined, as before."
+    },
+    {
+      "id": "tb-28",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const NUMBER_PATTERN = /^-?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-29",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (!NUMBER_PATTERN.test(body)) return undefined;",
+      "replacement": "if (false) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-30",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "return Number.isFinite(value) ? value : undefined;",
+      "replacement": "return value;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-31",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "while (end > start && (cell[end - 1] === \" \" || cell[end - 1] === \"\\t\")) end -= 1;",
+      "replacement": "while (end > start && cell[end - 1] === \" \") end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-32",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (name !== selector) return;",
+      "replacement": "if (name === selector) return;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-33",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (count > 1) throw inputError(`option ${option}: ${JSON.stringify(selector)} names ${count} columns; select the column by its number`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-34",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (count === 1) return found;",
+      "replacement": "if (count === 1) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-35",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (COLUMN_NUMBER_PATTERN.test(selector) && Number(selector) <= names.length) return Number(selector) - 1;",
+      "replacement": "if (COLUMN_NUMBER_PATTERN.test(selector) && Number(selector) < names.length) return Number(selector) - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-36",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (COLUMN_NUMBER_PATTERN.test(selector) && Number(selector) <= names.length) return Number(selector) - 1;",
+      "replacement": "if (COLUMN_NUMBER_PATTERN.test(selector)) return Number(selector) - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-37",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (COLUMN_NUMBER_PATTERN.test(selector) && Number(selector) <= names.length) return Number(selector) - 1;",
+      "replacement": "if (Number(selector) <= names.length) return Number(selector) - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-38",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (records.length === 0) throw inputError(\"option y must name one or more columns\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-39",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (records.length > 1) throw inputError(\"option y must be one record of column names, with no line end between them\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-40",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (options[key] !== undefined && typeof options[key] !== \"string\") throw inputError(`option ${key} must be a string`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-41",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (options.header !== undefined && typeof options.header !== \"boolean\") throw inputError(\"option header must be true or false\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-42",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (options.type !== undefined && !TABLE_TYPES.includes(options.type)) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-43",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const shown = cell.length > CELL_START_CHARS ? `${cell.slice(0, CELL_START_CHARS)}...` : cell;",
+      "replacement": "const shown = cell;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-44",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const DATE_PATTERN = /^\\d{1,4}[-/.]\\d{1,2}[-/.]\\d{1,4}/;",
+      "replacement": "const DATE_PATTERN = /^x\\d{1,4}[-/.]\\d{1,2}[-/.]\\d{1,4}/;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-45",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (step > 0 && step < gap) gap = step;",
+      "replacement": "if (step < gap) gap = step;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-46",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (step > 0 && step < gap) gap = step;",
+      "replacement": "if (step > 0 && step > gap) gap = step;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-47",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (gap === Infinity) gap = 1;",
+      "replacement": "if (gap === Infinity) gap = 2;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-48",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const sorted = [...x].sort((a, b) => a - b);",
+      "replacement": "const sorted = [...x];",
+      "equivalent": null
+    },
+    {
+      "id": "tb-49",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const width = (0.8 * gap) / series;",
+      "replacement": "const width = 0.8 * gap;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-50",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const left = x[j]! - 0.4 * gap + s * width;",
+      "replacement": "const left = x[j]! - 0.4 * gap;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-51",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "centers.push(left + width / 2);",
+      "replacement": "centers.push(left);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-52",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (value < low) low = value;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-53",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (value > high) high = value;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-54",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const pad = (high - low) * 0.05;",
+      "replacement": "const pad = high * 0.05;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-55",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const yRange = high === low ? [0, 1] : [low < 0 ? low - pad : 0, high > 0 ? high + pad : 0];",
+      "replacement": "const yRange = [low < 0 ? low - pad : 0, high > 0 ? high + pad : 0];",
+      "equivalent": null
+    },
+    {
+      "id": "tb-56",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const xRange = [sorted[0]! - gap / 2, sorted[sorted.length - 1]! + gap / 2];",
+      "replacement": "const xRange = [sorted[0]!, sorted[sorted.length - 1]!];",
+      "equivalent": null
+    },
+    {
+      "id": "tb-57",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const header = options.header !== false;",
+      "replacement": "const header = true;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-58",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const all = header ? first : first.map((_unused, index) => `column ${index + 1}`);",
+      "replacement": "const all = header ? first : first.map((_unused, index) => `column ${index}`);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-59",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "? all.map((_unused, index) => index).filter((index) => index !== xColumn)",
+      "replacement": "? all.map((_unused, index) => index)",
+      "equivalent": null
+    },
+    {
+      "id": "tb-60",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (yColumns.length === 0) throw inputError(\"the table has no y column: the x column is its only column\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-61",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const seen = new Set<number>(xColumn === undefined ? [] : [xColumn]);",
+      "replacement": "const seen = new Set<number>();",
+      "equivalent": null
+    },
+    {
+      "id": "tb-62",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (seen.has(column)) throw inputError(`column ${JSON.stringify(all[column])} is in the selection two times`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-63",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "      if (header) return;\n    }\n    if (fields.length !== names!.length) {",
+      "replacement": "    }\n    if (fields.length !== names!.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-64",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (fields.length !== names!.length) {",
+      "replacement": "if (fields.length < names!.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-65",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (fields.length !== names!.length) {",
+      "replacement": "if (fields.length > names!.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-66",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (rows > MAX_TABLE_ROWS) throw limitError",
+      "replacement": "if (rows >= MAX_TABLE_ROWS) throw limitError",
+      "equivalent": null
+    },
+    {
+      "id": "tb-67",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (rows > MAX_TABLE_ROWS) throw limitError",
+      "replacement": "if (false) throw limitError",
+      "equivalent": null
+    },
+    {
+      "id": "tb-68",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (value === undefined) throw cellError(fields[xColumn]!, names![xColumn]!, line);",
+      "replacement": "if (value === undefined) return;",
+      "equivalent": null
+    },
+    {
+      "id": "tb-69",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (value === undefined) throw cellError(fields[column]!, names![column]!, line);",
+      "replacement": "if (value === undefined) throw cellError(fields[column]!, names![column]!, line + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "tb-70",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (names === undefined || rows === 0) throw inputError(\"the table has no data record\");",
+      "replacement": "if (names === undefined) throw inputError(\"the table has no data record\");",
+      "equivalent": null
+    },
+    {
+      "id": "tb-71",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (options.title !== undefined) layout.title = { text: options.title };",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-72",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (xColumn !== undefined) layout.xaxis = { title: { text: all[xColumn]! } };",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "tb-73",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (traceNames.length === 1) layout.yaxis = { title: { text: traceNames[0]! } };",
+      "replacement": "if (traceNames.length >= 1) layout.yaxis = { title: { text: traceNames[0]! } };",
+      "equivalent": null
+    },
+    {
+      "id": "tb-74",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (rows * ys.length > MAX_BARS) {",
+      "replacement": "if (rows * ys.length >= MAX_BARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-75",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "if (rows * ys.length > MAX_BARS) {",
+      "replacement": "if (rows > MAX_BARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "tb-76",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "const mode = options.type === \"scatter\" ? \"markers\" : \"lines\";",
+      "replacement": "const mode = options.type === \"scatter\" ? \"lines\" : \"markers\";",
+      "equivalent": null
+    },
+    {
+      "id": "tb-77",
+      "file": "src/plot/table.ts",
+      "test": "test/unit/plot-table.test.ts",
+      "original": "...(xs === undefined ? {} : { x: xs }), y: values }",
+      "replacement": "y: values }",
+      "equivalent": null
+    }
+  ]
+}

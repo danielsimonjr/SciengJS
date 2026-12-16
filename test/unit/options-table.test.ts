@@ -9,6 +9,7 @@ import { rejection } from "../support/rejections.ts";
 const SIZE = ["height", "scale", "width"];
 const MESH = ["linearUnit"];
 const SYSML = ["lenient", "root", "view"];
+const TABLE = ["header", "title", "type", "x", "y"];
 
 /**
  * Every option that a reader in src/ takes, for each pair. The list is written by hand from the readers of the stages
@@ -32,6 +33,14 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "plot:png": ["lenient", "scale"],
   "plot:pdf": ["lenient"],
   "plot:html": ["lenient"],
+  "csv:svg": TABLE,
+  "csv:png": [...TABLE, "scale"],
+  "csv:pdf": TABLE,
+  "csv:html": TABLE,
+  "tsv:svg": TABLE,
+  "tsv:png": [...TABLE, "scale"],
+  "tsv:pdf": TABLE,
+  "tsv:html": TABLE,
   "sysml:svg": SYSML,
   "sysml:png": [...SYSML, "scale"],
   "sysml:pdf": SYSML,
