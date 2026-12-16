@@ -208,14 +208,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 332
+      "loc": 333
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 229
+      "loc": 247
     },
     {
       "file": "src/errors.ts",
@@ -2168,7 +2168,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 368
+      "loc": 376
     },
     {
       "file": "test/unit/corpus-coverage.test.ts",
@@ -2651,7 +2651,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 197
+      "loc": 210
     },
     {
       "file": "test/unit/options-table.test.ts",

@@ -70,8 +70,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 959 |
-| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 332 |
-| `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 229 |
+| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 333 |
+| `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 247 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
 | `src/graph/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
 | `src/graph/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
@@ -350,7 +350,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/capability-routes.test.ts` | (root) | tests | test | 179 |
 | `test/unit/cleanup-failure.test.ts` | (root) | tests | test | 30 |
 | `test/unit/config-assets.test.ts` | (root) | tests | test | 111 |
-| `test/unit/config.test.ts` | (root) | tests | test | 368 |
+| `test/unit/config.test.ts` | (root) | tests | test | 376 |
 | `test/unit/corpus-coverage.test.ts` | (root) | tests | test | 89 |
 | `test/unit/error-column.test.ts` | (root) | tests | test | 219 |
 | `test/unit/errors.test.ts` | (root) | tests | test | 69 |
@@ -419,7 +419,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/no-sandbox-flag.test.ts` | (root) | tests | test | 44 |
 | `test/unit/options-contract.test.ts` | (root) | tests | test | 190 |
 | `test/unit/options-export.test.ts` | (root) | tests | test | 48 |
-| `test/unit/options-render.test.ts` | (root) | tests | test | 197 |
+| `test/unit/options-render.test.ts` | (root) | tests | test | 210 |
 | `test/unit/options-table.test.ts` | (root) | tests | test | 214 |
 | `test/unit/options-types-gate.test.ts` | (root) | tests | test | 20 |
 | `test/unit/page-checker-io.test.ts` | (root) | tests | test | 148 |

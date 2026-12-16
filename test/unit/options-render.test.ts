@@ -181,6 +181,19 @@ describe("the order of the checks of render", () => {
     expect(good.message).toBe("step takes bytes, not text");
   });
 
+  test("a source that is not text and not bytes rejects with E_INPUT, for each kind of input type", async () => {
+    const wrong: unknown[] = [null, undefined, 5, {}, [1, 2], new ArrayBuffer(4), { byteLength: 4 }];
+    for (const source of wrong) {
+      for (const type of ["step", "iges", "brep"] as const) {
+        const err = await rejectionOf(renderIsolated({ type, format: "glb", source } as unknown as RenderRequest, CONFIG));
+        expect(err.code).toBe("E_INPUT");
+        expect(err.message).toBe(`${type} takes bytes, not ${source === null ? "null" : typeof source === "object" ? "an object" : typeof source}`);
+      }
+      const text = await rejectionOf(renderIsolated({ type: "dot", format: "svg", source } as unknown as RenderRequest, CONFIG));
+      expect(text.code).toBe("E_INPUT");
+    }
+  });
+
   test("the configuration, the type and the pair come before the options", async () => {
     const config = await rejectionOf(renderIsolated({ type: "dot", format: "svg", source: "", options: { zz: 1 } }, { timeoutMs: 0 }));
     expect(config.code).toBe("E_CONFIG");

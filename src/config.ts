@@ -225,7 +225,8 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
 function fromEnvText(key: ConfigKey, text: string, envName: string): SciengConfig[ConfigKey] {
   if (key in NUMBER_RANGES) {
     if (!/^\d+$/.test(text)) {
-      throw new RenderError("E_CONFIG", `${envName} must be a whole number, got "${text}"`);
+      const [low, high] = NUMBER_RANGES[key as keyof typeof NUMBER_RANGES];
+      throw new RenderError("E_CONFIG", `${envName}: ${key} must be a whole number from ${low} to ${high}, got "${text}"`);
     }
     return checkValue(key, Number(text), envName);
   }
