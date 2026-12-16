@@ -16,6 +16,7 @@ import { DEFAULT_REGISTRY, registryKey } from "../../src/registry.ts";
 import { sanitizeSvg } from "../../src/svg/safe.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { rejectionOf } from "../support/rejections.ts";
+import { LIMITS } from "../support/limits.ts";
 import { testSettings } from "../support/settings.ts";
 
 const BROWSER = process.env.SCIENG_BROWSER ?? "";
@@ -213,5 +214,5 @@ describe("step, iges and brep to svg and pdf", () => {
     const out = await renderPdf(fileRequest("brep", corpus(BREP), {}, testSettings({ browser: BROWSER }), "pdf"));
     expect(Buffer.from(out.bytes).subarray(0, 5).toString("latin1")).toBe("%PDF-");
     expect(out.bytes.length).toBeGreaterThan(1000);
-  });
+  }, LIMITS.browserTestMs);
 });
