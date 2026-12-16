@@ -302,7 +302,26 @@ describe("the toolkit loads on first use only", () => {
   });
 
   test("the ./chem subpath exports the drawing, the checks and the limits", () => {
-    expect(Object.keys(chemSubpath).sort()).toEqual(["MAX_ATOM_BONDS", "MAX_CHEM_ATOMS", "MAX_CHEM_RINGS", "MAX_SMILES_CHARS", "checkMolfile", "checkSmiles", "chemToSvg"]);
+    expect(Object.keys(chemSubpath).sort()).toEqual([
+      "MAX_ATOM_BONDS",
+      "MAX_CHEM_ATOMS",
+      "MAX_CHEM_RINGS",
+      "MAX_SDF_COLUMNS",
+      "MAX_SDF_FIELDS",
+      "MAX_SDF_GRID",
+      "MAX_SDF_LABEL_CHARS",
+      "MAX_SDF_NAME_CHARS",
+      "MAX_SDF_RECORDS",
+      "MAX_SDF_VALUE_CHARS",
+      "MAX_SMILES_CHARS",
+      "checkMolfile",
+      "checkSdfRecord",
+      "checkSmiles",
+      "chemToSvg",
+      "readSdf",
+      "sdfToSvg",
+      "selectSdfRecord",
+    ]);
   });
 
   test("the toolkit never gets a call of its network function", () => {

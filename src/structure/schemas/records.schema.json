@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/records.schema.json",
+  "title": "The records structure output of sciengjs: the records of an SD file and their data fields.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "records"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "sdf"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "number",
+        "line",
+        "atoms",
+        "bonds",
+        "fields"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "atoms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bonds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "name",
+        "value",
+        "line"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

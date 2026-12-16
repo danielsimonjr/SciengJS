@@ -21,6 +21,7 @@
     "dist/tex/libraries.json",
     "dist/structure/schemas/graph.schema.json",
     "dist/structure/schemas/plot.schema.json",
+    "dist/structure/schemas/records.schema.json",
     "dist/structure/schemas/sequence.schema.json",
     "dist/structure/schemas/solid.schema.json",
     "dist/structure/schemas/tree.schema.json",

@@ -107,6 +107,16 @@ const TOUCHSTONE = {
   params: str(1, TOUCHSTONE_PARAMS_MAX, "The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view."),
   title: str(1, TABLE_TITLE_MAX, "The title of the figure."),
 } as const;
+/**
+ * The options of the image outputs of an SD file. The backend has the rules that span two of them. The three bounds
+ * are the limits MAX_SDF_RECORDS, MAX_SDF_COLUMNS and MAX_SDF_NAME_CHARS of the chem stage. This module imports no
+ * module of that stage, and a test compares the numbers.
+ */
+const SDF = {
+  record: num({ integer: true, min: 1, max: 1000 }, "The number of the record to draw. The default is 1. It cannot be used with `columns`."),
+  columns: num({ integer: true, min: 1, max: 8 }, "The number of columns of a grid. With it, the image is a grid of the first 64 records."),
+  label: str(1, 80, "The name of a data field. The grid shows the value of that field under each structure. It needs `columns`."),
+} as const;
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
 } as const;
@@ -175,6 +185,12 @@ export const OPTION_TABLE = freezeDeep({
   "mol:webp": IMAGE,
   "mol:jpeg": IMAGE,
   "mol:pdf": NONE,
+  "sdf:svg": SDF,
+  "sdf:png": { ...SDF, scale: SCALE },
+  "sdf:webp": { ...SDF, ...IMAGE },
+  "sdf:jpeg": { ...SDF, ...IMAGE },
+  "sdf:pdf": SDF,
+  "sdf:json": NONE,
   "sysml:svg": SYSML,
   "sysml:png": { ...SYSML, scale: SCALE_CAPPED },
   "sysml:webp": { ...SYSML, ...IMAGE },

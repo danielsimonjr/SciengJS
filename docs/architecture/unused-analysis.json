@@ -61,7 +61,6 @@
       "render"
     ],
     "src/browser/backend-svg-image.ts": [
-      "SVG_BACKENDS",
       "render"
     ],
     "src/browser/element.ts": [
@@ -101,7 +100,10 @@
       "CheckLimits"
     ],
     "src/chem/draw.ts": [
-      "loadChemToolkit"
+      "ChemCanvas"
+    ],
+    "src/chem/sdf-draw.ts": [
+      "SdfGridCell"
     ],
     "src/core.ts": [
       "readRequest",

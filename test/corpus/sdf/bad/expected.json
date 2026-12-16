@@ -1,0 +1,61 @@
+{
+  "no-end.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF line 1: record 1 has no line M  END",
+    "line": 1
+  },
+  "empty-record.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF line 12: record 2 holds no Molfile",
+    "line": 12
+  },
+  "no-field-name.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF line 11: the data header has no field name in angle brackets",
+    "line": 11
+  },
+  "text-between.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF line 14: the line is not a data header, an empty line or $$$$",
+    "line": 14
+  },
+  "duplicate-field.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF line 14: record 1 has two data fields with the name NAME",
+    "line": 14
+  },
+  "long-name.sdf": {
+    "code": "E_LIMIT",
+    "message": "SDF line 11: the field name has 81 characters; the limit is 80 characters",
+    "line": 11
+  },
+  "long-value.sdf": {
+    "code": "E_LIMIT",
+    "message": "SDF line 13: the value of the field NAME has more than 1000 characters",
+    "line": 13
+  },
+  "many-fields.sdf": {
+    "code": "E_LIMIT",
+    "message": "SDF line 203: record 1 has more than 64 data fields",
+    "line": 203
+  },
+  "many-records.sdf": {
+    "code": "E_LIMIT",
+    "message": "the SD file has more than 1000 records"
+  },
+  "bad-molfile.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF record 2: Molfile line 9: the bond names an atom outside the atom block",
+    "line": 23
+  },
+  "v3000.sdf": {
+    "code": "E_INPUT",
+    "message": "SDF record 1: Molfile line 4: a V3000 Molfile is not supported",
+    "line": 4
+  },
+  "dense-record.sdf": {
+    "code": "E_LIMIT",
+    "message": "SDF record 3: atom 1 of the structure has more than 8 bonds",
+    "line": 23
+  }
+}

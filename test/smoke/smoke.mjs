@@ -177,6 +177,17 @@ try {
   smilesCode = err.code;
 }
 if (smilesCode !== "E_LIMIT") throw new Error("a SMILES text over the atom limit must reject with E_LIMIT, got " + smilesCode);
+if (typeof chem.readSdf !== "function" || typeof chem.sdfToSvg !== "function") throw new Error("the chem subpath did not export the SD file reader");
+const sdfSource = (molSource + ">  <NAME>\\nethanol\\n\\n$$$$\\n").repeat(3);
+const sdfGrid = new TextDecoder().decode((await render({ type: "sdf", source: sdfSource, format: "svg", options: { columns: 2, label: "NAME" } }, {})).bytes);
+if (sdfGrid.split('<svg id="chem-').length !== 4 || sdfGrid.split(">ethanol</text>").length !== 4) throw new Error("sdf to svg returned no grid of three structures");
+const sdfOne = await render({ type: "sdf", source: sdfSource, format: "svg", options: { record: 3 } }, {});
+const molSvg = await render({ type: "mol", source: molSource, format: "svg" }, {});
+if (new TextDecoder().decode(sdfOne.bytes) !== new TextDecoder().decode(molSvg.bytes)) throw new Error("record 3 of the sdf source did not give the drawing of its Molfile");
+const sdfRecords = JSON.parse(new TextDecoder().decode((await render({ type: "sdf", source: sdfSource, format: "json" }, {})).bytes));
+if (sdfRecords.schema !== "records" || sdfRecords.records.length !== 3 || sdfRecords.records[2].fields[0].value !== "ethanol") throw new Error("sdf to json returned " + JSON.stringify(sdfRecords));
+const sdfChecked = await check({ type: "sdf", source: sdfSource.replace("V2000", "V3000") }, {});
+if (sdfChecked.diagnostics.length !== 1 || sdfChecked.diagnostics[0].line !== 4) throw new Error("check of sdf returned " + JSON.stringify(sdfChecked));
 const bpmn = await import("@danielsimonjr/sciengjs/bpmn");
 if (typeof bpmn.readBpmn !== "function" || typeof bpmn.readXml !== "function") throw new Error("the bpmn subpath did not load");
 const bpmnSource = '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="Check"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>';
@@ -250,7 +261,7 @@ if (!Array.isArray(caps) || caps.length === 0) throw new Error("capabilities ret
 const structure = await render({ type: "dot", source: "digraph G { a -> b }", format: "json" }, {});
 const dotGraph = JSON.parse(new TextDecoder().decode(structure.bytes));
 if (structure.mime !== "application/json" || dotGraph.schema !== "graph" || dotGraph.version !== 1 || dotGraph.edges.length !== 1 || dotGraph.edges[0].from !== "a") throw new Error("dot to json returned " + JSON.stringify(dotGraph));
-if (graphSchema.properties.schema.const !== "graph" || STRUCTURE_SCHEMAS.solid.properties.schema.const !== "solid") throw new Error("the package did not ship the schema files");
+if (graphSchema.properties.schema.const !== "graph" || STRUCTURE_SCHEMAS.solid.properties.schema.const !== "solid" || STRUCTURE_SCHEMAS.records.properties.schema.const !== "records") throw new Error("the package did not ship the schema files");
 const svg = await render({ type: "dot", source: "digraph G { a -> b }", format: "svg" }, {});
 if (!new TextDecoder().decode(svg.bytes).includes("<svg")) throw new Error("dot to svg returned no svg");
 const png = await render({ type: "dot", source: "digraph G { a -> b }", format: "png" }, {});
@@ -310,7 +321,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 42) throw new Error("capabilities must report 42 webp and jpeg pairs, got " + images.length);
+if (images.length !== 44) throw new Error("capabilities must report 44 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of five schemas.
- * The package ships the same five schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of six schemas.
+ * The package ships the same six schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the five schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the six schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -182,5 +182,39 @@ export interface TreeStructure {
   nodes: TreeNode[];
 }
 
+/** One data field of a record. */
+export interface RecordField {
+  /** The name of the field. */
+  name: string;
+  /** The value of the field. The lines of a value are joined with a line feed. */
+  value: string;
+  /** The one-based source line of the header line of the field. */
+  line: number;
+}
+
+/** One record of an SD file. */
+export interface StructureRecord {
+  /** The number of the record in the file, from 1. */
+  number: number;
+  /** The one-based source line of the first line of the record. */
+  line: number;
+  /** The first line of the Molfile of the record. */
+  name?: string;
+  /** The number of atoms of the Molfile. */
+  atoms: number;
+  /** The number of bonds of the Molfile. */
+  bonds: number;
+  /** The data fields, in the order of the record. */
+  fields: RecordField[];
+}
+
+/** The `records` schema: the output of sdf. The records are in the order of the file. */
+export interface RecordsStructure {
+  schema: "records";
+  version: typeof STRUCTURE_VERSION;
+  source: "sdf";
+  records: StructureRecord[];
+}
+
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure;

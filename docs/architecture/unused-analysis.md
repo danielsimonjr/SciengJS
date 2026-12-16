@@ -80,7 +80,7 @@ No other file imports these names, but their own module uses them.
 
 - `src/bpmn/backend-pdf.ts`: `render`
 - `src/bpmn/backend-png.ts`: `render`
-- `src/browser/backend-svg-image.ts`: `SVG_BACKENDS`, `render`
+- `src/browser/backend-svg-image.ts`: `render`
 - `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `ImageOptions`, `PngOptions`
 - `src/browser/launcher.ts`: `BrowserLauncher`, `LaunchRequest`, `RecordCheck`, `spawnHere`
@@ -89,7 +89,8 @@ No other file imports these names, but their own module uses them.
 - `src/browser/profile.ts`: `UnreadableRecord`
 - `src/browser/render.ts`: `CaptureTimeoutFacts`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `PortWait`, `REMOVE_PEER_INTERFACES`, `RenderDeps`, `ScreenshotRequest`, `StepRecord`
 - `src/check/stages.ts`: `CheckLimits`
-- `src/chem/draw.ts`: `loadChemToolkit`
+- `src/chem/draw.ts`: `ChemCanvas`
+- `src/chem/sdf-draw.ts`: `SdfGridCell`
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`

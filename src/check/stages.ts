@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sysml", "bpmn", "touchstone", "newick", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sdf", "sysml", "bpmn", "touchstone", "newick", "cad"] as const satisfies readonly InputType[];
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -80,6 +80,22 @@ const checkPlotSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...plotToSvg(read.figure).warnings);
 };
 
+/**
+ * The record reader reads the SD file and stops at its first fault. Then the Molfile check reads each record, and each
+ * record with a bad Molfile gives one fault. The toolkit does not load.
+ */
+const checkSdfSource: StageCheck = async (source, _limits, findings) => {
+  const { checkSdfRecord, readSdf } = await import("../chem/sdf.ts");
+  for (const record of readSdf(source)) {
+    try {
+      checkSdfRecord(record);
+    } catch (error) {
+      if (!isRenderError(error) || !isSourceFault(error)) throw error;
+      findings.errors.push(error);
+    }
+  }
+};
+
 /** The tokenizer, the parser and the name resolver read the source. The parser stops at the first fault. */
 const checkSysmlSource: StageCheck = async (source, _limits, findings) => {
   const { parseSysml } = await import("../sysml/parse.ts");
@@ -115,6 +131,7 @@ const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
   mermaid: checkMermaidSource,
   math: checkMathSource,
   plot: checkPlotSource,
+  sdf: checkSdfSource,
   sysml: checkSysmlSource,
   bpmn: checkBpmnSource,
   touchstone: checkTouchstoneSource,

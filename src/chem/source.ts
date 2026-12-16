@@ -208,15 +208,21 @@ export function checkSmiles(source: string): ChemSource {
   return { text, atoms, bonds: bonds.length };
 }
 
-/** The E_INPUT error of a Molfile, with the one-based line that the message names. */
-function molError(message: string, lineIndex: number): RenderError {
-  return new RenderError("E_INPUT", `Molfile line ${lineIndex + 1}: ${message}`);
+/** The place of a Molfile line in a larger source: the one-based source line of the first line of the Molfile, or nothing. */
+type MolfilePlace = number | undefined;
+
+/**
+ * The E_INPUT error of a Molfile, with the one-based line that the message names. When the Molfile has a place in a
+ * larger source, the error also holds the source line.
+ */
+function molError(message: string, lineIndex: number, place: MolfilePlace): RenderError {
+  return new RenderError("E_INPUT", `Molfile line ${lineIndex + 1}: ${message}`, place === undefined ? {} : { line: place + lineIndex });
 }
 
 /** Reads a count from a field of 3 characters of a Molfile line. A field that is not digits rejects with E_INPUT. */
-function readCount(line: string, start: number, lineIndex: number, what: string): number {
+function readCount(line: string, start: number, lineIndex: number, what: string, place: MolfilePlace): number {
   const field = line.slice(start, start + 3);
-  if (!COUNT.test(field)) throw molError(`${what} is not a number`, lineIndex);
+  if (!COUNT.test(field)) throw molError(`${what} is not a number`, lineIndex, place);
   return Number.parseInt(field, 10);
 }
 
@@ -224,17 +230,18 @@ function readCount(line: string, start: number, lineIndex: number, what: string)
  * Checks one V2000 Molfile and returns its lines to `M  END`, with LF line ends. The scan reads the counts line, each
  * atom line and each bond line, and it builds the bonds for the limits. It does not read the property block: the
  * toolkit does. A text that is not a V2000 Molfile rejects with E_INPUT, and a text over a limit rejects with E_LIMIT.
+ * With `firstLine`, the one-based line of the Molfile in a larger source, an error of a Molfile line holds its source line.
  */
-export function checkMolfile(source: string): ChemSource {
+export function checkMolfile(source: string, firstLine?: number): ChemSource {
   rejectControlChars(source, "Molfile");
   const lines = source.split(/\r\n|\n|\r/);
   const counts = lines[3];
   if (counts === undefined) throw new RenderError("E_INPUT", "a Molfile needs a counts line on line 4");
-  if (counts.includes("V3000")) throw molError("a V3000 Molfile is not supported", 3);
-  if (!counts.trimEnd().endsWith("V2000")) throw molError("the counts line does not end with V2000", 3);
-  const atoms = readCount(counts, 0, 3, "the atom count");
-  const bondCount = readCount(counts, 3, 3, "the bond count");
-  if (atoms === 0) throw molError("the Molfile has no atom", 3);
+  if (counts.includes("V3000")) throw molError("a V3000 Molfile is not supported", 3, firstLine);
+  if (!counts.trimEnd().endsWith("V2000")) throw molError("the counts line does not end with V2000", 3, firstLine);
+  const atoms = readCount(counts, 0, 3, "the atom count", firstLine);
+  const bondCount = readCount(counts, 3, 3, "the bond count", firstLine);
+  if (atoms === 0) throw molError("the Molfile has no atom", 3, firstLine);
   if (atoms > MAX_CHEM_ATOMS) {
     throw new RenderError("E_LIMIT", `the Molfile has ${atoms} atoms; the limit is ${MAX_CHEM_ATOMS} atoms`);
   }
@@ -246,17 +253,17 @@ export function checkMolfile(source: string): ChemSource {
   for (let index = 4; index < firstBond; index++) {
     const line = lines[index] as string;
     for (const start of [0, 10, 20]) {
-      if (!COORDINATE.test(line.slice(start, start + 10))) throw molError("an atom coordinate is not a number", index);
+      if (!COORDINATE.test(line.slice(start, start + 10))) throw molError("an atom coordinate is not a number", index, firstLine);
     }
-    if (!SYMBOL.test(line.slice(31, 34).trim())) throw molError("the atom symbol is not one to three letters", index);
+    if (!SYMBOL.test(line.slice(31, 34).trim())) throw molError("the atom symbol is not one to three letters", index, firstLine);
   }
   const bonds: ChemBond[] = [];
   for (let index = firstBond; index < afterBonds; index++) {
     const line = lines[index] as string;
-    const a = readCount(line, 0, index, "the first atom of the bond");
-    const b = readCount(line, 3, index, "the second atom of the bond");
-    if (a < 1 || a > atoms || b < 1 || b > atoms) throw molError("the bond names an atom outside the atom block", index);
-    if (a === b) throw molError("the bond joins an atom to itself", index);
+    const a = readCount(line, 0, index, "the first atom of the bond", firstLine);
+    const b = readCount(line, 3, index, "the second atom of the bond", firstLine);
+    if (a < 1 || a > atoms || b < 1 || b > atoms) throw molError("the bond names an atom outside the atom block", index, firstLine);
+    if (a === b) throw molError("the bond joins an atom to itself", index, firstLine);
     bonds.push([a - 1, b - 1]);
   }
   let end = afterBonds;

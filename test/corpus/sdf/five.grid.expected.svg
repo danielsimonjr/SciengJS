@@ -1,0 +1,57 @@
+<svg id="chem" xmlns="http://www.w3.org/2000/svg" version="1.1" width="720px" height="408px" viewBox="0 0 720 408">
+<svg id="chem-1" x="78.5" y="68" width="83" height="44" viewBox="77 62 83 44">
+  <style> #chem-1 text {font-family: sans-serif;} #chem-1 line { stroke-linecap:round; } #chem-1 polygon { stroke-linejoin:round; } </style>
+  <text x="125.34" y="90.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="136.23" y="90.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <line x1="89.22" y1="86" x2="110" y2="74" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="110" y1="74" x2="124.34" y2="82.28" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>
+<text x="120" y="196" font-family="sans-serif" font-size="13" text-anchor="middle" fill="rgb(0,0,0)" stroke="none">ethanol</text>
+<svg id="chem-2" x="300.5" y="52.5" width="119" height="75" viewBox="45 43 119 75">
+  <style> #chem-2 text {font-family: sans-serif;} #chem-2 line { stroke-linecap:round; } #chem-2 polygon { stroke-linejoin:round; } </style>
+  <text x="73.77" y="78.67" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <text x="84.88" y="73" stroke="none" font-size="9" fill="rgb(48,80,248)">+</text>
+  <text x="68.77" y="82" stroke="none" font-size="9" fill="rgb(48,80,248)">3</text>
+  <text x="58.66" y="78.67" stroke="none" font-size="14" fill="rgb(48,80,248)">H</text>
+  <text x="135.73" y="66.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="147.62" y="61" stroke="none" font-size="9" fill="rgb(255,13,13)">-</text>
+  <text x="114.95" y="102.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <line x1="118.59" y1="72.96" x2="118.59" y2="91" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="122.19" y1="72.96" x2="122.19" y2="91" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="90.37" y1="67.33" x2="99.61" y2="62" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="99.61" y1="62" x2="120.39" y2="74" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="120.39" y1="74" x2="134.73" y2="65.72" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>
+<text x="360" y="196" font-family="sans-serif" font-size="13" text-anchor="middle" fill="rgb(0,0,0)" stroke="none">glycine</text>
+<svg id="chem-3" x="567" y="53.5" width="66" height="73" viewBox="77 44 66 73">
+  <style> #chem-3 text {font-family: sans-serif;} #chem-3 line { stroke-linecap:round; } #chem-3 polygon { stroke-linejoin:round; } </style>
+  <line x1="130.78" y1="68" x2="130.78" y2="92" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="127.18" y1="70.56" x2="127.18" y2="89.44" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="110" y1="104" x2="89.22" y2="92" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="109.58" y1="99.6" x2="93.23" y2="90.16" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="89.22" y1="68" x2="110" y2="56" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="93.23" y1="69.84" x2="109.58" y2="60.4" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="130.78" y1="92" x2="110" y2="104" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="89.22" y1="92" x2="89.22" y2="68" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="110" y1="56" x2="130.78" y2="68" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>
+<text x="600" y="196" font-family="sans-serif" font-size="13" text-anchor="middle" fill="rgb(0,0,0)" stroke="none">benzene</text>
+<svg id="chem-4" x="78.5" y="256.5" width="83" height="75" viewBox="77 43 83 75">
+  <style> #chem-4 text {font-family: sans-serif;} #chem-4 line { stroke-linecap:round; } #chem-4 polygon { stroke-linejoin:round; } </style>
+  <text x="125.34" y="102.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="136.23" y="102.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <text x="104.55" y="66.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <line x1="111.8" y1="87.04" x2="111.8" y2="69" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="108.2" y1="87.04" x2="108.2" y2="69" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="89.22" y1="98" x2="110" y2="86" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="110" y1="86" x2="124.34" y2="94.28" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>
+<text x="120" y="400" font-family="sans-serif" font-size="13" text-anchor="middle" fill="rgb(0,0,0)" stroke="none">acetic acid</text>
+<svg id="chem-5" x="318.5" y="272" width="83" height="44" viewBox="77 62 83 44">
+  <style> #chem-5 text {font-family: sans-serif;} #chem-5 line { stroke-linecap:round; } #chem-5 polygon { stroke-linejoin:round; } </style>
+  <text x="125.34" y="90.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="136.23" y="90.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <line x1="89.22" y1="86" x2="110" y2="74" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="110" y1="74" x2="124.34" y2="82.28" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>
+</svg>
