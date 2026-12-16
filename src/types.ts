@@ -19,6 +19,7 @@ export const INPUT_TYPES = [
   "glb",
   "cad",
   "html",
+  "markdown",
 ] as const;
 
 /** One input type of the design. */

@@ -38,6 +38,7 @@ const GALLERY_FORMATS: Partial<Record<InputType, OutputFormat[]>> = {
   glb: ["png", "stl", "dxf", "svg"],
   cad: ["png", "pdf", "dxf", "md"],
   html: ["md", "png"],
+  markdown: ["html"],
 };
 
 /** The folders of the corpus, and the input type of each file extension in them. */
@@ -55,6 +56,7 @@ const SOURCE_DIRS: { dir: string; byExtension: Record<string, InputType> }[] = [
   { dir: "glb", byExtension: { ".glb": "glb" } },
   { dir: "cad", byExtension: { ".json": "cad" } },
   { dir: "html", byExtension: { ".html": "html" } },
+  { dir: "markdown", byExtension: { ".md": "markdown" } },
 ];
 
 /** One fixture: a source file and one output format. */

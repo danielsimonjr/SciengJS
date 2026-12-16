@@ -96,6 +96,8 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "html:png": [...SIZE, "selector"],
   "html:pdf": [],
   "html:md": ["browser", "downloadImages"],
+  "markdown:html": ["strict"],
+  "markdown:pdf": ["strict"],
 };
 
 const tableOf = (key: string): Record<string, OptionSpec> => (OPTION_TABLE as Record<string, Record<string, OptionSpec>>)[key]!;

@@ -1,0 +1,868 @@
+{
+  "mutants": [
+    {
+      "id": "md-in-1",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return /^(?:https?:\\/\\/|mailto:|#)/i.test(url);",
+      "replacement": "return /(?:https?:\\/\\/|mailto:|#)/i.test(url);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-2",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return /^(?:https?:\\/\\/|mailto:|#)/i.test(url);",
+      "replacement": "return /^(?:https?:\\/\\/|mailto:|#)/.test(url);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-3",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return /^(?:https?:\\/\\/|mailto:|#)/i.test(url);",
+      "replacement": "return /^(?:https?:|mailto:|#)/i.test(url);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-4",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if ((list[middle] as number) < index) low = middle + 1;",
+      "replacement": "if ((list[middle] as number) <= index) low = middle + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-5",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "!plain(i + 1, \"*\") && afterText(i)),",
+      "replacement": "!plain(i + 1, \"*\")),",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-6",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "plain(i, \"*\") && !plain(i - 1, \"*\") && !plain(i + 1, \"*\")",
+      "replacement": "plain(i, \"*\") && !plain(i + 1, \"*\")",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-7",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "star2: new Positions(n, (i) => plain(i, \"*\") && plain(i + 1, \"*\") && afterText(i)),",
+      "replacement": "star2: new Positions(n, (i) => plain(i, \"*\") && plain(i + 1, \"*\")),",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-8",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "afterText(i) && !beforeWord(i + 1)),",
+      "replacement": "afterText(i)),",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-9",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "afterText(i) && !beforeWord(i + 2)),",
+      "replacement": "afterText(i)),",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-10",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "(ch === \"*\" || i === 0 || !WORD.test(text[i - 1] as string));",
+      "replacement": "(ch === \"*\" || i === 0 || true);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-11",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "i + run < end && !WHITESPACE.test(text[i + run] as string) &&",
+      "replacement": "i + run < end &&",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-12",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const most = ch === \"*\" ? 3 : 2;",
+      "replacement": "const most = ch === \"*\" ? 2 : 2;",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-13",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (close + size > end) return -1;",
+      "replacement": "if (close + size >= end) return -1;",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-14",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const close = list.next(i + size + 1);",
+      "replacement": "const close = list.next(i + size);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-15",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const spaces = buffer.endsWith(\"  \");",
+      "replacement": "const spaces = buffer.endsWith(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-16",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const backslash = i > start && mask[i - 1] === PLAIN && text[i - 1] === \"\\\\\";",
+      "replacement": "const backslash = i > start && text[i - 1] === \"\\\\\";",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-17",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const children = walk(i + 1, found.close, false);",
+      "replacement": "const children = walk(i + 1, found.close, true);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-18",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (paren >= end || text[paren] !== \")\") return undefined;",
+      "replacement": "if (text[paren] !== \")\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-19",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (ch === \"\\\\\" && i + 1 < n && PUNCTUATION.includes(text[i + 1] as string)) {",
+      "replacement": "if (ch === \"\\\\\" && i + 1 < n) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-20",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "text.startsWith(\" \") && text.endsWith(\" \") && text.trim() !== \"\")",
+      "replacement": "text.startsWith(\" \") && text.endsWith(\" \"))",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-21",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "text.startsWith(\" \") && text.endsWith(\" \") && text.trim() !== \"\")",
+      "replacement": "text.startsWith(\" \") && text.trim() !== \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-22",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const text = raw.replace(/\\n/g, \" \");",
+      "replacement": "const text = raw;",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-23",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "warn(firstLine + lineFeeds.before(i), IMAGE_WARNING);",
+      "replacement": "warn(firstLine, IMAGE_WARNING);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-24",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "warn(firstLine + lineFeeds.before(i), LINK_WARNING);",
+      "replacement": "warn(firstLine, LINK_WARNING);",
+      "equivalent": null
+    },
+    {
+      "id": "md-in-25",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (lastRunOf(length) < from) {",
+      "replacement": "if (lastRunOf(length) <= from) {",
+      "equivalent": "A run of backticks never starts at the position after the opening run, because that backtick would be in the opening run. So the last run of a length is never at `from`, and the two comparisons give the same answer."
+    },
+    {
+      "id": "md-in-26",
+      "file": "src/markdown/inline.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "else if (plain(i, \"]\") && stack.length > 0) brackets.set(stack.pop() as number, i);",
+      "replacement": "else if (plain(i, \"]\")) brackets.set(stack.pop() as number, i);",
+      "equivalent": "With an empty stack, the mutant stores the position under the key `undefined`. Each look-up has a number as its key, so no look-up reads that entry."
+    },
+    {
+      "id": "md-rd-1",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (level < 1 || level > 6) return undefined;",
+      "replacement": "if (level < 1 || level > 7) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-2",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (level < rest.length && rest[level] !== \" \" && rest[level] !== \"\\t\") return undefined;",
+      "replacement": "/* removed */",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-3",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (end === 0 || content[end - 1] === \" \" || content[end - 1] === \"\\t\") content",
+      "replacement": "if (true) content",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-4",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (length < 3) return undefined;",
+      "replacement": "if (length < 2) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-5",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (char === \"`\" && info.includes(\"`\")) return undefined;",
+      "replacement": "if (info.includes(\"`\")) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-6",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return length >= fence.length && rest.slice(length).trim() === \"\";",
+      "replacement": "return length >= 3 && rest.slice(length).trim() === \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-7",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return length >= fence.length && rest.slice(length).trim() === \"\";",
+      "replacement": "return length >= fence.length;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-8",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "while (rest[length] === fence.char) length++;",
+      "replacement": "while (rest[length] === \"`\" || rest[length] === \"~\") length++;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-9",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return count >= 3;",
+      "replacement": "return count >= 2;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-10",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "else if (ch !== \" \" && ch !== \"\\t\") return false;",
+      "replacement": "else if (false) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-11",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return indentOf(text) <= 3 ? text.trimStart() : undefined;",
+      "replacement": "return indentOf(text) <= 4 ? text.trimStart() : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-12",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (at < 1 || at > 9 ||",
+      "replacement": "if (at < 1 || at > 10 ||",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-13",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (rest[at] !== \" \" && rest[at] !== \"\\t\") return undefined;\n  const content = rest.slice(at).trim();",
+      "replacement": "const content = rest.slice(at).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-14",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return content === \"\" ? undefined : { ordered, start, text: content };",
+      "replacement": "return { ordered, start, text: content };",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-15",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "start = Number(rest.slice(0, at));",
+      "replacement": "start = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-16",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (!/^:?-+:?$/.test(cell)) return undefined;",
+      "replacement": "if (!/^:?-*:?$/.test(cell)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-17",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (!/^:?-+:?$/.test(cell)) return undefined;",
+      "replacement": "if (!/^:?-+:?/.test(cell)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-18",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return align !== undefined && align.length === cellsOf(header.text).length ? align : undefined;",
+      "replacement": "return align;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-19",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (delimiter === undefined || !header.text.includes(\"|\")) return undefined;",
+      "replacement": "if (delimiter === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-20",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (row[i] === \"\\\\\" && row[i + 1] === \"|\") {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-21",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (depth >= MAX_NESTING) throw nestingError(\"block quote\", line);",
+      "replacement": "if (depth > MAX_NESTING) throw nestingError(\"block quote\", line);",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-22",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "inner.push({ text: rest.startsWith(\" \") ? rest.slice(1) : rest, line: (lines[i] as Line).line });",
+      "replacement": "inner.push({ text: rest.trimStart(), line: (lines[i] as Line).line });",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-23",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "inner.push({ text: rest.startsWith(\" \") ? rest.slice(1) : rest, line: (lines[i] as Line).line });",
+      "replacement": "inner.push({ text: rest.startsWith(\" \") ? rest.slice(1) : rest, line });",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-24",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (marker !== undefined && indentOf(text) >= 2 && open.length > 0) {",
+      "replacement": "if (marker !== undefined && indentOf(text) >= 1 && open.length > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-25",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "} else if (marker !== undefined && marker.ordered === block.ordered) {",
+      "replacement": "} else if (marker !== undefined && true) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-26",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "} else if (marker !== undefined || afterBlank || startsOtherBlock(text)) {",
+      "replacement": "} else if (marker !== undefined || startsOtherBlock(text)) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-27",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "} else if (marker !== undefined || afterBlank || startsOtherBlock(text)) {",
+      "replacement": "} else if (marker !== undefined || afterBlank) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-28",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const marker = isRule(text) ? undefined : markerOf(text);",
+      "replacement": "const marker = markerOf(text);",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-29",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (item !== undefined && (!item.ordered || item.start === 1)) break;",
+      "replacement": "if (item !== undefined) break;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-30",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "if (isBlank(next) || startsOtherBlock(next) || tableAt(lines, i) !== undefined) break;",
+      "replacement": "if (isBlank(next) || startsOtherBlock(next)) break;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-31",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "inline(texts.join(\"\\n\").trimEnd(), line)",
+      "replacement": "inline(texts.join(\"\\n\"), line)",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-32",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "source.replace(/\\r\\n?/g, \"\\n\").split(\"\\n\")",
+      "replacement": "source.split(\"\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-33",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "while (cut < fence.indent && raw[cut] === \" \") cut++;",
+      "replacement": "while (raw[cut] === \" \") cut++;",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-34",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (warnings.length < MAX_DOCUMENT_WARNINGS) warnings.push(`line ${line}: ${message}`);",
+      "replacement": "if (warnings.length <= MAX_DOCUMENT_WARNINGS) warnings.push(`line ${line}: ${message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "md-rd-35",
+      "file": "src/markdown/reader.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "parent.list ??= { kind: \"list\", ordered: marker.ordered, start: marker.start, items: [] };",
+      "replacement": "parent.list ??= { kind: \"list\", ordered: block.ordered, start: marker.start, items: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-1",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "if (name === \"id\") {",
+      "replacement": "if (name.endsWith(\"id\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-2",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "} else if ((name === \"href\" || name === \"xlink:href\") && value.startsWith(\"#\")) {",
+      "replacement": "} else if (name === \"href\" || name === \"xlink:href\") {",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-3",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "} else if ((name === \"href\" || name === \"xlink:href\") && value.startsWith(\"#\")) {",
+      "replacement": "} else if (name === \"href\" && value.startsWith(\"#\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-4",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "return value.replace(/url\\(\\s*(?:&quot;|&apos;|[\"'])?#/g, (match) => match + prefix);",
+      "replacement": "return value.replace(/url\\((?:&quot;|&apos;|[\"'])?#/g, (match) => match + prefix);",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-5",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "return value.replace(/url\\(\\s*(?:&quot;|&apos;|[\"'])?#/g, (match) => match + prefix);",
+      "replacement": "return value.replace(/url\\(\\s*(?:&quot;|&apos;|[\"'])?#/, (match) => match + prefix);",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-6",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "return value.replace(/url\\(\\s*(?:&quot;|&apos;|[\"'])?#/g, (match) => match + prefix);",
+      "replacement": "return value.replace(/url\\(\\s*(?:&apos;|[\"'])?#/g, (match) => match + prefix);",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-7",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "} else if (ch === '\"' || ch === \"'\") {",
+      "replacement": "} else if (ch === '\"') {",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-8",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "if (started) out += inStyle ? scopeUrls(chunk, prefix) : chunk;",
+      "replacement": "out += inStyle ? scopeUrls(chunk, prefix) : chunk;",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-9",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "if (started) out += inStyle ? scopeUrls(chunk, prefix) : chunk;",
+      "replacement": "if (started) out += chunk;",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-10",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "if (/^<style[\\s/>]/.test(tag)) inStyle = !tag.endsWith(\"/>\");",
+      "replacement": "if (/^<style[\\s/>]/.test(tag)) inStyle = true;",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-11",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "if (/^<style[\\s/>]/.test(tag)) inStyle = !tag.endsWith(\"/>\");",
+      "replacement": "if (/^<style/.test(tag)) inStyle = !tag.endsWith(\"/>\");",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-12",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "else if (tag.startsWith(\"</style\")) inStyle = false;",
+      "replacement": "/* removed */",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-13",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "i = after(\"-->\", lt + 4);",
+      "replacement": "i = after(\"-->\", lt + 4);\n      text(svg.slice(lt, i));",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-14",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "text(escapeXml(svg.slice(lt + 9, end === -1 ? svg.length : end)));",
+      "replacement": "text(svg.slice(lt + 9, end === -1 ? svg.length : end));",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-15",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "value = value.replace(/\\S+/g, (id) => prefix + id);",
+      "replacement": "value = value.replace(/\\S+/, (id) => prefix + id);",
+      "equivalent": null
+    },
+    {
+      "id": "md-sv-16",
+      "file": "src/markdown/inline-svg.ts",
+      "test": "test/unit/markdown-inline-svg.test.ts",
+      "original": "return end === -1 ? svg.length : end + close.length;",
+      "replacement": "return end === -1 ? svg.length : end;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-1",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (diagrams.length > MAX_DIAGRAM_BLOCKS) {",
+      "replacement": "if (diagrams.length >= MAX_DIAGRAM_BLOCKS) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-2",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (bytes > MAX_DOCUMENT_BYTES) throw limitError(bytes);",
+      "replacement": "/* removed */",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-3",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (size > MAX_DOCUMENT_BYTES) throw limitError(size);",
+      "replacement": "/* removed */",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-4",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "bytes += Buffer.byteLength(html);",
+      "replacement": "bytes += html.length;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-5",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (!isRenderError(err) || !BLOCK_ERROR_CODES.includes(err.code)) throw err;",
+      "replacement": "if (!isRenderError(err)) throw err;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-6",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "[\"E_INPUT\", \"E_UNSUPPORTED\", \"E_LIMIT\"];",
+      "replacement": "[\"E_INPUT\", \"E_UNSUPPORTED\"];",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-7",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "[\"E_INPUT\", \"E_UNSUPPORTED\", \"E_LIMIT\"];",
+      "replacement": "[\"E_INPUT\", \"E_LIMIT\"];",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-8",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "const err = stackOverflowError(thrown) ?? thrown;",
+      "replacement": "const err = thrown;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-9",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "`${where} failed: ${err.message}`, { line: block.line });",
+      "replacement": "`${where} failed: ${err.message}`, {});",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-10",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (strict) throw new RenderError(err.code,",
+      "replacement": "if (strict) throw new RenderError(\"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-11",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "inlineSvg(out.svg, `sciengjs-${index + 1}-`)",
+      "replacement": "inlineSvg(out.svg, `sciengjs-1-`)",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-12",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "<pre>${escapeXml(err.message)}</pre>",
+      "replacement": "<pre>${err.message}</pre>",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-13",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "out += escapeXml(node.text);",
+      "replacement": "out += node.text;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-14",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "out += `<code>${escapeXml(node.text)}</code>`;",
+      "replacement": "out += `<code>${node.text}</code>`;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-15",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "<a href=\"${escapeXml(node.url)}\" rel=\"noreferrer\">",
+      "replacement": "<a href=\"${node.url}\" rel=\"noreferrer\">",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-16",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "return `<pre><code${language}>${escapeXml(block.text)}</code></pre>`;",
+      "replacement": "return `<pre><code${language}>${block.text}</code></pre>`;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-17",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "` class=\"language-${escapeXml(block.language)}\"`",
+      "replacement": "` class=\"language-${block.language}\"`",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-18",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "used.set(slug, count + 1);",
+      "replacement": "/* removed */",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-19",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-reader.test.ts",
+      "original": "const start = list.ordered && list.start !== 1 ?",
+      "replacement": "const start = list.ordered ?",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-20",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "      diagramBlocks(block.blocks, found);",
+      "replacement": "      void found;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-21",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "escapeXml(source.endsWith(\"\\n\") ? source.slice(0, -1) : source)",
+      "replacement": "escapeXml(source)",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-22",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "return options.strict === true;",
+      "replacement": "return options.strict !== false;",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-23",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (key !== \"strict\") throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-24",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "<title>${escapeXml(body.title === undefined",
+      "replacement": "<title>${(body.title === undefined",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-25",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "for (const warning of out.warnings) warn(`${where}: ${warning}`);",
+      "replacement": "for (const warning of out.warnings) warn(warning);",
+      "equivalent": null
+    },
+    {
+      "id": "md-dc-26",
+      "file": "src/markdown/document.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (warnings.length < MAX_DOCUMENT_WARNINGS) warnings.push(text);",
+      "replacement": "if (warnings.length <= MAX_DOCUMENT_WARNINGS) warnings.push(text);",
+      "equivalent": null
+    },
+    {
+      "id": "md-bl-1",
+      "file": "src/markdown/blocks.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "if (routesToBrowser(source)) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "md-bl-2",
+      "file": "src/markdown/blocks.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "const lower = language.toLowerCase();",
+      "replacement": "const lower = language;",
+      "equivalent": null
+    },
+    {
+      "id": "md-bl-3",
+      "file": "src/markdown/blocks.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "...clean.warnings.filter((warning) => !MATH_SOURCE_REMOVED.test(warning))]",
+      "replacement": "...clean.warnings]",
+      "equivalent": null
+    },
+    {
+      "id": "md-bl-4",
+      "file": "src/markdown/blocks.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "return { svg: clean.svg, warnings:",
+      "replacement": "return { svg: new TextDecoder().decode(out.bytes), warnings:",
+      "equivalent": null
+    },
+    {
+      "id": "md-bl-5",
+      "file": "src/markdown/blocks.ts",
+      "test": "test/unit/markdown-document.test.ts",
+      "original": "export const DIAGRAM_LANGUAGES = [\"dot\", \"mermaid\", \"math\", \"sysml\", \"plot\", \"wavedrom\"] as const;",
+      "replacement": "export const DIAGRAM_LANGUAGES = [\"dot\", \"mermaid\", \"math\", \"sysml\", \"plot\", \"wavedrom\", \"tikz\"] as const;",
+      "equivalent": null
+    }
+  ]
+}

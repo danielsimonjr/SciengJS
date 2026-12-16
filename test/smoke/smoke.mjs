@@ -289,6 +289,19 @@ try {
   cadPdfCode = err.code;
 }
 if (cadPdfCode !== "E_STAGE_MISSING") throw new Error("cad to pdf with no browser must reject with E_STAGE_MISSING, got " + cadPdfCode);
+const documentSource = ["# Title", "", "~~~dot", "digraph { a -> b }", "~~~", "", "~~~math", "x^2", "~~~", "", "~~~dot", "digraph {", "~~~"].join("\\n");
+const documentPage = await render({ type: "markdown", source: documentSource, format: "html" }, {});
+const documentText = new TextDecoder().decode(documentPage.bytes);
+if (!documentText.startsWith("<!DOCTYPE html>") || (documentText.match(/<svg /g) ?? []).length !== 2 || /<script/i.test(documentText)) throw new Error("markdown to html returned no page with two inline svg diagrams");
+if (!documentText.includes("Content-Security-Policy") || !documentText.includes("dot block, line 11: E_INPUT") || documentPage.warnings.length !== 1) throw new Error("markdown to html gave no policy or no error box for the block that fails");
+let documentPdfCode = "none";
+try {
+  await render({ type: "markdown", source: documentSource, format: "pdf" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  documentPdfCode = err.code;
+}
+if (documentPdfCode !== "E_STAGE_MISSING") throw new Error("markdown to pdf with no browser must reject with E_STAGE_MISSING, got " + documentPdfCode);
 console.log("smoke ok: " + caps.length + " pairs; dot to svg " + svg.bytes.length + " bytes; dot to png " + png.bytes.length + " bytes; mermaid class, state and sequence to svg; mermaid sequence to png " + mermaidPng.bytes.length + " bytes; flowchart rejected with " + flowCode + "; math to svg " + mathSvg.bytes.length + " bytes; math to png " + mathPng.bytes.length + " bytes; math to pdf rejected with " + mathPdfCode + "; plot to pdf rejected with " + plotPdfCode + "; brep to glb " + glb.bytes.length + " bytes; brep to html " + viewer.bytes.length + " bytes; cad to stl " + stlFacets + " facets; cad to glb " + cadGlb.bytes.length + " bytes; cad to 3mf " + cad3mf.bytes.length + " bytes; cad to dxf " + cadDxf.bytes.length + " bytes; brep to dxf " + brepDxf.bytes.length + " bytes; cad to md " + cadDfm.bytes.length + " bytes; cad to pdf rejected with " + cadPdfCode + "; dot to json " + dotGraph.nodes.length + " nodes");
 `,
   );

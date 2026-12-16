@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 171,
-    "totalTestFiles": 243,
-    "testedCount": 136,
-    "untestedCount": 35,
-    "coveragePercent": "79.5",
+    "totalSourceFiles": 178,
+    "totalTestFiles": 247,
+    "testedCount": 141,
+    "untestedCount": 37,
+    "coveragePercent": "79.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 171,
-      "testedActive": 136,
-      "activeUntested": 35,
+      "activeFiles": 178,
+      "testedActive": 141,
+      "activeUntested": 37,
       "excludedTotal": 0,
-      "percent": "79.5",
+      "percent": "79.2",
       "breakdown": {
-        "active_untested": 35
+        "active_untested": 37
       }
     }
   },
@@ -24,6 +24,8 @@
     "src/graph/index.ts",
     "src/html/backend-md.ts",
     "src/html/index.ts",
+    "src/markdown/backend-html.ts",
+    "src/markdown/inline.ts",
     "src/math/source.ts",
     "src/mermaid/backend-pdf.ts",
     "src/mermaid/backend-png.ts",
@@ -88,6 +90,11 @@
     "src/html/images.ts",
     "src/html/md.ts",
     "src/index.ts",
+    "src/markdown/backend-pdf.ts",
+    "src/markdown/blocks.ts",
+    "src/markdown/document.ts",
+    "src/markdown/inline-svg.ts",
+    "src/markdown/reader.ts",
     "src/math/backend-pdf.ts",
     "src/math/backend-png.ts",
     "src/math/backend-svg.ts",
@@ -227,8 +234,10 @@
     ],
     "src/browser/page.ts": [
       "test/integration/browser-svg-page-policy.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
-      "test/unit/browser-page.test.ts"
+      "test/unit/browser-page.test.ts",
+      "test/unit/markdown-document.test.ts"
     ],
     "src/browser/pinned.ts": [
       "test/integration/mermaid-browser-capture.test.ts",
@@ -278,6 +287,7 @@
     ],
     "src/browser/render.ts": [
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mesh-viewer.test.ts",
       "test/unit/browser-capture.test.ts",
@@ -299,6 +309,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -321,6 +332,7 @@
       "test/unit/heap-floor-bun.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -373,6 +385,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -391,6 +404,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -412,6 +426,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -437,6 +452,7 @@
       "test/unit/graph-png.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -532,6 +548,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -549,6 +566,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -563,6 +581,25 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
+    ],
+    "src/markdown/backend-html.ts": [],
+    "src/markdown/backend-pdf.ts": [
+      "test/unit/markdown-document.test.ts"
+    ],
+    "src/markdown/blocks.ts": [
+      "test/unit/markdown-document.test.ts"
+    ],
+    "src/markdown/document.ts": [
+      "test/unit/markdown-document.test.ts",
+      "test/unit/markdown-reader.test.ts"
+    ],
+    "src/markdown/inline-svg.ts": [
+      "test/unit/markdown-inline-svg.test.ts"
+    ],
+    "src/markdown/inline.ts": [],
+    "src/markdown/reader.ts": [
+      "test/unit/markdown-document.test.ts",
+      "test/unit/markdown-reader.test.ts"
     ],
     "src/math/backend-pdf.ts": [
       "test/unit/math-backends.test.ts",
@@ -851,6 +888,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/nesting.ts": [
+      "test/unit/markdown-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/wavedrom-reader.test.ts"
@@ -861,6 +899,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -878,6 +917,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -967,6 +1007,7 @@
       "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
       "test/unit/mesh-corpus.test.ts",
@@ -998,6 +1039,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -1015,6 +1057,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -1047,6 +1090,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -1064,6 +1108,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -1085,6 +1130,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -1102,6 +1148,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -1242,6 +1289,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
       "test/integration/mermaid-browser.test.ts",
@@ -1263,6 +1311,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -1432,6 +1481,19 @@
       "src/mermaid/browser.ts"
     ],
     "test/integration/gallery.test.ts": [],
+    "test/integration/markdown-pdf.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/browser/render.ts",
+      "src/browser/page.ts"
+    ],
     "test/integration/mermaid-browser-capture.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -1895,6 +1957,31 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts"
+    ],
+    "test/unit/markdown-document.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/browser/page.ts",
+      "src/markdown/blocks.ts",
+      "src/markdown/document.ts",
+      "src/markdown/backend-pdf.ts",
+      "src/markdown/reader.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/markdown-inline-svg.test.ts": [
+      "src/markdown/inline-svg.ts"
+    ],
+    "test/unit/markdown-reader.test.ts": [
+      "src/markdown/reader.ts",
+      "src/markdown/document.ts",
+      "src/nesting.ts"
     ],
     "test/unit/math-backends.test.ts": [
       "src/math/backend-svg.ts",
@@ -2683,6 +2770,14 @@
     },
     {
       "file": "src/html/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/markdown/backend-html.ts",
+      "category": null
+    },
+    {
+      "file": "src/markdown/inline.ts",
       "category": null
     },
     {

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Report of the pump unit</title><style>body{margin:0;background:#fff;color:#1a1a1a;font:16px/1.5 system-ui,sans-serif}main{max-width:50em;margin:0 auto;padding:1.5em}h1,h2,h3,h4,h5,h6{line-height:1.25;margin:1.2em 0 .5em}pre{background:#f5f5f5;padding:.75em;overflow:auto}code{font-family:ui-monospace,monospace;font-size:.9em}blockquote{margin:1em 0;padding:0 1em;border-left:.25em solid #ccc;color:#555}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:.3em .6em}.left{text-align:left}.center{text-align:center}.right{text-align:right}hr{border:0;border-top:1px solid #ccc}.diagram{margin:1em 0;text-align:center;break-inside:avoid}.diagram svg{max-width:100%;height:auto}.diagram-error{margin:1em 0;padding:.5em 1em;border:2px solid #b00020;background:#fdecea;color:#b00020;text-align:left}.diagram-error pre{background:none;padding:0;white-space:pre-wrap}</style></head><body>
+<main>
+<h1 id="report-of-the-pump-unit">Report of the pump unit</h1>
+<p>This report has <em>one</em> diagram of <strong>each</strong> block type. See the <a href="#results" rel="noreferrer">results</a>.</p>
+<h2 id="structure">Structure</h2>
+<div class="diagram" data-scieng-type="dot" data-scieng-source="digraph unit { rankdir=LR; pump -&gt; valve -&gt; tank; }"><svg width="265pt" height="44pt"
+ viewBox="0.00 0.00 265.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sciengjs-1-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
+<title>unit</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-40 261.29,-40 261.29,4 -4,4"/>
+
+<g id="sciengjs-1-node1" class="node">
+<title>pump</title>
+<ellipse fill="none" stroke="black" cx="33.03" cy="-18" rx="33.03" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="33.03" y="-13.8" font-family="Times,serif" font-size="14.00">pump</text>
+</g>
+
+<g id="sciengjs-1-node2" class="node">
+<title>valve</title>
+<ellipse fill="none" stroke="black" cx="134.02" cy="-18" rx="31.95" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="134.02" y="-13.8" font-family="Times,serif" font-size="14.00">valve</text>
+</g>
+
+<g id="sciengjs-1-edge1" class="edge">
+<title>pump&#45;&gt;valve</title>
+<path fill="none" stroke="black" d="M66.44,-18C74.1,-18 82.37,-18 90.4,-18"/>
+<polygon fill="black" stroke="black" points="90.37,-21.5 100.37,-18 90.37,-14.5 90.37,-21.5"/>
+</g>
+
+<g id="sciengjs-1-node3" class="node">
+<title>tank</title>
+<ellipse fill="none" stroke="black" cx="229.63" cy="-18" rx="27.66" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="229.63" y="-13.8" font-family="Times,serif" font-size="14.00">tank</text>
+</g>
+
+<g id="sciengjs-1-edge2" class="edge">
+<title>valve&#45;&gt;tank</title>
+<path fill="none" stroke="black" d="M166.45,-18C174.08,-18 182.34,-18 190.25,-18"/>
+<polygon fill="black" stroke="black" points="189.99,-21.5 199.99,-18 189.99,-14.5 189.99,-21.5"/>
+</g>
+</g>
+</svg></div>
+<div class="diagram" data-scieng-type="mermaid" data-scieng-source="classDiagram
+class Pump
+class Valve
+Pump --&gt; Valve"><svg width="62pt" height="118pt"
+ viewBox="0.00 0.00 62.00 118.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sciengjs-2-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 114)">
+<title>classDiagram</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-114 58,-114 58,4 -4,4"/>
+
+<g id="sciengjs-2-node1" class="node">
+<title>Pump</title>
+<polygon fill="none" stroke="black" points="0,-73.5 0,-109.5 54,-109.5 54,-73.5 0,-73.5"/>
+<text xml:space="preserve" text-anchor="middle" x="26.84" y="-87.4" font-family="Times,serif" font-size="14.00">Pump</text>
+</g>
+
+<g id="sciengjs-2-node2" class="node">
+<title>Valve</title>
+<polygon fill="none" stroke="black" points="0,-0.5 0,-36.5 54,-36.5 54,-0.5 0,-0.5"/>
+<text xml:space="preserve" text-anchor="middle" x="26.71" y="-14.4" font-family="Times,serif" font-size="14.00">Valve</text>
+</g>
+
+<g id="sciengjs-2-edge1" class="edge">
+<title>Pump&#45;&gt;Valve</title>
+<path fill="none" stroke="black" d="M27,-73.31C27,-65.73 27,-56.6 27,-48.04"/>
+<polygon fill="black" stroke="black" points="30.5,-48.04 27,-38.04 23.5,-48.04 30.5,-48.04"/>
+</g>
+</g>
+</svg></div>
+<div class="diagram" data-scieng-type="sysml" data-scieng-source="package Unit {
+  part def Pump;
+  part def Tank;
+}"><svg width="134pt" height="52pt"
+ viewBox="0.00 0.00 134.00 52.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sciengjs-3-graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 47.6)">
+<title>sysml</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-47.6 130,-47.6 130,4 -4,4"/>
+
+<g id="sciengjs-3-node1" class="node">
+<title>Pump</title>
+<polygon fill="none" stroke="black" points="0.43,0 0.43,-43.6 53.57,-43.6 53.57,0 0.43,0"/>
+<text xml:space="preserve" text-anchor="start" x="5.43" y="-24.6" font-family="Times,serif" font-size="14.00">part def</text>
+<text xml:space="preserve" text-anchor="start" x="10.66" y="-7.8" font-family="Times,serif" font-size="14.00">Pump</text>
+</g>
+
+<g id="sciengjs-3-node2" class="node">
+<title>Tank</title>
+<polygon fill="none" stroke="black" points="72.43,0 72.43,-43.6 125.57,-43.6 125.57,0 72.43,0"/>
+<text xml:space="preserve" text-anchor="start" x="77.43" y="-24.6" font-family="Times,serif" font-size="14.00">part def</text>
+<text xml:space="preserve" text-anchor="start" x="84.62" y="-7.8" font-family="Times,serif" font-size="14.00">Tank</text>
+</g>
+</g>
+</svg></div>
+<h2 id="results">Results</h2>
+<p>The flow follows this rule:</p>
+<div class="diagram" data-scieng-type="math" data-scieng-source="Q = A \cdot v"><svg xmlns="http://www.w3.org/2000/svg" width="73.88px" height="16.472px" viewBox="0 -716 4082 910"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi" data-latex="Q"><path data-c="1D444" d="M306-24C335-24 366-19 399-10C396-48 395-72 395-81C395-156 424-194 481-194C542-194 589-145 612-100C637-48 650-14 650 2C650 11 645 16 635 16C628 16 623 12 620 3C605-43 564-90 508-90C457-90 450-49 442 6C526 39 597 96 654 178C711 260 740 345 740 434C740 513 717 577 670 628C623 679 561 705 484 705C431 705 378 692 325 665C217 612 138 528 87 415C62 358 49 302 49 245C49 88 151-24 306-24M645 466C645 405 630 335 600 254C565 161 511 92 436 48C432 70 426 90 418 108C405 138 381 153 346 153C291 153 241 103 241 48C241 39 242 30 244 23C177 54 144 117 144 213C144 255 152 306 169 366C204 493 267 583 358 636C401 660 441 672 478 672C588 672 645 581 645 466M346 123C383 123 402 96 402 43C402 34 399 29 393 27C365 15 338 9 312 9C284 9 270 22 270 48C270 86 308 123 346 123Z"/></g><g data-mml-node="mo" data-latex="=" transform="translate(1068.8,0)"><path data-c="3D" d="M698 367L80 367C64 367 56 359 56 344C56 329 64 321 80 321L698 321C714 321 722 329 722 344C722 356 711 367 698 367M698 179L80 179C64 179 56 171 56 156C56 141 64 133 80 133L698 133C714 133 722 141 722 156C722 169 711 179 698 179Z"/></g><g data-mml-node="mi" data-latex="A" transform="translate(2124.6,0)"><path data-c="1D434" d="M137 3C155 3 217 0 236 0C251 0 258 8 258 23C258 32 252 38 239 39C210 40 196 50 196 69C196 78 205 98 224 128C251 173 270 206 283 228L526 228C526 221 527 207 530 185C537 112 541 72 541 67C541 48 519 39 474 39C455 39 446 31 446 15C446 5 452 0 464 0C488 0 564 3 588 3C608 3 679 0 699 0C714 0 721 8 721 24C721 34 712 39 694 39C666 39 649 41 644 44C639 47 635 56 634 71L574 689C571 708 572 716 551 716C539 716 529 710 522 697L178 120C148 70 108 43 59 39C43 38 35 30 35 15C35 5 41 0 52 0C68 0 121 3 137 3M492 577L522 267L307 267Z"/></g><g data-mml-node="mo" transform="translate(3096.8,0)"><path data-c="22C5" d="M192 250C192 279 168 303 139 303C110 303 86 279 86 250C86 221 110 197 139 197C168 197 192 221 192 250Z"/></g><g data-mml-node="mi" data-latex="v" transform="translate(3597,0)"><path data-c="1D463" d="M369 391C369 383 378 370 394 350C410 330 418 307 418 281C418 252 404 203 375 134C354 86 306 18 247 18C201 18 178 45 178 100C178 139 197 208 235 307C243 328 247 345 247 357C247 407 213 442 163 442C119 442 84 417 59 367C39 326 29 300 29 287C29 278 34 273 45 273C58 273 60 279 64 293C87 373 119 413 160 413C173 413 180 404 180 385C180 369 175 347 164 318C127 219 108 152 108 115C108 64 125 29 159 10C186-4 214-11 243-11C332-11 394 85 420 162C452 256 468 325 468 369C468 418 452 442 421 442C396 442 369 416 369 391Z"/></g></g></g></svg></div>
+<table>
+<thead>
+<tr><th class="right">Speed</th><th class="left">Flow</th></tr>
+</thead>
+<tbody>
+<tr><td class="right">1</td><td class="left">2.0</td></tr>
+<tr><td class="right">2</td><td class="left">4.1</td></tr>
+</tbody>
+</table>
+<div class="diagram" data-scieng-type="plot" data-scieng-source="{&quot;data&quot;: [{&quot;type&quot;: &quot;scatter&quot;, &quot;mode&quot;: &quot;lines&quot;, &quot;x&quot;: [1, 2, 3], &quot;y&quot;: [2.0, 4.1, 5.9]}], &quot;layout&quot;: {&quot;title&quot;: {&quot;text&quot;: &quot;Flow&quot;}}}"><svg xmlns="http://www.w3.org/2000/svg" width="700" height="450" viewBox="0 0 700 450">
+<defs><clipPath id="sciengjs-5-clip0"><rect x="70.00" y="50.40" width="610.00" height="339.60"/></clipPath></defs>
+<rect x="0" y="0" width="700" height="450" fill="#ffffff"/>
+<rect x="70.00" y="50.40" width="610.00" height="339.60" fill="#ffffff"/><line x1="97.73" y1="50.40" x2="97.73" y2="390.00" stroke="#e5e5e5" stroke-width="1"/><text x="97.73" y="408.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444444">1.0</text><line x1="236.36" y1="50.40" x2="236.36" y2="390.00" stroke="#e5e5e5" stroke-width="1"/><text x="236.36" y="408.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444444">1.5</text><line x1="375.00" y1="50.40" x2="375.00" y2="390.00" stroke="#e5e5e5" stroke-width="1"/><text x="375.00" y="408.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444444">2.0</text><line x1="513.64" y1="50.40" x2="513.64" y2="390.00" stroke="#e5e5e5" stroke-width="1"/><text x="513.64" y="408.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444444">2.5</text><line x1="652.27" y1="50.40" x2="652.27" y2="390.00" stroke="#e5e5e5" stroke-width="1"/><text x="652.27" y="408.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#444444">3.0</text><line x1="70.00" y1="374.56" x2="680.00" y2="374.56" stroke="#e5e5e5" stroke-width="1"/><text x="64.00" y="378.76" text-anchor="end" font-family="sans-serif" font-size="12" fill="#444444">2</text><line x1="70.00" y1="295.40" x2="680.00" y2="295.40" stroke="#e5e5e5" stroke-width="1"/><text x="64.00" y="299.60" text-anchor="end" font-family="sans-serif" font-size="12" fill="#444444">3</text><line x1="70.00" y1="216.24" x2="680.00" y2="216.24" stroke="#e5e5e5" stroke-width="1"/><text x="64.00" y="220.44" text-anchor="end" font-family="sans-serif" font-size="12" fill="#444444">4</text><line x1="70.00" y1="137.08" x2="680.00" y2="137.08" stroke="#e5e5e5" stroke-width="1"/><text x="64.00" y="141.28" text-anchor="end" font-family="sans-serif" font-size="12" fill="#444444">5</text><line x1="70.00" y1="57.92" x2="680.00" y2="57.92" stroke="#e5e5e5" stroke-width="1"/><text x="64.00" y="62.12" text-anchor="end" font-family="sans-serif" font-size="12" fill="#444444">6</text><g clip-path="url(#sciengjs-5-clip0)"><path d="M97.73 374.56 L375.00 208.33 L652.27 65.84" fill="none" stroke="#1f77b4" stroke-width="2"/></g>
+<text x="350.00" y="34.40" text-anchor="middle" font-family="sans-serif" font-size="14.399999999999999" fill="#444444">Flow</text>
+
+</svg></div>
+<blockquote>
+<p>A quote with <code>code</code> and a list:</p>
+</blockquote>
+<ol>
+<li>first</li>
+<li>second
+<ul>
+<li>nested</li>
+</ul>
+</li>
+</ol>
+<hr>
+<pre><code class="language-js">const raw = &quot;&lt;script&gt;alert(1)&lt;/script&gt;&quot;;
+</code></pre>
+</main>
+</body></html>

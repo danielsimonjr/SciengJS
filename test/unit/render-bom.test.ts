@@ -29,6 +29,7 @@ const FORMAT: Record<InputType, OutputFormat> = {
   glb: "stl",
   cad: "glb",
   html: "md",
+  markdown: "html",
 };
 
 const TEXT_TYPES = INPUT_TYPES.filter((t) => !(BINARY_INPUT_TYPES as readonly string[]).includes(t));
@@ -43,7 +44,7 @@ const echo = async (type: InputType, source: string | Uint8Array, config = {}): 
 
 describe("the byte order mark of a text source", () => {
   test("the table covers every text input type", () => {
-    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "sysml", "wavedrom", "cad", "html"]);
+    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "sysml", "wavedrom", "cad", "html", "markdown"]);
   });
 
   for (const type of TEXT_TYPES) {
