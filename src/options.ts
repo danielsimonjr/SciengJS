@@ -2,6 +2,7 @@ import { MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE } from "./browser/input.ts";
 import { RenderError } from "./errors.ts";
 import { describeNumber, inRange, type NumberRange } from "./range.ts";
 import { TABLE_TYPES } from "./plot/table.ts";
+import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "./plot/touchstone.ts";
 import type { RenderOptions } from "./types.ts";
 
 /** An option that is true or false. */
@@ -94,6 +95,12 @@ const TABLE = {
   header: bool("The first record holds the column names. The default is true. Without a header, the name of column N is `column N`."),
   title: str(1, TABLE_TITLE_MAX, "The title of the figure."),
 } as const;
+const TOUCHSTONE = {
+  ports: num({ integer: true, min: 1, max: MAX_TOUCHSTONE_PORTS }, "The port count of the file. Without it, the count comes from the first data line."),
+  view: oneOf(TOUCHSTONE_VIEWS, "The value of the vertical axis: the magnitude in dB, the phase in degrees or the VSWR. The default is `db`."),
+  params: str(1, TOUCHSTONE_PARAMS_MAX, "The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view."),
+  title: str(1, TABLE_TITLE_MAX, "The title of the figure."),
+} as const;
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
 } as const;
@@ -178,6 +185,13 @@ export const OPTION_TABLE = freezeDeep({
   "bpmn:webp": IMAGE,
   "bpmn:jpeg": IMAGE,
   "bpmn:pdf": NONE,
+  "touchstone:svg": TOUCHSTONE,
+  "touchstone:png": { ...TOUCHSTONE, scale: SCALE },
+  "touchstone:webp": { ...TOUCHSTONE, ...IMAGE },
+  "touchstone:jpeg": { ...TOUCHSTONE, ...IMAGE },
+  "touchstone:pdf": TOUCHSTONE,
+  "touchstone:html": TOUCHSTONE,
+  "touchstone:json": TOUCHSTONE,
   "step:html": { linearUnit: LINEAR_UNIT },
   "step:png": { ...MODEL_PNG, linearUnit: LINEAR_UNIT },
   "step:webp": { ...MODEL_PNG, quality: QUALITY, linearUnit: LINEAR_UNIT },

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 596,
+  "totalFiles": 601,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 188,
+    "build-entry": 189,
     "test-only": 0,
     "orphan": 7,
-    "test": 353,
+    "test": 357,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 195,
-    "tests": 353
+    "src": 196,
+    "tests": 357
   },
   "byPackage": {
-    "(root)": 408,
-    "@danielsimonjr/sciengjs": 188
+    "(root)": 412,
+    "@danielsimonjr/sciengjs": 189
   },
   "files": [
     {
@@ -180,7 +180,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 58
+      "loc": 59
     },
     {
       "file": "src/browser/cdp.ts",
@@ -285,7 +285,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 141
+      "loc": 148
     },
     {
       "file": "src/chem/backend-pdf.ts",
@@ -936,14 +936,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 322
+      "loc": 336
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 193
+      "loc": 200
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -978,7 +978,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 42
+      "loc": 52
     },
     {
       "file": "src/plot/control.ts",
@@ -992,7 +992,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 11
+      "loc": 13
     },
     {
       "file": "src/plot/plotter.ts",
@@ -1030,6 +1030,13 @@
       "loc": 76
     },
     {
+      "file": "src/plot/touchstone.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 411
+    },
+    {
       "file": "src/range.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1055,7 +1062,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 184
+      "loc": 191
     },
     {
       "file": "src/sarif.ts",
@@ -1307,7 +1314,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 135
+      "loc": 136
     },
     {
       "file": "src/version.ts",
@@ -1492,6 +1499,13 @@
       "loc": 49
     },
     {
+      "file": "test/corpus/regenerate-touchstone.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 19
+    },
+    {
       "file": "test/corpus/regenerate-wavedrom.ts",
       "package": "(root)",
       "area": "tests",
@@ -1559,7 +1573,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 210
+      "loc": 211
     },
     {
       "file": "test/integration/markdown-pdf.test.ts",
@@ -1615,7 +1629,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 70
+      "loc": 71
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -2049,7 +2063,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 358
+      "loc": 365
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -2112,7 +2126,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 216
+      "loc": 218
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -2455,7 +2469,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 126
+      "loc": 134
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -2728,7 +2742,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 98
+      "loc": 99
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -3302,7 +3316,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 301
+      "loc": 309
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -3396,6 +3410,27 @@
       "loc": 93
     },
     {
+      "file": "test/unit/plot-touchstone-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 107
+    },
+    {
+      "file": "test/unit/plot-touchstone-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 218
+    },
+    {
+      "file": "test/unit/plot-touchstone.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 581
+    },
+    {
       "file": "test/unit/process-group.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -3484,7 +3519,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 107
+      "loc": 108
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -3526,7 +3561,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 159
+      "loc": 160
     },
     {
       "file": "test/unit/structure-json.test.ts",

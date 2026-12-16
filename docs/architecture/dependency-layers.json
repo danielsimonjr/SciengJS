@@ -390,6 +390,14 @@
             ]
           },
           {
+            "file": "./plot/touchstone.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_PORTS",
+              "TOUCHSTONE_PARAMS_MAX",
+              "TOUCHSTONE_VIEWS"
+            ]
+          },
+          {
             "file": "./types.ts",
             "imports": [
               "RenderOptions"
@@ -2149,6 +2157,12 @@
           },
           {
             "file": "../bpmn/model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/touchstone.ts",
             "imports": [
               "*"
             ]
@@ -6969,7 +6983,7 @@
         ]
       },
       "src/plot/backend-json.ts": {
-        "description": "Renders plot, csv or tsv to json: the plot schema of the structure output. The reader checks the figure. The",
+        "description": "Renders plot, csv, tsv or touchstone to json: the plot schema of the structure output. The reader checks the figure. The",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -7022,7 +7036,7 @@
         ]
       },
       "src/plot/backend-pdf.ts": {
-        "description": "Renders plot, csv or tsv to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the ",
+        "description": "Renders plot, csv, tsv or touchstone to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The p",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -7145,6 +7159,13 @@
               "tableToFigure",
               "TableOptions"
             ]
+          },
+          {
+            "file": "./touchstone.ts",
+            "imports": [
+              "touchstoneToFigure",
+              "TouchstoneOptions"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -7209,7 +7230,7 @@
         ]
       },
       "src/plot/index.ts": {
-        "description": "Package entry point for plot (re-exports 29 symbols)",
+        "description": "Package entry point for plot (re-exports 41 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -7267,6 +7288,31 @@
             "typeOnly": true
           },
           {
+            "file": "./touchstone.ts",
+            "imports": [
+              "readTouchstone",
+              "touchstoneToFigure",
+              "magnitudeOf",
+              "toDb",
+              "toPhase",
+              "toVswr"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./touchstone.ts",
+            "imports": [
+              "TouchstoneData",
+              "TouchstoneOptions",
+              "TouchstoneFormat",
+              "TouchstoneParameter",
+              "TouchstoneUnit",
+              "TouchstoneView"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
             "file": "./ticks.ts",
             "imports": [
               "linearTicks",
@@ -7317,6 +7363,18 @@
           "tableToFigure",
           "TableFigure",
           "TableOptions",
+          "readTouchstone",
+          "touchstoneToFigure",
+          "magnitudeOf",
+          "toDb",
+          "toPhase",
+          "toVswr",
+          "TouchstoneData",
+          "TouchstoneOptions",
+          "TouchstoneFormat",
+          "TouchstoneParameter",
+          "TouchstoneUnit",
+          "TouchstoneView",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -7348,6 +7406,18 @@
           "tableToFigure",
           "TableFigure",
           "TableOptions",
+          "readTouchstone",
+          "touchstoneToFigure",
+          "magnitudeOf",
+          "toDb",
+          "toPhase",
+          "toVswr",
+          "TouchstoneData",
+          "TouchstoneOptions",
+          "TouchstoneFormat",
+          "TouchstoneParameter",
+          "TouchstoneUnit",
+          "TouchstoneView",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -7543,6 +7613,59 @@
         ],
         "constants": [
           "MAX_TICKS"
+        ]
+      },
+      "src/plot/touchstone.ts": {
+        "description": "The data of a Touchstone file. The index of a parameter is (row - 1) * ports + (column - 1), so the order is S11,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "parseCell",
+              "TableFigure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_TOUCHSTONE_RECORDS",
+          "MAX_TOUCHSTONE_LINE_CHARS",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS",
+          "magnitudeOf",
+          "toDb",
+          "toPhase",
+          "toVswr",
+          "readTouchstone",
+          "touchstoneToFigure"
+        ],
+        "interfaces": [
+          "TouchstoneOptions",
+          "TouchstoneData"
+        ],
+        "functions": [
+          "magnitudeOf",
+          "toDb",
+          "toPhase",
+          "toVswr",
+          "readTouchstone",
+          "touchstoneToFigure"
+        ],
+        "constants": [
+          "MAX_TOUCHSTONE_RECORDS",
+          "MAX_TOUCHSTONE_LINE_CHARS",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS"
         ]
       }
     },
@@ -10308,7 +10431,8 @@
         "src/plot/reader.ts",
         "src/plot/structure.ts",
         "src/plot/table.ts",
-        "src/plot/ticks.ts"
+        "src/plot/ticks.ts",
+        "src/plot/touchstone.ts"
       ]
     },
     {

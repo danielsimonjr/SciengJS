@@ -6,12 +6,12 @@ import { plotInput } from "./backend-svg.ts";
 import { plotToSvg } from "./plotter.ts";
 
 /**
- * Renders plot, csv or tsv to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of
+ * Renders plot, csv, tsv or touchstone to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the size of
  * the figure, so the pdf holds one page of vector paths and text. The only option is lenient. A figure side over
  * MAX_SIDE CSS pixels rejects with E_LIMIT before the browser starts: the browser prints a page of that size with no cause.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const { source, lenient } = plotInput(request, ["lenient"]);
+  const { source, lenient, warnings } = plotInput(request, ["lenient"]);
   const plot = plotToSvg(source, { lenient });
   if (plot.width > MAX_SIDE || plot.height > MAX_SIDE) {
     throw new RenderError(
@@ -20,5 +20,5 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     );
   }
   const draw = await drawSvgToPdf(plot.svg, request.settings);
-  return { bytes: draw.bytes, warnings: [...plot.warnings, ...draw.warnings] };
+  return { bytes: draw.bytes, warnings: [...warnings, ...plot.warnings, ...draw.warnings] };
 }

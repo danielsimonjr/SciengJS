@@ -61,7 +61,7 @@ The codebase is organized into the following modules:
 - **math**: 7 files
 - **mermaid**: 15 files
 - **mesh**: 35 files
-- **plot**: 12 files
+- **plot**: 13 files
 - **raster**: 2 files
 - **structure**: 3 files
 - **svg**: 1 file
@@ -202,6 +202,7 @@ The codebase is organized into the following modules:
 | `./errors.ts` | `RenderError` | Import |
 | `./range.ts` | `describeNumber, inRange, NumberRange` | Import |
 | `./plot/table.ts` | `TABLE_TYPES` | Import |
+| `./plot/touchstone.ts` | `MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS` | Import |
 | `./types.ts` | `RenderOptions` | Import (type-only) |
 
 **Exports:**
@@ -800,6 +801,7 @@ The codebase is organized into the following modules:
 | `../plot/plotter.ts` | `*` | Import |
 | `../sysml/parse.ts` | `*` | Import |
 | `../bpmn/model.ts` | `*` | Import |
+| `../plot/touchstone.ts` | `*` | Import |
 | `../mesh/cad-document.ts` | `*` | Import |
 
 **Exports:**
@@ -2341,7 +2343,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/backend-json.ts` - Renders plot, csv or tsv to json: the plot schema of the structure output. The reader checks the figure. The
+### `src/plot/backend-json.ts` - Renders plot, csv, tsv or touchstone to json: the plot schema of the structure output. The reader checks the figure. The
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2358,7 +2360,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/backend-pdf.ts` - Renders plot, csv or tsv to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The page has the 
+### `src/plot/backend-pdf.ts` - Renders plot, csv, tsv or touchstone to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The p
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2399,6 +2401,7 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./plotter.ts` | `plotToSvg` | Import |
 | `./table.ts` | `tableToFigure, TableOptions` | Import |
+| `./touchstone.ts` | `touchstoneToFigure, TouchstoneOptions` | Import |
 
 **Exports:**
 - Functions: `readPlotOptions`, `plotInput`, `render`
@@ -2425,7 +2428,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/index.ts` - Package entry point for plot (re-exports 29 symbols)
+### `src/plot/index.ts` - Package entry point for plot (re-exports 41 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2437,6 +2440,8 @@ The codebase is organized into the following modules:
 | `./structure.ts` | `PlotFigure` | Re-export (type-only) |
 | `./table.ts` | `tableToFigure` | Re-export |
 | `./table.ts` | `TableFigure, TableOptions` | Re-export (type-only) |
+| `./touchstone.ts` | `readTouchstone, touchstoneToFigure, magnitudeOf, toDb, toPhase, toVswr` | Re-export |
+| `./touchstone.ts` | `TouchstoneData, TouchstoneOptions, TouchstoneFormat, TouchstoneParameter, TouchstoneUnit, TouchstoneView` | Re-export (type-only) |
 | `./ticks.ts` | `linearTicks, logTicks, paddedRange` | Re-export |
 | `./control.ts` | `bode, step, impulse, poleZero, nyquist, rootLocus, checkTransferFunction, polynomialRoots` | Re-export |
 | `./control.ts` | `TransferFunction, Complex, ControlFigure, ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers` | Re-export (type-only) |
@@ -2446,9 +2451,12 @@ The codebase is organized into the following modules:
 
   ```text
   plotToSvg, PlotSvg, readPlotFigure, plotStructure, PlotFigure, tableToFigure, TableFigure,
-  TableOptions, linearTicks, logTicks, paddedRange, bode, step, impulse, poleZero, nyquist, rootLocus,
-  checkTransferFunction, polynomialRoots, TransferFunction, Complex, ControlFigure, ControlResult,
-  BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers
+  TableOptions, readTouchstone, touchstoneToFigure, magnitudeOf, toDb, toPhase, toVswr,
+  TouchstoneData, TouchstoneOptions, TouchstoneFormat, TouchstoneParameter, TouchstoneUnit,
+  TouchstoneView, linearTicks, logTicks, paddedRange, bode, step, impulse, poleZero, nyquist,
+  rootLocus, checkTransferFunction, polynomialRoots, TransferFunction, Complex, ControlFigure,
+  ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers,
+  RootLocusNumbers
   ```
 
 
@@ -2522,6 +2530,22 @@ The codebase is organized into the following modules:
 - Interfaces: `LogTick`
 - Functions: `paddedRange`, `linearTicks`, `logTicks`
 - Constants: `MAX_TICKS`
+
+---
+
+### `src/plot/touchstone.ts` - The data of a Touchstone file. The index of a parameter is (row - 1) * ports + (column - 1), so the order is S11,
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./table.ts` | `parseCell, TableFigure` | Import |
+
+**Exports:**
+- Interfaces: `TouchstoneOptions`, `TouchstoneData`
+- Types: `TouchstoneFormat`, `TouchstoneUnit`, `TouchstoneParameter`, `TouchstoneView`
+- Functions: `magnitudeOf`, `toDb`, `toPhase`, `toVswr`, `readTouchstone`, `touchstoneToFigure`
+- Constants: `MAX_TOUCHSTONE_RECORDS`, `MAX_TOUCHSTONE_LINE_CHARS`, `MAX_TOUCHSTONE_PORTS`, `TOUCHSTONE_PARAMS_MAX`, `TOUCHSTONE_VIEWS`
 
 ---
 
@@ -3394,15 +3418,15 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 84 files |
+| `src/errors` | 0 files | 85 files |
 | `src/worker/protocol` | 4 files | 56 files |
 | `src/graph/text` | 1 file | 29 files |
 | `src/svg/safe` | 1 file | 21 files |
 | `src/browser/render` | 12 files | 8 files |
 | `src/mermaid/browser` | 6 files | 13 files |
+| `src/check/stages` | 16 files | 2 files |
 | `src/mesh/backend-glb` | 8 files | 10 files |
 | `src/browser/backend-svg-image` | 17 files | 0 files |
-| `src/check/stages` | 15 files | 2 files |
 | `src/graph/backend-png` | 8 files | 9 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/mermaid/common` | 3 files | 12 files |
@@ -3413,17 +3437,17 @@ The codebase is organized into the following modules:
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/markdown/blocks` | 11 files | 1 file |
+| `src/options` | 6 files | 6 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/types` | 3 files | 9 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/read` | 3 files | 8 files |
-| `src/options` | 5 files | 6 files |
+| `src/plot/backend-svg` | 5 files | 6 files |
 | `src/plot/plotter` | 4 files | 7 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
 | `src/index` | 10 files | 0 files |
-| `src/plot/backend-svg` | 4 files | 6 files |
 | `src/sysml/parse` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
 | `src/worker/run` | 9 files | 1 file |
@@ -3597,7 +3621,7 @@ graph TD
         N98[plotter]
         N99[reader]
         N100[structure]
-        N101[...2 more]
+        N101[...3 more]
     end
 
     subgraph Raster
@@ -3764,17 +3788,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 596 |
+| Total Source Files | 601 |
 | Subsystems | 24 |
-| Total Lines of Code | 79725 |
-| Total Exports | 1480 |
-| Total Re-exports | 312 |
+| Total Lines of Code | 81140 |
+| Total Exports | 1509 |
+| Total Re-exports | 324 |
 | Total Classes | 13 |
-| Total Interfaces | 261 |
-| Total Functions | 631 |
+| Total Interfaces | 263 |
+| Total Functions | 637 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 201 |
+| Type-only Imports | 202 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

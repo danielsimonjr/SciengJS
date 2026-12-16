@@ -43,6 +43,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   sysml: { folders: ["sysml"], extension: ".sysml", expect: SVG },
   wavedrom: { folders: ["wavedrom"], extension: ".json", expect: SVG },
   bpmn: { folders: ["bpmn"], extension: ".bpmn", expect: SVG },
+  touchstone: { folders: ["touchstone"], extension: ".snp", expect: SVG },
   step: { folders: ["mesh"], extension: ".step", expect: { kind: "entry", json: "expected.json" } },
   iges: { folders: ["mesh"], extension: ".igs", expect: { kind: "entry", json: "expected.json" } },
   brep: { folders: ["mesh"], extension: ".brep", expect: { kind: "entry", json: "expected.json" } },

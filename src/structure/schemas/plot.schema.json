@@ -21,7 +21,8 @@
       "enum": [
         "plot",
         "csv",
-        "tsv"
+        "tsv",
+        "touchstone"
       ]
     },
     "title": {

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 596,
+    "totalFiles": 601,
     "totalModules": 3,
-    "totalExports": 1480
+    "totalExports": 1509
   },
   "modules": {
     "tools": {
@@ -2153,6 +2153,13 @@
           },
           {
             "file": "src/bpmn/model.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
             "imports": [
               "*"
             ],
@@ -6341,6 +6348,15 @@
             "typeOnly": false
           },
           {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_PORTS",
+              "TOUCHSTONE_PARAMS_MAX",
+              "TOUCHSTONE_VIEWS"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/types.ts",
             "imports": [
               "RenderOptions"
@@ -6617,6 +6633,14 @@
               "TableOptions"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "touchstoneToFigure",
+              "TouchstoneOptions"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -6716,6 +6740,30 @@
             "typeOnly": true
           },
           {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "readTouchstone",
+              "touchstoneToFigure",
+              "magnitudeOf",
+              "toDb",
+              "toPhase",
+              "toVswr"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "TouchstoneData",
+              "TouchstoneOptions",
+              "TouchstoneFormat",
+              "TouchstoneParameter",
+              "TouchstoneUnit",
+              "TouchstoneView"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "src/plot/ticks.ts",
             "imports": [
               "linearTicks",
@@ -6764,6 +6812,18 @@
           "tableToFigure",
           "TableFigure",
           "TableOptions",
+          "readTouchstone",
+          "touchstoneToFigure",
+          "magnitudeOf",
+          "toDb",
+          "toPhase",
+          "toVswr",
+          "TouchstoneData",
+          "TouchstoneOptions",
+          "TouchstoneFormat",
+          "TouchstoneParameter",
+          "TouchstoneUnit",
+          "TouchstoneView",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -6918,6 +6978,46 @@
           "paddedRange",
           "linearTicks",
           "logTicks"
+        ]
+      },
+      "src/plot/touchstone.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/table.ts",
+            "imports": [
+              "parseCell",
+              "TableFigure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_TOUCHSTONE_RECORDS",
+          "MAX_TOUCHSTONE_LINE_CHARS",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS",
+          "TouchstoneFormat",
+          "TouchstoneUnit",
+          "TouchstoneParameter",
+          "TouchstoneView",
+          "TouchstoneOptions",
+          "TouchstoneData",
+          "magnitudeOf",
+          "toDb",
+          "toPhase",
+          "toVswr",
+          "readTouchstone",
+          "touchstoneToFigure"
         ]
       },
       "src/range.ts": {
@@ -9376,6 +9476,32 @@
             "imports": [
               "escapeHtml",
               "reviewPage"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-touchstone.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/plot/plotter.ts",
+            "imports": [
+              "plotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "touchstoneToFigure",
+              "TouchstoneOptions"
             ],
             "typeOnly": false
           }
@@ -18405,6 +18531,139 @@
         ],
         "exports": []
       },
+      "test/unit/plot-touchstone-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/plot/plotter.ts",
+            "imports": [
+              "plotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "readTouchstone",
+              "touchstoneToFigure",
+              "TouchstoneOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/plot-touchstone-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "checkSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "capabilitiesWithRegistry",
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "findPair"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "realFiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/plot-touchstone.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_LINE_CHARS",
+              "MAX_TOUCHSTONE_RECORDS",
+              "magnitudeOf",
+              "readTouchstone",
+              "toDb",
+              "toPhase",
+              "toVswr",
+              "touchstoneToFigure",
+              "TouchstoneOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/process-group.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -20975,19 +21234,19 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 596,
-    "totalSourceFiles": 596,
+    "totalTypeScriptFiles": 601,
+    "totalSourceFiles": 601,
     "totalModules": 3,
-    "totalLinesOfCode": 79725,
-    "totalExports": 1480,
-    "entryRoots": 187,
-    "reachableFiles": 188,
+    "totalLinesOfCode": 81140,
+    "totalExports": 1509,
+    "entryRoots": 188,
+    "reachableFiles": 189,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 201,
+    "totalTypeOnlyImports": 202,
     "noImporterFileCount": 8,
     "unusedExportsCount": 89,
     "circularDepsTruncated": false,
@@ -20996,12 +21255,12 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 261,
-    "totalFunctions": 631,
+    "totalInterfaces": 263,
+    "totalFunctions": 637,
     "totalTypeGuards": 14,
     "totalEnums": 0,
-    "totalConstants": 194,
-    "totalReExports": 312
+    "totalConstants": 199,
+    "totalReExports": 324
   },
   "reachability": {
     "roots": [
@@ -21142,6 +21401,7 @@
       "src/plot/structure.ts",
       "src/plot/table.ts",
       "src/plot/ticks.ts",
+      "src/plot/touchstone.ts",
       "src/range.ts",
       "src/raster/warnings.ts",
       "src/registry.ts",
@@ -21193,7 +21453,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 188,
+    "reachableCount": 189,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

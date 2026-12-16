@@ -176,6 +176,13 @@ export const DEFAULT_REGISTRY: Registry = {
   "bpmn:pdf": { backend: "bpmn/graph+browser/chromium", moduleUrl: backendUrl("bpmn/backend-pdf") },
   "bpmn:webp": { backend: "bpmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "bpmn:jpeg": { backend: "bpmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "touchstone:svg": { backend: "plot/svg", moduleUrl: backendUrl("plot/backend-svg") },
+  "touchstone:png": { backend: "plot/svg+raster/resvg", moduleUrl: backendUrl("plot/backend-png") },
+  "touchstone:webp": { backend: "plot/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "touchstone:jpeg": { backend: "plot/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "touchstone:pdf": { backend: "plot/svg+browser/chromium", moduleUrl: backendUrl("plot/backend-pdf") },
+  "touchstone:html": { backend: "plot/plotly", moduleUrl: backendUrl("plot/backend-html") },
+  "touchstone:json": { backend: "plot/structure", moduleUrl: backendUrl("plot/backend-json") },
 };
 
 /** Builds the registry key of a pair. */

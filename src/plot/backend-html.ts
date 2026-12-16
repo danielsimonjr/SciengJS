@@ -4,11 +4,11 @@ import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { plotInput } from "./backend-svg.ts";
 import { readPlotFigure } from "./reader.ts";
 
-/** Renders plot, csv or tsv to html: one standalone page that loads the pinned Plotly build and draws the figure. The page title is the figure title, or "plot". */
+/** Renders plot, csv, tsv or touchstone to html: one standalone page that loads the pinned Plotly build and draws the figure. The page title is the figure title, or "plot". */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const { source, lenient } = plotInput(request, ["lenient"]);
+  const { source, lenient, warnings: first } = plotInput(request, ["lenient"]);
   const { figure, warnings } = readPlotFigure(source, { lenient });
   const title = (figure.layout.title as { text?: unknown } | undefined)?.text;
   const html = plotlyPageHtml(figure, PLOTLY_CDN_URL, PLOTLY_SRI, typeof title === "string" && title !== "" ? title : "plot");
-  return { bytes: new TextEncoder().encode(html), warnings };
+  return { bytes: new TextEncoder().encode(html), warnings: [...first, ...warnings] };
 }

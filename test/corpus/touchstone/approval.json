@@ -1,0 +1,10 @@
+{
+  "entries": [
+    { "source": "antenna.snp", "options": { "view": "vswr", "title": "Antenna VSWR" } },
+    { "source": "coupler.snp", "options": { "params": "S11,S21,S31,S41" } },
+    { "source": "divider.snp", "options": { "view": "phase", "params": "S21,S31,S23" } },
+    { "source": "filter-db.snp", "options": { "params": "S11,S21" } },
+    { "source": "filter-ma.snp", "options": { "params": "S11,S21", "title": "Low-pass filter <order 3>" } },
+    { "source": "filter-ri.snp", "options": {} }
+  ]
+}
