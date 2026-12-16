@@ -84,6 +84,12 @@ const ROUTES: Record<string, (t: number, u: number) => string> = {
     `<style>@font-face{font-family:x;src:url(http://127.0.0.1:${t}/f.woff)}body{font-family:x;background:url(http://127.0.0.1:${t}/bg.png)}@import url(http://127.0.0.1:${t}/i.css);</style><link rel="stylesheet" href="http://127.0.0.1:${t}/l.css">`,
   "prerender and speculation rules": (t) =>
     `<link rel="prerender" href="http://127.0.0.1:${t}/pr"><script type="speculationrules">{"prerender":[{"source":"list","urls":["http://127.0.0.1:${t}/sr"]}],"prefetch":[{"source":"list","urls":["http://127.0.0.1:${t}/sp"]}]}</script>`,
+  "XMLHttpRequest, async and sync": (t) =>
+    `<script>try{const x=new XMLHttpRequest();x.open("GET","http://127.0.0.1:${t}/xa");x.send()}catch(e){}try{const y=new XMLHttpRequest();y.open("POST","http://127.0.0.1:${t}/xs",false);y.send("x")}catch(e){}</script>`,
+  "a pop-up window and a form to a new window": (t) =>
+    `<form id="f" method="post" target="_blank" action="http://127.0.0.1:${t}/form"><input name="a" value="b"></form><script>try{window.open("http://127.0.0.1:${t}/pop")}catch(e){}try{window.open("http://127.0.0.1:${t}/pop2","w","popup")}catch(e){}try{document.getElementById("f").submit()}catch(e){}</script>`,
+  "an http frame, an object and an embed": (t) =>
+    `<iframe src="http://127.0.0.1:${t}/frame"></iframe><iframe srcdoc="&lt;img src=&quot;http://127.0.0.1:${t}/inner&quot;&gt;"></iframe><object data="http://127.0.0.1:${t}/obj"></object><embed src="http://127.0.0.1:${t}/emb">`,
   "FTP and other schemes": (t) =>
     `<img src="ftp://127.0.0.1:${t}/x"><iframe src="ftp://127.0.0.1:${t}/y"></iframe><img src="gopher://127.0.0.1:${t}/z">`,
 };

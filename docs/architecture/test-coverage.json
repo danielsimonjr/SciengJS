@@ -1,19 +1,19 @@
 {
   "metadata": {
     "totalSourceFiles": 143,
-    "totalTestFiles": 222,
-    "testedCount": 109,
-    "untestedCount": 34,
-    "coveragePercent": "76.2",
+    "totalTestFiles": 225,
+    "testedCount": 113,
+    "untestedCount": 30,
+    "coveragePercent": "79.0",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 143,
-      "testedActive": 109,
-      "activeUntested": 34,
+      "testedActive": 113,
+      "activeUntested": 30,
       "excludedTotal": 0,
-      "percent": "76.2",
+      "percent": "79.0",
       "breakdown": {
-        "active_untested": 34
+        "active_untested": 30
       }
     }
   },
@@ -23,7 +23,6 @@
     "src/graph/index.ts",
     "src/html/backend-md.ts",
     "src/html/index.ts",
-    "src/math/font-ranges.ts",
     "src/math/source.ts",
     "src/mermaid/backend-pdf.ts",
     "src/mermaid/backend-png.ts",
@@ -31,7 +30,6 @@
     "src/mermaid/index.ts",
     "src/mermaid/line-reader.ts",
     "src/mesh/holes.ts",
-    "src/mesh/viewer-script.ts",
     "src/plot/backend-html.ts",
     "src/plot/backend-png.ts",
     "src/plot/backend-svg.ts",
@@ -41,8 +39,6 @@
     "src/sysml/index.ts",
     "src/tex/backend-pdf.ts",
     "src/tex/index.ts",
-    "src/tex/run.ts",
-    "src/tex/wasm.ts",
     "src/worker/entry.ts",
     "src/worker/wasm-limit.ts",
     "trials/t1-graph/compare-layout.mjs",
@@ -86,6 +82,7 @@
     "src/math/backend-pdf.ts",
     "src/math/backend-png.ts",
     "src/math/backend-svg.ts",
+    "src/math/font-ranges.ts",
     "src/math/index.ts",
     "src/math/tex.ts",
     "src/mermaid/browser.ts",
@@ -121,6 +118,7 @@
     "src/mesh/section-index.ts",
     "src/mesh/stl.ts",
     "src/mesh/threemf.ts",
+    "src/mesh/viewer-script.ts",
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
     "src/nesting.ts",
@@ -151,11 +149,13 @@
     "src/tex/host.ts",
     "src/tex/preamble.ts",
     "src/tex/render.ts",
+    "src/tex/run.ts",
     "src/tex/specials.ts",
     "src/tex/stage.ts",
     "src/tex/tfm.ts",
     "src/tex/type1.ts",
     "src/tex/vfs.ts",
+    "src/tex/wasm.ts",
     "src/timer.ts",
     "src/types.ts",
     "src/version.ts",
@@ -476,7 +476,9 @@
       "test/unit/math-backends.test.ts",
       "test/unit/math-char-limit.test.ts"
     ],
-    "src/math/font-ranges.ts": [],
+    "src/math/font-ranges.ts": [
+      "test/unit/math-font-ranges.test.ts"
+    ],
     "src/math/index.ts": [
       "test/unit/math-backends.test.ts"
     ],
@@ -684,9 +686,12 @@
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-finite.test.ts"
     ],
-    "src/mesh/viewer-script.ts": [],
+    "src/mesh/viewer-script.ts": [
+      "test/unit/mesh-viewer-script.test.ts"
+    ],
     "src/mesh/viewer.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-viewer-script.test.ts",
       "test/unit/mesh-viewer.test.ts"
     ],
     "src/mesh/wall-clearance.ts": [
@@ -893,7 +898,9 @@
       "test/unit/tex-font-missing.test.ts",
       "test/unit/tex-limits.test.ts"
     ],
-    "src/tex/run.ts": [],
+    "src/tex/run.ts": [
+      "test/unit/tex-run.test.ts"
+    ],
     "src/tex/specials.ts": [
       "test/unit/tex-specials.test.ts"
     ],
@@ -912,9 +919,12 @@
     ],
     "src/tex/vfs.ts": [
       "test/unit/tex-host-names.test.ts",
+      "test/unit/tex-run.test.ts",
       "test/unit/tex-vfs.test.ts"
     ],
-    "src/tex/wasm.ts": [],
+    "src/tex/wasm.ts": [
+      "test/unit/tex-run.test.ts"
+    ],
     "src/timer.ts": [
       "test/unit/options-contract.test.ts"
     ],
@@ -1472,6 +1482,9 @@
       "src/math/tex.ts"
     ],
     "test/unit/math-corpus.test.ts": [],
+    "test/unit/math-font-ranges.test.ts": [
+      "src/math/font-ranges.ts"
+    ],
     "test/unit/math-registry.test.ts": [
       "src/core.ts",
       "src/registry.ts"
@@ -1681,6 +1694,10 @@
       "src/mesh/file-unit.ts",
       "src/mesh/read.ts",
       "src/registry.ts"
+    ],
+    "test/unit/mesh-viewer-script.test.ts": [
+      "src/mesh/viewer-script.ts",
+      "src/mesh/viewer.ts"
     ],
     "test/unit/mesh-viewer.test.ts": [
       "src/core.ts",
@@ -1949,6 +1966,11 @@
     ],
     "test/unit/tex-render-budget.test.ts": [],
     "test/unit/tex-render-gate.test.ts": [],
+    "test/unit/tex-run.test.ts": [
+      "src/tex/run.ts",
+      "src/tex/wasm.ts",
+      "src/tex/vfs.ts"
+    ],
     "test/unit/tex-specials.test.ts": [
       "src/tex/specials.ts"
     ],
@@ -2027,10 +2049,6 @@
       "category": null
     },
     {
-      "file": "src/math/font-ranges.ts",
-      "category": null
-    },
-    {
       "file": "src/math/source.ts",
       "category": null
     },
@@ -2056,10 +2074,6 @@
     },
     {
       "file": "src/mesh/holes.ts",
-      "category": null
-    },
-    {
-      "file": "src/mesh/viewer-script.ts",
       "category": null
     },
     {
@@ -2096,14 +2110,6 @@
     },
     {
       "file": "src/tex/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/tex/run.ts",
-      "category": null
-    },
-    {
-      "file": "src/tex/wasm.ts",
       "category": null
     },
     {

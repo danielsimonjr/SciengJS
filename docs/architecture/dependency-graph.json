@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 497,
+    "totalFiles": 500,
     "totalModules": 3,
     "totalExports": 1127
   },
@@ -11637,6 +11637,24 @@
         ],
         "exports": []
       },
+      "test/unit/math-font-ranges.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/math/font-ranges.ts",
+            "imports": [
+              "MHCHEM_ALIASES",
+              "defineMhchemVariant",
+              "loadFontRanges"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/math-registry.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -13359,6 +13377,29 @@
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-viewer-script.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/viewer-script.ts",
+            "imports": [
+              "VIEWER_SCRIPT"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/viewer.ts",
+            "imports": [
+              "viewerPageHtml"
             ],
             "typeOnly": false
           }
@@ -15769,6 +15810,44 @@
         ],
         "exports": []
       },
+      "test/unit/tex-run.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/tex/run.ts",
+            "imports": [
+              "runProgram",
+              "EngineSymbols"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/wasm.ts",
+            "imports": [
+              "instantiate"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/vfs.ts",
+            "imports": [
+              "TexTree"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/tex-specials.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -16206,10 +16285,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 497,
-    "totalSourceFiles": 497,
+    "totalTypeScriptFiles": 500,
+    "totalSourceFiles": 500,
     "totalModules": 3,
-    "totalLinesOfCode": 64163,
+    "totalLinesOfCode": 64409,
     "totalExports": 1127,
     "entryRoots": 136,
     "reachableFiles": 137,
@@ -16220,7 +16299,7 @@
     "typeOnlyCircularDeps": 1,
     "totalTypeOnlyImports": 146,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 74,
+    "unusedExportsCount": 73,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
