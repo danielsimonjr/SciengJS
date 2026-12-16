@@ -49,6 +49,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `sysml` | the SysML v2 textual subset of section "SysML" | json | graph |
 | `cad` | the CSG document of section "CAD" | json | mesh |
 | `wavedrom` | the WaveJSON subset of section "WaveDrom" | svg, png, pdf | wavedrom, browser |
+| `vcd` | the four-state value change dump of section "VCD" | svg, png, pdf, json | wavedrom, browser |
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `stl` | STL, binary or ASCII | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
@@ -76,7 +77,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "bpmn" | "touchstone" | "newick"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json";
@@ -212,6 +213,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
+| `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
@@ -240,13 +242,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `sdf`, `cad` and `newick` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `sdf`, `cad`, `newick` and `vcd` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The six schemas
+#### The seven schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -258,8 +260,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
 | `tree` | `newick` | `nodes` |
 | `records` | `sdf` | `records`, each with its data fields |
+| `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree` or `records`. The root export has the TypeScript types of the six schemas, and the object `STRUCTURE_SCHEMAS` with the six schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records` or `waveform`. The root export has the TypeScript types of the seven schemas, and the object `STRUCTURE_SCHEMAS` with the seven schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -313,6 +316,16 @@ The `records` schema:
 - A data field has `name`, `value` and `line`. The lines of a value are joined with a line feed. The list keeps the order of the record.
 - The `json` output does not load the toolkit. Thus a Molfile that only the toolkit rejects gives a `json` output.
 
+The `waveform` schema:
+
+- `timescale` holds `value` (1, 10 or 100) and `unit` (`s`, `ms`, `us`, `ns`, `ps` or `fs`), when the dump gives a `$timescale` section.
+- `start` and `end` are the first time mark and the last time mark of the dump. Each time of the output is a count of timescale units.
+- `scopes` is the list of the scopes, the parent before its children. A scope has `name`, `kind` and `line`. A scope inside a scope has `parent`: the position of its parent in `scopes`. The list is flat, so that a deep tree needs no deep JSON.
+- `variables` is the list of the variables, in the order of the dump. A variable has `name`, `type`, `size`, `code`, `path` and `line`. The optional fields are `range` and `scope`, the position of its scope in `scopes`.
+- `window` holds `from`, `to` and `step`: the window that the options select, or the default window.
+- `signals` is the list of the selected signals. A signal has `name`, `path`, `size` and `wave`. `wave` has one character for each cell, with the characters `0`, `1`, `x`, `z`, `=` and `.` of section "WaveDrom". A vector has `data`: the hex text of each `=` cell, in sequence.
+- The output takes the options `signals`, `from`, `to` and `step` of the drawing, and it gives the same warnings.
+
 #### The version rule
 
 - The version of a schema is a positive integer. The first version is 1.
@@ -327,7 +340,7 @@ The `records` schema:
 - A number that is not finite rejects with `E_INPUT`, because JSON has no text for it.
 - An output over `maxMemoryMb` rejects with `E_LIMIT`. The writer counts the UTF-8 bytes of the text.
 - The writer is one module, `src/structure/write.ts`. Each `json` backend gives its object to that module. The text has an indent of two spaces and ends with a line feed.
-- The limits of the source stay the same. The limits are `maxSourceBytes`, the nesting limit, the limits of a CAD document and the limits of the table reader.
+- The limits of the source stay the same. The limits are `maxSourceBytes`, the nesting limit, the limits of a CAD document and the limits of the table reader. The VCD reader has its own limits.
 
 ### Subpath exports
 
@@ -344,13 +357,14 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./chem` | the source checks of SMILES and Molfile, the record reader of an SD file, and the structure drawing through OpenChemLib |
 | `./sysml` | the SysML v2 parser and its views |
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
+| `./vcd` | the VCD reader, the sampling of a window and the SVG render through the WaveDrom stage |
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree` or `records` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records` or `waveform` |
 
 ## Stages
 
@@ -366,7 +380,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | raster | `@resvg/resvg-wasm` | MPL-2.0 | the call wrapper |
 | html | `parse5` | MIT | the HTML to Markdown converter |
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
-| wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
+| wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram, and the VCD reader with its sampling |
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
 | markdown | (none) | (none) | the Markdown reader and the document builder |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
@@ -420,7 +434,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, bpmn, newick, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, vcd, bpmn, newick, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -935,6 +949,121 @@ A top-level key other than `signal` gives a warning, not an error, and the diagr
 - The `pdf` output prints the SVG in the browser stage, on one page of the diagram size. A side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. A render with no browser path rejects with `E_STAGE_MISSING`.
 - The `svg` and `pdf` outputs take no option.
 - The edge arrows, the `head` and `foot` texts and the `config` scale are part 2 of the feature. The `reg` and `assign` diagrams are out of scope.
+
+### VCD
+
+The input type `vcd` draws a window of a value change dump as a timing diagram. A simulator of digital hardware writes the dump (IEEE 1364, the four-state format).
+
+#### VCD decisions
+
+- The owner of the project asked for the feature, so the demand is on record.
+- The reader is a reader of the engine (`src/vcd/reader.ts`), with no dependency.
+- The drawing is the drawing of the WaveDrom stage. The sampling gives the rows of the diagram to `drawWaveDiagram` in the signal form of `src/wavedrom/reader.ts`. The stage writes no WaveJSON text and parses none.
+- A dump can be larger than `maxSourceBytes` (10 MB by default). Such a dump rejects with `E_LIMIT`, so the feature helps for a small dump or for a part of a dump.
+- The owner can change each decision of this section. These decisions took the smaller and safer option:
+  - The extended VCD is out of scope. A value character other than `0`, `1`, `x` and `z` rejects.
+  - The diagram shows no real variable and no string variable. Their value changes are skipped with one warning.
+  - The rows are a flat list. The diagram draws no group for a scope and no time axis.
+  - A name in `signals` that fits two variables rejects. The reader does not select one of them.
+
+#### VCD source
+
+- The source is a text of words. A space, a tab, a carriage return or a line feed is between two words.
+- The header is a list of sections. A section starts with a keyword and ends with the word `$end`.
+  - `$timescale` holds a number (1, 10 or 100) and a unit (`s`, `ms`, `us`, `ns`, `ps` or `fs`), as one word or as two words.
+  - `$scope <kind> <name> $end` opens a scope. `$upscope $end` closes the last open scope. Scopes nest.
+  - `$var <type> <size> <code> <name> [range] $end` declares a variable in the open scope, or at the top level.
+    - `<size>` is the number of bits. `<code>` is the identifier code: 1 or more printable ASCII characters.
+    - `[range]` is a bit select or a part select, for example `[7:0]`. The range is its own word or the end of the name word.
+    - Two variables can share one code. Then the two variables must have the same size, and each value change is a change of the two.
+  - `$comment`, `$date` and `$version` are read and dropped.
+  - `$enddefinitions $end` ends the header. Each other keyword in the header gives one warning, and the reader skips its section.
+- The body is a list of time marks and value changes.
+  - `#<time>` sets the time: a whole number of timescale units. A time cannot be less than the time before it.
+  - A scalar change is one value character and the code, in one word, for example `1!`.
+  - A vector change is `b`, the bits, a space and the code, for example `b1010 !`.
+    - A value with fewer bits than the variable is extended on the left. The new bits are `x` or `z` when that character is its first bit. In each other case they are `0`.
+    - A value with more bits than the variable rejects.
+  - A scalar change of a vector is the same as a vector change with one bit.
+  - The value characters are `0`, `1`, `x` and `z`. The capital letters `X`, `Z` and `B` are read as the small letters.
+  - A real change (`r<number> <code>`) and a string change (`s<text> <code>`) are skipped. The first one gives one warning.
+  - `$dumpvars`, `$dumpall`, `$dumpon` and `$dumpoff` open a list of changes that ends with `$end`. The reader reads the changes as each other change.
+  - A `$comment` section in the body is dropped.
+  - A change before the first time mark has the time 0.
+- The start of the dump is its first time mark. The end of the dump is its last time mark. A dump with no time mark has the start 0 and the end 0.
+
+#### VCD options
+
+Each pair of `vcd` takes these options. The `png`, `webp` and `jpeg` pairs take their image options also.
+
+| Option | Value | Default |
+|---|---|---|
+| `signals` | a comma list of names | the first 8 variables that the diagram can show, in the order of the dump |
+| `from` | the first time of the window, a whole number from 0 | the start of the dump |
+| `to` | the time where the window ends, a whole number above `from` | `from` plus 32 steps, but not more than the end of the dump plus 1 step |
+| `step` | the time of one cell, a whole number from 1 | the smallest gap between two changes in the window |
+
+- An item of `signals` is the path of a variable, or its name. The path is the names of its scopes and its name, with a `.` between them, for example `top.cpu.clk`.
+  - The item can have the range at its end, for example `data[7:0]`.
+  - The reader looks for a variable with that path first. With no such variable, the reader looks for the variables with that name.
+  - An item that fits no variable rejects with `E_INPUT`. A name that fits two or more variables rejects with `E_INPUT`, and the message gives two of the paths.
+  - A selected variable must have a type other than `real`, `realtime` and `string`, and a size from 1 to 1024 bits.
+  - The default selection ignores each variable that the diagram cannot show. When the dump holds more such variables than 8, the render gives a warning with the two counts.
+- The window is the times from `from` up to, but not including, `to`. `from` after the end of the dump rejects with `E_INPUT`, and `to` at or before `from` rejects with `E_INPUT`.
+- The default of `step` reads the times at which a selected signal changes its value.
+  - With `to`, the step is the smallest gap between two such times in the window. With fewer than two such times, the step gives 32 cells.
+  - Without `to`, the step is the smallest gap between two of the first 33 such times at or after `from`. With fewer than two such times, the step is 1.
+  - A default step that gives more than 512 cells becomes the smallest step that gives 512 cells or fewer. The render then gives a warning.
+- A window of more than 512 cells from the options of the caller rejects with `E_LIMIT`.
+
+#### VCD sampling
+
+- The diagram has one row for each selected signal, in the order of `signals`, and one cell for each step.
+- A cell shows the value of the signal at the start of the cell. The value is that of the last change at or before that time.
+- A signal with no change at or before the start of a cell shows an unknown value there.
+- A change inside a cell shows at the start of the next cell.
+- Two or more changes of a signal inside one cell hide a value. The render gives one warning for each such signal. The warning names the signal and the start time of the first such cell.
+- Two changes of a signal at one time are one change, and the last value counts. A change to the same value is no change.
+- A signal of 1 bit shows as a level: `0`, `1`, `x` (unknown) or `z` (high impedance), as in section "WaveDrom".
+- A signal of 2 or more bits shows as a bus value. The label of the value is its hex text, with no prefix.
+  - A hex digit holds 4 bits. A digit with an `x` bit is `x`. A digit with a `z` bit and no `x` bit is `z`.
+  - A new value starts a new bus value. The same value continues its bus value.
+- The name of a row is the name of the variable with its range. When two rows have the same name, each of them shows its path.
+
+#### VCD limits and rejections
+
+The reader makes one linear scan of the source. It keeps only the changes of the selected signals inside the window. A source over a limit rejects with `E_LIMIT`:
+
+- the nesting of the scopes: 32 levels;
+- the scopes and the variables of the header together: 65536;
+- the characters of one word of the header (a kind, a type, a name, a range or a code): 256;
+- the selected signals: 64;
+- the bits of a selected signal: 1024;
+- the cells of one row: 512;
+- the kept changes of the selected signals: 65536;
+- a time, and an end of the window: 9007199254740991.
+
+The reader rejects each of these sources with `E_INPUT`, with the line and the column of the word:
+
+- a section with no `$end`, and a header with no `$enddefinitions`;
+- a `$timescale` with a number or a unit outside the lists above;
+- a `$var` with a size that is not a whole number, or with no code or no name;
+- a `$var` with a word after the name that is not a range;
+- an `$upscope` with no open scope;
+- a time that is not a whole number, and a time less than the time before it;
+- a value change with a code that the header does not declare, with no code, or with a value character outside the list above;
+- a vector value with more bits than its variable;
+- two variables that share one code and have different sizes;
+- a word in the body that is none of the items of section "VCD source".
+
+A dump with no variable that the diagram can show rejects with `E_INPUT`.
+
+#### VCD outputs
+
+- The `svg`, `png` and `pdf` outputs come from the WaveDrom stage, with the rules of section "WaveDrom outputs". Each name and each label goes through `escapeXml`, and the document goes through `sanitizeSvg`.
+- The `webp` and `jpeg` outputs come from the browser stage, as for each input type that has `png`.
+- The `json` output is the `waveform` schema of section "Structure output".
+- The check mode runs the reader and the sampling with the default options. Each fault has its line and its column.
 
 ### BPMN
 
@@ -1514,6 +1643,10 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - The rest of a line keeps the rule of the old expressions: a rest that holds CR, LF, U+2028 or U+2029 does not match.
   - A test counts the steps of each line shape at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
   - The other expressions of `src/mermaid` and `src/sysml` have no two quantifiers next to each other that can match the same characters. Each is anchored, so one start position is tried.
+- VCD: the reader (`src/vcd/reader.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
+  - A map gives the variables of an identifier code, so a value change costs one lookup.
+  - The sampling reads each kept change one time and each cell one time.
+  - A test counts the steps of a header and of a list of changes at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - BPMN: the XML reader (`src/bpmn/xml.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
   - The reader reads a character a fixed number of times at most. The reads are the character check, the search for an end, and the copy.
   - A namespace prefix has a stack of its declarations. An element that closes removes its declarations, so a prefix lookup costs one step.
