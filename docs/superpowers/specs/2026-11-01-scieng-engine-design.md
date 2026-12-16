@@ -47,6 +47,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `cad` | the CSG document of section "CAD" | json | mesh |
 | `wavedrom` | the WaveJSON subset of section "WaveDrom" | svg, png, pdf | wavedrom, browser |
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf, svg, pdf | mesh, browser |
+| `stl` | STL, binary or ASCII | html, png, glb, dxf, svg, pdf | mesh, browser |
+| `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `html` | an HTML document | png, pdf, md | browser, html |
 
@@ -67,13 +69,13 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 ```ts
 export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml" | "wavedrom"
-  | "step" | "iges" | "brep" | "cad" | "html";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html";
 
 export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges and brep
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl and glb
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -110,7 +112,7 @@ export function capabilities(config?: Partial<SciengConfig>): Promise<Capability
 ```
 
 - `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers the resource limits, for example the source size (`maxSourceBytes`) and the memory of the render worker (`maxMemoryMb`: the heap and the WebAssembly memory).
-- A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges` and `brep` are bytes, and `render` does not change them.
+- A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges`, `brep`, `stl` and `glb` are bytes, and `render` does not change them.
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
 
@@ -176,6 +178,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
+| `stl`, `glb` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
 
 #### Diagnostics of a render
 
@@ -281,7 +284,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./plot` | the SVG plotter and the Plotly JSON reader |
 | `./sysml` | the SysML v2 parser and its views |
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
-| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
+| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
@@ -417,11 +420,13 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
 - STEP, IGES and BREP go through `occt-import-js` (`ReadStepFile`, `ReadIgesFile`, `ReadBrepFile`). The result is a list of meshes in the form that Three.js loads.
 - A CAD document goes through `manifold-3d` for the solid operations.
+- An STL file and a glTF binary file go through the readers of the engine, with no other package. The section "STL and glTF binary" gives the rules.
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
-- CAD documents only: an STL file (`stl`) and a 3MF file (`3mf`).
+- CAD documents and glTF binary files: an STL file (`stl`).
+- CAD documents only: a 3MF file (`3mf`).
 - CAD documents only: a Markdown report of the design for manufacture (`md`).
-- CAD documents, STEP, IGES and BREP files: a DXF drawing (`dxf`).
-- CAD documents, STEP, IGES and BREP files: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
+- CAD documents, STEP, IGES, BREP, STL and glTF binary files: a DXF drawing (`dxf`).
+- CAD documents, STEP, IGES, BREP, STL and glTF binary files: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
 - Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `dxf`, `md`, `svg` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
@@ -742,6 +747,56 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
 - The `dxf` output takes the option `z` only. Its coordinates are in millimeters, the default unit of the reader. The `linearUnit` option is not accepted by `dxf`.
 - The face colors of the source give the colour warning of the `dxf` output.
 
+### STL and glTF binary
+
+The input types `stl` and `glb` read a mesh file. The source is the file bytes. Each reader gives the mesh form of the STEP reader, so each output of a mesh works on it.
+
+- Pairs: `stl` goes to `html`, `png`, `glb`, `dxf`, `svg` and `pdf`. `glb` goes to `html`, `png`, `stl`, `dxf`, `svg` and `pdf`. A file does not go to its own format.
+- The `svg` and `pdf` outputs are the third-angle drawing of a STEP file, with the same rules and the same option `title`.
+- A check of an `stl` or `glb` source gives the diagnostic `I_NO_CHECK`, as for a STEP file.
+- Options: `html`, `glb` and `stl` take no option. `png` takes `width`, `height` and `scale`. `dxf` takes `z`. `svg` and `pdf` take `title`.
+- The readers keep the numbers of the file. They convert no unit. The `dxf` output reads the numbers as millimeters.
+- The `dxf` output follows the rules of a STEP file. The triangles are welded. A mesh that is not a closed solid rejects with `E_INPUT`.
+- Limits: the file size (`maxSourceBytes`), the triangle count (`maxCadFacets`) and the time of the render (`timeoutMs`).
+- Each reader checks each count and each offset against the byte length of the file before it allocates memory for the data. So a small file cannot make the reader allocate a large array.
+- A triangle count over `maxCadFacets` rejects with `E_LIMIT`. A file with no triangle rejects with `E_INPUT`.
+- A coordinate that is not a finite number rejects with `E_INPUT`.
+- The readers do not repair a mesh. They read no texture and no animation.
+- The readers do not read the normals of a file. The STL writer and the viewer page compute the normals from the triangles.
+
+STL:
+
+- A binary file has a header of 80 bytes, a facet count of 4 bytes and 50 bytes for each facet. The numbers are little-endian.
+- The reader first reads the file as binary. A file is binary when its length is exactly 84 bytes plus 50 bytes for each facet of its count. The reader does not trust the first word, because the header of a binary file can start with `solid`.
+- A file that is not binary and starts with the word `solid` is ASCII. Blanks before the word are permitted. Any other file rejects with `E_INPUT`, and the message gives the byte length and the facet count.
+- The reader ignores the header and the attribute word of each facet of a binary file. The mesh has the name `model`.
+- An ASCII file holds one or more solids. Each solid is one mesh, with the name of the solid, or `model` when the solid has no name. A name keeps its first 256 characters.
+- The ASCII grammar of a solid is `solid` and a name, then the facets, then `endsolid`. A facet is `facet normal` and three numbers, `outer loop`, three `vertex` lines of three numbers each, `endloop` and `endfacet`. The key words are read without regard to the case of the letters.
+- An ASCII number is a decimal number with an optional sign, fraction and exponent. Any other token, such as `nan`, `inf` or a hexadecimal number, rejects with `E_INPUT`.
+- An error of an ASCII file rejects with `E_INPUT` and gives the line. A file that ends before `endsolid` also rejects.
+- The ASCII reader reads each byte once. It allocates the room for the vertices from the byte length: a facet takes not less than 80 bytes of text.
+- The vertices of an STL mesh are not shared: each triangle has three vertices of its own.
+
+glTF binary:
+
+- The file has a header of 12 bytes: the magic `glTF`, the version 2 and the length of the file. A different magic, version or length rejects with `E_INPUT`.
+- The first chunk is the JSON chunk. The second chunk, when the file has one, is the binary chunk. The reader checks the length of each chunk against the length of the file. It ignores each later chunk.
+- The JSON chunk is UTF-8 text. Text that is not valid UTF-8 rejects with `E_INPUT`. Text that is not a JSON object rejects too. JSON text that nests deeper than `MAX_NESTING` rejects with `E_LIMIT` before the JSON parser runs.
+- The `asset.version` is `2.` and a minor number. An entry in `extensionsRequired` rejects with `E_INPUT`, and the message names the extension.
+- The reader makes no network request and reads no other file. A buffer or an image with a `uri` rejects with `E_INPUT`. A `data:` address rejects too. The one buffer is the binary chunk. A second buffer rejects.
+- An image in a buffer view is permitted, and the reader does not read it.
+- A buffer view is in the buffer, and an accessor is in its buffer view. The reader checks the offset, the count and the stride of each one before it reads a value. A value outside its range rejects with `E_INPUT`.
+- A sparse accessor rejects with `E_INPUT`. An accessor with no buffer view rejects too.
+- A primitive has the mode 4 (triangles), given or by default. Any other mode rejects with `E_INPUT`.
+- The `POSITION` accessor is `VEC3` of `FLOAT`. The index accessor is `SCALAR` of an unsigned 8-bit, 16-bit or 32-bit type. A primitive with no index accessor takes its vertices in order. An index that is not less than the vertex count rejects with `E_INPUT`.
+- The reader reads the scene that `scene` names, or the first scene. A file with no scene rejects with `E_INPUT`.
+- A node has a `matrix`, or a `translation`, a `rotation` and a `scale`. The reader applies the transforms of a node and of its parents to the positions. A transform that mirrors the mesh also turns the order of each triangle, so the triangles stay turned outward.
+- The reader walks the nodes with an explicit stack. A node tree deeper than `MAX_NESTING` rejects with `E_LIMIT`. A node that the walk reaches two times rejects with `E_INPUT`, so a cycle cannot loop.
+- Each node with a mesh gives one mesh, with the name of the node, of the glTF mesh, or `model`. A glTF mesh that two nodes use gives two meshes.
+- Each primitive is one face group. Its colour is the first three values of `baseColorFactor` of its material, and its name is the material name. A primitive with no material has no colour.
+- The reader adds the triangles and the vertices of all nodes before the reader allocates a mesh. A triangle sum over `maxCadFacets` rejects with `E_LIMIT`. A vertex sum over three times `maxCadFacets` rejects with `E_LIMIT`.
+- Not read: cameras, skins, animations, morph targets, textures and each attribute other than `POSITION`.
+
 ### HTML
 
 - HTML to PNG and HTML to PDF use the browser stage, with the network block of that stage.
@@ -782,7 +837,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 | the time limit of one remote image download, for all its redirects |
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 | the size limit of the body of one remote image |
 | `maxCadNodes` | `SCIENG_MAX_CAD_NODES` | 10000 | the node limit of one CAD document |
-| `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 | the facet (triangle) limit of one CAD model, estimated before and checked after the solid operations |
+| `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 | the facet (triangle) limit of one CAD model, estimated before and checked after the solid operations. Also the triangle limit of one STL or glTF binary file |
 | `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 | the longest wait to remove the profile folder of one browser after the browser was killed. The wait starts when the removal starts. The time that the page work used does not shorten it. |
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
 | `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 | the limit of the length of one math source, in characters (UTF-16 code units) |
