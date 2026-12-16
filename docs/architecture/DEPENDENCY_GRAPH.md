@@ -19,25 +19,26 @@ This document provides a comprehensive dependency graph of all files, components
 5. [Graph Dependencies](#graph-dependencies)
 6. [Html Dependencies](#html-dependencies)
 7. [Entry Dependencies](#entry-dependencies)
-8. [Math Dependencies](#math-dependencies)
-9. [Mermaid Dependencies](#mermaid-dependencies)
-10. [Mesh Dependencies](#mesh-dependencies)
-11. [Plot Dependencies](#plot-dependencies)
-12. [Raster Dependencies](#raster-dependencies)
-13. [Structure Dependencies](#structure-dependencies)
-14. [Svg Dependencies](#svg-dependencies)
-15. [Sysml Dependencies](#sysml-dependencies)
-16. [Tex Dependencies](#tex-dependencies)
-17. [Wavedrom Dependencies](#wavedrom-dependencies)
-18. [Worker Dependencies](#worker-dependencies)
-19. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-20. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-21. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-22. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-23. [Dependency Matrix](#dependency-matrix)
-24. [Circular Dependency Analysis](#circular-dependency-analysis)
-25. [Visual Dependency Graph](#visual-dependency-graph)
-26. [Summary Statistics](#summary-statistics)
+8. [Markdown Dependencies](#markdown-dependencies)
+9. [Math Dependencies](#math-dependencies)
+10. [Mermaid Dependencies](#mermaid-dependencies)
+11. [Mesh Dependencies](#mesh-dependencies)
+12. [Plot Dependencies](#plot-dependencies)
+13. [Raster Dependencies](#raster-dependencies)
+14. [Structure Dependencies](#structure-dependencies)
+15. [Svg Dependencies](#svg-dependencies)
+16. [Sysml Dependencies](#sysml-dependencies)
+17. [Tex Dependencies](#tex-dependencies)
+18. [Wavedrom Dependencies](#wavedrom-dependencies)
+19. [Worker Dependencies](#worker-dependencies)
+20. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+21. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+22. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+23. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+24. [Dependency Matrix](#dependency-matrix)
+25. [Circular Dependency Analysis](#circular-dependency-analysis)
+26. [Visual Dependency Graph](#visual-dependency-graph)
+27. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -52,6 +53,7 @@ The codebase is organized into the following modules:
 - **graph**: 9 files
 - **html**: 7 files
 - **entry**: 1 file
+- **markdown**: 7 files
 - **math**: 7 files
 - **mermaid**: 15 files
 - **mesh**: 35 files
@@ -928,6 +930,125 @@ The codebase is organized into the following modules:
   CapabilityRoute
   ```
 
+
+---
+
+<a id="markdown-dependencies"></a>
+
+## Markdown Dependencies
+
+### `src/markdown/backend-html.ts` - backend-html module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./document.ts` | `buildDocument, readStrict` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/markdown/backend-pdf.ts` - Renders a Markdown document to pdf: the page of the document, then the print of that page in the browser stage. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../browser/input.ts` | `blockedWarnings, browserPathOf` | Import |
+| `../browser/page.ts` | `SVG_PAGE_POLICY` | Import |
+| `../browser/render.ts` | `renderHtmlPage` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./document.ts` | `buildDocument, readStrict` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/markdown/blocks.ts` - The sanitiser warning of a `data-latex` attribute. MathJax writes the TeX source of each node into that attribute. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
+| `../worker/protocol.ts` | `BackendOutput, BackendSettings, WorkerJob` | Import (type-only) |
+| `../types.ts` | `InputType` | Import (type-only) |
+| `../graph/backend-svg.ts` | `*` | Import |
+| `../mermaid/backend-svg.ts` | `*` | Import |
+| `../math/backend-svg.ts` | `*` | Import |
+| `../sysml/backend-svg.ts` | `*` | Import |
+| `../plot/backend-svg.ts` | `*` | Import |
+| `../wavedrom/backend-svg.ts` | `*` | Import |
+| `../mermaid/common.ts` | `*` | Import |
+
+**Exports:**
+- Interfaces: `DiagramSvg`
+- Types: `DiagramLanguage`, `DrawBlock`
+- Functions: `diagramLanguage`
+- Constants: `DIAGRAM_LANGUAGES`, `drawBlock`
+
+---
+
+### `src/markdown/document.ts` - Writes the blocks of a document as the body of a page. `diagram` gives the HTML of a diagram block, or undefined for
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../browser/page.ts` | `SVG_PAGE_POLICY` | Import |
+| `../errors.ts` | `isRenderError, RenderError, RenderErrorCode` | Import |
+| `../nesting.ts` | `stackOverflowError` | Import |
+| `../svg/safe.ts` | `escapeXml` | Import |
+| `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
+| `./blocks.ts` | `diagramLanguage, drawBlock, DiagramLanguage, DrawBlock` | Import |
+| `./inline.ts` | `Inline` | Import (type-only) |
+| `./inline-svg.ts` | `inlineSvg` | Import |
+| `./reader.ts` | `MAX_DOCUMENT_WARNINGS, readMarkdown, Block, CodeBlock, ListBlock` | Import |
+
+**Exports:**
+- Interfaces: `DocumentBody`, `DocumentPage`
+- Functions: `bodyHtml`, `pageHtml`, `buildDocument`, `readStrict`
+- Constants: `MAX_DIAGRAM_BLOCKS`, `MAX_DOCUMENT_BYTES`
+
+---
+
+### `src/markdown/inline-svg.ts` - Makes a sanitised SVG document safe to stand in an HTML page beside other SVGs. The result starts at the root element:
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `escapeXml` | Import |
+
+**Exports:**
+- Functions: `inlineSvg`
+
+---
+
+### `src/markdown/inline.ts` - The positions of a text that pass one test, in rising order. The list is built on the first question, in one pass.
+
+**Exports:**
+- Types: `Inline`
+- Functions: `linkAllowed`, `readInline`
+- Constants: `IMAGE_WARNING`, `LINK_WARNING`
+
+---
+
+### `src/markdown/reader.ts` - Reads a Markdown source. The reader takes the subset of the design section "Markdown documents". Each construct
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `./inline.ts` | `readInline, Inline` | Import |
+
+**Exports:**
+- Interfaces: `CodeBlock`, `ListItem`, `ListBlock`, `MarkdownDocument`
+- Types: `Alignment`, `Block`
+- Functions: `readMarkdown`
+- Constants: `MAX_DOCUMENT_WARNINGS`
 
 ---
 
@@ -2989,23 +3110,25 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 75 files |
-| `src/worker/protocol` | 4 files | 45 files |
-| `src/graph/text` | 1 file | 21 files |
-| `src/browser/render` | 12 files | 7 files |
+| `src/errors` | 0 files | 77 files |
+| `src/worker/protocol` | 4 files | 49 files |
+| `src/graph/text` | 1 file | 23 files |
+| `src/svg/safe` | 1 file | 20 files |
+| `src/browser/render` | 12 files | 8 files |
 | `src/mesh/backend-glb` | 8 files | 10 files |
-| `src/svg/safe` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/check/stages` | 14 files | 2 files |
 | `src/mermaid/browser` | 6 files | 10 files |
 | `src/graph/backend-png` | 8 files | 6 files |
+| `src/mermaid/common` | 3 files | 11 files |
 | `src/mesh/index` | 14 files | 0 files |
+| `src/browser/input` | 1 file | 12 files |
 | `src/graph/dot` | 5 files | 8 files |
-| `src/mermaid/common` | 3 files | 10 files |
-| `src/browser/input` | 1 file | 11 files |
 | `src/config` | 5 files | 7 files |
+| `src/markdown/blocks` | 11 files | 1 file |
 | `src/tex/index` | 12 files | 0 files |
 | `src/core` | 10 files | 1 file |
+| `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/read` | 3 files | 8 files |
 | `src/options` | 5 files | 6 files |
@@ -3013,22 +3136,20 @@ The codebase is organized into the following modules:
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
 | `src/index` | 10 files | 0 files |
+| `src/nesting` | 1 file | 9 files |
 | `src/sysml/parse` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
+| `src/types` | 2 files | 8 files |
 | `src/worker/run` | 9 files | 1 file |
 | `src/mermaid/sequence` | 4 files | 5 files |
 | `src/mesh/backend-pdf` | 8 files | 1 file |
+| `src/plot/backend-svg` | 4 files | 5 files |
 | `src/structure/types` | 0 files | 9 files |
-| `src/types` | 2 files | 7 files |
 | `src/browser/profile` | 2 files | 6 files |
 | `src/mermaid/class` | 4 files | 4 files |
 | `src/mermaid/structure` | 6 files | 2 files |
 | `src/mesh/backend-json` | 8 files | 0 files |
 | `src/mesh/cad-document` | 1 file | 7 files |
-| `src/mesh/finite` | 1 file | 7 files |
-| `src/nesting` | 1 file | 7 files |
-| `src/plot/backend-svg` | 4 files | 4 files |
-| `src/scan-work` | 0 files | 8 files |
 
 ---
 
@@ -3113,142 +3234,152 @@ graph TD
         N40[index]
     end
 
+    subgraph Markdown
+        N41[backend-html]
+        N42[backend-pdf]
+        N43[blocks]
+        N44[document]
+        N45[inline-svg]
+        N46[inline]
+        N47[reader]
+    end
+
     subgraph Math
-        N41[backend-pdf]
-        N42[backend-png]
-        N43[backend-svg]
-        N44[font-ranges]
-        N45[index]
-        N46[source]
-        N47[tex]
+        N48[backend-pdf]
+        N49[backend-png]
+        N50[backend-svg]
+        N51[font-ranges]
+        N52[index]
+        N53[source]
+        N54[tex]
     end
 
     subgraph Mermaid
-        N48[backend-json]
-        N49[backend-pdf]
-        N50[backend-png]
-        N51[backend-svg]
-        N52[browser]
-        N53[class]
-        N54[common]
-        N55[diagrams]
-        N56[index]
-        N57[line-reader]
-        N58[...5 more]
+        N55[backend-json]
+        N56[backend-pdf]
+        N57[backend-png]
+        N58[backend-svg]
+        N59[browser]
+        N60[class]
+        N61[common]
+        N62[diagrams]
+        N63[index]
+        N64[line-reader]
+        N65[...5 more]
     end
 
     subgraph Mesh
-        N59[backend-3mf]
-        N60[backend-dfm]
-        N61[backend-dxf]
-        N62[backend-glb]
-        N63[backend-html]
-        N64[backend-json]
-        N65[backend-pdf]
-        N66[backend-png]
-        N67[backend-stl]
-        N68[backend-svg]
-        N69[...25 more]
-    end
-
-    subgraph Plot
+        N66[backend-3mf]
+        N67[backend-dfm]
+        N68[backend-dxf]
+        N69[backend-glb]
         N70[backend-html]
         N71[backend-json]
         N72[backend-pdf]
         N73[backend-png]
-        N74[backend-svg]
-        N75[control]
-        N76[index]
-        N77[plotter]
-        N78[reader]
-        N79[structure]
-        N80[...2 more]
+        N74[backend-stl]
+        N75[backend-svg]
+        N76[...25 more]
+    end
+
+    subgraph Plot
+        N77[backend-html]
+        N78[backend-json]
+        N79[backend-pdf]
+        N80[backend-png]
+        N81[backend-svg]
+        N82[control]
+        N83[index]
+        N84[plotter]
+        N85[reader]
+        N86[structure]
+        N87[...2 more]
     end
 
     subgraph Raster
-        N81[index]
-        N82[warnings]
+        N88[index]
+        N89[warnings]
     end
 
     subgraph Structure
-        N83[schemas]
-        N84[types]
-        N85[write]
+        N90[schemas]
+        N91[types]
+        N92[write]
     end
 
     subgraph Svg
-        N86[safe]
+        N93[safe]
     end
 
     subgraph Sysml
-        N87[backend-json]
-        N88[backend-pdf]
-        N89[backend-png]
-        N90[backend-svg]
-        N91[index]
-        N92[parse]
-        N93[render]
-        N94[structure]
-        N95[tokens]
-        N96[views]
+        N94[backend-json]
+        N95[backend-pdf]
+        N96[backend-png]
+        N97[backend-svg]
+        N98[index]
+        N99[parse]
+        N100[render]
+        N101[structure]
+        N102[tokens]
+        N103[views]
     end
 
     subgraph Tex
-        N97[backend-pdf]
-        N98[backend-png]
-        N99[backend-svg]
-        N100[bundles]
-        N101[detect]
-        N102[dvi]
-        N103[fontmap]
-        N104[host]
-        N105[index]
-        N106[preamble]
-        N107[...8 more]
+        N104[backend-pdf]
+        N105[backend-png]
+        N106[backend-svg]
+        N107[bundles]
+        N108[detect]
+        N109[dvi]
+        N110[fontmap]
+        N111[host]
+        N112[index]
+        N113[preamble]
+        N114[...8 more]
     end
 
     subgraph Wavedrom
-        N108[backend-pdf]
-        N109[backend-png]
-        N110[backend-svg]
-        N111[draw]
-        N112[index]
-        N113[reader]
-        N114[render]
+        N115[backend-pdf]
+        N116[backend-png]
+        N117[backend-svg]
+        N118[draw]
+        N119[index]
+        N120[reader]
+        N121[render]
     end
 
     subgraph Worker
-        N115[entry]
-        N116[heap-flags]
-        N117[protocol]
-        N118[run]
-        N119[thrown]
-        N120[wasm-limit]
+        N122[entry]
+        N123[heap-flags]
+        N124[protocol]
+        N125[run]
+        N126[thrown]
+        N127[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N121[compare-layout.mjs]
-        N122[make-sources.mjs]
-        N123[measure.mjs]
+        N128[compare-layout.mjs]
+        N129[make-sources.mjs]
+        N130[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N124[measure.mjs]
+        N131[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N125[index.cjs]
+        N132[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N126[pinned.js]
-        N127[measure.mjs]
+        N133[pinned.js]
+        N134[measure.mjs]
     end
 
     N0 --> N4
-    N11 --> N117
+    N11 --> N124
     N11 --> N17
-    N12 --> N117
+    N12 --> N124
     N12 --> N17
     N13 --> N4
     N14 --> N4
@@ -3256,18 +3387,18 @@ graph TD
     N16 --> N13
     N16 --> N15
     N17 --> N4
-    N22 --> N117
+    N22 --> N124
     N22 --> N23
     N23 --> N4
     N23 --> N3
     N23 --> N28
-    N23 --> N54
+    N23 --> N61
+    N23 --> N60
     N23 --> N53
-    N23 --> N46
-    N23 --> N47
-    N23 --> N78
-    N23 --> N77
-    N23 --> N92
+    N23 --> N54
+    N23 --> N85
+    N23 --> N84
+    N23 --> N99
     N1 --> N4
     N1 --> N0
     N1 --> N8
@@ -3278,42 +3409,42 @@ graph TD
     N2 --> N9
     N2 --> N3
     N2 --> N23
-    N2 --> N118
-    N2 --> N117
+    N2 --> N125
+    N2 --> N124
     N3 --> N4
     N24 --> N4
-    N24 --> N85
-    N24 --> N117
+    N24 --> N92
+    N24 --> N124
     N24 --> N28
     N24 --> N32
     N25 --> N4
-    N25 --> N117
-    N25 --> N52
+    N25 --> N124
+    N25 --> N59
     N25 --> N28
     N25 --> N32
     N26 --> N17
     N26 --> N4
     N26 --> N0
-    N26 --> N117
+    N26 --> N124
     N26 --> N28
     N26 --> N32
-    N26 --> N81
-    N26 --> N82
+    N26 --> N88
+    N26 --> N89
     N27 --> N4
-    N27 --> N117
+    N27 --> N124
     N27 --> N28
     N27 --> N32
     N28 --> N4
-    N28 --> N86
-    N28 --> N84
+    N28 --> N93
+    N28 --> N91
     N28 --> N29
     N28 --> N31
     N30 --> N28
     N30 --> N31
     N31 --> N4
-    N31 --> N84
-    N32 --> N86
-    N34 --> N117
+    N31 --> N91
+    N32 --> N93
+    N34 --> N124
     N34 --> N4
     N34 --> N17
     N34 --> N39
@@ -3329,17 +3460,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 552 |
-| Subsystems | 21 |
-| Total Lines of Code | 72825 |
-| Total Exports | 1335 |
+| Total Source Files | 563 |
+| Subsystems | 22 |
+| Total Lines of Code | 74779 |
+| Total Exports | 1365 |
 | Total Re-exports | 280 |
 | Total Classes | 13 |
-| Total Interfaces | 239 |
-| Total Functions | 580 |
+| Total Interfaces | 246 |
+| Total Functions | 591 |
 | Total Type Guards | 11 |
 | Total Enums | 0 |
-| Type-only Imports | 179 |
+| Type-only Imports | 185 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

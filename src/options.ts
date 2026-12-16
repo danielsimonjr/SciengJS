@@ -87,6 +87,9 @@ const TABLE = {
   header: bool("The first record holds the column names. The default is true. Without a header, the name of column N is `column N`."),
   title: str(1, TABLE_TITLE_MAX, "The title of the figure."),
 } as const;
+const MARKDOWN = {
+  strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
+} as const;
 const MARGIN = num({ min: 0 }, "The margin around the picture, in points.");
 const Z = num({}, "The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid.");
 /** The one option of the drawing of a CAD model: the title of the title block. */
@@ -188,6 +191,8 @@ export const OPTION_TABLE = freezeDeep({
     browser: bool("Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run."),
     downloadImages: bool("Saves each image as an asset. The download follows the network rules of the configuration."),
   },
+  "markdown:html": MARKDOWN,
+  "markdown:pdf": MARKDOWN,
 } as const satisfies Record<string, Record<string, OptionSpec>>);
 
 /** The key of one supported pair, as `type:format`. */

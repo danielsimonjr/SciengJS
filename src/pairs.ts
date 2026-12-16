@@ -136,6 +136,8 @@ export const PAIRS: readonly PairSpec[] = [
       { route: "browser", stage: "browser", option: { name: "browser", value: true } },
     ],
   },
+  { type: "markdown", format: "html", stage: "markdown" },
+  { type: "markdown", format: "pdf", stage: "browser" },
 ];
 
 /** Returns the pair of the table, or undefined when the design does not list it. */

@@ -1,0 +1,3 @@
+kind: Added
+
+The input type `markdown` renders one Markdown document with diagram blocks in one call (#201). The outputs are `html` and `pdf`. A fenced block with the language `dot`, `mermaid`, `math`, `sysml`, `plot` or `wavedrom` becomes an inline SVG. The `html` output is one self-contained file with a Content-Security-Policy, no script and no remote reference. The `pdf` output prints that page in the browser stage. A block that fails becomes an error box and a warning, and the option `strict` makes it a rejection. The engine has its own Markdown reader for a stated subset of CommonMark. The reader adds no dependency. Raw HTML in the source is shown as text, and the engine loads no image.

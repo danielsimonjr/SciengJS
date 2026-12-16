@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 74,
+    "unusedExportCount": 82,
     "unreferencedAnywhereCount": 6,
-    "referencedInModuleCount": 68,
+    "referencedInModuleCount": 76,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -20,13 +20,13 @@
     "src/graph/backend-pdf.ts": [
       "render"
     ],
+    "src/markdown/backend-html.ts": [
+      "render"
+    ],
     "src/plot/backend-html.ts": [
       "render"
     ],
     "src/plot/backend-png.ts": [
-      "render"
-    ],
-    "src/plot/backend-svg.ts": [
       "render"
     ],
     "src/tex/backend-pdf.ts": [
@@ -40,14 +40,14 @@
     "src/graph/backend-pdf.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/graph/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
+    "src/markdown/backend-html.ts": {
+      "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/markdown/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
+    },
     "src/plot/backend-html.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
     "src/plot/backend-png.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-png.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
-    },
-    "src/plot/backend-svg.ts": {
-      "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-svg.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
     "src/tex/backend-pdf.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tex/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
@@ -117,6 +117,25 @@
       "PageOptions",
       "PageResult"
     ],
+    "src/markdown/blocks.ts": [
+      "DIAGRAM_LANGUAGES",
+      "DiagramSvg"
+    ],
+    "src/markdown/document.ts": [
+      "DocumentBody",
+      "DocumentPage",
+      "pageHtml"
+    ],
+    "src/markdown/inline.ts": [
+      "IMAGE_WARNING",
+      "LINK_WARNING",
+      "linkAllowed"
+    ],
+    "src/markdown/reader.ts": [
+      "Alignment",
+      "ListItem",
+      "MarkdownDocument"
+    ],
     "src/mermaid/backend-pdf.ts": [
       "render"
     ],
@@ -157,9 +176,6 @@
     "src/pairs.ts": [
       "RouteSpec"
     ],
-    "src/plot/backend-svg.ts": [
-      "readPlotOptions"
-    ],
     "src/plot/control.ts": [
       "FrequencyOptions",
       "RootLocusOptions",
@@ -186,9 +202,6 @@
     "src/sysml/backend-pdf.ts": [
       "render"
     ],
-    "src/sysml/backend-svg.ts": [
-      "render"
-    ],
     "src/tex/bundles.ts": [
       "BundleFiles"
     ],
@@ -199,9 +212,6 @@
       "LoadedCore"
     ],
     "src/wavedrom/backend-png.ts": [
-      "render"
-    ],
-    "src/wavedrom/backend-svg.ts": [
       "render"
     ],
     "src/worker/heap-flags.ts": [

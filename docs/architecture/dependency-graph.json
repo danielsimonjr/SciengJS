@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 552,
+    "totalFiles": 563,
     "totalModules": 3,
-    "totalExports": 1335
+    "totalExports": 1365
   },
   "modules": {
     "tools": {
@@ -2650,6 +2650,333 @@
           "render",
           "check",
           "capabilities"
+        ]
+      },
+      "src/markdown/backend-html.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/markdown/document.ts",
+            "imports": [
+              "buildDocument",
+              "readStrict"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/markdown/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/markdown/document.ts",
+            "imports": [
+              "buildDocument",
+              "readStrict"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/markdown/blocks.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "BackendSettings",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/graph/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "DIAGRAM_LANGUAGES",
+          "DiagramLanguage",
+          "DiagramSvg",
+          "DrawBlock",
+          "diagramLanguage",
+          "drawBlock"
+        ]
+      },
+      "src/markdown/document.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError",
+              "RenderErrorCode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/markdown/blocks.ts",
+            "imports": [
+              "diagramLanguage",
+              "drawBlock",
+              "DiagramLanguage",
+              "DrawBlock"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/inline.ts",
+            "imports": [
+              "Inline"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/markdown/inline-svg.ts",
+            "imports": [
+              "inlineSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS",
+              "readMarkdown",
+              "Block",
+              "CodeBlock",
+              "ListBlock"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_DIAGRAM_BLOCKS",
+          "MAX_DOCUMENT_BYTES",
+          "DocumentBody",
+          "DocumentPage",
+          "bodyHtml",
+          "pageHtml",
+          "buildDocument",
+          "readStrict"
+        ]
+      },
+      "src/markdown/inline-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "inlineSvg"
+        ]
+      },
+      "src/markdown/inline.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "Inline",
+          "IMAGE_WARNING",
+          "LINK_WARNING",
+          "linkAllowed",
+          "readInline"
+        ]
+      },
+      "src/markdown/reader.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/inline.ts",
+            "imports": [
+              "readInline",
+              "Inline"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_DOCUMENT_WARNINGS",
+          "CodeBlock",
+          "ListItem",
+          "ListBlock",
+          "Alignment",
+          "Block",
+          "MarkdownDocument",
+          "readMarkdown"
         ]
       },
       "src/math/backend-pdf.ts": {
@@ -8556,6 +8883,48 @@
         ],
         "exports": []
       },
+      "test/integration/markdown-pdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/pdf-inspect.ts",
+            "imports": [
+              "inspectPdf",
+              "pathOperatorCount",
+              "textOperatorCount"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/integration/mermaid-browser-capture.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -13071,6 +13440,149 @@
             "imports": [
               "BINARY_INPUT_TYPES",
               "INPUT_TYPES"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/markdown-document.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "capabilities",
+              "check",
+              "render",
+              "SciengConfig"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/blocks.ts",
+            "imports": [
+              "diagramLanguage",
+              "drawBlock",
+              "DrawBlock"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/document.ts",
+            "imports": [
+              "buildDocument",
+              "MAX_DIAGRAM_BLOCKS",
+              "MAX_DOCUMENT_BYTES",
+              "readStrict"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/markdown-inline-svg.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/markdown/inline-svg.ts",
+            "imports": [
+              "inlineSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/markdown-reader.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "readMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/document.ts",
+            "imports": [
+              "bodyHtml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
             ],
             "typeOnly": false
           }
@@ -18966,32 +19478,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 552,
-    "totalSourceFiles": 552,
+    "totalTypeScriptFiles": 563,
+    "totalSourceFiles": 563,
     "totalModules": 3,
-    "totalLinesOfCode": 72825,
-    "totalExports": 1335,
-    "entryRoots": 164,
-    "reachableFiles": 165,
+    "totalLinesOfCode": 74779,
+    "totalExports": 1365,
+    "entryRoots": 171,
+    "reachableFiles": 172,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 179,
+    "totalTypeOnlyImports": 185,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 74,
+    "unusedExportsCount": 82,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 239,
-    "totalFunctions": 580,
+    "totalInterfaces": 246,
+    "totalFunctions": 591,
     "totalTypeGuards": 11,
     "totalEnums": 0,
-    "totalConstants": 165,
+    "totalConstants": 172,
     "totalReExports": 280
   },
   "reachability": {
@@ -19043,6 +19555,13 @@
       "src/html/fetch-image.ts",
       "src/html/images.ts",
       "src/html/md.ts",
+      "src/markdown/backend-html.ts",
+      "src/markdown/backend-pdf.ts",
+      "src/markdown/blocks.ts",
+      "src/markdown/document.ts",
+      "src/markdown/inline-svg.ts",
+      "src/markdown/inline.ts",
+      "src/markdown/reader.ts",
       "src/math/backend-pdf.ts",
       "src/math/backend-png.ts",
       "src/math/backend-svg.ts",
@@ -19161,7 +19680,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 165,
+    "reachableCount": 172,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

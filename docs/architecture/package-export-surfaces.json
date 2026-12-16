@@ -192,6 +192,25 @@
       "prescanHtmlDepth",
       "render"
     ],
+    "markdown": [
+      "DIAGRAM_LANGUAGES",
+      "IMAGE_WARNING",
+      "LINK_WARNING",
+      "MAX_DIAGRAM_BLOCKS",
+      "MAX_DOCUMENT_BYTES",
+      "MAX_DOCUMENT_WARNINGS",
+      "bodyHtml",
+      "buildDocument",
+      "diagramLanguage",
+      "drawBlock",
+      "inlineSvg",
+      "linkAllowed",
+      "pageHtml",
+      "readInline",
+      "readMarkdown",
+      "readStrict",
+      "render"
+    ],
     "math": [
       "MATH_PACKAGES",
       "MHCHEM_ALIASES",

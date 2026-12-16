@@ -28,6 +28,19 @@ const REMOTE_PAGE = [
   "</body></html>",
 ].join("\n");
 
+/** A document with a remote image, a remote link, raw HTML with a remote image and a diagram block with an image attribute. */
+const REMOTE_DOCUMENT = [
+  "# Title",
+  "",
+  "![remote](http://127.0.0.1:9/image.png) and [a link](http://127.0.0.1:9/page)",
+  "",
+  '<img src="http://127.0.0.1:9/raw.png">',
+  "",
+  "```dot",
+  'digraph { a [image="http://127.0.0.1:9/node.png"] }',
+  "```",
+].join("\n");
+
 /** One sample for each input type that the check covers. Each sample is a corpus file or a short source. */
 const SAMPLES: Record<string, () => string | Uint8Array> = {
   dot: () => text("dot/basic.dot"),
@@ -45,6 +58,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   glb: () => bytes("glb/two-nodes.glb"),
   cad: () => text("cad/plate-bore.json"),
   html: () => REMOTE_PAGE,
+  markdown: () => REMOTE_DOCUMENT,
 };
 
 /**

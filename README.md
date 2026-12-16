@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 16 input types, 10 output formats and 79 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 17 input types, 10 output formats and 81 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -21,6 +21,7 @@ This release holds 16 input types, 10 output formats and 79 pairs. The section "
 | Mermaid (all other types) | SVG, PNG, PDF | The pinned Mermaid 11.17.2 build in the browser stage. The engine serves the build from the package. |
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF | The browser stage |
+| Markdown document with diagram blocks | HTML, PDF | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
 | STEP, IGES, BREP | GLB, HTML, PNG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | STL (binary or ASCII) | GLB, HTML, PNG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the DXF outline and the third-angle drawing through `manifold-3d` |
 | glTF binary (`glb`) | STL, HTML, PNG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
@@ -60,6 +61,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `glb` | `html`, `png`, `stl`, `dxf`, `svg`, `pdf` |
 | `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `html` | `png`, `pdf`, `md` |
+| `markdown` | `html`, `pdf` |
 
 ## Install
 
@@ -139,6 +141,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
 | `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
+| `markdown:html`, `markdown:pdf` | `strict` | true or false | Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
@@ -680,6 +683,53 @@ The `selector` option follows these rules:
 - The selector reaches the page as data, never as script text. A selector with quotes or a closing script tag runs no code.
 - The `pdf` output takes no option.
 
+## Markdown documents
+
+The `markdown` input is one Markdown document with diagram blocks. One call renders the text and each diagram. The output formats are `html` and `pdf`.
+
+````js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = [
+  "# Report",
+  "",
+  "The unit has *two* parts.",
+  "",
+  "```dot",
+  "digraph { pump -> tank }",
+  "```",
+  "",
+  "```math",
+  "Q = A \\cdot v",
+  "```",
+].join("\n");
+const { bytes, warnings } = await render({ type: "markdown", source, format: "html" }, {});
+// One HTML file with two inline SVG diagrams.
+````
+
+- **Diagram blocks.** A fenced block with the language `dot`, `mermaid`, `math`, `sysml`, `plot` or `wavedrom` becomes an inline SVG. A `mermaid` block takes the class, state and sequence diagrams only. A fenced block with any other language is a normal code block.
+- **A block that fails.** The page shows an error box in place of the diagram, and the result has a warning with the line of the block. Set the option `strict` to `true` to reject the render. The error then has the code of the block error and the line of the opening fence.
+- **The page.** The `html` output is one self-contained file: inline SVG, one inline style element, no script and no remote reference. A `meta` element gives the Content-Security-Policy of the engine pages. The `pdf` output prints the same page in the browser stage, so the render needs `SCIENG_BROWSER`.
+- **Check mode.** The call `check` has no check for a `markdown` source. The call gives one `I_NO_CHECK` diagnostic.
+- **Round trip.** Each diagram keeps its source in the page. The `html` to `md` pair gives each fenced block again.
+- **Limits.** The whole document renders in one worker, under the one `timeoutMs` and the one `maxMemoryMb` of the call. A document holds 64 diagram blocks or fewer. The page holds 32 MiB or less. The result holds 100 warnings or fewer, and one more line counts the others.
+
+The reader takes a subset of CommonMark:
+
+- headings with `#`, paragraphs and line breaks;
+- emphasis, strong text and inline code;
+- fenced code blocks, block quotes and thematic breaks;
+- ordered and unordered lists with one nested level;
+- links and pipe tables.
+
+The page shows each construct outside the subset as text. These constructs are setext headings, indented code blocks, link reference definitions, autolinks, link titles and character references.
+
+The reader obeys these safety rules:
+
+- Raw HTML in the source is text. The page shows the tag and never runs it.
+- A link becomes a hyperlink only when its URL starts with `http://`, `https://`, `mailto:` or `#`. Any other link becomes its text, with a warning.
+- The engine loads no image. An image becomes its alt text, with a warning.
+
 ## CAD
 
 A CAD document is a CSG model in JSON. The engine reads the document as data. The engine runs no code from the document. The node types are:
@@ -825,6 +875,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet |
 | Structure output (`json`) | graph, plot, mesh | dot, mermaid (class, state, sequence), sysml, plot, csv, tsv and cad: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
+| Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 

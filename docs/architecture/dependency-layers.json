@@ -2567,6 +2567,364 @@
         ]
       }
     },
+    "markdown": {
+      "src/markdown/backend-html.ts": {
+        "description": "backend-html module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./document.ts",
+            "imports": [
+              "buildDocument",
+              "readStrict"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/markdown/backend-pdf.ts": {
+        "description": "Renders a Markdown document to pdf: the page of the document, then the print of that page in the browser stage. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ]
+          },
+          {
+            "file": "../browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ]
+          },
+          {
+            "file": "../browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./document.ts",
+            "imports": [
+              "buildDocument",
+              "readStrict"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/markdown/blocks.ts": {
+        "description": "The sanitiser warning of a `data-latex` attribute. MathJax writes the TeX source of each node into that attribute. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "BackendSettings",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../math/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../sysml/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../wavedrom/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/common.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DIAGRAM_LANGUAGES",
+          "diagramLanguage",
+          "drawBlock"
+        ],
+        "interfaces": [
+          "DiagramSvg"
+        ],
+        "functions": [
+          "diagramLanguage"
+        ],
+        "constants": [
+          "DIAGRAM_LANGUAGES",
+          "drawBlock"
+        ]
+      },
+      "src/markdown/document.ts": {
+        "description": "Writes the blocks of a document as the body of a page. `diagram` gives the HTML of a diagram block, or undefined for",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError",
+              "RenderErrorCode"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./blocks.ts",
+            "imports": [
+              "diagramLanguage",
+              "drawBlock",
+              "DiagramLanguage",
+              "DrawBlock"
+            ]
+          },
+          {
+            "file": "./inline.ts",
+            "imports": [
+              "Inline"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./inline-svg.ts",
+            "imports": [
+              "inlineSvg"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS",
+              "readMarkdown",
+              "Block",
+              "CodeBlock",
+              "ListBlock"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_DIAGRAM_BLOCKS",
+          "MAX_DOCUMENT_BYTES",
+          "bodyHtml",
+          "pageHtml",
+          "buildDocument",
+          "readStrict"
+        ],
+        "interfaces": [
+          "DocumentBody",
+          "DocumentPage"
+        ],
+        "functions": [
+          "bodyHtml",
+          "pageHtml",
+          "buildDocument",
+          "readStrict"
+        ],
+        "constants": [
+          "MAX_DIAGRAM_BLOCKS",
+          "MAX_DOCUMENT_BYTES"
+        ]
+      },
+      "src/markdown/inline-svg.ts": {
+        "description": "Makes a sanitised SVG document safe to stand in an HTML page beside other SVGs. The result starts at the root element:",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "inlineSvg"
+        ],
+        "functions": [
+          "inlineSvg"
+        ]
+      },
+      "src/markdown/inline.ts": {
+        "description": "The positions of a text that pass one test, in rising order. The list is built on the first question, in one pass.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "IMAGE_WARNING",
+          "LINK_WARNING",
+          "linkAllowed",
+          "readInline"
+        ],
+        "functions": [
+          "linkAllowed",
+          "readInline"
+        ],
+        "constants": [
+          "IMAGE_WARNING",
+          "LINK_WARNING"
+        ]
+      },
+      "src/markdown/reader.ts": {
+        "description": "Reads a Markdown source. The reader takes the subset of the design section \"Markdown documents\". Each construct",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "./inline.ts",
+            "imports": [
+              "readInline",
+              "Inline"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_DOCUMENT_WARNINGS",
+          "readMarkdown"
+        ],
+        "interfaces": [
+          "CodeBlock",
+          "ListItem",
+          "ListBlock",
+          "MarkdownDocument"
+        ],
+        "functions": [
+          "readMarkdown"
+        ],
+        "constants": [
+          "MAX_DOCUMENT_WARNINGS"
+        ]
+      }
+    },
     "math": {
       "src/math/backend-pdf.ts": {
         "description": "backend-pdf module",
@@ -8942,6 +9300,18 @@
       "name": "Entry",
       "files": [
         "src/index.ts"
+      ]
+    },
+    {
+      "name": "Markdown",
+      "files": [
+        "src/markdown/backend-html.ts",
+        "src/markdown/backend-pdf.ts",
+        "src/markdown/blocks.ts",
+        "src/markdown/document.ts",
+        "src/markdown/inline-svg.ts",
+        "src/markdown/inline.ts",
+        "src/markdown/reader.ts"
       ]
     },
     {
