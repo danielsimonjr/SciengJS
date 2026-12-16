@@ -38,6 +38,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `math` | LaTeX math | svg, png, pdf | math |
 | `tikz` | a `tikzpicture` or a picture environment of a supported package | svg, png, pdf | tex |
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
+| `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, pdf | mesh, browser |
@@ -59,7 +60,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "sysml"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml"
   | "step" | "iges" | "brep" | "cad" | "html";
 
 export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf";
@@ -304,6 +305,45 @@ The tool makes a new page when the source file changes. If a render fails, the t
 - Helpers build a figure from a transfer function given as numerator and denominator coefficients: `bode`, `step`, `impulse`, `nyquist`, `poleZero`, `rootLocus`. Each helper computes every point. Each helper returns the key numbers (crossover frequencies, gain and phase margins, rise time, overshoot, settling time) with the figure.
 - The `html` output is a page that draws the same figure with Plotly, for interactive use.
 - The `pdf` output prints the SVG of the plotter in the browser stage. The pdf has one page of the figure size: `layout.width` by `layout.height`, 700 by 450 CSS pixels by default. The page holds vector paths and text, and no image. A figure side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. The `pdf` output takes the option `lenient` only. A render with no browser path rejects with `E_STAGE_MISSING`.
+
+### CSV and TSV
+
+- The input types `csv` and `tsv` take a table as text. The plot stage draws the table as a figure. The outputs are `svg`, `png`, `pdf` and `html`.
+- The table reader (`src/plot/table.ts`) follows RFC 4180. The separator of `csv` is a comma. The separator of `tsv` is a tab. The reader does not guess the separator.
+  - A record ends at CRLF, at LF or at CR. The last record needs no line end. A line with no character is not a record.
+  - A field in double quotes can hold the separator, a line end and a quote. Two quotes in a quoted field give one quote.
+  - Three cases reject with `E_INPUT` and the line. They are a quote in a field with no quotes, text after a closing quote, and an open quote.
+  - A record with a field count that differs from the first record rejects with `E_INPUT` and its line.
+  - The reader drops a byte order mark at the start of the text.
+  - The `tsv` input uses the same quote rules as the `csv` input.
+- The reader reads each character once (invariant I4). It keeps the cells of the selected columns only, as numbers.
+- The limits are constants of the reader. Each limit rejects with `E_LIMIT` and the line:
+  - 100000 data records;
+  - 256 fields in a record;
+  - 1024 characters in a field. The reader checks the length before it copies the field.
+- `maxSourceBytes` rejects a large source in `render`, before a worker starts and before the reader runs.
+- The options:
+  - `header` (boolean, default true): the first record holds the column names. Without a header, the name of column N is `column N`.
+  - `x` (string): the column of the horizontal axis. Without it, the horizontal value is the record number, from 1.
+  - `y` (string): one or more columns, as one CSV record with a comma between the columns. Without it, the figure shows each column that is not the `x` column.
+  - `type` (`line`, `scatter` or `bar`, default `line`).
+  - `title` (string, 1 to 200 characters): the title of the figure.
+  - `scale`, for the `png` output only, as for the `plot` input.
+- A caller selects a column with its name, or with its number from 1. A name that agrees with a header cell has priority over a number.
+  - Three cases reject with `E_INPUT`. They are a name of no column, a name of two columns, and a column in the selection two times.
+- Each cell of a selected column must be a decimal number, such as `12`, `-0.5`, `+3` or `1.5e-3`. Blanks around the number are permitted.
+  - A cell that is not a finite number rejects with `E_INPUT`, the line, the column name and the start of the cell. An empty cell rejects in the same way.
+  - The reader does not read a cell of a column that is not selected, so that column can hold text.
+- The reader never evaluates a cell. A cell that starts with `=`, `+`, `-` or `@` is text or a number. A header cell with such a start is a name, and `escapeXml` escapes it in the SVG.
+- Dates: the plot stage has no date axis. A selected column of dates rejects as a column of cells that are not numbers. The reader does not show a date as a category. A caller converts each date to a number first, or does not select the column.
+- The reader builds a figure of the subset of section "PLOT". The plot backends then draw that figure, so the SVG rules of the plot stage apply.
+  - Each `y` column gives one trace, with the column name as the trace name. The colours are the default colours of the plotter.
+  - `line` gives the mode `lines`. `scatter` gives the mode `markers`.
+  - `bar` gives one `rect` shape for each cell, from zero to the value. The subset has no bar trace. One trace of square markers at the bar tops gives each series its legend entry.
+  - The bar width is 0.8 of the smallest distance between two `x` values, divided by the number of `y` columns. The figure sets the two axis ranges, and the vertical range includes zero.
+  - A `bar` figure with more than 5000 bars rejects with `E_LIMIT`.
+  - The `x` column name is the title of the horizontal axis. With one `y` column, its name is the title of the vertical axis.
+- A table with no data record rejects with `E_INPUT`.
 
 ### SysML
 
@@ -654,7 +694,7 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 - **Corpus.** Each input type has a folder of example sources. Each example has an expected output.
 - **SVG comparison.** The test normalizes each SVG (ids, number precision, attribute order) and compares it with the expected file. A change to an expected file needs a review of its image.
 - **Visual check.** A page checker loads each HTML output in the browser stage and fails on a script error, a renderer error or an empty drawing. A test page with a deliberate defect proves that the checker can fail.
-- **Parsers.** The Mermaid, SysML, Plotly JSON and CSG readers have a test for each grammar rule, a test for each rejection, and a mutation audit.
+- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV and CSG readers have a test for each grammar rule, a test for each rejection, and a mutation audit.
 - **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover.
 - **Network.** A test of each stage runs with `allowNetwork: none` and asserts that no request leaves the process.
 - **Runtimes and platforms.** CI runs the tests under Bun on Windows, Linux and macOS. CI also runs a smoke test of the built package under Node 22 on the same three systems.
