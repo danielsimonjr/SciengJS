@@ -615,7 +615,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Mermaid | graph, mermaid, browser | class, state and sequence: released in 0.2.0; other types: released in 0.3.0 |
 | LaTeX math | math (MathJax) | svg, png and pdf: released in 0.4.0; pdf needs the browser stage |
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
-| Plots | plot | svg, png and html: released in 0.5.0; pdf: added after 1.0.9, needs the browser stage |
+| Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8 |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8 |

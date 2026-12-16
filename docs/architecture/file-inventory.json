@@ -1,11 +1,11 @@
 {
-  "totalFiles": 496,
+  "totalFiles": 497,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 137,
     "test-only": 0,
     "orphan": 7,
-    "test": 304,
+    "test": 305,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 144,
-    "tests": 304
+    "tests": 305
   },
   "byPackage": {
-    "(root)": 359,
+    "(root)": 360,
     "@danielsimonjr/sciengjs": 137
   },
   "files": [
@@ -2204,6 +2204,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 89
+    },
+    {
+      "file": "test/unit/declared-imports.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
     },
     {
       "file": "test/unit/error-column.test.ts",
