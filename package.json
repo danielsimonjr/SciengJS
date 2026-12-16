@@ -74,6 +74,7 @@
     "./schemas/plot.schema.json": "./dist/structure/schemas/plot.schema.json",
     "./schemas/solid.schema.json": "./dist/structure/schemas/solid.schema.json",
     "./schemas/tree.schema.json": "./dist/structure/schemas/tree.schema.json",
+    "./schemas/records.schema.json": "./dist/structure/schemas/records.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

@@ -26,6 +26,8 @@ export {
   type PlotAxis,
   type PlotStructure,
   type PlotTrace,
+  type RecordField,
+  type RecordsStructure,
   type SequenceActor,
   type SequenceMessage,
   type SequenceNote,
@@ -35,6 +37,7 @@ export {
   type TreeNode,
   type TreeStructure,
   type Structure,
+  type StructureRecord,
 } from "./structure/types.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
 export { loadConfig, type SciengConfig, type NetworkPolicy } from "./config.ts";

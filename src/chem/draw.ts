@@ -20,8 +20,21 @@ export const CHEM_MARGIN = 10;
 /** The identifier of the SVG. A fixed text, because the toolkit counts its own identifiers in a worker. */
 const SVG_ID = "chem";
 
-/** The style element of the drawing. It replaces the style of the toolkit, which holds rules for pointer events. */
-const STYLE = `  <style> #${SVG_ID} text {font-family: sans-serif;} #${SVG_ID} line { stroke-linecap:round; } #${SVG_ID} polygon { stroke-linejoin:round; } </style>`;
+/** The canvas of one drawing: its size in CSS pixels, and the identifier of its SVG. */
+export interface ChemCanvas {
+  width: number;
+  height: number;
+  /** The `id` of the `svg` element. The style rules of the drawing name it. */
+  id: string;
+}
+
+/** The canvas of a drawing of one structure. */
+const CANVAS: ChemCanvas = { width: CHEM_CANVAS_WIDTH, height: CHEM_CANVAS_HEIGHT, id: SVG_ID };
+
+/** The style element of a drawing. It replaces the style of the toolkit, which holds rules for pointer events. */
+function styleOf(id: string): string {
+  return `  <style> #${id} text {font-family: sans-serif;} #${id} line { stroke-linecap:round; } #${id} polygon { stroke-linejoin:round; } </style>`;
+}
 
 /**
  * The options of the SVG writer of the toolkit. The crop does not hold the chirality note that the toolkit writes
@@ -74,14 +87,35 @@ export function loadChemToolkit(): Promise<ChemToolkit> {
 /**
  * Removes the parts of the toolkit SVG that a static drawing does not need: each invisible pointer element (class
  * `event`), and the style element, which gets the fixed text of the stage. The toolkit writes one element on a line.
+ * The style rules name `id`, the identifier of the drawing.
  */
-export function cleanToolkitSvg(svg: string): string {
+export function cleanToolkitSvg(svg: string, id: string = SVG_ID): string {
+  const style = styleOf(id);
   const lines: string[] = [];
   for (const line of svg.split("\n")) {
     if (line.includes('class="event"')) continue;
-    lines.push(line.trimStart().startsWith("<style") ? STYLE : line);
+    lines.push(line.trimStart().startsWith("<style") ? style : line);
   }
   return lines.join("\n");
+}
+
+/**
+ * Draws one checked source with the toolkit and returns the cleaned SVG, before the output sanitiser. `what` names
+ * the source in a message. A source that the toolkit cannot read rejects with E_INPUT and the message of the toolkit.
+ * A full call stack in the toolkit rejects with E_LIMIT.
+ */
+export function drawChecked(molecules: ChemToolkit["Molecule"], type: ChemType, text: string, what: string, canvas: ChemCanvas = CANVAS): string {
+  let raw: string;
+  try {
+    const molecule = type === "smiles" ? molecules.fromSmiles(text) : molecules.fromMolfile(text);
+    if (molecule.getAllAtoms() === 0) throw new Error("the structure has no atom");
+    raw = molecule.toSVG(canvas.width, canvas.height, canvas.id, DRAW_OPTIONS);
+  } catch (err) {
+    const overflow = stackOverflowError(err);
+    if (overflow !== undefined) throw overflow;
+    throw new RenderError("E_INPUT", `the toolkit cannot read the ${what}: ${toolkitMessage(err)}`);
+  }
+  return cleanToolkitSvg(raw, canvas.id);
 }
 
 /**
@@ -91,18 +125,7 @@ export function cleanToolkitSvg(svg: string): string {
 export async function chemToSvg(type: ChemType, source: string, load: () => Promise<ChemToolkit> = loadChemToolkit): Promise<ChemSvg> {
   const checked = type === "smiles" ? checkSmiles(source) : checkMolfile(source);
   const { Molecule } = await load();
-  const what = type === "smiles" ? "SMILES text" : "Molfile";
-  let raw: string;
-  try {
-    const molecule = type === "smiles" ? Molecule.fromSmiles(checked.text) : Molecule.fromMolfile(checked.text);
-    if (molecule.getAllAtoms() === 0) throw new Error("the structure has no atom");
-    raw = molecule.toSVG(CHEM_CANVAS_WIDTH, CHEM_CANVAS_HEIGHT, SVG_ID, DRAW_OPTIONS);
-  } catch (err) {
-    const overflow = stackOverflowError(err);
-    if (overflow !== undefined) throw overflow;
-    throw new RenderError("E_INPUT", `the toolkit cannot read the ${what}: ${toolkitMessage(err)}`);
-  }
-  const clean = sanitizeSvg(cleanToolkitSvg(raw));
+  const clean = sanitizeSvg(drawChecked(Molecule, type, checked.text, type === "smiles" ? "SMILES text" : "Molfile"));
   return { svg: clean.svg, warnings: clean.warnings };
 }
 

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 207,
-    "totalTestFiles": 270,
-    "testedCount": 163,
-    "untestedCount": 44,
-    "coveragePercent": "78.7",
+    "totalSourceFiles": 210,
+    "totalTestFiles": 273,
+    "testedCount": 167,
+    "untestedCount": 43,
+    "coveragePercent": "79.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 207,
-      "testedActive": 163,
-      "activeUntested": 44,
+      "activeFiles": 210,
+      "testedActive": 167,
+      "activeUntested": 43,
       "excludedTotal": 0,
-      "percent": "78.7",
+      "percent": "79.5",
       "breakdown": {
-        "active_untested": 44
+        "active_untested": 43
       }
     }
   },
@@ -22,7 +22,6 @@
     "src/bpmn/backend-png.ts",
     "src/bpmn/backend-svg.ts",
     "src/bpmn/index.ts",
-    "src/browser/backend-svg-image.ts",
     "src/browser/index.ts",
     "src/check/backend.ts",
     "src/graph/backend-pdf.ts",
@@ -72,6 +71,7 @@
     "src/bpmn/xml.ts",
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
+    "src/browser/backend-svg-image.ts",
     "src/browser/cdp.ts",
     "src/browser/element.ts",
     "src/browser/flags.ts",
@@ -85,11 +85,14 @@
     "src/browser/reap.ts",
     "src/browser/render.ts",
     "src/check/stages.ts",
+    "src/chem/backend-json.ts",
     "src/chem/backend-pdf.ts",
     "src/chem/backend-png.ts",
     "src/chem/backend-svg.ts",
     "src/chem/draw.ts",
     "src/chem/index.ts",
+    "src/chem/sdf-draw.ts",
+    "src/chem/sdf.ts",
     "src/chem/source.ts",
     "src/config.ts",
     "src/core.ts",
@@ -264,7 +267,9 @@
       "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
-    "src/browser/backend-svg-image.ts": [],
+    "src/browser/backend-svg-image.ts": [
+      "test/unit/chem-sdf-render.test.ts"
+    ],
     "src/browser/cdp.ts": [
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-cdp.test.ts"
@@ -359,28 +364,51 @@
     "src/check/stages.ts": [
       "test/unit/check-stages.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-touchstone-render.test.ts"
     ],
+    "src/chem/backend-json.ts": [
+      "test/unit/chem-sdf-render.test.ts"
+    ],
     "src/chem/backend-pdf.ts": [
-      "test/unit/chem-render.test.ts"
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts"
     ],
     "src/chem/backend-png.ts": [
-      "test/unit/chem-render.test.ts"
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts"
     ],
     "src/chem/backend-svg.ts": [
-      "test/unit/chem-render.test.ts"
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts"
     ],
     "src/chem/draw.ts": [
       "test/unit/chem-corpus.test.ts",
       "test/unit/chem-draw.test.ts",
-      "test/unit/chem-render.test.ts"
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-draw.test.ts",
+      "test/unit/chem-sdf-render.test.ts"
     ],
     "src/chem/index.ts": [
-      "test/unit/chem-render.test.ts"
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts"
+    ],
+    "src/chem/sdf-draw.ts": [
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-draw.test.ts",
+      "test/unit/chem-sdf-render.test.ts"
+    ],
+    "src/chem/sdf.ts": [
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-draw.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
+      "test/unit/chem-sdf.test.ts"
     ],
     "src/chem/source.ts": [
       "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
+      "test/unit/chem-sdf.test.ts",
       "test/unit/chem-source.test.ts"
     ],
     "src/config.ts": [
@@ -440,6 +468,7 @@
       "test/unit/capability-routes.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1073,6 +1102,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1102,6 +1132,7 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/corpus-coverage.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/mesh-3mf.test.ts",
@@ -1178,6 +1209,7 @@
       "test/unit/browser-stage.test.ts",
       "test/unit/capability-routes.test.ts",
       "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1289,6 +1321,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -1562,6 +1595,7 @@
       "test/unit/cad-build.test.ts",
       "test/unit/cad-names.test.ts",
       "test/unit/chem-render.test.ts",
+      "test/unit/chem-sdf-render.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
@@ -2101,11 +2135,41 @@
       "src/chem/index.ts",
       "src/chem/draw.ts",
       "src/chem/source.ts",
+      "src/chem/sdf.ts",
+      "src/chem/sdf-draw.ts",
       "src/core.ts",
       "src/options.ts",
       "src/pairs.ts",
       "src/registry.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/chem-sdf-draw.test.ts": [
+      "src/chem/draw.ts",
+      "src/chem/sdf-draw.ts",
+      "src/chem/sdf.ts"
+    ],
+    "test/unit/chem-sdf-render.test.ts": [
+      "src/chem/backend-json.ts",
+      "src/chem/backend-pdf.ts",
+      "src/chem/backend-png.ts",
+      "src/chem/backend-svg.ts",
+      "src/chem/index.ts",
+      "src/chem/draw.ts",
+      "src/chem/source.ts",
+      "src/chem/sdf.ts",
+      "src/chem/sdf-draw.ts",
+      "src/check/stages.ts",
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/browser/backend-svg-image.ts",
+      "src/structure/schemas.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/chem-sdf.test.ts": [
+      "src/chem/sdf.ts",
+      "src/chem/source.ts"
     ],
     "test/unit/chem-source.test.ts": [
       "src/chem/source.ts",
@@ -3125,10 +3189,6 @@
     },
     {
       "file": "src/bpmn/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/browser/backend-svg-image.ts",
       "category": null
     },
     {

@@ -13,6 +13,7 @@ export const INPUT_TYPES = [
   "tsv",
   "smiles",
   "mol",
+  "sdf",
   "sysml",
   "wavedrom",
   "bpmn",

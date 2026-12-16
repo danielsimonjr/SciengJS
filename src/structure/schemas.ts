@@ -1,11 +1,19 @@
 import graph from "./schemas/graph.schema.json" with { type: "json" };
 import plot from "./schemas/plot.schema.json" with { type: "json" };
 import sequence from "./schemas/sequence.schema.json" with { type: "json" };
+import records from "./schemas/records.schema.json" with { type: "json" };
 import solid from "./schemas/solid.schema.json" with { type: "json" };
 import tree from "./schemas/tree.schema.json" with { type: "json" };
 
 /**
  * The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the
- * same five files, as the subpaths `./schemas/<name>.schema.json`. The object is frozen at its first level.
+ * same six files, as the subpaths `./schemas/<name>.schema.json`. The object is frozen at its first level.
  */
-export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | "solid" | "tree", Readonly<Record<string, unknown>>>> = Object.freeze({ graph, sequence, plot, solid, tree });
+export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | "solid" | "tree" | "records", Readonly<Record<string, unknown>>>> = Object.freeze({
+  graph,
+  sequence,
+  plot,
+  solid,
+  tree,
+  records,
+});

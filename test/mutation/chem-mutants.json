@@ -636,7 +636,7 @@
       "id": "ch-80",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "  if (counts.includes(\"V3000\")) throw molError(\"a V3000 Molfile is not supported\", 3);\n",
+      "original": "  if (counts.includes(\"V3000\")) throw molError(\"a V3000 Molfile is not supported\", 3, firstLine);\n",
       "replacement": "",
       "equivalent": null
     },
@@ -660,23 +660,23 @@
       "id": "ch-83",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "const atoms = readCount(counts, 0, 3, \"the atom count\");",
-      "replacement": "const atoms = readCount(counts, 3, 3, \"the atom count\");",
+      "original": "const atoms = readCount(counts, 0, 3, \"the atom count\", firstLine);",
+      "replacement": "const atoms = readCount(counts, 3, 3, \"the atom count\", firstLine);",
       "equivalent": null
     },
     {
       "id": "ch-84",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "const bondCount = readCount(counts, 3, 3, \"the bond count\");",
-      "replacement": "const bondCount = readCount(counts, 0, 3, \"the bond count\");",
+      "original": "const bondCount = readCount(counts, 3, 3, \"the bond count\", firstLine);",
+      "replacement": "const bondCount = readCount(counts, 0, 3, \"the bond count\", firstLine);",
       "equivalent": null
     },
     {
       "id": "ch-85",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "  if (atoms === 0) throw molError(\"the Molfile has no atom\", 3);\n",
+      "original": "  if (atoms === 0) throw molError(\"the Molfile has no atom\", 3, firstLine);\n",
       "replacement": "",
       "equivalent": null
     },
@@ -852,16 +852,16 @@
       "id": "ch-107",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "const a = readCount(line, 0, index, \"the first atom of the bond\");",
-      "replacement": "const a = readCount(line, 3, index, \"the first atom of the bond\");",
+      "original": "const a = readCount(line, 0, index, \"the first atom of the bond\", firstLine);",
+      "replacement": "const a = readCount(line, 3, index, \"the first atom of the bond\", firstLine);",
       "equivalent": null
     },
     {
       "id": "ch-108",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "const b = readCount(line, 3, index, \"the second atom of the bond\");",
-      "replacement": "const b = readCount(line, 0, index, \"the second atom of the bond\");",
+      "original": "const b = readCount(line, 3, index, \"the second atom of the bond\", firstLine);",
+      "replacement": "const b = readCount(line, 0, index, \"the second atom of the bond\", firstLine);",
       "equivalent": null
     },
     {
@@ -900,7 +900,7 @@
       "id": "ch-113",
       "file": "src/chem/source.ts",
       "test": "test/unit/chem-source.test.ts",
-      "original": "    if (a === b) throw molError(\"the bond joins an atom to itself\", index);\n",
+      "original": "    if (a === b) throw molError(\"the bond joins an atom to itself\", index, firstLine);\n",
       "replacement": "",
       "equivalent": null
     },
@@ -1004,7 +1004,7 @@
       "id": "ch-126",
       "file": "src/chem/draw.ts",
       "test": "test/unit/chem-draw.test.ts",
-      "original": "lines.push(line.trimStart().startsWith(\"<style\") ? STYLE : line);",
+      "original": "lines.push(line.trimStart().startsWith(\"<style\") ? style : line);",
       "replacement": "lines.push(line);",
       "equivalent": null
     },
@@ -1028,8 +1028,8 @@
       "id": "ch-129",
       "file": "src/chem/draw.ts",
       "test": "test/unit/chem-draw.test.ts",
-      "original": "const clean = sanitizeSvg(cleanToolkitSvg(raw));",
-      "replacement": "const clean = { svg: cleanToolkitSvg(raw), warnings: [] as string[] };",
+      "original": "const clean = sanitizeSvg(drawChecked(Molecule, type, checked.text, type === \"smiles\" ? \"SMILES text\" : \"Molfile\"));",
+      "replacement": "const clean = { svg: drawChecked(Molecule, type, checked.text, type === \"smiles\" ? \"SMILES text\" : \"Molfile\"), warnings: [] as string[] };",
       "equivalent": null
     },
     {
@@ -1044,16 +1044,16 @@
       "id": "ch-131",
       "file": "src/chem/draw.ts",
       "test": "test/unit/chem-draw.test.ts",
-      "original": "Molecule.fromSmiles(checked.text)",
-      "replacement": "Molecule.fromSmiles(source)",
+      "original": "drawChecked(Molecule, type, checked.text, type === \"smiles\"",
+      "replacement": "drawChecked(Molecule, type, source, type === \"smiles\"",
       "equivalent": null
     },
     {
       "id": "ch-132",
       "file": "src/chem/draw.ts",
       "test": "test/unit/chem-draw.test.ts",
-      "original": "Molecule.fromMolfile(checked.text)",
-      "replacement": "Molecule.fromMolfile(source)",
+      "original": "type === \"smiles\" ? molecules.fromSmiles(text) : molecules.fromMolfile(text)",
+      "replacement": "type === \"smiles\" ? molecules.fromMolfile(text) : molecules.fromSmiles(text)",
       "equivalent": null
     },
     {
@@ -1100,16 +1100,16 @@
       "id": "ch-138",
       "file": "src/chem/draw.ts",
       "test": "test/unit/chem-draw.test.ts",
-      "original": "const what = type === \"smiles\" ? \"SMILES text\" : \"Molfile\";",
-      "replacement": "const what = type === \"smiles\" ? \"Molfile\" : \"SMILES text\";",
+      "original": "checked.text, type === \"smiles\" ? \"SMILES text\" : \"Molfile\"));",
+      "replacement": "checked.text, type === \"smiles\" ? \"Molfile\" : \"SMILES text\"));",
       "equivalent": null
     },
     {
       "id": "ch-139",
       "file": "src/chem/backend-svg.ts",
       "test": "test/unit/chem-render.test.ts",
-      "original": "if (!allowed.includes(key)) throw",
-      "replacement": "if (allowed.includes(key)) throw",
+      "original": "if (!names.includes(key)) throw",
+      "replacement": "if (names.includes(key)) throw",
       "equivalent": null
     }
   ]

@@ -51,6 +51,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   tsv: () => text("tsv/plain.tsv"),
   smiles: () => text("smiles/caffeine.smiles"),
   mol: () => text("mol/ethanol.mol"),
+  sdf: () => text("sdf/three.sdf"),
   sysml: () => text("sysml/bdd-vehicle.sysml"),
   wavedrom: () => text("wavedrom/spi-read.json"),
   bpmn: () => text("bpmn/order.bpmn"),

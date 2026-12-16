@@ -3,8 +3,8 @@ import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { drawRequest } from "./backend-svg.ts";
 
 /**
- * Renders smiles or mol to pdf: the SVG of the structure, then the pdf of that SVG in the browser stage. The page has
- * the size of the cropped drawing. The pair takes no option.
+ * Renders smiles, mol or sdf to pdf: the SVG of the structure, then the pdf of that SVG in the browser stage. The page has
+ * the size of the cropped drawing. Only sdf takes options.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const drawing = await drawRequest(request);

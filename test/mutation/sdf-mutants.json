@@ -1,0 +1,1420 @@
+{
+  "mutants": [
+    {
+      "id": "sdf-1",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_RECORDS = 1000;",
+      "replacement": "export const MAX_SDF_RECORDS = 999;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-2",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_RECORDS = 1000;",
+      "replacement": "export const MAX_SDF_RECORDS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-3",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_FIELDS = 64;",
+      "replacement": "export const MAX_SDF_FIELDS = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-4",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_FIELDS = 64;",
+      "replacement": "export const MAX_SDF_FIELDS = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-5",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_NAME_CHARS = 80;",
+      "replacement": "export const MAX_SDF_NAME_CHARS = 79;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-6",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_NAME_CHARS = 80;",
+      "replacement": "export const MAX_SDF_NAME_CHARS = 81;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-7",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_VALUE_CHARS = 1000;",
+      "replacement": "export const MAX_SDF_VALUE_CHARS = 999;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-8",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_VALUE_CHARS = 1000;",
+      "replacement": "export const MAX_SDF_VALUE_CHARS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-9",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_GRID = 64;",
+      "replacement": "export const MAX_SDF_GRID = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-10",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "export const MAX_SDF_GRID = 64;",
+      "replacement": "export const MAX_SDF_GRID = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-11",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "export const MAX_SDF_COLUMNS = 8;",
+      "replacement": "export const MAX_SDF_COLUMNS = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-12",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "`SDF line ${lineIndex + 1}: ${message}`, { line: lineIndex + 1 }",
+      "replacement": "`SDF line ${lineIndex + 1}: ${message}`, { line: lineIndex }",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-13",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "`SDF line ${lineIndex + 1}: ${message}`, { line: lineIndex + 1 }",
+      "replacement": "`SDF line ${lineIndex}: ${message}`, { line: lineIndex + 1 }",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-14",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "`SDF line ${lineIndex + 1}: ${message}`, { line: lineIndex + 1 }",
+      "replacement": "`SDF line ${lineIndex + 1}: ${message}`",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-15",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "return line.trimEnd() === \"$$$$\";",
+      "replacement": "return line.trim() === \"$$$$\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-16",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "return line.trimEnd() === \"$$$$\";",
+      "replacement": "return line === \"$$$$\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-17",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "return line.trimEnd() === \"$$$$\";",
+      "replacement": "return line.startsWith(\"$$$$\");",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-18",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "return line.trim() === \"\";",
+      "replacement": "return line === \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-19",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "      count++;\n      open = false;",
+      "replacement": "      count++;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-20",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "    } else if (!isEmpty(line)) {\n      open = true;",
+      "replacement": "    } else {\n      open = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-21",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "    } else if (!isEmpty(line)) {\n      open = true;",
+      "replacement": "    } else if (!isEmpty(line)) {\n      open = false;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-22",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (count + (open ? 1 : 0) > MAX_SDF_RECORDS) {",
+      "replacement": "if (count + (open ? 1 : 0) >= MAX_SDF_RECORDS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-23",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (count + (open ? 1 : 0) > MAX_SDF_RECORDS) {",
+      "replacement": "if (count > MAX_SDF_RECORDS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-24",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (count + (open ? 1 : 0) > MAX_SDF_RECORDS) {",
+      "replacement": "if (count + 1 > MAX_SDF_RECORDS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-25",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const close = line.indexOf(\">\", open + 1);",
+      "replacement": "const close = line.indexOf(\">\");",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-26",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const close = line.indexOf(\">\", open + 1);",
+      "replacement": "const close = line.lastIndexOf(\">\");",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-27",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (close <= open + 1) throw",
+      "replacement": "if (close < open + 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-28",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (close <= open + 1) throw",
+      "replacement": "if (close <= open) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-29",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const name = line.slice(open + 1, close);",
+      "replacement": "const name = line.slice(open, close);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-30",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const name = line.slice(open + 1, close);",
+      "replacement": "const name = line.slice(open + 1, close + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-31",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n    throw sdfError(\"E_LIMIT\", lineIndex,",
+      "replacement": "if (name.length >= MAX_SDF_NAME_CHARS) {\n    throw sdfError(\"E_LIMIT\", lineIndex,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-32",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "throw sdfError(\"E_LIMIT\", lineIndex, `the field name has",
+      "replacement": "throw sdfError(\"E_INPUT\", lineIndex, `the field name has",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-33",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "  rejectControlChars(source, \"SD file\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-34",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "  checkRecordCount(lines);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-35",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const lines = source.split(/\\r\\n|\\n|\\r/);",
+      "replacement": "const lines = source.split(/\\n/);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-36",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const lines = source.split(/\\r\\n|\\n|\\r/);",
+      "replacement": "const lines = source.split(/\\r\\n|\\n/);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-37",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const lines = source.split(/\\r\\n|\\n|\\r/);",
+      "replacement": "const lines = source.split(/\\n|\\r/);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-38",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const number = records.length + 1;",
+      "replacement": "const number = records.length;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-39",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "(lines[index] as string).trimEnd() !== \"M  END\") {",
+      "replacement": "(lines[index] as string) !== \"M  END\") {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-40",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "(lines[index] as string).trimEnd() !== \"M  END\") {",
+      "replacement": "(lines[index] as string).trim() !== \"M  END\") {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-41",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "      if (!isEmpty(lines[index] as string)) blank = false;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-42",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (index === lines.length && blank) break;",
+      "replacement": "if (index === lines.length) break;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-43",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "    if (index === lines.length && blank) break;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-44",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (index === lines.length && blank) break;",
+      "replacement": "if (blank) break;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-45",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "throw sdfError(\"E_INPUT\", start, blank ? `record ${number} holds no Molfile` : `record ${number} has no line M  END`);",
+      "replacement": "throw sdfError(\"E_INPUT\", start, blank ? `record ${number} has no line M  END` : `record ${number} holds no Molfile`);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-46",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "throw sdfError(\"E_INPUT\", start, blank ?",
+      "replacement": "throw sdfError(\"E_INPUT\", index, blank ?",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-47",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const name = (lines[start] as string).trim();",
+      "replacement": "const name = lines[start] as string;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-48",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", start,",
+      "replacement": "if (name.length >= MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", start,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-49",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", start,",
+      "replacement": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", index,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-50",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const molfile = lines.slice(start, index + 1).join(\"\\n\") + \"\\n\";",
+      "replacement": "const molfile = lines.slice(start, index).join(\"\\n\") + \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-51",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const molfile = lines.slice(start, index + 1).join(\"\\n\") + \"\\n\";",
+      "replacement": "const molfile = lines.slice(start, index + 1).join(\"\\n\");",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-52",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const molfile = lines.slice(start, index + 1).join(\"\\n\") + \"\\n\";",
+      "replacement": "const molfile = lines.slice(start, index + 2).join(\"\\n\") + \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-53",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "      if (isEmpty(header)) {\n        index++;\n        continue;\n      }\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-54",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (!header.startsWith(\">\")) throw",
+      "replacement": "if (header.startsWith(\"<\")) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-55",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "      if (names.has(field)) throw sdfError(\"E_INPUT\", index, `record ${number} has two data fields with the name ${field}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-56",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (fields.length === MAX_SDF_FIELDS) throw",
+      "replacement": "if (fields.length > MAX_SDF_FIELDS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-57",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "      names.add(field);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-58",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "while (index < lines.length && !isEmpty(lines[index] as string) && !isRecordEnd(lines[index] as string)) {\n        length +=",
+      "replacement": "while (index < lines.length && !isRecordEnd(lines[index] as string)) {\n        length +=",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-59",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "while (index < lines.length && !isEmpty(lines[index] as string) && !isRecordEnd(lines[index] as string)) {\n        length +=",
+      "replacement": "while (index < lines.length && !isEmpty(lines[index] as string)) {\n        length +=",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-60",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "(value.length > 0 ? 1 : 0);",
+      "replacement": "0;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-61",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "(value.length > 0 ? 1 : 0);",
+      "replacement": "1;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-62",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "if (length > MAX_SDF_VALUE_CHARS) {",
+      "replacement": "if (length >= MAX_SDF_VALUE_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-63",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "value: value.join(\"\\n\"), line: headerIndex + 1 }",
+      "replacement": "value: value.join(\" \"), line: headerIndex + 1 }",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-64",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "value: value.join(\"\\n\"), line: headerIndex + 1 }",
+      "replacement": "value: value.join(\"\\n\"), line: headerIndex }",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-65",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "    index++;\n    records.push(",
+      "replacement": "    records.push(",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-66",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "records.push({ number, line: start + 1,",
+      "replacement": "records.push({ number, line: start,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-67",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "...(name === \"\" ? {} : { name }), molfile, fields });",
+      "replacement": "name, molfile, fields });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-68",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "  if (records.length === 0) throw new RenderError(\"E_INPUT\", \"the SD file holds no record\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-69",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "const record = records[number - 1];",
+      "replacement": "const record = records[number];",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-70",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "${records.length === 1 ? \"record\" : \"records\"}`",
+      "replacement": "${records.length === 1 ? \"records\" : \"record\"}`",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-71",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "return checkMolfile(record.molfile, record.line);",
+      "replacement": "return checkMolfile(record.molfile);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-72",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "return checkMolfile(record.molfile, record.line);",
+      "replacement": "return checkMolfile(record.molfile, record.number);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-73",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "{ line: error.line ?? record.line });",
+      "replacement": "{ line: record.line });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-74",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "{ line: error.line ?? record.line });",
+      "replacement": "{ line: error.line });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-75",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "throw new RenderError(error.code, `SDF record ${record.number}: ${error.message}`,",
+      "replacement": "throw new RenderError(\"E_INPUT\", `SDF record ${record.number}: ${error.message}`,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-76",
+      "file": "src/chem/sdf.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "throw new RenderError(error.code, `SDF record ${record.number}: ${error.message}`,",
+      "replacement": "throw new RenderError(error.code, `SDF record ${record.line}: ${error.message}`,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-77",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "place === undefined ? {} : { line: place + lineIndex });",
+      "replacement": "place === undefined ? {} : { line: place + lineIndex + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-78",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "place === undefined ? {} : { line: place + lineIndex });",
+      "replacement": "place === undefined ? {} : { line: place });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-79",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "place === undefined ? {} : { line: place + lineIndex });",
+      "replacement": "{ line: (place ?? 1) + lineIndex });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-80",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-sdf.test.ts",
+      "original": "place === undefined ? {} : { line: place + lineIndex });",
+      "replacement": "{});",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-81",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "export const SDF_CELL_WIDTH = 240;",
+      "replacement": "export const SDF_CELL_WIDTH = 241;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-82",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "export const SDF_CELL_HEIGHT = 180;",
+      "replacement": "export const SDF_CELL_HEIGHT = 181;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-83",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "export const SDF_LABEL_HEIGHT = 24;",
+      "replacement": "export const SDF_LABEL_HEIGHT = 25;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-84",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "export const MAX_SDF_LABEL_CHARS = 40;",
+      "replacement": "export const MAX_SDF_LABEL_CHARS = 41;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-85",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const LABEL_BASELINE = 16;",
+      "replacement": "const LABEL_BASELINE = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-86",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const LABEL_FONT_SIZE = 13;",
+      "replacement": "const LABEL_FONT_SIZE = 14;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-87",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const GRID_ID = \"chem\";",
+      "replacement": "const GRID_ID = \"grid\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-88",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(record, { integer: true, min: 1, max: MAX_SDF_RECORDS })) {",
+      "replacement": "if (!inRange(record, { min: 1, max: MAX_SDF_RECORDS })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-89",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(record, { integer: true, min: 1, max: MAX_SDF_RECORDS })) {",
+      "replacement": "if (!inRange(record, { integer: true, min: 0, max: MAX_SDF_RECORDS })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-90",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(record, { integer: true, min: 1, max: MAX_SDF_RECORDS })) {",
+      "replacement": "if (!inRange(record, { integer: true, min: 1, max: MAX_SDF_RECORDS + 1 })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-91",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(record, { integer: true, min: 1, max: MAX_SDF_RECORDS })) {",
+      "replacement": "if (!inRange(record, { integer: true, min: 1, max: MAX_SDF_RECORDS - 1 })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-92",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "    out.record = record;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-93",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(columns, { integer: true, min: 1, max: MAX_SDF_COLUMNS })) {",
+      "replacement": "if (!inRange(columns, { min: 1, max: MAX_SDF_COLUMNS })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-94",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(columns, { integer: true, min: 1, max: MAX_SDF_COLUMNS })) {",
+      "replacement": "if (!inRange(columns, { integer: true, min: 0, max: MAX_SDF_COLUMNS })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-95",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(columns, { integer: true, min: 1, max: MAX_SDF_COLUMNS })) {",
+      "replacement": "if (!inRange(columns, { integer: true, min: 1, max: MAX_SDF_COLUMNS + 1 })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-96",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (!inRange(columns, { integer: true, min: 1, max: MAX_SDF_COLUMNS })) {",
+      "replacement": "if (!inRange(columns, { integer: true, min: 1, max: MAX_SDF_COLUMNS - 1 })) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-97",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "    out.columns = columns;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-98",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (typeof label !== \"string\" || label.length < 1 || label.length > MAX_SDF_NAME_CHARS) {",
+      "replacement": "if (label.length < 1 || label.length > MAX_SDF_NAME_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-99",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (typeof label !== \"string\" || label.length < 1 || label.length > MAX_SDF_NAME_CHARS) {",
+      "replacement": "if (typeof label !== \"string\" || label.length > MAX_SDF_NAME_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-100",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (typeof label !== \"string\" || label.length < 1 || label.length > MAX_SDF_NAME_CHARS) {",
+      "replacement": "if (typeof label !== \"string\" || label.length < 1 || label.length >= MAX_SDF_NAME_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-101",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (typeof label !== \"string\" || label.length < 1 || label.length > MAX_SDF_NAME_CHARS) {",
+      "replacement": "if (typeof label !== \"string\" || label.length < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-102",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "    out.label = label;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-103",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const characters = Array.from((end < 0 ? value : value.slice(0, end)).trim());",
+      "replacement": "const characters = Array.from(end < 0 ? value : value.slice(0, end));",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-104",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const characters = Array.from((end < 0 ? value : value.slice(0, end)).trim());",
+      "replacement": "const characters = Array.from(value.trim());",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-105",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const characters = Array.from((end < 0 ? value : value.slice(0, end)).trim());",
+      "replacement": "const characters = (end < 0 ? value : value.slice(0, end)).trim().split(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-106",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const characters = Array.from((end < 0 ? value : value.slice(0, end)).trim());",
+      "replacement": "const characters = Array.from((end < 0 ? value : value.slice(0, end + 1)).trim());",
+      "equivalent": "The slice with one more character adds the line feed only, and trim removes a line feed at the end."
+    },
+    {
+      "id": "sdf-107",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (characters.length <= MAX_SDF_LABEL_CHARS) return",
+      "replacement": "if (characters.length < MAX_SDF_LABEL_CHARS) return",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-108",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "characters.slice(0, MAX_SDF_LABEL_CHARS - 3).join(\"\") + \"...\";",
+      "replacement": "characters.slice(0, MAX_SDF_LABEL_CHARS - 2).join(\"\") + \"...\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-109",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "characters.slice(0, MAX_SDF_LABEL_CHARS - 3).join(\"\") + \"...\";",
+      "replacement": "characters.slice(0, MAX_SDF_LABEL_CHARS - 3).join(\"\") + \"..\";",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-110",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return String(Math.round(value * 100) / 100);",
+      "replacement": "return String(Math.round(value * 10) / 10);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-111",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return String(Math.round(value * 100) / 100);",
+      "replacement": "return String(value);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-112",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return String(Math.round(value * 100) / 100);",
+      "replacement": "return String(Math.floor(value * 100) / 100);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-113",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const perRow = Math.min(columns, cells.length);",
+      "replacement": "const perRow = columns;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-114",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const rowHeight = SDF_CELL_HEIGHT + (labelled ? SDF_LABEL_HEIGHT : 0);",
+      "replacement": "const rowHeight = SDF_CELL_HEIGHT + (labelled ? 0 : SDF_LABEL_HEIGHT);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-115",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const rowHeight = SDF_CELL_HEIGHT + (labelled ? SDF_LABEL_HEIGHT : 0);",
+      "replacement": "const rowHeight = SDF_CELL_HEIGHT;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-116",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const height = Math.ceil(cells.length / perRow) * rowHeight;",
+      "replacement": "const height = Math.floor(cells.length / perRow) * rowHeight;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-117",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const height = Math.ceil(cells.length / perRow) * rowHeight;",
+      "replacement": "const height = Math.round(cells.length / perRow) * rowHeight;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-118",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const height = Math.ceil(cells.length / perRow) * rowHeight;",
+      "replacement": "const height = Math.ceil(cells.length / perRow) * SDF_CELL_HEIGHT;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-119",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "    if (root === null) throw new RenderError(\"E_INTERNAL\", \"the toolkit gave a drawing with no size for a cell of the grid\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-120",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "Math.min(1, SDF_CELL_WIDTH / drawnWidth, SDF_CELL_HEIGHT / drawnHeight);",
+      "replacement": "Math.min(SDF_CELL_WIDTH / drawnWidth, SDF_CELL_HEIGHT / drawnHeight);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-121",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "Math.min(1, SDF_CELL_WIDTH / drawnWidth, SDF_CELL_HEIGHT / drawnHeight);",
+      "replacement": "Math.min(1, SDF_CELL_HEIGHT / drawnHeight);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-122",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "Math.min(1, SDF_CELL_WIDTH / drawnWidth, SDF_CELL_HEIGHT / drawnHeight);",
+      "replacement": "Math.min(1, SDF_CELL_WIDTH / drawnWidth);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-123",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const left = (index % perRow) * SDF_CELL_WIDTH;",
+      "replacement": "const left = index * SDF_CELL_WIDTH;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-124",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const left = (index % perRow) * SDF_CELL_WIDTH;",
+      "replacement": "const left = (index % perRow) * SDF_CELL_HEIGHT;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-125",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const top = Math.floor(index / perRow) * rowHeight;",
+      "replacement": "const top = Math.floor(index / perRow) * SDF_CELL_HEIGHT;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-126",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const top = Math.floor(index / perRow) * rowHeight;",
+      "replacement": "const top = Math.round(index / perRow) * rowHeight;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-127",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const top = Math.floor(index / perRow) * rowHeight;",
+      "replacement": "const top = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-128",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const x = left + (SDF_CELL_WIDTH - drawnWidth * scale) / 2;",
+      "replacement": "const x = left;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-129",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const x = left + (SDF_CELL_WIDTH - drawnWidth * scale) / 2;",
+      "replacement": "const x = left + (SDF_CELL_WIDTH - drawnWidth) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-130",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const y = top + (SDF_CELL_HEIGHT - drawnHeight * scale) / 2;",
+      "replacement": "const y = top;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-131",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const y = top + (SDF_CELL_HEIGHT - drawnHeight * scale) / 2;",
+      "replacement": "const y = top + (rowHeight - drawnHeight * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-132",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const y = top + (SDF_CELL_HEIGHT - drawnHeight * scale) / 2;",
+      "replacement": "const y = top + (SDF_CELL_HEIGHT - drawnHeight) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-133",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "width=\"${fmt(drawnWidth * scale)}\" height=\"${fmt(drawnHeight * scale)}\"",
+      "replacement": "width=\"${fmt(drawnWidth)}\" height=\"${fmt(drawnHeight * scale)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-134",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "width=\"${fmt(drawnWidth * scale)}\" height=\"${fmt(drawnHeight * scale)}\"",
+      "replacement": "width=\"${fmt(drawnWidth * scale)}\" height=\"${fmt(drawnHeight)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-135",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (cell.label !== undefined && cell.label !== \"\") {",
+      "replacement": "if (cell.label !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-136",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const labelX = left + SDF_CELL_WIDTH / 2;",
+      "replacement": "const labelX = left;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-137",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const labelY = top + SDF_CELL_HEIGHT + LABEL_BASELINE;",
+      "replacement": "const labelY = top + LABEL_BASELINE;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-138",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "${escapeXml(cell.label)}</text>`);",
+      "replacement": "${cell.label}</text>`);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-139",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "  if (columns === undefined && label !== undefined) throw new RenderError(\"E_INPUT\", \"the option label needs the option columns\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-140",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "  if (columns !== undefined && record !== undefined) throw new RenderError(\"E_INPUT\", \"the options record and columns cannot be used together\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-141",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const selected = selectSdfRecord(records, record ?? 1);",
+      "replacement": "const selected = selectSdfRecord(records, record ?? 2);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-142",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const selected = selectSdfRecord(records, record ?? 1);",
+      "replacement": "const selected = selectSdfRecord(records, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-143",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "    const checked = checkSdfRecord(selected);\n    const { Molecule } = await load();",
+      "replacement": "    const { Molecule } = await load();\n    const checked = checkSdfRecord(selected);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-144",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const clean = sanitizeSvg(drawChecked(Molecule, \"mol\", checked.text, `Molfile of record ${selected.number}`));",
+      "replacement": "const clean = { svg: drawChecked(Molecule, \"mol\", checked.text, `Molfile of record ${selected.number}`), warnings: [] as string[] };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-145",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "`Molfile of record ${selected.number}`));",
+      "replacement": "`Molfile of record ${selected.line}`));",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-146",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const shown = records.slice(0, MAX_SDF_GRID);",
+      "replacement": "const shown = records;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-147",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (records.length > shown.length) warnings.push(",
+      "replacement": "if (records.length >= shown.length) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-148",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const checked = shown.map(checkSdfRecord);",
+      "replacement": "const checked = records.map(checkSdfRecord);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-149",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "candidate.name === label);",
+      "replacement": "candidate.name !== label);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-150",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (missing === shown.length) throw",
+      "replacement": "if (missing > 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-151",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "    if (missing === shown.length) throw new RenderError(\"E_INPUT\", `no record of the grid has the data field ${label}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-152",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "if (missing > 0) warnings.push(",
+      "replacement": "if (missing >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-153",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "${missing === 1 ? \"record of the grid has\" : \"records of the grid have\"}",
+      "replacement": "${missing === 1 ? \"records of the grid have\" : \"record of the grid has\"}",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-154",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const canvas = { width: SDF_CELL_WIDTH - 2 * CHEM_MARGIN, height: SDF_CELL_HEIGHT - 2 * CHEM_MARGIN };",
+      "replacement": "const canvas = { width: SDF_CELL_WIDTH, height: SDF_CELL_HEIGHT - 2 * CHEM_MARGIN };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-155",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const canvas = { width: SDF_CELL_WIDTH - 2 * CHEM_MARGIN, height: SDF_CELL_HEIGHT - 2 * CHEM_MARGIN };",
+      "replacement": "const canvas = { width: SDF_CELL_WIDTH - 2 * CHEM_MARGIN, height: SDF_CELL_HEIGHT };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-156",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const canvas = { width: SDF_CELL_WIDTH - 2 * CHEM_MARGIN, height: SDF_CELL_HEIGHT - 2 * CHEM_MARGIN };",
+      "replacement": "const canvas = { width: SDF_CELL_WIDTH - CHEM_MARGIN, height: SDF_CELL_HEIGHT - CHEM_MARGIN };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-157",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "id: `${GRID_ID}-${item.number}` });",
+      "replacement": "id: `${GRID_ID}-${index}` });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-158",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "id: `${GRID_ID}-${item.number}` });",
+      "replacement": "id: GRID_ID });",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-159",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "`Molfile of record ${item.number}`, { ...canvas,",
+      "replacement": "`Molfile of record ${index}`, { ...canvas,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-160",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return text === undefined ? { svg } : { svg, label: text };",
+      "replacement": "return { svg };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-161",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const clean = sanitizeSvg(gridSvg(cells, columns, label !== undefined));",
+      "replacement": "const clean = { svg: gridSvg(cells, columns, label !== undefined), warnings: [] as string[] };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-162",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "const clean = sanitizeSvg(gridSvg(cells, columns, label !== undefined));",
+      "replacement": "const clean = sanitizeSvg(gridSvg(cells, columns, label === undefined));",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-163",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return { svg: clean.svg, warnings: [...warnings, ...clean.warnings] };",
+      "replacement": "return { svg: clean.svg, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-164",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return { svg: clean.svg, warnings: [...warnings, ...clean.warnings] };",
+      "replacement": "return { svg: clean.svg, warnings: clean.warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-165",
+      "file": "src/chem/sdf-draw.ts",
+      "test": "test/unit/chem-sdf-draw.test.ts",
+      "original": "return { svg: clean.svg, warnings: [...warnings, ...clean.warnings] };",
+      "replacement": "return { svg: clean.svg, warnings: [...clean.warnings, ...warnings] };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-166",
+      "file": "src/chem/backend-svg.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "const names = request.type === \"sdf\" ? [...allowed, ...SDF_OPTIONS] : allowed;",
+      "replacement": "const names = [...allowed, ...SDF_OPTIONS];",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-167",
+      "file": "src/chem/backend-svg.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "const names = request.type === \"sdf\" ? [...allowed, ...SDF_OPTIONS] : allowed;",
+      "replacement": "const names = request.type === \"sdf\" ? SDF_OPTIONS : allowed;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-168",
+      "file": "src/chem/backend-svg.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "const SDF_OPTIONS: readonly string[] = [\"record\", \"columns\", \"label\"];",
+      "replacement": "const SDF_OPTIONS: readonly string[] = [\"record\", \"columns\"];",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-169",
+      "file": "src/chem/backend-svg.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "if (request.type === \"sdf\") return sdfToSvg(sourceText(request.source), readSdfOptions(request.options));",
+      "replacement": "if (request.type === \"sdf\") return sdfToSvg(sourceText(request.source), request.options);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-170",
+      "file": "src/chem/backend-json.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "  for (const key of Object.keys(request.options)) throw new RenderError(\"E_INPUT\", `sdf to json takes no option ${key}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-171",
+      "file": "src/chem/backend-json.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "      const checked = checkSdfRecord(record);",
+      "replacement": "      const checked = { atoms: 3, bonds: 2 };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-172",
+      "file": "src/chem/backend-json.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "...(record.name === undefined ? {} : { name: record.name }),",
+      "replacement": "name: record.name ?? \"\",",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-173",
+      "file": "src/chem/backend-json.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "atoms: checked.atoms,\n        bonds: checked.bonds,",
+      "replacement": "atoms: checked.bonds,\n        bonds: checked.atoms,",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-174",
+      "file": "src/chem/backend-json.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "const out = writeStructure(structure, request.settings.maxMemoryMb);",
+      "replacement": "const out = writeStructure(structure, 1024);",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-175",
+      "file": "src/chem/backend-json.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "return { bytes: out.bytes, warnings: out.warnings };",
+      "replacement": "return { bytes: out.bytes, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-176",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      findings.errors.push(error);",
+      "replacement": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      findings.errors.push(error);\n      break;",
+      "equivalent": null
+    },
+    {
+      "id": "sdf-177",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/chem-sdf-render.test.ts",
+      "original": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      findings.errors.push(error);",
+      "replacement": "      checkSdfRecord(record);\n    } catch (error) {\n      throw error;",
+      "equivalent": null
+    }
+  ]
+}

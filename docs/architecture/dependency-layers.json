@@ -357,7 +357,7 @@
         ]
       },
       "src/options.ts": {
-        "description": "The options of each pair of input type and output format. The table is the one source of the TypeScript type of the",
+        "description": "The options of the image outputs of an SD file. The backend has the rules that span two of them. The three bounds",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2158,6 +2158,12 @@
             ]
           },
           {
+            "file": "../chem/sdf.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../sysml/parse.ts",
             "imports": [
               "*"
@@ -2207,8 +2213,68 @@
       }
     },
     "chem": {
+      "src/chem/backend-json.ts": {
+        "description": "Renders sdf to json: the records schema of the structure output, with the data fields of each record. The record",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "RecordsStructure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./sdf.ts",
+            "imports": [
+              "checkSdfRecord",
+              "readSdf"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/chem/backend-pdf.ts": {
-        "description": "Renders smiles or mol to pdf: the SVG of the structure, then the pdf of that SVG in the browser stage. The page has",
+        "description": "Renders smiles, mol or sdf to pdf: the SVG of the structure, then the pdf of that SVG in the browser stage. The page has",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2242,7 +2308,7 @@
         ]
       },
       "src/chem/backend-png.ts": {
-        "description": "Renders smiles or mol to png: the SVG of the structure, then the PNG of that SVG at the option scale. The raster",
+        "description": "Renders smiles, mol or sdf to png: the SVG of the structure, then the PNG of that SVG at the option scale. The raster",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2277,7 +2343,7 @@
         ]
       },
       "src/chem/backend-svg.ts": {
-        "description": "Draws the structure of a `smiles` or `mol` request. Each option name outside `allowed` rejects with E_INPUT, so a",
+        "description": "Draws the structure of a `smiles` or `mol` request, or the record or the grid of an `sdf` request. Each option name",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2307,6 +2373,13 @@
               "chemToSvg",
               "ChemSvg",
               "ChemType"
+            ]
+          },
+          {
+            "file": "./sdf-draw.ts",
+            "imports": [
+              "readSdfOptions",
+              "sdfToSvg"
             ]
           }
         ],
@@ -2364,16 +2437,19 @@
           "CHEM_MARGIN",
           "loadChemToolkit",
           "cleanToolkitSvg",
+          "drawChecked",
           "chemToSvg",
           "toolkitMessage"
         ],
         "interfaces": [
+          "ChemCanvas",
           "ChemSvg",
           "ChemToolkit"
         ],
         "functions": [
           "loadChemToolkit",
           "cleanToolkitSvg",
+          "drawChecked",
           "chemToSvg",
           "toolkitMessage"
         ],
@@ -2384,7 +2460,7 @@
         ]
       },
       "src/chem/index.ts": {
-        "description": "Package entry point for chem (re-exports 10 symbols)",
+        "description": "The chem stage: the source checks of SMILES and V2000 Molfile, the record reader of an SD file, and the structure",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2423,6 +2499,46 @@
             ],
             "reExport": true,
             "typeOnly": true
+          },
+          {
+            "file": "./sdf.ts",
+            "imports": [
+              "readSdf",
+              "selectSdfRecord",
+              "checkSdfRecord",
+              "MAX_SDF_RECORDS",
+              "MAX_SDF_FIELDS",
+              "MAX_SDF_NAME_CHARS",
+              "MAX_SDF_VALUE_CHARS",
+              "MAX_SDF_GRID",
+              "MAX_SDF_COLUMNS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./sdf.ts",
+            "imports": [
+              "SdfField",
+              "SdfRecord"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "./sdf-draw.ts",
+            "imports": [
+              "sdfToSvg",
+              "MAX_SDF_LABEL_CHARS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./sdf-draw.ts",
+            "imports": [
+              "SdfDrawOptions"
+            ],
+            "reExport": true,
+            "typeOnly": true
           }
         ],
         "workspaceDependencies": [],
@@ -2436,7 +2552,21 @@
           "MAX_CHEM_ATOMS",
           "MAX_ATOM_BONDS",
           "MAX_CHEM_RINGS",
-          "ChemSource"
+          "ChemSource",
+          "readSdf",
+          "selectSdfRecord",
+          "checkSdfRecord",
+          "MAX_SDF_RECORDS",
+          "MAX_SDF_FIELDS",
+          "MAX_SDF_NAME_CHARS",
+          "MAX_SDF_VALUE_CHARS",
+          "MAX_SDF_GRID",
+          "MAX_SDF_COLUMNS",
+          "SdfField",
+          "SdfRecord",
+          "sdfToSvg",
+          "MAX_SDF_LABEL_CHARS",
+          "SdfDrawOptions"
         ],
         "reExported": [
           "chemToSvg",
@@ -2448,7 +2578,147 @@
           "MAX_CHEM_ATOMS",
           "MAX_ATOM_BONDS",
           "MAX_CHEM_RINGS",
-          "ChemSource"
+          "ChemSource",
+          "readSdf",
+          "selectSdfRecord",
+          "checkSdfRecord",
+          "MAX_SDF_RECORDS",
+          "MAX_SDF_FIELDS",
+          "MAX_SDF_NAME_CHARS",
+          "MAX_SDF_VALUE_CHARS",
+          "MAX_SDF_GRID",
+          "MAX_SDF_COLUMNS",
+          "SdfField",
+          "SdfRecord",
+          "sdfToSvg",
+          "MAX_SDF_LABEL_CHARS",
+          "SdfDrawOptions"
+        ]
+      },
+      "src/chem/sdf-draw.ts": {
+        "description": "The drawing of an SD file: one record as one structure, or the first records as a grid of structures with a label",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../range.ts",
+            "imports": [
+              "inRange"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "CHEM_MARGIN",
+              "drawChecked",
+              "loadChemToolkit",
+              "ChemSvg",
+              "ChemToolkit"
+            ]
+          },
+          {
+            "file": "./sdf.ts",
+            "imports": [
+              "checkSdfRecord",
+              "MAX_SDF_COLUMNS",
+              "MAX_SDF_GRID",
+              "MAX_SDF_NAME_CHARS",
+              "MAX_SDF_RECORDS",
+              "readSdf",
+              "selectSdfRecord"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "SDF_CELL_WIDTH",
+          "SDF_CELL_HEIGHT",
+          "SDF_LABEL_HEIGHT",
+          "MAX_SDF_LABEL_CHARS",
+          "readSdfOptions",
+          "sdfLabel",
+          "gridSvg",
+          "sdfToSvg"
+        ],
+        "interfaces": [
+          "SdfDrawOptions",
+          "SdfGridCell"
+        ],
+        "functions": [
+          "readSdfOptions",
+          "sdfLabel",
+          "gridSvg",
+          "sdfToSvg"
+        ],
+        "constants": [
+          "SDF_CELL_WIDTH",
+          "SDF_CELL_HEIGHT",
+          "SDF_LABEL_HEIGHT",
+          "MAX_SDF_LABEL_CHARS"
+        ]
+      },
+      "src/chem/sdf.ts": {
+        "description": "The record reader of an SD file (structure-data file): many V2000 Molfiles in one text, each with data fields and a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "checkMolfile",
+              "rejectControlChars",
+              "ChemSource"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_SDF_RECORDS",
+          "MAX_SDF_FIELDS",
+          "MAX_SDF_NAME_CHARS",
+          "MAX_SDF_VALUE_CHARS",
+          "MAX_SDF_GRID",
+          "MAX_SDF_COLUMNS",
+          "readSdf",
+          "selectSdfRecord",
+          "checkSdfRecord"
+        ],
+        "interfaces": [
+          "SdfField",
+          "SdfRecord"
+        ],
+        "functions": [
+          "readSdf",
+          "selectSdfRecord",
+          "checkSdfRecord"
+        ],
+        "constants": [
+          "MAX_SDF_RECORDS",
+          "MAX_SDF_FIELDS",
+          "MAX_SDF_NAME_CHARS",
+          "MAX_SDF_VALUE_CHARS",
+          "MAX_SDF_GRID",
+          "MAX_SDF_COLUMNS"
         ]
       },
       "src/chem/source.ts": {
@@ -3295,6 +3565,8 @@
               "PlotAxis",
               "PlotStructure",
               "PlotTrace",
+              "RecordField",
+              "RecordsStructure",
               "SequenceActor",
               "SequenceMessage",
               "SequenceNote",
@@ -3303,7 +3575,8 @@
               "SolidStructure",
               "TreeNode",
               "TreeStructure",
-              "Structure"
+              "Structure",
+              "StructureRecord"
             ],
             "reExport": true
           },
@@ -3377,6 +3650,8 @@
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
+          "RecordField",
+          "RecordsStructure",
           "SequenceActor",
           "SequenceMessage",
           "SequenceNote",
@@ -3386,6 +3661,7 @@
           "TreeNode",
           "TreeStructure",
           "Structure",
+          "StructureRecord",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -3441,6 +3717,8 @@
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
+          "RecordField",
+          "RecordsStructure",
           "SequenceActor",
           "SequenceMessage",
           "SequenceNote",
@@ -3450,6 +3728,7 @@
           "TreeNode",
           "TreeStructure",
           "Structure",
+          "StructureRecord",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -8392,7 +8671,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of five schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of six schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -8415,7 +8694,10 @@
           "SolidNode",
           "SolidStructure",
           "TreeNode",
-          "TreeStructure"
+          "TreeStructure",
+          "RecordField",
+          "StructureRecord",
+          "RecordsStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -10936,11 +11218,14 @@
     {
       "name": "Chem",
       "files": [
+        "src/chem/backend-json.ts",
         "src/chem/backend-pdf.ts",
         "src/chem/backend-png.ts",
         "src/chem/backend-svg.ts",
         "src/chem/draw.ts",
         "src/chem/index.ts",
+        "src/chem/sdf-draw.ts",
+        "src/chem/sdf.ts",
         "src/chem/source.ts"
       ]
     },

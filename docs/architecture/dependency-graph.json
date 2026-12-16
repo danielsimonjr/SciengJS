@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 620,
+    "totalFiles": 626,
     "totalModules": 3,
-    "totalExports": 1570
+    "totalExports": 1614
   },
   "modules": {
     "tools": {
@@ -2152,6 +2152,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/sysml/parse.ts",
             "imports": [
               "*"
@@ -2192,6 +2199,66 @@
           "CHECKED_TYPES",
           "noCheck",
           "checkSource"
+        ]
+      },
+      "src/chem/backend-json.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "RecordsStructure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "checkSdfRecord",
+              "readSdf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
         ]
       },
       "src/chem/backend-pdf.ts": {
@@ -2291,6 +2358,14 @@
               "ChemType"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf-draw.ts",
+            "imports": [
+              "readSdfOptions",
+              "sdfToSvg"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -2344,10 +2419,12 @@
           "CHEM_CANVAS_WIDTH",
           "CHEM_CANVAS_HEIGHT",
           "CHEM_MARGIN",
+          "ChemCanvas",
           "ChemSvg",
           "ChemToolkit",
           "loadChemToolkit",
           "cleanToolkitSvg",
+          "drawChecked",
           "chemToSvg",
           "toolkitMessage"
         ]
@@ -2389,6 +2466,44 @@
               "ChemSource"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "readSdf",
+              "selectSdfRecord",
+              "checkSdfRecord",
+              "MAX_SDF_RECORDS",
+              "MAX_SDF_FIELDS",
+              "MAX_SDF_NAME_CHARS",
+              "MAX_SDF_VALUE_CHARS",
+              "MAX_SDF_GRID",
+              "MAX_SDF_COLUMNS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "SdfField",
+              "SdfRecord"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/chem/sdf-draw.ts",
+            "imports": [
+              "sdfToSvg",
+              "MAX_SDF_LABEL_CHARS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf-draw.ts",
+            "imports": [
+              "SdfDrawOptions"
+            ],
+            "typeOnly": true
           }
         ],
         "exports": [
@@ -2401,7 +2516,121 @@
           "MAX_CHEM_ATOMS",
           "MAX_ATOM_BONDS",
           "MAX_CHEM_RINGS",
-          "ChemSource"
+          "ChemSource",
+          "readSdf",
+          "selectSdfRecord",
+          "checkSdfRecord",
+          "MAX_SDF_RECORDS",
+          "MAX_SDF_FIELDS",
+          "MAX_SDF_NAME_CHARS",
+          "MAX_SDF_VALUE_CHARS",
+          "MAX_SDF_GRID",
+          "MAX_SDF_COLUMNS",
+          "SdfField",
+          "SdfRecord",
+          "sdfToSvg",
+          "MAX_SDF_LABEL_CHARS",
+          "SdfDrawOptions"
+        ]
+      },
+      "src/chem/sdf-draw.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/range.ts",
+            "imports": [
+              "inRange"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "CHEM_MARGIN",
+              "drawChecked",
+              "loadChemToolkit",
+              "ChemSvg",
+              "ChemToolkit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "checkSdfRecord",
+              "MAX_SDF_COLUMNS",
+              "MAX_SDF_GRID",
+              "MAX_SDF_NAME_CHARS",
+              "MAX_SDF_RECORDS",
+              "readSdf",
+              "selectSdfRecord"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "SDF_CELL_WIDTH",
+          "SDF_CELL_HEIGHT",
+          "SDF_LABEL_HEIGHT",
+          "MAX_SDF_LABEL_CHARS",
+          "SdfDrawOptions",
+          "SdfGridCell",
+          "readSdfOptions",
+          "sdfLabel",
+          "gridSvg",
+          "sdfToSvg"
+        ]
+      },
+      "src/chem/sdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "checkMolfile",
+              "rejectControlChars",
+              "ChemSource"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_SDF_RECORDS",
+          "MAX_SDF_FIELDS",
+          "MAX_SDF_NAME_CHARS",
+          "MAX_SDF_VALUE_CHARS",
+          "MAX_SDF_GRID",
+          "MAX_SDF_COLUMNS",
+          "SdfField",
+          "SdfRecord",
+          "readSdf",
+          "selectSdfRecord",
+          "checkSdfRecord"
         ]
       },
       "src/chem/source.ts": {
@@ -3307,6 +3536,8 @@
               "PlotAxis",
               "PlotStructure",
               "PlotTrace",
+              "RecordField",
+              "RecordsStructure",
               "SequenceActor",
               "SequenceMessage",
               "SequenceNote",
@@ -3315,7 +3546,8 @@
               "SolidStructure",
               "TreeNode",
               "TreeStructure",
-              "Structure"
+              "Structure",
+              "StructureRecord"
             ],
             "typeOnly": false
           },
@@ -3388,6 +3620,8 @@
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
+          "RecordField",
+          "RecordsStructure",
           "SequenceActor",
           "SequenceMessage",
           "SequenceNote",
@@ -3397,6 +3631,7 @@
           "TreeNode",
           "TreeStructure",
           "Structure",
+          "StructureRecord",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -7737,6 +7972,9 @@
           "SolidStructure",
           "TreeNode",
           "TreeStructure",
+          "RecordField",
+          "StructureRecord",
+          "RecordsStructure",
           "Structure"
         ]
       },
@@ -9764,6 +10002,13 @@
             "file": "src/chem/draw.ts",
             "imports": [
               "chemToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf-draw.ts",
+            "imports": [
+              "sdfToSvg"
             ],
             "typeOnly": false
           }
@@ -14698,6 +14943,250 @@
             "file": "test/support/xml-wellformed.ts",
             "imports": [
               "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-sdf-draw.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "chemToSvg",
+              "loadChemToolkit",
+              "ChemToolkit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf-draw.ts",
+            "imports": [
+              "gridSvg",
+              "readSdfOptions",
+              "sdfLabel",
+              "sdfToSvg",
+              "SDF_CELL_HEIGHT",
+              "SDF_CELL_WIDTH",
+              "SDF_LABEL_HEIGHT",
+              "MAX_SDF_LABEL_CHARS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "MAX_SDF_GRID"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-sdf-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/backend-json.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "checkSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "capabilitiesWithRegistry",
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "findPair"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/backend-svg-image.ts",
+            "imports": [
+              "SVG_BACKENDS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/schemas.ts",
+            "imports": [
+              "STRUCTURE_SCHEMAS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "realFiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "undeclaredFields",
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "countDarkPixels",
+              "decodePng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-sdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "checkSdfRecord",
+              "MAX_SDF_FIELDS",
+              "MAX_SDF_GRID",
+              "MAX_SDF_NAME_CHARS",
+              "MAX_SDF_RECORDS",
+              "MAX_SDF_VALUE_CHARS",
+              "readSdf",
+              "selectSdfRecord",
+              "SdfRecord"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "checkMolfile"
             ],
             "typeOnly": false
           }
@@ -22263,19 +22752,19 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 620,
-    "totalSourceFiles": 620,
+    "totalTypeScriptFiles": 626,
+    "totalSourceFiles": 626,
     "totalModules": 3,
-    "totalLinesOfCode": 83941,
-    "totalExports": 1570,
-    "entryRoots": 200,
-    "reachableFiles": 201,
+    "totalLinesOfCode": 85551,
+    "totalExports": 1614,
+    "entryRoots": 203,
+    "reachableFiles": 204,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 217,
+    "totalTypeOnlyImports": 222,
     "noImporterFileCount": 8,
     "unusedExportsCount": 91,
     "circularDepsTruncated": false,
@@ -22284,12 +22773,12 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 272,
-    "totalFunctions": 661,
+    "totalInterfaces": 280,
+    "totalFunctions": 670,
     "totalTypeGuards": 14,
     "totalEnums": 0,
-    "totalConstants": 204,
-    "totalReExports": 346
+    "totalConstants": 214,
+    "totalReExports": 363
   },
   "reachability": {
     "roots": [
@@ -22334,10 +22823,13 @@
       "src/browser/render.ts",
       "src/check/backend.ts",
       "src/check/stages.ts",
+      "src/chem/backend-json.ts",
       "src/chem/backend-pdf.ts",
       "src/chem/backend-png.ts",
       "src/chem/backend-svg.ts",
       "src/chem/draw.ts",
+      "src/chem/sdf-draw.ts",
+      "src/chem/sdf.ts",
       "src/chem/source.ts",
       "src/config.ts",
       "src/core.ts",
@@ -22494,7 +22986,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 201,
+    "reachableCount": 204,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
