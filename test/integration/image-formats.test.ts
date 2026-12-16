@@ -1,7 +1,11 @@
-import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { afterAll, describe, expect, test } from "bun:test";
+import { copyFileSync, existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { render, renderAll } from "../../src/index.ts";
 import type { InputType, RenderRequest } from "../../src/types.ts";
+import { makeAssetsFolder, makeScratch, makeThreeAssetsFolder, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { isJpeg, isWebp, jpegSize, pngSize, webpSize, type PixelSize } from "../support/image-size.ts";
 import { LIMITS } from "../support/limits.ts";
 import { binaryStl, boxGlb, boxTriangles } from "../support/mesh-files.ts";
@@ -18,7 +22,15 @@ if (!haveBrowser) {
   console.log(`webp and jpeg tests skipped: SCIENG_BROWSER is ${browserPath === "" ? "not set" : `not an existing file (${browserPath})`}`);
 }
 
-const CONFIG = { browser: browserPath, timeoutMs: LIMITS.browserRenderMs };
+// The build fills assets/, and the tests can run before the build. So the tests make one assets folder from the
+// installed packages: the font and the WASM of the raster stage, the pinned Three.js files and the Mermaid file.
+const SCRATCH = makeScratch("sciengjs-image-formats-");
+const ASSETS = makeAssetsFolder(SCRATCH, "assets", realFiles());
+makeThreeAssetsFolder(SCRATCH, "assets");
+copyFileSync(createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"), join(fileURLToPath(ASSETS), "mermaid.min.js"));
+afterAll(() => removeScratch(SCRATCH));
+
+const CONFIG = { browser: browserPath, timeoutMs: LIMITS.browserRenderMs, assetsUrl: ASSETS };
 const TEST_MS = LIMITS.browserTestMs;
 const BREP = new Uint8Array(readFileSync(new URL("../corpus/mesh/cylinder1.brep", import.meta.url)));
 const FORMATS = ["webp", "jpeg"] as const;
