@@ -63,7 +63,6 @@ This report lists each source file that the map census finds, with a disposition
 | `src/bpmn/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
 | `src/bpmn/model.ts` | @danielsimonjr/sciengjs | src | build-entry | 193 |
 | `src/bpmn/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
-| `src/bpmn/xml.ts` | @danielsimonjr/sciengjs | src | build-entry | 512 |
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 27 |
 | `src/browser/backend-svg-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
@@ -268,6 +267,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 291 |
 | `src/worker/thrown.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
 | `src/worker/wasm-limit.ts` | @danielsimonjr/sciengjs | src | build-entry | 43 |
+| `src/xml/strict.ts` | @danielsimonjr/sciengjs | src | build-entry | 512 |
 | `test/corpus/gallery.ts` | (root) | tests | test | 91 |
 | `test/corpus/regenerate-bpmn.ts` | (root) | tests | test | 16 |
 | `test/corpus/regenerate-chem.ts` | (root) | tests | test | 34 |

@@ -800,7 +800,7 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/bpmn/xml.ts
+        - file: src/xml/strict.ts
           imports:
             - readXml
             - xmlAttribute
@@ -863,7 +863,7 @@ modules:
           imports:
             - inputError
           typeOnly: false
-        - file: src/bpmn/xml.ts
+        - file: src/xml/strict.ts
           imports:
             - readXml
             - shownName
@@ -899,38 +899,6 @@ modules:
       exports:
         - BpmnSvg
         - renderBpmnSvg
-    src/bpmn/xml.ts:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/errors.ts
-          imports:
-            - RenderError
-          typeOnly: false
-        - file: src/nesting.ts
-          imports:
-            - MAX_NESTING
-            - nestingError
-          typeOnly: false
-        - file: src/scan-work.ts
-          imports:
-            - count
-            - indexFrom
-          typeOnly: false
-      exports:
-        - MAX_XML_ELEMENTS
-        - MAX_XML_ATTRIBUTES
-        - MAX_XML_NAME
-        - MAX_XML_VALUE
-        - MAX_XML_TEXT
-        - XmlAttribute
-        - XmlElement
-        - XmlDocument
-        - xmlPosition
-        - xmlLines
-        - xmlAttribute
-        - shownName
-        - readXml
     src/browser/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7144,6 +7112,38 @@ modules:
       exports:
         - WasmLimit
         - installWasmLimit
+    src/xml/strict.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/nesting.ts
+          imports:
+            - MAX_NESTING
+            - nestingError
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - count
+            - indexFrom
+          typeOnly: false
+      exports:
+        - MAX_XML_ELEMENTS
+        - MAX_XML_ATTRIBUTES
+        - MAX_XML_NAME
+        - MAX_XML_VALUE
+        - MAX_XML_TEXT
+        - XmlAttribute
+        - XmlElement
+        - XmlDocument
+        - xmlPosition
+        - xmlLines
+        - xmlAttribute
+        - shownName
+        - readXml
     trials/t1-graph/compare-layout.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -9834,7 +9834,7 @@ modules:
           imports:
             - readBpmn
           typeOnly: false
-        - file: src/bpmn/xml.ts
+        - file: src/xml/strict.ts
           imports:
             - MAX_XML_ATTRIBUTES
             - readXml
@@ -9861,7 +9861,7 @@ modules:
         - bun:test
       nodeDependencies: []
       internalDependencies:
-        - file: src/bpmn/xml.ts
+        - file: src/xml/strict.ts
           imports:
             - MAX_XML_ATTRIBUTES
             - MAX_XML_ELEMENTS
@@ -15799,7 +15799,6 @@ reachability:
     - src/bpmn/dot.ts
     - src/bpmn/model.ts
     - src/bpmn/render.ts
-    - src/bpmn/xml.ts
     - src/browser/backend-pdf.ts
     - src/browser/backend-png.ts
     - src/browser/backend-svg-image.ts
@@ -15988,6 +15987,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
+    - src/xml/strict.ts
   reachableCount: 214
   dormantCount: 7
   orphaned:

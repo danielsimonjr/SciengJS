@@ -71,7 +71,6 @@
     "src/bpmn/dot.ts",
     "src/bpmn/model.ts",
     "src/bpmn/render.ts",
-    "src/bpmn/xml.ts",
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
     "src/browser/backend-svg-image.ts",
@@ -239,7 +238,8 @@
     "src/worker/heap-flags.ts",
     "src/worker/protocol.ts",
     "src/worker/run.ts",
-    "src/worker/thrown.ts"
+    "src/worker/thrown.ts",
+    "src/xml/strict.ts"
   ],
   "coverageMap": {
     "src/assets.ts": [
@@ -264,10 +264,6 @@
     "src/bpmn/render.ts": [
       "test/unit/bpmn-corpus.test.ts",
       "test/unit/bpmn-dot.test.ts"
-    ],
-    "src/bpmn/xml.ts": [
-      "test/unit/bpmn-linear-scan.test.ts",
-      "test/unit/bpmn-xml.test.ts"
     ],
     "src/browser/backend-pdf.ts": [
       "test/unit/browser-element.test.ts",
@@ -1699,6 +1695,10 @@
       "test/unit/worker-wasm-limit.test.ts"
     ],
     "src/worker/wasm-limit.ts": [],
+    "src/xml/strict.ts": [
+      "test/unit/bpmn-linear-scan.test.ts",
+      "test/unit/bpmn-xml.test.ts"
+    ],
     "trials/t1-graph/compare-layout.mjs": [],
     "trials/t1-graph/make-sources.mjs": [],
     "trials/t1-graph/measure.mjs": [],
@@ -2030,14 +2030,14 @@
     ],
     "test/unit/bpmn-linear-scan.test.ts": [
       "src/bpmn/model.ts",
-      "src/bpmn/xml.ts",
+      "src/xml/strict.ts",
       "src/scan-work.ts"
     ],
     "test/unit/bpmn-model.test.ts": [
       "src/bpmn/model.ts"
     ],
     "test/unit/bpmn-xml.test.ts": [
-      "src/bpmn/xml.ts",
+      "src/xml/strict.ts",
       "src/nesting.ts"
     ],
     "test/unit/browser-capture.test.ts": [

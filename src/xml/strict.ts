@@ -1,5 +1,5 @@
 /**
- * The strict XML reader of the BPMN input. The reader has no dependency. It reads the XML declaration, elements,
+ * The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,
  * attributes, text, CDATA sections and comments, and it resolves the namespace declarations. It rejects a DOCTYPE, each
  * entity declaration, each entity reference that is not predefined and each processing instruction, so no entity can
  * expand and no external file is named. The reader goes forward only, with an explicit stack and no recursion, and it
