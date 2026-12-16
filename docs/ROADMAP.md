@@ -4,7 +4,7 @@ The status of each released input type is in the [README](../README.md#roadmap).
 
 ## Planned features
 
-The table ranks ten features by feasibility. Rank 1 is the most feasible: it needs the least new code and no new dependency. Each feature has a tracking issue with the problem statement, the plan and the gates. No feature has a release date.
+The table ranks thirteen features by feasibility. Rank 1 is the most feasible: it needs the least new code and no new dependency. Each feature has a tracking issue with the problem statement, the plan and the gates. No feature has a release date.
 
 | Rank | Feature | Formats | Feasibility | Issue |
 |---|---|---|---|---|
@@ -18,8 +18,13 @@ The table ranks ten features by feasibility. Rank 1 is the most feasible: it nee
 | 8 | WebP and JPEG output, and a batch call | `webp`, `jpeg`; the call `renderAll` | Medium to low. The feature starts with a measure and can stop there. | [#202](https://github.com/danielsimonjr/sciengjs/issues/202) |
 | 9 | BPMN 2.0 process diagrams | `bpmn` to `svg`, `png`, `pdf` | Low. XML from outside is a new attack surface. | [#203](https://github.com/danielsimonjr/sciengjs/issues/203) |
 | 10 | Chemical structures | `smiles`, `mol` to `svg`, `png`, `pdf` | Low. The feature needs a new runtime dependency and its approval. | [#204](https://github.com/danielsimonjr/sciengjs/issues/204) |
+| 11 | DMN 1.3 decision tables and decision requirements diagrams | `dmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` and `md` | Medium to high. The XML reader of the BPMN stage reads the file; the table drawing is new. | [#213](https://github.com/danielsimonjr/sciengjs/issues/213) |
+| 12 | CMMN 1.1 case diagrams | `cmmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` | Medium to low. The XML reader is in the code; the layout of a case plan is new work. | [#214](https://github.com/danielsimonjr/sciengjs/issues/214) |
+| 13 | Modelica models: components and connections | `modelica` to `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` | Low. An own parser of a subset of a full language; no simulation. | [#215](https://github.com/danielsimonjr/sciengjs/issues/215) |
 
-The first work is ranks 1, 2 and 4. Ranks 2 and 4 use one type for a diagnostic, so that a model host and a developer learn one contract. Ranks 6, 9 and 10 each add an input type with no user request on record. Each of these issues starts with a record of the demand or a decision of the owner.
+Status on 2026-12-16, not released yet. Ranks 1, 2, 3, 4, 7, 8 and 10 are on `main`. Ranks 5, 6 and 9 are on `main` in part: the issue of each rank names the part that is open. Ranks 11, 12 and 13 have no code.
+
+Ranks 11 and 12 use the strict XML reader of rank 9. Ranks 12 and 13 each start with a record of the demand or a decision of the owner. Rank 13 draws the structure of a model only: the engine does not simulate a model.
 
 ## Implemented
 
