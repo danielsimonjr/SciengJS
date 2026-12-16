@@ -1,11 +1,11 @@
 {
-  "totalFiles": 515,
+  "totalFiles": 527,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 143,
+    "build-entry": 150,
     "test-only": 0,
     "orphan": 7,
-    "test": 317,
+    "test": 322,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 150,
-    "tests": 317
+    "src": 157,
+    "tests": 322
   },
   "byPackage": {
-    "(root)": 372,
-    "@danielsimonjr/sciengjs": 143
+    "(root)": 377,
+    "@danielsimonjr/sciengjs": 150
   },
   "files": [
     {
@@ -719,14 +719,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 244
+      "loc": 247
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 119
+      "loc": 122
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -824,7 +824,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 112
+      "loc": 115
     },
     {
       "file": "src/sarif.ts",
@@ -1041,7 +1041,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 124
+      "loc": 125
     },
     {
       "file": "src/version.ts",
@@ -1049,6 +1049,55 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 3
+    },
+    {
+      "file": "src/wavedrom/backend-pdf.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 22
+    },
+    {
+      "file": "src/wavedrom/backend-png.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 15
+    },
+    {
+      "file": "src/wavedrom/backend-svg.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 9
+    },
+    {
+      "file": "src/wavedrom/draw.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 244
+    },
+    {
+      "file": "src/wavedrom/index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 24
+    },
+    {
+      "file": "src/wavedrom/reader.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 305
+    },
+    {
+      "file": "src/wavedrom/render.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 24
     },
     {
       "file": "src/worker/entry.ts",
@@ -1156,6 +1205,13 @@
       "loc": 49
     },
     {
+      "file": "test/corpus/regenerate-wavedrom.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 16
+    },
+    {
       "file": "test/integration/browser-egress.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -1251,7 +1307,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 61
+      "loc": 62
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -1685,7 +1741,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 266
+      "loc": 281
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -1748,7 +1804,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 202
+      "loc": 204
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -2063,7 +2119,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 96
+      "loc": 104
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -2266,7 +2322,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 91
+      "loc": 92
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -2784,7 +2840,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 230
+      "loc": 233
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -2959,7 +3015,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 100
+      "loc": 101
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -3001,7 +3057,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 139
+      "loc": 140
     },
     {
       "file": "test/unit/svg-animation.test.ts",
@@ -3029,7 +3085,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 215
+      "loc": 220
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",
@@ -3275,6 +3331,34 @@
       "area": "tests",
       "disposition": "test",
       "loc": 23
+    },
+    {
+      "file": "test/unit/wavedrom-backends.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 150
+    },
+    {
+      "file": "test/unit/wavedrom-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
+    },
+    {
+      "file": "test/unit/wavedrom-draw.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 307
+    },
+    {
+      "file": "test/unit/wavedrom-reader.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 372
     },
     {
       "file": "test/unit/worker-exec-argv.test.ts",

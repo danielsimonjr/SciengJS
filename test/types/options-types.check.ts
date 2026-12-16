@@ -52,6 +52,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a value that the option does not allow
   void render({ type: "sysml", source: "", format: "svg", options: { view: "nope" } });
 
+  // wavedrom
+  void render({ type: "wavedrom", source: "", format: "png", options: { scale: 2 } });
+  void render({ type: "wavedrom", source: "", format: "svg", options: {} });
+  // @ts-expect-error the svg pair takes no option
+  void render({ type: "wavedrom", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error a number given as a text
+  void render({ type: "wavedrom", source: "", format: "png", options: { scale: "2" } });
+
   // step
   void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });
   // @ts-expect-error an unknown name

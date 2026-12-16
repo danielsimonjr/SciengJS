@@ -1,0 +1,7 @@
+{
+  "signal": [
+    { "name": "fill", "wave": "23456789", "data": ["2", "3", "4", "5", "6", "7", "8", "9"] },
+    { "name": "words", "wave": "=.3..4.=", "data": "idle fetch decode run" },
+    { "name": "numbers", "wave": "x5.6.7.x", "data": [0, 255, 4096] }
+  ]
+}

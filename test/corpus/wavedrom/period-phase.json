@@ -1,0 +1,10 @@
+{
+  "signal": [
+    { "name": "clk", "wave": "p......." },
+    { "name": "clk / 2", "wave": "p...", "period": 2 },
+    { "name": "clk x 2", "wave": "p...............", "period": 0.5 },
+    { "name": "late 0.5", "wave": "01.0.1.0", "phase": -0.5 },
+    { "name": "early 0.5", "wave": "01.0.1.0.", "phase": 0.5 },
+    { "name": "wide bus", "wave": "=3=.", "period": 2, "data": ["A", "B", "C"] }
+  ]
+}

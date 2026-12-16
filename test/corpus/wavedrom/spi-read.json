@@ -1,0 +1,9 @@
+{
+  "signal": [
+    { "name": "clk", "wave": "p.........." },
+    { "name": "cs_n", "wave": "10.......1." },
+    { "name": "mosi", "wave": "x3.4....x..", "data": ["cmd", "addr"] },
+    { "name": "miso", "wave": "z.....5..z.", "data": ["data"] },
+    { "name": "irq", "wave": "0.......10." }
+  ]
+}

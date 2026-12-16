@@ -7146,6 +7146,349 @@
         ]
       }
     },
+    "wavedrom": {
+      "src/wavedrom/backend-pdf.ts": {
+        "description": "Renders one WaveJSON source to pdf: the SVG of the diagram, then the pdf of that SVG in the browser stage. The page",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/wavedrom/backend-png.ts": {
+        "description": "Renders one WaveJSON source to PNG: the SVG of the diagram, then the raster stage at the option scale. The raster",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/wavedrom/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/wavedrom/draw.ts": {
+        "description": "The layout and the SVG writer of a timing diagram. The layout is a grid: one row for each signal and one column for",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "SignalRow",
+              "WaveDiagram",
+              "WaveKind",
+              "WaveRow",
+              "WaveRun"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "drawWaveDiagram"
+        ],
+        "interfaces": [
+          "WaveDrawing"
+        ],
+        "functions": [
+          "drawWaveDiagram"
+        ]
+      },
+      "src/wavedrom/index.ts": {
+        "description": "The public surface of the WaveDrom stage. The surface holds the reader of the WaveJSON subset, the drawing of a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readWaveJson",
+              "parseWave",
+              "MAX_COLUMNS",
+              "MAX_GROUP_DEPTH",
+              "MAX_PERIOD",
+              "MAX_PHASE",
+              "MAX_ROWS",
+              "MAX_TEXT_CHARS",
+              "MAX_TOTAL_CELLS",
+              "MAX_WAVE_CHARS",
+              "GroupRow",
+              "SignalRow",
+              "WaveDiagram",
+              "WaveKind",
+              "WaveRow",
+              "WaveRun"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawWaveDiagram",
+              "WaveDrawing"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderWavedromSvg",
+              "WavedromSvg"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readWaveJson",
+          "parseWave",
+          "MAX_COLUMNS",
+          "MAX_GROUP_DEPTH",
+          "MAX_PERIOD",
+          "MAX_PHASE",
+          "MAX_ROWS",
+          "MAX_TEXT_CHARS",
+          "MAX_TOTAL_CELLS",
+          "MAX_WAVE_CHARS",
+          "GroupRow",
+          "SignalRow",
+          "WaveDiagram",
+          "WaveKind",
+          "WaveRow",
+          "WaveRun",
+          "drawWaveDiagram",
+          "WaveDrawing",
+          "renderWavedromSvg",
+          "WavedromSvg"
+        ],
+        "reExported": [
+          "readWaveJson",
+          "parseWave",
+          "MAX_COLUMNS",
+          "MAX_GROUP_DEPTH",
+          "MAX_PERIOD",
+          "MAX_PHASE",
+          "MAX_ROWS",
+          "MAX_TEXT_CHARS",
+          "MAX_TOTAL_CELLS",
+          "MAX_WAVE_CHARS",
+          "GroupRow",
+          "SignalRow",
+          "WaveDiagram",
+          "WaveKind",
+          "WaveRow",
+          "WaveRun",
+          "drawWaveDiagram",
+          "WaveDrawing",
+          "renderWavedromSvg",
+          "WavedromSvg"
+        ]
+      },
+      "src/wavedrom/reader.ts": {
+        "description": "The reader of the WaveJSON subset of the design section \"WaveDrom\". The reader takes strict JSON text and gives the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_GROUP_DEPTH",
+          "MAX_ROWS",
+          "MAX_WAVE_CHARS",
+          "MAX_TOTAL_CELLS",
+          "MAX_COLUMNS",
+          "MAX_TEXT_CHARS",
+          "MAX_PERIOD",
+          "MAX_PHASE",
+          "parseWave",
+          "readWaveJson"
+        ],
+        "interfaces": [
+          "WaveRun",
+          "SignalRow",
+          "GroupRow",
+          "WaveDiagram"
+        ],
+        "functions": [
+          "parseWave",
+          "readWaveJson"
+        ],
+        "constants": [
+          "MAX_GROUP_DEPTH",
+          "MAX_ROWS",
+          "MAX_WAVE_CHARS",
+          "MAX_TOTAL_CELLS",
+          "MAX_COLUMNS",
+          "MAX_TEXT_CHARS",
+          "MAX_PERIOD",
+          "MAX_PHASE"
+        ]
+      },
+      "src/wavedrom/render.ts": {
+        "description": "Renders one WaveJSON source to SVG: the reader, the drawing, then the sanitiser of the SVG output. The warnings of",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawWaveDiagram"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readWaveJson"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderWavedromSvg"
+        ],
+        "interfaces": [
+          "WavedromSvg"
+        ],
+        "functions": [
+          "renderWavedromSvg"
+        ]
+      }
+    },
     "worker": {
       "src/worker/entry.ts": {
         "description": "The worker side of a render. The worker loads the backend module, runs one request and posts one message.",
@@ -7898,6 +8241,18 @@
         "src/tex/type1.ts",
         "src/tex/vfs.ts",
         "src/tex/wasm.ts"
+      ]
+    },
+    {
+      "name": "Wavedrom",
+      "files": [
+        "src/wavedrom/backend-pdf.ts",
+        "src/wavedrom/backend-png.ts",
+        "src/wavedrom/backend-svg.ts",
+        "src/wavedrom/draw.ts",
+        "src/wavedrom/index.ts",
+        "src/wavedrom/reader.ts",
+        "src/wavedrom/render.ts"
       ]
     },
     {

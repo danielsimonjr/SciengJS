@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 515,
+    "totalFiles": 527,
     "totalModules": 3,
-    "totalExports": 1186
+    "totalExports": 1229
   },
   "modules": {
     "tools": {
@@ -6605,6 +6605,294 @@
           "ENGINE_VERSION"
         ]
       },
+      "src/wavedrom/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/wavedrom/backend-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/wavedrom/backend-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/wavedrom/draw.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "SignalRow",
+              "WaveDiagram",
+              "WaveKind",
+              "WaveRow",
+              "WaveRun"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "WaveDrawing",
+          "drawWaveDiagram"
+        ]
+      },
+      "src/wavedrom/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "readWaveJson",
+              "parseWave",
+              "MAX_COLUMNS",
+              "MAX_GROUP_DEPTH",
+              "MAX_PERIOD",
+              "MAX_PHASE",
+              "MAX_ROWS",
+              "MAX_TEXT_CHARS",
+              "MAX_TOTAL_CELLS",
+              "MAX_WAVE_CHARS",
+              "GroupRow",
+              "SignalRow",
+              "WaveDiagram",
+              "WaveKind",
+              "WaveRow",
+              "WaveRun"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/draw.ts",
+            "imports": [
+              "drawWaveDiagram",
+              "WaveDrawing"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg",
+              "WavedromSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readWaveJson",
+          "parseWave",
+          "MAX_COLUMNS",
+          "MAX_GROUP_DEPTH",
+          "MAX_PERIOD",
+          "MAX_PHASE",
+          "MAX_ROWS",
+          "MAX_TEXT_CHARS",
+          "MAX_TOTAL_CELLS",
+          "MAX_WAVE_CHARS",
+          "GroupRow",
+          "SignalRow",
+          "WaveDiagram",
+          "WaveKind",
+          "WaveRow",
+          "WaveRun",
+          "drawWaveDiagram",
+          "WaveDrawing",
+          "renderWavedromSvg",
+          "WavedromSvg"
+        ]
+      },
+      "src/wavedrom/reader.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_GROUP_DEPTH",
+          "MAX_ROWS",
+          "MAX_WAVE_CHARS",
+          "MAX_TOTAL_CELLS",
+          "MAX_COLUMNS",
+          "MAX_TEXT_CHARS",
+          "MAX_PERIOD",
+          "MAX_PHASE",
+          "WaveKind",
+          "WaveRun",
+          "SignalRow",
+          "GroupRow",
+          "WaveRow",
+          "WaveDiagram",
+          "parseWave",
+          "readWaveJson"
+        ]
+      },
+      "src/wavedrom/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/draw.ts",
+            "imports": [
+              "drawWaveDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "readWaveJson"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "WavedromSvg",
+          "renderWavedromSvg"
+        ]
+      },
       "src/worker/entry.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -7187,6 +7475,24 @@
             "imports": [
               "escapeHtml",
               "reviewPage"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-wavedrom.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
             ],
             "typeOnly": false
           }
@@ -16978,6 +17284,191 @@
         ],
         "exports": []
       },
+      "test/unit/wavedrom-backends.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "capabilitiesWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS",
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/wavedrom-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/wavedrom-draw.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/wavedrom/draw.ts",
+            "imports": [
+              "drawWaveDiagram",
+              "WaveDrawing"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "readWaveJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWavedromSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/wavedrom-reader.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "MAX_COLUMNS",
+              "MAX_GROUP_DEPTH",
+              "MAX_ROWS",
+              "MAX_TEXT_CHARS",
+              "MAX_TOTAL_CELLS",
+              "MAX_WAVE_CHARS",
+              "parseWave",
+              "readWaveJson",
+              "GroupRow",
+              "SignalRow",
+              "WaveDiagram",
+              "WaveRun"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/worker-exec-argv.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -17168,33 +17659,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 515,
-    "totalSourceFiles": 515,
+    "totalTypeScriptFiles": 527,
+    "totalSourceFiles": 527,
     "totalModules": 3,
-    "totalLinesOfCode": 67057,
-    "totalExports": 1186,
-    "entryRoots": 142,
-    "reachableFiles": 143,
+    "totalLinesOfCode": 68659,
+    "totalExports": 1229,
+    "entryRoots": 149,
+    "reachableFiles": 150,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 158,
+    "totalTypeOnlyImports": 163,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 72,
+    "unusedExportsCount": 74,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 212,
-    "totalFunctions": 534,
+    "totalInterfaces": 218,
+    "totalFunctions": 541,
     "totalTypeGuards": 11,
     "totalEnums": 0,
-    "totalConstants": 148,
-    "totalReExports": 226
+    "totalConstants": 156,
+    "totalReExports": 246
   },
   "reachability": {
     "roots": [
@@ -17208,6 +17699,7 @@
       "src/html/index.ts",
       "src/mesh/index.ts",
       "src/sysml/index.ts",
+      "src/wavedrom/index.ts",
       "src/tex/index.ts",
       "src/assets.ts",
       "src/browser/backend-pdf.ts",
@@ -17334,6 +17826,12 @@
       "src/timer.ts",
       "src/types.ts",
       "src/version.ts",
+      "src/wavedrom/backend-pdf.ts",
+      "src/wavedrom/backend-png.ts",
+      "src/wavedrom/backend-svg.ts",
+      "src/wavedrom/draw.ts",
+      "src/wavedrom/reader.ts",
+      "src/wavedrom/render.ts",
       "src/worker/entry.ts",
       "src/worker/heap-flags.ts",
       "src/worker/protocol.ts",
@@ -17341,7 +17839,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 143,
+    "reachableCount": 150,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

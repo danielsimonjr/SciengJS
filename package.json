@@ -49,6 +49,10 @@
       "types": "./dist/sysml/index.d.ts",
       "default": "./dist/sysml/index.js"
     },
+    "./wavedrom": {
+      "types": "./dist/wavedrom/index.d.ts",
+      "default": "./dist/wavedrom/index.js"
+    },
     "./tex": {
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"

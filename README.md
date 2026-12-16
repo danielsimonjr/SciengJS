@@ -10,7 +10,7 @@ sciengjs turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 13 input types, 9 output formats and 57 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset) and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 14 input types, 9 output formats and 60 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -49,6 +49,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `csv` | `svg`, `png`, `pdf`, `html` |
 | `tsv` | `svg`, `png`, `pdf`, `html` |
 | `sysml` | `svg`, `png`, `pdf` |
+| `wavedrom` | `svg`, `png`, `pdf` |
 | `step` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
@@ -130,7 +131,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `sysml:svg`, `sysml:png`, `sysml:pdf` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
-| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
+| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
 | `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `title` | a string of 1 to 200 characters | The title of the figure. |
@@ -142,7 +143,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
 | `step:dxf`, `iges:dxf`, `brep:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
 
-These pairs take no option: `dot:svg`, `dot:pdf`, `math:svg`, `math:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `html:pdf`.
+These pairs take no option: `dot:svg`, `dot:pdf`, `math:svg`, `math:pdf`, `wavedrom:svg`, `wavedrom:pdf`, `brep:html`, `brep:glb`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `html:pdf`.
 <!-- options:end -->
 
 ## Errors
@@ -367,6 +368,16 @@ import { parseSysml, renderSysmlSvg } from "@danielsimonjr/sciengjs/sysml";
 Main exports: `renderSysmlSvg`, `parseSysml`, `sysmlToDot`, `readSysmlOptions`, `tokenize` and `baseChain`.
 
 Use it when you read a SysML source into a model for your own tool, or when you draw a view without the worker. `parseSysml` gives a `SysmlModel`. `renderSysmlSvg` takes the options `view`, `root` and `lenient`.
+
+### `@danielsimonjr/sciengjs/wavedrom`
+
+```js
+import { readWaveJson, renderWavedromSvg } from "@danielsimonjr/sciengjs/wavedrom";
+```
+
+Main exports: `renderWavedromSvg`, `readWaveJson`, `parseWave` and `drawWaveDiagram`.
+
+Use it when you draw a timing diagram without the worker, or when you read a WaveJSON source for your own tool. `readWaveJson` gives the rows of the diagram. `renderWavedromSvg` gives the SVG, its size and the warnings.
 
 ### `@danielsimonjr/sciengjs/tex`
 
@@ -692,6 +703,48 @@ const { bytes } = await render({ type: "sysml", source, format: "svg" }, {});
 - Set `lenient` to `true` to skip a statement with an unknown keyword and get a warning.
 - A `png` takes the option `scale`. A `pdf` needs the browser stage.
 
+## WaveDrom
+
+The `wavedrom` input draws a timing diagram of digital signals from a WaveJSON source. The engine has its own renderer, so the diagram differs from the diagram of the original tool in details. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) gives the subset and the limits.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = JSON.stringify({
+  signal: [
+    { name: "clk", wave: "p......" },
+    { name: "data", wave: "x.34.x.", data: ["head", "body"] },
+    ["control", { name: "valid", wave: "0.1..0." }, { name: "ready", wave: "0..1.0." }],
+  ],
+});
+const { bytes, warnings } = await render({ type: "wavedrom", source, format: "svg" }, {});
+```
+
+- The source is strict JSON. A source with a key that has no quotes rejects with `E_INPUT`, and the message tells that the source must be JSON.
+- A row of `signal` is a signal object or a group. A group is a list that starts with its name.
+- A signal has the keys `name`, `wave`, `data`, `period` and `phase`. A signal with no name and no wave gives an empty row.
+
+Each character of `wave` is one cell:
+
+| Character | Drawing |
+|---|---|
+| `0`, `1` | a low level and a high level, with a slope at a change |
+| `l`, `h` | a low level and a high level, with a vertical edge at a change |
+| `d`, `u` | a dashed low level and a dashed high level, for a line with a pull resistor |
+| `x` | an unknown value, as a hatched band |
+| `z` | high impedance, as a line at mid height |
+| `=`, `2` to `9` | a bus value, as a band. `3` to `9` each have a fill color. `data` gives the labels |
+| `p`, `n` | a clock cycle that starts high, and a clock cycle that starts low |
+| `P`, `N` | the same clocks, with an arrow on the active edge |
+| `.` | the cell continues the cell before it |
+| `\|` | the cell continues the cell before it and shows a gap mark |
+
+- `period` is the width of a cell in columns, above 0 and not more than 64. `phase` moves the wave to the left, in columns.
+- A wave character outside the table rejects with `E_INPUT`. The message names the signal and the position of the character.
+- The limits are 256 rows, 1024 characters in a wave, 32768 cells in all waves, 4096 columns and 8 levels of groups. A source over a limit rejects with `E_LIMIT`.
+- A top-level key other than `signal` gives a warning, and the diagram ignores the key. The keys `edge`, `head`, `foot` and `config` are in this group.
+- A `png` takes the option `scale`. A `pdf` needs the browser stage.
+
 ## Roadmap
 
 The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives the order of the increments. Each increment adds one input type, its tests and one release. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) gives the API, the stages, the security controls and the licence of each engine.
@@ -704,6 +757,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
+| WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Edge arrows, `head`, `foot` and `config`: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |

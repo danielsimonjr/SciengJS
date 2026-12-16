@@ -104,6 +104,9 @@ export const DEFAULT_REGISTRY: Registry = {
   "sysml:svg": { backend: "sysml/graph", moduleUrl: backendUrl("sysml/backend-svg") },
   "sysml:png": { backend: "sysml/graph+raster/resvg", moduleUrl: backendUrl("sysml/backend-png") },
   "sysml:pdf": { backend: "sysml/graph+browser/chromium", moduleUrl: backendUrl("sysml/backend-pdf") },
+  "wavedrom:svg": { backend: "wavedrom/svg", moduleUrl: backendUrl("wavedrom/backend-svg") },
+  "wavedrom:png": { backend: "wavedrom/svg+raster/resvg", moduleUrl: backendUrl("wavedrom/backend-png") },
+  "wavedrom:pdf": { backend: "wavedrom/svg+browser/chromium", moduleUrl: backendUrl("wavedrom/backend-pdf") },
 };
 
 /** Builds the registry key of a pair. */

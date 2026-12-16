@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="431.5" height="260" viewBox="0 0 431.5 260">
+<rect width="431.5" height="260" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="101.5" y="0" width="320" height="260"/></clipPath><pattern id="wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M3 0V6" stroke="#888" stroke-width="1.5"/></pattern></defs>
+<path d="M101.5 10V250M141.5 10V250M181.5 10V250M221.5 10V250M261.5 10V250M301.5 10V250M341.5 10V250M381.5 10V250M421.5 10V250" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<path d="M31 55H26V165H31" fill="none" stroke="#000"/>
+<text transform="rotate(-90 22 110)" x="22" y="110" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">master</text>
+<path d="M53 55H48V125H53" fill="none" stroke="#000"/>
+<text transform="rotate(-90 44 90)" x="44" y="90" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">ctrl</text>
+<path d="M31 215H26V245H31" fill="none" stroke="#000"/>
+<text transform="rotate(-90 22 230)" x="22" y="230" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">slave</text>
+<text x="91.5" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="91.5" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">valid</text>
+<text x="91.5" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">ready</text>
+<text x="91.5" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">wdata</text>
+<text x="91.5" y="234" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">resp</text>
+<g clip-path="url(#wd-clip)">
+<path d="M101.5 40L101.5 20L121.5 20L121.5 40L141.5 40L141.5 20L161.5 20L161.5 40L181.5 40L181.5 20L201.5 20L201.5 40L221.5 40L221.5 20L241.5 20L241.5 40L261.5 40L261.5 20L281.5 20L281.5 40L301.5 40L301.5 20L321.5 20L321.5 40L341.5 40L341.5 20L361.5 20L361.5 40L381.5 40L381.5 20L401.5 20L401.5 40L421.5 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M101.5 80L138.5 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M138.5 80L144.5 60L298.5 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M298.5 60L304.5 80L421.5 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M101.5 120L218.5 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M218.5 120L224.5 100L298.5 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M298.5 100L304.5 120L421.5 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="101.5,140 138.5,140 141.5,150 138.5,160 101.5,160" fill="url(#wd-hatch)"/>
+<path d="M101.5 140L138.5 140L141.5 150M101.5 160L138.5 160L141.5 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="141.5,150 144.5,140 298.5,140 301.5,150 298.5,160 144.5,160" fill="#fff3b0"/>
+<path d="M141.5 150L144.5 140L298.5 140L301.5 150M141.5 150L144.5 160L298.5 160L301.5 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="221.5" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">D0</text>
+<polygon points="301.5,150 304.5,140 421.5,140 421.5,160 304.5,160" fill="url(#wd-hatch)"/>
+<path d="M301.5 150L304.5 140L421.5 140M301.5 150L304.5 160L421.5 160" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="101.5,220 298.5,220 301.5,230 298.5,240 101.5,240" fill="url(#wd-hatch)"/>
+<path d="M101.5 220L298.5 220L301.5 230M101.5 240L298.5 240L301.5 230" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="301.5,230 304.5,220 338.5,220 341.5,230 338.5,240 304.5,240" fill="#ffd6a5"/>
+<path d="M301.5 230L304.5 220L338.5 220L341.5 230M301.5 230L304.5 240L338.5 240L341.5 230" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="321.5" y="234" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">OK</text>
+<polygon points="341.5,230 344.5,220 421.5,220 421.5,240 344.5,240" fill="url(#wd-hatch)"/>
+<path d="M341.5 230L344.5 220L421.5 220M341.5 230L344.5 240L421.5 240" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+</svg>

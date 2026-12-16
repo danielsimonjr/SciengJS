@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="220" viewBox="0 0 500 220">
+<rect width="500" height="220" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="50" y="0" width="440" height="220"/></clipPath><pattern id="wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M3 0V6" stroke="#888" stroke-width="1.5"/></pattern></defs>
+<path d="M50 10V210M90 10V210M130 10V210M170 10V210M210 10V210M250 10V210M290 10V210M330 10V210M370 10V210M410 10V210M450 10V210M490 10V210" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="40" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="40" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">cs_n</text>
+<text x="40" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">mosi</text>
+<text x="40" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">miso</text>
+<text x="40" y="194" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">irq</text>
+<g clip-path="url(#wd-clip)">
+<path d="M50 40L50 20L70 20L70 40L90 40L90 20L110 20L110 40L130 40L130 20L150 20L150 40L170 40L170 20L190 20L190 40L210 40L210 20L230 20L230 40L250 40L250 20L270 20L270 40L290 40L290 20L310 20L310 40L330 40L330 20L350 20L350 40L370 40L370 20L390 20L390 40L410 40L410 20L430 20L430 40L450 40L450 20L470 20L470 40L490 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 60L87 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M87 60L93 80L407 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M407 80L413 60L490 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="50,100 87,100 90,110 87,120 50,120" fill="url(#wd-hatch)"/>
+<path d="M50 100L87 100L90 110M50 120L87 120L90 110" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="90,110 93,100 167,100 170,110 167,120 93,120" fill="#fff3b0"/>
+<path d="M90 110L93 100L167 100L170 110M90 110L93 120L167 120L170 110" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="130" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">cmd</text>
+<polygon points="170,110 173,100 367,100 370,110 367,120 173,120" fill="#ffd6a5"/>
+<path d="M170 110L173 100L367 100L370 110M170 110L173 120L367 120L370 110" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="270" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">addr</text>
+<polygon points="370,110 373,100 490,100 490,120 373,120" fill="url(#wd-hatch)"/>
+<path d="M370 110L373 100L490 100M370 110L373 120L490 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 150L287 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="287,150 293,140 407,140 413,150 407,160 293,160" fill="#bde0fe"/>
+<path d="M287 150L293 140L407 140L413 150M287 150L293 160L407 160L413 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="350" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">data</text>
+<path d="M413 150L490 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 200L367 200" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M367 200L373 180L407 180" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M407 180L413 200L490 200" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+</svg>

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 149,
-    "totalTestFiles": 233,
-    "testedCount": 118,
-    "untestedCount": 31,
-    "coveragePercent": "79.2",
+    "totalSourceFiles": 156,
+    "totalTestFiles": 237,
+    "testedCount": 122,
+    "untestedCount": 34,
+    "coveragePercent": "78.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 149,
-      "testedActive": 118,
-      "activeUntested": 31,
+      "activeFiles": 156,
+      "testedActive": 122,
+      "activeUntested": 34,
       "excludedTotal": 0,
-      "percent": "79.2",
+      "percent": "78.2",
       "breakdown": {
-        "active_untested": 31
+        "active_untested": 34
       }
     }
   },
@@ -40,6 +40,9 @@
     "src/sysml/index.ts",
     "src/tex/backend-pdf.ts",
     "src/tex/index.ts",
+    "src/wavedrom/backend-png.ts",
+    "src/wavedrom/backend-svg.ts",
+    "src/wavedrom/index.ts",
     "src/worker/entry.ts",
     "src/worker/wasm-limit.ts",
     "trials/t1-graph/compare-layout.mjs",
@@ -165,6 +168,10 @@
     "src/timer.ts",
     "src/types.ts",
     "src/version.ts",
+    "src/wavedrom/backend-pdf.ts",
+    "src/wavedrom/draw.ts",
+    "src/wavedrom/reader.ts",
+    "src/wavedrom/render.ts",
     "src/worker/heap-flags.ts",
     "src/worker/protocol.ts",
     "src/worker/run.ts",
@@ -197,7 +204,8 @@
       "test/integration/plot-pdf.test.ts",
       "test/unit/browser-element.test.ts",
       "test/unit/browser-input.test.ts",
-      "test/unit/plot-pdf.test.ts"
+      "test/unit/plot-pdf.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/browser/launcher.ts": [
       "test/unit/browser-launcher.test.ts"
@@ -338,7 +346,8 @@
       "test/unit/render.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
-      "test/unit/tex-core-preload.test.ts"
+      "test/unit/tex-core-preload.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/diagnostics.ts": [
       "test/integration/browser-egress.test.ts",
@@ -776,7 +785,8 @@
     ],
     "src/nesting.ts": [
       "test/unit/nesting-scan.test.ts",
-      "test/unit/nesting.test.ts"
+      "test/unit/nesting.test.ts",
+      "test/unit/wavedrom-reader.test.ts"
     ],
     "src/options.ts": [
       "test/integration/browser-egress.test.ts",
@@ -902,7 +912,8 @@
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
-      "test/unit/tex-wiring.test.ts"
+      "test/unit/tex-wiring.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/sarif.ts": [
       "test/integration/browser-egress.test.ts",
@@ -1112,6 +1123,24 @@
       "test/unit/sarif.test.ts",
       "test/unit/version.test.ts"
     ],
+    "src/wavedrom/backend-pdf.ts": [
+      "test/unit/wavedrom-backends.test.ts"
+    ],
+    "src/wavedrom/backend-png.ts": [],
+    "src/wavedrom/backend-svg.ts": [],
+    "src/wavedrom/draw.ts": [
+      "test/unit/wavedrom-draw.test.ts"
+    ],
+    "src/wavedrom/index.ts": [],
+    "src/wavedrom/reader.ts": [
+      "test/unit/wavedrom-draw.test.ts",
+      "test/unit/wavedrom-reader.test.ts"
+    ],
+    "src/wavedrom/render.ts": [
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/wavedrom-corpus.test.ts",
+      "test/unit/wavedrom-draw.test.ts"
+    ],
     "src/worker/entry.ts": [],
     "src/worker/heap-flags.ts": [
       "test/unit/worker-heap-flags.test.ts"
@@ -1141,6 +1170,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/svg-stage-png.test.ts",
+      "test/unit/wavedrom-backends.test.ts",
       "test/unit/worker-reap.test.ts"
     ],
     "src/worker/run.ts": [
@@ -2278,6 +2308,26 @@
     "test/unit/version.test.ts": [
       "src/version.ts"
     ],
+    "test/unit/wavedrom-backends.test.ts": [
+      "src/browser/input.ts",
+      "src/core.ts",
+      "src/registry.ts",
+      "src/wavedrom/backend-pdf.ts",
+      "src/wavedrom/render.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/wavedrom-corpus.test.ts": [
+      "src/wavedrom/render.ts"
+    ],
+    "test/unit/wavedrom-draw.test.ts": [
+      "src/wavedrom/draw.ts",
+      "src/wavedrom/reader.ts",
+      "src/wavedrom/render.ts"
+    ],
+    "test/unit/wavedrom-reader.test.ts": [
+      "src/nesting.ts",
+      "src/wavedrom/reader.ts"
+    ],
     "test/unit/worker-exec-argv.test.ts": [
       "src/worker/run.ts",
       "src/browser/profile.ts",
@@ -2393,6 +2443,18 @@
     },
     {
       "file": "src/tex/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/wavedrom/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/wavedrom/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/wavedrom/index.ts",
       "category": null
     },
     {

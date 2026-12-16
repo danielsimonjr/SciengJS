@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="180" viewBox="0 0 380 180">
+<rect width="380" height="180" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="50" y="0" width="320" height="180"/></clipPath><pattern id="wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M3 0V6" stroke="#888" stroke-width="1.5"/></pattern></defs>
+<path d="M50 10V170M90 10V170M130 10V170M170 10V170M210 10V170M250 10V170M290 10V170M330 10V170M370 10V170" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="40" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="40" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">addr</text>
+<text x="40" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">busy</text>
+<text x="40" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">line</text>
+<g clip-path="url(#wd-clip)">
+<path d="M50 40L50 20L70 20L70 40L90 40L90 20L110 20L110 40L130 40L130 20L150 20L150 40L170 40L170 20L190 20L190 40L210 40L210 20L230 20L230 40L250 40L250 20L270 20L270 40L290 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="286,33 294,33 290,25" fill="#000"/>
+<polygon points="326,33 334,33 330,25" fill="#000"/>
+<path d="M290 40L290 20L310 20L310 40L330 40L330 20L350 20L350 40L370 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="184,44 190,16 196,16 190,44" fill="#fff"/>
+<path d="M184 44L190 16M190 44L196 16" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="344,44 350,16 356,16 350,44" fill="#fff"/>
+<path d="M344 44L350 16M350 44L356 16" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="50,60 87,60 90,70 87,80 50,80" fill="url(#wd-hatch)"/>
+<path d="M50 60L87 60L90 70M50 80L87 80L90 70" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="90,70 93,60 207,60 210,70 207,80 93,80" fill="#fff"/>
+<path d="M90 70L93 60L207 60L210 70M90 70L93 80L207 80L210 70" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="150" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">first</text>
+<polygon points="210,70 213,60 287,60 290,70 287,80 213,80" fill="#fff"/>
+<path d="M210 70L213 60L287 60L290 70M210 70L213 80L287 80L290 70" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">last</text>
+<polygon points="290,70 293,60 370,60 370,80 293,80" fill="url(#wd-hatch)"/>
+<path d="M290 70L293 60L370 60M290 70L293 80L370 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="184,84 190,56 196,56 190,84" fill="#fff"/>
+<path d="M184 84L190 56M190 84L196 56" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="344,84 350,56 356,56 350,84" fill="#fff"/>
+<path d="M344 84L350 56M350 84L356 56" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 120L87 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M87 120L93 100L287 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M287 100L293 120L370 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="184,124 190,96 196,96 190,124" fill="#fff"/>
+<path d="M184 124L190 96M190 124L196 96" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="344,124 350,96 356,96 350,124" fill="#fff"/>
+<path d="M344 124L350 96M350 124L356 96" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 150L207 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M207 150L213 140L287 140" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M287 140L293 150L370 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="184,164 190,136 196,136 190,164" fill="#fff"/>
+<path d="M184 164L190 136M190 164L196 136" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="344,164 350,136 356,136 350,164" fill="#fff"/>
+<path d="M344 164L350 136M350 164L356 136" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+</svg>

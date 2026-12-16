@@ -27,15 +27,16 @@ This document provides a comprehensive dependency graph of all files, components
 13. [Svg Dependencies](#svg-dependencies)
 14. [Sysml Dependencies](#sysml-dependencies)
 15. [Tex Dependencies](#tex-dependencies)
-16. [Worker Dependencies](#worker-dependencies)
-17. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-18. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-19. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-20. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-21. [Dependency Matrix](#dependency-matrix)
-22. [Circular Dependency Analysis](#circular-dependency-analysis)
-23. [Visual Dependency Graph](#visual-dependency-graph)
-24. [Summary Statistics](#summary-statistics)
+16. [Wavedrom Dependencies](#wavedrom-dependencies)
+17. [Worker Dependencies](#worker-dependencies)
+18. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+19. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+20. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+21. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+22. [Dependency Matrix](#dependency-matrix)
+23. [Circular Dependency Analysis](#circular-dependency-analysis)
+24. [Visual Dependency Graph](#visual-dependency-graph)
+25. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -58,6 +59,7 @@ The codebase is organized into the following modules:
 - **svg**: 1 file
 - **sysml**: 8 files
 - **tex**: 18 files
+- **wavedrom**: 7 files
 - **worker**: 6 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
@@ -2429,6 +2431,122 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="wavedrom-dependencies"></a>
+
+## Wavedrom Dependencies
+
+### `src/wavedrom/backend-pdf.ts` - Renders one WaveJSON source to pdf: the SVG of the diagram, then the pdf of that SVG in the browser stage. The page
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../browser/input.ts` | `MAX_SIDE` | Import |
+| `../errors.ts` | `RenderError` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderWavedromSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/wavedrom/backend-png.ts` - Renders one WaveJSON source to PNG: the SVG of the diagram, then the raster stage at the option scale. The raster
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderWavedromSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/wavedrom/backend-svg.ts` - backend-svg module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderWavedromSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/wavedrom/draw.ts` - The layout and the SVG writer of a timing diagram. The layout is a grid: one row for each signal and one column for
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `escapeXml` | Import |
+| `./reader.ts` | `SignalRow, WaveDiagram, WaveKind, WaveRow, WaveRun` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `WaveDrawing`
+- Functions: `drawWaveDiagram`
+
+---
+
+### `src/wavedrom/index.ts` - The public surface of the WaveDrom stage. The surface holds the reader of the WaveJSON subset, the drawing of a
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./reader.ts` | `readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE, MAX_ROWS, MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram, WaveKind, WaveRow, WaveRun` | Re-export |
+| `./draw.ts` | `drawWaveDiagram, WaveDrawing` | Re-export |
+| `./render.ts` | `renderWavedromSvg, WavedromSvg` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE, MAX_ROWS,
+  MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram, WaveKind,
+  WaveRow, WaveRun, drawWaveDiagram, WaveDrawing, renderWavedromSvg, WavedromSvg
+  ```
+
+
+---
+
+### `src/wavedrom/reader.ts` - The reader of the WaveJSON subset of the design section "WaveDrom". The reader takes strict JSON text and gives the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+
+**Exports:**
+- Interfaces: `WaveRun`, `SignalRow`, `GroupRow`, `WaveDiagram`
+- Types: `WaveKind`, `WaveRow`
+- Functions: `parseWave`, `readWaveJson`
+- Constants: `MAX_GROUP_DEPTH`, `MAX_ROWS`, `MAX_WAVE_CHARS`, `MAX_TOTAL_CELLS`, `MAX_COLUMNS`, `MAX_TEXT_CHARS`, `MAX_PERIOD`, `MAX_PHASE`
+
+---
+
+### `src/wavedrom/render.ts` - Renders one WaveJSON source to SVG: the reader, the drawing, then the sanitiser of the SVG output. The warnings of
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg` | Import |
+| `./draw.ts` | `drawWaveDiagram` | Import |
+| `./reader.ts` | `readWaveJson` | Import |
+
+**Exports:**
+- Interfaces: `WavedromSvg`
+- Functions: `renderWavedromSvg`
+
+---
+
 <a id="worker-dependencies"></a>
 
 ## Worker Dependencies
@@ -2619,20 +2737,20 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 65 files |
-| `src/worker/protocol` | 4 files | 37 files |
+| `src/errors` | 0 files | 67 files |
+| `src/worker/protocol` | 4 files | 40 files |
 | `src/browser/render` | 12 files | 7 files |
+| `src/graph/text` | 1 file | 18 files |
+| `src/svg/safe` | 1 file | 16 files |
 | `src/check/stages` | 14 files | 2 files |
-| `src/graph/text` | 1 file | 15 files |
+| `src/mermaid/browser` | 6 files | 10 files |
 | `src/mesh/cad-build` | 9 files | 7 files |
-| `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 9 files |
-| `src/svg/safe` | 1 file | 14 files |
-| `src/graph/backend-png` | 8 files | 5 files |
+| `src/graph/backend-png` | 8 files | 6 files |
+| `src/browser/input` | 1 file | 11 files |
 | `src/config` | 5 files | 7 files |
 | `src/mermaid/common` | 3 files | 9 files |
 | `src/tex/index` | 12 files | 0 files |
-| `src/browser/input` | 1 file | 10 files |
 | `src/core` | 10 files | 1 file |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
@@ -2826,38 +2944,48 @@ graph TD
         N99[...8 more]
     end
 
+    subgraph Wavedrom
+        N100[backend-pdf]
+        N101[backend-png]
+        N102[backend-svg]
+        N103[draw]
+        N104[index]
+        N105[reader]
+        N106[render]
+    end
+
     subgraph Worker
-        N100[entry]
-        N101[heap-flags]
-        N102[protocol]
-        N103[run]
-        N104[thrown]
-        N105[wasm-limit]
+        N107[entry]
+        N108[heap-flags]
+        N109[protocol]
+        N110[run]
+        N111[thrown]
+        N112[wasm-limit]
     end
 
     subgraph Trials/t1-graph
-        N106[compare-layout.mjs]
-        N107[make-sources.mjs]
-        N108[measure.mjs]
+        N113[compare-layout.mjs]
+        N114[make-sources.mjs]
+        N115[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N109[measure.mjs]
+        N116[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N110[index.cjs]
+        N117[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N111[pinned.js]
-        N112[measure.mjs]
+        N118[pinned.js]
+        N119[measure.mjs]
     end
 
     N0 --> N4
-    N11 --> N102
+    N11 --> N109
     N11 --> N17
-    N12 --> N102
+    N12 --> N109
     N12 --> N17
     N13 --> N4
     N14 --> N4
@@ -2865,7 +2993,7 @@ graph TD
     N16 --> N13
     N16 --> N15
     N17 --> N4
-    N22 --> N102
+    N22 --> N109
     N22 --> N23
     N23 --> N4
     N23 --> N3
@@ -2887,24 +3015,24 @@ graph TD
     N2 --> N9
     N2 --> N3
     N2 --> N23
-    N2 --> N103
-    N2 --> N102
+    N2 --> N110
+    N2 --> N109
     N3 --> N4
     N24 --> N4
-    N24 --> N102
+    N24 --> N109
     N24 --> N49
     N24 --> N27
     N24 --> N30
     N25 --> N17
     N25 --> N4
     N25 --> N0
-    N25 --> N102
+    N25 --> N109
     N25 --> N27
     N25 --> N30
     N25 --> N78
     N25 --> N79
     N26 --> N4
-    N26 --> N102
+    N26 --> N109
     N26 --> N27
     N26 --> N30
     N27 --> N4
@@ -2912,7 +3040,7 @@ graph TD
     N27 --> N28
     N29 --> N27
     N30 --> N80
-    N32 --> N102
+    N32 --> N109
     N32 --> N4
     N32 --> N17
     N32 --> N37
@@ -2938,17 +3066,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 515 |
-| Subsystems | 19 |
-| Total Lines of Code | 67057 |
-| Total Exports | 1186 |
-| Total Re-exports | 226 |
+| Total Source Files | 527 |
+| Subsystems | 20 |
+| Total Lines of Code | 68659 |
+| Total Exports | 1229 |
+| Total Re-exports | 246 |
 | Total Classes | 13 |
-| Total Interfaces | 212 |
-| Total Functions | 534 |
+| Total Interfaces | 218 |
+| Total Functions | 541 |
 | Total Type Guards | 11 |
 | Total Enums | 0 |
-| Type-only Imports | 158 |
+| Type-only Imports | 163 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
