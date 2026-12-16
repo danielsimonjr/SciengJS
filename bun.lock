@@ -5,6 +5,7 @@
     "": {
       "name": "@danielsimonjr/sciengjs",
       "dependencies": {
+        "@mathjax/mathjax-newcm-font": "4.1.3",
         "@mathjax/src": "4.1.3",
         "@resvg/resvg-wasm": "2.6.2",
         "@viz-js/viz": "3.31.0",

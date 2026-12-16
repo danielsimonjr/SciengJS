@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 496,
+    "totalFiles": 497,
     "totalModules": 3,
-    "totalExports": 1126
+    "totalExports": 1127
   },
   "modules": {
     "tools": {
@@ -10771,6 +10771,20 @@
         ],
         "exports": []
       },
+      "test/unit/declared-imports.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "packageOf"
+        ]
+      },
       "test/unit/error-column.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -16192,11 +16206,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 496,
-    "totalSourceFiles": 496,
+    "totalTypeScriptFiles": 497,
+    "totalSourceFiles": 497,
     "totalModules": 3,
-    "totalLinesOfCode": 64096,
-    "totalExports": 1126,
+    "totalLinesOfCode": 64163,
+    "totalExports": 1127,
     "entryRoots": 136,
     "reachableFiles": 137,
     "dormantFiles": 7,
@@ -16214,7 +16228,7 @@
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
     "totalInterfaces": 201,
-    "totalFunctions": 513,
+    "totalFunctions": 514,
     "totalTypeGuards": 10,
     "totalEnums": 0,
     "totalConstants": 138,

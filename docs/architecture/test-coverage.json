@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 143,
-    "totalTestFiles": 221,
+    "totalTestFiles": 222,
     "testedCount": 109,
     "untestedCount": 34,
     "coveragePercent": "76.2",
@@ -1356,6 +1356,7 @@
       "src/pairs.ts",
       "src/types.ts"
     ],
+    "test/unit/declared-imports.test.ts": [],
     "test/unit/error-column.test.ts": [
       "src/errors.ts",
       "src/mermaid/common.ts",

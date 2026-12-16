@@ -13,3 +13,13 @@
 ### Corrected
 
 - [MEMORY.md] The library has source code. The pair table and registry give the current conversion support.
+
+## [Review of 1.2.2] - 2026-12-16
+
+### Added
+
+- [topics/project.md] Notes for a test run as root, for a host heap flag and for `bun run docs:map` with a new file.
+
+### Corrected
+
+- [MEMORY.md] The header has the date and the count of this session.

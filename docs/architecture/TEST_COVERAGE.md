@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 143 |
-| Total Test Files | 221 |
+| Total Test Files | 222 |
 | Source Files with Tests | 109 |
 | Source Files without Tests | 34 |
 | Coverage (raw, direct-import) | **76.2%** |
@@ -299,6 +299,7 @@ The following 34 source files are not directly imported by any test file:
 | `unit/config-assets.test.ts` | 3 files |
 | `unit/config.test.ts` | 1 files |
 | `unit/corpus-coverage.test.ts` | 2 files |
+| `unit/declared-imports.test.ts` | 0 files |
 | `unit/error-column.test.ts` | 3 files |
 | `unit/errors.test.ts` | 1 files |
 | `unit/gallery-page.test.ts` | 5 files |
