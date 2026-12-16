@@ -509,7 +509,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 51
+      "loc": 53
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -656,7 +656,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 224
+      "loc": 216
     },
     {
       "file": "src/mesh/viewer-script.ts",
@@ -2539,7 +2539,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 391
+      "loc": 407
     },
     {
       "file": "test/unit/mesh-dxf.test.ts",
@@ -2903,7 +2903,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 202
+      "loc": 215
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",

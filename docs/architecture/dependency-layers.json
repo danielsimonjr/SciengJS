@@ -3551,6 +3551,13 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
+            ]
+          },
+          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4025,7 +4032,7 @@
             "typeOnly": true
           },
           {
-            "file": "./threemf.ts",
+            "file": "../svg/safe.ts",
             "imports": [
               "escapeXml"
             ]
@@ -4653,6 +4660,12 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
             "file": "./finite.ts",
             "imports": [
               "assertFinite"
@@ -4676,12 +4689,12 @@
         ],
         "workspaceDependencies": [],
         "exports": [
-          "escapeXml",
+          "escapeAttribute",
           "threemfByteLength",
           "write3mf"
         ],
         "functions": [
-          "escapeXml",
+          "escapeAttribute",
           "threemfByteLength",
           "write3mf"
         ]
