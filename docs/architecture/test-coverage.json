@@ -1,23 +1,24 @@
 {
   "metadata": {
-    "totalSourceFiles": 178,
-    "totalTestFiles": 247,
-    "testedCount": 141,
-    "untestedCount": 37,
-    "coveragePercent": "79.2",
+    "totalSourceFiles": 180,
+    "totalTestFiles": 250,
+    "testedCount": 142,
+    "untestedCount": 38,
+    "coveragePercent": "78.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 178,
-      "testedActive": 141,
-      "activeUntested": 37,
+      "activeFiles": 180,
+      "testedActive": 142,
+      "activeUntested": 38,
       "excludedTotal": 0,
-      "percent": "79.2",
+      "percent": "78.9",
       "breakdown": {
-        "active_untested": 37
+        "active_untested": 38
       }
     }
   },
   "untestedFiles": [
+    "src/browser/backend-svg-image.ts",
     "src/browser/index.ts",
     "src/check/backend.ts",
     "src/graph/backend-pdf.ts",
@@ -58,6 +59,7 @@
   ],
   "testedFiles": [
     "src/assets.ts",
+    "src/batch.ts",
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
     "src/browser/cdp.ts",
@@ -203,6 +205,9 @@
     "src/assets.ts": [
       "test/unit/assets.test.ts"
     ],
+    "src/batch.ts": [
+      "test/unit/render-all.test.ts"
+    ],
     "src/browser/backend-pdf.ts": [
       "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
@@ -211,6 +216,7 @@
       "test/unit/browser-element.test.ts",
       "test/unit/browser-stage.test.ts"
     ],
+    "src/browser/backend-svg-image.ts": [],
     "src/browser/cdp.ts": [
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-cdp.test.ts"
@@ -226,6 +232,7 @@
       "test/integration/plot-pdf.test.ts",
       "test/unit/browser-element.test.ts",
       "test/unit/browser-input.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -295,6 +302,7 @@
       "test/unit/browser-kill-tree.test.ts",
       "test/unit/browser-launcher.test.ts",
       "test/unit/browser-wait-exit.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts"
     ],
@@ -309,6 +317,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -346,6 +355,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/readme-config.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -358,6 +368,7 @@
       "test/unit/check.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
       "test/unit/mesh-corpus.test.ts",
@@ -372,6 +383,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/tex-bundle-download.test.ts",
@@ -385,6 +397,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -416,6 +429,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -426,6 +440,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -472,6 +487,7 @@
       "test/unit/plot-svg.test.ts",
       "test/unit/plot-ticks.test.ts",
       "test/unit/reap-job.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
@@ -548,6 +564,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -578,6 +595,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -899,6 +917,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -916,6 +935,7 @@
       "test/unit/check.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
@@ -931,6 +951,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/options-table.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -939,6 +960,7 @@
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/corpus-coverage.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
       "test/unit/mesh-drawing-svg.test.ts",
@@ -1007,6 +1029,7 @@
       "test/unit/capability-routes.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
@@ -1025,6 +1048,7 @@
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/plot-table-render.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
@@ -1039,6 +1063,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1069,6 +1094,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -1090,6 +1116,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1120,6 +1147,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts"
@@ -1130,6 +1158,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1160,6 +1189,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/structure-write.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -1289,6 +1319,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1310,6 +1341,7 @@
       "test/unit/error-column.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
+      "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
@@ -1326,6 +1358,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
+      "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
@@ -1481,6 +1514,17 @@
       "src/mermaid/browser.ts"
     ],
     "test/integration/gallery.test.ts": [],
+    "test/integration/image-formats.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
     "test/integration/markdown-pdf.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -1946,6 +1990,15 @@
       "src/types.ts",
       "src/html/md.ts",
       "src/html/images.ts"
+    ],
+    "test/unit/image-formats.test.ts": [
+      "src/browser/input.ts",
+      "src/browser/render.ts",
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/types.ts"
     ],
     "test/unit/index-exports.test.ts": [
       "src/index.ts",
@@ -2487,6 +2540,20 @@
       "src/browser/reap.ts"
     ],
     "test/unit/remove-temp-folder.test.ts": [],
+    "test/unit/render-all.test.ts": [
+      "src/batch.ts",
+      "src/config.ts",
+      "src/core.ts",
+      "src/errors.ts",
+      "src/index.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/types.ts",
+      "src/registry.ts"
+    ],
     "test/unit/render-bom.test.ts": [
       "src/core.ts",
       "src/registry.ts",
@@ -2748,6 +2815,10 @@
     ]
   },
   "classifiedUntested": [
+    {
+      "file": "src/browser/backend-svg-image.ts",
+      "category": null
+    },
     {
       "file": "src/browser/index.ts",
       "category": null

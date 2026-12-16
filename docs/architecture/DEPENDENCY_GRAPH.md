@@ -47,8 +47,8 @@ This document provides a comprehensive dependency graph of all files, components
 
 The codebase is organized into the following modules:
 
-- **root**: 15 files
-- **browser**: 15 files
+- **root**: 16 files
+- **browser**: 16 files
 - **check**: 2 files
 - **graph**: 9 files
 - **html**: 7 files
@@ -95,6 +95,13 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/batch.ts` - Runs one task for each item, with not more than `limit` tasks at one time. A new task starts when one task ends.
+
+**Exports:**
+- Functions: `runBounded`
+
+---
+
 ### `src/config.ts` - The longest wait to remove the profile folder of one browser, in milliseconds. A browser that was killed can hold a
 
 **Node.js Built-in Dependencies:**
@@ -117,7 +124,7 @@ The codebase is organized into the following modules:
 - Interfaces: `SciengConfig`, `ConfigDeps`
 - Types: `NetworkPolicy`
 - Functions: `defaultTexBundleUrl`, `loadConfig`
-- Constants: `DEFAULT_ASSETS_URL`, `ENV`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`
+- Constants: `DEFAULT_ASSETS_URL`, `ENV`, `DEFAULT_PROFILE_REMOVE_MS`, `MIN_MAX_MEMORY_MB`, `MAX_BATCH_REQUESTS`, `MAX_BATCH_CONCURRENCY`
 
 ---
 
@@ -126,7 +133,8 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./config.ts` | `loadConfig, ConfigDeps, SciengConfig` | Import |
+| `./batch.ts` | `runBounded` | Import |
+| `./config.ts` | `loadConfig, MAX_BATCH_REQUESTS, ConfigDeps, SciengConfig` | Import |
 | `./errors.ts` | `isRenderError, RenderError` | Import |
 | `./options.ts` | `checkOptions` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
@@ -135,10 +143,10 @@ The codebase is organized into the following modules:
 | `./check/stages.ts` | `CHECKED_TYPES, noCheck` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
 | `./worker/protocol.ts` | `BackendSettings` | Import (type-only) |
-| `./types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderOptions, RenderRequest, RenderResult` | Import |
+| `./types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderOptions, RenderRequest, RenderResult, RenderSettled` | Import |
 
 **Exports:**
-- Functions: `stripByteOrderMark`, `renderWithRegistry`, `readRequest`, `warningDiagnostics`, `checkWithDeps`, `capabilitiesWithRegistry`
+- Functions: `stripByteOrderMark`, `renderWithRegistry`, `renderAllWithRegistry`, `readRequest`, `warningDiagnostics`, `checkWithDeps`, `capabilitiesWithRegistry`
 
 ---
 
@@ -286,11 +294,12 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./diagnostics.ts` | `Diagnostic` | Import (type-only) |
+| `./errors.ts` | `RenderError` | Import (type-only) |
 | `./options.ts` | `OptionsFor` | Import (type-only) |
 
 **Exports:**
 - Interfaces: `RenderRequest`, `TypedRenderRequest`, `RenderAsset`, `RenderResult`, `CheckRequest`, `CheckResult`, `CapabilityRoute`, `Capability`
-- Types: `InputType`, `OutputFormat`, `RenderOptions`
+- Types: `InputType`, `OutputFormat`, `RenderOptions`, `RenderSettled`
 - Constants: `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`
 
 ---
@@ -320,17 +329,44 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/backend-png.ts` - Renders html to png: a screenshot of the page in the headless browser, or of one element when the option selector is
+### `src/browser/backend-png.ts` - Renders html to png, webp or jpeg: a screenshot of the page in the headless browser, or of one element when the option
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./input.ts` | `blockedWarnings, browserPathOf, htmlSource, parsePngOptions` | Import |
+| `./input.ts` | `blockedWarnings, browserPathOf, htmlSource, parseImageOptions, rasterFormatOf` | Import |
 | `./render.ts` | `renderHtmlPage` | Import |
 
 **Exports:**
 - Functions: `render`
+
+---
+
+### `src/browser/backend-svg-image.ts` - Renders a source of an SVG stage to webp or jpeg. The SVG backend of the input type draws the SVG with each option
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/backend-png.ts` | `readCappedScale` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../errors.ts` | `RenderError` | Import |
+| `../mermaid/browser.ts` | `drawMermaidInBrowser, drawSvgToImage, MERMAID_NATIVE_PDF_BACKEND` | Import |
+| `../mermaid/common.ts` | `readLenient, routesToBrowser` | Import |
+| `../types.ts` | `InputType` | Import (type-only) |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./input.ts` | `browserPathOf, isImageFormat, readQuality` | Import |
+| `../graph/backend-svg.ts` | `*` | Import |
+| `../mermaid/backend-svg.ts` | `*` | Import |
+| `../math/backend-svg.ts` | `*` | Import |
+| `../tex/backend-svg.ts` | `*` | Import |
+| `../plot/backend-svg.ts` | `*` | Import |
+| `../sysml/backend-svg.ts` | `*` | Import |
+| `../wavedrom/backend-svg.ts` | `*` | Import |
+
+**Exports:**
+- Functions: `render`
+- Constants: `SVG_BACKENDS`
 
 ---
 
@@ -401,13 +437,21 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
-- Interfaces: `PngOptions`
-- Functions: `parsePngOptions`, `parsePdfOptions`, `htmlSource`, `browserPathOf`, `blockedWarnings`
+- Interfaces: `PngOptions`, `ImageOptions`
+- Types: `ImageFormat`, `RasterFormat`
+- Functions:
+
+  ```text
+  parsePngOptions, isImageFormat, rasterFormatOf, readQuality, checkImageSize, parseImageOptions,
+  parsePdfOptions, htmlSource, browserPathOf, blockedWarnings
+  ```
+
 - Constants:
 
   ```text
-  DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_SCALE, MAX_SIDE, MAX_SCALE, MAX_DEVICE_PIXELS,
-  MAX_SELECTOR_CHARS, MAX_BLOCKED_WARNINGS, MAX_WARNING_URL_CHARS
+  DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_SCALE, MAX_SIDE, MAX_SCALE, MAX_DEVICE_PIXELS, IMAGE_FORMATS,
+  DEFAULT_QUALITY, MAX_WEBP_SIDE, MAX_JPEG_SIDE, MAX_SELECTOR_CHARS, MAX_BLOCKED_WARNINGS,
+  MAX_WARNING_URL_CHARS
   ```
 
 
@@ -569,7 +613,7 @@ The codebase is organized into the following modules:
 | `./cdp.ts` | `CdpConnection, connectCdp` | Import |
 | `./element.ts` | `checkElementReport, ELEMENT_FINDER` | Import |
 | `./flags.ts` | `forcedBrowserFlags` | Import |
-| `./input.ts` | `MAX_DEVICE_PIXELS, MAX_SIDE` | Import |
+| `./input.ts` | `checkImageSize, DEFAULT_QUALITY, MAX_DEVICE_PIXELS, MAX_SIDE, RasterFormat` | Import |
 | `./launcher.ts` | `launchBrowser, parentRecordCheck, BrowserProcess` | Import |
 | `./processes.ts` | `groupHasLiveProcess, isRecordedBrowser, waitForGroupsGone` | Import |
 | `./profile.ts` | `forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile` | Import |
@@ -577,10 +621,10 @@ The codebase is organized into the following modules:
 | `./proxy.ts` | `startRefusingProxy, RefusingProxy` | Import |
 
 **Exports:**
-- Interfaces: `PinnedBytes`, `HtmlPageResult`, `PortWait`, `StepRecord`, `CaptureTimeoutFacts`, `RenderDeps`
+- Interfaces: `PinnedBytes`, `ScreenshotRequest`, `HtmlPageResult`, `PortWait`, `StepRecord`, `CaptureTimeoutFacts`, `RenderDeps`
 - Types: `HtmlFormat`, `HtmlPageRequest`
-- Functions: `portTimeoutMessage`, `capturePage`, `describeCaptureTimeout`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
-- Constants: `MAX_BLOCKED_URLS`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`
+- Functions: `portTimeoutMessage`, `capturePage`, `describeCaptureTimeout`, `encoding`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
+- Constants: `MAX_BLOCKED_URLS`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`, `RASTER_UNIT_FACTOR`, `RASTER_UNITS_SCRIPT`
 
 ---
 
@@ -901,10 +945,10 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./core.ts` | `capabilitiesWithRegistry, checkWithDeps, renderWithRegistry` | Import |
+| `./core.ts` | `capabilitiesWithRegistry, checkWithDeps, renderAllWithRegistry, renderWithRegistry` | Import |
 | `./registry.ts` | `DEFAULT_REGISTRY` | Import |
 | `./config.ts` | `SciengConfig` | Import (type-only) |
-| `./types.ts` | `Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, TypedRenderRequest` | Import (type-only) |
+| `./types.ts` | `Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, RenderSettled, TypedRenderRequest` | Import (type-only) |
 | `./errors.ts` | `RenderError, RENDER_ERROR_CODES, RenderErrorCode` | Re-export |
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
@@ -912,10 +956,10 @@ The codebase is organized into the following modules:
 | `./structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure, PlotAxis, PlotStructure, PlotTrace, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, Structure` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
-| `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
+| `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
 
 **Exports:**
-- Functions: `render`, `check`, `capabilities`
+- Functions: `render`, `check`, `renderAll`, `capabilities`
 - Re-exports:
 
   ```text
@@ -926,8 +970,8 @@ The codebase is organized into the following modules:
   PlotStructure, PlotTrace, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure,
   SolidNode, SolidStructure, Structure, STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy,
   INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions,
-  RenderRequest, TypedRenderRequest, RenderResult, RenderAsset, CheckRequest, CheckResult, Capability,
-  CapabilityRoute
+  RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest,
+  CheckResult, Capability, CapabilityRoute
   ```
 
 
@@ -1290,7 +1334,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `blockedWarnings, browserPathOf` | Import |
+| `../browser/input.ts` | `blockedWarnings, browserPathOf, ImageFormat` | Import |
 | `../browser/pinned.ts` | `MERMAID_CDN_URL, MERMAID_FILE, MERMAID_SHA256` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../browser/page.ts` | `mermaidPageHtml, svgPageHtml, SVG_PAGE_POLICY` | Import |
@@ -1298,8 +1342,8 @@ The codebase is organized into the following modules:
 | `../assets.ts` | `readAsset` | Import |
 
 **Exports:**
-- Interfaces: `BrowserSettings`, `BrowserDraw`
-- Functions: `drawMermaidInBrowser`, `drawSvgToPdf`, `pinnedMermaid`
+- Interfaces: `BrowserSettings`, `ImageDraw`, `BrowserDraw`
+- Functions: `drawMermaidInBrowser`, `drawSvgToPdf`, `drawSvgToImage`, `pinnedMermaid`
 - Constants: `MERMAID_BROWSER_BACKEND`, `MERMAID_NATIVE_PDF_BACKEND`
 
 ---
@@ -1594,12 +1638,12 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-png.ts` - Renders a CAD document, a CAD file or a mesh file to png: the viewer page in the headless browser. The client fulfils th
+### `src/mesh/backend-png.ts` - Renders a CAD document, a CAD file or a mesh file to png, webp or jpeg: the viewer page in the headless browser.
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/input.ts` | `blockedWarnings, browserPathOf, parsePngOptions` | Import |
+| `../browser/input.ts` | `blockedWarnings, browserPathOf, parseImageOptions, rasterFormatOf` | Import |
 | `../browser/render.ts` | `renderHtmlPage` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `render, GlbDeps` | Import |
@@ -3110,24 +3154,26 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 77 files |
-| `src/worker/protocol` | 4 files | 49 files |
-| `src/graph/text` | 1 file | 23 files |
+| `src/errors` | 0 files | 79 files |
+| `src/worker/protocol` | 4 files | 50 files |
+| `src/graph/text` | 1 file | 24 files |
 | `src/svg/safe` | 1 file | 20 files |
 | `src/browser/render` | 12 files | 8 files |
 | `src/mesh/backend-glb` | 8 files | 10 files |
+| `src/mermaid/browser` | 6 files | 11 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/check/stages` | 14 files | 2 files |
-| `src/mermaid/browser` | 6 files | 10 files |
-| `src/graph/backend-png` | 8 files | 6 files |
-| `src/mermaid/common` | 3 files | 11 files |
+| `src/browser/backend-svg-image` | 15 files | 0 files |
+| `src/graph/backend-png` | 8 files | 7 files |
+| `src/mermaid/common` | 3 files | 12 files |
+| `src/browser/input` | 1 file | 13 files |
 | `src/mesh/index` | 14 files | 0 files |
-| `src/browser/input` | 1 file | 12 files |
 | `src/graph/dot` | 5 files | 8 files |
 | `src/config` | 5 files | 7 files |
+| `src/core` | 11 files | 1 file |
 | `src/markdown/blocks` | 11 files | 1 file |
 | `src/tex/index` | 12 files | 0 files |
-| `src/core` | 10 files | 1 file |
+| `src/types` | 3 files | 9 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/read` | 3 files | 8 files |
@@ -3137,19 +3183,17 @@ The codebase is organized into the following modules:
 | `src/timer` | 1 file | 10 files |
 | `src/index` | 10 files | 0 files |
 | `src/nesting` | 1 file | 9 files |
+| `src/plot/backend-svg` | 4 files | 6 files |
 | `src/sysml/parse` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
-| `src/types` | 2 files | 8 files |
 | `src/worker/run` | 9 files | 1 file |
 | `src/mermaid/sequence` | 4 files | 5 files |
 | `src/mesh/backend-pdf` | 8 files | 1 file |
-| `src/plot/backend-svg` | 4 files | 5 files |
 | `src/structure/types` | 0 files | 9 files |
 | `src/browser/profile` | 2 files | 6 files |
+| `src/mermaid/backend-svg` | 6 files | 2 files |
 | `src/mermaid/class` | 4 files | 4 files |
 | `src/mermaid/structure` | 6 files | 2 files |
-| `src/mesh/backend-json` | 8 files | 0 files |
-| `src/mesh/cad-document` | 1 file | 7 files |
 
 ---
 
@@ -3177,30 +3221,30 @@ Each component needs a type-only import to close its cycle. Type imports are era
 graph TD
     subgraph Root
         N0[assets]
-        N1[config]
-        N2[core]
-        N3[diagnostics]
-        N4[errors]
-        N5[nesting]
-        N6[options]
-        N7[pairs]
-        N8[range]
-        N9[registry]
-        N10[...5 more]
+        N1[batch]
+        N2[config]
+        N3[core]
+        N4[diagnostics]
+        N5[errors]
+        N6[nesting]
+        N7[options]
+        N8[pairs]
+        N9[range]
+        N10[...6 more]
     end
 
     subgraph Browser
         N11[backend-pdf]
         N12[backend-png]
-        N13[cdp]
-        N14[element]
-        N15[flags]
-        N16[index]
-        N17[input]
-        N18[launcher]
-        N19[page]
-        N20[pinned]
-        N21[...5 more]
+        N13[backend-svg-image]
+        N14[cdp]
+        N15[element]
+        N16[flags]
+        N17[index]
+        N18[input]
+        N19[launcher]
+        N20[page]
+        N21[...6 more]
     end
 
     subgraph Check
@@ -3376,21 +3420,35 @@ graph TD
         N134[measure.mjs]
     end
 
-    N0 --> N4
+    N0 --> N5
     N11 --> N124
-    N11 --> N17
+    N11 --> N18
     N12 --> N124
-    N12 --> N17
-    N13 --> N4
-    N14 --> N4
-    N14 --> N17
-    N16 --> N13
-    N16 --> N15
-    N17 --> N4
+    N12 --> N18
+    N13 --> N26
+    N13 --> N32
+    N13 --> N5
+    N13 --> N59
+    N13 --> N61
+    N13 --> N124
+    N13 --> N18
+    N13 --> N27
+    N13 --> N58
+    N13 --> N50
+    N13 --> N106
+    N13 --> N81
+    N13 --> N97
+    N13 --> N117
+    N14 --> N5
+    N15 --> N5
+    N15 --> N18
+    N17 --> N14
+    N17 --> N16
+    N18 --> N5
     N22 --> N124
     N22 --> N23
+    N23 --> N5
     N23 --> N4
-    N23 --> N3
     N23 --> N28
     N23 --> N61
     N23 --> N60
@@ -3399,58 +3457,44 @@ graph TD
     N23 --> N85
     N23 --> N84
     N23 --> N99
-    N1 --> N4
-    N1 --> N0
-    N1 --> N8
-    N2 --> N1
-    N2 --> N4
-    N2 --> N6
-    N2 --> N7
+    N2 --> N5
+    N2 --> N0
     N2 --> N9
-    N2 --> N3
-    N2 --> N23
-    N2 --> N125
-    N2 --> N124
+    N3 --> N1
+    N3 --> N2
+    N3 --> N5
+    N3 --> N7
+    N3 --> N8
     N3 --> N4
-    N24 --> N4
+    N3 --> N23
+    N3 --> N125
+    N3 --> N124
+    N4 --> N5
+    N24 --> N5
     N24 --> N92
     N24 --> N124
     N24 --> N28
     N24 --> N32
-    N25 --> N4
+    N25 --> N5
     N25 --> N124
     N25 --> N59
     N25 --> N28
     N25 --> N32
-    N26 --> N17
-    N26 --> N4
+    N26 --> N18
+    N26 --> N5
     N26 --> N0
     N26 --> N124
     N26 --> N28
     N26 --> N32
     N26 --> N88
     N26 --> N89
-    N27 --> N4
+    N27 --> N5
     N27 --> N124
     N27 --> N28
     N27 --> N32
-    N28 --> N4
+    N28 --> N5
     N28 --> N93
     N28 --> N91
-    N28 --> N29
-    N28 --> N31
-    N30 --> N28
-    N30 --> N31
-    N31 --> N4
-    N31 --> N91
-    N32 --> N93
-    N34 --> N124
-    N34 --> N4
-    N34 --> N17
-    N34 --> N39
-    N34 --> N36
-    N35 --> N5
-    N36 --> N37
 ```
 
 ---
@@ -3460,17 +3504,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 563 |
+| Total Source Files | 569 |
 | Subsystems | 22 |
-| Total Lines of Code | 74779 |
-| Total Exports | 1365 |
-| Total Re-exports | 280 |
+| Total Lines of Code | 75910 |
+| Total Exports | 1398 |
+| Total Re-exports | 281 |
 | Total Classes | 13 |
-| Total Interfaces | 246 |
-| Total Functions | 591 |
-| Total Type Guards | 11 |
+| Total Interfaces | 250 |
+| Total Functions | 607 |
+| Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 185 |
+| Type-only Imports | 190 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

@@ -7,7 +7,7 @@ import { sleep, startTimer } from "../timer.ts";
 import { CdpConnection, connectCdp } from "./cdp.ts";
 import { checkElementReport, ELEMENT_FINDER } from "./element.ts";
 import { forcedBrowserFlags } from "./flags.ts";
-import { MAX_DEVICE_PIXELS, MAX_SIDE } from "./input.ts";
+import { checkImageSize, DEFAULT_QUALITY, MAX_DEVICE_PIXELS, MAX_SIDE, type RasterFormat } from "./input.ts";
 import { launchBrowser, parentRecordCheck, type BrowserProcess } from "./launcher.ts";
 import { groupHasLiveProcess, isRecordedBrowser, waitForGroupsGone } from "./processes.ts";
 import { forgetBrowser, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, removeProfile } from "./profile.ts";
@@ -44,7 +44,7 @@ const HELD_READ_CODES = new Set(["EBUSY", "EPERM", "ENOENT"]);
 const IS_WINDOWS = process.platform === "win32";
 
 /** The output of the browser stage for a page. The svg format returns the SVG that the page reports. */
-export type HtmlFormat = "png" | "pdf" | "svg" | "dom";
+export type HtmlFormat = RasterFormat | "pdf" | "svg" | "dom";
 
 /** A pinned file that the client fulfils for one exact URL, with its bytes read before the browser starts. */
 export interface PinnedBytes {
@@ -86,15 +86,35 @@ interface HtmlPageBase {
    * the diagram box. The fact comes from the caller as data: a user page that holds the same id keeps its pages.
    */
   fitToDiagram?: boolean;
+  /**
+   * The page is an engine page whose SVG the raster stage also draws. The raster stage counts 72 units for each inch,
+   * and the browser counts 96. The capture multiplies a root size in an absolute unit by 0.75, so that the screenshot
+   * has the pixel size of the png of the raster stage.
+   */
+  rasterUnits?: boolean;
+}
+
+/** One screenshot: its format, its size in CSS pixels and its device scale. */
+export interface ScreenshotRequest {
+  format: RasterFormat;
+  width: number;
+  height: number;
+  scale: number;
+  selector?: string;
+  /** The quality of a webp or a jpeg, a whole number from 1 to 100. An absent value gives DEFAULT_QUALITY. A png has none. */
+  quality?: number;
+  /** The memory limit of the render, in megabytes. A webp or a jpeg whose RGBA pixels need more rejects with E_LIMIT. */
+  maxMemoryMb?: number;
 }
 
 /**
- * One page to draw. A png has a size and a device scale. A png with no awaitDone can also have a selector. The png
- * then shows the box of the first element that the selector matches, and not the page. A pdf has neither.
- * An svg needs awaitDone.
+ * One page to draw. A screenshot (png, webp or jpeg) has a size and a device scale. A screenshot with no awaitDone can
+ * also have a selector. The image then shows the box of the first element that the selector matches, and not the page.
+ * A screenshot with awaitDone or fitToDiagram shows the box of the diagram, and its width and height are not read.
+ * A pdf has neither. An svg needs awaitDone.
  */
 export type HtmlPageRequest =
-  | (HtmlPageBase & { format: "png"; width: number; height: number; scale: number; selector?: string })
+  | (HtmlPageBase & ScreenshotRequest)
   | (HtmlPageBase & { format: "pdf" })
   | (HtmlPageBase & { format: "svg"; awaitDone: true })
   | (HtmlPageBase & { format: "dom" });
@@ -528,7 +548,7 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   await cdp.send("Page.enable", {}, s);
   enter("Page.setLifecycleEventsEnabled");
   await cdp.send("Page.setLifecycleEventsEnabled", { enabled: true }, s);
-  if (req.format === "png" && req.awaitDone !== true) {
+  if (isScreenshot(req) && req.awaitDone !== true && req.fitToDiagram !== true) {
     enter("Emulation.setDeviceMetricsOverride");
     await cdp.send(
       "Emulation.setDeviceMetricsOverride",
@@ -571,12 +591,15 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   } else if (req.format === "pdf") {
     if (req.fitToDiagram === true) await fitPageToDiagram(cdp, s);
     bytes = await printPdf(cdp, s);
-  } else if (req.format === "png" && req.selector !== undefined) {
-    const shot = await screenshotElement(cdp, s, req.selector, req.scale);
+  } else if (isScreenshot(req) && req.fitToDiagram === true) {
+    if (req.rasterUnits === true) await useRasterUnits(cdp, s);
+    bytes = await drawDiagram(cdp, s, req);
+  } else if (isScreenshot(req) && req.selector !== undefined) {
+    const shot = await screenshotElement(cdp, s, req.selector, req);
     bytes = shot.bytes;
     warnings = shot.warnings;
-  } else if (req.format === "png") {
-    const data = (await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }, s)) as { data: string };
+  } else if (isScreenshot(req)) {
+    const data = (await cdp.send("Page.captureScreenshot", { ...encoding(req), captureBeyondViewport: false }, s)) as { data: string };
     bytes = Buffer.from(data.data, "base64");
   } else if (req.format === "dom") {
     // The DOM after the page scripts run. The converter of html to md reads it.
@@ -591,6 +614,33 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
     throw new RenderError("E_INTERNAL", `the browser rejected a page request: ${guard.faults[0]?.message ?? "unknown"}`);
   }
   return { bytes, blocked: guard.blocked, blockedCount: guard.blockedCount, warnings };
+}
+
+/** Tells whether a page request is a screenshot: a png, a webp or a jpeg. */
+function isScreenshot(req: HtmlPageRequest): req is HtmlPageBase & ScreenshotRequest {
+  return req.format === "png" || req.format === "webp" || req.format === "jpeg";
+}
+
+/** The format arguments of Page.captureScreenshot. A webp or a jpeg has a quality. A png has none. */
+export function encoding(shot: Pick<ScreenshotRequest, "format" | "quality">): { format: RasterFormat; quality?: number } {
+  return shot.format === "png" ? { format: "png" } : { format: shot.format, quality: shot.quality ?? DEFAULT_QUALITY };
+}
+
+/** The factor from the units of the browser (96 for each inch) to the units of the raster stage (72 for each inch). */
+export const RASTER_UNIT_FACTOR = 0.75;
+
+/**
+ * The script of useRasterUnits. SVGLength names the unit of a length by a number: 6 is cm, 7 is mm, 8 is in, 9 is pt
+ * and 10 is pc. 5 is px. A root size in one of the five absolute units becomes its pixel value times RASTER_UNIT_FACTOR.
+ */
+export const RASTER_UNITS_SCRIPT =
+  '(() => { const e = document.querySelector("#sciengjs-diagram svg"); if (!e) return; ' +
+  'for (const side of ["width", "height"]) { const len = e[side].baseVal; ' +
+  `if (len.unitType >= 6 && len.unitType <= 10) len.newValueSpecifiedUnits(5, len.value * ${RASTER_UNIT_FACTOR}); } })()`;
+
+/** Gives the root SVG of an engine page the size that the raster stage gives it. See HtmlPageBase.rasterUnits. */
+async function useRasterUnits(cdp: CdpConnection, s: string): Promise<void> {
+  await cdp.send("Runtime.evaluate", { expression: RASTER_UNITS_SCRIPT }, s);
 }
 
 /** Waits until the page sets window.__sciengDone. The wait is one promise that the browser resolves. */
@@ -613,7 +663,8 @@ async function awaitDoneReport(cdp: CdpConnection, s: string): Promise<DoneRepor
  * (ELEMENT_FINDER), never as script text. The box is checked before the capture, and the device scale of the page
  * (set at the start of the capture) gives the pixel size.
  */
-async function screenshotElement(cdp: CdpConnection, s: string, selector: string, scale: number): Promise<{ bytes: Uint8Array; warnings: string[] }> {
+async function screenshotElement(cdp: CdpConnection, s: string, selector: string, shot: ScreenshotRequest): Promise<{ bytes: Uint8Array; warnings: string[] }> {
+  const scale = shot.scale;
   const root = (await cdp.send("Runtime.evaluate", { expression: "document" }, s)) as { result?: { objectId?: string } };
   const objectId = root.result?.objectId;
   if (objectId === undefined) throw new RenderError("E_INTERNAL", "the page has no document object");
@@ -624,9 +675,12 @@ async function screenshotElement(cdp: CdpConnection, s: string, selector: string
   )) as { result?: { value?: unknown }; exceptionDetails?: unknown };
   if (reply.exceptionDetails !== undefined) throw new RenderError("E_INTERNAL", "the page did not report the element");
   const { clip, warnings } = checkElementReport(selector, reply.result?.value, scale);
+  if (shot.format !== "png") {
+    checkImageSize(shot.format, Math.round(clip.width * scale), Math.round(clip.height * scale), shot.maxMemoryMb ?? Number.POSITIVE_INFINITY);
+  }
   const data = (await cdp.send(
     "Page.captureScreenshot",
-    { format: "png", captureBeyondViewport: true, clip: { ...clip, scale: 1 } },
+    { ...encoding(shot), captureBeyondViewport: true, clip: { ...clip, scale: 1 } },
     s,
   )) as { data: string };
   return { bytes: Buffer.from(data.data, "base64"), warnings };
@@ -644,7 +698,7 @@ async function diagramBox(cdp: CdpConnection, s: string): Promise<DiagramBox | u
   return box === null || box === undefined || box.width <= 0 || box.height <= 0 ? undefined : box;
 }
 
-/** Draws the diagram of a page that reports done: a png clipped to the diagram box. */
+/** Draws the diagram of an engine page: a pdf of the diagram, or a screenshot clipped to the diagram box. */
 async function drawDiagram(cdp: CdpConnection, s: string, req: HtmlPageRequest): Promise<Uint8Array> {
   if (req.format === "svg" || req.format === "dom") throw new RenderError("E_INTERNAL", "an svg or dom is not drawn from a box");
   const box = await diagramBox(cdp, s);
@@ -653,11 +707,15 @@ async function drawDiagram(cdp: CdpConnection, s: string, req: HtmlPageRequest):
     await fitPageToDiagram(cdp, s);
     return printPdf(cdp, s);
   }
-  if (Math.round(box.width * req.scale) < 1 || Math.round(box.height * req.scale) < 1) {
-    throw new RenderError("E_INPUT", `the png of the diagram would have no pixel at scale ${req.scale}`);
-  }
-  if (box.width * req.scale * (box.height * req.scale) > MAX_DEVICE_PIXELS) {
-    throw new RenderError("E_INPUT", `the png must not have more than ${MAX_DEVICE_PIXELS} device pixels`);
+  if (req.format !== "png") {
+    checkImageSize(req.format, Math.round(box.width * req.scale), Math.round(box.height * req.scale), req.maxMemoryMb ?? Number.POSITIVE_INFINITY);
+  } else {
+    if (Math.round(box.width * req.scale) < 1 || Math.round(box.height * req.scale) < 1) {
+      throw new RenderError("E_INPUT", `the png of the diagram would have no pixel at scale ${req.scale}`);
+    }
+    if (box.width * req.scale * (box.height * req.scale) > MAX_DEVICE_PIXELS) {
+      throw new RenderError("E_INPUT", `the png must not have more than ${MAX_DEVICE_PIXELS} device pixels`);
+    }
   }
   // The viewport takes the size of the diagram and the device scale of the request, so a wide diagram is not
   // clipped and its pixel width is its CSS width times the scale.
@@ -670,7 +728,7 @@ async function drawDiagram(cdp: CdpConnection, s: string, req: HtmlPageRequest):
   const data = (await cdp.send(
     "Page.captureScreenshot",
     {
-      format: "png",
+      ...encoding(req),
       captureBeyondViewport: false,
       clip: { x: fitted.x, y: fitted.y, width: fitted.width, height: fitted.height, scale: 1 },
     },

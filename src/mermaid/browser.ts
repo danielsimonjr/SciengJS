@@ -1,4 +1,4 @@
-import { blockedWarnings, browserPathOf } from "../browser/input.ts";
+import { blockedWarnings, browserPathOf, type ImageFormat } from "../browser/input.ts";
 import { createHash } from "node:crypto";
 import { MERMAID_CDN_URL, MERMAID_FILE, MERMAID_SHA256 } from "../browser/pinned.ts";
 import { RenderError } from "../errors.ts";
@@ -17,6 +17,15 @@ export interface BrowserSettings {
   timeoutMs: number;
   profileRemoveMs: number;
   assetsUrl: string;
+  /** The memory limit of the render, in megabytes. A webp or a jpeg reads it. */
+  maxMemoryMb?: number;
+}
+
+/** The format, the quality and the device scale of one webp or jpeg. */
+export interface ImageDraw {
+  format: ImageFormat;
+  quality: number;
+  scale: number;
 }
 
 /** The bytes and the warnings of one browser render. */
@@ -34,6 +43,7 @@ export async function drawMermaidInBrowser(
   format: HtmlFormat,
   settings: BrowserSettings,
   scale = 1,
+  quality?: number,
 ): Promise<BrowserDraw & { backend: string }> {
   const browser = browserPathOf(settings.browser);
   const base = {
@@ -44,10 +54,10 @@ export async function drawMermaidInBrowser(
     pinned: pinnedMermaid(settings.assetsUrl),
     awaitDone: true as const,
   };
-  // A png of a page that reports done is sized from the diagram box. The scale is the device scale of the screenshot.
+  // A screenshot of a page that reports done is sized from the diagram box. The scale is the device scale of the screenshot.
   const request: HtmlPageRequest =
-    format === "png"
-      ? { ...base, format: "png", width: 0, height: 0, scale }
+    format === "png" || format === "webp" || format === "jpeg"
+      ? { ...base, format, width: 0, height: 0, scale, quality, maxMemoryMb: settings.maxMemoryMb }
       : format === "pdf"
         ? { ...base, format: "pdf" }
         : { ...base, format: "svg" };
@@ -63,6 +73,30 @@ export async function drawSvgToPdf(svg: string, settings: BrowserSettings): Prom
     policy: SVG_PAGE_POLICY,
     fitToDiagram: true,
     format: "pdf",
+    browser,
+    timeoutMs: settings.timeoutMs,
+    profileRemoveMs: settings.profileRemoveMs,
+  });
+  return { bytes: out.bytes, warnings: blockedWarnings(out.blocked, out.blockedCount) };
+}
+
+/**
+ * Draws one SVG of an engine stage to webp or jpeg in the browser. The page is the page of drawSvgToPdf, with the same
+ * policy. The image shows the box of the diagram on a white page, at the pixel size of the png of the raster stage.
+ */
+export async function drawSvgToImage(svg: string, image: ImageDraw, settings: BrowserSettings): Promise<BrowserDraw> {
+  const browser = browserPathOf(settings.browser);
+  const out = await renderHtmlPage({
+    html: svgPageHtml(svg),
+    policy: SVG_PAGE_POLICY,
+    fitToDiagram: true,
+    rasterUnits: true,
+    format: image.format,
+    width: 0,
+    height: 0,
+    scale: image.scale,
+    quality: image.quality,
+    maxMemoryMb: settings.maxMemoryMb,
     browser,
     timeoutMs: settings.timeoutMs,
     profileRemoveMs: settings.profileRemoveMs,

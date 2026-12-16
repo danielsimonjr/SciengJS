@@ -1,7 +1,7 @@
-import { capabilitiesWithRegistry, checkWithDeps, renderWithRegistry } from "./core.ts";
+import { capabilitiesWithRegistry, checkWithDeps, renderAllWithRegistry, renderWithRegistry } from "./core.ts";
 import { DEFAULT_REGISTRY } from "./registry.ts";
 import type { SciengConfig } from "./config.ts";
-import type { Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, TypedRenderRequest } from "./types.ts";
+import type { Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, RenderSettled, TypedRenderRequest } from "./types.ts";
 
 export { RenderError, RENDER_ERROR_CODES, type RenderErrorCode } from "./errors.ts";
 export { DIAGNOSTIC_CODES, type Diagnostic, type DiagnosticCode, type DiagnosticSeverity } from "./diagnostics.ts";
@@ -46,6 +46,7 @@ export {
   type RenderRequest,
   type TypedRenderRequest,
   type RenderResult,
+  type RenderSettled,
   type RenderAsset,
   type CheckRequest,
   type CheckResult,
@@ -64,6 +65,15 @@ export function render<T extends InputType, F extends OutputFormat>(req: TypedRe
  */
 export function check(req: CheckRequest, config?: Partial<SciengConfig>): Promise<CheckResult> {
   return checkWithDeps(req, config ?? {});
+}
+
+/**
+ * Renders a list of requests and resolves with one settled result for each request, in order: `{ ok: true, result }`
+ * or `{ ok: false, error }`. One failure does not stop the others. The call rejects only for a list that is not an
+ * array (E_INPUT), a bad configuration (E_CONFIG), or more requests than `maxBatchRequests` (E_LIMIT).
+ */
+export function renderAll(requests: readonly RenderRequest[], config?: Partial<SciengConfig>): Promise<RenderSettled[]> {
+  return renderAllWithRegistry(requests, config ?? {}, DEFAULT_REGISTRY);
 }
 
 /** Reports each supported pair, its stage and whether that stage is ready on this machine. */

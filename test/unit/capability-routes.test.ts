@@ -169,7 +169,7 @@ describe("a TikZ pair says that the TeX bundles are a need of every render", () 
     const caps = await capabilitiesOf();
     for (const cap of caps) {
       const hasNote = cap.note !== undefined;
-      const expected = cap.type === "tikz" || (cap.type === "mermaid" && cap.format !== "pdf");
+      const expected = cap.type === "tikz" || (cap.type === "mermaid" && cap.format !== "pdf" && cap.format !== "webp" && cap.format !== "jpeg");
       expect(hasNote).toBe(expected);
       if (cap.type === "tikz") {
         expect(cap.note).toBe("the TeX bundles load on first use from texBundleUrl or cacheDir; a download needs allowNetwork tex-bundles");

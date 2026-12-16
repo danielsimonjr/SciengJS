@@ -43,6 +43,10 @@ export interface SciengConfig {
   maxMathChars: number;
   /** The cap of the triangles of a solid for the pdf drawing. The drawing costs time in step with the triangles. */
   maxDrawingFacets: number;
+  /** The limit of the number of requests of one `renderAll` call. */
+  maxBatchRequests: number;
+  /** The largest number of renders of one `renderAll` call that run at one time. */
+  batchConcurrency: number;
 }
 
 /** The inputs of the loader. A caller injects them in a test. */
@@ -77,6 +81,8 @@ export const ENV = {
   maxChemChars: "SCIENG_MAX_CHEM_CHARS",
   maxMathChars: "SCIENG_MAX_MATH_CHARS",
   maxDrawingFacets: "SCIENG_MAX_DRAWING_FACETS",
+  maxBatchRequests: "SCIENG_MAX_BATCH_REQUESTS",
+  batchConcurrency: "SCIENG_BATCH_CONCURRENCY",
 } as const;
 
 const RELEASE_URL_BASE = "https://github.com/danielsimonjr/sciengjs/releases/download";
@@ -150,6 +156,8 @@ function defaults(engineVersion: string): Required<Omit<SciengConfig, "browser" 
     maxChemChars: 1000,
     maxMathChars: 8000,
     maxDrawingFacets: 100000,
+    maxBatchRequests: 100,
+    batchConcurrency: 4,
   };
 }
 
@@ -164,7 +172,12 @@ function defaultConfigPath(d: ConfigDeps): string {
  */
 export const MIN_MAX_MEMORY_MB = 16;
 
-type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "profileRemoveMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets" | "maxChemChars" | "maxMathChars" | "maxDrawingFacets";
+/** The largest value of `maxBatchRequests`. The batch call copies its list before it reads the configuration, and this value bounds that copy. */
+export const MAX_BATCH_REQUESTS = 10000;
+/** The largest value of `batchConcurrency`. Each render can hold a worker and a browser. */
+export const MAX_BATCH_CONCURRENCY = 64;
+
+type NumberKey = "timeoutMs" | "maxSourceBytes" | "maxMemoryMb" | "imageTimeoutMs" | "profileRemoveMs" | "maxImageBytes" | "maxCadNodes" | "maxCadFacets" | "maxChemChars" | "maxMathChars" | "maxDrawingFacets" | "maxBatchRequests" | "batchConcurrency";
 
 /** The range of each number key. A time limit goes to a timer, so it is not more than MAX_TIMER_MS. */
 const NUMBER_RANGES: Record<NumberKey, readonly [number, number]> = {
@@ -179,6 +192,8 @@ const NUMBER_RANGES: Record<NumberKey, readonly [number, number]> = {
   maxChemChars: [1, Number.MAX_SAFE_INTEGER],
   maxMathChars: [1, Number.MAX_SAFE_INTEGER],
   maxDrawingFacets: [1, Number.MAX_SAFE_INTEGER],
+  maxBatchRequests: [1, MAX_BATCH_REQUESTS],
+  batchConcurrency: [1, MAX_BATCH_CONCURRENCY],
 };
 
 /** Checks one value against the type of the key. Returns the value, or throws E_CONFIG. */
@@ -203,7 +218,9 @@ function checkValue(key: ConfigKey, value: unknown, source: string): SciengConfi
     case "maxCadFacets":
     case "maxChemChars":
     case "maxMathChars":
-    case "maxDrawingFacets": {
+    case "maxDrawingFacets":
+    case "maxBatchRequests":
+    case "batchConcurrency": {
       const [low, high] = NUMBER_RANGES[key];
       if (!inRange(value, { min: low, max: high, integer: true })) {
         return fail(`must be a whole number from ${low} to ${high}, got ${String(value)}`);
@@ -251,6 +268,8 @@ const ENV_KEYS: Record<Exclude<ConfigKey, never>, string> = {
   maxChemChars: ENV.maxChemChars,
   maxMathChars: ENV.maxMathChars,
   maxDrawingFacets: ENV.maxDrawingFacets,
+  maxBatchRequests: ENV.maxBatchRequests,
+  batchConcurrency: ENV.batchConcurrency,
 };
 
 /** Reads the config file. A missing file is fine only at the default path. */

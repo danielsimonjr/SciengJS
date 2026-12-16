@@ -1,4 +1,5 @@
-import { loadConfig, type ConfigDeps, type SciengConfig } from "./config.ts";
+import { runBounded } from "./batch.ts";
+import { loadConfig, MAX_BATCH_REQUESTS, type ConfigDeps, type SciengConfig } from "./config.ts";
 import { isRenderError, RenderError } from "./errors.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
@@ -7,12 +8,14 @@ import { errorDiagnostic, isSourceFault, warningDiagnostic, type Diagnostic } fr
 import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
 import { runInWorker } from "./worker/run.ts";
 import type { BackendSettings } from "./worker/protocol.ts";
-import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult } from "./types.ts";
+import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult, type RenderSettled } from "./types.ts";
 
 /** The MIME type of each output format. */
 const MIME: Record<OutputFormat, string> = {
   svg: "image/svg+xml",
   png: "image/png",
+  webp: "image/webp",
+  jpeg: "image/jpeg",
   pdf: "application/pdf",
   html: "text/html; charset=utf-8",
   md: "text/markdown; charset=utf-8",
@@ -51,6 +54,49 @@ export async function renderWithRegistry(
   } catch (err) {
     if (isRenderError(err)) throw err;
     throw new RenderError("E_INTERNAL", `the render failed: ${messageOf(err)}`);
+  }
+}
+
+/**
+ * Renders a list of requests. The result has one settled item for each request, in the order of the requests. Each
+ * request is one call of `renderWithRegistry` with the same configuration, so it keeps its own worker and its own
+ * limits, and one failure does not stop the others. Not more than `batchConcurrency` renders run at one time.
+ *
+ * The call rejects in three cases only: a value that is not an array or cannot be read (E_INPUT), a bad configuration
+ * (E_CONFIG), and more requests than `maxBatchRequests` (E_LIMIT). The list is copied before the first wait, so a
+ * later change of the array does not change the batch. A list over MAX_BATCH_REQUESTS is not copied: it is over each
+ * limit that the configuration can hold.
+ */
+export async function renderAllWithRegistry(
+  requests: readonly RenderRequest[],
+  options: Partial<SciengConfig>,
+  registry: Registry,
+  configDeps?: Partial<ConfigDeps>,
+): Promise<RenderSettled[]> {
+  try {
+    if (!Array.isArray(requests)) throw new RenderError("E_INPUT", "the requests must be an array of render requests");
+    let count: number;
+    let list: unknown[];
+    try {
+      count = requests.length;
+      list = count > MAX_BATCH_REQUESTS ? [] : Array.from({ length: count }, (_, i) => requests[i] as unknown);
+    } catch (err) {
+      throw new RenderError("E_INPUT", `cannot read the requests: ${messageOf(err)}`);
+    }
+    const cfg = await loadConfig(options, configDeps);
+    if (count > cfg.maxBatchRequests) {
+      throw new RenderError("E_LIMIT", `the call has ${count} requests; the limit maxBatchRequests is ${cfg.maxBatchRequests}`);
+    }
+    return await runBounded(list, cfg.batchConcurrency, async (request): Promise<RenderSettled> => {
+      try {
+        return { ok: true, result: await renderWithRegistry(request as RenderRequest, options, registry, configDeps) };
+      } catch (err) {
+        return { ok: false, error: isRenderError(err) ? err : new RenderError("E_INTERNAL", `the render failed: ${messageOf(err)}`) };
+      }
+    });
+  } catch (err) {
+    if (isRenderError(err)) throw err;
+    throw new RenderError("E_INTERNAL", `the batch failed: ${messageOf(err)}`);
   }
 }
 
