@@ -1,0 +1,22 @@
+<svg id="chem" xmlns="http://www.w3.org/2000/svg" version="1.1" width="104px" height="101px" viewBox="340 251 104 101">
+  <style> #chem text {font-family: sans-serif;} #chem line { stroke-linecap:round; } #chem polygon { stroke-linejoin:round; } </style>
+  <text x="404.39" y="314" stroke="none" font-size="9" fill="rgb(160,0,0)">S</text>
+  <text x="403.14" y="302.7" stroke="none" font-size="9" fill="rgb(160,0,0)">abs</text>
+  <text x="405.34" y="334.67" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <text x="425.55" y="338" stroke="none" font-size="9" fill="rgb(48,80,248)">2</text>
+  <text x="415.45" y="334.67" stroke="none" font-size="14" fill="rgb(48,80,248)">H</text>
+  <text x="384.16" y="274.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="363.38" y="310.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="353.27" y="310.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <line x1="391.41" y1="295.04" x2="391.41" y2="277" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="387.81" y1="295.04" x2="387.81" y2="277" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="431.18" y1="294" x2="410.39" y2="306" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="410.02" y1="308.82" x2="410.77" y2="308.82" stroke="rgb(160,0,0)" stroke-width="1.44" />
+  <line x1="409.64" y1="311.65" x2="411.14" y2="311.65" stroke="rgb(160,0,0)" stroke-width="1.44" />
+  <line x1="409.27" y1="314.47" x2="411.52" y2="314.47" stroke="rgb(160,0,0)" stroke-width="1.44" />
+  <line x1="408.89" y1="317.29" x2="411.89" y2="317.29" stroke="rgb(160,0,0)" stroke-width="1.44" />
+  <line x1="408.52" y1="320.12" x2="412.27" y2="320.12" stroke="rgb(160,0,0)" stroke-width="1.44" />
+  <line x1="408.14" y1="322.94" x2="412.64" y2="322.94" stroke="rgb(160,0,0)" stroke-width="1.44" />
+  <line x1="410.39" y1="306" x2="389.61" y2="294" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="389.61" y1="294" x2="375.27" y2="302.28" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>

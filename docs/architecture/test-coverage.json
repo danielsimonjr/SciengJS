@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 180,
-    "totalTestFiles": 250,
-    "testedCount": 142,
+    "totalSourceFiles": 186,
+    "totalTestFiles": 255,
+    "testedCount": 148,
     "untestedCount": 38,
-    "coveragePercent": "78.9",
+    "coveragePercent": "79.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 180,
-      "testedActive": 142,
+      "activeFiles": 186,
+      "testedActive": 148,
       "activeUntested": 38,
       "excludedTotal": 0,
-      "percent": "78.9",
+      "percent": "79.6",
       "breakdown": {
         "active_untested": 38
       }
@@ -75,6 +75,12 @@
     "src/browser/reap.ts",
     "src/browser/render.ts",
     "src/check/stages.ts",
+    "src/chem/backend-pdf.ts",
+    "src/chem/backend-png.ts",
+    "src/chem/backend-svg.ts",
+    "src/chem/draw.ts",
+    "src/chem/index.ts",
+    "src/chem/source.ts",
     "src/config.ts",
     "src/core.ts",
     "src/diagnostics.ts",
@@ -311,12 +317,34 @@
       "test/unit/check-stages.test.ts",
       "test/unit/check.test.ts"
     ],
+    "src/chem/backend-pdf.ts": [
+      "test/unit/chem-render.test.ts"
+    ],
+    "src/chem/backend-png.ts": [
+      "test/unit/chem-render.test.ts"
+    ],
+    "src/chem/backend-svg.ts": [
+      "test/unit/chem-render.test.ts"
+    ],
+    "src/chem/draw.ts": [
+      "test/unit/chem-corpus.test.ts",
+      "test/unit/chem-draw.test.ts",
+      "test/unit/chem-render.test.ts"
+    ],
+    "src/chem/index.ts": [
+      "test/unit/chem-render.test.ts"
+    ],
+    "src/chem/source.ts": [
+      "test/unit/chem-render.test.ts",
+      "test/unit/chem-source.test.ts"
+    ],
     "src/config.ts": [
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -366,6 +394,7 @@
       "test/unit/browser-stage.test.ts",
       "test/unit/capability-routes.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/chem-render.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -397,6 +426,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -440,6 +470,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -564,6 +595,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -906,6 +938,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/nesting.ts": [
+      "test/unit/chem-source.test.ts",
       "test/unit/markdown-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
@@ -917,6 +950,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -933,6 +967,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/chem-render.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
@@ -959,6 +994,7 @@
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
+      "test/unit/chem-render.test.ts",
       "test/unit/corpus-coverage.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/mesh-3mf.test.ts",
@@ -1027,6 +1063,7 @@
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
       "test/unit/capability-routes.test.ts",
+      "test/unit/chem-render.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1063,6 +1100,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1116,6 +1154,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1158,6 +1197,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1199,6 +1239,7 @@
       "test/unit/structure-write.test.ts"
     ],
     "src/svg/safe.ts": [
+      "test/unit/chem-draw.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/mesh-drawing-svg.test.ts",
       "test/unit/mesh-file-drawing.test.ts",
@@ -1319,6 +1360,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/chem-pdf.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1398,6 +1440,7 @@
       "test/unit/browser-stage.test.ts",
       "test/unit/cad-build.test.ts",
       "test/unit/cad-names.test.ts",
+      "test/unit/chem-render.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
@@ -1512,6 +1555,17 @@
     "test/integration/browser-svg-page-policy.test.ts": [
       "src/browser/page.ts",
       "src/mermaid/browser.ts"
+    ],
+    "test/integration/chem-pdf.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
     ],
     "test/integration/gallery.test.ts": [],
     "test/integration/image-formats.test.ts": [
@@ -1886,6 +1940,30 @@
       "src/types.ts",
       "src/core.ts",
       "src/check/stages.ts"
+    ],
+    "test/unit/chem-corpus.test.ts": [
+      "src/chem/draw.ts"
+    ],
+    "test/unit/chem-draw.test.ts": [
+      "src/chem/draw.ts",
+      "src/svg/safe.ts"
+    ],
+    "test/unit/chem-render.test.ts": [
+      "src/chem/backend-pdf.ts",
+      "src/chem/backend-png.ts",
+      "src/chem/backend-svg.ts",
+      "src/chem/index.ts",
+      "src/chem/draw.ts",
+      "src/chem/source.ts",
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/worker/protocol.ts"
+    ],
+    "test/unit/chem-source.test.ts": [
+      "src/chem/source.ts",
+      "src/nesting.ts"
     ],
     "test/unit/cleanup-failure.test.ts": [
       "src/errors.ts"

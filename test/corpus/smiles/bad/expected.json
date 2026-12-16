@@ -1,0 +1,22 @@
+{
+  "open-branch.smiles": {
+    "code": "E_INPUT",
+    "message": "SMILES: a branch does not close"
+  },
+  "reaction.smiles": {
+    "code": "E_INPUT",
+    "message": "SMILES: a reaction is not supported at position 3"
+  },
+  "open-ring.smiles": {
+    "code": "E_INPUT",
+    "message": "SMILES: the ring bond label does not close at position 2"
+  },
+  "name-first.smiles": {
+    "code": "E_INPUT",
+    "message": "SMILES: the character \"e\" is not SMILES at position 1"
+  },
+  "unknown-element.smiles": {
+    "code": "E_INPUT",
+    "message": "the toolkit cannot read the SMILES text: SmilesParser: Unknown atom label. position:0"
+  }
+}

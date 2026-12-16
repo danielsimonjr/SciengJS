@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 569,
+    "totalFiles": 581,
     "totalModules": 3,
-    "totalExports": 1398
+    "totalExports": 1433
   },
   "modules": {
     "tools": {
@@ -1176,6 +1176,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/chem/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/sysml/backend-svg.ts",
             "imports": [
               "*"
@@ -1836,6 +1843,250 @@
           "CHECKED_TYPES",
           "noCheck",
           "checkSource"
+        ]
+      },
+      "src/chem/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/chem/backend-svg.ts",
+            "imports": [
+              "drawRequest"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/chem/backend-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/chem/backend-svg.ts",
+            "imports": [
+              "drawRequest"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/chem/backend-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "chemToSvg",
+              "ChemSvg",
+              "ChemType"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "drawRequest",
+          "render"
+        ]
+      },
+      "src/chem/draw.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/thrown.ts",
+            "imports": [
+              "describeThrown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "checkMolfile",
+              "checkSmiles"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ChemType",
+          "CHEM_CANVAS_WIDTH",
+          "CHEM_CANVAS_HEIGHT",
+          "CHEM_MARGIN",
+          "ChemSvg",
+          "ChemToolkit",
+          "loadChemToolkit",
+          "cleanToolkitSvg",
+          "chemToSvg",
+          "toolkitMessage"
+        ]
+      },
+      "src/chem/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "chemToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "ChemSvg",
+              "ChemType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "checkSmiles",
+              "checkMolfile",
+              "MAX_SMILES_CHARS",
+              "MAX_CHEM_ATOMS",
+              "MAX_ATOM_BONDS",
+              "MAX_CHEM_RINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "ChemSource"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "chemToSvg",
+          "ChemSvg",
+          "ChemType",
+          "checkSmiles",
+          "checkMolfile",
+          "MAX_SMILES_CHARS",
+          "MAX_CHEM_ATOMS",
+          "MAX_ATOM_BONDS",
+          "MAX_CHEM_RINGS",
+          "ChemSource"
+        ]
+      },
+      "src/chem/source.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_SMILES_CHARS",
+          "MAX_CHEM_ATOMS",
+          "MAX_ATOM_BONDS",
+          "MAX_CHEM_RINGS",
+          "ChemBond",
+          "ChemSource",
+          "rejectControlChars",
+          "checkChemGraph",
+          "trimBlanks",
+          "checkSmiles",
+          "checkMolfile"
         ]
       },
       "src/config.ts": {
@@ -8493,6 +8744,24 @@
         ],
         "exports": []
       },
+      "test/corpus/regenerate-chem.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "chemToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/corpus/regenerate-dot.ts": {
         "externalDependencies": [
           "@viz-js/viz"
@@ -9030,6 +9299,41 @@
             "imports": [
               "inspectPdf",
               "pathOperatorCount"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/chem-pdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "RenderRequest"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/pdf-inspect.ts",
+            "imports": [
+              "inspectPdf",
+              "pathOperatorCount",
+              "textOperatorCount"
             ],
             "typeOnly": false
           }
@@ -12944,6 +13248,240 @@
             "imports": [
               "ISOLATED_CONFIG_DEPS",
               "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "chemToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-draw.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/draw.ts",
+            "imports": [
+              "chemToSvg",
+              "cleanToolkitSvg",
+              "CHEM_CANVAS_HEIGHT",
+              "CHEM_CANVAS_WIDTH",
+              "CHEM_MARGIN",
+              "toolkitMessage",
+              "ChemToolkit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/chem/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "MAX_CHEM_ATOMS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "capabilitiesWithRegistry",
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "findPair"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "realFiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "countDarkPixels",
+              "decodePng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/chem-source.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "checkChemGraph",
+              "checkMolfile",
+              "checkSmiles",
+              "MAX_ATOM_BONDS",
+              "MAX_CHEM_ATOMS",
+              "MAX_CHEM_RINGS",
+              "MAX_SMILES_CHARS",
+              "rejectControlChars",
+              "trimBlanks",
+              "ChemBond"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
             ],
             "typeOnly": false
           }
@@ -19909,33 +20447,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 569,
-    "totalSourceFiles": 569,
+    "totalTypeScriptFiles": 581,
+    "totalSourceFiles": 581,
     "totalModules": 3,
-    "totalLinesOfCode": 75922,
-    "totalExports": 1398,
-    "entryRoots": 173,
-    "reachableFiles": 174,
+    "totalLinesOfCode": 77452,
+    "totalExports": 1433,
+    "entryRoots": 179,
+    "reachableFiles": 180,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 190,
+    "totalTypeOnlyImports": 197,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 86,
+    "unusedExportsCount": 87,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 250,
-    "totalFunctions": 607,
+    "totalInterfaces": 253,
+    "totalFunctions": 620,
     "totalTypeGuards": 14,
     "totalEnums": 0,
-    "totalConstants": 181,
-    "totalReExports": 281
+    "totalConstants": 188,
+    "totalReExports": 291
   },
   "reachability": {
     "roots": [
@@ -19946,6 +20484,7 @@
       "src/mermaid/index.ts",
       "src/math/index.ts",
       "src/plot/index.ts",
+      "src/chem/index.ts",
       "src/html/index.ts",
       "src/mesh/index.ts",
       "src/sysml/index.ts",
@@ -19970,6 +20509,11 @@
       "src/browser/render.ts",
       "src/check/backend.ts",
       "src/check/stages.ts",
+      "src/chem/backend-pdf.ts",
+      "src/chem/backend-png.ts",
+      "src/chem/backend-svg.ts",
+      "src/chem/draw.ts",
+      "src/chem/source.ts",
       "src/config.ts",
       "src/core.ts",
       "src/diagnostics.ts",
@@ -20113,7 +20657,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 174,
+    "reachableCount": 180,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

@@ -20,6 +20,8 @@ const FORMAT: Record<InputType, OutputFormat> = {
   plot: "svg",
   csv: "svg",
   tsv: "svg",
+  smiles: "svg",
+  mol: "svg",
   sysml: "svg",
   wavedrom: "svg",
   step: "glb",
@@ -44,7 +46,7 @@ const echo = async (type: InputType, source: string | Uint8Array, config = {}): 
 
 describe("the byte order mark of a text source", () => {
   test("the table covers every text input type", () => {
-    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "sysml", "wavedrom", "cad", "html", "markdown"]);
+    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "smiles", "mol", "sysml", "wavedrom", "cad", "html", "markdown"]);
   });
 
   for (const type of TEXT_TYPES) {

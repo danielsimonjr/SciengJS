@@ -49,6 +49,8 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   plot: () => text("plot/line.json"),
   csv: () => text("csv/quotes.csv"),
   tsv: () => text("tsv/plain.tsv"),
+  smiles: () => text("smiles/caffeine.smiles"),
+  mol: () => text("mol/ethanol.mol"),
   sysml: () => text("sysml/bdd-vehicle.sysml"),
   wavedrom: () => text("wavedrom/spi-read.json"),
   step: () => bytes("mesh/red_cube_blue_cylinder.step"),

@@ -267,8 +267,8 @@ describe("math: MathJax stops at the first fault", () => {
 });
 
 describe("a stage with no check", () => {
-  test("tikz, html, step, iges, brep, stl and glb give one I_NO_CHECK diagnostic", async () => {
-    for (const type of ["tikz", "html", "step", "iges", "brep", "stl", "glb"] as const) {
+  test("tikz, html, step, iges, brep, stl, glb, smiles and mol give one I_NO_CHECK diagnostic", async () => {
+    for (const type of ["tikz", "html", "step", "iges", "brep", "stl", "glb", "smiles", "mol"] as const) {
       const out = await run(type, "anything");
       expect(out).toEqual([{ code: "I_NO_CHECK", severity: "info", message: `the ${type} stage has no check; only a render finds a fault of this source` }]);
     }

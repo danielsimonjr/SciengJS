@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 86,
+    "unusedExportCount": 87,
     "unreferencedAnywhereCount": 6,
-    "referencedInModuleCount": 80,
+    "referencedInModuleCount": 81,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -93,6 +93,9 @@
     ],
     "src/check/stages.ts": [
       "CheckLimits"
+    ],
+    "src/chem/draw.ts": [
+      "loadChemToolkit"
     ],
     "src/core.ts": [
       "readRequest",

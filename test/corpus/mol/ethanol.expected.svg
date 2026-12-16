@@ -1,0 +1,7 @@
+<svg id="chem" xmlns="http://www.w3.org/2000/svg" version="1.1" width="83px" height="44px" viewBox="367 282 83 44">
+  <style> #chem text {font-family: sans-serif;} #chem line { stroke-linecap:round; } #chem polygon { stroke-linejoin:round; } </style>
+  <text x="415.34" y="310.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="426.23" y="310.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <line x1="379.22" y1="306" x2="400" y2="294" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="400" y1="294" x2="414.34" y2="302.28" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>

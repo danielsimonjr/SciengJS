@@ -1,0 +1,15 @@
+<svg id="chem" xmlns="http://www.w3.org/2000/svg" version="1.1" width="119px" height="75px" viewBox="335 263 119 75">
+  <style> #chem text {font-family: sans-serif;} #chem line { stroke-linecap:round; } #chem polygon { stroke-linejoin:round; } </style>
+  <text x="363.77" y="298.67" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <text x="374.88" y="293" stroke="none" font-size="9" fill="rgb(48,80,248)">+</text>
+  <text x="358.77" y="302" stroke="none" font-size="9" fill="rgb(48,80,248)">3</text>
+  <text x="348.66" y="298.67" stroke="none" font-size="14" fill="rgb(48,80,248)">H</text>
+  <text x="425.73" y="286.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="437.62" y="281" stroke="none" font-size="9" fill="rgb(255,13,13)">-</text>
+  <text x="404.95" y="322.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <line x1="408.59" y1="292.96" x2="408.59" y2="311" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="412.19" y1="292.96" x2="412.19" y2="311" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="380.37" y1="287.33" x2="389.61" y2="282" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="389.61" y1="282" x2="410.39" y2="294" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="410.39" y1="294" x2="424.73" y2="285.72" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>

@@ -11,6 +11,8 @@ export const INPUT_TYPES = [
   "plot",
   "csv",
   "tsv",
+  "smiles",
+  "mol",
   "sysml",
   "wavedrom",
   "step",

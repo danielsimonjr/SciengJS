@@ -1,0 +1,1116 @@
+{
+  "mutants": [
+    {
+      "id": "ch-1",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code === 0x0a || code === 0x0d) continue;",
+      "replacement": "if (code === 0x0a) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-2",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code === 0x0a || code === 0x0d) continue;",
+      "replacement": "if (code === 0x0d) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-3",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code === 0x0a || code === 0x0d) continue;",
+      "replacement": "if (code === 0x0a || code === 0x0d || code === 0x09) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-4",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code < 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "replacement": "if (code < 0x1f || (code >= 0x7f && code <= 0x9f)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-5",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code < 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "replacement": "if (code <= 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-6",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code < 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "replacement": "if (code < 0x20 || (code > 0x7f && code <= 0x9f)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-7",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code < 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "replacement": "if (code < 0x20 || (code >= 0x7e && code <= 0x9f)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-8",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code < 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "replacement": "if (code < 0x20 || (code >= 0x7f && code < 0x9f)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-9",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (code < 0x20 || (code >= 0x7f && code <= 0x9f)) {",
+      "replacement": "if (code < 0x20 || (code >= 0x7f && code <= 0xa0)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-10",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "at position ${i + 1}",
+      "replacement": "at position ${i}",
+      "equivalent": null
+    },
+    {
+      "id": "ch-11",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "degree[atom] = (degree[atom] as number) + 1;",
+      "replacement": "degree[atom] = (degree[atom] as number) + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-12",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if ((degree[atom] as number) > MAX_ATOM_BONDS) {",
+      "replacement": "if ((degree[atom] as number) >= MAX_ATOM_BONDS) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-13",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "for (const atom of [a, b]) {",
+      "replacement": "for (const atom of [a]) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-14",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "for (const atom of [a, b]) {",
+      "replacement": "for (const atom of [b]) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-15",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "`atom ${atom + 1} of the structure",
+      "replacement": "`atom ${atom} of the structure",
+      "equivalent": null
+    },
+    {
+      "id": "ch-16",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      parent[rootA] = rootB;\n      fragments--;",
+      "replacement": "      parent[rootA] = rootB;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-17",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      parent[rootA] = rootB;\n      fragments--;",
+      "replacement": "      fragments--;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-18",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (rootA !== rootB) {",
+      "replacement": "if (rootA === rootB) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-19",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const rings = bonds.length - atoms + fragments;",
+      "replacement": "const rings = bonds.length - atoms + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-20",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (rings > MAX_CHEM_RINGS) {",
+      "replacement": "if (rings >= MAX_CHEM_RINGS) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-21",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      parent[node] = root;\n",
+      "replacement": "      void root;\n",
+      "equivalent": "The assignment is the path compression of the union-find. Without it, each find walks a longer path to the same root, so the result is the same and only the time changes."
+    },
+    {
+      "id": "ch-22",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "let fragments = atoms;",
+      "replacement": "let fragments = atoms - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-23",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "MAX_SMILES_CHARS = 4000",
+      "replacement": "MAX_SMILES_CHARS = 4001",
+      "equivalent": null
+    },
+    {
+      "id": "ch-24",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "MAX_CHEM_ATOMS = 500",
+      "replacement": "MAX_CHEM_ATOMS = 501",
+      "equivalent": null
+    },
+    {
+      "id": "ch-25",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "MAX_ATOM_BONDS = 8",
+      "replacement": "MAX_ATOM_BONDS = 9",
+      "equivalent": null
+    },
+    {
+      "id": "ch-26",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "MAX_CHEM_RINGS = 32",
+      "replacement": "MAX_CHEM_RINGS = 33",
+      "equivalent": null
+    },
+    {
+      "id": "ch-27",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (text.length > MAX_SMILES_CHARS) {",
+      "replacement": "if (text.length >= MAX_SMILES_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-28",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const text = trimBlanks(source);",
+      "replacement": "const text = source;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-29",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "return ch === \" \" || ch === \"\\r\" || ch === \"\\n\";",
+      "replacement": "return ch === \"\\r\" || ch === \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-30",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "return ch === \" \" || ch === \"\\r\" || ch === \"\\n\";",
+      "replacement": "return ch === \" \" || ch === \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-31",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "return ch === \" \" || ch === \"\\r\" || ch === \"\\n\";",
+      "replacement": "return ch === \" \" || ch === \"\\r\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-32",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "return ch === \" \" || ch === \"\\r\" || ch === \"\\n\";",
+      "replacement": "return ch === \" \" || ch === \"\\r\" || ch === \"\\n\" || ch === \"\\t\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-33",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "while (start < end && isBlank(source.charAt(start))) start++;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-34",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "isBlank(source.charAt(end - 1))",
+      "replacement": "isBlank(source.charAt(end))",
+      "equivalent": null
+    },
+    {
+      "id": "ch-35",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  rejectControlChars(text, \"SMILES text\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-36",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (atoms > MAX_CHEM_ATOMS) {\n      throw new RenderError(\"E_LIMIT\", `the SMILES",
+      "replacement": "if (atoms >= MAX_CHEM_ATOMS) {\n      throw new RenderError(\"E_LIMIT\", `the SMILES",
+      "equivalent": null
+    },
+    {
+      "id": "ch-37",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (previous >= 0) bonds.push([previous, atom]);",
+      "replacement": "if (previous > 0) bonds.push([previous, atom]);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-38",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "    previous = atom;\n  };",
+      "replacement": "  };",
+      "equivalent": null
+    },
+    {
+      "id": "ch-39",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "text.slice(i + 1, end))) throw smilesError(\"the bracket atom is not valid\", i);",
+      "replacement": "text.slice(i, end))) throw smilesError(\"the bracket atom is not valid\", i);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-40",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      i = end + 1;",
+      "replacement": "      i = end;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-41",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "} else if ((ch === \"C\" && text.charAt(i + 1) === \"l\") || (ch === \"B\" && text.charAt(i + 1) === \"r\")) {",
+      "replacement": "} else if (ch === \"B\" && text.charAt(i + 1) === \"r\") {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-42",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "} else if ((ch === \"C\" && text.charAt(i + 1) === \"l\") || (ch === \"B\" && text.charAt(i + 1) === \"r\")) {",
+      "replacement": "} else if (ch === \"C\" && text.charAt(i + 1) === \"l\") {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-43",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      i += 2;",
+      "replacement": "      i += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-44",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const ORGANIC = \"BCNOPSFIbcnops*\";",
+      "replacement": "const ORGANIC = \"BCNOPSFIbcnops\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-45",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const ORGANIC = \"BCNOPSFIbcnops*\";",
+      "replacement": "const ORGANIC = \"BCNOPSFIbcnop*\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-46",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const ORGANIC = \"BCNOPSFIbcnops*\";",
+      "replacement": "const ORGANIC = \"BCNOPSFIHbcnops*\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-47",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BOND_SYMBOLS = \"-=#$:/\\\\\";",
+      "replacement": "const BOND_SYMBOLS = \"-=#:/\\\\\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-48",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BOND_SYMBOLS = \"-=#$:/\\\\\";",
+      "replacement": "const BOND_SYMBOLS = \"-=#$:/\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-49",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-50",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /[A-Za-z0-9@+\\-:*]+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-51",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-52",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-*]+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-53",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z0-9+\\-:*]+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-54",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z0-9@\\-:*]+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-55",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z0-9@+:*]+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-56",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const BRACKET_CONTENT = /^[A-Za-z0-9@+\\-:*]+$/;",
+      "replacement": "const BRACKET_CONTENT = /^[A-Za-z@+\\-:*]+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-57",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      previous = -1;\n      i++;",
+      "replacement": "      i++;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-58",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (previous < 0) throw smilesError(\"a branch has no atom before it\", i);",
+      "replacement": "if (previous <= 0) throw smilesError(\"a branch has no atom before it\", i);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-59",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (branches.length > MAX_NESTING) throw",
+      "replacement": "if (branches.length >= MAX_NESTING) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ch-60",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "      previous = before;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-61",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "text.slice(i + 1, i + 3) : ch;",
+      "replacement": "text.slice(i + 1, i + 2) : ch;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-62",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (ch === \"%\" && !/^\\d\\d$/.test(label)) throw",
+      "replacement": "if (ch === \"%\" && label === \"\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "ch-63",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (previous < 0) throw smilesError(\"a ring bond label has no atom before it\", i);",
+      "replacement": "if (previous <= 0) throw smilesError(\"a ring bond label has no atom before it\", i);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-64",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "        if (first.atom === previous) throw smilesError(\"a ring bond joins an atom to itself\", i);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-65",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "        open.delete(label);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-66",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "        bonds.push([first.atom, previous]);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-67",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "i += ch === \"%\" ? 3 : 1;",
+      "replacement": "i += ch === \"%\" ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-68",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "} else if (ch === \">\") {",
+      "replacement": "} else if (ch === \"<\") {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-69",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "(ch >= \"0\" && ch <= \"9\")",
+      "replacement": "(ch >= \"1\" && ch <= \"9\")",
+      "equivalent": null
+    },
+    {
+      "id": "ch-70",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "(ch >= \"0\" && ch <= \"9\")",
+      "replacement": "(ch >= \"0\" && ch <= \"8\")",
+      "equivalent": null
+    },
+    {
+      "id": "ch-71",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (branches.length > 0) throw",
+      "replacement": "if (branches.length > 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ch-72",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (unclosed !== undefined) throw",
+      "replacement": "if (unclosed === null) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ch-73",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  if (atoms === 0) throw new RenderError(\"E_INPUT\", \"the SMILES text has no atom\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-74",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  checkChemGraph(atoms, bonds);\n  return { text, atoms,",
+      "replacement": "  return { text, atoms,",
+      "equivalent": null
+    },
+    {
+      "id": "ch-75",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "at position ${index + 1}",
+      "replacement": "at position ${index}",
+      "equivalent": null
+    },
+    {
+      "id": "ch-76",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  rejectControlChars(source, \"Molfile\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-77",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const lines = source.split(/\\r\\n|\\n|\\r/);",
+      "replacement": "const lines = source.split(/\\r\\n|\\n/);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-78",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const lines = source.split(/\\r\\n|\\n|\\r/);",
+      "replacement": "const lines = source.split(/\\n|\\r/);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-79",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const counts = lines[3];",
+      "replacement": "const counts = lines[2];",
+      "equivalent": null
+    },
+    {
+      "id": "ch-80",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  if (counts.includes(\"V3000\")) throw molError(\"a V3000 Molfile is not supported\", 3);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-81",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (!counts.trimEnd().endsWith(\"V2000\"))",
+      "replacement": "if (!counts.endsWith(\"V2000\"))",
+      "equivalent": null
+    },
+    {
+      "id": "ch-82",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (!counts.trimEnd().endsWith(\"V2000\"))",
+      "replacement": "if (!counts.includes(\"V2000\"))",
+      "equivalent": null
+    },
+    {
+      "id": "ch-83",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const atoms = readCount(counts, 0, 3, \"the atom count\");",
+      "replacement": "const atoms = readCount(counts, 3, 3, \"the atom count\");",
+      "equivalent": null
+    },
+    {
+      "id": "ch-84",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const bondCount = readCount(counts, 3, 3, \"the bond count\");",
+      "replacement": "const bondCount = readCount(counts, 0, 3, \"the bond count\");",
+      "equivalent": null
+    },
+    {
+      "id": "ch-85",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  if (atoms === 0) throw molError(\"the Molfile has no atom\", 3);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-86",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (atoms > MAX_CHEM_ATOMS) {\n    throw new RenderError(\"E_LIMIT\", `the Molfile",
+      "replacement": "if (atoms >= MAX_CHEM_ATOMS) {\n    throw new RenderError(\"E_LIMIT\", `the Molfile",
+      "equivalent": null
+    },
+    {
+      "id": "ch-87",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const firstBond = 4 + atoms;",
+      "replacement": "const firstBond = 3 + atoms;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-88",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (lines.length < afterBonds) {",
+      "replacement": "if (lines.length <= afterBonds) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-89",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (lines.length < afterBonds) {",
+      "replacement": "if (lines.length < afterBonds - 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-90",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "for (const start of [0, 10, 20]) {",
+      "replacement": "for (const start of [0, 10]) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-91",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "for (const start of [0, 10, 20]) {",
+      "replacement": "for (const start of [10, 20]) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-92",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "for (const start of [0, 10, 20]) {",
+      "replacement": "for (const start of [0, 20]) {",
+      "equivalent": null
+    },
+    {
+      "id": "ch-93",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "line.slice(start, start + 10)",
+      "replacement": "line.slice(start, start + 9)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-94",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = / *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-95",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) */;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-96",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = /^ *(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-97",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*) *$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-98",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = /^ *[+-]?(?:\\d+\\.\\d*|\\.\\d+) *$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-99",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+)$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-100",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d+) *$/;",
+      "replacement": "const COORDINATE = /^ *[+-]?(?:\\d+\\.?\\d*|\\.\\d*) *$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-101",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const SYMBOL = /^[A-Za-z]{1,3}$/;",
+      "replacement": "const SYMBOL = /^[A-Za-z]{0,3}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-102",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const SYMBOL = /^[A-Za-z]{1,3}$/;",
+      "replacement": "const SYMBOL = /^[A-Za-z]{1,2}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-103",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const SYMBOL = /^[A-Za-z]{1,3}$/;",
+      "replacement": "const SYMBOL = /^[A-Za-z]{1,3}/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-104",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const SYMBOL = /^[A-Za-z]{1,3}$/;",
+      "replacement": "const SYMBOL = /^[A-Za-z]{1,4}$/;",
+      "equivalent": "The symbol is a slice of three characters, so a fourth letter cannot occur."
+    },
+    {
+      "id": "ch-105",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "line.slice(31, 34).trim()",
+      "replacement": "line.slice(31, 33).trim()",
+      "equivalent": null
+    },
+    {
+      "id": "ch-106",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "line.slice(31, 34).trim()",
+      "replacement": "line.slice(31, 34)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-107",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const a = readCount(line, 0, index, \"the first atom of the bond\");",
+      "replacement": "const a = readCount(line, 3, index, \"the first atom of the bond\");",
+      "equivalent": null
+    },
+    {
+      "id": "ch-108",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const b = readCount(line, 3, index, \"the second atom of the bond\");",
+      "replacement": "const b = readCount(line, 0, index, \"the second atom of the bond\");",
+      "equivalent": null
+    },
+    {
+      "id": "ch-109",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (a < 1 || a > atoms || b < 1 || b > atoms)",
+      "replacement": "if (a < 0 || a > atoms || b < 1 || b > atoms)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-110",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (a < 1 || a > atoms || b < 1 || b > atoms)",
+      "replacement": "if (a < 1 || a > atoms + 1 || b < 1 || b > atoms)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-111",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (a < 1 || a > atoms || b < 1 || b > atoms)",
+      "replacement": "if (a < 1 || a > atoms || b < 0 || b > atoms)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-112",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "if (a < 1 || a > atoms || b < 1 || b > atoms)",
+      "replacement": "if (a < 1 || a > atoms || b < 1 || b > atoms + 1)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-113",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "    if (a === b) throw molError(\"the bond joins an atom to itself\", index);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-114",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "bonds.push([a - 1, b - 1]);",
+      "replacement": "bonds.push([a, b]);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-115",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "let end = afterBonds;",
+      "replacement": "let end = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-116",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "(lines[end] as string).trimEnd() !== \"M  END\"",
+      "replacement": "(lines[end] as string) !== \"M  END\"",
+      "equivalent": null
+    },
+    {
+      "id": "ch-117",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  if (end === lines.length) throw new RenderError(\"E_INPUT\", \"the Molfile has no line M  END\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-118",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "  checkChemGraph(atoms, bonds);\n  return { text: lines",
+      "replacement": "  return { text: lines",
+      "equivalent": null
+    },
+    {
+      "id": "ch-119",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "lines.slice(0, end + 1).join(\"\\n\") + \"\\n\"",
+      "replacement": "lines.slice(0, end).join(\"\\n\") + \"\\n\"",
+      "equivalent": null
+    },
+    {
+      "id": "ch-120",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "lines.slice(0, end + 1).join(\"\\n\") + \"\\n\"",
+      "replacement": "lines.slice(0, end + 1).join(\"\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "ch-121",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COUNT = /^ *\\d+ *$/;",
+      "replacement": "const COUNT = / *\\d+ *$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-122",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const COUNT = /^ *\\d+ *$/;",
+      "replacement": "const COUNT = /^ *\\d+ */;",
+      "equivalent": null
+    },
+    {
+      "id": "ch-123",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "const field = line.slice(start, start + 3);",
+      "replacement": "const field = line.slice(start, start + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-124",
+      "file": "src/chem/source.ts",
+      "test": "test/unit/chem-source.test.ts",
+      "original": "`Molfile line ${lineIndex + 1}: ",
+      "replacement": "`Molfile line ${lineIndex}: ",
+      "equivalent": null
+    },
+    {
+      "id": "ch-125",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "    if (line.includes('class=\"event\"')) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-126",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "lines.push(line.trimStart().startsWith(\"<style\") ? STYLE : line);",
+      "replacement": "lines.push(line);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-127",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "    if (molecule.getAllAtoms() === 0) throw new Error(\"the structure has no atom\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-128",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "    if (overflow !== undefined) throw overflow;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ch-129",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "const clean = sanitizeSvg(cleanToolkitSvg(raw));",
+      "replacement": "const clean = { svg: cleanToolkitSvg(raw), warnings: [] as string[] };",
+      "equivalent": null
+    },
+    {
+      "id": "ch-130",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "const checked = type === \"smiles\" ? checkSmiles(source) : checkMolfile(source);",
+      "replacement": "const checked = type === \"smiles\" ? checkMolfile(source) : checkSmiles(source);",
+      "equivalent": null
+    },
+    {
+      "id": "ch-131",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "Molecule.fromSmiles(checked.text)",
+      "replacement": "Molecule.fromSmiles(source)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-132",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "Molecule.fromMolfile(checked.text)",
+      "replacement": "Molecule.fromMolfile(source)",
+      "equivalent": null
+    },
+    {
+      "id": "ch-133",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "autoCrop: true, autoCropMargin: CHEM_MARGIN, suppressChiralText: true }",
+      "replacement": "autoCrop: false, autoCropMargin: CHEM_MARGIN, suppressChiralText: true }",
+      "equivalent": null
+    },
+    {
+      "id": "ch-134",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "autoCrop: true, autoCropMargin: CHEM_MARGIN, suppressChiralText: true }",
+      "replacement": "autoCrop: true, autoCropMargin: 0, suppressChiralText: true }",
+      "equivalent": null
+    },
+    {
+      "id": "ch-135",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "autoCrop: true, autoCropMargin: CHEM_MARGIN, suppressChiralText: true }",
+      "replacement": "autoCrop: true, autoCropMargin: CHEM_MARGIN, suppressChiralText: false }",
+      "equivalent": null
+    },
+    {
+      "id": "ch-136",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": ".replace(/^Class\\$\\w+: /, \"\")",
+      "replacement": ".replace(/Class\\$\\w+: /, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "ch-137",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "const SVG_ID = \"chem\";",
+      "replacement": "const SVG_ID = \"mol\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-138",
+      "file": "src/chem/draw.ts",
+      "test": "test/unit/chem-draw.test.ts",
+      "original": "const what = type === \"smiles\" ? \"SMILES text\" : \"Molfile\";",
+      "replacement": "const what = type === \"smiles\" ? \"Molfile\" : \"SMILES text\";",
+      "equivalent": null
+    },
+    {
+      "id": "ch-139",
+      "file": "src/chem/backend-svg.ts",
+      "test": "test/unit/chem-render.test.ts",
+      "original": "if (!allowed.includes(key)) throw",
+      "replacement": "if (allowed.includes(key)) throw",
+      "equivalent": null
+    }
+  ]
+}
