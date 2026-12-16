@@ -132,7 +132,7 @@ export function renderAll(requests: readonly RenderRequest[], config?: Partial<S
   - The value of `requests` is not an array, or the array cannot be read: `E_INPUT`.
   - The configuration is bad: `E_CONFIG`.
   - The list has more requests than `maxBatchRequests`: `E_LIMIT`. No request of the list then runs.
-- The call reads the list once, before the first render. A change of the list after the call does not change the batch.
+- The call copies the list before its first wait. A change of the list after the call does not change the batch. A list of more than 10000 items is not copied, and rejects with `E_LIMIT`.
 - An empty list resolves with an empty list.
 - Not more than `batchConcurrency` renders run at one time. A new render starts when one render ends.
   - The default is 4. Each render can hold a worker of `maxMemoryMb` and one browser, so the bound limits the memory of a batch.
@@ -141,6 +141,10 @@ export function renderAll(requests: readonly RenderRequest[], config?: Partial<S
   - A shared browser keeps state between two renders: the cache, the storage and the process of the renderer.
   - The cleanup contract removes one profile for one render, and the parent reaps the browser of one job. A shared browser breaks both rules.
   - So the batch call saves no start time of the browser. It saves the wait of the caller, because renders run at the same time.
+- Measured on a development machine with 4 processors: ten `dot` requests, first as ten `render` calls in sequence, then as one `renderAll` call.
+  - Ten `png` renders, with no browser: 2.8 s to 3.9 s in sequence, and 3.2 s to 3.3 s in one batch. The batch gives no gain there.
+  - Ten `webp` renders, each with its own browser: 8.4 s to 8.9 s in sequence, and 4.2 s to 4.8 s in one batch.
+  - The measure of one shared browser was not made, because a shared browser is out of scope.
 
 ### Error positions
 
@@ -982,6 +986,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - Each number key is a whole number in a range. A value outside the range rejects with `E_CONFIG`, and the message names the source, the key, the range and the value.
   - `timeoutMs`, `imageTimeoutMs` and `profileRemoveMs`: 1 to 2147483647 (2^31-1). Node and Bun cut a longer timer delay to 1 ms, so a longer limit fires at once.
   - `maxMemoryMb`: 16 to 2^53-1. Node ends the whole host process when a worker starts with a heap limit of 1 or 2 MB, and rejects cleanly from 3 MB. The floor of 16 MB has a margin over that measure. Bun does not apply the heap limit.
+  - `maxBatchRequests`: 1 to 10000. `renderAll` copies its list before it reads the configuration, and the upper limit bounds that copy.
+  - `batchConcurrency`: 1 to 64.
   - The other number keys: 1 to 2^53-1.
 - A configuration that is not an object, and a call option key that the table above does not name, reject with `E_CONFIG`.
 - `render` reads the request once, before the configuration and before a worker starts. These requests reject with `E_INPUT`: a request that is not an object, and a request with a field that cannot be read. Options that are not a plain object also reject with `E_INPUT`. So do options that cannot go to a worker, for example a function or a symbol. No job folder stays after such a rejection.
