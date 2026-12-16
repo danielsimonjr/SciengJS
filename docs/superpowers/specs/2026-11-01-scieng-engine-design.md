@@ -19,7 +19,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 ## Principles
 
 1. **Local.** No render sends a source to a web service. The one network access is the first download of a WASM TeX bundle. The download comes from a configured URL. A pinned sha256 checks each bundle.
-2. **Few dependencies.** The engine writes its own parsers, layouts, plotter, converters and browser client. The engine borrows outside software only when that software is decades of work: Graphviz layout, OpenCascade surface tessellation and TeX. Graphviz and OpenCascade are WASM builds of their projects. For TeX, the engine borrows only program sources: `tex.web` and the e-TeX change file `etex.ch`. The engine builds them to WASM with its own tools.
+2. **Few dependencies.** The engine writes its own parsers, layouts, plotter, converters and browser client. The engine borrows outside software only when that software is decades of work: Graphviz layout, OpenCascade surface tessellation and TeX. The layout of a chemical structure is also borrowed. Graphviz and OpenCascade are WASM builds of their projects. For TeX, the engine borrows only program sources: `tex.web` and the e-TeX change file `etex.ch`. The engine builds them to WASM with its own tools.
 3. **One input drives one output.** A backend is a pure function of its source and options. The same request gives the same bytes.
 4. **Configurable, never hard-coded.** Every path, URL, limit and timeout comes from the configuration (section "Configuration"). A missing required value fails with an error that names the value. No backend guesses a path.
 5. **Untrusted input is the default.** Every backend accepts a source from an unknown author. No backend executes code from a source.
@@ -41,6 +41,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `tikz` | a `tikzpicture` or a picture environment of a supported package | svg, png, pdf | tex |
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
+| `smiles`, `mol` | a SMILES text or a V2000 Molfile, see section "Chemical structures" | svg, png, pdf | chem, browser |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
 | `plot`, `csv`, `tsv` | the same sources | json | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | json | graph |
@@ -70,7 +71,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml" | "wavedrom"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
@@ -312,6 +313,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./math` | LaTeX math to SVG through MathJax |
 | `./tex` | WASM TeX, the bundle manager, DVI to SVG |
 | `./plot` | the SVG plotter and the Plotly JSON reader |
+| `./chem` | the source checks of SMILES and Molfile, and the structure drawing through OpenChemLib |
 | `./sysml` | the SysML v2 parser and its views |
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
@@ -336,10 +338,11 @@ A stage is a shared service that several backends use. Each stage loads on first
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 | markdown | (none) | (none) | the Markdown reader and the document builder |
+| chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
 
 `three` (MIT) loads inside the viewer page. `three` is not a Node dependency of the engine.
 
-The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. The engine package ships `THIRD_PARTY_NOTICES.md` with the EPL-2.0 notice of Graphviz, the LGPL-2.1 notice of OpenCascade and the MPL-2.0 notice of resvg. The notices also give the licence of `tex.web`, the LPPL of the TeX packages and the font licences. The LGPL and MPL parts stay separate, unmodified WASM files.
+The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. The engine package ships `THIRD_PARTY_NOTICES.md` with the EPL-2.0 notice of Graphviz, the LGPL-2.1 notice of OpenCascade and the MPL-2.0 notice of resvg. The notices also give the licence of `tex.web`, the LPPL of the TeX packages and the font licences. The LGPL and MPL parts stay separate, unmodified WASM files. The notices also hold the BSD-3-Clause notice of OpenChemLib.
 
 ### graph
 
@@ -573,6 +576,77 @@ The tool makes a new page when the source file changes. If a render fails, the t
   - A `bar` figure with more than 5000 bars rejects with `E_LIMIT`.
   - The `x` column name is the title of the horizontal axis. With one `y` column, its name is the title of the vertical axis.
 - A table with no data record rejects with `E_INPUT`.
+
+### Chemical structures
+
+- The input types `smiles` and `mol` take a chemical structure as text. The chem stage draws the structure in two dimensions. The outputs are `svg`, `png` and `pdf`.
+- A `smiles` source is one SMILES text. A `mol` source is one Molfile of version V2000.
+- The two types have `png`, so they also have `webp` and `jpeg` from the browser stage, with the option `quality`.
+- The mhchem equations of the math stage stay in the math stage. The chem stage draws structures only.
+- Out of scope: a reaction, a model in three dimensions, a name of a compound, a search and a V3000 Molfile.
+
+#### The toolkit
+
+- The stage uses `openchemlib`, at an exact version in `package.json`. The toolkit is plain JavaScript and has no dependency.
+- The owner accepted the demand for the feature. The owner approved the toolkit on 2026-12-16, after a comparison with `@rdkit/rdkit` and `smiles-drawer`.
+- The numbers of the comparison, for `openchemlib` 9.26.0 on Node 22:
+  - The licence is BSD-3-Clause, and the package holds the licence file.
+  - The install size is 6 089 596 bytes. The engine loads one file of 1 101 184 bytes.
+  - The cold start takes 42 ms to 45 ms. The first drawing takes approximately 500 ms. A subsequent drawing of caffeine takes approximately 20 ms.
+  - The process memory after one drawing is 81 MB.
+- In a render worker on Node 22, a SMILES render of caffeine takes 0.6 s to 1.5 s. A Molfile render takes approximately 0.14 s.
+  - Most of the time of a SMILES render builds the coordinate templates of the toolkit. Each render has a new worker, so each SMILES render pays that time.
+  - The templates stay on, because they give the usual picture of a cage such as adamantane or cubane.
+- `@rdkit/rdkit` 2026.9.3 is faster: its first drawing takes 74 ms to 102 ms. But it loads 7 493 201 bytes of WASM, and its WASM memory needs a second bound.
+- `smiles-drawer` 2.4.2 needs a DOM and reads no Molfile. The package does not meet the requirements.
+- The stage loads the toolkit with a dynamic import on the first chem render of a worker. No other stage loads the toolkit.
+- The stage calls only the SMILES parser, the Molfile parser and the SVG writer of the toolkit. It gives no access to a search, a descriptor or a prediction.
+- The stage never calls `Resources.registerFromUrl`, which is the only network call of the toolkit.
+
+#### The checks before the toolkit
+
+The checks are in `src/chem/source.ts`. Each check runs before the toolkit loads. Each check is one forward scan of the source.
+
+- A control character rejects with `E_INPUT`. The control characters are U+0000 to U+001F, and U+007F to U+009F. The line ends CR and LF are not control characters here.
+- For `smiles`, the stage removes the blanks and the line ends at the two ends of the source. A blank inside the text rejects with `E_INPUT`.
+- A SMILES text with no atom rejects with `E_INPUT`. A SMILES text of more than 4000 characters rejects with `E_LIMIT`.
+- Outside brackets, the SMILES scan accepts the atoms of the organic subset and `*`:
+  - `B`, `C`, `N`, `O`, `P`, `S`, `F`, `Cl`, `Br` and `I`;
+  - the aromatic atoms `b`, `c`, `n`, `o`, `p` and `s`.
+- The scan also accepts a bracket atom, a branch, a ring bond label and a dot.
+- The scan accepts these bond symbols: `-`, `=`, `#`, `$`, `:`, `/` and `\`.
+- Any other character rejects with `E_INPUT` and its position. A bracket or a branch that does not close rejects with `E_INPUT`. A reaction (`>`) rejects with `E_INPUT`.
+- A ring bond label that opens and does not close rejects with `E_INPUT`.
+- Branches nested more than 256 deep reject with `E_LIMIT`.
+- For `mol`, line 4 is the counts line. A counts line without `V2000` rejects with `E_INPUT`. A V3000 Molfile rejects with `E_INPUT`.
+- The Molfile scan reads each atom line and each bond line of the counts. A Molfile that ends before the last of these lines rejects with `E_INPUT`.
+- An atom line needs three coordinates that are decimal numbers, and a symbol of one to three letters. A bond line needs two different atom numbers of the atom block.
+- A Molfile needs the line `M  END`. The stage gives the toolkit no line after `M  END`, so the data items of an SD file are not read.
+- These limits apply to the two types. Each rejects with `E_LIMIT`, and the message names the limit:
+
+| Limit | Value | Reason |
+|---|---|---|
+| atoms | 500 | The layout time grows with the square of the atom count. A chain of 1000 atoms takes 1.9 s, and 2000 atoms take 6.8 s. |
+| bonds of one atom | 8 | The ring search of the toolkit grows fast with this number. |
+| rings (bonds minus atoms plus 1) | 32 | A graph of 10 atoms with 45 bonds (36 rings) does not end in 15 s. A fullerene of 60 atoms has 31 rings and takes 0.2 s. |
+
+- The limits are constants of the stage, not configuration keys.
+- An error of the chem stage has no `line` and no `column`. Its message names the position in the SMILES text, or the line of the Molfile.
+- The limits are not a full bound of the time. The worst measured source inside the limits is a graph of 15 atoms, each with 6 bonds (31 rings): 31 s. `timeoutMs` stops that render.
+
+#### The drawing
+
+- A source that the toolkit cannot read rejects with `E_INPUT`, with the message of the toolkit. A full call stack in the toolkit rejects with `E_LIMIT`. A structure with no atom after the parse also rejects with `E_INPUT`.
+- The toolkit computes the atom positions of a SMILES text. For a Molfile, the toolkit keeps the positions of the file.
+- The toolkit draws on a canvas of 800 by 600 CSS pixels and crops the SVG to the structure, with a margin of 10 pixels. A large structure is scaled down to the canvas.
+- The crop does not hold the chirality note that the toolkit writes below a structure. The stage sets that note off. The wedge bonds and the CIP labels stay.
+- The stage removes the invisible pointer elements (class `event`) of the toolkit. It replaces the `style` element of the toolkit with its own fixed text.
+- The identifier of the SVG is the fixed text `chem`, so the same request gives the same bytes.
+- The SVG then goes through the output sanitiser. The stage writes no source text into the SVG itself. The toolkit escapes each label that it writes.
+- An atom label is a `text` element in a sans-serif family. In a `png`, the raster stage draws each label in its one font, as for each other stage.
+- The `png` output takes the option `scale`. The `svg` and `pdf` outputs take no option.
+- The `pdf` output prints the SVG in the browser stage. The page has the size of the cropped drawing.
+- The toolkit is plain JavaScript. The heap limit of the worker bounds its memory, and `timeoutMs` bounds its time. The toolkit has no asynchronous call, so the stop of the worker is the time bound.
 
 ### SysML
 
@@ -1096,6 +1170,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | Risk | Control |
 |---|---|
 | A source that loops or explodes | the time limit and the heap limit of the worker; node and facet limits for CAD; `maxSourceBytes` |
+| A chemical structure that makes the toolkit slow | limits of atoms, of bonds of one atom and of rings before the toolkit loads; then the time limit of the worker |
+| An SVG from the chemistry toolkit, which the project does not own | the stage removes the pointer elements and the toolkit style, and the SVG goes through the output sanitiser |
 | A DOT attribute that names a file or URL | Graphviz WASM has no file system and no network; `image` attributes are removed with a warning |
 | Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML, plot and TeX stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
 | A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage that writes the text of the source into an SVG, with a warning, so that the SVG stays valid XML. The math stage draws each character as a glyph of the math font. The font holds no glyph for such a character, so the math stage rejects with `E_UNSUPPORTED` and writes no SVG. |
