@@ -32,6 +32,8 @@ export interface PageCheckOptions {
    * itself. This is the same rule as the client of the browser stage.
    */
   pinned?: ReadonlyMap<string, { bytes: Uint8Array; mime: string }>;
+  /** True for a page that draws with WebGL. The browser then gets the software WebGL flags of the browser stage. */
+  softwareGl?: boolean;
   /** Called with the profile folder of this check, once the folder exists. The leak check matches on it. */
   onProfile?: (profile: string) => void;
 }
@@ -257,7 +259,7 @@ export async function checkPage(options: PageCheckOptions): Promise<PageCheckRes
       throw new Error(`browser path does not exist: ${options.browserPath}`);
     }
     try {
-      child = spawn(options.browserPath, [...forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port }), ...CHECKER_ARGS, "about:blank"], {
+      child = spawn(options.browserPath, [...forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port, softwareGl: options.softwareGl === true }), ...CHECKER_ARGS, "about:blank"], {
         stdio: ["ignore", "ignore", "pipe"],
         windowsHide: true,
       });

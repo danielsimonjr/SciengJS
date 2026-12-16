@@ -323,7 +323,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/flags.ts` - The flags of every browser start. Each flag closes one route off the host. The client never adds
+### `src/browser/flags.ts` - True for a viewer page of WebGL. The browser then draws WebGL in software, also when its build does not
 
 **Exports:**
 - Interfaces: `FlagInputs`
@@ -2816,7 +2816,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 500 |
 | Subsystems | 18 |
-| Total Lines of Code | 64449 |
+| Total Lines of Code | 64475 |
 | Total Exports | 1127 |
 | Total Re-exports | 210 |
 | Total Classes | 13 |

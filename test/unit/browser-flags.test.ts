@@ -45,3 +45,18 @@ test("each flag is in the list one time", () => {
   const flags = forcedBrowserFlags({ profileDir: "C:/tmp/profile", proxyPort: 12345 });
   expect(new Set(flags).size).toBe(flags.length);
 });
+
+test("the software WebGL flags are in the list only for a viewer page", () => {
+  const GL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+  const plain = forcedBrowserFlags({ profileDir: "C:/tmp/profile", proxyPort: 12345 });
+  const off = forcedBrowserFlags({ profileDir: "C:/tmp/profile", proxyPort: 12345, softwareGl: false });
+  const on = forcedBrowserFlags({ profileDir: "C:/tmp/profile", proxyPort: 12345, softwareGl: true });
+  for (const flag of GL) {
+    expect(plain).not.toContain(flag);
+    expect(off).not.toContain(flag);
+    expect(on).toContain(flag);
+  }
+  expect(plain.some((f) => /swiftshader|use-gl|use-angle|ignore-gpu/i.test(f))).toBe(false);
+  expect(on.filter((f) => !GL.includes(f))).toEqual(plain);
+});
+

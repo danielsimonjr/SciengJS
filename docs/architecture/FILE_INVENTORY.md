@@ -59,7 +59,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 24 |
 | `src/browser/cdp.ts` | @danielsimonjr/sciengjs | src | build-entry | 221 |
 | `src/browser/element.ts` | @danielsimonjr/sciengjs | src | build-entry | 93 |
-| `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 42 |
+| `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 51 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
 | `src/browser/input.ts` | @danielsimonjr/sciengjs | src | build-entry | 127 |
 | `src/browser/launcher.ts` | @danielsimonjr/sciengjs | src | build-entry | 170 |
@@ -293,7 +293,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/network-guard.ts` | (root) | tests | test | 44 |
 | `test/support/network-spy.mjs` | (root) | tests | test | 37 |
 | `test/support/own-temp-child.mjs` | (root) | tests | test | 23 |
-| `test/support/page-checker.ts` | (root) | tests | test | 414 |
+| `test/support/page-checker.ts` | (root) | tests | test | 416 |
 | `test/support/pdf-inspect.ts` | (root) | tests | test | 100 |
 | `test/support/png-decode.ts` | (root) | tests | test | 114 |
 | `test/support/private-tmp.ts` | (root) | tests | test | 73 |
@@ -334,7 +334,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
 | `test/unit/browser-env.test.ts` | (root) | tests | test | 13 |
-| `test/unit/browser-flags.test.ts` | (root) | tests | test | 47 |
+| `test/unit/browser-flags.test.ts` | (root) | tests | test | 62 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
 | `test/unit/browser-launcher.test.ts` | (root) | tests | test | 97 |

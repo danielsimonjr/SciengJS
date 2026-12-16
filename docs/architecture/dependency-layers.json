@@ -684,7 +684,7 @@
         ]
       },
       "src/browser/flags.ts": {
-        "description": "The flags of every browser start. Each flag closes one route off the host. The client never adds",
+        "description": "True for a viewer page of WebGL. The browser then draws WebGL in software, also when its build does not",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],

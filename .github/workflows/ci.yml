@@ -58,6 +58,10 @@ jobs:
             echo "SCIENG_BROWSER does not name a browser: $SCIENG_BROWSER" >&2
             exit 1
           fi
+          # The log names the browser build and the runner image, so that a failure of one build shows as such.
+          # Chrome on Windows prints no version on the command line.
+          echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+          if [ "$RUNNER_OS" != "Windows" ]; then "$SCIENG_BROWSER" --version || true; fi
 
       - name: Install dependencies
         run: bun install --frozen-lockfile

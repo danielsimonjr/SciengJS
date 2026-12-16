@@ -2,7 +2,15 @@
 export interface FlagInputs {
   profileDir: string;
   proxyPort: number;
+  /**
+   * True for a viewer page of WebGL. The browser then draws WebGL in software, also when its build does not
+   * start SwiftShader by itself. Only a page that the engine builds gets these flags.
+   */
+  softwareGl?: boolean;
 }
+
+/** The flags that make the browser draw WebGL in software. A host with no graphics hardware needs them. */
+const SOFTWARE_GL_FLAGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 
 /**
  * The flags of every browser start. Each flag closes one route off the host. The client never adds
@@ -38,5 +46,6 @@ export function forcedBrowserFlags(input: FlagInputs): string[] {
     "--disable-component-extensions-with-background-pages",
     // Linux containers often have a small /dev/shm. The browser then writes its shared memory to the temp folder.
     "--disable-dev-shm-usage",
+    ...(input.softwareGl === true ? SOFTWARE_GL_FLAGS : []),
   ];
 }
