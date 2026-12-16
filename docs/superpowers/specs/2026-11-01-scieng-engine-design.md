@@ -61,6 +61,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
+| `fits` | a FITS file, see section "FITS" | png, json | fits |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
@@ -83,13 +84,13 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick" | "dmn"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl and glb
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb and fits
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -231,6 +232,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `stl`, `glb` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
+| `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an image option, for example an `hdu` that names a table. |
 
 #### Diagnostics of a render
 
@@ -251,13 +253,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd` and `fits` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The seven schemas
+#### The eight schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -270,8 +272,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `tree` | `newick` | `nodes` |
 | `records` | `sdf` | `records`, each with its data fields |
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
+| `fits` | `fits` | `units`, see section "FITS structure output" |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records` or `waveform`. The root export has the TypeScript types of the seven schemas, and the object `STRUCTURE_SCHEMAS` with the seven schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform` or `fits`. The root export has the TypeScript types of the eight schemas, and the object `STRUCTURE_SCHEMAS` with the eight schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -371,11 +374,12 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
+| `./fits` | the FITS header reader, the image reader, the stretch routines and the PNG writer of a grey image |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records` or `waveform` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform` or `fits` |
 
 ## Stages
 
@@ -393,6 +397,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram, and the VCD reader with its sampling |
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
+| fits | (none) | (none) | the FITS reader, the stretch routines and the PNG writer of a grey image |
 | markdown | (none) | (none) | the Markdown reader and the document builder |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
 
@@ -467,6 +472,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
 - The formats `webp` and `jpeg` exist for each input type that has `png`. Each such pair needs the browser stage. With no browser, the pair rejects with `E_STAGE_MISSING`.
 - Some pairs get their `png` as a browser screenshot: `html`, `step`, `iges`, `brep`, `cad` and the Mermaid types of the browser. Such a pair captures the same page in the other format.
+- The `fits` pair has its own path: an SVG that holds the PNG of the image. See section "FITS image".
 - A pair whose `png` comes from the raster stage draws the SVG of its stage first. The browser then shows that SVG on an engine page and captures the box of the diagram.
   - The engine page is the page of the `pdf` pairs. The page has the same Content-Security-Policy, so no script runs and no resource loads.
   - The browser draws text with the fonts of the host, as for `pdf`. The `png` of the raster stage uses the bundled font, so the glyphs can differ.
@@ -1819,6 +1825,132 @@ glTF binary:
 - Each primitive is one face group. Its colour is the first three values of `baseColorFactor` of its material, and its name is the material name. A primitive with no material has no colour.
 - The reader adds the triangles and the vertices of all nodes before the reader allocates a mesh. A triangle sum over `maxCadFacets` rejects with `E_LIMIT`. A vertex sum over three times `maxCadFacets` rejects with `E_LIMIT`.
 - Not read: cameras, skins, animations, morph targets, textures and each attribute other than `POSITION`.
+
+### FITS
+
+The input type `fits` reads a file of the Flexible Image Transport System (FITS), the data format of astronomy. The source is the file bytes.
+
+#### FITS decisions
+
+- The owner asked for the feature in issue 220, so the demand is recorded. The owner can change each decision of this list.
+- The engine has its own reader in `src/fits`. The stage adds no dependency.
+- This release has two parts. Part 1 is the header reader, the `json` output and the check. Part 2 is an image to `png`, `webp` and `jpeg`.
+- A table to the plot stage is Part 3. Part 3 is not in this release. The `json` output lists a table unit with its cards and its shape.
+- The size limit of the source stays `maxSourceBytes`. A file over the limit rejects with `E_LIMIT`, as each source does. So a large survey image is out of reach for now.
+- The engine shows pixels only. The image has no coordinate axes. The reader does not apply the world coordinate system.
+- The default limits of an image come from percentiles of its pixels. The section "FITS image" gives the rule and its cost.
+- The option `hdu` counts from 0, as the common FITS tools do. The option `plane` counts from 1, as an axis of a FITS file does.
+- Not read: the tile compression convention, random groups and a colour image from three files. The engine writes no FITS file.
+
+#### FITS file structure
+
+- A file is a row of blocks of 2880 bytes. A unit is a header and its data. The first unit is the primary unit. Each other unit is an extension.
+- A header is a row of cards of 80 characters. The card `END` ends the header. Blanks fill the rest of the last header block.
+- A file whose first card does not start with `SIMPLE  =` rejects with `E_INPUT`. A file shorter than one block rejects too.
+- A header byte outside the printable ASCII range (32 to 126) rejects with `E_INPUT`.
+- A header with no `END` card before the end of the file rejects with `E_INPUT`.
+- A primary unit whose `SIMPLE` value is false rejects with `E_UNSUPPORTED`.
+- The data of a unit starts at the block after its header. Zero bytes or blanks fill the rest of its last block.
+- The data of the last unit can end before the end of its block. The render then gives one warning.
+- Bytes after the last unit that do not start with `XTENSION` are not read. The render then gives one warning.
+- A file with more than 1000 units rejects with `E_LIMIT`.
+- Each message of a fault names the unit, and the card when the fault is in a card. The reader keeps no line and no column, because the source is bytes.
+
+#### FITS cards
+
+- Columns 1 to 8 hold the keyword. The reader removes the blanks at its end.
+- A card with `=` in column 9 and a blank in column 10 is a value card. Each other card is a comment card: its text from column 9 is its comment.
+- The keywords `COMMENT` and `HISTORY`, and a blank keyword, always give a comment card.
+- A value has one of these forms:
+  - A string in single quotes. Two quotes in a row are one quote in the string. The reader removes the blanks at the end of the string.
+  - A logical value: `T` is true and `F` is false.
+  - An integer, with or without a sign.
+  - A real number, with a decimal point or an exponent. The exponent letter is `E` or `D`.
+  - No value: the value field is blank.
+- A `/` after the value starts the comment of the card. The reader removes the blanks around the comment.
+- A string with no closing quote rejects with `E_INPUT`.
+- A value with none of these forms stays in the card as a string of its text. A complex number is an example. The render then gives one warning.
+- An integer that JavaScript cannot hold exactly stays as a string too. A real number that is not finite stays as a string too.
+- The `CONTINUE` convention joins a long string. A string that ends with `&` continues in the next card when that card has the keyword `CONTINUE` and a string.
+  - The reader removes the `&` and adds the string of the `CONTINUE` card. The comments are joined with one blank.
+  - A `CONTINUE` card that continues no string is a comment card.
+  - A joined string of more than 65536 characters rejects with `E_LIMIT`.
+
+#### FITS data units
+
+- The first cards of a primary unit are `SIMPLE`, `BITPIX`, `NAXIS` and one `NAXISn` card for each axis, in this order.
+- The first cards of an extension are `XTENSION` with a string, `BITPIX`, `NAXIS` and one `NAXISn` card for each axis, in this order.
+- A missing card of these, a card in the wrong position and a value of the wrong form reject with `E_INPUT`.
+- `BITPIX` is 8, 16, 32, 64, -32 or -64. `NAXIS` is an integer from 0 to 999. Each `NAXISn` is an integer that is not negative.
+- An extension reads `PCOUNT` and `GCOUNT` from any position in its header. Each is an integer that is not negative. Without the card, `PCOUNT` is 0 and `GCOUNT` is 1.
+- The group size is the sum of `PCOUNT` and the product of the axis lengths. The byte count of the data is the bytes of one value, times `GCOUNT`, times the group size.
+- A unit with `NAXIS` 0 has no data. A primary unit reads `PCOUNT` and `GCOUNT` only for random groups.
+- A primary unit with `GROUPS` true and `NAXIS1` 0 holds random groups. The product of its size leaves out `NAXIS1`. The `json` output lists the unit. An image output rejects it with `E_UNSUPPORTED`.
+- The reader computes the byte count step by step. A step whose result is not a safe integer rejects with `E_INPUT`, also when a later factor is 0.
+- A byte count larger than the bytes that the file has left rejects with `E_INPUT`. These checks come before an array exists.
+- The numbers of the data are big-endian. The value of a pixel is `BZERO` plus `BSCALE` times the stored number. Without the cards, `BZERO` is 0 and `BSCALE` is 1.
+- `BSCALE` and `BZERO` must be numbers. A `BSCALE` of 0 rejects with `E_INPUT`.
+- `BLANK` is an integer. The reader uses `BLANK` only when `BITPIX` is positive. A stored number that equals `BLANK` is a pixel with no value.
+- A stored number of 64 bits becomes a JavaScript number. A stored number above 2 to the power 53 can lose its last digits.
+
+#### FITS structure output
+
+- The pair `fits` to `json` gives the `fits` schema of section "Structure output". The pair takes no option.
+- `units` is the list of the units, in the order of the file. A unit has these fields:
+  - `index` is the position of the unit. The primary unit has the index 0.
+  - `kind` is `image`, `table`, `bintable`, `groups` or `other`. The primary unit is an `image`, or `groups` for random groups.
+  - `name` is the value of `EXTNAME`, when the header has it as a string.
+  - `bitpix` is the value of `BITPIX`. `axes` is the list of the axis lengths: `NAXIS1` is first.
+  - `dataBytes` is the byte count of the data, with no padding.
+  - `cards` is the list of the cards before `END`. A card has `keyword`, and `value` and `comment` when the card has them.
+- The value of a card is a string, a number or a boolean.
+- The reader reads no data value for this output. The size checks of the data units apply.
+
+#### FITS check
+
+- `check` reads the file with the same reader as the `json` output. It reads the headers and checks the size of each data unit. It reads no pixel.
+- The reader stops at its first fault, so one call gives one fault. A warning of the reader is a `W_STAGE` diagnostic.
+- The check does not find a fault of an image option, for example an `hdu` that names a table.
+
+#### FITS image
+
+- The pairs `fits` to `png`, `webp` and `jpeg` draw one image of two axes as a grey image of 8 bits.
+- One pixel of the file is one pixel of the image. `NAXIS1` is the width and `NAXIS2` is the height.
+- Row 1 of a FITS image is the bottom row. The writer turns the rows, so that row 1 is the last row of the PNG.
+- Options:
+  - `hdu` is the index of the unit, from 0 to 999. The default is the first unit that holds an image of two or three axes with no axis of length 0.
+  - `plane` is the plane of a cube, from 1 to `NAXIS3`. The default is 1. A cube with more than one plane and no `plane` gives one warning.
+  - `stretch` is `linear`, `log`, `sqrt` or `asinh`. The default is `linear`.
+  - `min` and `max` are the pixel values that draw black and white.
+  - `percentile` is a number above 50 and not more than 100. The default is 99.5.
+- A unit of `hdu` that is not an image of two or three axes rejects with `E_INPUT`. A file with no such unit rejects with `E_INPUT`.
+- A `plane` with an image of two axes rejects with `E_INPUT`. A `plane` above `NAXIS3` rejects with `E_INPUT`.
+- A binary table with `ZIMAGE` true holds a tile-compressed image. An `hdu` that names it rejects with `E_UNSUPPORTED`, and the message names the convention.
+- A file with such a table and no image that the stage draws rejects the same way, when the request has no `hdu`.
+- The limits. Without `max`, the upper limit is the percentile `percentile` of the finite pixel values. Without `min`, the lower limit is the percentile 100 minus `percentile`.
+  - The percentile uses a sorted copy of the values. The rank is the percentile divided by 100, times the count less 1. A rank between two values interpolates linearly.
+  - The default of 99.5 keeps the bright 0.5 percent of the pixels from setting the scale. Those pixels draw white, so detail inside a bright star is lost.
+  - The pixels below the lower limit draw black. To see each value, set `percentile` to 100.
+  - `min` and `max` together need no percentile. A lower limit that is not less than the upper limit rejects with `E_INPUT` when an option gave one of them.
+  - When the two limits of the percentiles are equal, each pixel with a value draws black, and the render gives one warning.
+- The stretch. The limits map a value to `t` from 0 to 1: the value less the lower limit, divided by the range. A `t` outside 0 to 1 is clamped.
+  - `linear` gives `t`. `sqrt` gives the square root of `t`.
+  - `log` gives `log10(1 + 1000 t)` divided by `log10(1001)`.
+  - `asinh` gives `asinh(10 t)` divided by `asinh(10)`.
+  - The grey level is the result times 255, rounded to the nearest integer.
+- A pixel with no value draws black: a NaN, an infinite value or a `BLANK` pixel. The render gives one warning with their count.
+- A value that is not finite after the scaling of `BSCALE` and `BZERO` is also a pixel with no value.
+- Limits. Each limit rejects before an array of pixels exists:
+  - An image of more than 67108864 pixels rejects with `E_LIMIT`. A side of more than 65535 pixels rejects with `E_LIMIT`.
+  - The work memory is 18 bytes for each pixel: the values, their sorted copy, the grey pixels and the rows of the PNG. More than `maxMemoryMb` megabytes rejects with `E_LIMIT`.
+- The PNG writer is `src/fits/png.ts`. It writes the signature and the chunks `IHDR`, `IDAT` and `IEND`, each with its CRC-32.
+  - The image has the colour type 0 (grey) and 8 bits for each pixel. Each row has the filter type 0.
+  - The `IDAT` data is the zlib stream of `deflateSync` of `node:zlib`. Node and Bun both provide the module. A test runs the writer in each runtime.
+- `webp` and `jpeg` go through the browser stage. The backend puts the PNG as a `data:` image into an SVG, and the engine page of "WebP and JPEG output" shows it.
+  - The SVG goes through the SVG sanitiser. The policy of the page permits a `data:` image and no other resource.
+  - The two pairs take each option of the `png` pair, and `quality`. They take no `scale`: one pixel of the file is one pixel of the image in each format.
+  - The limits of "WebP and JPEG output" apply. Thus a `webp` side of more than 16383 pixels rejects with `E_LIMIT`.
+- The `png` pair starts no browser and makes no network request.
 
 ### HTML
 
