@@ -1,0 +1,22 @@
+{
+  "v3000.mol": {
+    "code": "E_INPUT",
+    "message": "Molfile line 4: a V3000 Molfile is not supported"
+  },
+  "no-end.mol": {
+    "code": "E_INPUT",
+    "message": "the Molfile has no line M  END"
+  },
+  "bond-outside.mol": {
+    "code": "E_INPUT",
+    "message": "Molfile line 9: the bond names an atom outside the atom block"
+  },
+  "cut-short.mol": {
+    "code": "E_INPUT",
+    "message": "the Molfile ends before its 3 atom lines and 2 bond lines"
+  },
+  "dense-graph.mol": {
+    "code": "E_LIMIT",
+    "message": "atom 1 of the structure has more than 8 bonds"
+  }
+}

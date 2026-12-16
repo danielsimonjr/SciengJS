@@ -154,6 +154,21 @@ const sysml = await import("@danielsimonjr/sciengjs/sysml");
 if (typeof sysml.parseSysml !== "function" || typeof sysml.sysmlToDot !== "function") throw new Error("the sysml subpath did not load");
 const sysmlSvg = await render({ type: "sysml", source: "part def A { part b : B; } part def B;", format: "svg" }, {});
 if (!new TextDecoder().decode(sysmlSvg.bytes).includes("<svg")) throw new Error("sysml to svg returned no svg");
+const chem = await import("@danielsimonjr/sciengjs/chem");
+if (typeof chem.chemToSvg !== "function" || typeof chem.checkSmiles !== "function") throw new Error("the chem subpath did not load");
+const smilesSvg = await render({ type: "smiles", source: "Cn1cnc2c1c(=O)n(C)c(=O)n2C", format: "svg" }, {});
+if (new TextDecoder().decode(smilesSvg.bytes).split(">N</text>").length !== 5) throw new Error("smiles to svg returned no drawing of caffeine");
+const molSource = "ethanol\\n\\n\\n  3  2  0  0  0  0  0  0  0  0999 V2000\\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\\n    1.2990    0.7500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\\n    2.5981    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\\n  1  2  1  0  0  0  0\\n  2  3  1  0  0  0  0\\nM  END\\n";
+const molPng = await render({ type: "mol", source: molSource, format: "png" }, {});
+if (molPng.bytes[1] !== 0x50 || molPng.bytes[2] !== 0x4e) throw new Error("mol to png returned no png");
+let smilesCode = "none";
+try {
+  await render({ type: "smiles", source: "C".repeat(501), format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  smilesCode = err.code;
+}
+if (smilesCode !== "E_LIMIT") throw new Error("a SMILES text over the atom limit must reject with E_LIMIT, got " + smilesCode);
 const wavedrom = await import("@danielsimonjr/sciengjs/wavedrom");
 if (typeof wavedrom.readWaveJson !== "function" || typeof wavedrom.renderWavedromSvg !== "function") throw new Error("the wavedrom subpath did not load");
 const waveSource = JSON.stringify({ signal: [{ name: "clk", wave: "p..." }, { name: "bus", wave: "x=.x", data: ["word"] }] });
@@ -262,7 +277,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 32) throw new Error("capabilities must report 32 webp and jpeg pairs, got " + images.length);
+if (images.length !== 36) throw new Error("capabilities must report 36 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

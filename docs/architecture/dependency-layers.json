@@ -853,6 +853,12 @@
             ]
           },
           {
+            "file": "../chem/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../sysml/backend-svg.ts",
             "imports": [
               "*"
@@ -1779,6 +1785,300 @@
         ],
         "constants": [
           "CHECKED_TYPES"
+        ]
+      }
+    },
+    "chem": {
+      "src/chem/backend-pdf.ts": {
+        "description": "Renders smiles or mol to pdf: the SVG of the structure, then the pdf of that SVG in the browser stage. The page has",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-svg.ts",
+            "imports": [
+              "drawRequest"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/chem/backend-png.ts": {
+        "description": "Renders smiles or mol to png: the SVG of the structure, then the PNG of that SVG at the option scale. The raster",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-svg.ts",
+            "imports": [
+              "drawRequest"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/chem/backend-svg.ts": {
+        "description": "Draws the structure of a `smiles` or `mol` request. Each option name outside `allowed` rejects with E_INPUT, so a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "chemToSvg",
+              "ChemSvg",
+              "ChemType"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "drawRequest",
+          "render"
+        ],
+        "functions": [
+          "drawRequest",
+          "render"
+        ]
+      },
+      "src/chem/draw.ts": {
+        "description": "The options of the SVG writer of the toolkit. The crop does not hold the chirality note that the toolkit writes",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/thrown.ts",
+            "imports": [
+              "describeThrown"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "checkMolfile",
+              "checkSmiles"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "CHEM_CANVAS_WIDTH",
+          "CHEM_CANVAS_HEIGHT",
+          "CHEM_MARGIN",
+          "loadChemToolkit",
+          "cleanToolkitSvg",
+          "chemToSvg",
+          "toolkitMessage"
+        ],
+        "interfaces": [
+          "ChemSvg",
+          "ChemToolkit"
+        ],
+        "functions": [
+          "loadChemToolkit",
+          "cleanToolkitSvg",
+          "chemToSvg",
+          "toolkitMessage"
+        ],
+        "constants": [
+          "CHEM_CANVAS_WIDTH",
+          "CHEM_CANVAS_HEIGHT",
+          "CHEM_MARGIN"
+        ]
+      },
+      "src/chem/index.ts": {
+        "description": "Package entry point for chem (re-exports 10 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "chemToSvg"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "ChemSvg",
+              "ChemType"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "checkSmiles",
+              "checkMolfile",
+              "MAX_SMILES_CHARS",
+              "MAX_CHEM_ATOMS",
+              "MAX_ATOM_BONDS",
+              "MAX_CHEM_RINGS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "ChemSource"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "chemToSvg",
+          "ChemSvg",
+          "ChemType",
+          "checkSmiles",
+          "checkMolfile",
+          "MAX_SMILES_CHARS",
+          "MAX_CHEM_ATOMS",
+          "MAX_ATOM_BONDS",
+          "MAX_CHEM_RINGS",
+          "ChemSource"
+        ],
+        "reExported": [
+          "chemToSvg",
+          "ChemSvg",
+          "ChemType",
+          "checkSmiles",
+          "checkMolfile",
+          "MAX_SMILES_CHARS",
+          "MAX_CHEM_ATOMS",
+          "MAX_ATOM_BONDS",
+          "MAX_CHEM_RINGS",
+          "ChemSource"
+        ]
+      },
+      "src/chem/source.ts": {
+        "description": "The checks of a chemical structure source before the toolkit loads: the control characters, the shape of a SMILES",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_SMILES_CHARS",
+          "MAX_CHEM_ATOMS",
+          "MAX_ATOM_BONDS",
+          "MAX_CHEM_RINGS",
+          "rejectControlChars",
+          "checkChemGraph",
+          "trimBlanks",
+          "checkSmiles",
+          "checkMolfile"
+        ],
+        "interfaces": [
+          "ChemSource"
+        ],
+        "functions": [
+          "rejectControlChars",
+          "checkChemGraph",
+          "trimBlanks",
+          "checkSmiles",
+          "checkMolfile"
+        ],
+        "constants": [
+          "MAX_SMILES_CHARS",
+          "MAX_CHEM_ATOMS",
+          "MAX_ATOM_BONDS",
+          "MAX_CHEM_RINGS"
         ]
       }
     },
@@ -9462,6 +9762,17 @@
       "files": [
         "src/check/backend.ts",
         "src/check/stages.ts"
+      ]
+    },
+    {
+      "name": "Chem",
+      "files": [
+        "src/chem/backend-pdf.ts",
+        "src/chem/backend-png.ts",
+        "src/chem/backend-svg.ts",
+        "src/chem/draw.ts",
+        "src/chem/index.ts",
+        "src/chem/source.ts"
       ]
     },
     {

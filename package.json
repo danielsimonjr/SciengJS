@@ -37,6 +37,10 @@
       "types": "./dist/plot/index.d.ts",
       "default": "./dist/plot/index.js"
     },
+    "./chem": {
+      "types": "./dist/chem/index.d.ts",
+      "default": "./dist/chem/index.js"
+    },
     "./html": {
       "types": "./dist/html/index.d.ts",
       "default": "./dist/html/index.js"
@@ -126,6 +130,7 @@
     "@viz-js/viz": "3.31.0",
     "manifold-3d": "3.5.5",
     "occt-import-js": "0.0.23",
+    "openchemlib": "9.26.0",
     "parse5": "8.1.1"
   }
 }

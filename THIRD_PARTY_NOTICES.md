@@ -22,6 +22,7 @@ Version: each row gives the version that the engine pins.
 | raster | Liberation Serif Regular 2.1.5 (font, in `assets/fonts/`) | SIL Open Font License 1.1 | bundled |
 | html | `parse5` 8.1.1 (HTML parser of the html stage) | MIT | a dependency |
 | html | `entities` 9.0.0 (a dependency of `parse5`) | BSD-2-Clause | a dependency |
+| chem | `openchemlib` 9.26.0 (OpenChemLib compiled to JavaScript) | BSD-3-Clause | a dependency |
 | plot (html output) | `plotly.js-dist-min` 4.3.1 (the pinned Plotly build, loaded by the html page from a CDN with a subresource integrity hash) | MIT | a devDependency. The package does not ship the build. The html page loads it from the CDN |
 | browser | Chromium or Google Chrome | Installed by the user. The engine does not ship it | not a package dependency |
 
@@ -161,6 +162,40 @@ The package `sharp` installs one native package for the platform of the user. Th
 | `@img/sharp-libvips-linuxmusl-x64` | 1.3.5 | LGPL-3.0-or-later |
 
 The Apache License 2.0 applies to `sharp` and to the native packages `@img/sharp-*` that hold no `libvips`. The LGPL-3.0-or-later licence applies to `libvips` in the packages `@img/sharp-libvips-*`. The Windows builds and the WebAssembly build of `sharp` hold `libvips` inside, and their licence names the LGPL-3.0-or-later licence too. The engine imports no `sharp` and does not change `libvips`. The MIT licence applies to most of the other packages. The ISC licence applies to `semver`. Each package keeps its own licence text in the installed package.
+
+### OpenChemLib (BSD-3-Clause)
+
+The BSD 3-Clause licence applies to `openchemlib`. The package is the Java library OpenChemLib, compiled to JavaScript. The engine loads the file `dist/openchemlib.js` of the package and changes no file of it. The text below is the file `LICENSE` of the package. The text `{{ project }}` is in that file.
+
+```
+Copyright (c) 2015-2017, cheminfo
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of {{ project }} nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
 
 ### resvg (MPL-2.0)
 

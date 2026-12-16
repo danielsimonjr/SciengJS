@@ -1,0 +1,28 @@
+<svg id="chem" xmlns="http://www.w3.org/2000/svg" version="1.1" width="125px" height="136px" viewBox="341 235 125 136">
+  <style> #chem text {font-family: sans-serif;} #chem line { stroke-linecap:round; } #chem polygon { stroke-linejoin:round; } </style>
+  <text x="404.87" y="264.49" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <text x="366.89" y="272.57" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <text x="441.51" y="301.21" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="411.01" y="329.02" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <text x="379.72" y="356.84" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="371.47" y="316.18" stroke="none" font-size="14" fill="rgb(48,80,248)">N</text>
+  <line x1="388" y1="250.07" x2="377.99" y2="261.18" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="388.66" y1="254.72" x2="380.67" y2="263.59" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="383.94" y1="288.69" x2="407.42" y2="283.7" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="386.14" y1="284.54" x2="403.72" y2="280.8" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="422.83" y1="303.51" x2="440.88" y2="299.67" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="422.08" y1="299.99" x2="440.13" y2="296.15" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="391.19" y1="327.8" x2="385.73" y2="344.62" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="394.62" y1="328.91" x2="389.15" y2="345.73" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="430.71" y1="247.83" x2="415.98" y2="256.33" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="403.87" y1="257.13" x2="388" y2="250.07" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="375.98" y1="274.9" x2="383.94" y2="288.69" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="409.19" y1="266.83" x2="407.42" y2="283.7" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="407.42" y1="283.7" x2="423.48" y2="301.53" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="423.48" y1="301.53" x2="418.33" y2="317.36" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="422.11" y1="331.08" x2="432.12" y2="342.19" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="410.01" y1="325.64" x2="392.58" y2="329.35" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="392.58" y1="329.35" x2="382.58" y2="318.24" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="383.94" y1="288.69" x2="378.8" y2="304.51" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="370.47" y1="312.8" x2="353.05" y2="316.5" stroke="rgb(0,0,0)" stroke-width="1.44" />
+</svg>

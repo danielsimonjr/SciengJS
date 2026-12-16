@@ -44,8 +44,14 @@ export function optionMarkdown(): string {
   }
   const none = Object.entries(OPTION_TABLE as Record<string, Record<string, OptionSpec>>)
     .filter(([, options]) => Object.keys(options).length === 0)
-    .map(([pair]) => `\`${pair}\``);
-  lines.push("", `These pairs take no option: ${none.join(", ")}.`, OPTION_BLOCK_END);
+    .map(([pair]) => pair);
+  // One list item for each input type: one sentence with every pair is too long for the prose gate.
+  const byType = new Map<string, string[]>();
+  for (const pair of none) {
+    const type = pair.slice(0, pair.indexOf(":"));
+    byType.set(type, [...(byType.get(type) ?? []), `\`${pair}\``]);
+  }
+  lines.push("", "These pairs take no option:", "", ...[...byType.values()].map((pairs) => `- ${pairs.join(", ")}`), OPTION_BLOCK_END);
   return lines.join("\n");
 }
 
