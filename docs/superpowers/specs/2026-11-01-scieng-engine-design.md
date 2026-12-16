@@ -43,7 +43,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `smiles`, `mol` | a SMILES text or a V2000 Molfile, see section "Chemical structures" | svg, png, pdf | chem, browser |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
-| `plot`, `csv`, `tsv` | the same sources | json | plot |
+| `touchstone` | a Touchstone file of version 1, see section "Touchstone" | svg, png, pdf, html | plot |
+| `plot`, `csv`, `tsv`, `touchstone` | the same sources | json | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | json | graph |
 | `cad` | the CSG document of section "CAD" | json | mesh |
 | `wavedrom` | the WaveJSON subset of section "WaveDrom" | svg, png, pdf | wavedrom, browser |
@@ -72,7 +73,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn" | "touchstone"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
@@ -207,6 +208,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
+| `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
@@ -233,7 +235,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv` and `cad` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone` and `cad` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -247,7 +249,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 |---|---|---|
 | `graph` | `dot`, `mermaid` (class and state), `sysml` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
-| `plot` | `plot`, `csv`, `tsv` | `traces` and `axes` |
+| `plot` | `plot`, `csv`, `tsv`, `touchstone` | `traces` and `axes` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
 
 The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot` or `solid`. The root export has the TypeScript types of the four schemas, and the object `STRUCTURE_SCHEMAS` with the four schemas. A test checks one output of each input against its schema file.
@@ -281,6 +283,7 @@ The `plot` schema:
 - A trace has `type` (always `scatter` in this version), `points` (the number of its points), `xaxis` and `yaxis` (the ids of its axes). The optional fields are `name` and `mode`.
 - An axis has `id` (for example `x` or `y2`) and `type` (`linear` or `log`). The optional fields are `title` and `range`, when the source gives them. The list holds each axis that a trace uses, then each other axis of the layout. The output gives no computed range.
 - A `csv` or `tsv` source gives the figure that the table reader builds, with the options of the table.
+- A `touchstone` source gives the figure that the Touchstone reader builds, with the options `ports`, `view`, `params` and `title`.
 
 The `solid` schema:
 
@@ -580,6 +583,90 @@ The tool makes a new page when the source file changes. If a render fails, the t
   - A `bar` figure with more than 5000 bars rejects with `E_LIMIT`.
   - The `x` column name is the title of the horizontal axis. With one `y` column, its name is the title of the vertical axis.
 - A table with no data record rejects with `E_INPUT`.
+
+### Touchstone
+
+The input type `touchstone` draws the network parameters of a Touchstone file as a plot. A network analyzer writes such a file, with the endings `.s1p` to `.s4p`.
+
+#### Touchstone decisions
+
+The owner asked for the feature, so the demand is recorded. The owner can change each decision of this list.
+
+- The reader is an own reader (`src/plot/touchstone.ts`). The stage adds no dependency.
+- The reader reads version 1 of the format only. A line that starts with `[` is a keyword of version 2 and rejects with `E_UNSUPPORTED`.
+- The parameter kinds are `S`, `Y` and `Z`. The kinds `G` and `H` reject with `E_UNSUPPORTED`.
+- The reader does not read noise data. In a file of two ports, a line of five numbers after a data record is noise data. It rejects with `E_UNSUPPORTED` and its line.
+- A file has at most four ports.
+- A point that has no value in a view is dropped, and the render gives one warning. The render does not reject, because one measured zero must not hide the other points.
+- The figure shows the numbers of the file. The reader does not scale the frequency. The reader does not change a `Y` or `Z` value with the reference resistance.
+- The outputs have no Smith chart and no mixed-mode parameters.
+
+#### Touchstone source
+
+- The reader reads the source line by line. A line ends at CRLF, at LF or at CR. The reader drops a byte order mark at the start.
+- The character `!` starts a comment. The comment continues to the end of the line. A line with no other text is ignored.
+- Blanks and tabs divide the tokens of a line.
+- The option line starts with `#`. The line has the form `# <unit> <parameter> <format> R <n>`.
+  - The unit is `Hz`, `kHz`, `MHz` or `GHz`. The default is `GHz`.
+  - The parameter is `S`, `Y` or `Z`. The default is `S`.
+  - The format is `MA` (magnitude and angle in degrees), `DB` (magnitude in dB and angle in degrees) or `RI` (real part and imaginary part). The default is `MA`.
+  - `R` comes before the reference resistance, a number greater than 0. The default is 50.
+  - The tokens can be in any order. The reader ignores the case of a token.
+  - An unknown token rejects with `E_INPUT` and the line. A second token of the same kind rejects in the same way.
+- The option line comes before the first data line. A data line before the option line rejects with `E_INPUT` and its line. Thus a file with no option line rejects.
+- A second option line is ignored, and the render gives a warning with its line. The Touchstone specification gives this rule.
+- A data line holds decimal numbers only, such as `12`, `-0.5`, `+3` or `1.5e-3`. Another token rejects with `E_INPUT` and the line. The reader never evaluates a token.
+- The port count is the option `ports`. Without the option, the count comes from the count of numbers of the first data line:
+  - 3 numbers give one port;
+  - 7 numbers give three ports;
+  - 9 numbers give two ports, or four ports when the second data line has 8 numbers;
+  - another count rejects with `E_INPUT` and the line.
+- A data record holds the frequency and then one pair of numbers for each parameter. A file of N ports has N times N parameters.
+  - A file of one port or of two ports has one record on each line. A line with another count of numbers rejects with `E_INPUT` and its line.
+  - A file of two ports has the order `S11`, `S21`, `S12`, `S22`.
+  - A file of three or of four ports has the row order: `S11`, `S12`, `S13`, then `S21`. A record continues on the lines that follow, until it is full.
+  - A line with more numbers than the record needs rejects with `E_INPUT` and its line. A file that ends in a record rejects in the same way.
+- Each frequency is 0 or more, and is larger than the frequency before it. Another frequency rejects with `E_INPUT` and its line.
+- A magnitude of the format `MA` that is less than 0 rejects with `E_INPUT` and its line.
+- A file with no data record rejects with `E_INPUT`.
+
+#### Touchstone limits
+
+The limits are constants of the reader. Each limit rejects with `E_LIMIT` and the line:
+
+- 100000 data records;
+- 4096 characters in a line. The reader checks the length before it copies the line.
+
+The reader reads each character once (invariant I4). `maxSourceBytes` rejects a large source in `render`, before a worker starts. The source has no nesting.
+
+#### Touchstone views
+
+- The options:
+  - `ports` (integer, 1 to 4): the port count of the file.
+  - `view` (`db`, `phase` or `vswr`, default `db`): the value of the vertical axis.
+  - `params` (string, 1 to 200 characters): the parameters to draw, with a comma between them, for example `S11,S21`.
+  - `title` (string, 1 to 200 characters): the title of the figure.
+  - `scale` and `quality`, for the image outputs, as for the `plot` input.
+- A name of `params` is the letter of the parameter kind of the file, then the row digit and the column digit. The reader ignores the case of the letter.
+  - Three cases reject with `E_INPUT`. They are a name with a wrong form, a port number over the port count, and a name two times.
+- Without `params`, the views `db` and `phase` draw each parameter of the file. The view `vswr` draws each reflection parameter.
+- The conversions of one pair of numbers `a` and `b`:
+  - The magnitude is `a` for `MA`, `10^(a/20)` for `DB`, and the square root of `a*a + b*b` for `RI`.
+  - The view `db` gives `a` for `DB`, and 20 times the base-10 logarithm of the magnitude for `MA` and `RI`.
+  - The view `phase` gives `b` for `MA` and `DB`. For `RI`, it gives the angle of the point (`a`, `b`) in degrees, from -180 to 180.
+  - The view `vswr` gives `(1 + m) / (1 - m)`, where `m` is the magnitude.
+- The view `vswr` is for a reflection parameter of the kind `S` only, such as `S11` or `S22`. Another parameter in `params` rejects with `E_INPUT`. A file of the kind `Y` or `Z` rejects in the same way.
+- Points with no value:
+  - In the view `db`, a magnitude of 0 has no value. The point is dropped.
+  - In the view `vswr`, a magnitude of 1 or more has no finite value. The point is dropped.
+  - The render gives one warning for the figure. The warning gives the count of dropped points and the line of the first.
+  - A selected parameter with no point left rejects with `E_INPUT`.
+- The reader builds a figure of the subset of section "PLOT". The plot backends then draw that figure, so the SVG rules of the plot stage apply.
+  - Each parameter gives one trace of the mode `lines`, with the parameter name as the trace name.
+  - The title of the horizontal axis is `Frequency (<unit>)`, with the unit of the file.
+  - The title of the vertical axis is `Magnitude (dB)`, `Phase (degrees)` or `VSWR`.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `json` output is the `plot` schema with the source `touchstone`.
 
 ### Chemical structures
 
@@ -1310,8 +1397,8 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 - **Corpus.** Each input type has a folder of example sources. Each example has an expected output.
 - **SVG comparison.** The test normalizes each SVG (ids, number precision, attribute order) and compares it with the expected file. A change to an expected file needs a review of its image.
 - **Visual check.** A page checker loads each HTML output in the browser stage and fails on a script error, a renderer error or an empty drawing. A test page with a deliberate defect proves that the checker can fail.
-- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV and CSG readers have a test for each grammar rule, a test for each rejection, and a mutation audit. The XML reader and the BPMN mapper have the same tests.
-- **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover.
+- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader and the BPMN mapper have the same tests.
+- **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover. The conversions of the Touchstone views compare their results with constants from a hand calculation.
 - **Network.** A test of each stage runs with `allowNetwork: none` and asserts that no request leaves the process.
 - **Runtimes and platforms.** CI runs the tests under Bun on Windows, Linux and macOS. CI also runs a smoke test of the built package under Node 22 on the same three systems.
 
