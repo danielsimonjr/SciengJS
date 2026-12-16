@@ -93,7 +93,7 @@ try {
     join(app, "check.mjs"),
     `import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { capabilities, check, render, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
+import { capabilities, check, render, renderAll, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
 import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
@@ -261,6 +261,24 @@ try {
   mathPdfCode = err.code;
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
+const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
+if (images.length !== 32) throw new Error("capabilities must report 32 webp and jpeg pairs, got " + images.length);
+let dotWebpCode = "none";
+try {
+  await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  dotWebpCode = err.code;
+}
+if (dotWebpCode !== "E_STAGE_MISSING") throw new Error("dot to webp with no browser must reject with E_STAGE_MISSING, got " + dotWebpCode);
+const batch = await renderAll([
+  { type: "dot", source: "digraph { a -> b }", format: "svg" },
+  { type: "dot", source: "digraph {", format: "svg" },
+  { type: "math", source: "x^2", format: "svg" },
+]);
+const batchText = batch.map((item) => (item.ok ? item.result.mime : item.error.code)).join(", ");
+if (batchText !== "image/svg+xml, E_INPUT, image/svg+xml") throw new Error("renderAll must give one settled result for each request, got " + batchText);
+if (!(batch[1].error instanceof RenderError)) throw new Error("the error of a failed request of renderAll must be a RenderError");
 let plotPdfCode = "none";
 try {
   await render({ type: "plot", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1], y: [0, 1] }], layout: {} }), format: "pdf" }, {});
@@ -302,7 +320,7 @@ try {
   documentPdfCode = err.code;
 }
 if (documentPdfCode !== "E_STAGE_MISSING") throw new Error("markdown to pdf with no browser must reject with E_STAGE_MISSING, got " + documentPdfCode);
-console.log("smoke ok: " + caps.length + " pairs; dot to svg " + svg.bytes.length + " bytes; dot to png " + png.bytes.length + " bytes; mermaid class, state and sequence to svg; mermaid sequence to png " + mermaidPng.bytes.length + " bytes; flowchart rejected with " + flowCode + "; math to svg " + mathSvg.bytes.length + " bytes; math to png " + mathPng.bytes.length + " bytes; math to pdf rejected with " + mathPdfCode + "; plot to pdf rejected with " + plotPdfCode + "; brep to glb " + glb.bytes.length + " bytes; brep to html " + viewer.bytes.length + " bytes; cad to stl " + stlFacets + " facets; cad to glb " + cadGlb.bytes.length + " bytes; cad to 3mf " + cad3mf.bytes.length + " bytes; cad to dxf " + cadDxf.bytes.length + " bytes; brep to dxf " + brepDxf.bytes.length + " bytes; cad to md " + cadDfm.bytes.length + " bytes; cad to pdf rejected with " + cadPdfCode + "; dot to json " + dotGraph.nodes.length + " nodes");
+console.log("smoke ok: " + caps.length + " pairs; dot to svg " + svg.bytes.length + " bytes; dot to png " + png.bytes.length + " bytes; mermaid class, state and sequence to svg; mermaid sequence to png " + mermaidPng.bytes.length + " bytes; flowchart rejected with " + flowCode + "; math to svg " + mathSvg.bytes.length + " bytes; math to png " + mathPng.bytes.length + " bytes; math to pdf rejected with " + mathPdfCode + "; plot to pdf rejected with " + plotPdfCode + "; brep to glb " + glb.bytes.length + " bytes; brep to html " + viewer.bytes.length + " bytes; cad to stl " + stlFacets + " facets; cad to glb " + cadGlb.bytes.length + " bytes; cad to 3mf " + cad3mf.bytes.length + " bytes; cad to dxf " + cadDxf.bytes.length + " bytes; brep to dxf " + brepDxf.bytes.length + " bytes; cad to md " + cadDfm.bytes.length + " bytes; cad to pdf rejected with " + cadPdfCode + "; dot to json " + dotGraph.nodes.length + " nodes" + "; dot to webp rejected with " + dotWebpCode + "; renderAll gave " + batchText);
 `,
   );
   const out = run(process.execPath, ["check.mjs"], app);

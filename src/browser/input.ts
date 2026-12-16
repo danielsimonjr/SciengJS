@@ -12,6 +12,18 @@ export const MAX_SIDE = 16384;
 export const MAX_SCALE = 8;
 /** The largest count of device pixels of a png: (width * scale) * (height * scale). */
 export const MAX_DEVICE_PIXELS = 64 * 1024 * 1024;
+/** The output formats that only a browser screenshot writes. */
+export const IMAGE_FORMATS = ["webp", "jpeg"] as const;
+/** One format of IMAGE_FORMATS. */
+export type ImageFormat = (typeof IMAGE_FORMATS)[number];
+/** A format that a browser screenshot writes: png, or one format of IMAGE_FORMATS. */
+export type RasterFormat = "png" | ImageFormat;
+/** The default of the option quality of a webp or a jpeg. */
+export const DEFAULT_QUALITY = 90;
+/** The longest side of a WebP image, in pixels. The format holds each side in 14 bits. */
+export const MAX_WEBP_SIDE = 16383;
+/** The longest side of a JPEG image, in pixels. The format holds each side in 16 bits. */
+export const MAX_JPEG_SIDE = 65535;
 /** The longest selector of the option selector, in characters. */
 export const MAX_SELECTOR_CHARS = 512;
 /** The largest count of refused URLs that get one warning each. */
@@ -81,6 +93,70 @@ export function parsePngOptions(options: Record<string, unknown>): PngOptions {
     throw new RenderError("E_INPUT", `option scale ${scale} gives a png of no pixel: width and height times scale must each be at least 1`);
   }
   return selector === undefined ? { width, height, scale } : { width, height, scale, selector };
+}
+
+/** Tells whether a format is webp or jpeg. */
+export function isImageFormat(format: string): format is ImageFormat {
+  return (IMAGE_FORMATS as readonly string[]).includes(format);
+}
+
+/** The screenshot format of a request format. A format that no screenshot writes rejects with E_INTERNAL. */
+export function rasterFormatOf(format: string): RasterFormat {
+  if (format === "png" || isImageFormat(format)) return format;
+  throw new RenderError("E_INTERNAL", `the browser stage writes no screenshot in the format ${format}`);
+}
+
+/** Reads the option quality of a webp or a jpeg. An absent value gives DEFAULT_QUALITY. A value that is not a whole number from 1 to 100 rejects with E_INPUT. */
+export function readQuality(options: Record<string, unknown>): number {
+  const value: unknown = options.quality;
+  if (value === undefined) return DEFAULT_QUALITY;
+  if (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 100) return value;
+  throw new RenderError("E_INPUT", "option quality must be a whole number from 1 to 100");
+}
+
+/**
+ * Checks the size of a screenshot in device pixels, before the capture. A side of less than 1 pixel, and a count of
+ * pixels over MAX_DEVICE_PIXELS, reject with E_INPUT. RGBA pixels that need more than maxMemoryMb megabytes reject
+ * with E_LIMIT. A side that the format cannot hold rejects with E_LIMIT: MAX_WEBP_SIDE for webp and MAX_JPEG_SIDE for jpeg.
+ */
+export function checkImageSize(format: RasterFormat, width: number, height: number, maxMemoryMb: number): void {
+  if (width < 1 || height < 1) {
+    throw new RenderError("E_INPUT", `option scale gives a ${format} of no pixel: the image would be ${width} by ${height} pixels`);
+  }
+  if (width * height > MAX_DEVICE_PIXELS) {
+    throw new RenderError("E_INPUT", `the ${format} must not have more than ${MAX_DEVICE_PIXELS} device pixels; the image would be ${width} by ${height} pixels`);
+  }
+  const needed = width * height * 4;
+  const limitBytes = maxMemoryMb * 1048576;
+  if (needed > limitBytes) {
+    throw new RenderError("E_LIMIT", `the ${format} needs ${needed} bytes of pixels; the limit is ${limitBytes} bytes`);
+  }
+  const maxSide = format === "webp" ? MAX_WEBP_SIDE : format === "jpeg" ? MAX_JPEG_SIDE : Number.POSITIVE_INFINITY;
+  if (width > maxSide || height > maxSide) {
+    throw new RenderError("E_LIMIT", `the ${format} would be ${width} by ${height} pixels; a ${format} side must not be more than ${maxSide} pixels`);
+  }
+}
+
+/** The options of a screenshot of a page: the options of a png, and the quality of a webp or a jpeg. */
+export interface ImageOptions extends PngOptions {
+  /** The quality of a webp or a jpeg. A png has none. */
+  quality?: number;
+}
+
+/**
+ * Checks the options of a screenshot of a page in one format. A png takes the options of parsePngOptions. A webp or
+ * a jpeg takes the same options and quality. The size of the page in device pixels goes through checkImageSize. With a
+ * selector, the image shows one element and not the page, so the capture checks the size of that element.
+ */
+export function parseImageOptions(options: Record<string, unknown>, format: RasterFormat, maxMemoryMb: number): ImageOptions {
+  if (format === "png") return parsePngOptions(options);
+  const { quality: _quality, ...rest } = options;
+  const quality = readQuality(options);
+  const page = parsePngOptions(rest);
+  if (page.selector === undefined) {
+    checkImageSize(format, Math.round(page.width * page.scale), Math.round(page.height * page.scale), maxMemoryMb);
+  }
+  return { ...page, quality };
 }
 
 /** Checks the options of html to pdf. The pdf takes no option. */

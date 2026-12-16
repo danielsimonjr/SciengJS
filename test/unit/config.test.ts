@@ -47,6 +47,8 @@ describe("loadConfig defaults", () => {
       maxChemChars: 1000,
       maxMathChars: 8000,
       maxDrawingFacets: 100000,
+      maxBatchRequests: 100,
+      batchConcurrency: 4,
     });
     expect(cfg.browser).toBeUndefined();
   });
@@ -148,6 +150,8 @@ describe("loadConfig precedence: call option > environment > file > default", ()
       SCIENG_MAX_CHEM_CHARS: "12",
       SCIENG_MAX_MATH_CHARS: "13",
       SCIENG_MAX_DRAWING_FACETS: "14",
+      SCIENG_MAX_BATCH_REQUESTS: "15",
+      SCIENG_BATCH_CONCURRENCY: "16",
     };
     const cfg = await loadConfig({}, deps({ env }));
     expect(cfg).toEqual({
@@ -167,6 +171,8 @@ describe("loadConfig precedence: call option > environment > file > default", ()
       maxChemChars: 12,
       maxMathChars: 13,
       maxDrawingFacets: 14,
+      maxBatchRequests: 15,
+      batchConcurrency: 16,
     });
   });
 

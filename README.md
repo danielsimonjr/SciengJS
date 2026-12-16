@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 17 input types, 10 output formats and 81 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 17 input types, 12 output formats and 113 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -21,11 +21,12 @@ This release holds 17 input types, 10 output formats and 81 pairs. The section "
 | Mermaid (all other types) | SVG, PNG, PDF | The pinned Mermaid 11.17.2 build in the browser stage. The engine serves the build from the package. |
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF | The browser stage |
+| Each input type that has PNG | WebP, JPEG | A screenshot of the browser stage. The section "WebP and JPEG" gives the rules. |
 | Markdown document with diagram blocks | HTML, PDF | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
-| STEP, IGES, BREP | GLB, HTML, PNG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
-| STL (binary or ASCII) | GLB, HTML, PNG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the DXF outline and the third-angle drawing through `manifold-3d` |
-| glTF binary (`glb`) | STL, HTML, PNG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
-| CAD document | GLB, STL, 3MF, HTML, PNG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STEP, IGES, BREP | GLB, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STL (binary or ASCII) | GLB, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the DXF outline and the third-angle drawing through `manifold-3d` |
+| glTF binary (`glb`) | STL, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
+| CAD document | GLB, STL, 3MF, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | DOT, Mermaid (class, state, sequence), SysML v2, plots and tables | JSON | The parsed source as data, with no drawing. See the section "Structure output". |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
@@ -45,22 +46,22 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 
 | Input type | Output formats |
 |---|---|
-| `dot` | `svg`, `png`, `pdf`, `json` |
-| `mermaid` | `svg`, `png`, `pdf`, `json` |
-| `math` | `svg`, `png`, `pdf` |
-| `tikz` | `svg`, `png`, `pdf` |
-| `plot` | `svg`, `png`, `pdf`, `html`, `json` |
-| `csv` | `svg`, `png`, `pdf`, `html`, `json` |
-| `tsv` | `svg`, `png`, `pdf`, `html`, `json` |
-| `sysml` | `svg`, `png`, `pdf`, `json` |
-| `wavedrom` | `svg`, `png`, `pdf` |
-| `step` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
-| `iges` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
-| `brep` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
-| `stl` | `html`, `png`, `glb`, `dxf`, `svg`, `pdf` |
-| `glb` | `html`, `png`, `stl`, `dxf`, `svg`, `pdf` |
-| `cad` | `html`, `png`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf`, `json` |
-| `html` | `png`, `pdf`, `md` |
+| `dot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
+| `mermaid` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
+| `math` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `tikz` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `plot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `csv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `tsv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `sysml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
+| `wavedrom` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
+| `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
+| `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
+| `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
+| `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `dxf`, `svg`, `pdf` |
+| `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `dxf`, `md`, `svg`, `pdf`, `json` |
+| `html` | `png`, `webp`, `jpeg`, `pdf`, `md` |
 | `markdown` | `html`, `pdf` |
 
 ## Install
@@ -116,6 +117,46 @@ for (const pair of await capabilities()) {
 
 `capabilities` reports each input and output pair of the design, the stage that the pair needs, and whether the stage is ready here. Ready pairs include `dot -> svg`, `dot -> png`, `math -> svg` and `math -> png`. A pair that needs the browser stage is ready only when a browser is configured. A pair whose inputs need different stages lists one route for each stage, with the readiness of the route. The pairs `mermaid -> svg` and `mermaid -> png` list the diagram types of each route, and `html -> md` lists the route that the option `browser` starts.
 
+## Render many sources in one call
+
+```js
+import { renderAll } from "@danielsimonjr/sciengjs";
+
+const settled = await renderAll([
+  { type: "dot", source: "digraph { a -> b }", format: "svg" },
+  { type: "math", source: "x^2", format: "png" },
+]);
+for (const item of settled) {
+  if (item.ok) console.log(item.result.mime, item.result.bytes.length);
+  else console.log(item.error.code, item.error.message);
+}
+```
+
+- `renderAll` gives one settled result for each request, in the order of the requests.
+- A settled result is `{ ok: true, result }` or `{ ok: false, error }`. The `error` is a `RenderError`.
+- One request that fails does not stop the other requests.
+- Each request is one `render` call, with its own worker, its own time limit and its own memory limit.
+- Not more than `batchConcurrency` renders run at one time. The default is 4.
+- The call rejects in three cases only: a list that is not an array (`E_INPUT`), a bad configuration (`E_CONFIG`), and too many requests (`E_LIMIT`).
+- The limit of the number of requests is `maxBatchRequests`. The default is 100.
+- Each request that needs the browser stage starts its own browser. The requests share no browser, so that one render cannot read the state of another render.
+
+## WebP and JPEG
+
+Each input type that has `png` also has `webp` and `jpeg`. The two formats come from a screenshot of the browser stage, so each pair needs `SCIENG_BROWSER`. Without a browser, the pair rejects with `E_STAGE_MISSING`.
+
+```js
+const out = await render({ type: "dot", source: "digraph { a -> b }", format: "webp", options: { quality: 80, scale: 2 } });
+```
+
+- `quality` is a whole number from 1 to 100. The default is 90. A larger number gives a larger file with less loss.
+- `scale` is a number above 0 and not more than 8. The image has the pixel size of the `png` of the same request, to one pixel for each side.
+- The background is white. JPEG has no transparency, and WebP gets the same background.
+- The browser draws the text with the fonts of the host, as for `pdf`. The `png` of an SVG stage uses the bundled font, so the glyphs can differ.
+- A `webp` side is at most 16383 pixels. A `jpeg` side is at most 65535 pixels. A longer side rejects with `E_LIMIT`.
+- An image of more than 67108864 pixels rejects with `E_INPUT`. Pixels that need more than `maxMemoryMb` reject with `E_LIMIT`.
+- Measured for one graph at 2607 by 1363 pixels: the `png` has 266307 bytes, the `webp` 151314 bytes and the `jpeg` 288184 bytes.
+
 ## Options
 
 Each pair takes its own options. The type of `options` follows the pair, so an unknown name is a compile error. The engine also checks the options at run time. The package exports the table as `OPTION_TABLE`, frozen at every level, so that an adapter can read the options of a pair.
@@ -129,26 +170,27 @@ A pair is written as the input type, a colon and the output format. A name that 
 |---|---|---|---|
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
-| `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
-| `mermaid:svg`, `mermaid:png`, `mermaid:pdf`, `mermaid:json`, `plot:svg`, `plot:png`, `plot:pdf`, `plot:html`, `plot:json`, `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
-| `step:html`, `step:png`, `step:glb`, `iges:html`, `iges:png`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
-| `tikz:svg`, `tikz:png`, `tikz:pdf` | `margin` | a finite number of at least 0 | The margin around the picture, in points. |
+| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
+| `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
+| `mermaid:svg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `mermaid:pdf`, `mermaid:json`, `plot:svg`, `plot:png`, `plot:webp`, `plot:jpeg`, `plot:pdf`, `plot:html`, `plot:json`, `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
+| `step:html`, `step:png`, `step:webp`, `step:jpeg`, `step:glb`, `iges:html`, `iges:png`, `iges:webp`, `iges:jpeg`, `iges:glb` | `linearUnit` | millimeter, centimeter, meter, inch or foot | The length unit of the output. The reader converts the unit that the file declares. |
+| `tikz:svg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `tikz:pdf` | `margin` | a finite number of at least 0 | The margin around the picture, in points. |
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
-| `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `mermaid:png`, `tikz:png`, `sysml:png`, `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
-| `html:png` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
+| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `markdown:html`, `markdown:pdf` | `strict` | true or false | Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
+| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
-| `sysml:svg`, `sysml:png`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
-| `step:png`, `iges:png`, `brep:png`, `stl:png`, `glb:png`, `cad:png`, `html:png` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
-| `csv:svg`, `csv:png`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
+| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
+| `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
+| `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
+| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
+| `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
 | `step:dxf`, `iges:dxf`, `brep:dxf`, `stl:dxf`, `glb:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
 
 These pairs take no option: `dot:svg`, `dot:pdf`, `dot:json`, `math:svg`, `math:pdf`, `wavedrom:svg`, `wavedrom:pdf`, `brep:html`, `brep:glb`, `stl:html`, `stl:glb`, `glb:html`, `glb:stl`, `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:json`, `html:pdf`.
@@ -283,6 +325,8 @@ Each render takes an optional configuration as its second argument. An environme
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 (the sum of the `\ce` and `\pu` argument lengths of one math source) |
 | `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 (the length of one math source, in characters) |
 | `maxDrawingFacets` | `SCIENG_MAX_DRAWING_FACETS` | 100000 (the triangles of a solid for the pdf drawing of a CAD model) |
+| `maxBatchRequests` | `SCIENG_MAX_BATCH_REQUESTS` | 100 (the most requests of one `renderAll` call; the largest value is 10000) |
+| `batchConcurrency` | `SCIENG_BATCH_CONCURRENCY` | 4 (the most renders of one `renderAll` call that run at one time; the largest value is 64) |
 
 `SCIENG_CONFIG` names a JSON configuration file. `loadConfig` returns the resolved configuration.
 
@@ -313,12 +357,12 @@ A subpath call runs in the calling thread, without the worker and its limits. Us
 ### `@danielsimonjr/sciengjs`
 
 ```js
-import { render, capabilities } from "@danielsimonjr/sciengjs";
+import { render, renderAll, capabilities } from "@danielsimonjr/sciengjs";
 ```
 
-Main exports: `render`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
+Main exports: `render`, `renderAll`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
 
-Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
+Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `renderAll` renders a list of requests and gives one result or one error for each request. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
 
 ### `@danielsimonjr/sciengjs/graph`
 

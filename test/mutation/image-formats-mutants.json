@@ -1,0 +1,452 @@
+{
+  "mutants": [
+    {
+      "id": "img-1",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "export const DEFAULT_QUALITY = 90;",
+      "replacement": "export const DEFAULT_QUALITY = 89;",
+      "equivalent": null
+    },
+    {
+      "id": "img-2",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "export const MAX_WEBP_SIDE = 16383;",
+      "replacement": "export const MAX_WEBP_SIDE = 16384;",
+      "equivalent": null
+    },
+    {
+      "id": "img-3",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "export const MAX_JPEG_SIDE = 65535;",
+      "replacement": "export const MAX_JPEG_SIDE = 65536;",
+      "equivalent": null
+    },
+    {
+      "id": "img-4",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "export const IMAGE_FORMATS = [\"webp\", \"jpeg\"] as const;",
+      "replacement": "export const IMAGE_FORMATS = [\"webp\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "img-5",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (format === \"png\" || isImageFormat(format)) return format;",
+      "replacement": "if (isImageFormat(format)) return format;",
+      "equivalent": null
+    },
+    {
+      "id": "img-6",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (value === undefined) return DEFAULT_QUALITY;",
+      "replacement": "if (value === undefined) return 100;",
+      "equivalent": null
+    },
+    {
+      "id": "img-7",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "Number.isInteger(value) && value >= 1 && value <= 100) return value;",
+      "replacement": "Number.isInteger(value) && value > 1 && value <= 100) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "img-8",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "Number.isInteger(value) && value >= 1 && value <= 100) return value;",
+      "replacement": "Number.isInteger(value) && value >= 1 && value < 100) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "img-9",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "Number.isInteger(value) && value >= 1 && value <= 100) return value;",
+      "replacement": "Number.isFinite(value) && value >= 1 && value <= 100) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "img-10",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "Number.isInteger(value) && value >= 1 && value <= 100) return value;",
+      "replacement": "Number.isInteger(value) && value >= 0 && value <= 100) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "img-11",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width < 1 || height < 1) {",
+      "replacement": "if (width < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-12",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width < 1 || height < 1) {",
+      "replacement": "if (height < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-13",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width * height > MAX_DEVICE_PIXELS) {",
+      "replacement": "if (width * height >= MAX_DEVICE_PIXELS) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-14",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width * height > MAX_DEVICE_PIXELS) {",
+      "replacement": "if (width + height > MAX_DEVICE_PIXELS) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-15",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const needed = width * height * 4;",
+      "replacement": "const needed = width * height * 3;",
+      "equivalent": null
+    },
+    {
+      "id": "img-16",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const limitBytes = maxMemoryMb * 1048576;",
+      "replacement": "const limitBytes = maxMemoryMb * 1048577;",
+      "equivalent": null
+    },
+    {
+      "id": "img-17",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (needed > limitBytes) {",
+      "replacement": "if (needed >= limitBytes) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-18",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const maxSide = format === \"webp\" ? MAX_WEBP_SIDE : format === \"jpeg\" ? MAX_JPEG_SIDE : Number.POSITIVE_INFINITY;",
+      "replacement": "const maxSide = format === \"webp\" ? MAX_WEBP_SIDE : MAX_JPEG_SIDE;",
+      "equivalent": null
+    },
+    {
+      "id": "img-19",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const maxSide = format === \"webp\" ? MAX_WEBP_SIDE : format === \"jpeg\" ? MAX_JPEG_SIDE : Number.POSITIVE_INFINITY;",
+      "replacement": "const maxSide = format === \"jpeg\" ? MAX_WEBP_SIDE : format === \"webp\" ? MAX_JPEG_SIDE : Number.POSITIVE_INFINITY;",
+      "equivalent": null
+    },
+    {
+      "id": "img-20",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width > maxSide || height > maxSide) {",
+      "replacement": "if (width > maxSide) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-21",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width > maxSide || height > maxSide) {",
+      "replacement": "if (height > maxSide) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-22",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (width > maxSide || height > maxSide) {",
+      "replacement": "if (width >= maxSide || height >= maxSide) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-23",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "if (format === \"png\") return parsePngOptions(options);",
+      "replacement": "if (format !== \"webp\") return parsePngOptions(options);",
+      "equivalent": null
+    },
+    {
+      "id": "img-24",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "  if (page.selector === undefined) {\n    checkImageSize(",
+      "replacement": "  if (page.selector !== undefined) {\n    checkImageSize(",
+      "equivalent": null
+    },
+    {
+      "id": "img-25",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "checkImageSize(format, Math.round(page.width * page.scale), Math.round(page.height * page.scale), maxMemoryMb);",
+      "replacement": "checkImageSize(format, Math.round(page.width), Math.round(page.height * page.scale), maxMemoryMb);",
+      "equivalent": null
+    },
+    {
+      "id": "img-26",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "checkImageSize(format, Math.round(page.width * page.scale), Math.round(page.height * page.scale), maxMemoryMb);",
+      "replacement": "checkImageSize(format, Math.round(page.width * page.scale), Math.round(page.height), maxMemoryMb);",
+      "equivalent": null
+    },
+    {
+      "id": "img-27",
+      "file": "src/browser/input.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "  return { ...page, quality };",
+      "replacement": "  return { ...page };",
+      "equivalent": null
+    },
+    {
+      "id": "img-28",
+      "file": "src/browser/render.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "return shot.format === \"png\" ? { format: \"png\" } : { format: shot.format, quality: shot.quality ?? DEFAULT_QUALITY };",
+      "replacement": "return { format: shot.format, quality: shot.quality ?? DEFAULT_QUALITY };",
+      "equivalent": null
+    },
+    {
+      "id": "img-29",
+      "file": "src/browser/render.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "return shot.format === \"png\" ? { format: \"png\" } : { format: shot.format, quality: shot.quality ?? DEFAULT_QUALITY };",
+      "replacement": "return shot.format === \"png\" ? { format: \"png\" } : { format: shot.format, quality: DEFAULT_QUALITY };",
+      "equivalent": null
+    },
+    {
+      "id": "img-30",
+      "file": "src/browser/render.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "export const RASTER_UNIT_FACTOR = 0.75;",
+      "replacement": "export const RASTER_UNIT_FACTOR = 0.8;",
+      "equivalent": null
+    },
+    {
+      "id": "img-31",
+      "file": "src/browser/render.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "len.unitType >= 6 && len.unitType <= 10",
+      "replacement": "len.unitType >= 5 && len.unitType <= 10",
+      "equivalent": null
+    },
+    {
+      "id": "img-32",
+      "file": "src/browser/render.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "len.unitType >= 6 && len.unitType <= 10",
+      "replacement": "len.unitType >= 6 && len.unitType <= 9",
+      "equivalent": null
+    },
+    {
+      "id": "img-33",
+      "file": "src/options.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const QUALITY = num({ integer: true, min: 1, max: 100 },",
+      "replacement": "const QUALITY = num({ integer: true, min: 0, max: 100 },",
+      "equivalent": null
+    },
+    {
+      "id": "img-34",
+      "file": "src/options.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const QUALITY = num({ integer: true, min: 1, max: 100 },",
+      "replacement": "const QUALITY = num({ integer: true, min: 1, max: 101 },",
+      "equivalent": null
+    },
+    {
+      "id": "img-35",
+      "file": "src/options.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const QUALITY = num({ integer: true, min: 1, max: 100 },",
+      "replacement": "const QUALITY = num({ min: 1, max: 100 },",
+      "equivalent": null
+    },
+    {
+      "id": "img-36",
+      "file": "src/options.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "const IMAGE = { scale: SCALE_CAPPED, quality: QUALITY } as const;",
+      "replacement": "const IMAGE = { scale: SCALE, quality: QUALITY } as const;",
+      "equivalent": null
+    },
+    {
+      "id": "img-37",
+      "file": "src/pairs.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "  { type: \"dot\", format: \"webp\", stage: \"browser\" },",
+      "replacement": "  { type: \"dot\", format: \"webp\", stage: \"graph\" },",
+      "equivalent": null
+    },
+    {
+      "id": "img-38",
+      "file": "src/pairs.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "  { type: \"mermaid\", format: \"jpeg\", stage: \"browser\", routes: mermaidRoutes(\"browser\") },",
+      "replacement": "  { type: \"mermaid\", format: \"jpeg\", stage: \"browser\", routes: mermaidRoutes(\"graph\") },",
+      "equivalent": null
+    },
+    {
+      "id": "img-39",
+      "file": "src/registry.ts",
+      "test": "test/unit/image-formats.test.ts",
+      "original": "  \"tikz:webp\": { backend: \"tex/etex+browser/chromium\", moduleUrl: backendUrl(\"browser/backend-svg-image\"), preload: texPreload, serve: texServe },",
+      "replacement": "  \"tikz:webp\": { backend: \"tex/etex+browser/chromium\", moduleUrl: backendUrl(\"browser/backend-svg-image\") },",
+      "equivalent": null
+    },
+    {
+      "id": "img-40",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "if (!Number.isInteger(limit) || limit < 1) throw",
+      "replacement": "if (!Number.isInteger(limit) || limit < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "img-41",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "if (!Number.isInteger(limit) || limit < 1) throw",
+      "replacement": "if (limit < 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "img-42",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "    while (next < items.length) {",
+      "replacement": "    while (next < items.length - 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-43",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "      next += 1;\n      results[index]",
+      "replacement": "      next += 2;\n      results[index]",
+      "equivalent": null
+    },
+    {
+      "id": "img-44",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "Array.from({ length: Math.min(limit, items.length) }, lane)",
+      "replacement": "Array.from({ length: items.length }, lane)",
+      "equivalent": null
+    },
+    {
+      "id": "img-45",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "Array.from({ length: Math.min(limit, items.length) }, lane)",
+      "replacement": "Array.from({ length: 1 }, lane)",
+      "equivalent": null
+    },
+    {
+      "id": "img-46",
+      "file": "src/batch.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "Array.from({ length: Math.min(limit, items.length) }, lane)",
+      "replacement": "Array.from({ length: limit }, lane)",
+      "equivalent": "A lane that finds no item left ends at once, so more lanes than items start no task and change no result."
+    },
+    {
+      "id": "img-47",
+      "file": "src/core.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "if (!Array.isArray(requests)) throw new RenderError(\"E_INPUT\", \"the requests must be an array of render requests\");",
+      "replacement": "if (requests === undefined) throw new RenderError(\"E_INPUT\", \"the requests must be an array of render requests\");",
+      "equivalent": null
+    },
+    {
+      "id": "img-48",
+      "file": "src/core.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "list = count > MAX_BATCH_REQUESTS ? [] :",
+      "replacement": "list = count >= 0 ? [] :",
+      "equivalent": null
+    },
+    {
+      "id": "img-49",
+      "file": "src/core.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "    if (count > cfg.maxBatchRequests) {",
+      "replacement": "    if (count >= cfg.maxBatchRequests) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-50",
+      "file": "src/core.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "    if (count > cfg.maxBatchRequests) {",
+      "replacement": "    if (count > 100) {",
+      "equivalent": null
+    },
+    {
+      "id": "img-51",
+      "file": "src/core.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "return await runBounded(list, cfg.batchConcurrency, async (request)",
+      "replacement": "return await runBounded(requests, cfg.batchConcurrency, async (request)",
+      "equivalent": null
+    },
+    {
+      "id": "img-52",
+      "file": "src/config.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "    maxBatchRequests: 100,",
+      "replacement": "    maxBatchRequests: 99,",
+      "equivalent": null
+    },
+    {
+      "id": "img-53",
+      "file": "src/config.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "    batchConcurrency: 4,",
+      "replacement": "    batchConcurrency: 5,",
+      "equivalent": null
+    },
+    {
+      "id": "img-54",
+      "file": "src/config.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "  batchConcurrency: [1, MAX_BATCH_CONCURRENCY],",
+      "replacement": "  batchConcurrency: [0, MAX_BATCH_CONCURRENCY],",
+      "equivalent": null
+    },
+    {
+      "id": "img-55",
+      "file": "src/config.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "export const MAX_BATCH_REQUESTS = 10000;",
+      "replacement": "export const MAX_BATCH_REQUESTS = 10001;",
+      "equivalent": null
+    },
+    {
+      "id": "img-56",
+      "file": "src/config.ts",
+      "test": "test/unit/render-all.test.ts",
+      "original": "export const MAX_BATCH_CONCURRENCY = 64;",
+      "replacement": "export const MAX_BATCH_CONCURRENCY = 65;",
+      "equivalent": null
+    }
+  ]
+}

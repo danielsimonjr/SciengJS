@@ -1,4 +1,5 @@
 import type { Diagnostic } from "./diagnostics.ts";
+import type { RenderError } from "./errors.ts";
 import type { OptionsFor } from "./options.ts";
 
 /** The input types of the design. */
@@ -26,7 +27,7 @@ export const INPUT_TYPES = [
 export type InputType = (typeof INPUT_TYPES)[number];
 
 /** The output formats of the design. */
-export const OUTPUT_FORMATS = ["svg", "png", "pdf", "html", "md", "glb", "stl", "3mf", "dxf", "json"] as const;
+export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md", "glb", "stl", "3mf", "dxf", "json"] as const;
 
 /** One output format of the design. */
 export type OutputFormat = (typeof OUTPUT_FORMATS)[number];
@@ -90,6 +91,9 @@ export interface CheckRequest {
 export interface CheckResult {
   diagnostics: Diagnostic[];
 }
+
+/** The settled result of one request of `renderAll`: the result of the render, or the error that rejected it. */
+export type RenderSettled = { ok: true; result: RenderResult } | { ok: false; error: RenderError };
 
 /** One route of a pair: the part of its inputs that one stage draws, with the readiness of that stage on this machine. */
 export interface CapabilityRoute {

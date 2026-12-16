@@ -68,7 +68,7 @@ describe("the configuration table of the README", () => {
     const config = (await loadConfig({}, ISOLATED_CONFIG_DEPS)) as unknown as Record<string, unknown>;
     const numeric = rows().filter((r) => typeof config[r.key] === "number");
     expect(numeric.map((r) => r.key).sort()).toEqual(
-      ["imageTimeoutMs", "maxCadFacets", "maxCadNodes", "maxChemChars", "maxDrawingFacets", "maxImageBytes", "maxMathChars", "maxMemoryMb", "maxSourceBytes", "profileRemoveMs", "timeoutMs"].sort(),
+      ["batchConcurrency", "imageTimeoutMs", "maxBatchRequests", "maxCadFacets", "maxCadNodes", "maxChemChars", "maxDrawingFacets", "maxImageBytes", "maxMathChars", "maxMemoryMb", "maxSourceBytes", "profileRemoveMs", "timeoutMs"].sort(),
     );
     for (const row of numeric) {
       expect(`${row.key}: ${/^(\d+)/.exec(row.default)?.[1]}`).toBe(`${row.key}: ${config[row.key]}`);

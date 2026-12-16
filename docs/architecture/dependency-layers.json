@@ -59,6 +59,19 @@
           "RESVG_WASM_FILE"
         ]
       },
+      "src/batch.ts": {
+        "description": "Runs one task for each item, with not more than `limit` tasks at one time. A new task starts when one task ends.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "runBounded"
+        ],
+        "functions": [
+          "runBounded"
+        ]
+      },
       "src/config.ts": {
         "description": "The longest wait to remove the profile folder of one browser, in milliseconds. A browser that was killed can hold a",
         "externalDependencies": [],
@@ -121,6 +134,8 @@
           "defaultTexBundleUrl",
           "DEFAULT_PROFILE_REMOVE_MS",
           "MIN_MAX_MEMORY_MB",
+          "MAX_BATCH_REQUESTS",
+          "MAX_BATCH_CONCURRENCY",
           "loadConfig"
         ],
         "interfaces": [
@@ -135,7 +150,9 @@
           "DEFAULT_ASSETS_URL",
           "ENV",
           "DEFAULT_PROFILE_REMOVE_MS",
-          "MIN_MAX_MEMORY_MB"
+          "MIN_MAX_MEMORY_MB",
+          "MAX_BATCH_REQUESTS",
+          "MAX_BATCH_CONCURRENCY"
         ]
       },
       "src/core.ts": {
@@ -144,9 +161,16 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./batch.ts",
+            "imports": [
+              "runBounded"
+            ]
+          },
+          {
             "file": "./config.ts",
             "imports": [
               "loadConfig",
+              "MAX_BATCH_REQUESTS",
               "ConfigDeps",
               "SciengConfig"
             ]
@@ -221,7 +245,8 @@
               "OutputFormat",
               "RenderOptions",
               "RenderRequest",
-              "RenderResult"
+              "RenderResult",
+              "RenderSettled"
             ]
           }
         ],
@@ -229,6 +254,7 @@
         "exports": [
           "stripByteOrderMark",
           "renderWithRegistry",
+          "renderAllWithRegistry",
           "readRequest",
           "warningDiagnostics",
           "checkWithDeps",
@@ -237,6 +263,7 @@
         "functions": [
           "stripByteOrderMark",
           "renderWithRegistry",
+          "renderAllWithRegistry",
           "readRequest",
           "warningDiagnostics",
           "checkWithDeps",
@@ -608,6 +635,13 @@
             "typeOnly": true
           },
           {
+            "file": "./errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "./options.ts",
             "imports": [
               "OptionsFor"
@@ -690,7 +724,7 @@
         ]
       },
       "src/browser/backend-png.ts": {
-        "description": "Renders html to png: a screenshot of the page in the headless browser, or of one element when the option selector is",
+        "description": "Renders html to png, webp or jpeg: a screenshot of the page in the headless browser, or of one element when the option",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -708,7 +742,8 @@
               "blockedWarnings",
               "browserPathOf",
               "htmlSource",
-              "parsePngOptions"
+              "parseImageOptions",
+              "rasterFormatOf"
             ]
           },
           {
@@ -724,6 +759,122 @@
         ],
         "functions": [
           "render"
+        ]
+      },
+      "src/browser/backend-svg-image.ts": {
+        "description": "Renders a source of an SVG stage to webp or jpeg. The SVG backend of the input type draws the SVG with each option",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readCappedScale"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawMermaidInBrowser",
+              "drawSvgToImage",
+              "MERMAID_NATIVE_PDF_BACKEND"
+            ]
+          },
+          {
+            "file": "../mermaid/common.ts",
+            "imports": [
+              "readLenient",
+              "routesToBrowser"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./input.ts",
+            "imports": [
+              "browserPathOf",
+              "isImageFormat",
+              "readQuality"
+            ]
+          },
+          {
+            "file": "../graph/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../math/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../tex/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../sysml/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../wavedrom/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "SVG_BACKENDS",
+          "render"
+        ],
+        "functions": [
+          "render"
+        ],
+        "constants": [
+          "SVG_BACKENDS"
         ]
       },
       "src/browser/cdp.ts": {
@@ -896,20 +1047,35 @@
           "MAX_SIDE",
           "MAX_SCALE",
           "MAX_DEVICE_PIXELS",
+          "IMAGE_FORMATS",
+          "DEFAULT_QUALITY",
+          "MAX_WEBP_SIDE",
+          "MAX_JPEG_SIDE",
           "MAX_SELECTOR_CHARS",
           "MAX_BLOCKED_WARNINGS",
           "MAX_WARNING_URL_CHARS",
           "parsePngOptions",
+          "isImageFormat",
+          "rasterFormatOf",
+          "readQuality",
+          "checkImageSize",
+          "parseImageOptions",
           "parsePdfOptions",
           "htmlSource",
           "browserPathOf",
           "blockedWarnings"
         ],
         "interfaces": [
-          "PngOptions"
+          "PngOptions",
+          "ImageOptions"
         ],
         "functions": [
           "parsePngOptions",
+          "isImageFormat",
+          "rasterFormatOf",
+          "readQuality",
+          "checkImageSize",
+          "parseImageOptions",
           "parsePdfOptions",
           "htmlSource",
           "browserPathOf",
@@ -922,6 +1088,10 @@
           "MAX_SIDE",
           "MAX_SCALE",
           "MAX_DEVICE_PIXELS",
+          "IMAGE_FORMATS",
+          "DEFAULT_QUALITY",
+          "MAX_WEBP_SIDE",
+          "MAX_JPEG_SIDE",
           "MAX_SELECTOR_CHARS",
           "MAX_BLOCKED_WARNINGS",
           "MAX_WARNING_URL_CHARS"
@@ -1375,8 +1545,11 @@
           {
             "file": "./input.ts",
             "imports": [
+              "checkImageSize",
+              "DEFAULT_QUALITY",
               "MAX_DEVICE_PIXELS",
-              "MAX_SIDE"
+              "MAX_SIDE",
+              "RasterFormat"
             ]
           },
           {
@@ -1430,6 +1603,9 @@
           "REMOVE_PEER_INTERFACES",
           "capturePage",
           "describeCaptureTimeout",
+          "encoding",
+          "RASTER_UNIT_FACTOR",
+          "RASTER_UNITS_SCRIPT",
           "waitForExit",
           "killTree",
           "browserEnv",
@@ -1437,6 +1613,7 @@
         ],
         "interfaces": [
           "PinnedBytes",
+          "ScreenshotRequest",
           "HtmlPageResult",
           "PortWait",
           "StepRecord",
@@ -1447,6 +1624,7 @@
           "portTimeoutMessage",
           "capturePage",
           "describeCaptureTimeout",
+          "encoding",
           "waitForExit",
           "killTree",
           "browserEnv",
@@ -1456,7 +1634,9 @@
           "MAX_BLOCKED_URLS",
           "MAX_BLOCKED_URL_CHARS",
           "PAGE_URL",
-          "REMOVE_PEER_INTERFACES"
+          "REMOVE_PEER_INTERFACES",
+          "RASTER_UNIT_FACTOR",
+          "RASTER_UNITS_SCRIPT"
         ]
       }
     },
@@ -2308,6 +2488,7 @@
             "imports": [
               "capabilitiesWithRegistry",
               "checkWithDeps",
+              "renderAllWithRegistry",
               "renderWithRegistry"
             ]
           },
@@ -2334,6 +2515,7 @@
               "OutputFormat",
               "RenderRequest",
               "RenderResult",
+              "RenderSettled",
               "TypedRenderRequest"
             ],
             "typeOnly": true
@@ -2433,6 +2615,7 @@
               "RenderRequest",
               "TypedRenderRequest",
               "RenderResult",
+              "RenderSettled",
               "RenderAsset",
               "CheckRequest",
               "CheckResult",
@@ -2494,6 +2677,7 @@
           "RenderRequest",
           "TypedRenderRequest",
           "RenderResult",
+          "RenderSettled",
           "RenderAsset",
           "CheckRequest",
           "CheckResult",
@@ -2501,6 +2685,7 @@
           "CapabilityRoute",
           "render",
           "check",
+          "renderAll",
           "capabilities"
         ],
         "reExported": [
@@ -2554,6 +2739,7 @@
           "RenderRequest",
           "TypedRenderRequest",
           "RenderResult",
+          "RenderSettled",
           "RenderAsset",
           "CheckRequest",
           "CheckResult",
@@ -2563,6 +2749,7 @@
         "functions": [
           "render",
           "check",
+          "renderAll",
           "capabilities"
         ]
       }
@@ -3620,7 +3807,8 @@
             "file": "../browser/input.ts",
             "imports": [
               "blockedWarnings",
-              "browserPathOf"
+              "browserPathOf",
+              "ImageFormat"
             ]
           },
           {
@@ -3667,15 +3855,18 @@
           "MERMAID_NATIVE_PDF_BACKEND",
           "drawMermaidInBrowser",
           "drawSvgToPdf",
+          "drawSvgToImage",
           "pinnedMermaid"
         ],
         "interfaces": [
           "BrowserSettings",
+          "ImageDraw",
           "BrowserDraw"
         ],
         "functions": [
           "drawMermaidInBrowser",
           "drawSvgToPdf",
+          "drawSvgToImage",
           "pinnedMermaid"
         ],
         "constants": [
@@ -4668,7 +4859,7 @@
         ]
       },
       "src/mesh/backend-png.ts": {
-        "description": "Renders a CAD document, a CAD file or a mesh file to png: the viewer page in the headless browser. The client fulfils th",
+        "description": "Renders a CAD document, a CAD file or a mesh file to png, webp or jpeg: the viewer page in the headless browser.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4677,7 +4868,8 @@
             "imports": [
               "blockedWarnings",
               "browserPathOf",
-              "parsePngOptions"
+              "parseImageOptions",
+              "rasterFormatOf"
             ]
           },
           {
@@ -9227,6 +9419,7 @@
       "name": "Root",
       "files": [
         "src/assets.ts",
+        "src/batch.ts",
         "src/config.ts",
         "src/core.ts",
         "src/diagnostics.ts",
@@ -9248,6 +9441,7 @@
       "files": [
         "src/browser/backend-pdf.ts",
         "src/browser/backend-png.ts",
+        "src/browser/backend-svg-image.ts",
         "src/browser/cdp.ts",
         "src/browser/element.ts",
         "src/browser/flags.ts",

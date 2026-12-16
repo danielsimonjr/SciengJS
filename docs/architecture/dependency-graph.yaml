@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 563
+  totalFiles: 569
   totalModules: 3
-  totalExports: 1365
+  totalExports: 1398
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -710,6 +710,12 @@ modules:
         - assetFile
         - bundledFontPathIn
         - readAsset
+    src/batch.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - runBounded
     src/browser/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -746,13 +752,87 @@ modules:
             - blockedWarnings
             - browserPathOf
             - htmlSource
-            - parsePngOptions
+            - parseImageOptions
+            - rasterFormatOf
           typeOnly: false
         - file: src/browser/render.ts
           imports:
             - renderHtmlPage
           typeOnly: false
       exports:
+        - render
+    src/browser/backend-svg-image.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/backend-png.ts
+          imports:
+            - readCappedScale
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawMermaidInBrowser
+            - drawSvgToImage
+            - MERMAID_NATIVE_PDF_BACKEND
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - readLenient
+            - routesToBrowser
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+          typeOnly: true
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/browser/input.ts
+          imports:
+            - browserPathOf
+            - isImageFormat
+            - readQuality
+          typeOnly: false
+        - file: src/graph/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mermaid/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/math/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/tex/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/plot/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/sysml/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/wavedrom/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports:
+        - SVG_BACKENDS
         - render
     src/browser/cdp.ts:
       externalDependencies: []
@@ -847,11 +927,23 @@ modules:
         - MAX_SIDE
         - MAX_SCALE
         - MAX_DEVICE_PIXELS
+        - IMAGE_FORMATS
+        - ImageFormat
+        - RasterFormat
+        - DEFAULT_QUALITY
+        - MAX_WEBP_SIDE
+        - MAX_JPEG_SIDE
         - MAX_SELECTOR_CHARS
         - MAX_BLOCKED_WARNINGS
         - MAX_WARNING_URL_CHARS
         - PngOptions
         - parsePngOptions
+        - isImageFormat
+        - rasterFormatOf
+        - readQuality
+        - checkImageSize
+        - ImageOptions
+        - parseImageOptions
         - parsePdfOptions
         - htmlSource
         - browserPathOf
@@ -1052,8 +1144,11 @@ modules:
           typeOnly: false
         - file: src/browser/input.ts
           imports:
+            - checkImageSize
+            - DEFAULT_QUALITY
             - MAX_DEVICE_PIXELS
             - MAX_SIDE
+            - RasterFormat
           typeOnly: false
         - file: src/browser/launcher.ts
           imports:
@@ -1092,6 +1187,7 @@ modules:
         - PAGE_URL
         - HtmlFormat
         - PinnedBytes
+        - ScreenshotRequest
         - HtmlPageRequest
         - HtmlPageResult
         - PortWait
@@ -1101,6 +1197,9 @@ modules:
         - StepRecord
         - CaptureTimeoutFacts
         - describeCaptureTimeout
+        - encoding
+        - RASTER_UNIT_FACTOR
+        - RASTER_UNITS_SCRIPT
         - waitForExit
         - killTree
         - browserEnv
@@ -1226,14 +1325,21 @@ modules:
         - defaultTexBundleUrl
         - DEFAULT_PROFILE_REMOVE_MS
         - MIN_MAX_MEMORY_MB
+        - MAX_BATCH_REQUESTS
+        - MAX_BATCH_CONCURRENCY
         - loadConfig
     src/core.ts:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/batch.ts
+          imports:
+            - runBounded
+          typeOnly: false
         - file: src/config.ts
           imports:
             - loadConfig
+            - MAX_BATCH_REQUESTS
             - ConfigDeps
             - SciengConfig
           typeOnly: false
@@ -1290,10 +1396,12 @@ modules:
             - RenderOptions
             - RenderRequest
             - RenderResult
+            - RenderSettled
           typeOnly: false
       exports:
         - stripByteOrderMark
         - renderWithRegistry
+        - renderAllWithRegistry
         - readRequest
         - warningDiagnostics
         - checkWithDeps
@@ -1697,6 +1805,7 @@ modules:
           imports:
             - capabilitiesWithRegistry
             - checkWithDeps
+            - renderAllWithRegistry
             - renderWithRegistry
           typeOnly: false
         - file: src/registry.ts
@@ -1716,6 +1825,7 @@ modules:
             - OutputFormat
             - RenderRequest
             - RenderResult
+            - RenderSettled
             - TypedRenderRequest
           typeOnly: true
         - file: src/errors.ts
@@ -1791,6 +1901,7 @@ modules:
             - RenderRequest
             - TypedRenderRequest
             - RenderResult
+            - RenderSettled
             - RenderAsset
             - CheckRequest
             - CheckResult
@@ -1848,6 +1959,7 @@ modules:
         - RenderRequest
         - TypedRenderRequest
         - RenderResult
+        - RenderSettled
         - RenderAsset
         - CheckRequest
         - CheckResult
@@ -1855,6 +1967,7 @@ modules:
         - CapabilityRoute
         - render
         - check
+        - renderAll
         - capabilities
     src/markdown/backend-html.ts:
       externalDependencies: []
@@ -2387,6 +2500,7 @@ modules:
           imports:
             - blockedWarnings
             - browserPathOf
+            - ImageFormat
           typeOnly: false
         - file: src/browser/pinned.ts
           imports:
@@ -2419,9 +2533,11 @@ modules:
         - MERMAID_BROWSER_BACKEND
         - MERMAID_NATIVE_PDF_BACKEND
         - BrowserSettings
+        - ImageDraw
         - BrowserDraw
         - drawMermaidInBrowser
         - drawSvgToPdf
+        - drawSvgToImage
         - pinnedMermaid
     src/mermaid/class.ts:
       externalDependencies: []
@@ -3027,7 +3143,8 @@ modules:
           imports:
             - blockedWarnings
             - browserPathOf
-            - parsePngOptions
+            - parseImageOptions
+            - rasterFormatOf
           typeOnly: false
         - file: src/browser/render.ts
           imports:
@@ -5246,6 +5363,10 @@ modules:
           imports:
             - Diagnostic
           typeOnly: true
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: true
         - file: src/options.ts
           imports:
             - OptionsFor
@@ -5263,6 +5384,7 @@ modules:
         - RenderResult
         - CheckRequest
         - CheckResult
+        - RenderSettled
         - CapabilityRoute
         - Capability
     src/version.ts:
@@ -6082,6 +6204,46 @@ modules:
             - listFixtures
             - renderFixture
             - GalleryResult
+          typeOnly: false
+      exports: []
+    test/integration/image-formats.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+            - renderAll
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+            - RenderRequest
+          typeOnly: true
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - pngSize
+            - webpSize
+            - PixelSize
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/mesh-files.ts
+          imports:
+            - binaryStl
+            - boxGlb
+            - boxTriangles
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
           typeOnly: false
       exports: []
     test/integration/markdown-pdf.test.ts:
@@ -7403,6 +7565,17 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/support/image-size.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - PixelSize
+        - isWebp
+        - isJpeg
+        - pngSize
+        - jpegSize
+        - webpSize
     test/support/json-schema.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9119,6 +9292,68 @@ modules:
           imports:
             - FetchImage
           typeOnly: true
+      exports: []
+    test/unit/image-formats.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - checkImageSize
+            - DEFAULT_QUALITY
+            - IMAGE_FORMATS
+            - isImageFormat
+            - MAX_DEVICE_PIXELS
+            - MAX_JPEG_SIDE
+            - MAX_WEBP_SIDE
+            - parseImageOptions
+            - parsePngOptions
+            - rasterFormatOf
+            - readQuality
+          typeOnly: false
+        - file: src/browser/render.ts
+          imports:
+            - encoding
+            - RASTER_UNIT_FACTOR
+            - RASTER_UNITS_SCRIPT
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - checkOptions
+            - OPTION_TABLE
+            - OptionSpec
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+            - findPair
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - OUTPUT_FORMATS
+            - InputType
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+            - returned
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
       exports: []
     test/unit/index-exports.test.ts:
       externalDependencies:
@@ -11515,6 +11750,48 @@ modules:
             - removeTempFolder
           typeOnly: false
       exports: []
+    test/unit/render-all.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/batch.ts
+          imports:
+            - runBounded
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - loadConfig
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - renderAllWithRegistry
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - renderAll
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - RenderRequest
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
     test/unit/render-bom.test.ts:
       externalDependencies:
         - bun:test
@@ -12882,33 +13159,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 563
-  totalSourceFiles: 563
+  totalTypeScriptFiles: 569
+  totalSourceFiles: 569
   totalModules: 3
-  totalLinesOfCode: 74779
-  totalExports: 1365
-  entryRoots: 171
-  reachableFiles: 172
+  totalLinesOfCode: 75910
+  totalExports: 1398
+  entryRoots: 173
+  reachableFiles: 174
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 185
+  totalTypeOnlyImports: 190
   noImporterFileCount: 8
-  unusedExportsCount: 82
+  unusedExportsCount: 86
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 246
-  totalFunctions: 591
-  totalTypeGuards: 11
+  totalInterfaces: 250
+  totalFunctions: 607
+  totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 172
-  totalReExports: 280
+  totalConstants: 181
+  totalReExports: 281
 reachability:
   roots:
     - src/index.ts
@@ -12924,8 +13201,10 @@ reachability:
     - src/wavedrom/index.ts
     - src/tex/index.ts
     - src/assets.ts
+    - src/batch.ts
     - src/browser/backend-pdf.ts
     - src/browser/backend-png.ts
+    - src/browser/backend-svg-image.ts
     - src/browser/cdp.ts
     - src/browser/element.ts
     - src/browser/flags.ts
@@ -13082,7 +13361,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 172
+  reachableCount: 174
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs
