@@ -1,7 +1,7 @@
 # TODO
 
-- [x] Roadmap: USD. `docs/ROADMAP.md` has two more features: USD output (rank 11, #217) and USD input (rank 14, #218). DMN, CMMN and Modelica move to ranks 12, 13 and 15. No code changes.
-- five-axis (roadmap: USD). Speed: no code. Stability: no code. Reliability: the rank of the output follows from the ZIP code of the 3MF writer, which is on `main`. No one checked a `usdz` file with a text `usda` on a device, and the issue says so. Security: the input issue permits stored ZIP entries only and reads no second file. Maintainability: one table holds the fifteen features. Left for later: the two features.
+- [x] Roadmap: USD, FITS and CDF. `docs/ROADMAP.md` has four more features. USD output is rank 11 (#217), and FITS is rank 12 (#220). CDF is rank 15 (#221), and USD input is rank 16 (#218). DMN, CMMN and Modelica move to ranks 13, 14 and 17. No code changes.
+- five-axis (roadmap: USD, FITS and CDF). Speed: no code. Stability: no code. Reliability: the rank of the output follows from the ZIP code of the 3MF writer, which is on `main`. No one checked a `usdz` file with a text `usda` on a device, and the issue says so. Security: the input issue permits stored ZIP entries only and reads no second file. Maintainability: one table holds the seventeen features. Left for later: the four features.
 
 - [x] Roadmap: DMN, CMMN and Modelica. `docs/ROADMAP.md` has three more features, ranks 11 to 13, with the tracking issues #213, #214 and #215. The roadmap also states which of the first ten ranks are on `main`. No code changes.
 - five-axis (roadmap: DMN, CMMN and Modelica). Speed: no code. Stability: no code. Reliability: the rank of each feature follows from code that is on `main`. That code is the XML reader of the BPMN stage and the parser of the SysML stage. Security: each issue keeps the strict XML reader and its limits, and names no new dependency. Maintainability: one table holds the thirteen features. Left for later: the three features.
