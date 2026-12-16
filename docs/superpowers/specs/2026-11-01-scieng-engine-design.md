@@ -53,6 +53,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
+| `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
+| `newick` | one Newick tree, see section "Newick" | json | newick |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
@@ -73,7 +75,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn" | "touchstone"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn" | "touchstone" | "newick"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
@@ -207,6 +209,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `mermaid` (other types) | None. The Mermaid library reads these types in the browser. | One `I_NO_CHECK`. | All faults. |
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
+| `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
@@ -235,13 +238,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone` and `cad` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `cad` and `newick` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The four schemas
+#### The five schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -251,8 +254,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
 | `plot` | `plot`, `csv`, `tsv`, `touchstone` | `traces` and `axes` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
+| `tree` | `newick` | `nodes` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot` or `solid`. The root export has the TypeScript types of the four schemas, and the object `STRUCTURE_SCHEMAS` with the four schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid` or `tree`. The root export has the TypeScript types of the five schemas, and the object `STRUCTURE_SCHEMAS` with the five schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -291,6 +295,13 @@ The `solid` schema:
 - A node keeps the scalar fields and the vector fields of the source. The names are `name`, `color`, `size`, `center`, `radius`, `radius1`, `radius2`, `height` and `segments`. The other names are `twist`, `scale`, `divisions`, `degrees`, `offset`, `angles`, `factor` and `normal`. A `polyhedron` gives `points` and `faces` as counts. A `polygon` gives `points` as a count.
 - `bounds` holds `min` and `max`, the corners of the bounding box of the built solid, in millimeters. `volume` is in cubic millimeters and `area` is in square millimeters. The mesh stage computes them with `manifold-3d`, as for the `md` report. A value that is not finite rejects with `E_INPUT`.
 
+The `tree` schema:
+
+- `nodes` is a flat list. The root is the first node, and a parent is before its children. A flat list has no nesting that grows with the depth of the tree.
+- A node has the optional fields `name`, `length`, `support` and `children`. `children` holds the positions of the children in the list, in the sequence of the source. A node with no `children` is a leaf.
+- `length` is the branch length of the source, also when the number is negative. `support` is the support value of an internal node.
+- The output has no field for the layout. The option `layout` does not apply to the `json` output.
+
 #### The version rule
 
 - The version of a schema is a positive integer. The first version is 1.
@@ -323,11 +334,12 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./sysml` | the SysML v2 parser and its views |
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
+| `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot` or `solid` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid` or `tree` |
 
 ## Stages
 
@@ -344,6 +356,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | html | `parse5` | MIT | the HTML to Markdown converter |
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
+| newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
 | markdown | (none) | (none) | the Markdown reader and the document builder |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
 
@@ -396,7 +409,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, bpmn, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, bpmn, newick, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -952,6 +965,84 @@ A top-level key other than `signal` gives a warning, not an error, and the diagr
 - The `bpmn` pairs take no option, except `scale` for the `png` output, as for the `sysml` input.
 - The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
 - Parts 2 and 3 of the feature are not in this increment: pools, lanes, message flows and the positions of the file.
+
+### Newick
+
+The input type `newick` draws one tree of species or of sequences from a Newick text. The drawing shows each branch at the scale of its length.
+
+#### Newick decisions
+
+The owner of the project asked for the feature, so the demand is on record. The owner can change each decision of this list.
+
+- The engine has its own renderer: a reader, a layout and an SVG writer in `src/newick`. The stage adds no dependency.
+- The reader is a loop with its own stack. The reader does not use recursion, so a deep tree cannot fill the call stack.
+- The layout and the writer are loops across the flat node list. They do not use recursion.
+- A source holds one tree. The Nexus container, a radial layout and a colour for a clade are out of scope.
+- The `json` output uses a flat node list with child positions, not nested objects. A reader of the output then needs no deep walk.
+- The reader does not read the content of a comment. Thus the fields of an NHX comment are not in the output.
+
+#### Newick source
+
+- The source is one tree, and the tree ends at the first `;`. Only whitespace can follow that `;`. Any other text after it rejects.
+- A node is a leaf, or a group in round brackets with one or more children and a comma between the children.
+- A node can have a name after it. A node can then have a `:` and a branch length. The two parts are optional.
+- An example is `(A:0.1,B:0.2)C:0.3;`. The root `C` has the children `A` and `B`.
+- A name with no quotes ends at whitespace or at one of the characters `(`, `)`, `[`, `]`, `'`, `:`, `;` and `,`. Each `_` of such a name becomes a blank.
+- A name in single quotes can hold each character. Two single quotes in the name give one single quote. The name keeps each `_`.
+- A branch length is a decimal number: an optional sign, digits with an optional fraction, and an optional exponent.
+- A comment is text in square brackets. The reader skips each comment between two parts of the tree. A comment can hold a comment.
+- An NHX comment, which starts with `[&&NHX`, is a comment as each other. The reader skips it.
+- Whitespace between two parts of the tree has no meaning.
+- A name with no quotes of a group that is a number is a support value. The node then has no name. A name in quotes is never a support value.
+- The name of a leaf is always a name, also when it is a number.
+- A place with no text where a node must be gives a leaf with no name. Thus `(,);` is a root with two leaves.
+
+#### Newick layout
+
+The option `layout` selects the layout. The values are `rectangular` and `cladogram`. The default is `rectangular`.
+
+- In each layout, a leaf has one row, in the sequence of the source. A group is at the middle between its first child and its last child.
+- Each branch is a horizontal line from the position of the parent to the position of the node. A vertical line at a group connects its children.
+- The name of a leaf is on the right of the leaf. The name column has the width of the longest name, so each name fits in the drawing.
+- The name or the support value of a group is a small text at its node.
+- `rectangular`: the horizontal position of a node is the sum of the branch lengths from the root. The tree part has a constant width, and the longest path fills it.
+- `rectangular` shows a scale bar below the tree. The length of the bar is 1, 2 or 5 times a power of 10. The bar has the largest such length that is not more than a quarter of the longest path. A text at the bar gives its length.
+- When no branch of the tree has a length, each branch counts as 1. The drawing is then a cladogram with no scale and with no scale bar.
+- When some branches have a length, a branch with no length counts as 0. The render gives one warning with the number of those branches.
+- A negative branch length draws as 0. The render gives one warning with the number of those branches. The `json` output keeps the number of the source.
+- The layout does not draw the branch length of the root, because the root has no parent. The `json` output keeps it.
+- When each path has the length 0, each node is at the left edge, and the drawing has no scale bar.
+- `cladogram`: each leaf is at the same horizontal position, at the right edge of the tree part. A group is one step to the left of its child that is farthest from the leaves. The layout ignores each branch length. The layout gives no warning for a length. The drawing has no scale bar.
+
+#### Newick limits and rejections
+
+The reader checks each limit before the layout runs. A source over a limit rejects with `E_LIMIT`:
+
+- the nesting of the groups: `MAX_NESTING` levels. The reader counts the open groups in its loop;
+- the leaves of the tree: 2000. A drawing with more rows is not readable;
+- the nodes of the tree: 8000. This limit stops a source of many groups with one child each;
+- the characters of one name: 256.
+
+The limit `maxSourceBytes` and the time limit of the render apply as for each input. The work of the reader and of the layout is linear in the length of the source.
+
+The reader rejects each of these sources with `E_INPUT`. Each error has the line and the column of the fault:
+
+- a text with no `;` at the end of the tree, and a `;` inside a group that is not closed;
+- text other than whitespace after the `;`. The message tells that a source holds one tree;
+- a `)` with no open group, and a `,` outside a group;
+- a second name after the name of a node, and a character that cannot start a part of the tree;
+- a `:` with no number after it, and a number that is not finite;
+- a name in quotes with no closing quote, and a comment with no closing bracket.
+
+#### Newick outputs
+
+- The `svg` output comes from the SVG writer. Each text goes through `escapeXml`, and the document goes through `sanitizeSvg`. The output is the same for the same source.
+- The `png` output comes from the raster stage. It takes the option `scale`, a number above 0. The default is 1.
+- The `pdf` output prints the SVG in the browser stage, on one page of the drawing size. A side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `svg`, `png`, `webp`, `jpeg` and `pdf` outputs take the option `layout`.
+- The `json` output gives the `tree` schema of section "Structure output". The output takes no option. The output runs no layout and gives no warning for a length.
+- The call `check` runs the reader only. It gives the fault of the reader with its line and its column.
 
 ### CAD
 
