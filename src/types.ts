@@ -1,3 +1,4 @@
+import type { Diagnostic } from "./diagnostics.ts";
 import type { OptionsFor } from "./options.ts";
 
 /** The input types of the design. */
@@ -68,8 +69,22 @@ export interface RenderResult {
   backend: string;
   /** Each item names its source line when it has one. */
   warnings: string[];
+  /** The warnings as diagnostics: one `W_STAGE` diagnostic for each text of `warnings`, in the same order. */
+  diagnostics?: Diagnostic[];
   /** Extracted images, for example from an HTML to Markdown render. */
   assets?: RenderAsset[];
+}
+
+/** One check request. The call `check` reads these two fields only, so a render request is also a check request. */
+export interface CheckRequest {
+  type: InputType;
+  /** Text for text formats, bytes for step, iges and brep. */
+  source: string | Uint8Array;
+}
+
+/** The result of one check. A source with no finding gives an empty list. */
+export interface CheckResult {
+  diagnostics: Diagnostic[];
 }
 
 /** One route of a pair: the part of its inputs that one stage draws, with the readiness of that stage on this machine. */

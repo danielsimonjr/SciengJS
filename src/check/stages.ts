@@ -1,0 +1,134 @@
+import { isRenderError, RenderError } from "../errors.ts";
+import { errorDiagnostic, isSourceFault, warningDiagnostic, type Diagnostic } from "../diagnostics.ts";
+import type { InputType } from "../types.ts";
+
+/** The limits of the stages that a check reads from the configuration. */
+export interface CheckLimits {
+  /** The cap of the length of one math source, in characters. */
+  maxMathChars: number;
+  /** The cap of the sum of the \ce and \pu argument lengths of one math source, in characters. */
+  maxChemChars: number;
+  /** The node limit of one CAD document. */
+  maxCadNodes: number;
+  /** The facet limit of one CAD model. */
+  maxCadFacets: number;
+}
+
+/** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sysml", "cad"] as const satisfies readonly InputType[];
+
+/** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
+interface Findings {
+  errors: RenderError[];
+  warnings: string[];
+}
+
+/** The reader of one stage. It loads the modules of its stage only when it runs. */
+type StageCheck = (source: string, limits: CheckLimits, findings: Findings) => Promise<Diagnostic | undefined | void>;
+
+const NO_CHECK_MERMAID: Diagnostic = {
+  code: "I_NO_CHECK",
+  severity: "info",
+  message: "the browser stage draws this Mermaid type; the engine has no check for it",
+};
+
+/** The Graphviz parser reads the source, with no layout. It stops at the first syntax error. */
+const checkDotSource: StageCheck = async (source, _limits, findings) => {
+  const { checkDot } = await import("../graph/dot.ts");
+  findings.warnings.push(...(await checkDot(source)));
+};
+
+/**
+ * The native readers of the class, state and sequence diagrams read the source with the strict grammar. A reader
+ * continues after a line outside the grammar, so the list holds each fault. A type of the browser stage has no check.
+ */
+const checkMermaidSource: StageCheck = async (source, _limits, findings) => {
+  const { prepare, routesToBrowser } = await import("../mermaid/common.ts");
+  if (routesToBrowser(source)) return NO_CHECK_MERMAID;
+  const src = prepare(source, {}, [], findings.errors);
+  // The warnings of the scan stay when a reader throws later, for example at the nesting limit.
+  findings.warnings = src.warnings;
+  if (src.kind === "class") (await import("../mermaid/class.ts")).parseClassDiagram(src);
+  else if (src.kind === "state") (await import("../mermaid/state.ts")).parseStateDiagram(src);
+  else (await import("../mermaid/sequence.ts")).parseSequenceDiagram(src);
+  return undefined;
+};
+
+/** The length check, the nesting scan and the TeX parser of MathJax read the source. MathJax stops at the first error. */
+const checkMathSource: StageCheck = async (source, limits) => {
+  const { checkMathChars } = await import("../math/source.ts");
+  checkMathChars(source, limits.maxMathChars);
+  const { checkMath } = await import("../math/tex.ts");
+  await checkMath(source, { display: true, maxChemChars: limits.maxChemChars });
+};
+
+/**
+ * The reader of the Plotly subset reads the figure and continues after a fault of a key or a value. When the reader
+ * finds no fault, the plotter runs, because it finds the faults of the layout. The check drops the SVG of the plotter.
+ */
+const checkPlotSource: StageCheck = async (source, _limits, findings) => {
+  const { readPlotFigure } = await import("../plot/reader.ts");
+  const faults: string[] = [];
+  let read: ReturnType<typeof readPlotFigure> | undefined;
+  try {
+    read = readPlotFigure(source, { faults });
+  } finally {
+    for (const message of faults) findings.errors.push(new RenderError("E_INPUT", message));
+  }
+  if (faults.length > 0) return;
+  const { plotToSvg } = await import("../plot/plotter.ts");
+  findings.warnings.push(...plotToSvg(read.figure).warnings);
+};
+
+/** The tokenizer, the parser and the name resolver read the source. The parser stops at the first fault. */
+const checkSysmlSource: StageCheck = async (source, _limits, findings) => {
+  const { parseSysml } = await import("../sysml/parse.ts");
+  findings.warnings.push(...parseSysml(source, false).warnings);
+};
+
+/** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
+const checkCadSource: StageCheck = async (source, limits) => {
+  const { parseCadDocument } = await import("../mesh/cad-document.ts");
+  parseCadDocument(source, { maxNodes: limits.maxCadNodes, maxFacets: limits.maxCadFacets });
+};
+
+const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
+  dot: checkDotSource,
+  mermaid: checkMermaidSource,
+  math: checkMathSource,
+  plot: checkPlotSource,
+  sysml: checkSysmlSource,
+  cad: checkCadSource,
+};
+
+/** The diagnostic of an input type whose stage has no check. */
+export function noCheck(type: InputType): Diagnostic {
+  return { code: "I_NO_CHECK", severity: "info", message: `the ${type} stage has no check; only a render finds a fault of this source` };
+}
+
+/** The line of a fault for the sort. A fault with no line goes after each fault with a line. */
+function lineOf(error: RenderError): number {
+  return error.line ?? Number.POSITIVE_INFINITY;
+}
+
+/**
+ * Checks one text source with the reader of its stage and returns the diagnostics. No output is made. A fault of the
+ * source is an `error` diagnostic: each fault that a reader collects, then the fault that stops the reader, in the
+ * order of their source lines. Each warning of the reader follows as a `W_STAGE` diagnostic. A thrown value that is
+ * not a fault of the source passes through, so the worker maps it as it does for a render.
+ */
+export async function checkSource(type: InputType, source: string, limits: CheckLimits): Promise<Diagnostic[]> {
+  const stage = (STAGE_CHECKS as Partial<Record<InputType, StageCheck>>)[type];
+  if (stage === undefined) return [noCheck(type)];
+  const findings: Findings = { errors: [], warnings: [] };
+  let note: Diagnostic | undefined;
+  try {
+    note = (await stage(source, limits, findings)) ?? undefined;
+  } catch (error) {
+    if (!isRenderError(error) || !isSourceFault(error)) throw error;
+    findings.errors.push(error);
+  }
+  if (note !== undefined) return [note];
+  const errors = [...findings.errors].sort((left, right) => lineOf(left) - lineOf(right));
+  return [...errors.map(errorDiagnostic), ...findings.warnings.map(warningDiagnostic)];
+}

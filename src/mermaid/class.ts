@@ -1,6 +1,6 @@
 import { inputError } from "../errors.ts";
 import { escapeDot, escapeRecord } from "../graph/text.ts";
-import { outside, type ContentLine, type Source } from "./common.ts";
+import { emptyDiagram, outside, type ContentLine, type Source } from "./common.ts";
 import { LineReader, readLabel } from "./line-reader.ts";
 
 /** The shape at one end of a class relation: none, an open arrow, a triangle, or a diamond that is filled or open. */
@@ -175,12 +175,13 @@ export function parseClassDiagram(src: Source): ClassModel {
         `line ${open.line}: the body of class ${open.name} is not closed by a line with }; its members run to the end of the source`,
       );
     } else {
+      // Only one body can be open, so a check takes this fault as the last one of the reader.
       throw inputError(open.line, `the body of class ${open.name} is not closed by a line with }`, open.column);
     }
   }
 
   if (classes.length === 0 && relations.length === 0) {
-    throw inputError(src.headerLine, "the diagram holds no class or relation", src.headerColumn);
+    emptyDiagram(src, "class or relation");
   }
 
   return { direction, classes, relations };

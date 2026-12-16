@@ -364,8 +364,8 @@
    "id": "mfx-46",
    "file": "src/core.ts",
    "test": "test/unit/render-bom.test.ts",
-   "original": "typeof req.source === \"string\" ? stripByteOrderMark(req.source) : req.source",
-   "replacement": "req.source",
+   "original": "typeof raw === \"string\" ? stripByteOrderMark(raw) : (raw as Uint8Array)",
+   "replacement": "(raw as string | Uint8Array)",
    "equivalent": null
   }
  ]

@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 75
-  - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 70
+- **Potentially unused exports**: 72
+  - **Unreferenced anywhere**: 6
+  - **Referenced in their own module**: 66
   - **Not classified**: 0
 
 ## Caveats
@@ -58,6 +58,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 
 No other file imports these names, and their own module does not use them.
 
+- `src/check/backend.ts`: `check`
 - `src/graph/backend-pdf.ts`: `render`
 - `src/plot/backend-html.ts`: `render`
 - `src/plot/backend-png.ts`: `render`
@@ -66,6 +67,7 @@ No other file imports these names, and their own module does not use them.
 
 ### Notes
 
+- `src/check/backend.ts` `check`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/check/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'check' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/graph/backend-pdf.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/graph/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/plot/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/plot/backend-png.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/plot/backend-png.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -83,6 +85,7 @@ No other file imports these names, but their own module uses them.
 - `src/browser/processes.ts`: `ProcStat`
 - `src/browser/profile.ts`: `UnreadableRecord`
 - `src/browser/render.ts`: `CaptureTimeoutFacts`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `PortWait`, `REMOVE_PEER_INTERFACES`, `RenderDeps`, `StepRecord`
+- `src/check/stages.ts`: `CheckLimits`
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
@@ -91,11 +94,8 @@ No other file imports these names, but their own module uses them.
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`
 - `src/html/fetch-image.ts`: `ImageFetcherOptions`
 - `src/html/md.ts`: `PageOptions`, `PageResult`
-- `src/math/source.ts`: `checkMathChars`
 - `src/mermaid/backend-pdf.ts`: `render`
 - `src/mermaid/backend-png.ts`: `render`
-- `src/mermaid/common.ts`: `Context`
-- `src/mesh/cad-document.ts`: `CadNode`, `MAX_NAME`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
 - `src/mesh/glb.ts`: `TriangleGroup`
@@ -116,7 +116,6 @@ No other file imports these names, but their own module uses them.
 - `src/svg/safe.ts`: `SanitizeResult`
 - `src/sysml/backend-pdf.ts`: `render`
 - `src/sysml/backend-svg.ts`: `render`
-- `src/sysml/parse.ts`: `Specializable`
 - `src/tex/bundles.ts`: `BundleFiles`
 - `src/tex/fontmap.ts`: `MapEntry`
 - `src/tex/stage.ts`: `LoadedCore`

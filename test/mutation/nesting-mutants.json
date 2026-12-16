@@ -76,8 +76,8 @@
       "id": "ne-10",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "  checkTexNesting(source, options.maxChemChars);\n  const tex = stripRequires(source);",
-      "replacement": "  const tex = stripRequires(source);",
+      "original": "  checkTexNesting(source, options.maxChemChars);\n  const tex = stripRequires(source);\n  const adaptor = liteAdaptor();",
+      "replacement": "  const tex = stripRequires(source);\n  const adaptor = liteAdaptor();",
       "equivalent": null
     },
     {

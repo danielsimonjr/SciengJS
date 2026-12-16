@@ -14,12 +14,21 @@ import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
  */
 async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerMessage> {
   try {
-    const mod = (await import(job.moduleUrl)) as { render?: (req: WorkerJob["request"]) => BackendOutput | Promise<BackendOutput> };
-    if (typeof mod.render !== "function") {
-      throw new RenderError("E_INTERNAL", `backend module ${job.moduleUrl} exports no render function`);
+    const call = job.call === "check" ? "check" : "render";
+    const mod = (await import(job.moduleUrl)) as Partial<Record<string, (req: WorkerJob["request"]) => BackendOutput | Promise<BackendOutput>>>;
+    const run = mod[call];
+    if (typeof run !== "function") {
+      throw new RenderError("E_INTERNAL", `backend module ${job.moduleUrl} exports no ${call} function`);
     }
-    const out = await mod.render(job.request);
-    return { ok: true, bytes: out.bytes, warnings: out.warnings ?? [], backend: out.backend, assets: out.assets };
+    const out = await run(job.request);
+    return {
+      ok: true,
+      bytes: out.bytes,
+      warnings: out.warnings ?? [],
+      backend: out.backend,
+      assets: out.assets,
+      ...(out.diagnostics === undefined ? {} : { diagnostics: out.diagnostics }),
+    };
   } catch (err) {
     if (wasm?.tripped()) {
       return { ok: false, code: "E_LIMIT", message: `render exceeded the WebAssembly memory limit of ${wasm.limitMb} MB` };

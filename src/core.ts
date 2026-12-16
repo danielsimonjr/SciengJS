@@ -2,10 +2,12 @@ import { loadConfig, type ConfigDeps, type SciengConfig } from "./config.ts";
 import { isRenderError, RenderError } from "./errors.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
-import { registryKey, type Registry } from "./registry.ts";
+import { CHECK_MODULE_URL, registryKey, type Registry } from "./registry.ts";
+import { errorDiagnostic, isSourceFault, warningDiagnostic, type Diagnostic } from "./diagnostics.ts";
+import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
 import { runInWorker } from "./worker/run.ts";
 import type { BackendSettings } from "./worker/protocol.ts";
-import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult } from "./types.ts";
+import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult } from "./types.ts";
 
 /** The MIME type of each output format. */
 const MIME: Record<OutputFormat, string> = {
@@ -104,50 +106,39 @@ function sourceKind(source: unknown): string {
   return typeof source === "object" ? "an object" : typeof source;
 }
 
-async function renderChecked(
-  req: RenderRequest,
-  options: Partial<SciengConfig>,
-  registry: Registry,
-  configDeps?: Partial<ConfigDeps>,
-): Promise<RenderResult> {
-  const cfg = await loadConfig(options, configDeps);
+/** Rejects with E_INPUT a type that is not an input type of the design. */
+function checkInputType(type: unknown): void {
+  if (!(INPUT_TYPES as readonly string[]).includes(type as string)) {
+    throw new RenderError("E_INPUT", `unknown input type: ${String(type)}`);
+  }
+}
 
-  if (!(INPUT_TYPES as readonly string[]).includes(req.type)) {
-    throw new RenderError("E_INPUT", `unknown input type: ${String(req.type)}`);
-  }
-  if (!(OUTPUT_FORMATS as readonly string[]).includes(req.format)) {
-    throw new RenderError("E_INPUT", `unknown output format: ${String(req.format)}`);
-  }
-  const pair = findPair(req.type, req.format);
-  if (pair === undefined) {
-    throw new RenderError("E_UNSUPPORTED", `${req.type} to ${req.format} is not a supported pair`);
-  }
-  checkOptions(req.type, req.format, req.options ?? {});
-
-  const isBinary = (BINARY_INPUT_TYPES as readonly string[]).includes(req.type);
-  const kind = sourceKind(req.source);
+/**
+ * Checks the kind of a source against its input type, removes one byte order mark from a text source and measures
+ * the source. A source of the wrong kind rejects with E_INPUT. The caller compares the size with `maxSourceBytes`.
+ */
+function readSource(type: InputType, raw: unknown): { source: string | Uint8Array; sourceBytes: number } {
+  const isBinary = (BINARY_INPUT_TYPES as readonly string[]).includes(type);
+  const kind = sourceKind(raw);
   if (isBinary && kind !== "bytes") {
-    throw new RenderError("E_INPUT", `${req.type} takes bytes, not ${kind}`);
+    throw new RenderError("E_INPUT", `${type} takes bytes, not ${kind}`);
   }
   if (!isBinary && kind !== "text") {
-    throw new RenderError("E_INPUT", `${req.type} takes text, not ${kind}`);
+    throw new RenderError("E_INPUT", `${type} takes text, not ${kind}`);
   }
-
-  const source = typeof req.source === "string" ? stripByteOrderMark(req.source) : req.source;
+  const source = typeof raw === "string" ? stripByteOrderMark(raw) : (raw as Uint8Array);
   const sourceBytes = typeof source === "string" ? encoder.encode(source).byteLength : source.byteLength;
-  if (sourceBytes > cfg.maxSourceBytes) {
-    throw new RenderError("E_LIMIT", `source is ${sourceBytes} bytes; the limit is ${cfg.maxSourceBytes}`);
-  }
+  return { source, sourceBytes };
+}
 
-  const entry = registry[registryKey(req.type, req.format)];
-  if (entry === undefined) {
-    throw new RenderError("E_UNSUPPORTED", `no ${req.type} to ${req.format} backend is built in this release`);
-  }
-  if (pair.stage === "browser" && cfg.browser === undefined) {
-    throw new RenderError("E_STAGE_MISSING", "the browser stage needs SCIENG_BROWSER or the browser configuration key");
-  }
+/** The E_LIMIT error of a source that is larger than `maxSourceBytes`. */
+function sourceSizeError(sourceBytes: number, maxSourceBytes: number): RenderError {
+  return new RenderError("E_LIMIT", `source is ${sourceBytes} bytes; the limit is ${maxSourceBytes}`);
+}
 
-  const settings: BackendSettings = {
+/** The values of the configuration that go to a worker. */
+function backendSettings(cfg: SciengConfig): BackendSettings {
+  return {
     maxMemoryMb: cfg.maxMemoryMb,
     rasterFont: cfg.rasterFont,
     assetsUrl: cfg.assetsUrl,
@@ -165,6 +156,109 @@ async function renderChecked(
     cacheDir: cfg.cacheDir,
     texBundleUrl: cfg.texBundleUrl,
   };
+}
+
+/** The warnings of a render as diagnostics: one `W_STAGE` diagnostic for each text, in the same order. */
+export function warningDiagnostics(warnings: readonly string[]): Diagnostic[] {
+  return warnings.map(warningDiagnostic);
+}
+
+/**
+ * Checks one source and returns its diagnostics. The call reads the request and the configuration as a render does,
+ * and applies `maxSourceBytes`. The reader of the stage runs in a worker with the time limit and the memory limit of
+ * a render. A fault of the source is a diagnostic. A bad request, a bad configuration and a defect of the engine
+ * reject with a RenderError. The config dependencies and the module of the worker are parameters so that tests
+ * inject them. The public `check` passes neither.
+ */
+export async function checkWithDeps(
+  request: CheckRequest,
+  options: Partial<SciengConfig>,
+  configDeps?: Partial<ConfigDeps>,
+  moduleUrl: string = CHECK_MODULE_URL,
+): Promise<CheckResult> {
+  try {
+    return await checkRead(readCheckRequest(request), options, configDeps, moduleUrl);
+  } catch (err) {
+    if (isRenderError(err)) throw err;
+    throw new RenderError("E_INTERNAL", `the check failed: ${messageOf(err)}`);
+  }
+}
+
+/** Reads the type and the source of a check request once. A request that is not an object, or a field that cannot be read, rejects with E_INPUT. */
+function readCheckRequest(req: unknown): CheckRequest {
+  if (typeof req !== "object" || req === null || Array.isArray(req)) {
+    throw new RenderError("E_INPUT", "the request must be an object with type and source");
+  }
+  try {
+    const { type, source } = req as CheckRequest;
+    return { type, source };
+  } catch (err) {
+    throw new RenderError("E_INPUT", `cannot read the request: ${messageOf(err)}`);
+  }
+}
+
+async function checkRead(
+  req: CheckRequest,
+  options: Partial<SciengConfig>,
+  configDeps: Partial<ConfigDeps> | undefined,
+  moduleUrl: string,
+): Promise<CheckResult> {
+  const cfg = await loadConfig(options, configDeps);
+  checkInputType(req.type);
+  const { source, sourceBytes } = readSource(req.type, req.source);
+  if (sourceBytes > cfg.maxSourceBytes) {
+    return { diagnostics: [errorDiagnostic(sourceSizeError(sourceBytes, cfg.maxSourceBytes))] };
+  }
+  // A type with no check needs no worker: the answer does not read the source.
+  if (!(CHECKED_TYPES as readonly string[]).includes(req.type)) return { diagnostics: [noCheck(req.type)] };
+  try {
+    const out = await runInWorker(
+      {
+        moduleUrl,
+        backend: "check",
+        call: "check",
+        request: { type: req.type, format: "svg", source, options: {}, settings: backendSettings(cfg) },
+      },
+      { timeoutMs: cfg.timeoutMs, maxMemoryMb: cfg.maxMemoryMb },
+    );
+    return { diagnostics: out.diagnostics ?? [] };
+  } catch (err) {
+    if (!isRenderError(err) || !isSourceFault(err)) throw err;
+    const message = err.code === "E_TIMEOUT" ? `check did not finish within ${cfg.timeoutMs} ms` : err.message;
+    return { diagnostics: [errorDiagnostic(new RenderError(err.code, message, { line: err.line, column: err.column }))] };
+  }
+}
+
+async function renderChecked(
+  req: RenderRequest,
+  options: Partial<SciengConfig>,
+  registry: Registry,
+  configDeps?: Partial<ConfigDeps>,
+): Promise<RenderResult> {
+  const cfg = await loadConfig(options, configDeps);
+
+  checkInputType(req.type);
+  if (!(OUTPUT_FORMATS as readonly string[]).includes(req.format)) {
+    throw new RenderError("E_INPUT", `unknown output format: ${String(req.format)}`);
+  }
+  const pair = findPair(req.type, req.format);
+  if (pair === undefined) {
+    throw new RenderError("E_UNSUPPORTED", `${req.type} to ${req.format} is not a supported pair`);
+  }
+  checkOptions(req.type, req.format, req.options ?? {});
+
+  const { source, sourceBytes } = readSource(req.type, req.source);
+  if (sourceBytes > cfg.maxSourceBytes) throw sourceSizeError(sourceBytes, cfg.maxSourceBytes);
+
+  const entry = registry[registryKey(req.type, req.format)];
+  if (entry === undefined) {
+    throw new RenderError("E_UNSUPPORTED", `no ${req.type} to ${req.format} backend is built in this release`);
+  }
+  if (pair.stage === "browser" && cfg.browser === undefined) {
+    throw new RenderError("E_STAGE_MISSING", "the browser stage needs SCIENG_BROWSER or the browser configuration key");
+  }
+
+  const settings = backendSettings(cfg);
   // A failed preload does not fail the render here. The worker gets the error and reports it at the step where it
   // loads the core bundle, so the error codes and their order stay the same as without a preload, and the worker does
   // not download the bundle again. The time of the preload counts against timeoutMs.
@@ -209,6 +303,7 @@ async function renderChecked(
     mime: MIME[req.format],
     backend: out.backend ?? entry.backend,
     warnings: out.warnings ?? [],
+    diagnostics: warningDiagnostics(out.warnings ?? []),
     ...(out.assets !== undefined && out.assets.length > 0 ? { assets: out.assets } : {}),
   };
 }

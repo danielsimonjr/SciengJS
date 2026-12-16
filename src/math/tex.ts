@@ -3,6 +3,7 @@ import { RegisterHTMLHandler } from "@mathjax/src/js/handlers/html.js";
 import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { TeX } from "@mathjax/src/js/input/tex.js";
 import { SVG } from "@mathjax/src/js/output/svg.js";
+import { STATE } from "@mathjax/src/js/core/MathItem.js";
 import "@mathjax/src/js/input/tex/base/BaseConfiguration.js";
 import "@mathjax/src/js/input/tex/ams/AmsConfiguration.js";
 import "@mathjax/src/js/input/tex/boldsymbol/BoldsymbolConfiguration.js";
@@ -192,6 +193,37 @@ export function checkTexNesting(source: string, maxChemChars = Number.POSITIVE_I
   scanTex(source, MAX_NESTING, maxChemChars);
 }
 
+/** The TeX input of MathJax with the packages of this build. It keeps the first input error of a conversion. */
+function texReader(): { input: InstanceType<typeof TeX>; rejectInputError: () => void } {
+  let inputError: string | undefined;
+  const input = new TeX({
+    packages: [...MATH_PACKAGES],
+    formatError: (jax: { formatError: (err: Error) => unknown }, err: Error) => {
+      inputError ??= err.message;
+      return jax.formatError(err);
+    },
+  });
+  const rejectInputError = (): void => {
+    if (inputError !== undefined) throw new RenderError("E_INPUT", `TeX input error: ${inputError}`);
+  };
+  return { input, rejectInputError };
+}
+
+/**
+ * Checks LaTeX math with the nesting scan, the package check and the TeX parser of MathJax. It makes no SVG. Rejects
+ * with the error that `mathToSvg` gives for the same fault: E_LIMIT, E_UNSUPPORTED or E_INPUT. MathJax stops at its
+ * first error. A glyph that the math font does not hold is not found, because only the SVG output shows it.
+ */
+export async function checkMath(source: string, options: MathOptions): Promise<void> {
+  checkTexNesting(source, options.maxChemChars);
+  const tex = stripRequires(source);
+  RegisterHTMLHandler(liteAdaptor());
+  const reader = texReader();
+  const doc = mathjax.document("", { InputJax: reader.input });
+  doc.convert(tex, { display: options.display, end: STATE.COMPILED });
+  reader.rejectInputError();
+}
+
 /**
  * Renders LaTeX math to a standalone SVG with the glyphs as paths. The XML serializer escapes `<`, `>`,
  * `&` and `"` in the attribute values, so the TeX source in the data-latex attributes keeps the SVG
@@ -202,22 +234,13 @@ export async function mathToSvg(source: string, options: MathOptions): Promise<s
   const tex = stripRequires(source);
   const adaptor = liteAdaptor();
   RegisterHTMLHandler(adaptor);
-  let inputError: string | undefined;
-  const input = new TeX({
-    packages: [...MATH_PACKAGES],
-    formatError: (jax: { formatError: (err: Error) => unknown }, err: Error) => {
-      inputError ??= err.message;
-      return jax.formatError(err);
-    },
-  });
+  const reader = texReader();
   const output = new SVG({ fontCache: "none" });
   loadFontRanges(output.font);
   defineMhchemVariant(output.font);
-  const doc = mathjax.document("", { InputJax: input, OutputJax: output });
+  const doc = mathjax.document("", { InputJax: reader.input, OutputJax: output });
   const node = doc.convert(tex,{ display: options.display });
-  if (inputError !== undefined) {
-    throw new RenderError("E_INPUT", `TeX input error: ${inputError}`);
-  }
+  reader.rejectInputError();
   const svg = standaloneSvg(adaptor.serializeXML(node));
   rejectFontFallback(svg);
   return svg;

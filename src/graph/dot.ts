@@ -32,33 +32,66 @@ function removalWarning(key: string, line: number, value: string): string {
   return `line ${line}: ${key} attribute removed; a font name holds only letters, digits, space and the characters , . _ + -`;
 }
 
+/** One message of Graphviz. */
+interface VizMessage {
+  level?: string;
+  message: string;
+}
+
+/** The text that Graphviz reads, and the warnings of the steps before Graphviz. */
+function prepareDot(source: string): { text: string; warnings: string[] } {
+  const warnings: string[] = [];
+  const safe = xmlSafe(source);
+  if (safe !== source) warnings.push(FORBIDDEN_CHAR_WARNING);
+  const stripped = stripImageAttributes(safe);
+  for (const removed of stripped.removed) warnings.push(removalWarning(removed.key, removed.line, removed.file));
+  return { text: stripped.source, warnings };
+}
+
+/** The E_INPUT error of a source that Graphviz refused, with the line that the message of Graphviz names. */
+function failure(errors: readonly VizMessage[]): RenderError {
+  const error = errors.find((entry) => entry.level === "error") ?? errors[0];
+  const message = error?.message ?? "graphviz failed and gave no error message";
+  const lineMatch = /line (\d+)/.exec(message);
+  return new RenderError("E_INPUT", message, lineMatch === null ? undefined : { line: Number(lineMatch[1]) });
+}
+
+/** The warning text of one message of Graphviz for a source that it accepted. */
+function messageWarning(entry: VizMessage): string {
+  return entry.level === "warning" ? "graphviz warning: " + entry.message : "graphviz message: " + entry.message;
+}
+
+/**
+ * The two messages that Graphviz gives for each graph when the engine is `nop`: that engine does no layout, and it
+ * reports that a node has no position. The messages say nothing about the source.
+ */
+const NO_LAYOUT_MESSAGE = /has no position$|^as required by the -n flag$/;
+
+/**
+ * Checks a DOT source with the parser of Graphviz and returns the warnings. The engine `nop` does no layout, so the
+ * cost of the check does not grow with the cost of a layout. A syntax error rejects with E_INPUT, as in a render. The
+ * parser stops at its first error. A warning that only a layout gives, for example an unknown arrow type, is not found.
+ */
+export async function checkDot(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<string[]> {
+  const { text, warnings } = prepareDot(source);
+  const viz = await getViz();
+  const result = viz.render(text, { format: "canon", engine: "nop" });
+  if (result.status === "failure") throw failure(result.errors);
+  for (const entry of result.errors) if (!NO_LAYOUT_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));
+  return warnings;
+}
+
 /**
  * Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and
  * stylesheet attributes and unsafe font names are removed before layout, and the SVG goes through the output sanitiser.
  * A syntax error rejects with E_INPUT. The viz instance is a parameter so that a test can fail it.
  */
 export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<DotSvgResult> {
-  const warnings: string[] = [];
-  const safe = xmlSafe(source);
-  if (safe !== source) warnings.push(FORBIDDEN_CHAR_WARNING);
-  const stripped = stripImageAttributes(safe);
-  for (const removed of stripped.removed) warnings.push(removalWarning(removed.key, removed.line, removed.file));
-
+  const { text, warnings } = prepareDot(source);
   const viz = await getViz();
-  const result = viz.render(stripped.source, { format: "svg" });
-
-  if (result.status === "failure") {
-    const error = result.errors.find((entry) => entry.level === "error") ?? result.errors[0];
-    const message = error?.message ?? "graphviz failed and gave no error message";
-    const lineMatch = /line (\d+)/.exec(message);
-    throw new RenderError("E_INPUT", message, lineMatch === null ? undefined : { line: Number(lineMatch[1]) });
-  }
-
-  for (const entry of result.errors) {
-    warnings.push(
-      entry.level === "warning" ? "graphviz warning: " + entry.message : "graphviz message: " + entry.message,
-    );
-  }
+  const result = viz.render(text, { format: "svg" });
+  if (result.status === "failure") throw failure(result.errors);
+  for (const entry of result.errors) warnings.push(messageWarning(entry));
 
   const clean = sanitizeSvg(result.output);
   for (const warning of clean.warnings) if (!warnings.includes(warning)) warnings.push(warning);
