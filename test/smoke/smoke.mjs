@@ -209,7 +209,7 @@ try {
 } catch (e) {
   texRejected = e;
 }
-if (texRejected?.code !== "E_UNSUPPORTED" || texRejected.line !== 1 || !String(texRejected.message).includes("graphdrawing")) throw new Error("a library that needs LuaTeX did not reject with E_UNSUPPORTED and its line");
+if (texRejected?.code !== "E_UNSUPPORTED" || texRejected.line !== 1 || !String(texRejected.message).includes("graphdrawing")) throw new Error("a library that needs LuaTeX did not reject with E_UNSUPPORTED and its line, got " + String(texRejected?.code) + " line " + String(texRejected?.line) + ": " + String(texRejected?.message ?? texRejected));
 let texLine = "tex subpath loads; tikz render not run (SCIENG_TEX_BUNDLE_DIR is not set)";
 if (process.env.SCIENG_TEX_BUNDLE_DIR) {
   const texCache = fileURLToPath(new URL("./tex-cache/", import.meta.url));
