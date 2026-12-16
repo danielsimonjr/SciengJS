@@ -51,6 +51,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `stl` | STL, binary or ASCII | html, png, glb, dxf, svg, pdf | mesh, browser |
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
+| `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
@@ -71,7 +72,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sysml" | "wavedrom" | "bpmn"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
@@ -160,6 +161,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | Stage | Line | Column |
 |---|---|---|
 | SysML tokenizer and parser | the line of the token where the parser stops | the column of that token. An error that the engine finds after it reads the whole source (an unknown name, a cycle) gives the position of the first token of the statement that holds the failure. An error at the end of the source has no column. |
+| BPMN XML reader and BPMN mapper | the line of the construct that the message names | the first character of that construct. An error of the mapper gives the position of the `<` of its element. An error at the end of the source has no column. |
 | Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
 | TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
 | TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
@@ -203,6 +205,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `mermaid` (class, state, sequence) | The native line readers. | Each fault. A reader continues after a line outside the grammar. | A fault of the DOT text that the class and state layouts write. |
 | `mermaid` (other types) | None. The Mermaid library reads these types in the browser. | One `I_NO_CHECK`. | All faults. |
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
+| `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
@@ -316,6 +319,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./chem` | the source checks of SMILES and Molfile, and the structure drawing through OpenChemLib |
 | `./sysml` | the SysML v2 parser and its views |
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
+| `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
@@ -328,7 +332,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 
 | Stage | Borrowed engine | Licence | What the engine writes |
 |---|---|---|---|
-| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML into DOT |
+| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML and BPMN into DOT |
 | math | `@mathjax/src` 4.x | Apache-2.0 | the request wrapper and the SVG clean-up |
 | tex | the engine compiles `tex.web` (the TeX program source) with `etex.ch` to WASM | `tex.web` and `etex.ch`: the licences of their authors; the TeX packages: LPPL; the outline fonts: OFL or GFL (see "tex") | the Pascal to WASM compiler, the change files, the WASM host functions, the format build, the bundle manager, the package detection, the DVI to SVG converter with glyph paths |
 | mesh | `occt-import-js` (OpenCascade, WASM); `manifold-3d` | LGPL-2.1; Apache-2.0 | the CSG document reader, the glTF, STL and 3MF writers, the Three.js viewer page |
@@ -389,7 +393,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its own SVG for each pdf of dot, math, plot, sysml, wavedrom, bpmn, tikz, CAD and native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -764,6 +768,104 @@ A top-level key other than `signal` gives a warning, not an error, and the diagr
 - The `svg` and `pdf` outputs take no option.
 - The edge arrows, the `head` and `foot` texts and the `config` scale are part 2 of the feature. The `reg` and `assign` diagrams are out of scope.
 
+### BPMN
+
+- The input type `bpmn` takes a BPMN 2.0 file as XML text. The outputs are `svg`, `png` and `pdf`.
+- This increment holds part 1 of the feature: tasks, events, gateways, sequence flows and sub-processes. The graph stage sets the layout.
+- Decisions of this increment. The owner can change each decision:
+  - The owner asked for the feature. That request is the record of the demand.
+  - The XML reader is a reader of the engine (`src/bpmn/xml.ts`), with no dependency. `parse5` reads HTML and is not an XML reader, so the engine does not use it for XML.
+  - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
+  - A gateway marker is an ASCII letter or sign, because the raster stage has one font with no symbol glyphs.
+- The mapper (`src/bpmn/model.ts`) reads the element tree. The DOT writer (`src/bpmn/dot.ts`) writes DOT. The graph stage draws the DOT, so the SVG goes through `sanitizeSvg`.
+- No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
+
+#### The XML reader
+
+- The reader is strict. It reads the XML declaration, elements, attributes, text, CDATA sections and comments. It gives a tree of elements.
+- The reader resolves the `xmlns` declarations. Each element and each attribute with a prefix has a namespace URI and a local name.
+  - The mapper compares the namespace URI and the local name, and never the prefix. So `bpmn:task`, `bpmn2:task`, `semantic:task` and `task` are the same element when the URI agrees.
+  - A prefix with no declaration rejects. The prefix `xml` has its fixed URI. An element name with the prefix `xmlns` rejects.
+  - An attribute with no prefix has no namespace.
+- Each rejection below gives `E_INPUT` with the line and the column:
+  - a DOCTYPE declaration, an entity declaration and each other `<!` declaration;
+  - a processing instruction, and an XML declaration that is not at the start of the source;
+  - an XML declaration with a version that is not `1.0`, or with a pseudo-attribute that XML does not define;
+  - an entity reference that is not `&lt;`, `&gt;`, `&amp;`, `&quot;` or `&apos;`, and a `&` that starts no reference;
+  - a numeric character reference to a character that XML 1.0 forbids, or with no digit;
+  - a reference that is longer than 16 characters, from its `&` to its `;`;
+  - a character in the source that XML 1.0 forbids, which includes a surrogate with no partner;
+  - an end tag that does not agree with its start tag, an element that does not close, and an end tag with no start tag;
+  - an attribute that an element holds two times, by its written name or by its namespace URI and local name;
+  - an attribute with no value, a value with no quotes, and a `<` in a value;
+  - a name that is not an XML name, and a name with more than one colon;
+  - text that is not white space outside the root element, a second root element, and a source with no element;
+  - `]]>` in text, a comment that holds `--`, and a comment or a CDATA section that does not close.
+- The limits are constants of the reader. Each limit rejects with `E_LIMIT`, the line and the column, before the reader copies the text:
+  - `MAX_NESTING` (256) open elements, see invariant I3;
+  - 20000 elements in one source;
+  - 64 attributes on one element;
+  - 256 characters in a name;
+  - 4096 characters in an attribute value;
+  - 65536 characters in the text of one element. The text of a child element does not count.
+  - The reader counts a value and a text as the source writes them, so a reference counts with its full length.
+- `maxSourceBytes` rejects a large source in `render`, before a worker starts and before the reader runs.
+- The reader goes forward only, in linear time (invariant I4). The reader has no recursion.
+- The reader changes each tab and each line end in an attribute value to a space, as XML 1.0 specifies. It changes CRLF and CR in text to LF.
+- The reader permits one byte order mark at the start of the source.
+- A name starts with an ASCII letter, an underscore or a character outside ASCII. The reader does not check the Unicode class of a character outside ASCII.
+- A message shows not more than 40 characters of a name or a reference of the source.
+- An `encoding` in the XML declaration that is not `UTF-8` gives a warning. The source is text already, so the reader does not decode it.
+
+#### The BPMN subset
+
+- The root element must be `definitions` in the namespace `http://www.omg.org/spec/BPMN/20100524/MODEL`. Any other root rejects with `E_INPUT`.
+- The engine draws the first `process` child of `definitions`, in the order of the file. A file with no `process` rejects with `E_INPUT`.
+- The mapper reads these elements of the process and of each sub-process in it:
+
+| Element | Drawing |
+|---|---|
+| `task`, `userTask`, `serviceTask`, `scriptTask`, `manualTask`, `businessRuleTask`, `sendTask`, `receiveTask` | one box with round corners and the name |
+| `callActivity` | a box with round corners, a thick border and the name |
+| `startEvent` | a circle with a thin border |
+| `endEvent` | a circle with a thick border |
+| `intermediateCatchEvent`, `intermediateThrowEvent`, `boundaryEvent` | a circle with a double border |
+| `exclusiveGateway` | a diamond with the marker `X` |
+| `parallelGateway` | a diamond with the marker `+` |
+| `inclusiveGateway` | a diamond with the marker `O` |
+| `eventBasedGateway` | a diamond with the marker `E` |
+| `complexGateway` | a diamond with the marker `*` |
+| `subProcess`, `transaction`, `adHocSubProcess` | a cluster with round corners and the name, around the elements of the sub-process |
+| `sequenceFlow` | an arrow from `sourceRef` to `targetRef`, with the name as its label |
+
+- The name of an event or a gateway is a label next to the shape. The name of the process is the title of the drawing.
+- A sub-process with no drawn element in it is a box with the name and the marker `[+]`.
+- A sequence flow that starts or ends at a sub-process stops at the border of the cluster.
+- A `boundaryEvent` has a dotted line with no arrow to the element that `attachedToRef` names. The graph stage cannot put the event on the border.
+- The drawing goes from left to right.
+- The mapper does not draw the type of an event (message, timer, error) and the marker of a default or conditional flow.
+- Each rejection below gives `E_INPUT` with the line and the column of the element:
+  - a `sequenceFlow` with no `sourceRef` or no `targetRef`, or with a reference that names no drawn element of the process;
+  - a `boundaryEvent` with no `attachedToRef`, or with an `attachedToRef` that names no drawn element of the process;
+  - a process with no element that the engine draws;
+  - an `id` that two drawn elements of the process share.
+- Each case below gives one warning, and the render continues:
+  - a `collaboration`: the engine draws no pool, no lane and no message flow, and it draws the first process;
+  - a second `process`: the engine draws the first process only;
+  - a `BPMNDiagram`: the engine does not use the positions of the file;
+  - a `laneSet`: the engine draws no lane;
+  - each kind of element in a process or a sub-process that the table does not list. The warning names the kind, the count and the first line.
+- The mapper ignores some elements with no warning, because they have no shape:
+  - `documentation`, `extensionElements`, `incoming`, `outgoing`, `ioSpecification` and `property`;
+  - `dataInputAssociation`, `dataOutputAssociation`, `multiInstanceLoopCharacteristics` and `standardLoopCharacteristics`;
+  - `conditionExpression`, `script` and each event definition.
+- The mapper ignores each other child of `definitions` with no warning. Examples are `message`, `signal`, `error`, `itemDefinition` and `import`. The engine opens no file that an `import` names.
+- The mapper does not read the content of `extensionElements`. The content is data of a vendor.
+- Each name of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string. A line end in a name is a line end of the label. Graphviz reads an entity reference in a label, so each `&` of a name goes into the DOT text as `&amp;`. The DOT identifiers are numbers of the engine, never text of the file.
+- The `bpmn` pairs take no option, except `scale` for the `png` output, as for the `sysml` input.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- Parts 2 and 3 of the feature are not in this increment: pools, lanes, message flows and the positions of the file.
+
 ### CAD
 
 - Input: a CSG document in JSON. The document is data. The engine executes no code from it.
@@ -1103,6 +1205,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - The bound is `MAX_NESTING`, 256 levels (`src/nesting.ts`). A deeper source rejects with `E_LIMIT`. The message names the construct and the bound.
 - Each stage that walks a nested source with recursion checks the depth first, in one linear pass:
   - SysML: the braces of the token list, before the parser runs.
+  - BPMN: the open elements of the XML source, as the reader opens each element. The reader has an explicit stack and no recursion.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
@@ -1118,6 +1221,10 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - The rest of a line keeps the rule of the old expressions: a rest that holds CR, LF, U+2028 or U+2029 does not match.
   - A test counts the steps of each line shape at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
   - The other expressions of `src/mermaid` and `src/sysml` have no two quantifiers next to each other that can match the same characters. Each is anchored, so one start position is tried.
+- BPMN: the XML reader (`src/bpmn/xml.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
+  - The reader reads a character a fixed number of times at most. The reads are the character check, the search for an end, and the copy.
+  - A namespace prefix has a stack of its declarations. An element that closes removes its declarations, so a prefix lookup costs one step.
+  - A test counts the steps of each construct at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
   - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
   - The math packages hold no command that defines a macro, so no other command name reaches mhchem.
@@ -1163,7 +1270,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 - New tools: `render` (any input type and output format, with `output_path`), `html_to_markdown`, and `capabilities`.
 - `ooxml_replace` stays in the adapter. It edits Word documents and is not a renderer.
 - The plugin ships `bundle/index.mjs`, which `node` starts with no shell. The WASM files and the pinned Mermaid and Three.js builds ship in `bundle/assets/`. The engine reads the WASM files and the pinned Mermaid and Three.js builds from the folder that the `assetsUrl` key names. The adapter sets the `assetsUrl` key to `bundle/assets/`. A CI step builds the bundle again and compares the new bundle with the committed bundle, as `memory-mcp` and `math-mcp` do.
-- The adapter has one slash command per input type, as the existing commands do. The existing commands stay: `mermaid`, `dot`, `latex`, `wavedrom`, `plot`, `circuit`, `playground`. The new commands are `tikz`, `sysml`, `step`, `cad` and `markdown`.
+- The adapter has one slash command per input type, as the existing commands do. The existing commands stay: `mermaid`, `dot`, `latex`, `wavedrom`, `plot`, `circuit`, `playground`. The new commands are `tikz`, `sysml`, `bpmn`, `step`, `cad` and `markdown`.
 
 ## Security
 
@@ -1173,13 +1280,14 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | A chemical structure that makes the toolkit slow | limits of atoms, of bonds of one atom and of rings before the toolkit loads; then the time limit of the worker |
 | An SVG from the chemistry toolkit, which the project does not own | the stage removes the pointer elements and the toolkit style, and the SVG goes through the output sanitiser |
 | A DOT attribute that names a file or URL | Graphviz WASM has no file system and no network; `image` attributes are removed with a warning |
-| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML, plot and TeX stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
-| A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage that writes the text of the source into an SVG, with a warning, so that the SVG stays valid XML. The math stage draws each character as a glyph of the math font. The font holds no glyph for such a character, so the math stage rejects with `E_UNSUPPORTED` and writes no SVG. |
+| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML, BPMN, plot and TeX stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
+| A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage that writes the text of the source into an SVG, with a warning, so that the SVG stays valid XML. The math stage draws each character as a glyph of the math font. The font holds no glyph for such a character, so the math stage rejects with `E_UNSUPPORTED` and writes no SVG. The BPMN stage rejects such a character with `E_INPUT`, because its source is XML. |
 | TeX file access or shell escape | a virtual file system; `\write18` off |
 | An HTML page that fetches a resource | the browser stage blocks every request except the loaded page |
 | Markdown that holds raw HTML, a script URL or a remote image | the builder escapes all source text; a link keeps only an `http`, `https`, `mailto` or fragment URL; no image loads; the page has a Content-Security-Policy with no script source |
 | A Markdown document that starts many renders | one worker for the whole document, so one time limit and one heap limit; a limit of the diagram blocks and of the page size |
 | A tampered TeX bundle | a pinned sha256 per bundle; the download stops at the pinned size; no file is written before the check |
+| An XML source that declares an entity, names an external file or expands without limit | the XML reader of the BPMN input is a reader of the engine with no dependency. It rejects a DOCTYPE, each entity declaration, each entity reference that is not predefined and each processing instruction. It opens no file and makes no request. Each limit applies before the reader copies text. |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
 
@@ -1202,7 +1310,7 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 - **Corpus.** Each input type has a folder of example sources. Each example has an expected output.
 - **SVG comparison.** The test normalizes each SVG (ids, number precision, attribute order) and compares it with the expected file. A change to an expected file needs a review of its image.
 - **Visual check.** A page checker loads each HTML output in the browser stage and fails on a script error, a renderer error or an empty drawing. A test page with a deliberate defect proves that the checker can fail.
-- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV and CSG readers have a test for each grammar rule, a test for each rejection, and a mutation audit.
+- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV and CSG readers have a test for each grammar rule, a test for each rejection, and a mutation audit. The XML reader and the BPMN mapper have the same tests.
 - **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover.
 - **Network.** A test of each stage runs with `allowNetwork: none` and asserts that no request leaves the process.
 - **Runtimes and platforms.** CI runs the tests under Bun on Windows, Linux and macOS. CI also runs a smoke test of the built package under Node 22 on the same three systems.
