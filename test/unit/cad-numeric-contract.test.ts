@@ -341,7 +341,7 @@ describe("the numeric contract: values that are in range one by one and out of r
 
 describe("the numeric contract through render", () => {
   const doc = (model: unknown): string => JSON.stringify({ version: 1, model });
-  const outputs = ["glb", "stl", "3mf", "dxf", "md", "html"] as const;
+  const outputs = ["glb", "stl", "3mf", "usda", "usdz", "dxf", "md", "html"] as const;
 
   for (const format of outputs) {
     test(`a cube of 1e12 rejects with E_INPUT and its path, to ${format}`, async () => {

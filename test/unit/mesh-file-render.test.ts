@@ -31,9 +31,9 @@ const fault = async (promise: Promise<unknown>): Promise<string> => {
 const formatsOf = (type: string): string[] => PAIRS.filter((p) => p.type === type).map((p) => p.format);
 
 describe("the pairs of the mesh file inputs", () => {
-  test("stl goes to html, png, webp, jpeg, glb, dxf, svg and pdf, and glb goes to html, png, webp, jpeg, stl, dxf, svg and pdf", () => {
-    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "dxf", "svg", "pdf"]);
-    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "dxf", "svg", "pdf"]);
+  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
+    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "dxf", "svg", "pdf"]);
+    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage of the same STEP pair, a backend and a row of options", () => {

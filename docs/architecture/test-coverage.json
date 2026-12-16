@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 203,
-    "totalTestFiles": 268,
-    "testedCount": 159,
+    "totalSourceFiles": 207,
+    "totalTestFiles": 270,
+    "testedCount": 163,
     "untestedCount": 44,
-    "coveragePercent": "78.3",
+    "coveragePercent": "78.7",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 203,
-      "testedActive": 159,
+      "activeFiles": 207,
+      "testedActive": 163,
       "activeUntested": 44,
       "excludedTotal": 0,
-      "percent": "78.3",
+      "percent": "78.7",
       "breakdown": {
         "active_untested": 44
       }
@@ -139,6 +139,8 @@
     "src/mesh/backend-png.ts",
     "src/mesh/backend-stl.ts",
     "src/mesh/backend-svg.ts",
+    "src/mesh/backend-usda.ts",
+    "src/mesh/backend-usdz.ts",
     "src/mesh/cad-build.ts",
     "src/mesh/cad-builder.ts",
     "src/mesh/cad-document.ts",
@@ -159,9 +161,11 @@
     "src/mesh/stl.ts",
     "src/mesh/structure.ts",
     "src/mesh/threemf.ts",
+    "src/mesh/usd.ts",
     "src/mesh/viewer-script.ts",
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
+    "src/mesh/zip.ts",
     "src/nesting.ts",
     "src/newick/backend-json.ts",
     "src/newick/backend-pdf.ts",
@@ -447,6 +451,7 @@
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/options-contract.test.ts",
@@ -803,7 +808,8 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-finite.test.ts",
-      "test/unit/mesh-limit.test.ts"
+      "test/unit/mesh-limit.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/backend-html.ts": [
       "test/unit/cad-build.test.ts",
@@ -834,6 +840,12 @@
       "test/unit/mesh-drawing-svg.test.ts",
       "test/unit/mesh-file-drawing.test.ts"
     ],
+    "src/mesh/backend-usda.ts": [
+      "test/unit/mesh-usd.test.ts"
+    ],
+    "src/mesh/backend-usdz.ts": [
+      "test/unit/mesh-usd.test.ts"
+    ],
     "src/mesh/cad-build.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
@@ -851,12 +863,14 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-holes.test.ts",
       "test/unit/mesh-png-order.test.ts",
-      "test/unit/mesh-section-index.test.ts"
+      "test/unit/mesh-section-index.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/cad-builder.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/cad-build.test.ts",
-      "test/unit/mesh-file-render.test.ts"
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/cad-document.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -875,11 +889,13 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-holes.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/structure-write.test.ts"
     ],
     "src/mesh/dfm.ts": [
       "test/integration/mesh-viewer.test.ts",
-      "test/unit/mesh-file-render.test.ts"
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/drawing.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -888,13 +904,15 @@
       "test/unit/mesh-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-finite.test.ts",
-      "test/unit/mesh-holes.test.ts"
+      "test/unit/mesh-holes.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/dxf.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-file-render.test.ts",
-      "test/unit/mesh-finite.test.ts"
+      "test/unit/mesh-finite.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/edges.ts": [
       "test/unit/mesh-edges-linear.test.ts",
@@ -912,12 +930,14 @@
       "test/unit/glb-writer.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-finite.test.ts",
-      "test/unit/mesh-read-glb.test.ts"
+      "test/unit/mesh-read-glb.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/holes.ts": [],
     "src/mesh/index.ts": [
       "test/integration/mesh-viewer.test.ts",
-      "test/unit/mesh-file-render.test.ts"
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/part-frame.ts": [
       "test/unit/mesh-dfm-orientation.test.ts"
@@ -929,12 +949,14 @@
     "src/mesh/read-glb.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-file-render.test.ts",
-      "test/unit/mesh-read-glb.test.ts"
+      "test/unit/mesh-read-glb.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/read-stl.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-file-render.test.ts",
-      "test/unit/mesh-read-stl.test.ts"
+      "test/unit/mesh-read-stl.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/read.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -946,7 +968,8 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-limit.test.ts",
-      "test/unit/mesh-units.test.ts"
+      "test/unit/mesh-units.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/section-index.ts": [
       "test/unit/mesh-section-index.test.ts"
@@ -954,11 +977,13 @@
     "src/mesh/stl.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-file-render.test.ts",
-      "test/unit/mesh-finite.test.ts"
+      "test/unit/mesh-finite.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/structure.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/structure-write.test.ts"
     ],
     "src/mesh/threemf.ts": [
@@ -966,7 +991,14 @@
       "test/unit/cad-names.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-file-render.test.ts",
-      "test/unit/mesh-finite.test.ts"
+      "test/unit/mesh-finite.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/mesh-zip.test.ts"
+    ],
+    "src/mesh/usd.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts"
     ],
     "src/mesh/viewer-script.ts": [
       "test/unit/mesh-viewer-script.test.ts"
@@ -979,6 +1011,9 @@
     "src/mesh/wall-clearance.ts": [
       "test/unit/cad-names.test.ts",
       "test/unit/mesh-dfm.test.ts"
+    ],
+    "src/mesh/zip.ts": [
+      "test/unit/mesh-zip.test.ts"
     ],
     "src/nesting.ts": [
       "test/unit/bpmn-xml.test.ts",
@@ -1051,6 +1086,7 @@
       "test/unit/mesh-drawing-svg.test.ts",
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
@@ -1075,6 +1111,7 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
       "test/unit/options-table.test.ts",
@@ -1157,6 +1194,7 @@
       "test/unit/mesh-glb.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-units.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-html.test.ts",
@@ -1478,6 +1516,7 @@
       "test/unit/mesh-dxf.test.ts",
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
@@ -1541,6 +1580,7 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
+      "test/unit/mesh-usd.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/stage-network.test.ts",
@@ -1748,6 +1788,7 @@
       "src/mesh/backend-glb.ts",
       "src/mesh/stl.ts",
       "src/mesh/threemf.ts",
+      "src/mesh/usd.ts",
       "src/mesh/dxf.ts",
       "src/mesh/dfm.ts",
       "src/mesh/cad-document.ts",
@@ -2482,6 +2523,7 @@
       "src/mesh/glb.ts",
       "src/mesh/stl.ts",
       "src/mesh/threemf.ts",
+      "src/mesh/usd.ts",
       "src/mesh/dxf.ts",
       "src/mesh/dfm.ts",
       "src/mesh/cad-document.ts",
@@ -2562,6 +2604,32 @@
       "src/mesh/read.ts",
       "src/registry.ts"
     ],
+    "test/unit/mesh-usd.test.ts": [
+      "src/core.ts",
+      "src/mesh/backend-usda.ts",
+      "src/mesh/backend-usdz.ts",
+      "src/mesh/index.ts",
+      "src/mesh/read.ts",
+      "src/mesh/read-stl.ts",
+      "src/mesh/read-glb.ts",
+      "src/mesh/glb.ts",
+      "src/mesh/backend-glb.ts",
+      "src/mesh/stl.ts",
+      "src/mesh/threemf.ts",
+      "src/mesh/usd.ts",
+      "src/mesh/dxf.ts",
+      "src/mesh/dfm.ts",
+      "src/mesh/cad-document.ts",
+      "src/mesh/cad-build.ts",
+      "src/mesh/drawing.ts",
+      "src/mesh/cad-builder.ts",
+      "src/mesh/structure.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/types.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/mesh-viewer-script.test.ts": [
       "src/mesh/viewer-script.ts",
       "src/mesh/viewer.ts"
@@ -2572,6 +2640,10 @@
       "src/browser/pinned.ts",
       "src/mesh/viewer.ts",
       "src/mesh/pinned-three.ts"
+    ],
+    "test/unit/mesh-zip.test.ts": [
+      "src/mesh/threemf.ts",
+      "src/mesh/zip.ts"
     ],
     "test/unit/nesting-scan.test.ts": [
       "src/nesting.ts",

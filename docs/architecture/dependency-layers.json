@@ -5721,6 +5721,95 @@
           "render"
         ]
       },
+      "src/mesh/backend-usda.ts": {
+        "description": "Renders a mesh source to one of the USD output formats. The reader checks the options: a STEP or IGES render takes",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "GlbDeps",
+              "readMeshes"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "LinearUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT",
+              "usdaByteLength",
+              "usdzByteLength",
+              "writeUsda",
+              "writeUsdz"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderUsd",
+          "render"
+        ],
+        "functions": [
+          "renderUsd",
+          "render"
+        ]
+      },
+      "src/mesh/backend-usdz.ts": {
+        "description": "Renders a CAD document, a STEP, IGES or BREP file, or an STL or glTF binary file, to a USD package. The worker calls",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "GlbDeps"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-usda.ts",
+            "imports": [
+              "renderUsd"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mesh/cad-build.ts": {
         "description": "Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The",
         "externalDependencies": [],
@@ -6283,7 +6372,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 40 symbols)",
+        "description": "Package entry point for mesh (re-exports 43 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -6346,6 +6435,22 @@
               "write3mf"
             ],
             "reExport": true
+          },
+          {
+            "file": "./usd.ts",
+            "imports": [
+              "writeUsda",
+              "writeUsdz"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./usd.ts",
+            "imports": [
+              "UsdOptions"
+            ],
+            "reExport": true,
+            "typeOnly": true
           },
           {
             "file": "./dxf.ts",
@@ -6460,6 +6565,9 @@
           "readMeshOptions",
           "writeStl",
           "write3mf",
+          "writeUsda",
+          "writeUsdz",
+          "UsdOptions",
           "writeDxf",
           "DFM_DEFAULTS",
           "supportArea",
@@ -6501,6 +6609,9 @@
           "readMeshOptions",
           "writeStl",
           "write3mf",
+          "writeUsda",
+          "writeUsdz",
+          "UsdOptions",
           "writeDxf",
           "DFM_DEFAULTS",
           "supportArea",
@@ -6851,6 +6962,12 @@
               "CadMesh"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./zip.ts",
+            "imports": [
+              "writeStoredZip"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -6863,6 +6980,75 @@
           "escapeAttribute",
           "threemfByteLength",
           "write3mf"
+        ]
+      },
+      "src/mesh/usd.ts": {
+        "description": "The USD writers of the mesh stage (design section \"USD output\"). The `usda` output is a Universal Scene Description",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
+            "file": "./glb.ts",
+            "imports": [
+              "DEFAULT_COLOUR",
+              "materialName",
+              "triangleGroups"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh",
+              "LinearUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./zip.ts",
+            "imports": [
+              "writeStoredZip"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "USD_METERS_PER_UNIT",
+          "floatText",
+          "usdIdentifier",
+          "uniqueIdentifier",
+          "escapeUsdString",
+          "usdaByteLength",
+          "usdzByteLength",
+          "writeUsda",
+          "writeUsdz"
+        ],
+        "interfaces": [
+          "UsdOptions"
+        ],
+        "functions": [
+          "floatText",
+          "usdIdentifier",
+          "uniqueIdentifier",
+          "escapeUsdString",
+          "usdaByteLength",
+          "usdzByteLength",
+          "writeUsda",
+          "writeUsdz"
+        ],
+        "constants": [
+          "USD_METERS_PER_UNIT"
         ]
       },
       "src/mesh/viewer-script.ts": {
@@ -6951,6 +7137,24 @@
           "possibleWallIntervals",
           "intersectsWallIntervals",
           "curvedNotchProfiles"
+        ]
+      },
+      "src/mesh/zip.ts": {
+        "description": "The ZIP writer of the mesh stage (design sections \"CAD\" and \"USD output\"). The archive holds stored entries only:",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "crc32",
+          "writeStoredZip"
+        ],
+        "interfaces": [
+          "ZipEntry"
+        ],
+        "functions": [
+          "crc32",
+          "writeStoredZip"
         ]
       }
     },
@@ -10829,6 +11033,8 @@
         "src/mesh/backend-png.ts",
         "src/mesh/backend-stl.ts",
         "src/mesh/backend-svg.ts",
+        "src/mesh/backend-usda.ts",
+        "src/mesh/backend-usdz.ts",
         "src/mesh/cad-build.ts",
         "src/mesh/cad-builder.ts",
         "src/mesh/cad-document.ts",
@@ -10851,9 +11057,11 @@
         "src/mesh/stl.ts",
         "src/mesh/structure.ts",
         "src/mesh/threemf.ts",
+        "src/mesh/usd.ts",
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",
-        "src/mesh/wall-clearance.ts"
+        "src/mesh/wall-clearance.ts",
+        "src/mesh/zip.ts"
       ]
     },
     {

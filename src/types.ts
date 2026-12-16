@@ -32,7 +32,7 @@ export const INPUT_TYPES = [
 export type InputType = (typeof INPUT_TYPES)[number];
 
 /** The output formats of the design. */
-export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md", "glb", "stl", "3mf", "dxf", "json"] as const;
+export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md", "glb", "stl", "3mf", "usda", "usdz", "dxf", "json"] as const;
 
 /** One output format of the design. */
 export type OutputFormat = (typeof OUTPUT_FORMATS)[number];

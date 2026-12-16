@@ -1,6 +1,6 @@
 /**
  * The 3MF writer of the mesh stage (design section "CAD"). The output is a 3MF Core package: a ZIP archive with
- * the parts `[Content_Types].xml`, `_rels/.rels` and `3D/3dmodel.model`. The writer stores each part without
+ * the parts `[Content_Types].xml`, `_rels/.rels` and `3D/3dmodel.model`. The ZIP module stores each part without
  * compression, with a fixed date, so the same meshes always give the same bytes.
  */
 import { RenderError } from "../errors.ts";
@@ -8,6 +8,7 @@ import { escapeXml } from "../svg/safe.ts";
 import { assertFinite } from "./finite.ts";
 import { DEFAULT_COLOUR, materialName, triangleGroups } from "./glb.ts";
 import type { CadMesh } from "./read.ts";
+import { writeStoredZip } from "./zip.ts";
 
 const XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>';
 
@@ -28,33 +29,11 @@ const MODEL_OPEN =
   XML_DECLARATION +
   '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">';
 
-/** The DOS date 1980-01-01 of every ZIP entry. The DOS time is 0. */
-const DOS_DATE = 0x0021;
-/** The ZIP version that a reader needs for a stored entry. */
-const ZIP_VERSION = 20;
-
 /**
  * The bytes that a size bound counts per vertex, per triangle, per mesh, per colour and per code unit of a name
  * (the longest escape, `&quot;`, has six bytes), and the fixed part.
  */
 const BOUND = { vertex: 120, triangle: 80, mesh: 200, colour: 100, nameUnit: 6, fixed: 4096 };
-
-const CRC_TABLE = (() => {
-  const table = new Uint32Array(256);
-  for (let n = 0; n < 256; n++) {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    table[n] = c >>> 0;
-  }
-  return table;
-})();
-
-/** The CRC-32 of the ZIP format. */
-function crc32(data: Uint8Array): number {
-  let crc = 0xffffffff;
-  for (const byte of data) crc = CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 8);
-  return (crc ^ 0xffffffff) >>> 0;
-}
 
 /**
  * Escapes a text for an attribute value of the 3MF model: the escape of `escapeXml`, and then a tab and a line
@@ -169,48 +148,9 @@ export function threemfByteLength(meshes: CadMesh[]): number {
  */
 export function write3mf(meshes: CadMesh[]): Uint8Array {
   const encoder = new TextEncoder();
-  const parts = [
-    { name: encoder.encode("[Content_Types].xml"), data: encoder.encode(CONTENT_TYPES) },
-    { name: encoder.encode("_rels/.rels"), data: encoder.encode(RELATIONSHIPS) },
-    { name: encoder.encode("3D/3dmodel.model"), data: encoder.encode(modelXml(meshes)) },
-  ];
-  const localSize = parts.reduce((n, f) => n + 30 + f.name.length + f.data.length, 0);
-  const centralSize = parts.reduce((n, f) => n + 46 + f.name.length, 0);
-  const bytes = new Uint8Array(localSize + centralSize + 22);
-  const view = new DataView(bytes.buffer);
-  const entries: { name: Uint8Array; crc: number; size: number; offset: number }[] = [];
-  let at = 0;
-  for (const { name, data } of parts) {
-    const crc = crc32(data);
-    entries.push({ name, crc, size: data.length, offset: at });
-    view.setUint32(at, 0x04034b50, true);
-    view.setUint16(at + 4, ZIP_VERSION, true);
-    view.setUint16(at + 12, DOS_DATE, true);
-    view.setUint32(at + 14, crc, true);
-    view.setUint32(at + 18, data.length, true);
-    view.setUint32(at + 22, data.length, true);
-    view.setUint16(at + 26, name.length, true);
-    bytes.set(name, at + 30);
-    bytes.set(data, at + 30 + name.length);
-    at += 30 + name.length + data.length;
-  }
-  for (const { name, crc, size, offset } of entries) {
-    view.setUint32(at, 0x02014b50, true);
-    view.setUint16(at + 4, ZIP_VERSION, true);
-    view.setUint16(at + 6, ZIP_VERSION, true);
-    view.setUint16(at + 14, DOS_DATE, true);
-    view.setUint32(at + 16, crc, true);
-    view.setUint32(at + 20, size, true);
-    view.setUint32(at + 24, size, true);
-    view.setUint16(at + 28, name.length, true);
-    view.setUint32(at + 42, offset, true);
-    bytes.set(name, at + 46);
-    at += 46 + name.length;
-  }
-  view.setUint32(at, 0x06054b50, true);
-  view.setUint16(at + 8, entries.length, true);
-  view.setUint16(at + 10, entries.length, true);
-  view.setUint32(at + 12, centralSize, true);
-  view.setUint32(at + 16, localSize, true);
-  return bytes;
+  return writeStoredZip([
+    { name: "[Content_Types].xml", data: encoder.encode(CONTENT_TYPES) },
+    { name: "_rels/.rels", data: encoder.encode(RELATIONSHIPS) },
+    { name: "3D/3dmodel.model", data: encoder.encode(modelXml(meshes)) },
+  ]);
 }

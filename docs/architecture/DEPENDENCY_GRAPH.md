@@ -61,7 +61,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 7 files
 - **mermaid**: 15 files
-- **mesh**: 35 files
+- **mesh**: 39 files
 - **newick**: 8 files
 - **plot**: 13 files
 - **raster**: 2 files
@@ -1931,6 +1931,36 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/backend-usda.ts` - Renders a mesh source to one of the USD output formats. The reader checks the options: a STEP or IGES render takes
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `GlbDeps, readMeshes` | Import |
+| `./read.ts` | `LinearUnit` | Import (type-only) |
+| `./usd.ts` | `USD_METERS_PER_UNIT, usdaByteLength, usdzByteLength, writeUsda, writeUsdz` | Import |
+
+**Exports:**
+- Functions: `renderUsd`, `render`
+
+---
+
+### `src/mesh/backend-usdz.ts` - Renders a CAD document, a STEP, IGES or BREP file, or an STL or glTF binary file, to a USD package. The worker calls
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `GlbDeps` | Import (type-only) |
+| `./backend-usda.ts` | `renderUsd` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/mesh/cad-build.ts` - Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The
 
 **Internal Dependencies:**
@@ -2109,7 +2139,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 40 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 43 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2122,6 +2152,8 @@ The codebase is organized into the following modules:
 | `./backend-glb.ts` | `readMeshOptions` | Re-export |
 | `./stl.ts` | `writeStl` | Re-export |
 | `./threemf.ts` | `write3mf` | Re-export |
+| `./usd.ts` | `writeUsda, writeUsdz` | Re-export |
+| `./usd.ts` | `UsdOptions` | Re-export (type-only) |
 | `./dxf.ts` | `writeDxf` | Re-export |
 | `./dfm.ts` | `DFM_DEFAULTS, supportArea, writeDfmReport` | Re-export |
 | `./dfm.ts` | `DfmOptions` | Re-export (type-only) |
@@ -2139,11 +2171,11 @@ The codebase is organized into the following modules:
 
   ```text
   readCad, readStl, readGlb, CadFormat, CadFace, CadMesh, LinearUnit, writeGlb, readMeshOptions,
-  writeStl, write3mf, writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions,
-  checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS,
-  type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes, measureCad, sizeCad,
-  WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews, ThinSection, chooseScale,
-  writeCadDrawingSvg, DrawingOptions, cad, solidNodes
+  writeStl, write3mf, writeUsda, writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea,
+  writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS,
+  MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes,
+  measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews,
+  ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad, solidNodes
   ```
 
 
@@ -2285,9 +2317,28 @@ The codebase is organized into the following modules:
 | `./finite.ts` | `assertFinite` | Import |
 | `./glb.ts` | `DEFAULT_COLOUR, materialName, triangleGroups` | Import |
 | `./read.ts` | `CadMesh` | Import (type-only) |
+| `./zip.ts` | `writeStoredZip` | Import |
 
 **Exports:**
 - Functions: `escapeAttribute`, `threemfByteLength`, `write3mf`
+
+---
+
+### `src/mesh/usd.ts` - The USD writers of the mesh stage (design section "USD output"). The `usda` output is a Universal Scene Description
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./finite.ts` | `assertFinite` | Import |
+| `./glb.ts` | `DEFAULT_COLOUR, materialName, triangleGroups` | Import |
+| `./read.ts` | `CadMesh, LinearUnit` | Import (type-only) |
+| `./zip.ts` | `writeStoredZip` | Import |
+
+**Exports:**
+- Interfaces: `UsdOptions`
+- Functions: `floatText`, `usdIdentifier`, `uniqueIdentifier`, `escapeUsdString`, `usdaByteLength`, `usdzByteLength`, `writeUsda`, `writeUsdz`
+- Constants: `USD_METERS_PER_UNIT`
 
 ---
 
@@ -2324,6 +2375,14 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `WallProjection`, `CurvedNotchProfiles`
 - Functions: `possibleWallIntervals`, `intersectsWallIntervals`, `curvedNotchProfiles`
+
+---
+
+### `src/mesh/zip.ts` - The ZIP writer of the mesh stage (design sections "CAD" and "USD output"). The archive holds stored entries only:
+
+**Exports:**
+- Interfaces: `ZipEntry`
+- Functions: `crc32`, `writeStoredZip`
 
 ---
 
@@ -3561,23 +3620,24 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 89 files |
-| `src/worker/protocol` | 4 files | 60 files |
+| `src/errors` | 0 files | 91 files |
+| `src/worker/protocol` | 4 files | 62 files |
 | `src/graph/text` | 1 file | 33 files |
 | `src/svg/safe` | 1 file | 23 files |
 | `src/browser/render` | 12 files | 8 files |
 | `src/mermaid/browser` | 6 files | 14 files |
+| `src/mesh/backend-glb` | 8 files | 12 files |
 | `src/check/stages` | 17 files | 2 files |
 | `src/browser/backend-svg-image` | 18 files | 0 files |
 | `src/graph/backend-png` | 8 files | 10 files |
-| `src/mesh/backend-glb` | 8 files | 10 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/browser/input` | 1 file | 14 files |
 | `src/mermaid/common` | 3 files | 12 files |
+| `src/mesh/index` | 15 files | 0 files |
 | `src/options` | 6 files | 9 files |
 | `src/graph/dot` | 5 files | 9 files |
-| `src/mesh/index` | 14 files | 0 files |
 | `src/nesting` | 1 file | 13 files |
+| `src/mesh/read` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/markdown/blocks` | 11 files | 1 file |
@@ -3585,7 +3645,6 @@ The codebase is organized into the following modules:
 | `src/types` | 3 files | 9 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
-| `src/mesh/read` | 3 files | 8 files |
 | `src/plot/backend-svg` | 5 files | 6 files |
 | `src/plot/plotter` | 4 files | 7 files |
 | `src/tex/stage` | 7 files | 4 files |
@@ -3597,10 +3656,10 @@ The codebase is organized into the following modules:
 | `src/worker/run` | 9 files | 1 file |
 | `src/mermaid/sequence` | 4 files | 5 files |
 | `src/mesh/backend-pdf` | 8 files | 1 file |
+| `src/mesh/finite` | 1 file | 8 files |
 | `src/newick/render` | 5 files | 4 files |
 | `src/scan-work` | 0 files | 9 files |
 | `src/structure/write` | 3 files | 6 files |
-| `src/browser/profile` | 2 files | 6 files |
 
 ---
 
@@ -3750,7 +3809,7 @@ graph TD
         N87[backend-png]
         N88[backend-stl]
         N89[backend-svg]
-        N90[...25 more]
+        N90[...29 more]
     end
 
     subgraph Newick
@@ -3942,17 +4001,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 614 |
+| Total Source Files | 620 |
 | Subsystems | 25 |
-| Total Lines of Code | 82732 |
-| Total Exports | 1551 |
-| Total Re-exports | 343 |
+| Total Lines of Code | 83941 |
+| Total Exports | 1570 |
+| Total Re-exports | 346 |
 | Total Classes | 13 |
-| Total Interfaces | 270 |
-| Total Functions | 648 |
+| Total Interfaces | 272 |
+| Total Functions | 661 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 209 |
+| Type-only Imports | 217 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
