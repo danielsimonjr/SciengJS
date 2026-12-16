@@ -1,0 +1,76 @@
+{
+  "mutants": [
+    {
+      "id": "tr-1",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "  if (std.input === undefined || std.output === undefined) {",
+      "replacement": "  if (std.input === undefined && std.output === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "tr-2",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "  if (std.input === undefined || std.output === undefined) {",
+      "replacement": "  if (std.input === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "tr-3",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "    throw new RenderError(\"E_INTERNAL\", \"the engine symbol table has no input or output file\");",
+      "replacement": "    throw new RenderError(\"E_INPUT\", \"the engine symbol table has no input or output file\");",
+      "equivalent": null
+    },
+    {
+      "id": "tr-4",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "    if (e instanceof ExitSignal) exit = e.code;",
+      "replacement": "    if (e instanceof ExitSignal) exit = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "tr-5",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "    else if (e instanceof RangeError) throw new RenderError(\"E_LIMIT\", `the TeX engine ran out of stack: ${e.message}`);",
+      "replacement": "    else if (e instanceof TypeError) throw new RenderError(\"E_LIMIT\", `the TeX engine ran out of stack: ${e.message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "tr-6",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "    else throw new RenderError(\"E_INTERNAL\", `the TeX engine failed: ${e instanceof Error ? e.message : String(e)}`);",
+      "replacement": "    else throw new RenderError(\"E_LIMIT\", `the TeX engine failed: ${e instanceof Error ? e.message : String(e)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "tr-7",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "        throw new ExitSignal(code);",
+      "replacement": "        throw new ExitSignal(0);",
+      "equivalent": null
+    },
+    {
+      "id": "tr-8",
+      "file": "src/tex/run.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "  let exit = 0;",
+      "replacement": "  let exit = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tw-1",
+      "file": "src/tex/wasm.ts",
+      "test": "test/unit/tex-run.test.ts",
+      "original": "  return api.instantiate(module, imports);",
+      "replacement": "  return api.instantiate(module, { env: {} });",
+      "equivalent": null
+    }
+  ]
+}

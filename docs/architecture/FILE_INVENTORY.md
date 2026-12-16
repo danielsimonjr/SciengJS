@@ -263,7 +263,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/mutation-ci.test.mjs` | (root) | tests | test | 94 |
 | `test/scripts/mutation-plan.test.mjs` | (root) | tests | test | 93 |
 | `test/scripts/own-temp-child.test.mjs` | (root) | tests | test | 82 |
-| `test/scripts/package-scripts.test.mjs` | (root) | tests | test | 65 |
+| `test/scripts/package-scripts.test.mjs` | (root) | tests | test | 105 |
 | `test/scripts/pin-literals.test.mjs` | (root) | tests | test | 108 |
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 848 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
