@@ -1,23 +1,27 @@
 {
   "metadata": {
-    "totalSourceFiles": 186,
-    "totalTestFiles": 255,
-    "testedCount": 148,
-    "untestedCount": 38,
-    "coveragePercent": "79.6",
+    "totalSourceFiles": 194,
+    "totalTestFiles": 261,
+    "testedCount": 152,
+    "untestedCount": 42,
+    "coveragePercent": "78.4",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 186,
-      "testedActive": 148,
-      "activeUntested": 38,
+      "activeFiles": 194,
+      "testedActive": 152,
+      "activeUntested": 42,
       "excludedTotal": 0,
-      "percent": "79.6",
+      "percent": "78.4",
       "breakdown": {
-        "active_untested": 38
+        "active_untested": 42
       }
     }
   },
   "untestedFiles": [
+    "src/bpmn/backend-pdf.ts",
+    "src/bpmn/backend-png.ts",
+    "src/bpmn/backend-svg.ts",
+    "src/bpmn/index.ts",
     "src/browser/backend-svg-image.ts",
     "src/browser/index.ts",
     "src/check/backend.ts",
@@ -60,6 +64,10 @@
   "testedFiles": [
     "src/assets.ts",
     "src/batch.ts",
+    "src/bpmn/dot.ts",
+    "src/bpmn/model.ts",
+    "src/bpmn/render.ts",
+    "src/bpmn/xml.ts",
     "src/browser/backend-pdf.ts",
     "src/browser/backend-png.ts",
     "src/browser/cdp.ts",
@@ -213,6 +221,27 @@
     ],
     "src/batch.ts": [
       "test/unit/render-all.test.ts"
+    ],
+    "src/bpmn/backend-pdf.ts": [],
+    "src/bpmn/backend-png.ts": [],
+    "src/bpmn/backend-svg.ts": [],
+    "src/bpmn/dot.ts": [
+      "test/unit/bpmn-dot.test.ts"
+    ],
+    "src/bpmn/index.ts": [],
+    "src/bpmn/model.ts": [
+      "test/unit/bpmn-corpus.test.ts",
+      "test/unit/bpmn-dot.test.ts",
+      "test/unit/bpmn-linear-scan.test.ts",
+      "test/unit/bpmn-model.test.ts"
+    ],
+    "src/bpmn/render.ts": [
+      "test/unit/bpmn-corpus.test.ts",
+      "test/unit/bpmn-dot.test.ts"
+    ],
+    "src/bpmn/xml.ts": [
+      "test/unit/bpmn-linear-scan.test.ts",
+      "test/unit/bpmn-xml.test.ts"
     ],
     "src/browser/backend-pdf.ts": [
       "test/unit/browser-element.test.ts",
@@ -938,6 +967,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/nesting.ts": [
+      "test/unit/bpmn-xml.test.ts",
       "test/unit/chem-source.test.ts",
       "test/unit/markdown-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
@@ -1138,6 +1168,7 @@
       "test/unit/tex-detect-scale.test.ts"
     ],
     "src/scan-work.ts": [
+      "test/unit/bpmn-linear-scan.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mesh-dfm-cost.test.ts",
@@ -1798,6 +1829,28 @@
     "test/unit/assets.test.ts": [
       "src/assets.ts",
       "src/config.ts"
+    ],
+    "test/unit/bpmn-backends.test.ts": [],
+    "test/unit/bpmn-corpus.test.ts": [
+      "src/bpmn/model.ts",
+      "src/bpmn/render.ts"
+    ],
+    "test/unit/bpmn-dot.test.ts": [
+      "src/bpmn/dot.ts",
+      "src/bpmn/model.ts",
+      "src/bpmn/render.ts"
+    ],
+    "test/unit/bpmn-linear-scan.test.ts": [
+      "src/bpmn/model.ts",
+      "src/bpmn/xml.ts",
+      "src/scan-work.ts"
+    ],
+    "test/unit/bpmn-model.test.ts": [
+      "src/bpmn/model.ts"
+    ],
+    "test/unit/bpmn-xml.test.ts": [
+      "src/bpmn/xml.ts",
+      "src/nesting.ts"
     ],
     "test/unit/browser-capture.test.ts": [
       "src/browser/cdp.ts",
@@ -2893,6 +2946,22 @@
     ]
   },
   "classifiedUntested": [
+    {
+      "file": "src/bpmn/backend-pdf.ts",
+      "category": null
+    },
+    {
+      "file": "src/bpmn/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/bpmn/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/bpmn/index.ts",
+      "category": null
+    },
     {
       "file": "src/browser/backend-svg-image.ts",
       "category": null

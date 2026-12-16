@@ -44,6 +44,7 @@ const SVG_SOURCES: [InputType, string][] = [
   ["csv", "t,v\n1,2\n2,1\n3,3"],
   ["tsv", "t\tv\n1\t2\n2\t1\n3\t3"],
   ["sysml", "part def Vehicle; part def Engine;"],
+  ["bpmn", '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="A"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>'],
   ["wavedrom", '{"signal":[{"name":"clk","wave":"p..."},{"name":"d","wave":"01.0"}]}'],
   ["mermaid", "classDiagram\nclass Animal\nclass Dog\nAnimal <|-- Dog"],
 ];

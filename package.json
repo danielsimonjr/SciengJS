@@ -57,6 +57,10 @@
       "types": "./dist/wavedrom/index.d.ts",
       "default": "./dist/wavedrom/index.js"
     },
+    "./bpmn": {
+      "types": "./dist/bpmn/index.d.ts",
+      "default": "./dist/bpmn/index.js"
+    },
     "./tex": {
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"

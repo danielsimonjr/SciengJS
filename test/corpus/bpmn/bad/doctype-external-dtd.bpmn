@@ -1,0 +1,4 @@
+<!DOCTYPE definitions SYSTEM "http://example.invalid/bpmn.dtd">
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <process id="p"><task id="a"/></process>
+</definitions>

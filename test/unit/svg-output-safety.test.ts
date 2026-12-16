@@ -68,6 +68,7 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     source: `requirement def Limit { attribute k = ${sysmlString(p)}; }\nrequirement r : Limit;\npart def V;\nsatisfy r by V;`,
     options: { view: "requirements" },
   }),
+  bpmn: (p) => ({ type: "bpmn", source: bpmnSource(p) }),
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
@@ -86,6 +87,23 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     source: JSON.stringify({ signal: [[p.slice(0, 256), { name: p.slice(0, 256), wave: "=3x", data: [p.slice(0, 256), p.slice(0, 256)] }]], [p.slice(0, 64)]: p }),
   }),
 };
+
+/** An XML attribute value that the reader decodes to the payload. A tab and a line end are references, so the name keeps them. */
+const xmlValue = (p: string): string =>
+  p.replace(/[&<>"\t\r\n]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** A BPMN source that puts the payload into each name that the stage draws. A payload with a character that XML forbids rejects. */
+function bpmnSource(p: string): string {
+  const v = xmlValue(p);
+  return (
+    `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process id="p" name="${v}">` +
+    `<startEvent id="s" name="${v}"/><task id="t" name="${v}"/><callActivity id="c" name="${v}"/><exclusiveGateway id="g" name="${v}"/>` +
+    `<subProcess id="u" name="${v}"><task id="i" name="${v}"/></subProcess><subProcess id="e" name="${v}"/>` +
+    `<boundaryEvent id="b" name="${v}" attachedToRef="t"/><endEvent id="x" name="${v}"/>` +
+    `<sequenceFlow name="${v}" sourceRef="s" targetRef="t"/><sequenceFlow name="${v}" sourceRef="t" targetRef="u"/>` +
+    `<sequenceFlow name="${v}" sourceRef="g" targetRef="x"/></process></definitions>`
+  );
+}
 
 async function resvgError(svg: string): Promise<string> {
   try {
@@ -214,7 +232,9 @@ describe("the payload matrix", () => {
       }
       if (process.env.SVG_SAFETY_COUNTS) console.log(`${stage}: ${rendered} rendered, ${PAYLOADS.length - rendered} rejected`);
       expect(faults).toEqual([]);
-      expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - 3);
+      // The strict XML reader of the BPMN stage rejects the three payloads with a character that XML forbids, and the
+      // payload that is longer than an attribute value can be.
+      expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - (stage === "bpmn" ? 4 : 3));
     }, LIMITS.payloadMatrixTestMs);
   }
 });

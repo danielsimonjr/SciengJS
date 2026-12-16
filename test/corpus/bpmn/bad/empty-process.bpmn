@@ -1,0 +1,5 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <process id="p">
+    <documentation>No element.</documentation>
+  </process>
+</definitions>

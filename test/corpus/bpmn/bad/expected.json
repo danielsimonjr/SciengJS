@@ -1,0 +1,206 @@
+{
+  "ampersand.bpmn": {
+    "code": "E_INPUT",
+    "column": 26,
+    "line": 4
+  },
+  "attribute-count.bpmn": {
+    "code": "E_LIMIT",
+    "column": 512,
+    "line": 4
+  },
+  "attribute-length.bpmn": {
+    "code": "E_LIMIT",
+    "column": 23,
+    "line": 4
+  },
+  "attribute-less-than.bpmn": {
+    "code": "E_INPUT",
+    "column": 25,
+    "line": 4
+  },
+  "boundary-no-host.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "cdata-end-in-text.bpmn": {
+    "code": "E_INPUT",
+    "column": 22,
+    "line": 4
+  },
+  "character-reference-control.bpmn": {
+    "code": "E_INPUT",
+    "column": 25,
+    "line": 4
+  },
+  "character-reference-forbidden.bpmn": {
+    "code": "E_INPUT",
+    "column": 25,
+    "line": 4
+  },
+  "comment-double-hyphen.bpmn": {
+    "code": "E_INPUT",
+    "column": 12,
+    "line": 4
+  },
+  "control-character.bpmn": {
+    "code": "E_INPUT",
+    "column": 25,
+    "line": 4
+  },
+  "doctype-entity-expansion.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "doctype-external-dtd.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "doctype-external-entity.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "doctype.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "duplicate-attribute-namespace.bpmn": {
+    "code": "E_INPUT",
+    "column": 29,
+    "line": 4
+  },
+  "duplicate-attribute.bpmn": {
+    "code": "E_INPUT",
+    "column": 27,
+    "line": 4
+  },
+  "duplicate-id.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "empty-process.bpmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 2
+  },
+  "empty.bpmn": {
+    "code": "E_INPUT",
+    "line": 1
+  },
+  "entity-declaration.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "entity-reference-text.bpmn": {
+    "code": "E_INPUT",
+    "column": 20,
+    "line": 4
+  },
+  "entity-reference.bpmn": {
+    "code": "E_INPUT",
+    "column": 25,
+    "line": 4
+  },
+  "flow-missing-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "flow-no-source.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "flow-no-target.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "flow-to-data-object.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 6
+  },
+  "mismatched-tag.bpmn": {
+    "code": "E_INPUT",
+    "column": 27,
+    "line": 4
+  },
+  "name-length.bpmn": {
+    "code": "E_LIMIT",
+    "column": 6,
+    "line": 4
+  },
+  "nesting.bpmn": {
+    "code": "E_LIMIT",
+    "column": 1,
+    "line": 257
+  },
+  "no-process.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "not-bpmn.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "processing-instruction.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "second-root.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 4
+  },
+  "stylesheet-instruction.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "text-length.bpmn": {
+    "code": "E_LIMIT",
+    "column": 20,
+    "line": 4
+  },
+  "text-outside-root.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 4
+  },
+  "unbound-prefix.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "unclosed-root.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "unclosed-tag.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 4
+  },
+  "wrong-namespace.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "xml-version.bpmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  }
+}

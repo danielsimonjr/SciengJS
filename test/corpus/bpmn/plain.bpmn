@@ -1,0 +1,22 @@
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="urn:sciengjs:corpus">
+  <!-- No prefix: the default namespace is the namespace of BPMN. Each name has a character that needs an escape. -->
+  <process id="p" name='Names &amp; "escapes" &lt;1&gt;'>
+    <documentation><![CDATA[A note with <markup> & an ampersand.]]></documentation>
+    <startEvent id="s" name="a &lt;b&gt; &amp; c"/>
+    <task id="t1" name="Line one&#10;Line two"/>
+    <task id="t2" name='Say "yes" or &apos;no&apos;'/>
+    <userTask id="t3" name="Path C:\temp\new [x] {y} |z|"/>
+    <serviceTask id="t4" name="dT &gt;= 5 degC"/>
+    <task id="t5"/>
+    <exclusiveGateway id="g" name="&lt;script&gt;alert(1)&lt;/script&gt;"/>
+    <endEvent id="e" name="100 %"/>
+    <sequenceFlow sourceRef="s" targetRef="t1"/>
+    <sequenceFlow sourceRef="t1" targetRef="t2" name="a -&gt; b"/>
+    <sequenceFlow sourceRef="t2" targetRef="t3" name="&quot;, color=red, label=&quot;"/>
+    <sequenceFlow sourceRef="t3" targetRef="t4"/>
+    <sequenceFlow sourceRef="t4" targetRef="t5"/>
+    <sequenceFlow sourceRef="t5" targetRef="g"/>
+    <sequenceFlow sourceRef="g" targetRef="e" name="ok\n"/>
+    <sequenceFlow sourceRef="g" targetRef="t1" name="again"/>
+  </process>
+</definitions>

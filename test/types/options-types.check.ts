@@ -59,6 +59,12 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "wavedrom", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error a number given as a text
   void render({ type: "wavedrom", source: "", format: "png", options: { scale: "2" } });
+  // bpmn
+  void render({ type: "bpmn", source: "", format: "png", options: { scale: 2 } });
+  // @ts-expect-error bpmn:svg takes no option
+  void render({ type: "bpmn", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error an unknown name
+  void render({ type: "bpmn", source: "", format: "pdf", options: { view: "bdd" } });
 
   // step
   void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });

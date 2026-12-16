@@ -171,6 +171,11 @@ export const DEFAULT_REGISTRY: Registry = {
   "stl:jpeg": { backend: "mesh/stl+viewer+browser/chromium", moduleUrl: backendUrl("mesh/backend-png") },
   "glb:jpeg": { backend: "mesh/gltf+viewer+browser/chromium", moduleUrl: backendUrl("mesh/backend-png") },
   "cad:jpeg": { backend: "mesh/manifold+viewer+browser/chromium", moduleUrl: backendUrl("mesh/backend-png") },
+  "bpmn:svg": { backend: "bpmn/graph", moduleUrl: backendUrl("bpmn/backend-svg") },
+  "bpmn:png": { backend: "bpmn/graph+raster/resvg", moduleUrl: backendUrl("bpmn/backend-png") },
+  "bpmn:pdf": { backend: "bpmn/graph+browser/chromium", moduleUrl: backendUrl("bpmn/backend-pdf") },
+  "bpmn:webp": { backend: "bpmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "bpmn:jpeg": { backend: "bpmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
 };
 
 /** Builds the registry key of a pair. */

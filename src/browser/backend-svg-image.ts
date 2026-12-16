@@ -25,6 +25,7 @@ export const SVG_BACKENDS: Partial<Record<InputType, () => Promise<SvgBackend>>>
   mol: () => import("../chem/backend-svg.ts"),
   sysml: () => import("../sysml/backend-svg.ts"),
   wavedrom: () => import("../wavedrom/backend-svg.ts"),
+  bpmn: () => import("../bpmn/backend-svg.ts"),
 };
 
 /**

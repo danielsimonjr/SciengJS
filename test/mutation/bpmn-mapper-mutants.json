@@ -1,0 +1,476 @@
+{
+  "mutants": [
+    {
+      "id": "bm-1",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "export const BPMN_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/MODEL\";",
+      "replacement": "export const BPMN_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/MODEL/\";",
+      "equivalent": null
+    },
+    {
+      "id": "bm-2",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "const DIAGRAM_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/DI\";",
+      "replacement": "const DIAGRAM_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/MODEL\";",
+      "equivalent": null
+    },
+    {
+      "id": "bm-3",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "\"businessRuleTask\", \"sendTask\", \"receiveTask\"]",
+      "replacement": "\"businessRuleTask\", \"sendTask\"]",
+      "equivalent": null
+    },
+    {
+      "id": "bm-4",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  [\"intermediateThrowEvent\", \"intermediate\"],\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-5",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  [\"endEvent\", \"end\"],",
+      "replacement": "  [\"endEvent\", \"start\"],",
+      "equivalent": null
+    },
+    {
+      "id": "bm-6",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  [\"boundaryEvent\", \"intermediate\"],\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-7",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  [\"inclusiveGateway\", \"O\"],",
+      "replacement": "  [\"inclusiveGateway\", \"X\"],",
+      "equivalent": null
+    },
+    {
+      "id": "bm-8",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  [\"complexGateway\", \"*\"],\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-9",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "new Set([\"subProcess\", \"transaction\", \"adHocSubProcess\"])",
+      "replacement": "new Set([\"subProcess\", \"transaction\"])",
+      "equivalent": null
+    },
+    {
+      "id": "bm-10",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  \"extensionElements\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-11",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  \"outgoing\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-12",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  \"standardLoopCharacteristics\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-13",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "element.namespace === BPMN_NAMESPACE && element.local === local;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-14",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  if (!isBpmn(root, \"definitions\")) fail(root, `the root element must be definitions in the namespace ${BPMN_NAMESPACE}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-15",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  const process = processes[0];",
+      "replacement": "  const process = processes[processes.length - 1];",
+      "equivalent": null
+    },
+    {
+      "id": "bm-16",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  if (process === undefined) return fail(root, \"the file holds no process\");",
+      "replacement": "  if (process === undefined) return fail(root.children[0] ?? root, \"the file holds no process\");",
+      "equivalent": null
+    },
+    {
+      "id": "bm-17",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  if (processes.length > 1) warnings.push(",
+      "replacement": "  if (processes.length > 2) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bm-18",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "child.namespace === DIAGRAM_NAMESPACE && child.local === \"BPMNDiagram\"",
+      "replacement": "child.local === \"BPMNDiagram\"",
+      "equivalent": null
+    },
+    {
+      "id": "bm-19",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      const known = child.namespace === BPMN_NAMESPACE;",
+      "replacement": "      const known = true;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-20",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      if (known && local === \"sequenceFlow\") {",
+      "replacement": "      if (local === \"sequenceFlow\") {",
+      "equivalent": null
+    },
+    {
+      "id": "bm-21",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "        if (known && local === \"laneSet\") lanes = true;",
+      "replacement": "        if (local === \"laneSet\") lanes = true;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-22",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "        else if (!known || !NO_SHAPE.has(local)) {",
+      "replacement": "        else if (!NO_SHAPE.has(local)) {",
+      "equivalent": null
+    },
+    {
+      "id": "bm-23",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "          const name = `{${child.namespace}}${local}`;",
+      "replacement": "          const name = local;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-24",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "          else entry.count += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-25",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "        if (keys.has(id)) fail(child, `the id \"${shownName(id)}\" is on two elements of the process`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-26",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "`the id \"${shownName(id)}\" is on two",
+      "replacement": "`the id \"${id}\" is on two",
+      "equivalent": null
+    },
+    {
+      "id": "bm-27",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      if (marker !== undefined) node.marker = marker;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-28",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      if (local === \"boundaryEvent\") boundaries.push({ element: child, key });\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-29",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      if (kind === \"subprocess\") node.nodes = readContainer(child);",
+      "replacement": "      if (kind === \"subprocess\") node.nodes = [];",
+      "equivalent": null
+    },
+    {
+      "id": "bm-30",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      nodes.push(node);\n      if (kind === \"subprocess\")",
+      "replacement": "      if (kind === \"subprocess\")",
+      "equivalent": null
+    },
+    {
+      "id": "bm-31",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  if (nodes.length === 0) fail(process, \"the process holds no element that the engine draws\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-32",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "    if (id === undefined) return fail(element, `the ${element.local} has no ${attribute}`);",
+      "replacement": "    if (id === undefined) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-33",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "    if (key === undefined) return fail(element, `the ${attribute} \"${shownName(id)}\" of the",
+      "replacement": "    if (key === undefined) return fail(element, `the ${attribute} \"${id}\" of the",
+      "equivalent": null
+    },
+    {
+      "id": "bm-34",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "    source: reference(element, \"sourceRef\"),\n    target: reference(element, \"targetRef\"),",
+      "replacement": "    source: reference(element, \"targetRef\"),\n    target: reference(element, \"sourceRef\"),",
+      "equivalent": null
+    },
+    {
+      "id": "bm-35",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "host: reference(element, \"attachedToRef\") }));",
+      "replacement": "host: reference(element, \"id\") }));",
+      "equivalent": null
+    },
+    {
+      "id": "bm-36",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  if (lanes) warnings.push(\"the engine draws no lane\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-37",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "  const warnings = [...document.warnings];",
+      "replacement": "  const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "bm-38",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "return { name: xmlAttribute(process, \"name\") ?? \"\", nodes,",
+      "replacement": "return { name: xmlAttribute(root, \"name\") ?? \"\", nodes,",
+      "equivalent": null
+    },
+    {
+      "id": "bm-39",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      const id = xmlAttribute(child, \"id\");\n      if (id !== undefined) {",
+      "replacement": "      const id = xmlAttribute(child, \"id\") ?? \"\";\n      if (id !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "bm-40",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-model.test.ts",
+      "original": "      const key = nextKey;\n      nextKey += 1;",
+      "replacement": "      const key = nextKey;\n      nextKey += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-41",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": ".replace(/&/g, \"&amp;\")",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-42",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\")",
+      "replacement": ".replace(/\\n/g, \"\\\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "bm-43",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": ".replace(/\\t/g, \" \")}\"`;",
+      "replacement": "}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-44",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "return `\"${escapeDot(text)",
+      "replacement": "return `\"${(text)",
+      "equivalent": null
+    },
+    {
+      "id": "bm-45",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "  return name === \"\" ? \"\" : `, xlabel=${quoted(name)}`;",
+      "replacement": "  return `, xlabel=${quoted(name)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-46",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "  return node.nodes !== undefined && node.nodes.length > 0;",
+      "replacement": "  return node.nodes !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-47",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "penwidth=3, label=${quoted(node.name)}];`;",
+      "replacement": "label=${quoted(node.name)}];`;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-48",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "node.name === \"\" ? \"[+]\" : `${node.name}\\n[+]`",
+      "replacement": "`${node.name}\\n[+]`",
+      "equivalent": null
+    },
+    {
+      "id": "bm-49",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "width=0.4, penwidth=3, label=\"\"${sideLabel(node.name)}];`;",
+      "replacement": "width=0.4, label=\"\"${sideLabel(node.name)}];`;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-50",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "shape=doublecircle,",
+      "replacement": "shape=circle,",
+      "equivalent": null
+    },
+    {
+      "id": "bm-51",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "label=\"${node.marker}\"",
+      "replacement": "label=\"X\"",
+      "equivalent": null
+    },
+    {
+      "id": "bm-52",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "  if (model.name !== \"\") out.push(",
+      "replacement": "  if (true) out.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bm-53",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "    return ends.get(nodes[0]!.key)!.node;",
+      "replacement": "    return ends.get(nodes[nodes.length - 1]!.key)!.node;",
+      "equivalent": null
+    },
+    {
+      "id": "bm-54",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "    if (tail.cluster !== undefined) attributes.push(`ltail=${tail.cluster}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-55",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "    if (head.cluster !== undefined) attributes.push(`lhead=${head.cluster}`);",
+      "replacement": "    if (head.cluster !== undefined) attributes.push(`lhead=${tail.cluster}`);",
+      "equivalent": null
+    },
+    {
+      "id": "bm-56",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "flow.name === \"\" ? [] : [`label=${quoted(flow.name)}`]",
+      "replacement": "[`label=${quoted(flow.name)}`]",
+      "equivalent": null
+    },
+    {
+      "id": "bm-57",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "edge(attachment.host, attachment.event, [\"style=dotted\", \"arrowhead=none\"]);",
+      "replacement": "edge(attachment.event, attachment.host, [\"style=dotted\", \"arrowhead=none\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "bm-58",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "\"  compound=true;\", ",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bm-59",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-dot.test.ts",
+      "original": "`${indent}  label=${quoted(node.name)};`);",
+      "replacement": "`${indent}  label=\"${node.name}\";`);",
+      "equivalent": null
+    }
+  ]
+}

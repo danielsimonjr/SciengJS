@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!DOCTYPE definitions [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <process id="p"><task id="a" name="&xxe;"/></process>
+</definitions>

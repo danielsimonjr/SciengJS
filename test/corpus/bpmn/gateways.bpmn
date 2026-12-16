@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Each gateway kind and each event kind, with the prefix bpmn2. -->
+<bpmn2:definitions xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs" targetNamespace="urn:sciengjs:corpus">
+  <bpmn2:process id="claim" name="Claim handling">
+    <bpmn2:startEvent id="start" name="Claim arrives"/>
+    <bpmn2:parallelGateway id="split"/>
+    <bpmn2:businessRuleTask id="rate" name="Rate the claim"/>
+    <bpmn2:scriptTask id="log" name="Write the log">
+      <bpmn2:script><![CDATA[if (a < b && c > d) { log("<claim>"); }]]></bpmn2:script>
+    </bpmn2:scriptTask>
+    <bpmn2:parallelGateway id="join"/>
+    <bpmn2:inclusiveGateway id="notify" name="Who gets a message?"/>
+    <bpmn2:sendTask id="mail" name="Send a letter"/>
+    <bpmn2:sendTask id="call" name="Call the customer"/>
+    <bpmn2:inclusiveGateway id="merge"/>
+    <bpmn2:eventBasedGateway id="wait"/>
+    <bpmn2:intermediateCatchEvent id="answer" name="Answer arrives">
+      <bpmn2:messageEventDefinition/>
+    </bpmn2:intermediateCatchEvent>
+    <bpmn2:intermediateCatchEvent id="timeout" name="30 days">
+      <bpmn2:timerEventDefinition>
+        <bpmn2:timeDuration xsi:type="bpmn2:tFormalExpression">P30D</bpmn2:timeDuration>
+      </bpmn2:timerEventDefinition>
+    </bpmn2:intermediateCatchEvent>
+    <bpmn2:intermediateThrowEvent id="escalate" name="Escalation"/>
+    <bpmn2:complexGateway id="close"/>
+    <bpmn2:endEvent id="end" name="Claim closed"/>
+    <bpmn2:sequenceFlow sourceRef="start" targetRef="split"/>
+    <bpmn2:sequenceFlow sourceRef="split" targetRef="rate"/>
+    <bpmn2:sequenceFlow sourceRef="split" targetRef="log"/>
+    <bpmn2:sequenceFlow sourceRef="rate" targetRef="join"/>
+    <bpmn2:sequenceFlow sourceRef="log" targetRef="join"/>
+    <bpmn2:sequenceFlow sourceRef="join" targetRef="notify"/>
+    <bpmn2:sequenceFlow name="by post" sourceRef="notify" targetRef="mail"/>
+    <bpmn2:sequenceFlow name="by phone" sourceRef="notify" targetRef="call"/>
+    <bpmn2:sequenceFlow sourceRef="mail" targetRef="merge"/>
+    <bpmn2:sequenceFlow sourceRef="call" targetRef="merge"/>
+    <bpmn2:sequenceFlow sourceRef="merge" targetRef="wait"/>
+    <bpmn2:sequenceFlow sourceRef="wait" targetRef="answer"/>
+    <bpmn2:sequenceFlow sourceRef="wait" targetRef="timeout"/>
+    <bpmn2:sequenceFlow sourceRef="timeout" targetRef="escalate"/>
+    <bpmn2:sequenceFlow sourceRef="answer" targetRef="close"/>
+    <bpmn2:sequenceFlow sourceRef="escalate" targetRef="close"/>
+    <bpmn2:sequenceFlow sourceRef="close" targetRef="end"/>
+  </bpmn2:process>
+</bpmn2:definitions>

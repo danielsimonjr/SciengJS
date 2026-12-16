@@ -35,6 +35,14 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "mermaid", request: { type: "mermaid", format: "pdf", source: "graph TD; A-->B" } },
   { name: "sysml", request: { type: "sysml", format: "pdf", source: "part def A { part b : B; } part def B;" } },
   { name: "wavedrom", request: { type: "wavedrom", format: "pdf", source: JSON.stringify({ signal: [{ name: "clk", wave: "p.." }, { name: "d", wave: "x=x", data: ["a"] }] }) } },
+  {
+    name: "bpmn",
+    request: {
+      type: "bpmn",
+      format: "pdf",
+      source: '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="A"/><task id="b" name="B"/><sequenceFlow sourceRef="a" targetRef="b"/></process></definitions>',
+    },
+  },
   { name: "math", request: { type: "math", format: "pdf", source: String.raw`\frac{a+b}{c-d}` } },
   { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
 ];

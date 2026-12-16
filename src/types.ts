@@ -15,6 +15,7 @@ export const INPUT_TYPES = [
   "mol",
   "sysml",
   "wavedrom",
+  "bpmn",
   "step",
   "iges",
   "brep",

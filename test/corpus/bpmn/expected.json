@@ -1,0 +1,41 @@
+{
+  "collaboration.bpmn": {
+    "nodes": 3,
+    "flows": 2,
+    "attachments": 0,
+    "warnings": [
+      "the file holds a collaboration; the engine draws no pool, no lane and no message flow, and it draws the first process",
+      "the file holds 2 processes; the engine draws the first process only",
+      "the engine does not use the diagram positions of the file; the graph stage sets the layout",
+      "the engine draws no lane",
+      "line 20: the engine does not draw the element dataObjectReference (2 in the process)",
+      "line 21: the engine does not draw the element dataObject (1 in the process)",
+      "line 22: the engine does not draw the element textAnnotation (1 in the process)",
+      "line 23: the engine does not draw the element association (1 in the process)"
+    ]
+  },
+  "gateways.bpmn": {
+    "nodes": 15,
+    "flows": 17,
+    "attachments": 0,
+    "warnings": []
+  },
+  "order.bpmn": {
+    "nodes": 7,
+    "flows": 6,
+    "attachments": 0,
+    "warnings": []
+  },
+  "plain.bpmn": {
+    "nodes": 8,
+    "flows": 8,
+    "attachments": 0,
+    "warnings": []
+  },
+  "subprocess.bpmn": {
+    "nodes": 18,
+    "flows": 13,
+    "attachments": 2,
+    "warnings": []
+  }
+}
