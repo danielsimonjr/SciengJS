@@ -1,6 +1,5 @@
-import { inputError } from "../errors.ts";
 import { escapeDot } from "../graph/text.ts";
-import { outside, type ContentLine, type Source } from "./common.ts";
+import { emptyDiagram, outside, type ContentLine, type Source } from "./common.ts";
 import { LineReader, readLabel } from "./line-reader.ts";
 
 /** One declared state of a stateDiagram-v2. */
@@ -146,7 +145,7 @@ export function parseStateDiagram(src: Source): StateModel {
   }
 
   if (states.size === 0 && transitions.length === 0) {
-    throw inputError(src.headerLine, "the diagram holds no state or transition", src.headerColumn);
+    emptyDiagram(src, "state or transition");
   }
 
   return { direction, states: [...states.values()], transitions };

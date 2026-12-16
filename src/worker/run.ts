@@ -262,7 +262,13 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     const onResult = (msg: WorkerMessage): void => {
       settle((problems) => {
         if (msg.ok) {
-          resolve({ bytes: msg.bytes, warnings: [...msg.warnings, ...problems.map(reapText)], backend: msg.backend, assets: msg.assets });
+          resolve({
+            bytes: msg.bytes,
+            warnings: [...msg.warnings, ...problems.map(reapText)],
+            backend: msg.backend,
+            assets: msg.assets,
+            ...(msg.diagnostics === undefined ? {} : { diagnostics: msg.diagnostics }),
+          });
         } else {
           const code = msg.code as RenderError["code"];
           reject(withReapProblems(new RenderError(code, msg.message, { line: msg.line, column: msg.column }), problems));

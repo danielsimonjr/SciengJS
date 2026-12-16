@@ -81,6 +81,26 @@ function inputError(message: string): RenderError {
   return new RenderError("E_INPUT", message);
 }
 
+/** The lenient flag, the warnings and the faults that one read of a figure shares. */
+interface ReadContext {
+  readonly lenient: boolean;
+  readonly warnings: string[];
+  /** The faults of a check. When the list is present, the reader adds each fault to it and continues. A render has no list. */
+  readonly faults: string[] | undefined;
+}
+
+/** Reports one fault of the figure. A check adds its message to the list of faults. A render throws it. */
+function report(ctx: ReadContext, message: string): void {
+  if (ctx.faults === undefined) throw inputError(message);
+  ctx.faults.push(message);
+}
+
+/** Reports a key that the subset does not hold. With lenient, the reader records a warning. A check does not set lenient. */
+function unknownKey(ctx: ReadContext, message: string): void {
+  if (ctx.lenient) ctx.warnings.push(message);
+  else report(ctx, message);
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -158,8 +178,7 @@ function readLevel(
   source: Record<string, unknown>,
   path: string,
   specs: SpecTable,
-  lenient: boolean,
-  warnings: string[],
+  ctx: ReadContext,
 ): Record<string, unknown> {
   const leafSpecs = new Map<string, string>();
   const childSpecs = new Map<string, SpecTable>();
@@ -185,42 +204,45 @@ function readLevel(
     const leafSpec = leafSpecs.get(key);
     if (leafSpec !== undefined) {
       if (leafSpec === SHAPES_SPEC) {
-        result[key] = readShapes(value, keyPath, lenient, warnings);
+        result[key] = readShapes(value, keyPath, ctx);
       } else {
-        validateValue(value, leafSpec, keyPath);
+        checkValue(value, leafSpec, keyPath, ctx);
         result[key] = value;
       }
       continue;
     }
     const childSpec = childSpecs.get(key);
     if (childSpec !== undefined) {
-      if (!isRecord(value)) throw inputError(`${keyPath} must be an object`);
-      result[key] = readLevel(value, keyPath, childSpec, lenient, warnings);
+      if (!isRecord(value)) report(ctx, `${keyPath} must be an object`);
+      else result[key] = readLevel(value, keyPath, childSpec, ctx);
       continue;
     }
-    const message = `unknown plot figure key ${keyPath}`;
-    if (lenient) {
-      warnings.push(message);
-    } else {
-      throw inputError(message);
-    }
+    unknownKey(ctx, `unknown plot figure key ${keyPath}`);
   }
   return result;
 }
 
-function readShapes(
-  value: unknown,
-  path: string,
-  lenient: boolean,
-  warnings: string[],
-): Array<Record<string, unknown>> {
-  if (!Array.isArray(value)) throw inputError(`${path} must be an array of shape objects`);
+/** Validates one value. A render throws on a bad value. A check adds the message of the fault to its list. */
+function checkValue(value: unknown, spec: string, path: string, ctx: ReadContext): void {
+  try {
+    validateValue(value, spec, path);
+  } catch (error) {
+    if (ctx.faults === undefined || !(error instanceof RenderError)) throw error;
+    ctx.faults.push(error.message);
+  }
+}
+
+function readShapes(value: unknown, path: string, ctx: ReadContext): Array<Record<string, unknown>> {
   const shapes: Array<Record<string, unknown>> = [];
+  if (!Array.isArray(value)) {
+    report(ctx, `${path} must be an array of shape objects`);
+    return shapes;
+  }
   for (let index = 0; index < value.length; index += 1) {
     const element: unknown = value[index];
     const elementPath = `${path}[${index}]`;
-    if (!isRecord(element)) throw inputError(`${elementPath} must be an object`);
-    shapes.push(readLevel(element, elementPath, SHAPE_SPECS, lenient, warnings));
+    if (!isRecord(element)) report(ctx, `${elementPath} must be an object`);
+    else shapes.push(readLevel(element, elementPath, SHAPE_SPECS, ctx));
   }
   return shapes;
 }
@@ -235,16 +257,21 @@ function buildLayoutSpecs(layout: Record<string, unknown>): SpecTable {
   return specs;
 }
 
-/** Reads a Plotly figure subset from JSON text or a parsed object. Rejects with E_INPUT and the key path. */
+/**
+ * Reads a Plotly figure subset from JSON text or a parsed object. Rejects with E_INPUT and the key path. With a list
+ * `faults`, the reader adds the message of each fault of a key or a value to the list and continues. It still throws
+ * when the text is not JSON, and when the figure, its data or its layout has the wrong kind. A figure that the reader
+ * returns with a fault in the list can hold a bad value, so the caller must not draw it.
+ */
 export function readPlotFigure(
   input: unknown,
-  options?: { lenient?: boolean },
+  options?: { lenient?: boolean; faults?: string[] },
 ): {
   figure: { data: Array<Record<string, unknown>>; layout: Record<string, unknown> };
   warnings: string[];
 } {
-  const lenient = options?.lenient === true;
   const warnings: string[] = [];
+  const ctx: ReadContext = { lenient: options?.lenient === true, warnings, faults: options?.faults };
 
   let parsed: unknown = input;
   if (typeof parsed === "string") {
@@ -259,9 +286,7 @@ export function readPlotFigure(
   if (!Array.isArray(parsed.data)) throw inputError('plot figure "data" must be an array of traces');
   for (const key of Object.keys(parsed)) {
     if (TOP_LEVEL_KEYS.includes(key)) continue;
-    const message = `unknown plot figure key ${key}: a figure holds only data and layout`;
-    if (lenient) warnings.push(message);
-    else throw inputError(message);
+    unknownKey(ctx, `unknown plot figure key ${key}: a figure holds only data and layout`);
   }
   const layoutSource: unknown = parsed.layout;
   if (layoutSource !== undefined && layoutSource !== null && !isRecord(layoutSource)) {
@@ -272,11 +297,11 @@ export function readPlotFigure(
   const data: Array<Record<string, unknown>> = [];
   for (let index = 0; index < rawTraces.length; index += 1) {
     const trace: unknown = rawTraces[index];
-    if (!isRecord(trace)) throw inputError(`data[${index}] must be an object`);
-    data.push(readLevel(trace, `data[${index}]`, TRACE_SPECS, lenient, warnings));
+    if (!isRecord(trace)) report(ctx, `data[${index}] must be an object`);
+    else data.push(readLevel(trace, `data[${index}]`, TRACE_SPECS, ctx));
   }
 
   const layoutRoot: Record<string, unknown> = isRecord(layoutSource) ? layoutSource : {};
-  const layout = readLevel(layoutRoot, "layout", buildLayoutSpecs(layoutRoot), lenient, warnings);
+  const layout = readLevel(layoutRoot, "layout", buildLayoutSpecs(layoutRoot), ctx);
   return { figure: { data, layout }, warnings };
 }

@@ -7,13 +7,16 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 75,
-    "unreferencedAnywhereCount": 5,
-    "referencedInModuleCount": 70,
+    "unusedExportCount": 72,
+    "unreferencedAnywhereCount": 6,
+    "referencedInModuleCount": 66,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
   "unreferencedAnywhere": {
+    "src/check/backend.ts": [
+      "check"
+    ],
     "src/graph/backend-pdf.ts": [
       "render"
     ],
@@ -31,6 +34,9 @@
     ]
   },
   "unreferencedAnywhereNotes": {
+    "src/check/backend.ts": {
+      "check": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/check/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'check' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
+    },
     "src/graph/backend-pdf.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/graph/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
@@ -79,6 +85,9 @@
       "RenderDeps",
       "StepRecord"
     ],
+    "src/check/stages.ts": [
+      "CheckLimits"
+    ],
     "src/core.ts": [
       "readRequest",
       "stripByteOrderMark"
@@ -108,21 +117,11 @@
       "PageOptions",
       "PageResult"
     ],
-    "src/math/source.ts": [
-      "checkMathChars"
-    ],
     "src/mermaid/backend-pdf.ts": [
       "render"
     ],
     "src/mermaid/backend-png.ts": [
       "render"
-    ],
-    "src/mermaid/common.ts": [
-      "Context"
-    ],
-    "src/mesh/cad-document.ts": [
-      "CadNode",
-      "MAX_NAME"
     ],
     "src/mesh/drawing.ts": [
       "DrawingLayout",
@@ -189,9 +188,6 @@
     ],
     "src/sysml/backend-svg.ts": [
       "render"
-    ],
-    "src/sysml/parse.ts": [
-      "Specializable"
     ],
     "src/tex/bundles.ts": [
       "BundleFiles"

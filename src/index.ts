@@ -1,9 +1,11 @@
-import { capabilitiesWithRegistry, renderWithRegistry } from "./core.ts";
+import { capabilitiesWithRegistry, checkWithDeps, renderWithRegistry } from "./core.ts";
 import { DEFAULT_REGISTRY } from "./registry.ts";
 import type { SciengConfig } from "./config.ts";
-import type { Capability, InputType, OutputFormat, RenderRequest, RenderResult, TypedRenderRequest } from "./types.ts";
+import type { Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, TypedRenderRequest } from "./types.ts";
 
 export { RenderError, RENDER_ERROR_CODES, type RenderErrorCode } from "./errors.ts";
+export { DIAGNOSTIC_CODES, type Diagnostic, type DiagnosticCode, type DiagnosticSeverity } from "./diagnostics.ts";
+export { toSarif, type SarifLocation, type SarifLog, type SarifOptions, type SarifResult, type SarifRule } from "./sarif.ts";
 export {
   OPTION_TABLE,
   type BooleanSpec,
@@ -27,6 +29,8 @@ export {
   type TypedRenderRequest,
   type RenderResult,
   type RenderAsset,
+  type CheckRequest,
+  type CheckResult,
   type Capability,
   type CapabilityRoute,
 } from "./types.ts";
@@ -34,6 +38,14 @@ export {
 /** Renders one source to the requested format. Rejects with a RenderError. Never falls back to another format. */
 export function render<T extends InputType, F extends OutputFormat>(req: TypedRenderRequest<T, F>, config?: Partial<SciengConfig>): Promise<RenderResult> {
   return renderWithRegistry(req as RenderRequest, config ?? {}, DEFAULT_REGISTRY);
+}
+
+/**
+ * Checks one source with the reader of its stage and returns the diagnostics. The call makes no output. A fault of
+ * the source is a diagnostic. A bad request or a bad configuration rejects with a RenderError.
+ */
+export function check(req: CheckRequest, config?: Partial<SciengConfig>): Promise<CheckResult> {
+  return checkWithDeps(req, config ?? {});
 }
 
 /** Reports each supported pair, its stage and whether that stage is ready on this machine. */

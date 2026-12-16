@@ -1,5 +1,6 @@
 import type { NetworkPolicy } from "../config.ts";
 import type { RenderErrorCode } from "../errors.ts";
+import type { Diagnostic } from "../diagnostics.ts";
 import type { InputType, OutputFormat, RenderAsset, RenderOptions } from "../types.ts";
 
 /** The configuration values that a backend reads. */
@@ -61,6 +62,8 @@ export interface WorkerJob {
   /** The memory limit of the render, in megabytes. The worker bounds its WebAssembly memory with it. */
   maxMemoryMb?: number;
   backend: string;
+  /** The export of the module that the worker calls. A render calls `render`, the default. The call `check` calls `check`. */
+  call?: "render" | "check";
   request: {
     type: InputType;
     format: OutputFormat;
@@ -78,9 +81,11 @@ export interface BackendOutput {
   backend?: string;
   /** Extra files of the render, for example the images of an html to md render. */
   assets?: RenderAsset[];
+  /** The diagnostics of a check. A render gives none. */
+  diagnostics?: Diagnostic[];
 }
 
 /** The one message that a worker sends back. */
 export type WorkerMessage =
-  | { ok: true; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[] }
+  | { ok: true; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[]; diagnostics?: Diagnostic[] }
   | { ok: false; code: string; message: string; line?: number; column?: number };

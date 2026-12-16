@@ -9,7 +9,7 @@
     {
       "file": "src/index.ts",
       "type": "main",
-      "description": "Entry Point"
+      "description": "Checks one source with the reader of its stage and returns the diagnostics. The call makes no output. A fault of"
     }
   ],
   "modules": {
@@ -174,8 +174,25 @@
           {
             "file": "./registry.ts",
             "imports": [
+              "CHECK_MODULE_URL",
               "registryKey",
               "Registry"
+            ]
+          },
+          {
+            "file": "./diagnostics.ts",
+            "imports": [
+              "errorDiagnostic",
+              "isSourceFault",
+              "warningDiagnostic",
+              "Diagnostic"
+            ]
+          },
+          {
+            "file": "./check/stages.ts",
+            "imports": [
+              "CHECKED_TYPES",
+              "noCheck"
             ]
           },
           {
@@ -198,6 +215,9 @@
               "INPUT_TYPES",
               "OUTPUT_FORMATS",
               "Capability",
+              "CheckRequest",
+              "CheckResult",
+              "InputType",
               "OutputFormat",
               "RenderOptions",
               "RenderRequest",
@@ -210,13 +230,49 @@
           "stripByteOrderMark",
           "renderWithRegistry",
           "readRequest",
+          "warningDiagnostics",
+          "checkWithDeps",
           "capabilitiesWithRegistry"
         ],
         "functions": [
           "stripByteOrderMark",
           "renderWithRegistry",
           "readRequest",
+          "warningDiagnostics",
+          "checkWithDeps",
           "capabilitiesWithRegistry"
+        ]
+      },
+      "src/diagnostics.ts": {
+        "description": "The codes of a diagnostic. The list is a public contract: the design holds the meaning of each code. A later release",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DIAGNOSTIC_CODES",
+          "isSourceFault",
+          "errorDiagnostic",
+          "warningDiagnostic"
+        ],
+        "interfaces": [
+          "Diagnostic"
+        ],
+        "functions": [
+          "isSourceFault",
+          "errorDiagnostic",
+          "warningDiagnostic"
+        ],
+        "constants": [
+          "DIAGNOSTIC_CODES"
         ]
       },
       "src/errors.ts": {
@@ -427,6 +483,7 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "CHECK_MODULE_URL",
           "DEFAULT_REGISTRY",
           "registryKey"
         ],
@@ -437,7 +494,44 @@
           "registryKey"
         ],
         "constants": [
+          "CHECK_MODULE_URL",
           "DEFAULT_REGISTRY"
+        ]
+      },
+      "src/sarif.ts": {
+        "description": "Writes a list of diagnostics as one SARIF 2.1.0 log with one run. The function is pure: it reads no file and it",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./diagnostics.ts",
+            "imports": [
+              "DIAGNOSTIC_CODES",
+              "Diagnostic",
+              "DiagnosticCode",
+              "DiagnosticSeverity"
+            ]
+          },
+          {
+            "file": "./version.ts",
+            "imports": [
+              "ENGINE_VERSION"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "toSarif"
+        ],
+        "interfaces": [
+          "SarifRule",
+          "SarifLocation",
+          "SarifResult",
+          "SarifLog",
+          "SarifOptions"
+        ],
+        "functions": [
+          "toSarif"
         ]
       },
       "src/scan-work.ts": {
@@ -507,6 +601,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./diagnostics.ts",
+            "imports": [
+              "Diagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "./options.ts",
             "imports": [
               "OptionsFor"
@@ -525,6 +626,8 @@
           "TypedRenderRequest",
           "RenderAsset",
           "RenderResult",
+          "CheckRequest",
+          "CheckResult",
           "CapabilityRoute",
           "Capability"
         ],
@@ -1357,6 +1460,148 @@
         ]
       }
     },
+    "check": {
+      "src/check/backend.ts": {
+        "description": "The worker side of the call `check`. The worker calls this function in place of the `render` of a backend. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./stages.ts",
+            "imports": [
+              "checkSource"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "check"
+        ],
+        "functions": [
+          "check"
+        ]
+      },
+      "src/check/stages.ts": {
+        "description": "The native readers of the class, state and sequence diagrams read the source with the strict grammar. A reader",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "errorDiagnostic",
+              "isSourceFault",
+              "warningDiagnostic",
+              "Diagnostic"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/common.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/class.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/state.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/sequence.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../math/source.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../math/tex.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/plotter.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../sysml/parse.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/cad-document.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "CHECKED_TYPES",
+          "noCheck",
+          "checkSource"
+        ],
+        "interfaces": [
+          "CheckLimits"
+        ],
+        "functions": [
+          "noCheck",
+          "checkSource"
+        ],
+        "constants": [
+          "CHECKED_TYPES"
+        ]
+      }
+    },
     "graph": {
       "src/graph/backend-pdf.ts": {
         "description": "backend-pdf module",
@@ -1527,7 +1772,7 @@
         ]
       },
       "src/graph/dot.ts": {
-        "description": "Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and",
+        "description": "The two messages that Graphviz gives for each graph when the engine is `nop`: that engine does no layout, and it",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1554,12 +1799,14 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "checkDot",
           "dotToSvg"
         ],
         "interfaces": [
           "DotSvgResult"
         ],
         "functions": [
+          "checkDot",
           "dotToSvg"
         ]
       },
@@ -1581,13 +1828,14 @@
         ]
       },
       "src/graph/index.ts": {
-        "description": "Package entry point for graph (re-exports 2 symbols)",
+        "description": "Package entry point for graph (re-exports 3 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "./dot.ts",
             "imports": [
+              "checkDot",
               "dotToSvg"
             ],
             "reExport": true
@@ -1603,10 +1851,12 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "checkDot",
           "dotToSvg",
           "DotSvgResult"
         ],
         "reExported": [
+          "checkDot",
           "dotToSvg",
           "DotSvgResult"
         ]
@@ -1941,7 +2191,7 @@
     },
     "entry": {
       "src/index.ts": {
-        "description": "Package entry point for src (re-exports 27 symbols)",
+        "description": "Checks one source with the reader of its stage and returns the diagnostics. The call makes no output. A fault of",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1949,6 +2199,7 @@
             "file": "./core.ts",
             "imports": [
               "capabilitiesWithRegistry",
+              "checkWithDeps",
               "renderWithRegistry"
             ]
           },
@@ -1969,6 +2220,8 @@
             "file": "./types.ts",
             "imports": [
               "Capability",
+              "CheckRequest",
+              "CheckResult",
               "InputType",
               "OutputFormat",
               "RenderRequest",
@@ -1983,6 +2236,28 @@
               "RenderError",
               "RENDER_ERROR_CODES",
               "RenderErrorCode"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./diagnostics.ts",
+            "imports": [
+              "DIAGNOSTIC_CODES",
+              "Diagnostic",
+              "DiagnosticCode",
+              "DiagnosticSeverity"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./sarif.ts",
+            "imports": [
+              "toSarif",
+              "SarifLocation",
+              "SarifLog",
+              "SarifOptions",
+              "SarifResult",
+              "SarifRule"
             ],
             "reExport": true
           },
@@ -2023,6 +2298,8 @@
               "TypedRenderRequest",
               "RenderResult",
               "RenderAsset",
+              "CheckRequest",
+              "CheckResult",
               "Capability",
               "CapabilityRoute"
             ],
@@ -2034,6 +2311,16 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "DIAGNOSTIC_CODES",
+          "Diagnostic",
+          "DiagnosticCode",
+          "DiagnosticSeverity",
+          "toSarif",
+          "SarifLocation",
+          "SarifLog",
+          "SarifOptions",
+          "SarifResult",
+          "SarifRule",
           "OPTION_TABLE",
           "BooleanSpec",
           "EnumSpec",
@@ -2056,15 +2343,28 @@
           "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
+          "CheckRequest",
+          "CheckResult",
           "Capability",
           "CapabilityRoute",
           "render",
+          "check",
           "capabilities"
         ],
         "reExported": [
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "DIAGNOSTIC_CODES",
+          "Diagnostic",
+          "DiagnosticCode",
+          "DiagnosticSeverity",
+          "toSarif",
+          "SarifLocation",
+          "SarifLog",
+          "SarifOptions",
+          "SarifResult",
+          "SarifRule",
           "OPTION_TABLE",
           "BooleanSpec",
           "EnumSpec",
@@ -2087,11 +2387,14 @@
           "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
+          "CheckRequest",
+          "CheckResult",
           "Capability",
           "CapabilityRoute"
         ],
         "functions": [
           "render",
+          "check",
           "capabilities"
         ]
       }
@@ -2492,6 +2795,12 @@
             ]
           },
           {
+            "package": "@mathjax/src/js/core/MathItem.js",
+            "imports": [
+              "STATE"
+            ]
+          },
+          {
             "package": "@mathjax/src/js/input/tex/base/BaseConfiguration.js",
             "imports": []
           },
@@ -2550,6 +2859,7 @@
           "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
+          "checkMath",
           "mathToSvg"
         ],
         "interfaces": [
@@ -2562,6 +2872,7 @@
           "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
+          "checkMath",
           "mathToSvg"
         ],
         "constants": [
@@ -2826,6 +3137,7 @@
           {
             "file": "./common.ts",
             "imports": [
+              "emptyDiagram",
               "outside",
               "ContentLine",
               "Source"
@@ -2888,6 +3200,8 @@
           "DiagramKind",
           "readLenient",
           "outside",
+          "fault",
+          "emptyDiagram",
           "prepare",
           "routesToBrowser"
         ],
@@ -2899,6 +3213,8 @@
         "functions": [
           "readLenient",
           "outside",
+          "fault",
+          "emptyDiagram",
           "prepare",
           "routesToBrowser"
         ]
@@ -3186,6 +3502,8 @@
           {
             "file": "./common.ts",
             "imports": [
+              "emptyDiagram",
+              "fault",
               "outside",
               "Source"
             ]
@@ -3223,12 +3541,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../errors.ts",
-            "imports": [
-              "inputError"
-            ]
-          },
-          {
             "file": "../graph/text.ts",
             "imports": [
               "escapeDot"
@@ -3237,6 +3549,7 @@
           {
             "file": "./common.ts",
             "imports": [
+              "emptyDiagram",
               "outside",
               "ContentLine",
               "Source"
@@ -5227,7 +5540,7 @@
         ]
       },
       "src/plot/reader.ts": {
-        "description": "Table-driven reader for the Plotly JSON subset. Each allowed key is a dotted",
+        "description": "Reads a Plotly figure subset from JSON text or a parsed object. Rejects with E_INPUT and the key path. With a list",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -6892,6 +7205,13 @@
             "typeOnly": true
           },
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "Diagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "../types.ts",
             "imports": [
               "InputType",
@@ -7332,12 +7652,14 @@
         "src/assets.ts",
         "src/config.ts",
         "src/core.ts",
+        "src/diagnostics.ts",
         "src/errors.ts",
         "src/nesting.ts",
         "src/options.ts",
         "src/pairs.ts",
         "src/range.ts",
         "src/registry.ts",
+        "src/sarif.ts",
         "src/scan-work.ts",
         "src/timer.ts",
         "src/types.ts",
@@ -7362,6 +7684,13 @@
         "src/browser/proxy.ts",
         "src/browser/reap.ts",
         "src/browser/render.ts"
+      ]
+    },
+    {
+      "name": "Check",
+      "files": [
+        "src/check/backend.ts",
+        "src/check/stages.ts"
       ]
     },
     {

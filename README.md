@@ -170,6 +170,54 @@ try {
 
 An error can also carry `line` and `column`. Both are one-based. The column counts UTF-16 code units of the source line. A stage sets the column only when it knows the position. SysML, the native Mermaid layouts and the TeX package check set it. DOT and the TeX engine give the line only.
 
+## Check a source
+
+The call `check` reads a source and returns its faults as a list of diagnostics. The call makes no output file. Use it to correct a source before a render, in an editor or in CI.
+
+```js
+import { check } from "@danielsimonjr/sciengjs";
+
+const { diagnostics } = await check({ type: "mermaid", source: "classDiagram\n  ??? one\n  class A\n  !!! two\n" });
+for (const d of diagnostics) console.log(d.severity, d.code, d.line, d.column, d.message);
+// error E_INPUT 2 3 line 2: a construct is outside the supported grammar: "??? one"
+// error E_INPUT 4 3 line 4: a construct is outside the supported grammar: "!!! two"
+```
+
+A diagnostic has a `code`, a `message` and a `severity` (`error`, `warning` or `info`). A diagnostic has a `line` and a `column` when the stage knows the position. A source with no fault gives an empty list.
+
+| Code | Severity | Means |
+|---|---|---|
+| `E_INPUT` | error | the source has a fault of syntax or of a value |
+| `E_UNSUPPORTED` | error | the source needs a part that the stage does not hold |
+| `E_LIMIT` | error | the source is over a limit, for example `maxSourceBytes` or the nesting limit |
+| `E_TIMEOUT` | error | the check took longer than `timeoutMs` |
+| `W_STAGE` | warning | the stage changed or ignored a part of the source |
+| `I_NO_CHECK` | info | the stage of the source has no check |
+
+The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` holds it. A later release can add a code.
+
+| Input | Faults in one call |
+|---|---|
+| `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
+| `plot` | each fault of a key or a value |
+| `dot`, `sysml`, `cad`, `math` | the first fault: the reader stops there |
+| `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
+
+- `check` uses the limits of `render`: `maxSourceBytes`, `timeoutMs`, `maxMemoryMb` and the nesting limit. The reader runs in a worker.
+- `check` reads the strict grammar and takes no options. It starts no browser and makes no network request.
+- A bad request or a bad configuration rejects with a `RenderError`, as in `render`.
+- Some faults show only in a render. Example: `check` does not find a glyph that the math font does not hold.
+- `render` also returns its warnings as diagnostics, in the optional field `diagnostics` of the result. The field `warnings` does not change.
+
+`toSarif` writes a list of diagnostics as a SARIF 2.1.0 log, for a code scanning tool:
+
+```js
+import { check, toSarif } from "@danielsimonjr/sciengjs";
+
+const { diagnostics } = await check({ type: "sysml", source });
+const log = toSarif(diagnostics, { uri: "model/system.sysml" });
+```
+
 ## Configuration
 
 Each render takes an optional configuration as its second argument. An environment variable or a configuration file can also set each value.
@@ -226,7 +274,7 @@ A subpath call runs in the calling thread, without the worker and its limits. Us
 import { render, capabilities } from "@danielsimonjr/sciengjs";
 ```
 
-Main exports: `render`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
+Main exports: `render`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
 
 Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
 

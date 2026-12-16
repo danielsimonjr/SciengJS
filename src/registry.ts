@@ -42,6 +42,9 @@ async function texPreload(settings: BundleSettings, source: string | Uint8Array)
 /** The service of the tikz entries: the parent loads each extra bundle once for all workers. */
 const texServe = (settings: BundleSettings): BundleService => serveBundles(settings);
 
+/** The module of the call `check`. The worker calls its export `check`. */
+export const CHECK_MODULE_URL: string = backendUrl("check/backend");
+
 /** The backends of this build. */
 export const DEFAULT_REGISTRY: Registry = {
   "dot:svg": { backend: "graph/viz", moduleUrl: backendUrl("graph/backend-svg") },

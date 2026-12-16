@@ -93,7 +93,7 @@ try {
     join(app, "check.mjs"),
     `import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { capabilities, render, RenderError } from "@danielsimonjr/sciengjs";
+import { capabilities, check, render, RenderError, toSarif } from "@danielsimonjr/sciengjs";
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";
@@ -159,6 +159,11 @@ if (process.env.SCIENG_TEX_BUNDLE_DIR) {
 }
 console.log(texLine);
 const caps = await capabilities({});
+const checked = await check({ type: "mermaid", source: "classDiagram\\n??? one\\nclass A\\n!!! two\\n" }, {});
+if (checked.diagnostics.length !== 2 || checked.diagnostics[1].line !== 4 || checked.diagnostics[1].code !== "E_INPUT") throw new Error("check returned " + JSON.stringify(checked));
+const checkedMath = await check({ type: "math", source: "\\\\frac{a}{b" }, {});
+if (checkedMath.diagnostics.length !== 1 || checkedMath.diagnostics[0].code !== "E_INPUT") throw new Error("check of math returned " + JSON.stringify(checkedMath));
+if (toSarif(checked.diagnostics, { uri: "a.mmd" }).runs[0].results.length !== 2) throw new Error("toSarif returned no results");
 if (!Array.isArray(caps) || caps.length === 0) throw new Error("capabilities returned no pairs");
 const svg = await render({ type: "dot", source: "digraph G { a -> b }", format: "svg" }, {});
 if (!new TextDecoder().decode(svg.bytes).includes("<svg")) throw new Error("dot to svg returned no svg");

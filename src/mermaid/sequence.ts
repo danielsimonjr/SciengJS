@@ -1,6 +1,6 @@
 import { inputError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
-import { outside, type Source } from "./common.ts";
+import { emptyDiagram, fault, outside, type Source } from "./common.ts";
 import { LineReader, readKeywordLine, readLabel } from "./line-reader.ts";
 
 /** Describes one participant of a sequence diagram. */
@@ -265,13 +265,13 @@ export function parseSequenceDiagram(src: Source): SequenceModel {
         "line " + open.line + ": the " + open.type + " block is not closed by an end line; it runs to the end of the source",
       );
     } else {
-      throw inputError(open.line, "the " + open.type + " block is not closed by an end line", openedAt.get(open));
+      fault(src, inputError(open.line, "the " + open.type + " block is not closed by an end line", openedAt.get(open)));
     }
     open = blocks.pop();
   }
 
   if (participants.length === 0) {
-    throw inputError(src.headerLine, "the diagram holds no participant or message", src.headerColumn);
+    emptyDiagram(src, "participant or message");
   }
 
   return { participants, events: rootEvents };

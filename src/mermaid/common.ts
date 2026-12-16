@@ -18,6 +18,11 @@ export interface ContentLine {
 export interface Context {
   readonly lenient: boolean;
   readonly warnings: string[];
+  /**
+   * The faults of a check. When the list is present, a reader adds each fault to it and continues, as it does with
+   * lenient, and it throws for no fault of a line. A render has no list. A check does not set lenient.
+   */
+  readonly faults?: RenderError[];
 }
 
 /** A source after the header. Comments, blank lines and skipped constructs are absent from `lines`. */
@@ -59,17 +64,34 @@ export function readLenient(options: Record<string, unknown>, extra: readonly st
  */
 export function outside(ctx: Context, row: ContentLine, why: string): void {
   if (!ctx.lenient) {
-    throw inputError(row.number, `${why}: "${row.text}"`, row.column);
+    fault(ctx, inputError(row.number, `${why}: "${row.text}"`, row.column));
+    return;
   }
   ctx.warnings.push(`line ${row.number}: skipped the unsupported construct "${row.text}"`);
+}
+
+/** Reports one fault of the source. A check adds it to its list of faults and the reader continues. A render throws it. */
+export function fault(ctx: Context, error: RenderError): void {
+  if (ctx.faults === undefined) throw error;
+  ctx.faults.push(error);
+}
+
+/**
+ * Reports a diagram that holds no element, on the line of its header. A check that has a fault already does not add
+ * this one: the fault of a line is the cause of the empty diagram.
+ */
+export function emptyDiagram(src: Source, what: string): void {
+  if (src.faults !== undefined && src.faults.length > 0) return;
+  fault(src, inputError(src.headerLine, `the diagram holds no ${what}`, src.headerColumn));
 }
 
 /**
  * Prepares a source. It reads the options, removes blank lines, comment lines, directives and front matter,
  * and reads the header. A whole Mermaid type that the native layouts do not draw rejects with E_UNSUPPORTED.
+ * With a list `faults`, the readers add each fault of a line to the list and continue. A fault of the header still throws.
  */
-export function prepare(source: string, options: Record<string, unknown>, extra: readonly string[] = []): Source {
-  const ctx: Context = { lenient: readLenient(options, extra), warnings: [] };
+export function prepare(source: string, options: Record<string, unknown>, extra: readonly string[] = [], faults?: RenderError[]): Source {
+  const ctx: Context = { lenient: readLenient(options, extra), warnings: [], ...(faults === undefined ? {} : { faults }) };
   const content = scanContent(source, ctx);
   return headerOf(content, ctx);
 }
@@ -138,7 +160,7 @@ function headerOf(content: ContentLine[], ctx: Context): Source {
   const word = head.text.split(/\s+/)[0] ?? "";
   const kind = NATIVE_HEADERS.get(head.text);
   if (kind !== undefined) {
-    return { kind, headerLine: head.number, headerColumn: head.column, lines: content.slice(1), lenient: ctx.lenient, warnings: ctx.warnings };
+    return { kind, headerLine: head.number, headerColumn: head.column, lines: content.slice(1), lenient: ctx.lenient, warnings: ctx.warnings, ...(ctx.faults === undefined ? {} : { faults: ctx.faults }) };
   }
   if (BROWSER_TYPES.has(word)) {
     throw new RenderError(

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 505,
+    "totalFiles": 512,
     "totalModules": 3,
-    "totalExports": 1143
+    "totalExports": 1184
   },
   "modules": {
     "tools": {
@@ -1551,6 +1551,144 @@
           "renderHtmlPage"
         ]
       },
+      "src/check/backend.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "checkSource"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "check"
+        ]
+      },
+      "src/check/stages.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "errorDiagnostic",
+              "isSourceFault",
+              "warningDiagnostic",
+              "Diagnostic"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/class.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/state.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/sequence.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/source.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/tex.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/reader.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/plotter.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/parse.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "CheckLimits",
+          "CHECKED_TYPES",
+          "noCheck",
+          "checkSource"
+        ]
+      },
       "src/config.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -1646,8 +1784,27 @@
           {
             "file": "src/registry.ts",
             "imports": [
+              "CHECK_MODULE_URL",
               "registryKey",
               "Registry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "errorDiagnostic",
+              "isSourceFault",
+              "warningDiagnostic",
+              "Diagnostic"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "CHECKED_TYPES",
+              "noCheck"
             ],
             "typeOnly": false
           },
@@ -1672,6 +1829,9 @@
               "INPUT_TYPES",
               "OUTPUT_FORMATS",
               "Capability",
+              "CheckRequest",
+              "CheckResult",
+              "InputType",
               "OutputFormat",
               "RenderOptions",
               "RenderRequest",
@@ -1684,7 +1844,31 @@
           "stripByteOrderMark",
           "renderWithRegistry",
           "readRequest",
+          "warningDiagnostics",
+          "checkWithDeps",
           "capabilitiesWithRegistry"
+        ]
+      },
+      "src/diagnostics.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "DIAGNOSTIC_CODES",
+          "DiagnosticCode",
+          "DiagnosticSeverity",
+          "Diagnostic",
+          "isSourceFault",
+          "errorDiagnostic",
+          "warningDiagnostic"
         ]
       },
       "src/errors.ts": {
@@ -1888,6 +2072,7 @@
         ],
         "exports": [
           "DotSvgResult",
+          "checkDot",
           "dotToSvg"
         ]
       },
@@ -1908,6 +2093,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
+              "checkDot",
               "dotToSvg"
             ],
             "typeOnly": false
@@ -1921,6 +2107,7 @@
           }
         ],
         "exports": [
+          "checkDot",
           "dotToSvg",
           "DotSvgResult"
         ]
@@ -2166,6 +2353,7 @@
             "file": "src/core.ts",
             "imports": [
               "capabilitiesWithRegistry",
+              "checkWithDeps",
               "renderWithRegistry"
             ],
             "typeOnly": false
@@ -2188,6 +2376,8 @@
             "file": "src/types.ts",
             "imports": [
               "Capability",
+              "CheckRequest",
+              "CheckResult",
               "InputType",
               "OutputFormat",
               "RenderRequest",
@@ -2202,6 +2392,28 @@
               "RenderError",
               "RENDER_ERROR_CODES",
               "RenderErrorCode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "DIAGNOSTIC_CODES",
+              "Diagnostic",
+              "DiagnosticCode",
+              "DiagnosticSeverity"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sarif.ts",
+            "imports": [
+              "toSarif",
+              "SarifLocation",
+              "SarifLog",
+              "SarifOptions",
+              "SarifResult",
+              "SarifRule"
             ],
             "typeOnly": false
           },
@@ -2242,6 +2454,8 @@
               "TypedRenderRequest",
               "RenderResult",
               "RenderAsset",
+              "CheckRequest",
+              "CheckResult",
               "Capability",
               "CapabilityRoute"
             ],
@@ -2252,6 +2466,16 @@
           "RenderError",
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
+          "DIAGNOSTIC_CODES",
+          "Diagnostic",
+          "DiagnosticCode",
+          "DiagnosticSeverity",
+          "toSarif",
+          "SarifLocation",
+          "SarifLog",
+          "SarifOptions",
+          "SarifResult",
+          "SarifRule",
           "OPTION_TABLE",
           "BooleanSpec",
           "EnumSpec",
@@ -2274,9 +2498,12 @@
           "TypedRenderRequest",
           "RenderResult",
           "RenderAsset",
+          "CheckRequest",
+          "CheckResult",
           "Capability",
           "CapabilityRoute",
           "render",
+          "check",
           "capabilities"
         ]
       },
@@ -2497,6 +2724,7 @@
       "src/math/tex.ts": {
         "externalDependencies": [
           "@mathjax/src/js/adaptors/liteAdaptor.js",
+          "@mathjax/src/js/core/MathItem.js",
           "@mathjax/src/js/handlers/html.js",
           "@mathjax/src/js/input/tex.js",
           "@mathjax/src/js/input/tex/ams/AmsConfiguration.js",
@@ -2549,6 +2777,7 @@
           "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
+          "checkMath",
           "mathToSvg"
         ]
       },
@@ -2796,6 +3025,7 @@
           {
             "file": "src/mermaid/common.ts",
             "imports": [
+              "emptyDiagram",
               "outside",
               "ContentLine",
               "Source"
@@ -2858,6 +3088,8 @@
           "Source",
           "readLenient",
           "outside",
+          "fault",
+          "emptyDiagram",
           "prepare",
           "routesToBrowser"
         ]
@@ -3098,6 +3330,8 @@
           {
             "file": "src/mermaid/common.ts",
             "imports": [
+              "emptyDiagram",
+              "fault",
               "outside",
               "Source"
             ],
@@ -3131,13 +3365,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/errors.ts",
-            "imports": [
-              "inputError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/graph/text.ts",
             "imports": [
               "escapeDot"
@@ -3147,6 +3374,7 @@
           {
             "file": "src/mermaid/common.ts",
             "imports": [
+              "emptyDiagram",
               "outside",
               "ContentLine",
               "Source"
@@ -5094,8 +5322,40 @@
         "exports": [
           "BackendEntry",
           "Registry",
+          "CHECK_MODULE_URL",
           "DEFAULT_REGISTRY",
           "registryKey"
+        ]
+      },
+      "src/sarif.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "DIAGNOSTIC_CODES",
+              "Diagnostic",
+              "DiagnosticCode",
+              "DiagnosticSeverity"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/version.ts",
+            "imports": [
+              "ENGINE_VERSION"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "SarifRule",
+          "SarifLocation",
+          "SarifResult",
+          "SarifLog",
+          "SarifOptions",
+          "toSarif"
         ]
       },
       "src/scan-work.ts": {
@@ -6263,6 +6523,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "Diagnostic"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "src/options.ts",
             "imports": [
               "OptionsFor"
@@ -6281,6 +6548,8 @@
           "TypedRenderRequest",
           "RenderAsset",
           "RenderResult",
+          "CheckRequest",
+          "CheckResult",
           "CapabilityRoute",
           "Capability"
         ]
@@ -6383,6 +6652,13 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderErrorCode"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "Diagnostic"
             ],
             "typeOnly": true
           },
@@ -10758,6 +11034,92 @@
         ],
         "exports": []
       },
+      "test/unit/check-stages.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "checkSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "Diagnostic"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/check.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "checkWithDeps",
+              "warningDiagnostics"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "DIAGNOSTIC_CODES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "INPUT_TYPES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "CHECKED_TYPES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS",
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/cleanup-failure.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -14933,6 +15295,44 @@
         ],
         "exports": []
       },
+      "test/unit/sarif.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "DIAGNOSTIC_CODES",
+              "Diagnostic"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sarif.ts",
+            "imports": [
+              "toSarif"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/version.ts",
+            "imports": [
+              "ENGINE_VERSION"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/stage-network.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -16508,33 +16908,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 505,
-    "totalSourceFiles": 505,
+    "totalTypeScriptFiles": 512,
+    "totalSourceFiles": 512,
     "totalModules": 3,
-    "totalLinesOfCode": 65536,
-    "totalExports": 1143,
-    "entryRoots": 137,
-    "reachableFiles": 138,
+    "totalLinesOfCode": 66574,
+    "totalExports": 1184,
+    "entryRoots": 141,
+    "reachableFiles": 142,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 147,
+    "totalTypeOnlyImports": 153,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 75,
+    "unusedExportsCount": 72,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 203,
-    "totalFunctions": 518,
-    "totalTypeGuards": 10,
+    "totalInterfaces": 212,
+    "totalFunctions": 532,
+    "totalTypeGuards": 11,
     "totalEnums": 0,
-    "totalConstants": 145,
-    "totalReExports": 213
+    "totalConstants": 148,
+    "totalReExports": 226
   },
   "reachability": {
     "roots": [
@@ -16564,8 +16964,11 @@
       "src/browser/proxy.ts",
       "src/browser/reap.ts",
       "src/browser/render.ts",
+      "src/check/backend.ts",
+      "src/check/stages.ts",
       "src/config.ts",
       "src/core.ts",
+      "src/diagnostics.ts",
       "src/errors.ts",
       "src/graph/backend-pdf.ts",
       "src/graph/backend-png.ts",
@@ -16640,6 +17043,7 @@
       "src/range.ts",
       "src/raster/warnings.ts",
       "src/registry.ts",
+      "src/sarif.ts",
       "src/scan-work.ts",
       "src/svg/safe.ts",
       "src/sysml/backend-pdf.ts",
@@ -16676,7 +17080,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 138,
+    "reachableCount": 142,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
