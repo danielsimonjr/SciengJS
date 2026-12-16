@@ -15,6 +15,7 @@ import { findPair } from "../../src/pairs.ts";
 import { DEFAULT_REGISTRY } from "../../src/registry.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { rejectionOf } from "../support/rejections.ts";
+import { LIMITS } from "../support/limits.ts";
 import { testSettings } from "../support/settings.ts";
 
 const MAX_FACETS = 2000000;
@@ -288,7 +289,7 @@ describe("cad to pdf drawing", () => {
     const out = await renderPdf(request(PLATE, {}, testSettings({ browser: BROWSER })));
     expect(Buffer.from(out.bytes).subarray(0, 5).toString("latin1")).toBe("%PDF-");
     expect(out.bytes.length).toBeGreaterThan(1000);
-  });
+  }, LIMITS.browserTestMs);
 });
 
 /** The text elements of the whole drawing: the attributes and the text. */

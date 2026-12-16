@@ -487,12 +487,12 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 681 |
 | `test/unit/mesh-drawing-limit.test.ts` | (root) | tests | test | 114 |
 | `test/unit/mesh-drawing-svg.test.ts` | (root) | tests | test | 160 |
-| `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 407 |
+| `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 408 |
 | `test/unit/mesh-dxf.test.ts` | (root) | tests | test | 371 |
 | `test/unit/mesh-edges-linear.test.ts` | (root) | tests | test | 199 |
 | `test/unit/mesh-edges.test.ts` | (root) | tests | test | 122 |
 | `test/unit/mesh-file-corpus.test.ts` | (root) | tests | test | 56 |
-| `test/unit/mesh-file-drawing.test.ts` | (root) | tests | test | 217 |
+| `test/unit/mesh-file-drawing.test.ts` | (root) | tests | test | 218 |
 | `test/unit/mesh-file-render.test.ts` | (root) | tests | test | 206 |
 | `test/unit/mesh-finite.test.ts` | (root) | tests | test | 277 |
 | `test/unit/mesh-glb.test.ts` | (root) | tests | test | 114 |

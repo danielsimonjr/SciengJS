@@ -16487,6 +16487,13 @@
             "typeOnly": false
           },
           {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
@@ -16801,6 +16808,13 @@
             "file": "test/support/rejections.ts",
             "imports": [
               "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           },
@@ -21237,7 +21251,7 @@
     "totalTypeScriptFiles": 601,
     "totalSourceFiles": 601,
     "totalModules": 3,
-    "totalLinesOfCode": 81140,
+    "totalLinesOfCode": 81142,
     "totalExports": 1509,
     "entryRoots": 188,
     "reachableFiles": 189,

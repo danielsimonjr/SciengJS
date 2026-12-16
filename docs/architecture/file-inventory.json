@@ -3127,7 +3127,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 407
+      "loc": 408
     },
     {
       "file": "test/unit/mesh-dxf.test.ts",
@@ -3162,7 +3162,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 217
+      "loc": 218
     },
     {
       "file": "test/unit/mesh-file-render.test.ts",
