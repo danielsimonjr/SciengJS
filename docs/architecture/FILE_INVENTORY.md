@@ -246,7 +246,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/integration/browser-render.test.ts` | (root) | tests | test | 196 |
 | `test/integration/browser-svg-page-policy.test.ts` | (root) | tests | test | 39 |
 | `test/integration/gallery.test.ts` | (root) | tests | test | 93 |
-| `test/integration/image-formats.test.ts` | (root) | tests | test | 197 |
+| `test/integration/image-formats.test.ts` | (root) | tests | test | 209 |
 | `test/integration/markdown-pdf.test.ts` | (root) | tests | test | 52 |
 | `test/integration/mermaid-browser-capture.test.ts` | (root) | tests | test | 108 |
 | `test/integration/mermaid-browser-corpus.test.ts` | (root) | tests | test | 67 |
