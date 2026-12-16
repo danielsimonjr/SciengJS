@@ -685,6 +685,384 @@
         ]
       }
     },
+    "bpmn": {
+      "src/bpmn/backend-pdf.ts": {
+        "description": "backend-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderBpmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/bpmn/backend-png.ts": {
+        "description": "Renders one BPMN source to PNG: the SVG of the process, then the raster stage. The option scale multiplies the pixel",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderBpmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/bpmn/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderBpmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/bpmn/dot.ts": {
+        "description": "The DOT writer of the BPMN stage. Each identifier of the DOT text is a number of the engine. Each name of the file",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "BpmnModel",
+              "BpmnNode"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "bpmnToDot"
+        ],
+        "functions": [
+          "bpmnToDot"
+        ]
+      },
+      "src/bpmn/index.ts": {
+        "description": "The public surface of the BPMN stage. The surface holds the strict XML reader, the mapper of the BPMN 2.0 subset, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./xml.ts",
+            "imports": [
+              "readXml",
+              "xmlAttribute",
+              "xmlPosition",
+              "MAX_XML_ATTRIBUTES",
+              "MAX_XML_ELEMENTS",
+              "MAX_XML_NAME",
+              "MAX_XML_TEXT",
+              "MAX_XML_VALUE",
+              "XmlAttribute",
+              "XmlDocument",
+              "XmlElement"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readBpmn",
+              "BPMN_NAMESPACE",
+              "BpmnAttachment",
+              "BpmnFlow",
+              "BpmnModel",
+              "BpmnNode",
+              "BpmnNodeKind"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "bpmnToDot"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderBpmnSvg",
+              "BpmnSvg"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readXml",
+          "xmlAttribute",
+          "xmlPosition",
+          "MAX_XML_ATTRIBUTES",
+          "MAX_XML_ELEMENTS",
+          "MAX_XML_NAME",
+          "MAX_XML_TEXT",
+          "MAX_XML_VALUE",
+          "XmlAttribute",
+          "XmlDocument",
+          "XmlElement",
+          "readBpmn",
+          "BPMN_NAMESPACE",
+          "BpmnAttachment",
+          "BpmnFlow",
+          "BpmnModel",
+          "BpmnNode",
+          "BpmnNodeKind",
+          "bpmnToDot",
+          "renderBpmnSvg",
+          "BpmnSvg"
+        ],
+        "reExported": [
+          "readXml",
+          "xmlAttribute",
+          "xmlPosition",
+          "MAX_XML_ATTRIBUTES",
+          "MAX_XML_ELEMENTS",
+          "MAX_XML_NAME",
+          "MAX_XML_TEXT",
+          "MAX_XML_VALUE",
+          "XmlAttribute",
+          "XmlDocument",
+          "XmlElement",
+          "readBpmn",
+          "BPMN_NAMESPACE",
+          "BpmnAttachment",
+          "BpmnFlow",
+          "BpmnModel",
+          "BpmnNode",
+          "BpmnNodeKind",
+          "bpmnToDot",
+          "renderBpmnSvg",
+          "BpmnSvg"
+        ]
+      },
+      "src/bpmn/model.ts": {
+        "description": "The BPMN mapper. It reads the tree of the XML reader and gives the model of the first process: the tasks, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError"
+            ]
+          },
+          {
+            "file": "./xml.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "BPMN_NAMESPACE",
+          "readBpmn"
+        ],
+        "interfaces": [
+          "BpmnNode",
+          "BpmnFlow",
+          "BpmnAttachment",
+          "BpmnModel"
+        ],
+        "functions": [
+          "readBpmn"
+        ],
+        "constants": [
+          "BPMN_NAMESPACE"
+        ]
+      },
+      "src/bpmn/render.ts": {
+        "description": "render module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "bpmnToDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readBpmn"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderBpmnSvg"
+        ],
+        "interfaces": [
+          "BpmnSvg"
+        ],
+        "functions": [
+          "renderBpmnSvg"
+        ]
+      },
+      "src/bpmn/xml.ts": {
+        "description": "The strict XML reader of the BPMN input. The reader has no dependency. It reads the XML declaration, elements,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count",
+              "indexFrom"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_XML_ELEMENTS",
+          "MAX_XML_ATTRIBUTES",
+          "MAX_XML_NAME",
+          "MAX_XML_VALUE",
+          "MAX_XML_TEXT",
+          "xmlPosition",
+          "xmlLines",
+          "xmlAttribute",
+          "shownName",
+          "readXml"
+        ],
+        "interfaces": [
+          "XmlAttribute",
+          "XmlElement",
+          "XmlDocument"
+        ],
+        "functions": [
+          "xmlPosition",
+          "xmlLines",
+          "xmlAttribute",
+          "shownName",
+          "readXml"
+        ],
+        "constants": [
+          "MAX_XML_ELEMENTS",
+          "MAX_XML_ATTRIBUTES",
+          "MAX_XML_NAME",
+          "MAX_XML_VALUE",
+          "MAX_XML_TEXT"
+        ]
+      }
+    },
     "browser": {
       "src/browser/backend-pdf.ts": {
         "description": "backend-pdf module",
@@ -866,6 +1244,12 @@
           },
           {
             "file": "../wavedrom/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../bpmn/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -1759,6 +2143,12 @@
           },
           {
             "file": "../sysml/parse.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../bpmn/model.ts",
             "imports": [
               "*"
             ]
@@ -9734,6 +10124,19 @@
         "src/timer.ts",
         "src/types.ts",
         "src/version.ts"
+      ]
+    },
+    {
+      "name": "Bpmn",
+      "files": [
+        "src/bpmn/backend-pdf.ts",
+        "src/bpmn/backend-png.ts",
+        "src/bpmn/backend-svg.ts",
+        "src/bpmn/dot.ts",
+        "src/bpmn/index.ts",
+        "src/bpmn/model.ts",
+        "src/bpmn/render.ts",
+        "src/bpmn/xml.ts"
       ]
     },
     {

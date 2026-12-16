@@ -20,6 +20,15 @@ const limitMessage = (what: string): string => `the ${what} nests deeper than ${
 
 const cases: { name: string; what: string; source: (n: number) => { type: string; format: string; source: string }; perLevel?: number }[] = [
   { name: "SysML packages", what: "SysML source", source: (n) => ({ type: "sysml", format: "svg", source: "package a { ".repeat(n) + "part def X; " + "}".repeat(n) }) },
+  {
+    name: "BPMN sub-processes",
+    what: "XML source",
+    source: (n) => ({
+      type: "bpmn",
+      format: "svg",
+      source: `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process>${"<subProcess>".repeat(n - 2)}${"</subProcess>".repeat(n - 2)}</process></definitions>`,
+    }),
+  },
   { name: "Mermaid sequence blocks", what: "sequence diagram", source: (n) => ({ type: "mermaid", format: "svg", source: "sequenceDiagram\n" + "alt x\n".repeat(n) + "A->>B: m\n" + "end\n".repeat(n) }) },
   { name: "html divs", what: "page", source: (n) => ({ type: "html", format: "md", source: "<div>".repeat(n) + "x" }) },
   { name: "html lists", what: "page", source: (n) => ({ type: "html", format: "md", source: "<ul><li>".repeat(n) + "x" }), perLevel: 2 },

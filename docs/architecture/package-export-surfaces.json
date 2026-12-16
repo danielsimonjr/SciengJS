@@ -1,5 +1,31 @@
 {
   "surfaces": {
+    "bpmn": [
+      "BPMN_NAMESPACE",
+      "BpmnAttachment",
+      "BpmnFlow",
+      "BpmnModel",
+      "BpmnNode",
+      "BpmnNodeKind",
+      "BpmnSvg",
+      "MAX_XML_ATTRIBUTES",
+      "MAX_XML_ELEMENTS",
+      "MAX_XML_NAME",
+      "MAX_XML_TEXT",
+      "MAX_XML_VALUE",
+      "XmlAttribute",
+      "XmlDocument",
+      "XmlElement",
+      "bpmnToDot",
+      "readBpmn",
+      "readXml",
+      "render",
+      "renderBpmnSvg",
+      "shownName",
+      "xmlAttribute",
+      "xmlLines",
+      "xmlPosition"
+    ],
     "browser": [
       "CdpConnection",
       "CdpSocket",

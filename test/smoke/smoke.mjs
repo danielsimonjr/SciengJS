@@ -169,6 +169,19 @@ try {
   smilesCode = err.code;
 }
 if (smilesCode !== "E_LIMIT") throw new Error("a SMILES text over the atom limit must reject with E_LIMIT, got " + smilesCode);
+const bpmn = await import("@danielsimonjr/sciengjs/bpmn");
+if (typeof bpmn.readBpmn !== "function" || typeof bpmn.readXml !== "function") throw new Error("the bpmn subpath did not load");
+const bpmnSource = '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="Check"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>';
+const bpmnSvg = await render({ type: "bpmn", source: bpmnSource, format: "svg" }, {});
+if (!new TextDecoder().decode(bpmnSvg.bytes).includes(">Check</text>")) throw new Error("bpmn to svg returned no task name");
+let bpmnCode = "none";
+try {
+  await render({ type: "bpmn", source: '<!DOCTYPE definitions [<!ENTITY x "y">]>' + bpmnSource, format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  bpmnCode = err.code + " line " + err.line;
+}
+if (bpmnCode !== "E_INPUT line 1") throw new Error("a bpmn source with a DOCTYPE must reject with E_INPUT on line 1, got " + bpmnCode);
 const wavedrom = await import("@danielsimonjr/sciengjs/wavedrom");
 if (typeof wavedrom.readWaveJson !== "function" || typeof wavedrom.renderWavedromSvg !== "function") throw new Error("the wavedrom subpath did not load");
 const waveSource = JSON.stringify({ signal: [{ name: "clk", wave: "p..." }, { name: "bus", wave: "x=.x", data: ["word"] }] });
@@ -277,7 +290,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 36) throw new Error("capabilities must report 36 webp and jpeg pairs, got " + images.length);
+if (images.length !== 38) throw new Error("capabilities must report 38 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

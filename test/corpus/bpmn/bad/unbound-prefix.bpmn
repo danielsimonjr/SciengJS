@@ -1,0 +1,3 @@
+<bpmn:definitions>
+  <bpmn:process id="p"><bpmn:task id="a"/></bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,43 @@
+<?xml version='1.0'?>
+<!-- Sub-processes, a boundary event and a call activity, with the prefix semantic. -->
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="urn:sciengjs:corpus">
+  <semantic:process id="build" name="Build and test">
+    <semantic:startEvent id="start"/>
+    <semantic:manualTask id="plan" name="Plan the build"/>
+    <semantic:subProcess id="make" name="Make the part">
+      <semantic:incoming>f2</semantic:incoming>
+      <semantic:startEvent id="makeStart"/>
+      <semantic:task id="cut" name="Cut"/>
+      <semantic:subProcess id="finish" name="Finish">
+        <semantic:task id="grind" name="Grind"/>
+        <semantic:task id="paint" name="Paint"/>
+        <semantic:sequenceFlow sourceRef="grind" targetRef="paint"/>
+      </semantic:subProcess>
+      <semantic:endEvent id="makeEnd"/>
+      <semantic:sequenceFlow sourceRef="makeStart" targetRef="cut"/>
+      <semantic:sequenceFlow sourceRef="cut" targetRef="finish"/>
+      <semantic:sequenceFlow sourceRef="finish" targetRef="makeEnd"/>
+    </semantic:subProcess>
+    <semantic:boundaryEvent id="broken" name="Tool breaks" attachedToRef="make">
+      <semantic:errorEventDefinition/>
+    </semantic:boundaryEvent>
+    <semantic:callActivity id="repair" name="Repair the tool" calledElement="repairProcess"/>
+    <semantic:transaction id="pay" name="Pay the supplier">
+      <semantic:task id="transfer" name="Transfer the money"/>
+    </semantic:transaction>
+    <semantic:subProcess id="audit" name="Audit"/>
+    <semantic:receiveTask id="receipt" name="Get the receipt"/>
+    <semantic:boundaryEvent id="late" name="Too late" attachedToRef="receipt"/>
+    <semantic:endEvent id="end"/>
+    <semantic:endEvent id="failed" name="No receipt"/>
+    <semantic:sequenceFlow id="f1" sourceRef="start" targetRef="plan"/>
+    <semantic:sequenceFlow id="f2" sourceRef="plan" targetRef="make"/>
+    <semantic:sequenceFlow id="f3" sourceRef="make" targetRef="pay"/>
+    <semantic:sequenceFlow id="f4" sourceRef="broken" targetRef="repair"/>
+    <semantic:sequenceFlow id="f5" name="again" sourceRef="repair" targetRef="make"/>
+    <semantic:sequenceFlow id="f6" sourceRef="pay" targetRef="audit"/>
+    <semantic:sequenceFlow id="f7" sourceRef="audit" targetRef="receipt"/>
+    <semantic:sequenceFlow id="f8" sourceRef="receipt" targetRef="end"/>
+    <semantic:sequenceFlow id="f9" sourceRef="late" targetRef="failed"/>
+  </semantic:process>
+</semantic:definitions>

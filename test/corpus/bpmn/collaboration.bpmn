@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file of a modeler: a collaboration, two processes, lanes, a data object and the diagram positions. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:tool="urn:sciengjs:corpus:tool" id="defs" targetNamespace="urn:sciengjs:corpus" exporter="corpus" exporterVersion="1">
+  <bpmn:collaboration id="talk">
+    <bpmn:participant id="shop" name="Shop" processRef="sell"/>
+    <bpmn:participant id="customer" name="Customer" processRef="buy"/>
+    <bpmn:messageFlow id="m1" sourceRef="offer" targetRef="read"/>
+  </bpmn:collaboration>
+  <bpmn:process id="sell" name="Shop" isExecutable="true">
+    <bpmn:extensionElements>
+      <tool:properties><tool:property name="owner" value="sales"/></tool:properties>
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="desk" name="Desk"><bpmn:flowNodeRef>offer</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="open" name="Request"/>
+    <bpmn:task id="offer" name="Write an offer" tool:colour="blue">
+      <bpmn:dataOutputAssociation id="out"><bpmn:targetRef>paper</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="paper" name="Offer" dataObjectRef="paperObject"/>
+    <bpmn:dataObject id="paperObject"/>
+    <bpmn:textAnnotation id="note"><bpmn:text>Valid for 30 days</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="link" sourceRef="offer" targetRef="note"/>
+    <bpmn:dataObjectReference id="copy" name="Copy" dataObjectRef="paperObject"/>
+    <bpmn:endEvent id="sent" name="Offer sent"/>
+    <bpmn:sequenceFlow id="s1" sourceRef="open" targetRef="offer"/>
+    <bpmn:sequenceFlow id="s2" sourceRef="offer" targetRef="sent"/>
+  </bpmn:process>
+  <bpmn:process id="buy" name="Customer">
+    <bpmn:task id="read" name="Read the offer"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="talk">
+      <bpmndi:BPMNShape id="shape1" bpmnElement="offer">
+        <dc:Bounds x="240" y="80" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge1" bpmnElement="s1">
+        <di:waypoint x="188" y="120"/>
+        <di:waypoint x="240" y="120"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

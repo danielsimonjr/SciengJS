@@ -179,6 +179,31 @@ describe("dot: the parser of Graphviz stops at the first fault", () => {
   });
 });
 
+describe("bpmn: the XML reader and the mapper stop at the first fault", () => {
+  const file = (body: string): string => `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">\n<process>${body}</process>\n</definitions>`;
+
+  test("a fault of the XML reader is one E_INPUT with its line and column", async () => {
+    const out = await run("bpmn", file(`<task name="&nbsp;"/><task name="&nbsp;"/>`));
+    expect(out.map((d) => [d.code, d.severity, d.line, d.column])).toEqual([["E_INPUT", "error", 2, 22]]);
+    expect(out[0]!.message).toContain("the entity reference &nbsp; is not predefined");
+  });
+
+  test("a fault of the mapper is one E_INPUT with the position of its element", async () => {
+    const out = await run("bpmn", file(`<task id="a"/>\n  <sequenceFlow sourceRef="a" targetRef="b"/>`));
+    expect(out.map((d) => [d.code, d.line, d.column])).toEqual([["E_INPUT", 3, 3]]);
+  });
+
+  test("a source over a limit is E_LIMIT", async () => {
+    expect((await run("bpmn", "<a>".repeat(300))).map((d) => d.code)).toEqual(["E_LIMIT"]);
+  });
+
+  test("a clean source gives no diagnostic, and a warning of the mapper is a warning", async () => {
+    expect(await run("bpmn", file(`<task id="a"/>`))).toEqual([]);
+    const out = await run("bpmn", file(`<task id="a"/><dataObject/>`));
+    expect(out.map((d) => [d.severity, d.line])).toEqual([["warning", 2]]);
+  });
+});
+
 describe("sysml: the parser stops at the first fault", () => {
   test("a source with two faults gives the first one, with its line and column", async () => {
     const out = await run("sysml", "part def A {\n  attribute x : ;\n}\npart def B {\n  port ;\n}\n");

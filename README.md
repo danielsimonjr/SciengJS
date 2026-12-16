@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 19 input types, 12 output formats and 123 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 20 input types, 12 output formats and 128 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **BPMN 2.0** process diagrams and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -57,6 +57,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `mol` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `sysml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `wavedrom` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `bpmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `dxf`, `svg`, `pdf` |
@@ -180,10 +181,10 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
-| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `smiles:png`, `mol:png`, `wavedrom:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `markdown:html`, `markdown:pdf` | `strict` | true or false | Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
@@ -202,6 +203,7 @@ These pairs take no option:
 - `smiles:svg`, `smiles:pdf`
 - `mol:svg`, `mol:pdf`
 - `wavedrom:svg`, `wavedrom:pdf`
+- `bpmn:svg`, `bpmn:pdf`
 - `brep:html`, `brep:glb`
 - `stl:html`, `stl:glb`
 - `glb:html`, `glb:stl`
@@ -264,7 +266,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `sysml`, `cad`, `math` | the first fault: the reader stops there |
+| `dot`, `sysml`, `bpmn`, `cad`, `math` | the first fault: the reader stops there |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
 - `check` uses the limits of `render`: `maxSourceBytes`, `timeoutMs`, `maxMemoryMb` and the nesting limit. The reader runs in a worker.
@@ -466,6 +468,16 @@ import { parseSysml, renderSysmlSvg } from "@danielsimonjr/sciengjs/sysml";
 Main exports: `renderSysmlSvg`, `parseSysml`, `sysmlToDot`, `readSysmlOptions`, `tokenize` and `baseChain`.
 
 Use it when you read a SysML source into a model for your own tool, or when you draw a view without the worker. `parseSysml` gives a `SysmlModel`. `renderSysmlSvg` takes the options `view`, `root` and `lenient`.
+
+### `@danielsimonjr/sciengjs/bpmn`
+
+```js
+import { readBpmn, readXml, renderBpmnSvg } from "@danielsimonjr/sciengjs/bpmn";
+```
+
+Main exports: `renderBpmnSvg`, `readBpmn`, `bpmnToDot`, `readXml`, `xmlAttribute` and `xmlPosition`.
+
+Use it when you read a BPMN 2.0 file into a model for your own tool, or when you draw a process without the worker. `readBpmn` gives a `BpmnModel`. `readXml` is the strict XML reader of the stage. It gives a tree of elements with a namespace URI on each element.
 
 ### `@danielsimonjr/sciengjs/chem`
 
@@ -883,6 +895,43 @@ const { bytes } = await render({ type: "sysml", source, format: "svg" }, {});
 - Set `lenient` to `true` to skip a statement with an unknown keyword and get a warning.
 - A `png` takes the option `scale`. A `pdf` needs the browser stage.
 
+## BPMN
+
+The `bpmn` input draws the first process of a BPMN 2.0 file. The output formats are `svg`, `png`, `webp`, `jpeg` and `pdf`. The graph stage sets the layout, from left to right.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = `<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <bpmn:process id="order" name="Order">
+    <bpmn:startEvent id="start" name="Order received"/>
+    <bpmn:userTask id="check" name="Check the order"/>
+    <bpmn:endEvent id="done" name="Order closed"/>
+    <bpmn:sequenceFlow sourceRef="start" targetRef="check"/>
+    <bpmn:sequenceFlow sourceRef="check" targetRef="done"/>
+  </bpmn:process>
+</bpmn:definitions>`;
+const { bytes, warnings } = await render({ type: "bpmn", source, format: "svg" }, {});
+```
+
+- A task of each kind is a box with round corners and its name. A call activity has a thick border.
+- A start event is a circle with a thin border. An end event has a thick border. An intermediate event and a boundary event have a double border.
+- A gateway is a diamond with a marker: `X` (exclusive), `+` (parallel), `O` (inclusive), `E` (event-based) or `*` (complex).
+- A sub-process is a frame around its elements. A sub-process with no element is a box with the marker `[+]`.
+- A sequence flow is an arrow, with its name as the label. A boundary event has a dotted line to its element.
+- The engine reads an element by its namespace, so each prefix is permitted: `bpmn:`, `bpmn2:`, `semantic:` or none.
+- This release does not draw pools, lanes, message flows, data objects and text annotations. Each gives a warning. The engine does not use the diagram positions of the file.
+- A sequence flow that names no drawn element rejects with `E_INPUT`, the line and the column.
+- A `png` takes the option `scale`. A `pdf`, a `webp` and a `jpeg` need the browser stage.
+
+The XML reader is a reader of the engine, with no dependency. It opens no file and makes no request.
+
+- A DOCTYPE, an entity declaration and a processing instruction reject with `E_INPUT`. So does each entity reference other than `&lt;`, `&gt;`, `&amp;`, `&quot;` and `&apos;`.
+- A tag that does not close, an end tag with another name and an attribute that is on an element two times reject with `E_INPUT`.
+- The count limits are 256 nested elements, 20000 elements and 64 attributes on an element. More rejects with `E_LIMIT`.
+- The length limits are 256 characters in a name, 4096 in an attribute value and 65536 in the text of an element.
+
 ## Chemical structures
 
 The `smiles` input draws a chemical structure from a SMILES text. The `mol` input draws a structure from a V2000 Molfile. The toolkit [OpenChemLib](https://github.com/cheminfo/openchemlib-js) (BSD-3-Clause) computes the layout and draws the structure. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) lists the checks and the limits in the section "Chemical structures".
@@ -955,6 +1004,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
+| BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the positions of the file: not released yet |
 | Chemical structures (SMILES, Molfile) | chem (`openchemlib`) | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage |
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Edge arrows, `head`, `foot` and `config`: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet |

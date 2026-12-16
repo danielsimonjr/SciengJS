@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An order process with the prefix bpmn, as many modelers write it. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="urn:sciengjs:corpus">
+  <bpmn:process id="order" name="Order to delivery" isExecutable="false">
+    <bpmn:startEvent id="start" name="Order received">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="check" name="Check the order">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ok" name="In stock?" default="f4"/>
+    <bpmn:serviceTask id="ship" name="Ship the goods"/>
+    <bpmn:sendTask id="reject" name="Tell the customer"/>
+    <bpmn:endEvent id="done" name="Order closed"/>
+    <bpmn:endEvent id="cancelled" name="Order cancelled"/>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="check"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="check" targetRef="ok"/>
+    <bpmn:sequenceFlow id="f3" name="yes" sourceRef="ok" targetRef="ship"/>
+    <bpmn:sequenceFlow id="f4" name="no" sourceRef="ok" targetRef="reject"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="ship" targetRef="done"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="reject" targetRef="cancelled"/>
+  </bpmn:process>
+</bpmn:definitions>
