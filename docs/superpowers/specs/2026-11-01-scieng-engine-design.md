@@ -33,13 +33,18 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 |---|---|---|---|
 | `dot` | Graphviz DOT | svg, png | graph |
 | `dot` | Graphviz DOT | pdf | browser |
+| `dot` | Graphviz DOT | json | graph |
 | `mermaid` (class, state, sequence) | Mermaid `classDiagram`, `stateDiagram-v2`, `sequenceDiagram` | svg, png, pdf | graph or native layout |
+| `mermaid` (class, state, sequence) | Mermaid `classDiagram`, `stateDiagram-v2`, `sequenceDiagram` | json | graph |
 | `mermaid` (all other types) | Mermaid | svg, png, pdf | browser |
 | `math` | LaTeX math | svg, png, pdf | math |
 | `tikz` | a `tikzpicture` or a picture environment of a supported package | svg, png, pdf | tex |
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
+| `plot`, `csv`, `tsv` | the same sources | json | plot |
+| `sysml` | the SysML v2 textual subset of section "SysML" | json | graph |
+| `cad` | the CSG document of section "CAD" | json | mesh |
 | `wavedrom` | the WaveJSON subset of section "WaveDrom" | svg, png, pdf | wavedrom, browser |
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, dxf, md, svg, pdf | mesh, browser |
@@ -64,7 +69,7 @@ export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "sysml" | "wavedrom"
   | "step" | "iges" | "brep" | "cad" | "html";
 
-export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf";
+export type OutputFormat = "svg" | "png" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "dxf" | "json";
 
 export interface RenderRequest {
   type: InputType;
@@ -187,6 +192,81 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 - Without a `uri`, a result has no location, because a SARIF location needs a file.
 - The run has `columnKind` `utf16CodeUnits`, as the column of a diagnostic counts UTF-16 code units.
 
+### Structure output
+
+The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
+
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv` and `cad` to `json`.
+- The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
+- Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
+- The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
+- The output starts no browser and makes no network request.
+
+#### The four schemas
+
+Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
+
+| Schema | Inputs | Content |
+|---|---|---|
+| `graph` | `dot`, `mermaid` (class and state), `sysml` | `directed`, `nodes`, `edges` and `groups` |
+| `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
+| `plot` | `plot`, `csv`, `tsv` | `traces` and `axes` |
+| `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
+
+The package ships each schema as a JSON Schema file (draft 2020-12): `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json` and `schemas/solid.schema.json`. The package exports each file as the subpath `./schemas/<name>.schema.json`. The root export has the TypeScript types of the four schemas. A test checks one output of each input against its schema file.
+
+A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
+
+The `graph` schema:
+
+- `directed` is true when the edges have a direction. `name` is the name of the graph, when the source gives one. `diagram` is `class` or `state` for a Mermaid source, and the view for a SysML source. `direction` is the rank direction of a Mermaid source.
+- A node has an `id`. The optional fields are `label`, `kind`, `members` (the text rows of a class or of a definition), `attributes` and `line`.
+- An edge has `from` and `to`, each the `id` of a node. The optional fields are `label`, `kind`, `fromPort`, `toPort`, `fromLabel`, `toLabel`, `attributes` and `line`.
+- A group has an `id` and `nodes`, the list of the node ids of the group. The list includes the nodes of each group inside it. The optional fields are `label` and `parent`, the `id` of the group that holds it.
+- `attributes` is an object of strings: the attributes of the source that have no field of their own.
+
+The `graph` output of each input:
+
+- DOT. Graphviz parses the source with the engine `nop`, which does no layout, and writes its `dot_json` format. The engine maps that text to the schema and never returns the Graphviz text. A node, an edge or a subgraph keeps its attributes as `attributes`. The engine drops each attribute that holds a position or a size, and each name that starts with `_`. The dropped names are `pos`, `bb`, `width`, `height`, `lp`, `lwidth`, `lheight`, `rects`, `xlp`, `head_lp` and `tail_lp`. A label is a field. The label of a node whose text is the default `\N` is absent. An empty label is absent. Each subgraph is one group. The attributes that the stage removes before a drawing (`image`, `stylesheet` and an unsafe font name) are also absent, with the same warnings.
+- Mermaid class diagram. Each class is a node with its member rows. Each relation is an edge. Its `kind` is the relation token of the source, and `attributes` holds `tail`, `head` and `stroke` (`solid` or `dashed`). The cardinalities are `fromLabel` and `toLabel`.
+- Mermaid state diagram. Each state is a node. The start state has the `id` `[*]start` and the `kind` `start`, and the end state has the `id` `[*]end` and the `kind` `end`. Each transition is an edge.
+- SysML. The output is the graph of one view, with the options `view`, `root` and `lenient` of the drawing. The `bdd` view gives each definition as a node with its `kind`, and the `part` and `specializes` edges. The `ibd` view gives the root as one group, and each part and each port of the root as a node. Each connection is an edge with its ports. The `requirements` view gives each requirement and each requirement definition as a node, and the `contains`, `defined by`, `specializes` and `satisfy` edges.
+
+The `sequence` schema:
+
+- An actor has `id`, `label` and `line`.
+- A message has `from`, `to`, `text`, `token` (the arrow of the source), `dashed`, `arrowhead` and `line`. A message inside a block has `blocks`: the `type` and the `label` of each block around it, the outer block first. The messages are in the order of the source.
+- A note has `position` (`left`, `right` or `over`), `actors`, `text` and `line`.
+
+The `plot` schema:
+
+- `title` is the title of the figure, when the source gives one.
+- A trace has `type` (always `scatter` in this version), `points` (the number of its points), `xaxis` and `yaxis` (the ids of its axes). The optional fields are `name` and `mode`.
+- An axis has `id` (for example `x` or `y2`) and `type` (`linear` or `log`). The optional fields are `title` and `range`, when the source gives them. The list holds each axis that a trace uses, then each other axis of the layout. The output gives no computed range.
+- A `csv` or `tsv` source gives the figure that the table reader builds, with the options of the table.
+
+The `solid` schema:
+
+- `nodes` is the list of the nodes of the CSG tree, the parent before its children. The root is the first node. A node has a `type`. A node with children has `children`: the positions of its children in `nodes`. The list is flat, so that a deep tree needs no deep JSON.
+- A node keeps the scalar fields and the vector fields of the source. The names are `name`, `color`, `size`, `center`, `radius`, `radius1`, `radius2`, `height` and `segments`. The other names are `twist`, `scale`, `divisions`, `degrees`, `offset`, `angles`, `factor` and `normal`. A `polyhedron` gives `points` and `faces` as counts. A `polygon` gives `points` as a count.
+- `bounds` holds `min` and `max`, the corners of the bounding box of the built solid, in millimeters. `volume` is in cubic millimeters and `area` is in square millimeters. The mesh stage computes them with `manifold-3d`, as for the `md` report. A value that is not finite rejects with `E_INPUT`.
+
+#### The version rule
+
+- The version of a schema is a positive integer. The first version is 1.
+- A new optional field, a new value of `kind` and a new key of `attributes` do not change the version. A reader must ignore a field that it does not know.
+- A removed field, a renamed field, a changed type and a changed meaning of a field raise the version by 1.
+- A change of the engine that changes the output for the same source, with no change of the schema, is a change of behavior. The change log records it.
+- The schema files do not forbid extra fields, as the second rule needs.
+
+#### Limits and safety of the output
+
+- Each string of the output, and each key, goes through the forbidden-character rule: a character that XML 1.0 forbids becomes U+FFFD. The render then gives the warning of that rule.
+- A number that is not finite rejects with `E_INPUT`, because JSON has no text for it.
+- An output over `maxMemoryMb` rejects with `E_LIMIT`. The writer counts the UTF-8 bytes of the text.
+- The writer is one module, `src/structure/write.ts`. Each `json` backend gives its object to that module. The text has an indent of two spaces and ends with a line feed.
+- The limits of the source stay the same. The limits are `maxSourceBytes`, the nesting limit, the limits of a CAD document and the limits of the table reader.
+
 ### Subpath exports
 
 The package exports one subpath per stage. A caller that imports `@danielsimonjr/sciengjs/plot` loads no WASM.
@@ -205,6 +285,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot` or `solid` |
 
 ## Stages
 
