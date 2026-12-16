@@ -62,6 +62,9 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `newick` | one Newick tree, see section "Newick" | json | newick |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
+| `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
+| `graphml`, `gexf` | the same sources | pdf | browser |
+| `graphml`, `gexf` | the same sources | json | graph |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
@@ -83,6 +86,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 ```ts
 export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick" | "dmn"
+  | "graphml" | "gexf"
   | "mathml"
   | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown";
 
@@ -174,6 +178,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | SysML tokenizer and parser | the line of the token where the parser stops | the column of that token. An error that the engine finds after it reads the whole source (an unknown name, a cycle) gives the position of the first token of the statement that holds the failure. An error at the end of the source has no column. |
 | BPMN XML reader and BPMN mapper | the line of the construct that the message names | the first character of that construct. An error of the mapper gives the position of the `<` of its element. An error at the end of the source has no column. |
 | DMN mapper | the line of the element that the message names | the position of the `<` of that element. A fault of the option `decision` or `view` has no position. |
+| GraphML reader and GEXF reader | the line of the element that the message names | the position of the `<` of that element. A fault of the XML text has the position that the XML reader gives. A limit of a layout engine and a fault of an option have no position. |
 | Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
 | TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
 | TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
@@ -222,6 +227,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
 | `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
 | `dmn` | The XML reader and the DMN mapper, with each decision table of the file and no layout. | One. The reader stops at the first fault. | A fault of the option `decision` or `view`. A warning that only the layout gives, for example a cell that the table cuts. |
+| `graphml`, `gexf` | The XML reader, the reader of the format and the label selection, with no option and no layout. | One. The reader stops at the first fault. | A fault of an option, a limit of a layout engine and a warning that only the layout gives. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
 | `jcamp` | The JCAMP-DX reader, then the plotter. The check drops the SVG. | One. The reader stops at the first fault. | None that is known. |
@@ -265,7 +271,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 
 | Schema | Inputs | Content |
 |---|---|---|
-| `graph` | `dot`, `mermaid` (class and state), `sysml` | `directed`, `nodes`, `edges` and `groups` |
+| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
 | `plot` | `plot`, `csv`, `tsv`, `touchstone`, `jcamp` | `traces` and `axes`; for `jcamp`, also `records` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
@@ -291,6 +297,7 @@ The `graph` output of each input:
 - DOT. Graphviz parses the source with the engine `nop`, which does no layout, and writes its `dot_json` format. The engine maps that text to the schema and never returns the Graphviz text. A node, an edge or a subgraph keeps its attributes as `attributes`. The engine drops each attribute that holds a position or a size, and each name that starts with `_`. The dropped names are `pos`, `bb`, `width`, `height`, `lp`, `lwidth`, `lheight`, `rects`, `xlp`, `head_lp` and `tail_lp`. A label is a field. The label of a node whose text is the default `\N` is absent. An empty label is absent. Each subgraph is one group. The attributes that the stage removes before a drawing (`image`, `stylesheet` and an unsafe font name) are also absent, with the same warnings. Graphviz gives a message when it has no width for a character of a label. The output draws no text, so the engine drops that message.
 - Mermaid class diagram. Each class is a node with its member rows. Each relation is an edge. Its `kind` is the relation token of the source, and `attributes` holds `tail`, `head` and `stroke` (`solid` or `dashed`). The cardinalities are `fromLabel` and `toLabel`.
 - Mermaid state diagram. Each state is a node. The start state has the `id` `[*]start` and the `kind` `start`, and the end state has the `id` `[*]end` and the `kind` `end`. Each transition is an edge.
+- GraphML and GEXF. Section "GraphML and GEXF" gives the content, under "The structure output".
 - SysML. The output is the graph of one view, with the options `view`, `root` and `lenient` of the drawing. The `bdd` view gives each definition as a node with its `kind`, and the `part` and `specializes` edges. The `ibd` view gives the root as one group, and each part and each port of the root as a node. Each connection is an edge with its ports. The `requirements` view gives each requirement and each requirement definition as a node, and the `contains`, `defined by`, `specializes` and `satisfy` edges.
 
 The `sequence` schema:
@@ -375,6 +382,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
 | `./fits` | the FITS header reader, the image reader, the stretch routines and the PNG writer of a grey image |
+| `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
@@ -387,7 +395,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 
 | Stage | Borrowed engine | Licence | What the engine writes |
 |---|---|---|---|
-| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN and DMN into DOT |
+| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML and GEXF into DOT |
 | math | `@mathjax/src` 4.x | Apache-2.0 | the request wrapper and the SVG clean-up |
 | tex | the engine compiles `tex.web` (the TeX program source) with `etex.ch` to WASM | `tex.web` and `etex.ch`: the licences of their authors; the TeX packages: LPPL; the outline fonts: OFL or GFL (see "tex") | the Pascal to WASM compiler, the change files, the WASM host functions, the format build, the bundle manager, the package detection, the DVI to SVG converter with glyph paths |
 | mesh | `occt-import-js` (OpenCascade, WASM); `manifold-3d` | LGPL-2.1; Apache-2.0 | the CSG document reader, the glTF, STL and 3MF writers, the Three.js viewer page |
@@ -408,6 +416,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 ### graph
 
 - Input: DOT text. Output: SVG text.
+- The layout engine is a parameter of the stage, with the default `dot`. Only the `graphml` and `gexf` inputs pass another engine. Section "GraphML and GEXF" lists the engines.
 - The Graphviz WASM build has no file system access and no network access. An `image`, `URL` or `href` attribute cannot fetch a file. The backend still removes `image` attributes and reports a warning, because the SVG would reference a file that the reader does not have. The backend also removes `stylesheet` attributes with a warning, because a viewer loads the style sheet of an `xml-stylesheet` instruction from its address. Any `xml-stylesheet` instruction in the output is removed too. A `URL` or `href` attribute stays as a hyperlink in the SVG only in three cases. The value is a fragment, a relative path, or an `http`, `https` or `mailto` URL. A viewer follows it only when a person clicks it.
 - Graphviz writes a font name into the SVG with no escape. A font value is safe when each character is a letter, a digit, a space or one of `, . _ + -`. The backend removes each `fontname` and `labelfontname` attribute whose value is not safe. It also removes each such `FACE` attribute of an HTML-like label. Each removal gives a warning.
 
@@ -450,7 +459,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml and gexf has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -1610,6 +1619,178 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - Part 3 of the feature is not in this increment: the output `json` and the output `md`.
 - The namespaces of DMN 1.4 and DMN 1.5 are not in this increment. A file of those versions rejects with the list of the three namespaces.
 
+### GraphML and GEXF
+
+- The input type `graphml` takes a GraphML file as XML text. The input type `gexf` takes a GEXF 1.2 or 1.3 file as XML text.
+- The outputs of each type are `svg`, `png`, `pdf` and `json`. Each type has `png`, so it also has `webp` and `jpeg` from the browser stage.
+- The code is in `src/network/`. One graph model has two readers and one DOT writer:
+  - `graphml.ts` and `gexf.ts` read the element tree of the strict XML reader of section "BPMN" into the model of `model.ts`;
+  - `labels.ts` selects the label of each node and applies the limits;
+  - `dot.ts` writes DOT, and the graph stage draws the DOT, so the SVG goes through `sanitizeSvg`;
+  - `structure.ts` gives the `graph` schema of the structure output.
+- A reader compares the namespace URI and the local name of an element, and never the prefix.
+- Decisions of this increment. The owner can change each decision:
+  - The owner asked for the feature. That request is the record of the demand.
+  - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
+  - The option `layout` has six values, and each value has its own node limit and edge limit. The measure below gives the reason.
+  - The weight of an edge sets the width of its line. The weight does not change the layout.
+  - A node that holds a graph is one node and one group in the `json` output, with the same `id`.
+- No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
+
+#### The layout engines
+
+- Measured with `@viz-js/viz` 3.x, which holds Graphviz 16.1.0: the build has the engines `dot`, `neato`, `fdp`, `sfdp`, `circo`, `twopi`, `osage` and `patchwork`. Each engine drew a test graph.
+- The option `layout` takes `dot`, `neato`, `fdp`, `sfdp`, `circo` and `twopi`. The default is `dot`.
+- `osage` and `patchwork` are not values of the option. `osage` packs the nodes and `patchwork` draws no edge, so they do not draw a network.
+- The function `dotToSvg` of the graph stage has a parameter for the engine. Its default is `dot`. The `dot` input type always uses `dot`.
+- The time of a layout depends on the engine. The table shows the time of one layout of a random graph on the development machine.
+
+| Engine | Nodes | Edges | Time |
+|---|---|---|---|
+| `dot` | 300 | 300 | 0.1 s |
+| `dot` | 100 | 400 | 7.5 s |
+| `dot` | 300 | 400 | 0.5 s |
+| `dot` | 250 | 500 | 8.7 s |
+| `dot` | 150 | 600 | 40 s |
+| `dot` | 500 | 1000 | more than 120 s |
+| `circo` | 150 | 300 | 4.9 s |
+| `circo` | 120 | 300 | 8.1 s |
+| `circo` | 300 | 600 | more than 100 s |
+| `fdp` | 250 | 1000 | 7.3 s |
+| `fdp` | 300 | 600 | 9.7 s |
+| `fdp` | 500 | 1000 | 31 s |
+| `neato` | 1000 | 2000 | 7.4 s |
+| `neato` | 2000 | 4000 | 28 s |
+| `sfdp` | 2000 | 5000 | 0.7 s |
+| `twopi` | 2000 | 5000 | 0.6 s |
+
+- So each engine has a node limit and an edge limit. A graph above a limit of its engine rejects with `E_LIMIT` before the graph stage starts.
+
+| `layout` | Nodes | Edges |
+|---|---|---|
+| `dot` | 300 | 400 |
+| `circo` | 150 | 300 |
+| `fdp` | 250 | 1000 |
+| `neato` | 1000 | 2000 |
+| `sfdp` | 2000 | 5000 |
+| `twopi` | 2000 | 5000 |
+
+- The message of the rejection names the engines that take the graph, when one does.
+- The limits are not a full bound of the time. A machine that is slower takes longer, and `timeoutMs` stops a layout that takes too long.
+- Only `dot` and `fdp` draw a cluster. Each other engine draws the nodes of a nested graph with no border, and the render gives one warning.
+- With `dot`, an edge that starts or ends at a node with a nested graph stops at the border of the cluster. With `fdp`, that edge goes to the first node of the nested graph.
+
+#### The limits of the model
+
+- Each limit below rejects with `E_LIMIT`. The readers apply each limit before the graph stage and before the `json` output:
+  - 2000 nodes, with the nodes of each nested graph;
+  - 5000 edges;
+  - 64 declared attributes for the nodes, and 64 for the edges;
+  - 256 characters in the label of a node or an edge. The `id` of a node is its label when no attribute gives one.
+- A limit of the reader gives the line of the first element above the limit.
+- The limits of the XML reader apply first: the nesting, the element count, the attribute count and the text lengths.
+- `maxSourceBytes` rejects a large source in `render`, before a worker starts.
+
+#### The GraphML subset
+
+- The root element must be `graphml` in the namespace `http://graphml.graphdrawing.org/xmlns`. Any other root rejects with `E_INPUT`.
+- The engine draws the first `graph` child of the root. A file with no `graph` rejects. Each other `graph` child gives one warning.
+- The reader reads these elements:
+
+| Element | Meaning |
+|---|---|
+| `key` with `id`, `for`, `attr.name`, `attr.type` and a `default` child | the declaration of one attribute. `for` is `node`, `edge` or `all`. Without `attr.name`, the name is the `id`. |
+| `graph` with `edgedefault` | `directed` or `undirected`: the direction of each edge that sets none |
+| `node` with `id` | one node |
+| `edge` with `source`, `target` and an optional `directed` | one edge between two nodes of the file. `directed` is `true` or `false`. |
+| `data` with `key` | the value of one attribute of its node or its edge, as text |
+| `graph` in a `node` | a nested graph. The node is a cluster around the nodes of that graph. |
+
+- A key with another `for` value (`graph`, `port`, `hyperedge`, `endpoint`, `graphml`) is not an attribute of the model. A `data` element of such a key is ignored.
+- A node with no `data` element for a key gets the `default` of the key, when the key has one.
+- An edge can name a node of each nesting level, before or after the edge in the file.
+- A nested graph with no `edgedefault` takes the direction of the graph around it.
+- Each rejection below gives `E_INPUT` with the line and the column of the element:
+  - a `graph` with no `edgedefault` at the top, or with a value that is not `directed` or `undirected`;
+  - a `node` with no `id`, and an `id` that two nodes share;
+  - an `edge` with no `source` or no `target`, or with a reference that names no node;
+  - an `edge` whose `directed` is not `true` or `false`;
+  - a `key` with no `id`, and an `id` that two keys share;
+  - an attribute name that two keys of the nodes share, or two keys of the edges;
+  - a `data` element with no `key`, with a `key` that no `key` element declares, or a second `data` element with the same key;
+  - a `node` with two `graph` children.
+- Each kind below is ignored with one warning. The warning gives the count and the first line:
+  - a `hyperedge`;
+  - a `port`, and an edge end that names a port with `sourceport` or `targetport`;
+  - an element of another namespace, for example the shapes and the positions of yEd in the prefix `y:`. A `data` element that holds such an element has no value;
+  - each other element of the GraphML namespace that the table does not list, except `desc`. An example is `locator`. The engine opens no file that a `locator` names.
+
+#### The GEXF subset
+
+- The root element must be `gexf` in one of the namespaces `http://gexf.net/1.3`, `http://www.gexf.net/1.2draft` and `http://gexf.net/1.2`. Any other root rejects with `E_INPUT`.
+- The engine draws the first `graph` child of the root. A file with no `graph` rejects. Each other `graph` child gives one warning.
+- The reader reads these elements:
+
+| Element | Meaning |
+|---|---|
+| `graph` with `defaultedgetype` | `directed`, `undirected` or `mutual`: the type of each edge that sets none. The default is `undirected`. |
+| `attributes` with `class` | the declarations of the attributes of the nodes (`node`) or of the edges (`edge`) |
+| `attribute` with `id`, `title`, `type` and a `default` child | the declaration of one attribute. Without `title`, the name is the `id`. |
+| `nodes`, and `node` with `id` and `label` | one node. The `label` is the value of the attribute with the name `label`. |
+| `edges`, and `edge` with `source`, `target`, `type`, `weight` and `label` | one edge. `weight` and `label` are the values of the attributes with those names. |
+| `attvalues`, and `attvalue` with `for` and `value` | the value of one declared attribute of its node or its edge |
+| `nodes` in a `node` | nested nodes. The node is a cluster around them. An `edges` element in a `node` holds edges as the top `edges` element does. |
+
+- A declared attribute with the title `label` or `weight` replaces the value of the XML attribute with that name.
+- An edge with the type `mutual` has an arrow at each end.
+- The rejections are those of the GraphML subset, with the names of GEXF:
+  - a `defaultedgetype` or an edge `type` that is not `directed`, `undirected` or `mutual`;
+  - a `node` with no `id`, and an `id` that two nodes share;
+  - an `edge` with no `source` or no `target`, or with a reference that names no node;
+  - an `attributes` element whose `class` is not `node` or `edge`;
+  - an `attribute` with no `id`, an `id` that two attributes of one class share, and a name that two attributes of one class share;
+  - an `attvalue` with no `for` or no `value`, with a `for` that names no declared attribute, or a second `attvalue` with the same `for`.
+- Each kind below is ignored with one warning. The warning gives the count and the first line:
+  - a graph with `mode="dynamic"`: the engine draws each node and each edge, and it reads no time;
+  - a node with the attribute `pid` or the element `parents`: the engine reads a hierarchy only from nested `nodes`;
+  - an element of another namespace, for example the colors and the positions of the `viz` module;
+  - each other element of the GEXF namespace that the table does not list, except `meta` and its content. An example is `spells`.
+
+#### The drawing and the options
+
+- The option `label` is the name of the node attribute that the drawing shows in each node.
+  - Without the option, the label is the attribute `label` when the file declares it.
+  - Else the label is the attribute `name` when the file declares it, else the `id`.
+  - A node with no value or an empty value of the attribute shows its `id`.
+  - The value `id` selects the `id` of each node, when the file declares no node attribute with the name `id`.
+  - A name that the file does not declare rejects with `E_INPUT`.
+- The label of an edge is its attribute `label`, when the file declares it.
+- The weight of an edge is its attribute `weight`. The line width goes from 1 for the smallest weight to 4 for the largest weight, in a straight line.
+  - When each weight is the same, each line has the width 1.
+  - A weight that is not a finite decimal number has the width 1. The render gives one warning with the count and the first line.
+- The option `rankdir` is `TB`, `LR`, `BT` or `RL`: the direction of the ranks. The option is permitted only with the layout `dot`, else the render rejects with `E_INPUT`.
+- The DOT text is a `digraph` when an edge has a direction, else a `graph`. In a `digraph`, an edge with no direction has no arrow.
+- Each label goes through the DOT escape (`escapeDot`) into a quoted DOT string. Each `&` goes in as `&amp;`. A line end in a label is a line end of the drawing. The DOT identifiers are numbers of the engine, never text of the file.
+- A node with a nested graph that holds no node is a plain node.
+- The `json` output takes the option `label` only. The limits of an engine do not apply to it.
+- The pairs take `scale` for `png`, and `scale` and `quality` for `webp` and `jpeg`, as the `bpmn` input does.
+
+#### The structure output
+
+- `source` is `graphml` or `gexf`. `directed` is the default direction of the file. For a GEXF file with the default `mutual`, `directed` is true.
+- Each node has its `id`, its `line` and its declared attributes as `attributes`, by their names. `label` is present when the label attribute has a value that is not empty.
+- A node with a nested graph has the `kind` `group`. The same `id` is a group. The group lists each node inside it, at each level.
+- Each edge has `from`, `to`, its `line` and its attributes. `label` is the edge attribute `label`. `kind` is `directed`, `undirected` or `mutual` when the edge differs from the default of the file.
+
+#### The check
+
+- The call `check` runs the reader and the label selection with no option, and no layout. The reader stops at its first fault.
+- The check does not find a fault of an option, a limit of a layout engine and a warning that only the layout gives.
+
+#### Not in this increment
+
+- Hyperedges, ports, the vendor extensions for shapes and positions, and dynamic graphs.
+
 ### CAD
 
 - Input: a CSG document in JSON. The document is data. The engine executes no code from it.
@@ -2124,6 +2305,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - SysML: the braces of the token list, before the parser runs.
   - BPMN and DMN: the open elements of the XML source, as the reader opens each element. The reader has an explicit stack and no recursion.
   - MathML: the same XML reader bounds the open elements. The checker walks the tree with an explicit stack.
+  - GraphML and GEXF: the same XML reader, so the same limit. The readers and the DOT writer walk a tree that is not deeper than that limit.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
@@ -2144,6 +2326,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - The sampling reads each kept change one time and each cell one time.
   - A test counts the steps of a header and of a list of changes at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - BPMN and DMN: the XML reader (`src/xml/strict.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
+- GraphML and GEXF: the same XML reader. Each reader then visits each element one time, and finds a node of an edge in a map.
   - The reader reads a character a fixed number of times at most. The reads are the character check, the search for an end, and the copy.
   - A namespace prefix has a stack of its declarations. An element that closes removes its declarations, so a prefix lookup costs one step.
   - A test counts the steps of each construct at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
@@ -2210,7 +2393,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | Markdown that holds raw HTML, a script URL or a remote image | the builder escapes all source text; a link keeps only an `http`, `https`, `mailto` or fragment URL; no image loads; the page has a Content-Security-Policy with no script source |
 | A Markdown document that starts many renders | one worker for the whole document, so one time limit and one heap limit; a limit of the diagram blocks and of the page size |
 | A tampered TeX bundle | a pinned sha256 per bundle; the download stops at the pinned size; no file is written before the check |
-| An XML source that declares an entity, names an external file or expands without limit | the XML reader of the BPMN and DMN inputs is a reader of the engine with no dependency. It rejects a DOCTYPE, each entity declaration, each entity reference that is not predefined and each processing instruction. It opens no file and makes no request. Each limit applies before the reader copies text. |
+| An XML source that declares an entity, names an external file or expands without limit | the XML reader of the BPMN, DMN, GraphML and GEXF inputs is a reader of the engine with no dependency. It rejects a DOCTYPE, each entity declaration, each entity reference that is not predefined and each processing instruction. It opens no file and makes no request. Each limit applies before the reader copies text. |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
 
