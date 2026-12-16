@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of six schemas.
- * The package ships the same six schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of seven schemas.
+ * The package ships the same seven schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the six schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the seven schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -216,5 +216,62 @@ export interface RecordsStructure {
   records: StructureRecord[];
 }
 
+/** One scope of a dump. `parent` is the position of the scope around it in the scope list. */
+export interface WaveformScope {
+  name: string;
+  /** The kind of the scope, for example `module`. */
+  kind: string;
+  parent?: number;
+  line: number;
+}
+
+/** One variable of a dump. `scope` is the position of its scope in the scope list. */
+export interface WaveformVariable {
+  name: string;
+  /** The type of the variable, for example `wire`. */
+  type: string;
+  /** The number of the bits. */
+  size: number;
+  /** The identifier code of the dump. Two variables can share one code. */
+  code: string;
+  /** The bit select or the part select, for example `[7:0]`. */
+  range?: string;
+  scope?: number;
+  /** The names of the scopes and the name, with a `.` between them. */
+  path: string;
+  line: number;
+}
+
+/** One selected signal of a dump, sampled in the window. */
+export interface WaveformSignal {
+  /** The name of the row of the diagram. */
+  name: string;
+  path: string;
+  size: number;
+  /** One character for each cell: `0`, `1`, `x`, `z`, `=` for a new value of a vector, and `.` for no change. */
+  wave: string;
+  /** The hex text of each `=` cell, in sequence. A signal of 1 bit has no list. */
+  data?: string[];
+}
+
+/** The `waveform` schema: the output of vcd. Each time is a count of timescale units. */
+export interface WaveformStructure {
+  schema: "waveform";
+  version: typeof STRUCTURE_VERSION;
+  source: "vcd";
+  /** The time unit of the dump, when the dump gives one. */
+  timescale?: { value: number; unit: string };
+  /** The first time mark of the dump. */
+  start: number;
+  /** The last time mark of the dump. */
+  end: number;
+  /** The scopes, the parent before its children. */
+  scopes: WaveformScope[];
+  variables: WaveformVariable[];
+  /** The window of the sample: the times from `from` up to, but not including, `to`, with one cell for each `step`. */
+  window: { from: number; to: number; step: number };
+  signals: WaveformSignal[];
+}
+
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure;

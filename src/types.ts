@@ -16,6 +16,7 @@ export const INPUT_TYPES = [
   "sdf",
   "sysml",
   "wavedrom",
+  "vcd",
   "bpmn",
   "touchstone",
   "newick",

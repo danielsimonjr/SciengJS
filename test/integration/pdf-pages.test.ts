@@ -36,6 +36,7 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "sysml", request: { type: "sysml", format: "pdf", source: "part def A { part b : B; } part def B;" } },
   { name: "newick", request: { type: "newick", format: "pdf", source: "((A:1,B:2)95:1,C:4)root;" } },
   { name: "wavedrom", request: { type: "wavedrom", format: "pdf", source: JSON.stringify({ signal: [{ name: "clk", wave: "p.." }, { name: "d", wave: "x=x", data: ["a"] }] }) } },
+  { name: "vcd", request: { type: "vcd", format: "pdf", source: "$var wire 1 ! clk $end $var wire 4 # d $end $enddefinitions $end #0 0! b0 # #5 1! b1010 # #10 0!" } },
   {
     name: "bpmn",
     request: {

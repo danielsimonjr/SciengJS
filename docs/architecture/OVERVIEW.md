@@ -37,6 +37,7 @@ Status: each stage of the design exists. The stages are graph, raster, mermaid, 
 | `src/bpmn/` | The BPMN stage: the strict XML reader, the mapper of the BPMN 2.0 subset, the DOT writer, the SVG render, and the SVG, PNG and PDF backends. |
 | `src/newick/` | The Newick stage: the reader of the Newick grammar, the layout and the SVG writer of a tree, and the SVG, PNG, PDF and JSON backends. |
 | `src/wavedrom/` | The WaveDrom stage: the reader of the WaveJSON subset, the layout and the SVG writer of a timing diagram, and the SVG, PNG and PDF backends. |
+| `src/vcd/` | The VCD reader of the WaveDrom stage: the reader of a four-state value change dump, the sampling of a window to the rows of a timing diagram, the waveform structure, and the SVG, PNG, PDF and JSON backends. |
 | `src/tex/` | The tex stage: the own WASM build of `tex.web` with `etex.ch`, the bundle download and check, the package detection, the preamble reader, the file tree and host of the engine, the DVI to SVG converter, and the SVG, PNG and PDF backends. `bundles.json` pins the bundles. `libraries.json` lists the TikZ and pgf libraries. |
 | `src/browser/` | The browser stage: the Chrome DevTools Protocol client, the browser flags and profile, the refusing proxy, the pinned Mermaid and Three.js assets, the page render, and the PNG and PDF backends. |
 | `src/html/` | The html stage: HTML to Markdown through parse5, the image download, and the md backend. |
@@ -67,9 +68,9 @@ The table lists `repo-tools map` metrics. `repo-tools map` parses each source fi
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 626 | repo-tools map |
-| totalLinesOfCode | 85551 | repo-tools map |
-| totalExports | 1614 | repo-tools map |
-| totalTypeOnlyImports | 222 | repo-tools map |
+| totalSourceFiles | 640 | repo-tools map |
+| totalLinesOfCode | 87646 | repo-tools map |
+| totalExports | 1685 | repo-tools map |
+| totalTypeOnlyImports | 232 | repo-tools map |
 | totalModules | 3 | repo-tools map |
-| entryRoots | 203 | repo-tools map |
+| entryRoots | 212 | repo-tools map |

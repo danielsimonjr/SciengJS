@@ -25,6 +25,7 @@
     "dist/structure/schemas/sequence.schema.json",
     "dist/structure/schemas/solid.schema.json",
     "dist/structure/schemas/tree.schema.json",
+    "dist/structure/schemas/waveform.schema.json",
     "assets/index_bg.wasm",
     "assets/mermaid.min.js",
     "assets/three.BufferGeometryUtils.js",

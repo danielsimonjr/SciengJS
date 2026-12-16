@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 626,
+    "totalFiles": 640,
     "totalModules": 3,
-    "totalExports": 1614
+    "totalExports": 1685
   },
   "modules": {
     "tools": {
@@ -1511,6 +1511,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/vcd/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/bpmn/backend-svg.ts",
             "imports": [
               "*"
@@ -2181,6 +2188,20 @@
           },
           {
             "file": "src/newick/reader.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/sample.ts",
             "imports": [
               "*"
             ],
@@ -3547,7 +3568,11 @@
               "TreeNode",
               "TreeStructure",
               "Structure",
-              "StructureRecord"
+              "StructureRecord",
+              "WaveformScope",
+              "WaveformSignal",
+              "WaveformStructure",
+              "WaveformVariable"
             ],
             "typeOnly": false
           },
@@ -3632,6 +3657,10 @@
           "TreeStructure",
           "Structure",
           "StructureRecord",
+          "WaveformScope",
+          "WaveformSignal",
+          "WaveformStructure",
+          "WaveformVariable",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -7151,6 +7180,16 @@
             "typeOnly": false
           },
           {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/types.ts",
             "imports": [
               "RenderOptions"
@@ -7975,6 +8014,10 @@
           "RecordField",
           "StructureRecord",
           "RecordsStructure",
+          "WaveformScope",
+          "WaveformVariable",
+          "WaveformSignal",
+          "WaveformStructure",
           "Structure"
         ]
       },
@@ -9314,6 +9357,420 @@
           "Capability"
         ]
       },
+      "src/vcd/backend-json.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "readVcd"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "readVcdOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/sample.ts",
+            "imports": [
+              "sampleVcd"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/structure.ts",
+            "imports": [
+              "vcdToStructure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/vcd/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/backend-pdf.ts",
+            "imports": [
+              "timingDiagramToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/vcd/backend-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/vcd/backend-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/vcd/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "readVcd",
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_CELLS",
+              "MAX_VCD_CHANGES",
+              "MAX_VCD_DECLARATIONS",
+              "MAX_VCD_SCOPE_DEPTH",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS",
+              "MAX_VCD_VECTOR_BITS",
+              "MAX_VCD_WORD_CHARS",
+              "VcdDump",
+              "VcdOptions",
+              "VcdScope",
+              "VcdSignal",
+              "VcdTimescale",
+              "VcdVariable",
+              "VcdWindow"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/sample.ts",
+            "imports": [
+              "hexOf",
+              "sampleToDiagram",
+              "sampleVcd",
+              "waveText",
+              "VcdSample",
+              "VcdSampleRow",
+              "VcdWaveText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/structure.ts",
+            "imports": [
+              "vcdToStructure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readVcd",
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_CELLS",
+          "MAX_VCD_CHANGES",
+          "MAX_VCD_DECLARATIONS",
+          "MAX_VCD_SCOPE_DEPTH",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_VCD_VECTOR_BITS",
+          "MAX_VCD_WORD_CHARS",
+          "VcdDump",
+          "VcdOptions",
+          "VcdScope",
+          "VcdSignal",
+          "VcdTimescale",
+          "VcdVariable",
+          "VcdWindow",
+          "hexOf",
+          "sampleToDiagram",
+          "sampleVcd",
+          "waveText",
+          "VcdSample",
+          "VcdSampleRow",
+          "VcdWaveText",
+          "readVcdOptions",
+          "renderVcdSvg",
+          "vcdToStructure"
+        ]
+      },
+      "src/vcd/reader.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "countRead"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_VCD_SCOPE_DEPTH",
+          "MAX_VCD_DECLARATIONS",
+          "MAX_VCD_WORD_CHARS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_VECTOR_BITS",
+          "MAX_VCD_CELLS",
+          "MAX_VCD_CHANGES",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "VcdOptions",
+          "VcdTimescale",
+          "VcdScope",
+          "VcdVariable",
+          "VcdSignal",
+          "VcdWindow",
+          "VcdDump",
+          "readVcd"
+        ]
+      },
+      "src/vcd/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/wavedrom/render.ts",
+            "imports": [
+              "renderWaveDiagramSvg",
+              "WavedromSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "readVcd",
+              "VcdOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/sample.ts",
+            "imports": [
+              "sampleToDiagram",
+              "sampleVcd"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readVcdOptions",
+          "renderVcdSvg"
+        ]
+      },
+      "src/vcd/sample.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "SignalRow",
+              "WaveDiagram",
+              "WaveKind",
+              "WaveRun"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "VcdDump",
+              "VcdSignal",
+              "VcdWindow"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "VcdSampleRow",
+          "VcdSample",
+          "VcdWaveText",
+          "hexOf",
+          "sampleVcd",
+          "waveText",
+          "sampleToDiagram"
+        ]
+      },
+      "src/vcd/structure.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "WaveformStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "VcdDump"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/vcd/sample.ts",
+            "imports": [
+              "waveText",
+              "VcdSample"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "vcdToStructure"
+        ]
+      },
       "src/version.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -9350,7 +9807,8 @@
           {
             "file": "src/mermaid/browser.ts",
             "imports": [
-              "drawSvgToPdf"
+              "drawSvgToPdf",
+              "BrowserSettings"
             ],
             "typeOnly": false
           },
@@ -9365,12 +9823,14 @@
           {
             "file": "src/wavedrom/render.ts",
             "imports": [
-              "renderWavedromSvg"
+              "renderWavedromSvg",
+              "WavedromSvg"
             ],
             "typeOnly": false
           }
         ],
         "exports": [
+          "timingDiagramToPdf",
           "render"
         ]
       },
@@ -9509,6 +9969,7 @@
           {
             "file": "src/wavedrom/render.ts",
             "imports": [
+              "renderWaveDiagramSvg",
               "renderWavedromSvg",
               "WavedromSvg"
             ],
@@ -9534,6 +9995,7 @@
           "WaveRun",
           "drawWaveDiagram",
           "WaveDrawing",
+          "renderWaveDiagramSvg",
           "renderWavedromSvg",
           "WavedromSvg"
         ]
@@ -9600,13 +10062,15 @@
           {
             "file": "src/wavedrom/reader.ts",
             "imports": [
-              "readWaveJson"
+              "readWaveJson",
+              "WaveDiagram"
             ],
             "typeOnly": false
           }
         ],
         "exports": [
           "WavedromSvg",
+          "renderWaveDiagramSvg",
           "renderWavedromSvg"
         ]
       },
@@ -10348,6 +10812,24 @@
             "imports": [
               "touchstoneToFigure",
               "TouchstoneOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-vcd.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "renderVcdSvg"
             ],
             "typeOnly": false
           }
@@ -22357,6 +22839,263 @@
         ],
         "exports": []
       },
+      "test/unit/vcd-backends.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "capabilitiesWithRegistry",
+              "checkWithDeps"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "CheckRequest"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/schemas.ts",
+            "imports": [
+              "STRUCTURE_SCHEMAS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/backend-json.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/backend-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "undeclaredFields",
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS",
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/vcd-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "readVcd"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/render.ts",
+            "imports": [
+              "renderVcdSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/sample.ts",
+            "imports": [
+              "sampleVcd",
+              "waveText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/vcd-reader.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_CELLS",
+              "MAX_VCD_CHANGES",
+              "MAX_VCD_DECLARATIONS",
+              "MAX_VCD_SCOPE_DEPTH",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_VECTOR_BITS",
+              "MAX_VCD_WORD_CHARS",
+              "readVcd",
+              "VcdOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/vcd-sample.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "readVcd",
+              "VcdOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/sample.ts",
+            "imports": [
+              "hexOf",
+              "sampleToDiagram",
+              "sampleVcd",
+              "waveText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "readWaveJson"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/version.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -22752,33 +23491,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 626,
-    "totalSourceFiles": 626,
+    "totalTypeScriptFiles": 640,
+    "totalSourceFiles": 640,
     "totalModules": 3,
-    "totalLinesOfCode": 85551,
-    "totalExports": 1614,
-    "entryRoots": 203,
-    "reachableFiles": 204,
+    "totalLinesOfCode": 87646,
+    "totalExports": 1685,
+    "entryRoots": 212,
+    "reachableFiles": 213,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 222,
+    "totalTypeOnlyImports": 232,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 91,
+    "unusedExportsCount": 92,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 280,
-    "totalFunctions": 670,
+    "totalInterfaces": 294,
+    "totalFunctions": 684,
     "totalTypeGuards": 14,
     "totalEnums": 0,
-    "totalConstants": 214,
-    "totalReExports": 363
+    "totalConstants": 224,
+    "totalReExports": 396
   },
   "reachability": {
     "roots": [
@@ -22796,6 +23535,7 @@
       "src/wavedrom/index.ts",
       "src/bpmn/index.ts",
       "src/newick/index.ts",
+      "src/vcd/index.ts",
       "src/tex/index.ts",
       "src/assets.ts",
       "src/batch.ts",
@@ -22972,6 +23712,14 @@
       "src/tex/wasm.ts",
       "src/timer.ts",
       "src/types.ts",
+      "src/vcd/backend-json.ts",
+      "src/vcd/backend-pdf.ts",
+      "src/vcd/backend-png.ts",
+      "src/vcd/backend-svg.ts",
+      "src/vcd/reader.ts",
+      "src/vcd/render.ts",
+      "src/vcd/sample.ts",
+      "src/vcd/structure.ts",
       "src/version.ts",
       "src/wavedrom/backend-pdf.ts",
       "src/wavedrom/backend-png.ts",
@@ -22986,7 +23734,7 @@
       "src/worker/thrown.ts",
       "src/worker/wasm-limit.ts"
     ],
-    "reachableCount": 204,
+    "reachableCount": 213,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

@@ -1,0 +1,3 @@
+$var wire 4 ! a $end
+$var wire 8 ! b $end
+$enddefinitions $end

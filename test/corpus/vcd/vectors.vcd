@@ -1,0 +1,44 @@
+$timescale 10 ps $end
+$scope module bus $end
+$var wire 1 ! clk $end
+$var wire 8 " data [7:0] $end
+$var reg 4 # state[3:0] $end
+$var wire 6 $ odd $end
+$var real 64 % level $end
+$var wire 8 " alias [7:0] $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+0!
+bx "
+b0 #
+bz $
+r0.5 %
+$end
+#0
+#10
+1!
+b10100101 "
+b1 #
+#20
+0!
+B1111 $
+r1.25 %
+#30
+1!
+b1x "
+b10 #
+#40
+0!
+b1z0000 $
+#50
+1!
+b11111111 "
+1#
+#60
+0!
+x$
+#70
+1!
+#80
+0!

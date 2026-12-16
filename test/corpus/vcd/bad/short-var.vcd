@@ -1,0 +1,3 @@
+$scope module m $end
+$var wire 1 ! $end
+$enddefinitions $end

@@ -65,6 +65,10 @@
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"
     },
+    "./vcd": {
+      "types": "./dist/vcd/index.d.ts",
+      "default": "./dist/vcd/index.js"
+    },
     "./tex": {
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"
@@ -75,6 +79,7 @@
     "./schemas/solid.schema.json": "./dist/structure/schemas/solid.schema.json",
     "./schemas/tree.schema.json": "./dist/structure/schemas/tree.schema.json",
     "./schemas/records.schema.json": "./dist/structure/schemas/records.schema.json",
+    "./schemas/waveform.schema.json": "./dist/structure/schemas/waveform.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

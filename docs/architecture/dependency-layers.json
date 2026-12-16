@@ -398,6 +398,15 @@
             ]
           },
           {
+            "file": "./vcd/reader.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS"
+            ]
+          },
+          {
             "file": "./types.ts",
             "imports": [
               "RenderOptions"
@@ -1254,6 +1263,12 @@
           },
           {
             "file": "../wavedrom/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../vcd/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2183,6 +2198,18 @@
           },
           {
             "file": "../newick/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../vcd/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../vcd/sample.ts",
             "imports": [
               "*"
             ]
@@ -3576,7 +3603,11 @@
               "TreeNode",
               "TreeStructure",
               "Structure",
-              "StructureRecord"
+              "StructureRecord",
+              "WaveformScope",
+              "WaveformSignal",
+              "WaveformStructure",
+              "WaveformVariable"
             ],
             "reExport": true
           },
@@ -3662,6 +3693,10 @@
           "TreeStructure",
           "Structure",
           "StructureRecord",
+          "WaveformScope",
+          "WaveformSignal",
+          "WaveformStructure",
+          "WaveformVariable",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -3729,6 +3764,10 @@
           "TreeStructure",
           "Structure",
           "StructureRecord",
+          "WaveformScope",
+          "WaveformSignal",
+          "WaveformStructure",
+          "WaveformVariable",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -8671,7 +8710,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of six schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of seven schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -8697,7 +8736,11 @@
           "TreeStructure",
           "RecordField",
           "StructureRecord",
-          "RecordsStructure"
+          "RecordsStructure",
+          "WaveformScope",
+          "WaveformVariable",
+          "WaveformSignal",
+          "WaveformStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -10263,9 +10306,495 @@
         ]
       }
     },
+    "vcd": {
+      "src/vcd/backend-json.ts": {
+        "description": "Renders one VCD source to json: the waveform schema, with the scopes, the variables and the sample of the window.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readVcd"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readVcdOptions"
+            ]
+          },
+          {
+            "file": "./sample.ts",
+            "imports": [
+              "sampleVcd"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "vcdToStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/vcd/backend-pdf.ts": {
+        "description": "Renders one VCD source to pdf: the SVG of the window, then the pdf of that SVG in the browser stage. The page has",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../wavedrom/backend-pdf.ts",
+            "imports": [
+              "timingDiagramToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/vcd/backend-png.ts": {
+        "description": "Renders one VCD source to PNG: the SVG of the window, then the raster stage at the option scale. The raster stage",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/vcd/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/vcd/index.ts": {
+        "description": "The public surface of the VCD reader. The surface holds the reader of the four-state value change dump, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readVcd",
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_CELLS",
+              "MAX_VCD_CHANGES",
+              "MAX_VCD_DECLARATIONS",
+              "MAX_VCD_SCOPE_DEPTH",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS",
+              "MAX_VCD_VECTOR_BITS",
+              "MAX_VCD_WORD_CHARS",
+              "VcdDump",
+              "VcdOptions",
+              "VcdScope",
+              "VcdSignal",
+              "VcdTimescale",
+              "VcdVariable",
+              "VcdWindow"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./sample.ts",
+            "imports": [
+              "hexOf",
+              "sampleToDiagram",
+              "sampleVcd",
+              "waveText",
+              "VcdSample",
+              "VcdSampleRow",
+              "VcdWaveText"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readVcdOptions",
+              "renderVcdSvg"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "vcdToStructure"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readVcd",
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_CELLS",
+          "MAX_VCD_CHANGES",
+          "MAX_VCD_DECLARATIONS",
+          "MAX_VCD_SCOPE_DEPTH",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_VCD_VECTOR_BITS",
+          "MAX_VCD_WORD_CHARS",
+          "VcdDump",
+          "VcdOptions",
+          "VcdScope",
+          "VcdSignal",
+          "VcdTimescale",
+          "VcdVariable",
+          "VcdWindow",
+          "hexOf",
+          "sampleToDiagram",
+          "sampleVcd",
+          "waveText",
+          "VcdSample",
+          "VcdSampleRow",
+          "VcdWaveText",
+          "readVcdOptions",
+          "renderVcdSvg",
+          "vcdToStructure"
+        ],
+        "reExported": [
+          "readVcd",
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_CELLS",
+          "MAX_VCD_CHANGES",
+          "MAX_VCD_DECLARATIONS",
+          "MAX_VCD_SCOPE_DEPTH",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_VCD_VECTOR_BITS",
+          "MAX_VCD_WORD_CHARS",
+          "VcdDump",
+          "VcdOptions",
+          "VcdScope",
+          "VcdSignal",
+          "VcdTimescale",
+          "VcdVariable",
+          "VcdWindow",
+          "hexOf",
+          "sampleToDiagram",
+          "sampleVcd",
+          "waveText",
+          "VcdSample",
+          "VcdSampleRow",
+          "VcdWaveText",
+          "readVcdOptions",
+          "renderVcdSvg",
+          "vcdToStructure"
+        ]
+      },
+      "src/vcd/reader.ts": {
+        "description": "The reader of the four-state value change dump of the design section \"VCD\". The reader makes one forward scan of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "countRead"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_VCD_SCOPE_DEPTH",
+          "MAX_VCD_DECLARATIONS",
+          "MAX_VCD_WORD_CHARS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_VECTOR_BITS",
+          "MAX_VCD_CELLS",
+          "MAX_VCD_CHANGES",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "readVcd"
+        ],
+        "interfaces": [
+          "VcdOptions",
+          "VcdTimescale",
+          "VcdScope",
+          "VcdVariable",
+          "VcdSignal",
+          "VcdWindow",
+          "VcdDump"
+        ],
+        "functions": [
+          "readVcd"
+        ],
+        "constants": [
+          "MAX_VCD_SCOPE_DEPTH",
+          "MAX_VCD_DECLARATIONS",
+          "MAX_VCD_WORD_CHARS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_VECTOR_BITS",
+          "MAX_VCD_CELLS",
+          "MAX_VCD_CHANGES",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS"
+        ]
+      },
+      "src/vcd/render.ts": {
+        "description": "Reads the options of the window from the options of a request: `signals`, `from`, `to` and `step`. Each other name",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../wavedrom/render.ts",
+            "imports": [
+              "renderWaveDiagramSvg",
+              "WavedromSvg"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readVcd",
+              "VcdOptions"
+            ]
+          },
+          {
+            "file": "./sample.ts",
+            "imports": [
+              "sampleToDiagram",
+              "sampleVcd"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readVcdOptions",
+          "renderVcdSvg"
+        ],
+        "functions": [
+          "readVcdOptions",
+          "renderVcdSvg"
+        ]
+      },
+      "src/vcd/sample.ts": {
+        "description": "The sampling of a VCD window: one cell for each step of each selected signal. The sample becomes the rows of a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../wavedrom/reader.ts",
+            "imports": [
+              "SignalRow",
+              "WaveDiagram",
+              "WaveKind",
+              "WaveRun"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "VcdDump",
+              "VcdSignal",
+              "VcdWindow"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "hexOf",
+          "sampleVcd",
+          "waveText",
+          "sampleToDiagram"
+        ],
+        "interfaces": [
+          "VcdSampleRow",
+          "VcdSample",
+          "VcdWaveText"
+        ],
+        "functions": [
+          "hexOf",
+          "sampleVcd",
+          "waveText",
+          "sampleToDiagram"
+        ]
+      },
+      "src/vcd/structure.ts": {
+        "description": "Gives a dump and its sample as the waveform schema of the structure output: the timescale, the flat scope list,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "WaveformStructure"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "VcdDump"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./sample.ts",
+            "imports": [
+              "waveText",
+              "VcdSample"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "vcdToStructure"
+        ],
+        "functions": [
+          "vcdToStructure"
+        ]
+      }
+    },
     "wavedrom": {
       "src/wavedrom/backend-pdf.ts": {
-        "description": "Renders one WaveJSON source to pdf: the SVG of the diagram, then the pdf of that SVG in the browser stage. The page",
+        "description": "Prints the SVG of one timing diagram to pdf in the browser stage. The page has the size of the diagram. A side over",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10290,7 +10819,8 @@
           {
             "file": "../mermaid/browser.ts",
             "imports": [
-              "drawSvgToPdf"
+              "drawSvgToPdf",
+              "BrowserSettings"
             ]
           },
           {
@@ -10304,15 +10834,18 @@
           {
             "file": "./render.ts",
             "imports": [
-              "renderWavedromSvg"
+              "renderWavedromSvg",
+              "WavedromSvg"
             ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "timingDiagramToPdf",
           "render"
         ],
         "functions": [
+          "timingDiagramToPdf",
           "render"
         ]
       },
@@ -10463,6 +10996,7 @@
           {
             "file": "./render.ts",
             "imports": [
+              "renderWaveDiagramSvg",
               "renderWavedromSvg",
               "WavedromSvg"
             ],
@@ -10489,6 +11023,7 @@
           "WaveRun",
           "drawWaveDiagram",
           "WaveDrawing",
+          "renderWaveDiagramSvg",
           "renderWavedromSvg",
           "WavedromSvg"
         ],
@@ -10511,6 +11046,7 @@
           "WaveRun",
           "drawWaveDiagram",
           "WaveDrawing",
+          "renderWaveDiagramSvg",
           "renderWavedromSvg",
           "WavedromSvg"
         ]
@@ -10569,7 +11105,7 @@
         ]
       },
       "src/wavedrom/render.ts": {
-        "description": "Renders one WaveJSON source to SVG: the reader, the drawing, then the sanitiser of the SVG output. The warnings of",
+        "description": "Renders one diagram to SVG: the drawing, then the sanitiser of the SVG output. The warnings of the diagram come",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10590,18 +11126,21 @@
           {
             "file": "./reader.ts",
             "imports": [
-              "readWaveJson"
+              "readWaveJson",
+              "WaveDiagram"
             ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "renderWaveDiagramSvg",
           "renderWavedromSvg"
         ],
         "interfaces": [
           "WavedromSvg"
         ],
         "functions": [
+          "renderWaveDiagramSvg",
           "renderWavedromSvg"
         ]
       }
@@ -11437,6 +11976,20 @@
         "src/tex/type1.ts",
         "src/tex/vfs.ts",
         "src/tex/wasm.ts"
+      ]
+    },
+    {
+      "name": "Vcd",
+      "files": [
+        "src/vcd/backend-json.ts",
+        "src/vcd/backend-pdf.ts",
+        "src/vcd/backend-png.ts",
+        "src/vcd/backend-svg.ts",
+        "src/vcd/index.ts",
+        "src/vcd/reader.ts",
+        "src/vcd/render.ts",
+        "src/vcd/sample.ts",
+        "src/vcd/structure.ts"
       ]
     },
     {

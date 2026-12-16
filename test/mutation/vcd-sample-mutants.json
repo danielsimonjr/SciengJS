@@ -1,0 +1,548 @@
+{
+  "mutants": [
+    {
+      "id": "vs-1",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "for (let end = bits.length % 4 || 4; end <= bits.length; end += 4) {",
+      "replacement": "for (let end = 4; end <= bits.length; end += 4) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-2",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "for (let end = bits.length % 4 || 4; end <= bits.length; end += 4) {",
+      "replacement": "for (let end = bits.length % 4 || 4; end < bits.length; end += 4) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-3",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "const digit = bits.slice(Math.max(0, end - 4), end);",
+      "replacement": "const digit = bits.slice(end - 4, end);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-4",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    if (digit.includes(\"x\")) out += \"x\";\n    else if (digit.includes(\"z\")) out += \"z\";",
+      "replacement": "    if (digit.includes(\"z\")) out += \"z\";\n    else if (digit.includes(\"x\")) out += \"x\";",
+      "equivalent": null
+    },
+    {
+      "id": "vs-5",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "HEX_DIGITS.charAt(Number.parseInt(digit, 2))",
+      "replacement": "HEX_DIGITS.charAt(Number.parseInt(digit, 10))",
+      "equivalent": null
+    },
+    {
+      "id": "vs-6",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "const HEX_DIGITS = \"0123456789abcdef\";",
+      "replacement": "const HEX_DIGITS = \"0123456789ABCDEF\";",
+      "equivalent": null
+    },
+    {
+      "id": "vs-7",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "  let value = signal.initial;",
+      "replacement": "  let value: string | undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-8",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "for (let start = window.from; start < window.to; start += window.step) {",
+      "replacement": "for (let start = window.from; start <= window.to; start += window.step) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-9",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "for (let start = window.from; start < window.to; start += window.step) {",
+      "replacement": "for (let start = 0; start < window.to; start += window.step) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-10",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "while (next < times.length && times[next]! <= start) {",
+      "replacement": "while (next < times.length && times[next]! < start) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-11",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "      value = values[next];\n      next += 1;",
+      "replacement": "      value = values[next + 1];\n      next += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-12",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "if (hidden === undefined && next + 1 < times.length && times[next + 1]! <= start + window.step) hidden = start;",
+      "replacement": "if (next + 1 < times.length && times[next + 1]! <= start + window.step) hidden = start;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-13",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "next + 1 < times.length && times[next + 1]! <= start + window.step) hidden = start;",
+      "replacement": "next + 1 < times.length && times[next + 1]! < start + window.step) hidden = start;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-14",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "next + 1 < times.length && times[next + 1]! <= start + window.step) hidden = start;",
+      "replacement": "next < times.length && times[next]! <= start + window.step) hidden = start;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-15",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "next + 1 < times.length && times[next + 1]! <= start + window.step) hidden = start;",
+      "replacement": "next + 2 < times.length && times[next + 2]! <= start + window.step) hidden = start;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-16",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "times[next + 1]! <= start + window.step) hidden = start;",
+      "replacement": "times[next + 1]! <= start + window.step) hidden = start + window.step;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-17",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "  const warnings = [...dump.warnings];",
+      "replacement": "  const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "vs-18",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    if (hidden !== undefined) {\n      warnings.push(",
+      "replacement": "    if (hidden === undefined) {\n      warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "vs-19",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "warnings.push(`signal ${signal.variable.path}: 2 or more",
+      "replacement": "warnings.push(`signal ${signal.name}: 2 or more",
+      "equivalent": null
+    },
+    {
+      "id": "vs-20",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "return { name: signal.name, path: signal.variable.path, size: signal.variable.size, cells };",
+      "replacement": "return { name: signal.variable.path, path: signal.variable.path, size: signal.variable.size, cells };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-21",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "  return value ?? \"x\";",
+      "replacement": "  return value ?? \"z\";",
+      "equivalent": null
+    },
+    {
+      "id": "vs-22",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    const bus = row.size > 1 && value !== undefined;\n    const char = bus ? \"=\" : levelOf(value);",
+      "replacement": "    const bus = value !== undefined;\n    const char = bus ? \"=\" : levelOf(value);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-23",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    const bus = row.size > 1 && value !== undefined;\n    const char = bus ? \"=\" : levelOf(value);",
+      "replacement": "    const bus = row.size > 2 && value !== undefined;\n    const char = bus ? \"=\" : levelOf(value);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-24",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    const key = bus ? `=${value}` : char;",
+      "replacement": "    const key = char;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-25",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    if (key === lastKey) {\n      wave += \".\";",
+      "replacement": "    if (false) {\n      wave += \".\";",
+      "equivalent": null
+    },
+    {
+      "id": "vs-26",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "      if (bus) data.push(hexOf(value));",
+      "replacement": "      if (bus) data.push(value);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-27",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    lastKey = key;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "vs-28",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "  return row.size === 1 ? { wave } : { wave, data };",
+      "replacement": "  return { wave, data };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-29",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "{ \"0\": \"low\", \"1\": \"high\", x: \"unknown\", z: \"highZ\" }",
+      "replacement": "{ \"0\": \"high\", \"1\": \"low\", x: \"unknown\", z: \"highZ\" }",
+      "equivalent": null
+    },
+    {
+      "id": "vs-30",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "{ \"0\": \"low\", \"1\": \"high\", x: \"unknown\", z: \"highZ\" }",
+      "replacement": "{ \"0\": \"low\", \"1\": \"high\", x: \"highZ\", z: \"unknown\" }",
+      "equivalent": null
+    },
+    {
+      "id": "vs-31",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    const bus = row.size > 1 && value !== undefined;\n    const kind",
+      "replacement": "    const bus = row.size > 2 && value !== undefined;\n    const kind",
+      "equivalent": null
+    },
+    {
+      "id": "vs-32",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "if (last !== undefined && last.kind === kind && (!bus || value === lastValue)) {",
+      "replacement": "if (last !== undefined && last.kind === kind) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-33",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "if (last !== undefined && last.kind === kind && (!bus || value === lastValue)) {",
+      "replacement": "if (last !== undefined && (!bus || value === lastValue)) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-34",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "      last.length += 1;\n    } else {",
+      "replacement": "      last.length += 2;\n    } else {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-35",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "start: index, length: 1, gaps: [], fill: bus ? 2 : 0, arrow: false,",
+      "replacement": "start: index, length: 1, gaps: [], fill: bus ? 3 : 0, arrow: false,",
+      "equivalent": null
+    },
+    {
+      "id": "vs-36",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "start: index, length: 1, gaps: [], fill: bus ? 2 : 0, arrow: false,",
+      "replacement": "start: index, length: 1, gaps: [], fill: 2, arrow: false,",
+      "equivalent": null
+    },
+    {
+      "id": "vs-37",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "...(bus ? { label: hexOf(value) } : {}) };",
+      "replacement": "...(bus ? { label: value } : {}) };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-38",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "    lastValue = value;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "vs-39",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "cells: row.cells.length, period: 1, phase: 0 }));",
+      "replacement": "cells: row.cells.length, period: 2, phase: 0 }));",
+      "equivalent": null
+    },
+    {
+      "id": "vs-40",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "cells: row.cells.length, period: 1, phase: 0 }));",
+      "replacement": "cells: row.cells.length + 1, period: 1, phase: 0 }));",
+      "equivalent": null
+    },
+    {
+      "id": "vs-41",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "columns: Math.ceil((to - from) / step), groupDepth: 0, warnings: sample.warnings };",
+      "replacement": "columns: Math.floor((to - from) / step), groupDepth: 0, warnings: sample.warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-42",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "columns: Math.ceil((to - from) / step), groupDepth: 0, warnings: sample.warnings };",
+      "replacement": "columns: Math.ceil((to - from) / step), groupDepth: 1, warnings: sample.warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-43",
+      "file": "src/vcd/sample.ts",
+      "test": "test/unit/vcd-sample.test.ts",
+      "original": "columns: Math.ceil((to - from) / step), groupDepth: 0, warnings: sample.warnings };",
+      "replacement": "columns: Math.ceil((to - from) / step), groupDepth: 0, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-44",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (!Number.isSafeInteger(value) || (value as number) < min) {",
+      "replacement": "  if ((value as number) < min) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-45",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (!Number.isSafeInteger(value) || (value as number) < min) {",
+      "replacement": "  if (!Number.isInteger(value) || (value as number) < min) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-46",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (!Number.isSafeInteger(value) || (value as number) < min) {",
+      "replacement": "  if (!Number.isSafeInteger(value) || (value as number) <= min) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-47",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (!Number.isSafeInteger(value) || (value as number) < min) {",
+      "replacement": "  if (!Number.isSafeInteger(value)) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-48",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "    if (typeof options.signals !== \"string\") throw",
+      "replacement": "    if (typeof options.signals === \"number\" && false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "vs-49",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  const from = readTime(options, \"from\", 0);",
+      "replacement": "  const from = readTime(options, \"from\", 1);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-50",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  const to = readTime(options, \"to\", 1);",
+      "replacement": "  const to = readTime(options, \"to\", 0);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-51",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  const step = readTime(options, \"step\", 1);",
+      "replacement": "  const step = readTime(options, \"step\", 0);",
+      "equivalent": null
+    },
+    {
+      "id": "vs-52",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (from !== undefined) out.from = from;",
+      "replacement": "  out.from = from;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-53",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (to !== undefined) out.to = to;",
+      "replacement": "  out.to = to;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-54",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (step !== undefined) out.step = step;",
+      "replacement": "  if (step !== undefined) out.step = to;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-55",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (options.signals !== undefined) {",
+      "replacement": "  if (options.signals === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-56",
+      "file": "src/vcd/render.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "renderWaveDiagramSvg(sampleToDiagram(sampleVcd(readVcd(source, options))));",
+      "replacement": "renderWaveDiagramSvg(sampleToDiagram(sampleVcd(readVcd(source, {}))));",
+      "equivalent": null
+    },
+    {
+      "id": "vs-57",
+      "file": "src/vcd/structure.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "    ...(dump.timescale === undefined ? {} : { timescale: dump.timescale }),",
+      "replacement": "    timescale: dump.timescale ?? { value: 1, unit: \"s\" },",
+      "equivalent": null
+    },
+    {
+      "id": "vs-58",
+      "file": "src/vcd/structure.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "    start: dump.start,\n    end: dump.end,",
+      "replacement": "    start: dump.end,\n    end: dump.start,",
+      "equivalent": null
+    },
+    {
+      "id": "vs-59",
+      "file": "src/vcd/structure.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "path: row.path, size: row.size, ...waveText(row) }))",
+      "replacement": "path: row.name, size: row.size, ...waveText(row) }))",
+      "equivalent": null
+    },
+    {
+      "id": "vs-60",
+      "file": "src/vcd/backend-json.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "joinWarnings(sample.warnings, out.warnings)",
+      "replacement": "joinWarnings(dump.warnings, out.warnings)",
+      "equivalent": null
+    },
+    {
+      "id": "vs-61",
+      "file": "src/vcd/backend-json.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "readVcd(sourceText(request.source), readVcdOptions(request.options));",
+      "replacement": "readVcd(sourceText(request.source), {});",
+      "equivalent": null
+    },
+    {
+      "id": "vs-62",
+      "file": "src/vcd/backend-svg.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "renderVcdSvg(sourceText(request.source), readVcdOptions(request.options));",
+      "replacement": "renderVcdSvg(sourceText(request.source), {});",
+      "equivalent": null
+    },
+    {
+      "id": "vs-63",
+      "file": "src/vcd/backend-svg.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "warnings: result.warnings };",
+      "replacement": "warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "vs-64",
+      "file": "src/vcd/backend-png.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  const scale = readScale(request.options);",
+      "replacement": "  const scale = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "vs-65",
+      "file": "src/vcd/backend-png.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "renderVcdSvg(sourceText(request.source), readVcdOptions(request.options));",
+      "replacement": "renderVcdSvg(sourceText(request.source), {});",
+      "equivalent": null
+    },
+    {
+      "id": "vs-66",
+      "file": "src/vcd/backend-pdf.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "renderVcdSvg(sourceText(request.source), readVcdOptions(request.options))",
+      "replacement": "renderVcdSvg(sourceText(request.source), {})",
+      "equivalent": null
+    },
+    {
+      "id": "vs-67",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "findings.warnings.push(...sampleVcd(readVcd(source)).warnings);",
+      "replacement": "sampleVcd(readVcd(source));",
+      "equivalent": null
+    },
+    {
+      "id": "vs-68",
+      "file": "src/wavedrom/backend-pdf.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "  if (result.width > MAX_SIDE || result.height > MAX_SIDE) {",
+      "replacement": "  if (result.height > MAX_SIDE) {",
+      "equivalent": null
+    }
+  ]
+}

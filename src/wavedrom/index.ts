@@ -21,4 +21,4 @@ export {
   type WaveRun,
 } from "./reader.ts";
 export { drawWaveDiagram, type WaveDrawing } from "./draw.ts";
-export { renderWavedromSvg, type WavedromSvg } from "./render.ts";
+export { renderWaveDiagramSvg, renderWavedromSvg, type WavedromSvg } from "./render.ts";
