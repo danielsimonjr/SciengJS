@@ -63,6 +63,7 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "cad:3mf": [],
   "cad:dxf": ["z"],
   "cad:md": ["minGap", "minWall", "overhang"],
+  "cad:svg": ["title"],
   "cad:pdf": ["title"],
   "html:png": [...SIZE, "selector"],
   "html:pdf": [],

@@ -204,7 +204,7 @@
    "id": "mfx-26",
    "file": "src/mesh/drawing.ts",
    "test": "test/unit/mesh-finite.test.ts",
-   "original": "  assertFinite(\"pdf\", \"the bounding box maximum\", views.max);\n",
+   "original": "  assertFinite(format, \"the bounding box maximum\", views.max);\n",
    "replacement": "",
    "equivalent": null
   },

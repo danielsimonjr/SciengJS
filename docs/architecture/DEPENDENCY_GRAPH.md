@@ -52,7 +52,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **math**: 7 files
 - **mermaid**: 13 files
-- **mesh**: 30 files
+- **mesh**: 31 files
 - **plot**: 10 files
 - **raster**: 2 files
 - **svg**: 1 file
@@ -1407,6 +1407,20 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/backend-svg.ts` - Renders a CAD document to the SVG of the third-angle drawing. The worker calls this function. The drawing is the one
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-pdf.ts` | `cadDrawingSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/mesh/cad-build.ts` - Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The
 
 **Internal Dependencies:**
@@ -2605,14 +2619,14 @@ The codebase is organized into the following modules:
 | File | Imports From | Exports To |
 |------|--------------|------------|
 | `src/errors` | 0 files | 65 files |
-| `src/worker/protocol` | 4 files | 36 files |
+| `src/worker/protocol` | 4 files | 37 files |
 | `src/browser/render` | 12 files | 7 files |
 | `src/check/stages` | 14 files | 2 files |
 | `src/graph/text` | 1 file | 15 files |
 | `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
+| `src/svg/safe` | 1 file | 14 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
-| `src/svg/safe` | 1 file | 13 files |
 | `src/graph/backend-png` | 8 files | 5 files |
 | `src/config` | 5 files | 7 files |
 | `src/mermaid/common` | 3 files | 9 files |
@@ -2628,12 +2642,12 @@ The codebase is organized into the following modules:
 | `src/plot/plotter` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
 | `src/worker/run` | 9 files | 1 file |
+| `src/mesh/backend-pdf` | 8 files | 1 file |
 | `src/mesh/read` | 3 files | 6 files |
 | `src/types` | 2 files | 7 files |
 | `src/browser/profile` | 2 files | 6 files |
 | `src/index` | 8 files | 0 files |
 | `src/mermaid/sequence` | 4 files | 4 files |
-| `src/mesh/backend-pdf` | 8 files | 0 files |
 | `src/scan-work` | 0 files | 8 files |
 | `src/sysml/parse` | 4 files | 4 files |
 | `src/sysml/render` | 4 files | 4 files |
@@ -2759,9 +2773,9 @@ graph TD
         N62[backend-pdf]
         N63[backend-png]
         N64[backend-stl]
-        N65[cad-build]
-        N66[cad-builder]
-        N67[...20 more]
+        N65[backend-svg]
+        N66[cad-build]
+        N67[...21 more]
     end
 
     subgraph Plot
@@ -2923,17 +2937,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 512 |
+| Total Source Files | 514 |
 | Subsystems | 19 |
-| Total Lines of Code | 66574 |
-| Total Exports | 1184 |
+| Total Lines of Code | 66764 |
+| Total Exports | 1185 |
 | Total Re-exports | 226 |
 | Total Classes | 13 |
 | Total Interfaces | 212 |
-| Total Functions | 532 |
+| Total Functions | 533 |
 | Total Type Guards | 11 |
 | Total Enums | 0 |
-| Type-only Imports | 153 |
+| Type-only Imports | 155 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

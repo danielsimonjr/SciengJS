@@ -20,7 +20,7 @@
    "id": "dl-3",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-drawing-limit.test.ts",
-   "original": "    const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);\n    }\n",
+   "original": "    const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`);\n    }\n",
    "replacement": "    const triangles = solid.numTri();\n",
    "equivalent": null
   },
@@ -28,7 +28,7 @@
    "id": "dl-4",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-drawing-limit.test.ts",
-   "original": " (maxDrawingFacets, the limit of the pdf drawing)",
+   "original": " (maxDrawingFacets, the limit of the drawing)",
    "replacement": "",
    "equivalent": null
   },
@@ -44,8 +44,8 @@
    "id": "dl-6",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-drawing-limit.test.ts",
-   "original": "    const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);\n    }\n    const { min, max } = solid.boundingBox();\n    const top = contoursWithArea(build.keep(solid.project()).toPolygons());\n    const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());\n    const turned = build.keep(solid.rotate([0, 0, -90]));\n    const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());\n    const colored = [...build.colors.values()].some((c) => c !== null);\n    const mesh = positionsOf(solid);\n    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };\n    return { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };\n",
-   "replacement": "    const { min, max } = solid.boundingBox();\n    const top = contoursWithArea(build.keep(solid.project()).toPolygons());\n    const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());\n    const turned = build.keep(solid.rotate([0, 0, -90]));\n    const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());\n    const colored = [...build.colors.values()].some((c) => c !== null);\n    const mesh = positionsOf(solid);\n    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };\n    const result = { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };\n        const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the pdf drawing)`);\n    }\n    return result;\n",
+   "original": "    const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`);\n    }\n    const { min, max } = solid.boundingBox();\n    const top = contoursWithArea(build.keep(solid.project()).toPolygons());\n    const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());\n    const turned = build.keep(solid.rotate([0, 0, -90]));\n    const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());\n    const colored = [...build.colors.values()].some((c) => c !== null);\n    const mesh = positionsOf(solid);\n    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };\n    return { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };\n",
+   "replacement": "    const { min, max } = solid.boundingBox();\n    const top = contoursWithArea(build.keep(solid.project()).toPolygons());\n    const front = contoursWithArea(build.keep(build.keep(solid.rotate([-90, 0, 0])).project()).toPolygons());\n    const turned = build.keep(solid.rotate([0, 0, -90]));\n    const right = contoursWithArea(build.keep(build.keep(turned.rotate([-90, 0, 0])).project()).toPolygons());\n    const colored = [...build.colors.values()].some((c) => c !== null);\n    const mesh = positionsOf(solid);\n    const edges = { top: viewEdges(mesh, VIEWS.top), front: viewEdges(mesh, VIEWS.front), right: viewEdges(mesh, VIEWS.right) };\n    const result = { top, front, right, min: [...min], max: [...max], colored, edges, holes: findHoles(mesh) };\n        const triangles = solid.numTri();\n    if (triangles > maxDrawingFacets) {\n      throw new RenderError(\"E_LIMIT\", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`);\n    }\n    return result;\n",
    "equivalent": null
   },
   {

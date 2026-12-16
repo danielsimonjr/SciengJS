@@ -4014,6 +4014,40 @@
           "render"
         ]
       },
+      "src/mesh/backend-svg.ts": {
+        "description": "Renders a CAD document to the SVG of the third-angle drawing. The worker calls this function. The drawing is the one",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-pdf.ts",
+            "imports": [
+              "cadDrawingSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mesh/cad-build.ts": {
         "description": "Builds a node. A node with no colour or no name takes the colour or the name of the nearest node above it. The",
         "externalDependencies": [],
@@ -7764,6 +7798,7 @@
         "src/mesh/backend-pdf.ts",
         "src/mesh/backend-png.ts",
         "src/mesh/backend-stl.ts",
+        "src/mesh/backend-svg.ts",
         "src/mesh/cad-build.ts",
         "src/mesh/cad-builder.ts",
         "src/mesh/cad-document.ts",

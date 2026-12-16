@@ -13,9 +13,11 @@ export const SHEET = { width: 297, height: 210, margin: 10, gap: 15, title: { wi
 /** The scales of the drawing, the largest first. A scale of 10 draws each millimetre as 10 millimetres on the sheet. */
 export const SCALES = [10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01] as const;
 
-/** The options of the drawing: the title that the title block shows. */
+/** The options of the drawing: the title that the title block shows, and the output format that an error message names. */
 export interface DrawingOptions {
   title: string;
+  /** The output format in the message of a number that is not finite. The default is pdf. */
+  format?: "svg" | "pdf";
 }
 
 /** The area of the views on the sheet: the sheet inside the margins, above the title block. */
@@ -253,19 +255,19 @@ function titleBlock(title: string, scale: number): string {
   return `<g id="title-block">\n  ${frame}\n${texts.join("\n")}\n</g>`;
 }
 
-/** Rejects a number of the views that is not finite with E_INPUT. The message names the pdf output and the position. */
-function assertViewsFinite(views: CadViews): void {
-  assertFinite("pdf", "the bounding box minimum", views.min);
-  assertFinite("pdf", "the bounding box maximum", views.max);
+/** Rejects a number of the views that is not finite with E_INPUT. The message names the output format and the position. */
+function assertViewsFinite(views: CadViews, format: string): void {
+  assertFinite(format, "the bounding box minimum", views.min);
+  assertFinite(format, "the bounding box maximum", views.max);
   for (const [view, contours] of [["top", views.top], ["front", views.front], ["right", views.right]] as const) {
-    contours.forEach((contour, c) => contour.forEach((point, p) => assertFinite("pdf", `${view} contour ${c} point ${p}`, point)));
+    contours.forEach((contour, c) => contour.forEach((point, p) => assertFinite(format, `${view} contour ${c} point ${p}`, point)));
   }
   for (const [view, edges] of [["top", views.edges.top], ["front", views.edges.front], ["right", views.edges.right]] as const) {
     for (const [kind, segments] of [["visible", edges.visible], ["hidden", edges.hidden]] as const) {
-      segments.forEach((segment, s) => segment.forEach((point, p) => assertFinite("pdf", `${view} ${kind} edge ${s} point ${p}`, point)));
+      segments.forEach((segment, s) => segment.forEach((point, p) => assertFinite(format, `${view} ${kind} edge ${s} point ${p}`, point)));
     }
   }
-  views.holes.forEach((hole, h) => assertFinite("pdf", `hole ${h}`, [...hole.centre, hole.diameter, hole.depth]));
+  views.holes.forEach((hole, h) => assertFinite(format, `hole ${h}`, [...hole.centre, hole.diameter, hole.depth]));
 }
 
 /**
@@ -274,7 +276,7 @@ function assertViewsFinite(views: CadViews): void {
  * The Y axis of the model goes up in the top view and to the right in the right view, so no coordinate is swapped.
  */
 export function writeCadDrawingSvg(views: CadViews, options: DrawingOptions): string {
-  assertViewsFinite(views);
+  assertViewsFinite(views, options.format ?? "pdf");
   const layout = layoutViews(views);
   const { scale, frontLeft, frontBottom, rightLeft, topBottom, min, size } = layout;
   const [width, depth, height] = size as [number, number, number];

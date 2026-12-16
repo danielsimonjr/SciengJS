@@ -46,6 +46,7 @@
       "src/mesh/backend-pdf.ts",
       "src/mesh/backend-png.ts",
       "src/mesh/backend-stl.ts",
+      "src/mesh/backend-svg.ts",
       "src/plot/backend-html.ts",
       "src/plot/backend-pdf.ts",
       "src/plot/backend-png.ts",
@@ -185,6 +186,12 @@
         },
         {
           "file": "src/mesh/backend-stl.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/mesh/backend-svg.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"

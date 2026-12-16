@@ -89,6 +89,8 @@ const TABLE = {
 } as const;
 const MARGIN = num({ min: 0 }, "The margin around the picture, in points.");
 const Z = num({}, "The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid.");
+/** The one option of the drawing of a CAD model: the title of the title block. */
+const DRAWING = { title: str(1, TITLE_MAX, "The title of the drawing. The default is the name of the model, or `model`.") } as const;
 
 /**
  * The options of each pair of input type and output format. The table is the one source of the TypeScript type of the
@@ -147,7 +149,8 @@ export const OPTION_TABLE = freezeDeep({
     minWall: num({ min: 0, minExclusive: true }, "The thinnest wall that the check accepts, in millimeters."),
     minGap: num({ min: 0, minExclusive: true }, "The narrowest gap that the check accepts, in millimeters."),
   },
-  "cad:pdf": { title: str(1, TITLE_MAX, "The title of the drawing. The default is the name of the model, or `model`.") },
+  "cad:svg": DRAWING,
+  "cad:pdf": DRAWING,
   "html:png": {
     ...MODEL_PNG,
     selector: str(1, MAX_SELECTOR_CHARS, "A CSS selector. The image shows the box of the first element that matches it, not the page."),
