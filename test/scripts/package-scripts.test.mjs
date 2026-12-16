@@ -47,6 +47,46 @@ describe("the documentation scripts", () => {
   });
 });
 
+describe("the prose gate", () => {
+  const STE = "repo-tools ste README.md AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md docs/ROADMAP.md docs/analysis docs/superpowers changes memory";
+
+  test("the script checks each document that has no older finding, in full", () => {
+    expect(scripts["docs:ste"]).toBe(STE);
+  });
+
+  test("the script names no generated report, no changelog and no notices file", () => {
+    for (const path of ["docs/architecture", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "todo.md"]) {
+      expect(String(scripts["docs:ste"]).split(" ")).not.toContain(path);
+    }
+  });
+
+  test("the CI job of the architecture documents runs the script", () => {
+    expect(read(".github/workflows/ci.yml")).toContain("bun run docs:ste");
+  });
+
+  test("a pull request checks the lines that it changes in todo.md, against the base branch", () => {
+    const ci = read(".github/workflows/ci.yml");
+    expect(scripts["docs:ste:todo"]).toBe("repo-tools ste todo.md");
+    expect(ci).toContain('bun run docs:ste:todo --since="origin/$BASE_REF"');
+    const job = ci.slice(ci.indexOf("\n  prose:"));
+    expect(job.slice(0, job.indexOf("\n\n  "))).toContain("if: github.event_name == 'pull_request'");
+    expect(job).toContain("fetch-depth: 0");
+  });
+});
+
+describe("the Node versions of CI", () => {
+  test("one job runs the smoke test and the Node tests of the built package under Node 24", () => {
+    const ci = read(".github/workflows/ci.yml");
+    const start = ci.indexOf("\n  smoke-node-24:");
+    expect(start).toBeGreaterThan(0);
+    const job = ci.slice(start, ci.indexOf("\n  browser-gates:", start));
+    expect(job).toContain("node-version: '24'");
+    expect(job).toContain("bun install --frozen-lockfile");
+    expect(job).toContain("node test/smoke/smoke.mjs");
+    expect(job).toContain("bun run test:node");
+  });
+});
+
 describe("the repo-tools pin", () => {
   const version = packageJson.devDependencies?.[TOOL];
 

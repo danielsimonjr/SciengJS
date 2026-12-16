@@ -45,6 +45,7 @@ The page checker tests need a Chrome or Chromium executable. Set `SCIENG_BROWSER
 | `bun run check:audit` | Fail on a dependency advisory that `test/support/audit-accepted.json` does not name. |
 | `repo-tools check . --docs=docs/architecture` | Check the drift gate of the architecture documents. |
 | `repo-tools docs check src` | Check the doc comments of `src/`. |
+| `bun run docs:ste` | Check the documents of the project in Simplified Technical English. CI runs it. |
 | `repo-tools ste <file>` | Check one document in Simplified Technical English. |
 
 Each increment runs the gates in the "Gates common to every increment" section.

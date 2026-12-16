@@ -1,0 +1,116 @@
+{
+  "mutants": [
+    {
+      "id": "fr-1",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "    range.setup(font);",
+      "replacement": "    range.setup(ranges);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-2",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "  for (const range of Object.values(ranges)) {",
+      "replacement": "  for (const range of Object.values(ranges).slice(1)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-3",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "  [0xe42d, 0x2192], // \\mhchemrightarrow -> right arrow",
+      "replacement": "  [0xe42d, 0x2190], // \\mhchemrightarrow -> right arrow",
+      "equivalent": null
+    },
+    {
+      "id": "fr-4",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "  [0xe42e, 0x2194], // \\mhchemleftrightarrow -> left right arrow\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fr-5",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "  f.createVariant(\"-mhchem\", \"normal\");",
+      "replacement": "  f.createVariant(\"-mhchem\", \"-mhchem\");",
+      "equivalent": null
+    },
+    {
+      "id": "fr-6",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "    if (glyph === undefined) {",
+      "replacement": "    if (glyph === null) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-7",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "      throw new Error(`the normal variant holds no glyph for U+${real.toString(16).toUpperCase()}`);",
+      "replacement": "      throw new Error(`the normal variant holds no glyph for U+${real.toString(16)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-8",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "    chars[pua] = glyph;",
+      "replacement": "    chars[real] = glyph;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-9",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "    if (delimiter !== undefined && f.delimiters[pua] === undefined) {",
+      "replacement": "    if (delimiter !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-10",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "    if (delimiter !== undefined && f.delimiters[pua] === undefined) {",
+      "replacement": "    if (f.delimiters[pua] === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-11",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "      f.delimiters[pua] = { ...delimiter, c: delimiter.c ?? real };",
+      "replacement": "      f.delimiters[pua] = { ...delimiter, c: real };",
+      "equivalent": null
+    },
+    {
+      "id": "fr-12",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "      f.delimiters[pua] = { ...delimiter, c: delimiter.c ?? real };",
+      "replacement": "      f.delimiters[pua] = { ...delimiter };",
+      "equivalent": null
+    },
+    {
+      "id": "fr-13",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "  f.defineChars(\"normal\", chars);\n",
+      "replacement": "  ",
+      "equivalent": null
+    },
+    {
+      "id": "fr-14",
+      "file": "src/math/font-ranges.ts",
+      "test": "test/unit/math-font-ranges.test.ts",
+      "original": "  f.defineChars(\"-mhchem\", chars);\n",
+      "replacement": "  ",
+      "equivalent": null
+    }
+  ]
+}

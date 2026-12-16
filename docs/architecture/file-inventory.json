@@ -1559,7 +1559,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 65
+      "loc": 105
     },
     {
       "file": "test/scripts/pin-literals.test.mjs",

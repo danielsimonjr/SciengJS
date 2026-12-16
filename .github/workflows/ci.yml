@@ -132,6 +132,39 @@ jobs:
       - name: Node tests of the built package under Node 22
         run: bun run test:node
 
+  # The newest Node line that the field "engines" of package.json admits. The jobs above run Node 22, the floor.
+  # This job packs, installs and runs the built package under Node 24, so that the upper side of the range has a test.
+  smoke-node-24:
+    name: built package under Node 24
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Pack, install in a fresh folder and import under Node 24
+        run: node test/smoke/smoke.mjs
+
+      - name: Node tests of the built package under Node 24
+        run: bun run test:node
+
   # The browser gates: the process tree of each render, the sandbox flag, the large screenshot, and on Linux
   # a render in a network namespace with only loopback plus a negative control. Each system runs Bun and Node 22.
   browser-gates:
@@ -261,3 +294,40 @@ jobs:
 
       - name: Exported symbols have doc comments
         run: bun run docs:comments
+
+      # Each document of the list is Simplified Technical English, in full. The list holds no generated report.
+      # It also holds no CHANGELOG.md, which a pull request does not edit, and no todo.md, which the job
+      # "prose" checks by the changed lines.
+      - name: The documents are Simplified Technical English
+        run: bun run docs:ste
+
+  # The prose of todo.md. The file has older findings, so the check reads only the lines that the pull request
+  # adds or changes. The check needs the history of the base branch for the diff.
+  prose:
+    name: prose of todo.md
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      # The install checks each package against the hash in bun.lock, so a changed tarball fails here.
+      - name: Install the pinned repo-tools
+        run: bun install --frozen-lockfile
+
+      - name: The changed lines of todo.md are Simplified Technical English
+        run: bun run docs:ste:todo --since="origin/$BASE_REF"
