@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 73
+- **Potentially unused exports**: 74
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 68
+  - **Referenced in their own module**: 69
   - **Not classified**: 0
 
 ## Caveats
@@ -103,6 +103,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/index.ts`: `cad`
 - `src/mesh/part-frame.ts`: `PartAxes`
 - `src/mesh/stl.ts`: `stlFacetCount`
+- `src/mesh/threemf.ts`: `escapeAttribute`
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/pairs.ts`: `RouteSpec`

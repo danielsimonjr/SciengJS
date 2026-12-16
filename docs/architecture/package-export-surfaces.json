@@ -270,7 +270,7 @@
       "drawingByteLength",
       "dxfByteLength",
       "edgePieces",
-      "escapeXml",
+      "escapeAttribute",
       "estimateGlbBytes",
       "extrude",
       "featureEdges",

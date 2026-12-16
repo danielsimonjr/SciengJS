@@ -231,6 +231,30 @@
    "original": "#sciengjs-diagram svg{display:block}",
    "replacement": "#sciengjs-diagram svg{display:inline}",
    "equivalent": null
+  },
+  {
+   "id": "drw-30",
+   "file": "src/mesh/backend-pdf.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+   "replacement": "if (false) warnings.push(FORBIDDEN_CHAR_WARNING);",
+   "equivalent": null
+  },
+  {
+   "id": "drw-31",
+   "file": "src/mesh/backend-pdf.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+   "replacement": "warnings.push(FORBIDDEN_CHAR_WARNING);",
+   "equivalent": null
+  },
+  {
+   "id": "drw-32",
+   "file": "src/mesh/drawing.ts",
+   "test": "test/unit/mesh-drawing.test.ts",
+   "original": "import { escapeXml } from \"../svg/safe.ts\";",
+   "replacement": "const escapeXml = (text: string): string => text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\");",
+   "equivalent": null
   }
  ]
 }

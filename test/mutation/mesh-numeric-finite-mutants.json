@@ -332,7 +332,7 @@
    "id": "mfx-42",
    "file": "src/mesh/threemf.ts",
    "test": "test/unit/cad-names.test.ts",
-   "original": "escapeXml(materialName(group))",
+   "original": "escapeAttribute(materialName(group))",
    "replacement": "materialName(group)",
    "equivalent": null
   },

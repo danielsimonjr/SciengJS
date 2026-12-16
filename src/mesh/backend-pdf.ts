@@ -1,6 +1,7 @@
 import { RenderError } from "../errors.ts";
 import { TITLE_MAX } from "../options.ts";
 import { drawSvgToPdf } from "../mermaid/browser.ts";
+import { FORBIDDEN_CHAR_WARNING, holdsForbiddenChar } from "../svg/safe.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { readCadRequest } from "./backend-glb.ts";
 import { drawCadViews } from "./cad-build.ts";
@@ -38,6 +39,7 @@ export async function cadDrawingSvg(request: WorkerJob["request"]): Promise<{ sv
   }
   const svg = writeCadDrawingSvg(views, { title });
   const warnings: string[] = [];
+  if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);
   if (!layoutViews(views).fits) warnings.push("the model does not fit the sheet at 1:100");
   if (views.colored) warnings.push("pdf holds no colour; the colours of the model are dropped");
   return { svg, warnings };

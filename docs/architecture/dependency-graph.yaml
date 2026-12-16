@@ -2380,6 +2380,11 @@ modules:
           imports:
             - drawSvgToPdf
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - holdsForbiddenChar
+          typeOnly: false
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -2676,7 +2681,7 @@ modules:
           imports:
             - Hole
           typeOnly: true
-        - file: src/mesh/threemf.ts
+        - file: src/svg/safe.ts
           imports:
             - escapeXml
           typeOnly: false
@@ -3009,6 +3014,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+          typeOnly: false
         - file: src/mesh/finite.ts
           imports:
             - assertFinite
@@ -3024,7 +3033,7 @@ modules:
             - CadMesh
           typeOnly: true
       exports:
-        - escapeXml
+        - escapeAttribute
         - threemfByteLength
         - write3mf
     src/mesh/viewer-script.ts:
@@ -9836,6 +9845,10 @@ modules:
         - bun:test
       nodeDependencies: []
       internalDependencies:
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
         - file: src/index.ts
           imports:
             - render
@@ -10731,7 +10744,7 @@ statistics:
   totalTypeScriptFiles: 496
   totalSourceFiles: 496
   totalModules: 3
-  totalLinesOfCode: 64073
+  totalLinesOfCode: 64096
   totalExports: 1126
   entryRoots: 136
   reachableFiles: 137
@@ -10742,7 +10755,7 @@ statistics:
   typeOnlyCircularDeps: 1
   totalTypeOnlyImports: 146
   noImporterFileCount: 8
-  unusedExportsCount: 73
+  unusedExportsCount: 74
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1

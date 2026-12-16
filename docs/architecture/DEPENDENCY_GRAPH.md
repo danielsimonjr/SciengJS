@@ -1281,6 +1281,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../options.ts` | `TITLE_MAX` | Import |
 | `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `readCadRequest` | Import |
 | `./cad-build.ts` | `drawCadViews` | Import |
@@ -1415,7 +1416,7 @@ The codebase is organized into the following modules:
 | `./finite.ts` | `assertFinite` | Import |
 | `./cad-build.ts` | `CadViews` | Import (type-only) |
 | `./holes.ts` | `Hole` | Import (type-only) |
-| `./threemf.ts` | `escapeXml` | Import |
+| `../svg/safe.ts` | `escapeXml` | Import |
 
 **Exports:**
 - Interfaces: `DrawingOptions`, `DrawingLayout`
@@ -1628,12 +1629,13 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../svg/safe.ts` | `escapeXml` | Import |
 | `./finite.ts` | `assertFinite` | Import |
 | `./glb.ts` | `DEFAULT_COLOUR, materialName, triangleGroups` | Import |
 | `./read.ts` | `CadMesh` | Import (type-only) |
 
 **Exports:**
-- Functions: `escapeXml`, `threemfByteLength`, `write3mf`
+- Functions: `escapeAttribute`, `threemfByteLength`, `write3mf`
 
 ---
 
@@ -2506,6 +2508,7 @@ The codebase is organized into the following modules:
 | `src/mesh/cad-build` | 9 files | 7 files |
 | `src/mermaid/browser` | 6 files | 9 files |
 | `src/mesh/backend-glb` | 6 files | 8 files |
+| `src/svg/safe` | 1 file | 13 files |
 | `src/graph/backend-png` | 8 files | 5 files |
 | `src/config` | 5 files | 7 files |
 | `src/tex/index` | 12 files | 0 files |
@@ -2513,7 +2516,6 @@ The codebase is organized into the following modules:
 | `src/mermaid/common` | 3 files | 8 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/mesh/index` | 11 files | 0 files |
-| `src/svg/safe` | 1 file | 10 files |
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
 | `src/options` | 4 files | 6 files |
@@ -2523,13 +2525,13 @@ The codebase is organized into the following modules:
 | `src/graph/dot` | 3 files | 6 files |
 | `src/mesh/read` | 3 files | 6 files |
 | `src/browser/profile` | 2 files | 6 files |
+| `src/mesh/backend-pdf` | 8 files | 0 files |
 | `src/plot/plotter` | 4 files | 4 files |
 | `src/scan-work` | 0 files | 8 files |
 | `src/sysml/render` | 4 files | 4 files |
 | `src/mermaid/sequence` | 4 files | 3 files |
-| `src/mesh/backend-pdf` | 7 files | 0 files |
 | `src/mesh/finite` | 1 file | 6 files |
-| `src/mesh/threemf` | 4 files | 3 files |
+| `src/mesh/threemf` | 5 files | 2 files |
 | `src/sysml/parse` | 4 files | 3 files |
 | `src/tex/bundles` | 4 files | 3 files |
 | `src/types` | 1 file | 6 files |
@@ -2814,7 +2816,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 496 |
 | Subsystems | 18 |
-| Total Lines of Code | 64073 |
+| Total Lines of Code | 64096 |
 | Total Exports | 1126 |
 | Total Re-exports | 210 |
 | Total Classes | 13 |
