@@ -41,6 +41,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `tikz` | a `tikzpicture` or a picture environment of a supported package | svg, png, pdf | tex |
 | `plot` | the Plotly JSON subset of section "PLOT" | svg, png, pdf, html | plot |
 | `csv`, `tsv` | a table of numbers, see section "CSV and TSV" | svg, png, pdf, html | plot |
+| `jcamp` | a JCAMP-DX spectrum, see section "JCAMP-DX" | svg, png, pdf, html, json | plot |
 | `smiles`, `mol` | a SMILES text or a V2000 Molfile, see section "Chemical structures" | svg, png, pdf | chem, browser |
 | `sdf` | an SD file of V2000 Molfiles, see section "SD files" | svg, png, pdf, json | chem, browser |
 | `sysml` | the SysML v2 textual subset of section "SysML" | svg, png, pdf | graph |
@@ -77,7 +78,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick"
   | "step" | "iges" | "brep" | "stl" | "glb" | "cad" | "html" | "markdown";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json";
@@ -216,6 +217,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
+| `jcamp` | The JCAMP-DX reader, then the plotter. The check drops the SVG. | One. The reader stops at the first fault. | None that is known. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
@@ -242,7 +244,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `sdf`, `cad`, `newick` and `vcd` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -256,7 +258,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 |---|---|---|
 | `graph` | `dot`, `mermaid` (class and state), `sysml` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
-| `plot` | `plot`, `csv`, `tsv`, `touchstone` | `traces` and `axes` |
+| `plot` | `plot`, `csv`, `tsv`, `touchstone`, `jcamp` | `traces` and `axes`; for `jcamp`, also `records` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
 | `tree` | `newick` | `nodes` |
 | `records` | `sdf` | `records`, each with its data fields |
@@ -294,6 +296,7 @@ The `plot` schema:
 - An axis has `id` (for example `x` or `y2`) and `type` (`linear` or `log`). The optional fields are `title` and `range`, when the source gives them. The list holds each axis that a trace uses, then each other axis of the layout. The output gives no computed range.
 - A `csv` or `tsv` source gives the figure that the table reader builds, with the options of the table.
 - A `touchstone` source gives the figure that the Touchstone reader builds, with the options `ports`, `view`, `params` and `title`.
+- A `jcamp` source gives the figure that the JCAMP-DX reader builds. The output adds the optional field `records`: the labelled data records of the file, in the file order. A record has `label`, `value` and `line`. The schema version stays 1, by the version rule.
 
 The `solid` schema:
 
@@ -579,6 +582,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
   - grid: `grid.rows`, `grid.columns`, `grid.pattern`;
   - shapes: `shapes` of type `line` and `rect`, with `xref` and `yref` set to an axis or to an axis domain;
   - each axis `xaxisN` and `yaxisN`: `type` (`linear`, `log`), `title.text`, `range`, `dtick`, `tickformat`, `gridcolor`, `zeroline`, `zerolinecolor`, `matches`.
+  - A `range` whose first end is larger than its second end reverses the axis: the large end is at the left or at the bottom.
 - A key outside the subset rejects with `E_INPUT` and the key path. The option `lenient: true` ignores the key and reports a warning.
 - Helpers build a figure from a transfer function given as numerator and denominator coefficients: `bode`, `step`, `impulse`, `nyquist`, `poleZero`, `rootLocus`. Each helper computes every point. Each helper returns the key numbers (crossover frequencies, gain and phase margins, rise time, overshoot, settling time) with the figure.
 - The `html` output is a page that draws the same figure with Plotly, for interactive use.
@@ -706,6 +710,99 @@ The reader reads each character once (invariant I4). `maxSourceBytes` rejects a 
   - The title of the vertical axis is `Magnitude (dB)`, `Phase (degrees)` or `VSWR`.
 - The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
 - The `json` output is the `plot` schema with the source `touchstone`.
+
+### JCAMP-DX
+
+The input type `jcamp` takes one spectrum as a JCAMP-DX text (the files `.jdx` and `.dx`). The plot stage draws the spectrum as a figure.
+
+- The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf`, `html` and `json`, as for the `csv` input.
+- The reader is `src/plot/jcamp.ts`. The project wrote this reader, and the stage adds no dependency.
+- The reader builds a figure of the subset of section "PLOT". The plot backends then draw that figure, so the SVG rules of the plot stage apply.
+- The reader stops at the first fault. Each fault of a line has the line number.
+
+#### JCAMP-DX records
+
+- A line ends at CRLF, at LF or at CR. The reader drops a byte order mark at the start of the text.
+- The characters `$$` start a comment. The comment continues to the end of the line. The reader drops each comment.
+- A labelled data record starts with `##LABEL=` at the start of a line. The value is the text after the `=`, with no blanks at its ends.
+- A line of the header with no `##` continues the value of the record before it. The reader adds it to the value after one blank.
+- The reader compares a label with no difference of case. It ignores each blank, `-`, `/` and `_` of a label. Thus `##DATA TYPE=` and `##DATATYPE=` are the same label.
+- A record with an empty label (`##=`) is a comment. The reader ignores an unknown label and a label that starts with `$`, and the `json` output keeps them.
+- The first record must be `TITLE`.
+- These records are necessary for each file: `TITLE`, `JCAMP-DX`, `DATA TYPE`, `XUNITS`, `YUNITS` and `NPOINTS`.
+- These records are also necessary for `XYDATA`: `FIRSTX`, `LASTX`, `XFACTOR` and `YFACTOR`.
+- For a `PEAK TABLE`, `XFACTOR` and `YFACTOR` are optional, and each default is 1.
+- An absent necessary record rejects with `E_INPUT` and its label. A necessary record that occurs two times rejects with `E_INPUT` and the line.
+- A value of `FIRSTX`, `LASTX`, `XFACTOR` or `YFACTOR` is a decimal number, such as `4000`, `-0.5` or `1.5E-3`. `XFACTOR` and `YFACTOR` must not be zero.
+- `NPOINTS` is an integer from 1 to the point limit.
+- A file has one data table, `##XYDATA=(X++(Y..Y))` or `##PEAK TABLE=(XY..XY)`. The data lines follow the record.
+- The record `##END=` must follow the data lines. A file with no `##END=` rejects with `E_INPUT`.
+- After `##END=`, only empty lines and comments are permitted.
+
+#### JCAMP-DX data lines of XYDATA
+
+- Each data line holds one X value, then one or more Y values.
+- The X of point `i` (from 0) is `FIRSTX + i * (LASTX - FIRSTX) / (NPOINTS - 1)`. With one point, the X is `FIRSTX`. The figure uses these X values.
+- The X value of a line, times `XFACTOR`, is the abscissa check of the first point of the line.
+  - The tolerance is half the distance between two points, plus `1e-9` times the larger of the magnitudes of `FIRSTX` and `LASTX`.
+  - The tolerance is a decision of this design, because a file rounds its X values. The owner can change it.
+  - A difference over the tolerance rejects with `E_INPUT` and the line.
+- Each Y value, times `YFACTOR`, is the Y of one point.
+- The ASDF decoder (`decodeAsdfLine`) reads one data line. The decoder is a numeric routine with a mutant list. The decoder accepts these forms, and a line can mix them:
+  - AFFN: decimal numbers with a blank or a comma between them.
+  - PAC: a `+` or a `-` starts a number, with or without a blank before it.
+  - SQZ: a character replaces the sign and the first digit of a value. `@` is 0. `A` to `I` are +1 to +9. `a` to `i` are -1 to -9.
+  - DIF: a character replaces the sign and the first digit of a difference from the value before it. `%` is 0. `J` to `R` are +1 to +9. `j` to `r` are -1 to -9.
+  - DUP: a character gives a count. `S` to `Z` are 2 to 9, and `s` is 9. More digits can follow. The value or the difference before it occurs that many times in total.
+- An exponent: in a number, `E` or `e` after a digit or a point, then a sign and a digit, is an exponent. Without the sign, the `E` is the SQZ character of +5.
+  - This rule is a decision of this design, because the two readings of `1E-5` conflict. The owner can change it.
+- A bad data line rejects with `E_INPUT`, the line and the column. The bad lines are:
+  - a line with an unknown character, or with the character `?` of an absent value;
+  - a line with a DIF or DUP character in place of the X value;
+  - a line with a DIF or a DUP that has no Y value before it;
+  - a line with a DUP directly after a DUP;
+  - a line with a number that is not finite;
+  - a line with no Y value.
+- The Y check: when the last Y of a line comes from a DIF, the first Y of the next line repeats it.
+  - The reader compares the two values and drops the repeated value. The X of that line is then the abscissa check of the last point.
+  - A difference rejects with `E_INPUT` and the line. The tolerance is `1e-6` times the larger of 1 and the magnitude of the value.
+  - A block that ends with a DIF line and has no check line after it is accepted. The count check still applies.
+- The count of the points must be equal to `NPOINTS`. A different count rejects with `E_INPUT`.
+
+#### JCAMP-DX peak table
+
+- Each data line of `##PEAK TABLE=(XY..XY)` holds pairs of an X and a Y. A blank, a comma or a `;` separates two numbers.
+- A line with an odd count of numbers rejects with `E_INPUT` and the line.
+- The X of a peak is its value times `XFACTOR`, and the Y is its value times `YFACTOR`.
+- The count of the peaks must be equal to `NPOINTS`.
+- The figure draws each peak as a bar, with the bar builder of the `csv` input. The limit of 5000 bars applies.
+
+#### JCAMP-DX figure
+
+- `TITLE` is the title of the figure. `XUNITS` is the title of the horizontal axis. `YUNITS` is the title of the vertical axis. An empty value gives no title.
+- An `XYDATA` table gives one trace with the mode `lines`.
+- When `XUNITS` is `1/CM` (with no difference of case or blanks), the horizontal axis is reversed. The range starts at the largest X and ends at the smallest X.
+  - The plot subset already draws a `range` whose first end is the larger one in this way. The plot stage does not change.
+  - Each other unit keeps the default direction. This rule is a decision of this design, and the owner can change it.
+- The input takes no option of its own. The `png`, `webp` and `jpeg` outputs take `scale`, and `webp` and `jpeg` take `quality`, as for the `plot` input.
+- The reader does not reduce the points. Thus the peaks of the figure are the peaks of the file.
+
+#### JCAMP-DX limits and rejections
+
+- The limits are constants of the reader. Each limit rejects with `E_LIMIT` and the line:
+  - 100000 points;
+  - 1024 characters in a line;
+  - 1000 labelled data records;
+  - 4096 characters in the value of a record, with its continuation lines.
+- The reader reads each character a constant number of times (invariant I4). A DUP count over the remaining points rejects before the reader stores a value.
+- `maxSourceBytes` rejects a large source in `render`, before a worker starts and before the reader runs.
+- These files reject with `E_UNSUPPORTED` and the line:
+  - a compound file: `##DATA TYPE=LINK`, a record `##BLOCKS=`, or a second `##TITLE=`;
+  - multiple-variable data: a record `##NTUPLES=` or `##DATA CLASS=NTUPLES`;
+  - a second data table;
+  - a data table with a different variable list, for example `##XYPOINTS=(XY..XY)` or `##PEAK TABLE=(XYW..XYW)`.
+- Peak assignments are out of scope.
+- A value that is not finite after the factor rejects with `E_INPUT`. `FIRSTX` equal to `LASTX` with more than one point rejects with `E_INPUT`.
 
 ### Chemical structures
 
