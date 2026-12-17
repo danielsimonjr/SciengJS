@@ -57,6 +57,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `stl` | STL, binary or ASCII | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, usda, usdz, dxf, md, svg, pdf | mesh, browser |
+| `xyz`, `pdb`, `cif` | atom positions, see section "Molecules and crystals: XYZ, PDB and CIF" | html, png, glb, json | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
 | `scxml` | the State Chart XML subset of section "SCXML" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
@@ -95,7 +96,7 @@ export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
@@ -242,6 +243,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `plot` | The reader of the Plotly JSON subset. When the reader finds no fault, the plotter runs and the check drops its SVG. | Each fault of a key or a value in the reader. Text that is not JSON gives one. The plotter gives one. | None that is known. |
 | `touchstone` | The Touchstone reader, with the default options. The check draws nothing. | One. The reader stops at the first fault. | A fault of an option, for example a `params` value that names no parameter of the file. |
 | `jcamp` | The JCAMP-DX reader, then the plotter. The check drops the SVG. | One. The reader stops at the first fault. | None that is known. |
+| `xyz`, `pdb`, `cif` | The reader of the type, with no bond search and no mesh. | One. The reader stops at the first fault. | A fault of the bond search or of the mesh, for example a count over `maxCadFacets`. |
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
 | `mathml` | The strict XML reader and the MathML checker, with no MathJax load. | One. The reader and the checker stop at the first fault. | A glyph that the math font does not hold, and a fault that only MathJax finds. |
@@ -271,13 +273,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson`, `scxml` and `dmn` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson`, `scxml`, `dmn`, `xyz`, `pdb` and `cif` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The ten schemas
+#### The eleven schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -293,8 +295,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `fits` | `fits` | `units`, see section "FITS structure output" |
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 | `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
+| `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map` or `decision`. The root export has the TypeScript types of the ten schemas, and the object `STRUCTURE_SCHEMAS` with the ten schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map`, `decision` or `molecule`. The root export has the TypeScript types of the eleven schemas, and the object `STRUCTURE_SCHEMAS` with the eleven schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -369,6 +372,16 @@ The `map` schema:
 - `geometries` holds one count for each of the seven geometry types, with the type as the name. A part of a `Multi` type is not a count of its single type.
 - The output holds no coordinate and no property of a feature.
 - The output takes the option `projection` only, and it gives the warnings of the reader.
+The `molecule` schema:
+
+- `atoms` is the list of the atoms, in the order of the source. An atom has `element`, the symbol, and `position`, the x, y and z values in angstrom.
+- An atom has the optional fields `label` and `residue`. `label` is the atom name of a PDB file or the label of a CIF file. `residue` is the residue name of a PDB file.
+- `bonds` is the list of the bonds. A bond is a pair of positions in `atoms`, counted from 0, the smaller position first.
+- The explicit bonds of a PDB file are first in the list. Each other bond is computed from the distance of its two atoms.
+- `counts` holds `atoms`, `bonds`, `explicitBonds` and `elements`. `elements` gives the atom count of each symbol.
+- `title` is the title of the source, when the source gives one.
+- `cell` holds `a`, `b`, `c`, `alpha`, `beta` and `gamma` of a CIF file, and `vectors`: the three cell vectors in angstrom.
+- The output has no field for the mesh. The options of the drawing do not apply to the `json` output.
 
 #### The version rule
 
@@ -409,7 +422,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./fits` | the FITS header reader, the image reader, the stretch routines, the PNG writer of a grey image, the table reader and the figure of a table |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
 | `./geojson` | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
-| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
+| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The name `molecule` holds the XYZ, PDB and CIF readers, the bond search and the mesh builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
@@ -703,6 +716,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - STEP, IGES and BREP go through `occt-import-js` (`ReadStepFile`, `ReadIgesFile`, `ReadBrepFile`). The result is a list of meshes in the form that Three.js loads.
 - A CAD document goes through `manifold-3d` for the solid operations.
 - An STL file and a glTF binary file go through the readers of the engine, with no other package. The section "STL and glTF binary" gives the rules.
+- An XYZ, PDB or CIF file goes through the readers and the mesh builder of `src/molecule`, with no other package. The section "Molecules and crystals: XYZ, PDB and CIF" gives the rules.
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
 - CAD documents and glTF binary files: an STL file (`stl`).
 - CAD documents only: a 3MF file (`3mf`).
@@ -2632,6 +2646,140 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 - The backend gives the figure to the plot backends as the JSON text of a `plot` source. So each rule of the plot stage applies to the figure.
 - A `png` of a table uses the raster stage. A `webp`, a `jpeg` and a `pdf` of a table use the browser stage, as the plot pairs do.
 - The owner can change these decisions: the default of `y`, the point limit, the rule for a bar figure, and no `scale` for a table.
+### Molecules and crystals: XYZ, PDB and CIF
+
+The input types `xyz`, `pdb` and `cif` take atom positions in three dimensions as text. The mesh stage draws the atoms as spheres and the bonds as cylinders. The code is in `src/molecule`, and the stage adds no dependency.
+
+#### Molecule decisions
+
+The owner can change each of these decisions.
+
+- Pairs: each of the three types goes to `html`, `png`, `webp`, `jpeg`, `glb` and `json`. The sum is 18 pairs.
+- Out of scope: the third-angle drawing (`svg`, `pdf`), `stl`, `dxf`, `3mf`, `usda` and `usdz` of a molecule. A drawing of a hidden-line view of many spheres is slow and hard to read.
+- Out of scope: the ribbons of a protein, a surface, a trajectory of many frames, mmCIF and the symmetry operations of a space group.
+- The unit of each coordinate is the angstrom. The readers convert no unit.
+- The engine computes the bonds from the distances of the atoms. A computed bond is a guess, and the README says so.
+- The engine does not apply the symmetry operations of a CIF file. The drawing shows only the atoms that the file lists.
+- The readers share one atom model: the element, the position, an optional label and an optional residue name.
+- The `html`, `png`, `webp`, `jpeg` and `glb` outputs use the backends of the mesh stage. The viewer page and the `glb` writer are those of an STL file.
+- The title of the source is the name of the mesh in the `glb`. The `glb` writer writes the name as a JSON string. The title of the viewer page is the fixed text of the mesh stage.
+
+#### The element table
+
+- One file, `src/molecule/elements.ts`, holds the table. A row has the atomic number, the symbol, the covalent radius, the display radius and the colour.
+- The table holds the elements from hydrogen to xenon and 18 heavier elements.
+- The heavier elements are Cs, Ba, La, Ce, Gd, Hf, Ta, W, Re, Os, Ir, Pt, Au, Hg, Tl, Pb, Bi and U.
+- The source of the numbers is common textbook values. The covalent radii are single-bond radii. The display radius is a van der Waals radius. The colours follow the CPK convention.
+- A symbol is read without regard to the case of its letters. The table gives the symbol of an atomic number.
+- A symbol of one to three letters that the table does not hold is an unknown element. The atom draws with a default covalent radius of 1.5, a default display radius of 2.0 and a pink colour.
+- Each unknown symbol gives one warning, and the warning names the symbol.
+
+#### XYZ source
+
+- Line 1 holds the atom count: one integer above 0. Line 2 is a comment, and the reader keeps the comment as the title.
+- Each of the next lines holds one atom: the element, then x, y and z. Blanks or tabs divide the fields. The reader ignores each field after z.
+- The element is a symbol or an atomic number. An atomic number with no row in the element table rejects with `E_INPUT`.
+- A coordinate is a decimal number with an optional sign, fraction and exponent. Any other token, such as `nan` or `inf`, rejects with `E_INPUT`.
+- A file with fewer atom lines than its count rejects with `E_INPUT` and the line. An atom line with fewer than four fields rejects too.
+- The reader reads only the first frame. Text other than blank lines after the first frame gives one warning, and the reader does not read that text.
+
+#### PDB source
+
+- The reader reads the fixed columns of the classic PDB format. The record name is in columns 1 to 6.
+- `ATOM` and `HETATM`: the serial number is in columns 7 to 11, and the atom name is in columns 13 to 16.
+- The alternate location is in column 17, and the residue name is in columns 18 to 20. The x, y and z values are in columns 31 to 38, 39 to 46 and 47 to 54.
+- The element is in columns 77 and 78. When these columns are blank or absent, the element comes from the atom name:
+  - when column 13 is a blank or a digit, the element is the letter in column 14;
+  - when column 13 is a letter and the record is `HETATM`, the element is the two letters of columns 13 and 14. This rule needs a symbol of the table;
+  - in each other case, the element is the letter in column 13. Thus `CA` in an `ATOM` record is a carbon, and `HG11` is a hydrogen.
+- The reader keeps an atom whose alternate location is blank or `A`. The reader drops each other alternate location.
+- An `ATOM` or `HETATM` line shorter than 54 columns rejects with `E_INPUT` and the line. A coordinate field that is not a decimal number rejects too.
+- `CONECT`: the serial number of an atom is in columns 7 to 11. Up to four bonded atoms follow in columns 12 to 16, 17 to 21, 22 to 26 and 27 to 31. A line shorter than 11 columns rejects with `E_INPUT`.
+- A `CONECT` record gives explicit bonds. A serial number that names no kept atom gives one warning, and the reader ignores that bond. The reader keeps one bond for each pair of atoms.
+- `MODEL` and `ENDMDL`: the reader reads the atoms of the first model only. A second `MODEL` record gives one warning.
+- `END` stops the reader. The first lines of `TITLE` give the title. The reader ignores each other record.
+- A file with no atom rejects with `E_INPUT`.
+
+#### CIF source
+
+The reader has its own tokenizer for a subset of the CIF 1.1 syntax. The reader reads items of the core dictionary from one data block.
+
+- The tokens are a `data_` block header, a tag that starts with `_`, the word `loop_` and a value. Whitespace divides the tokens. A `#` at the start of a token starts a comment to the end of the line.
+- A value is a bare word, a string in single quotes, a string in double quotes or a text field. A quote closes a string only when whitespace or the end of the line follows it. A string ends on its line.
+- A text field starts with `;` in the first column and ends at the next line that starts with `;`.
+- A tag and a reserved word are read without regard to the case of the letters.
+- A `save_` frame, `global_` and `stop_` reject with `E_UNSUPPORTED`. A tag that starts with `_atom_site.` is mmCIF and rejects with `E_UNSUPPORTED`.
+- A tag with no value, a value with no tag and a loop with no tag reject with `E_INPUT` and the line.
+- A loop whose value count is not a multiple of its tag count rejects with `E_INPUT` and the line.
+- A string or a text field with no end rejects with `E_INPUT`. A tag or a value before the first `data_` header rejects too.
+- A second `data_` header gives one warning, and the reader stops there.
+- A number can have a standard uncertainty in parentheses, such as `5.4307(2)`. The reader drops the parentheses and their digits.
+- The cell: `_cell_length_a`, `_cell_length_b`, `_cell_length_c`, `_cell_angle_alpha`, `_cell_angle_beta` and `_cell_angle_gamma`. An angle that the file does not give is 90 degrees, as in the core dictionary.
+- A length that is not above 0 rejects with `E_INPUT`. An angle outside the range from 0 to 180 rejects too, and so do three angles that make no cell.
+- The atoms are the rows of the loop with `_atom_site_label` or `_atom_site_type_symbol`. The element is the letters at the start of the type symbol. With no type symbol, the element is the letters at the start of the label.
+- When the two letters at the start are not a symbol of the table and the first letter is, the element is the first letter.
+- The position is `_atom_site_fract_x`, `_atom_site_fract_y` and `_atom_site_fract_z`, converted with the cell. A loop with no fractional position uses `_atom_site_Cartn_x`, `_atom_site_Cartn_y` and `_atom_site_Cartn_z`.
+- Fractional positions with no cell length reject with `E_INPUT`. A block with no atom rejects with `E_INPUT`.
+- The cell matrix is the standard one. The axis a is along x, and the axis b is in the xy plane. With the cell volume V:
+  - x = a u + b cos(gamma) v + c cos(beta) w;
+  - y = b sin(gamma) v + c (cos(alpha) - cos(beta) cos(gamma)) / sin(gamma) w;
+  - z = V / (a b sin(gamma)) w;
+  - V = a b c sqrt(1 - cos²(alpha) - cos²(beta) - cos²(gamma) + 2 cos(alpha) cos(beta) cos(gamma)).
+- The cosine of an angle of exactly 90 degrees is exactly 0.
+- The drawing shows the unit cell as 12 thin edges, when the file gives the three cell lengths.
+- Symmetry: one warning tells that the engine applies no symmetry operation. The warning comes when the space group is not `P 1`, or when its number is not 1.
+- The warning also comes when a loop of symmetry operations holds an operation other than `x,y,z`.
+- The tags of the space group are `_symmetry_space_group_name_H-M`, `_space_group_name_H-M_alt`, `_symmetry_Int_Tables_number` and `_space_group_IT_number`.
+- The tags of the operations are `_symmetry_equiv_pos_as_xyz` and `_space_group_symop_operation_xyz`.
+- The bonds of a crystal are those of the listed atoms. The engine makes no bond to an atom of the next cell.
+
+#### Bonds
+
+- Two atoms have a bond when their distance is under 1.2 times the sum of their covalent radii, and over 0.4.
+- The search puts the atoms in a uniform grid of cells. The edge of a cell is the longest possible bond of the atoms, and not less than 2.
+- The search compares an atom only with the atoms of its cell and of the 26 cells around it. Thus the time is linear in the atom count for matter of a real density.
+- The search counts its comparisons. More than 1500 comparisons for each atom reject with `E_LIMIT`, so a file with all atoms at one point cannot take quadratic time.
+- A test counts the comparisons of a random cloud of constant density at two sizes, 8 times apart. The large size costs not more than 9 times the comparisons of the small size.
+- PDB: the explicit bonds of the `CONECT` records are kept. A computed bond is kept only when its two atoms have no explicit bond.
+- The bond list holds the explicit bonds first, then the computed bonds.
+
+#### The molecule mesh
+
+- The options are `style`, `hydrogens` and `water`. `style` is `ball-stick`, `spacefill` or `stick`. `hydrogens` is `true` by default. `water` is `false` by default, and only `pdb` takes it.
+- `hydrogens` `false` hides each hydrogen atom and its bonds. `water` `false` hides each atom of a residue `HOH` and its bonds.
+- `ball-stick`: a sphere of 0.25 times the display radius for each atom, and a cylinder of radius 0.1 for each bond.
+- `spacefill`: a sphere of the display radius for each atom, and no cylinder.
+- `stick`: a sphere of radius 0.15 for each atom, and a cylinder of radius 0.15 for each bond.
+- A bond is two half cylinders. Each half has the colour of its atom.
+- With no `style`, a source of more than 2000 shown atoms draws as `stick`, with one warning. A source of fewer atoms draws as `ball-stick`.
+- The builder makes one unit sphere and one unit cylinder. It copies each of them into the output mesh with a transform for each atom and each half bond.
+- The detail has four levels. The spheres have 320, 80, 20 or 8 triangles. The cylinders have 32, 16, 12 or 6 triangles and no end caps.
+- The builder counts the triangles of each level from the atom count and the bond count, before it allocates the mesh.
+- The builder uses the finest level whose count is not over 400000 and not over `maxCadFacets`.
+- When no level meets that rule, the builder uses the coarsest level, if its count is not over `maxCadFacets`. In each other case, the render rejects with `E_LIMIT`.
+- The output is one mesh. The atoms and the half bonds of one element are one colour group, with the symbol as its name. The cell edges are a grey group with the name `cell`.
+- A source with no shown atom rejects with `E_INPUT`.
+
+#### Molecule limits and rejections
+
+A source over a limit rejects with `E_LIMIT`, and the error has the line:
+
+- the atoms of a source: 100000. The XYZ reader checks the count of line 1 before it reads an atom;
+- the characters of one line: 1024;
+- the characters of a title, of a label or of a residue name: 256. A longer text keeps its first 256 characters;
+- the rows of a CIF loop: 100000. The columns of a CIF loop: 64;
+- the characters of a CIF text field: 65536;
+- the size of a coordinate: 100000 on each axis. This limit keeps the grid of the bond search in the range of exact integers.
+
+The limits `maxSourceBytes`, `maxCadFacets`, `maxMemoryMb` and the time limit of the render apply as for an STL file. Each reader goes forward only and reads each line one time.
+
+#### Molecule outputs
+
+- The `glb` output takes the options `style` and `hydrogens`, and `water` for `pdb`. The `html` output takes the same options.
+- The `png`, `webp` and `jpeg` outputs take the same options and the options of the picture of an STL file.
+- The `json` output gives the `molecule` schema of section "Structure output". The output takes no option, and it holds each atom of the source.
+- The `json` output builds no mesh. Its bond list is that of all atoms.
+- The call `check` runs the reader only. It builds no mesh and computes no bond. It gives the fault of the reader with its line, and the warnings of the reader.
 
 ### HTML
 
@@ -2953,6 +3101,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - A test counts the steps of each construct at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - Notebook: the nesting scan, the ANSI remover (`src/ipynb/ansi.ts`), the base64 check and the JPEG marker reader (`src/ipynb/image.ts`) go forward only.
   - A test counts the steps of the ANSI remover at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
+- XYZ, PDB and CIF: each reader of `src/molecule` goes forward only. The bond search uses a grid of cells and counts its comparisons. The section "Bonds" gives the limit and the test.
 - SD file: the record reader (`src/chem/sdf.ts`) splits the source into lines one time and reads each line one time. A line is not read again for a later record.
 - Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
   - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
