@@ -59,6 +59,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `obj` | Wavefront OBJ text, with no material file | html, png, glb, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `3mf` | 3MF Core package | html, png, glb, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `usda` | the USD text subset of section "USD input" | html, png, glb, stl, usdz, dxf, svg, pdf | mesh, browser |
+| `usdz` | a USD package with a USD text file as its first entry | html, png, glb, stl, usda, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, usda, usdz, dxf, md, svg, pdf | mesh, browser |
 | `xyz`, `pdb`, `cif` | atom positions, see section "Molecules and crystals: XYZ, PDB and CIF" | html, png, glb, json | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
@@ -105,13 +106,13 @@ export type InputType =
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, fits and cdf
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits and cdf
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -266,7 +267,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `stl`, `glb`, `obj`, `3mf` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
-| `usda` | The USD text reader, with the checks of each mesh. The check draws nothing. | One. The reader stops at the first fault. | A fault of an output, for example a mesh that is not a closed solid for `dxf`. |
+| `usda`, `usdz` | The USD text reader, with the checks of each mesh. For `usdz`, the archive reader runs first. The check draws nothing. | One. The reader stops at the first fault. | A fault of an output, for example a mesh that is not a closed solid for `dxf`. |
 | `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
 | `cdf` | The record reader, with the offset checks and the index of each variable. The reader reads no value. | One. The reader stops at the first fault. | A fault of a plot option, and a fault in compressed data. |
 
@@ -443,7 +444,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./cdf` | the CDF record reader, the value reader, the time conversions and the mapper to a figure |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
 | `./geojson` | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
-| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL, glTF, OBJ and 3MF readers (`readStl`, `readGlb`, `readObj`, `read3mf`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The name `molecule` holds the XYZ, PDB and CIF readers, the bond search and the mesh builder. The Three.js page comes from `render` only. |
+| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL, glTF, OBJ, 3MF and USD readers (`readStl`, `readGlb`, `readObj`, `read3mf`, `readUsda`, `readUsdz`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The name `molecule` holds the XYZ, PDB and CIF readers, the bond search and the mesh builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
@@ -741,7 +742,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - An STL file and a glTF binary file go through the readers of the engine, with no other package. The section "STL and glTF binary" gives the rules.
 - An XYZ, PDB or CIF file goes through the readers and the mesh builder of `src/molecule`, with no other package. The section "Molecules and crystals: XYZ, PDB and CIF" gives the rules.
 - An OBJ file and a 3MF file go through the readers of the engine, with no other package. The section "OBJ and 3MF" gives the rules.
-- A USD text file goes through the USD reader of the engine, with no other package. The section "USD input" gives the rules.
+- A USD text file and a USD package go through the USD reader of the engine, with no other package. The section "USD input" gives the rules.
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
 - CAD documents, glTF binary files, OBJ files and 3MF files: an STL file (`stl`).
 - CAD documents only: a 3MF file (`3mf`).
@@ -2954,7 +2955,7 @@ glTF binary:
 
 ### USD input
 
-The input type `usda` reads a Universal Scene Description (USD) file as text. The source is text. The reader gives the mesh form of the STEP reader, so each output of a mesh works on it. The reader is the code of the engine, with no other package.
+The input type `usda` reads a Universal Scene Description (USD) file as text. The source is text. The input type `usdz` reads a USD package, and the part "USD packages" gives its rules. The reader gives the mesh form of the STEP reader, so each output of a mesh works on it. The reader is the code of the engine, with no other package.
 
 #### USD input decisions
 
@@ -2967,6 +2968,7 @@ The input type `usda` reads a Universal Scene Description (USD) file as text. Th
 - A face with more than three points becomes a fan of triangles. The reader gives a warning only when a face is not convex.
 - The reader reads no normals, no texture, no material, no animation and no instance.
 - A file does not go to its own format: there is no pair `usda` to `usda`. The rule is that of the `stl` and `glb` inputs.
+- A package with a binary first entry rejects. Most packages in use hold the binary form, so a user can read the rejection as a fault of the engine. The message names the binary form to prevent that.
 
 #### USD input pairs, options and limits
 
@@ -3065,7 +3067,35 @@ The tokenizer reads each character one time, from left to right. It uses no regu
 - The reader clamps each colour channel to the range 0 to 1. Triangles in sequence with the same colour are one face group.
 - The name of a mesh is the `displayName` of the `Mesh` prim. Without it, the name is the `displayName` of the parent prim, or the name of the `Mesh` prim. A name keeps its first 256 characters. An empty name becomes `model`.
 - The reader keeps the points of the file, also a point that no face uses. Each coordinate after the transform must be a finite single-precision number. Any other value rejects with `E_INPUT`.
-- The names of the face groups of the USD output are in its materials, so the reader does not get them back. The colours, the mesh names, the points and the triangles of a USD output come back unchanged.
+- The names of the face groups of the USD output are in its materials, so the reader does not get them back. The colours, the mesh names, the points and the triangles of a USD output come back unchanged. A face with no colour comes back with the default grey that the USD writer gave to that face.
+
+#### USD packages
+
+The input type `usdz` reads a USD package. The source is the file bytes. A package is a ZIP archive, and its first entry is the root file of the package.
+
+- The reader is the code of the engine. The ZIP reader of section "OBJ and 3MF" (`src/mesh/unzip.ts`) reads the archive, with its rules and its limits. The package reader in `src/mesh/usdz-read.ts` adds the rules of this part.
+- Pairs: `usdz` goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `dxf`, `svg` and `pdf`. There is no pair `usdz` to `usdz`. The options are those of a `usda` source.
+- A source that is text rejects with `E_INPUT`.
+- The reader reads the first entry of the directory only. That entry must be a USD text file of the subset of this section. Each rule of a `usda` source applies to its text.
+- A first entry with a name that ends in `.usdc`, or with data that starts with `PXR-USDC`, rejects with `E_UNSUPPORTED`. The message says that the reader does not read the binary form.
+- A first entry with a name that ends in `.usda` or `.usd` is read as text. The letter case of the ending is not read. Any other first entry rejects with `E_INPUT`.
+- A package with more entries gives one warning with their count. The reader reads no texture and no second file. The text of the first entry cannot open them, because the text rules reject each arc.
+- The reader extracts no file and writes nothing to a disk. An entry name is never a path that the engine opens.
+
+An archive from outside is not trusted. The rules of the ZIP reader apply to each entry of the directory, also to an entry that the reader does not read. The package reader adds these rules:
+
+- An entry name with a colon rejects with `E_INPUT`. The ZIP reader permits a colon after the first character for a 3MF file, because a part name of a 3MF package can hold one.
+- An entry is stored: its compression method is 0. Any other method rejects with `E_UNSUPPORTED`, and the message gives the method. So a small file cannot grow into a large one.
+- An entry with a data descriptor rejects with `E_UNSUPPORTED`. The ZIP reader permits a data descriptor for a 3MF file.
+- The data of an entry is a view of the source bytes. The reader copies no entry. It decodes the text of the first entry only.
+- The CRC-32 of the first entry must be the CRC-32 of the directory. A different value rejects with `E_INPUT`.
+- The text of the first entry is UTF-8. Text that is not valid UTF-8 rejects with `E_INPUT`. The reader removes one byte order mark.
+- The data of an entry can start at any offset. The reader does not check the 64-byte alignment that a USD writer gives.
+- An error of the archive has no line. An error of the text has the line and the column in the first entry.
+- A check of a `usdz` source runs the archive reader and the text reader, and draws nothing.
+- The limits are those of the ZIP reader. A package has 1024 entries or fewer, and an entry name has 512 bytes or fewer. The sum of the declared sizes is 1 GiB or less. Each limit rejects with `E_LIMIT`.
+
+The owner can change these decisions of the package reader. The reader rejects a data descriptor and an entry out of sequence, which a ZIP archive can hold. A message shows the first 64 characters of an entry name.
 
 ### FITS
 
@@ -3434,12 +3464,15 @@ OBJ:
 The ZIP reader:
 
 - A 3MF file is a ZIP archive. The ZIP reader is a module of the mesh stage (`src/mesh/unzip.ts`). The ZIP writer does not change.
+- The input type `usdz` uses the same ZIP reader with the same rules. The part "USD packages" of section "USD input" adds the rules of a package.
 - The reader searches the end record from the end of the file, in the last 65557 bytes only. The comment of the record must end at the end of the file.
 - The reader reads the central directory. It checks each offset and each size against the byte length before it reads the bytes.
+- The central directory must end exactly at the end record. An archive with no entry rejects with `E_INPUT`.
 - The reader inflates a part only when the 3MF reader asks for the part. A part that no one asks for costs no memory.
 - An entry is stored (method 0) or deflated (method 8). Any other method rejects with `E_UNSUPPORTED`.
 - A ZIP64 record, a ZIP64 field or a ZIP64 marker value rejects with `E_UNSUPPORTED`. An encrypted entry and an archive of more than one disk reject with `E_UNSUPPORTED`.
-- The local header of a part must agree with its central header: the name, the method, the CRC-32 and the two sizes.
+- The local header of each entry must agree with its central header: the flags, the name, the method, the CRC-32 and the two sizes. The reader checks each entry when it reads the directory, also an entry that no one asks for.
+- Each entry starts at or after the end of the data of the entry before it, in the sequence of the directory. So two entries cannot use the same bytes. An entry out of sequence rejects with `E_INPUT`.
 - An entry can have a data descriptor. Then the descriptor must agree with the central header, or the entry rejects with `E_INPUT`.
   - The local header of such an entry holds zeros or the values of the central header. A descriptor with or with no signature is permitted.
 - The reader inflates with `inflateRawSync` of `node:zlib`. The option `maxOutputLength` is the declared size, so the output cannot be larger.
