@@ -1,0 +1,1260 @@
+{
+  "mutants": [
+    {
+      "id": "ct-1",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "export const EPOCH_UNIX_MS = 62167219200000;",
+      "replacement": "export const EPOCH_UNIX_MS = 62167219200001;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-2",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const EPOCH_FIRST = 31622400000;",
+      "replacement": "const EPOCH_FIRST = 31622400001;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-3",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const EPOCH_END = 315569520000000;",
+      "replacement": "const EPOCH_END = 315569520000001;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-4",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1972, 1, 10],",
+      "replacement": "[1973, 1, 10],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-5",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1972, 1, 10],",
+      "replacement": "[1972, 2, 10],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-6",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1972, 1, 10],",
+      "replacement": "[1972, 1, 11],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-7",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1972, 7, 11],",
+      "replacement": "[1973, 7, 11],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-8",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1972, 7, 11],",
+      "replacement": "[1972, 8, 11],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-9",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1972, 7, 11],",
+      "replacement": "[1972, 7, 12],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-10",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1973, 1, 12],",
+      "replacement": "[1974, 1, 12],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-11",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1973, 1, 12],",
+      "replacement": "[1973, 2, 12],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-12",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1973, 1, 12],",
+      "replacement": "[1973, 1, 13],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-13",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1974, 1, 13],",
+      "replacement": "[1975, 1, 13],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-14",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1974, 1, 13],",
+      "replacement": "[1974, 2, 13],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-15",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1974, 1, 13],",
+      "replacement": "[1974, 1, 14],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-16",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1975, 1, 14],",
+      "replacement": "[1976, 1, 14],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-17",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1975, 1, 14],",
+      "replacement": "[1975, 2, 14],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-18",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1975, 1, 14],",
+      "replacement": "[1975, 1, 15],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-19",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1976, 1, 15],",
+      "replacement": "[1977, 1, 15],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-20",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1976, 1, 15],",
+      "replacement": "[1976, 2, 15],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-21",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1976, 1, 15],",
+      "replacement": "[1976, 1, 16],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-22",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1977, 1, 16],",
+      "replacement": "[1978, 1, 16],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-23",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1977, 1, 16],",
+      "replacement": "[1977, 2, 16],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-24",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1977, 1, 16],",
+      "replacement": "[1977, 1, 17],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-25",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1978, 1, 17],",
+      "replacement": "[1979, 1, 17],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-26",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1978, 1, 17],",
+      "replacement": "[1978, 2, 17],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-27",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1978, 1, 17],",
+      "replacement": "[1978, 1, 18],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-28",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1979, 1, 18],",
+      "replacement": "[1980, 1, 18],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-29",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1979, 1, 18],",
+      "replacement": "[1979, 2, 18],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-30",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1979, 1, 18],",
+      "replacement": "[1979, 1, 19],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-31",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1980, 1, 19],",
+      "replacement": "[1981, 1, 19],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-32",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1980, 1, 19],",
+      "replacement": "[1980, 2, 19],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-33",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1980, 1, 19],",
+      "replacement": "[1980, 1, 20],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-34",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1981, 7, 20],",
+      "replacement": "[1982, 7, 20],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-35",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1981, 7, 20],",
+      "replacement": "[1981, 8, 20],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-36",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1981, 7, 20],",
+      "replacement": "[1981, 7, 21],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-37",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1982, 7, 21],",
+      "replacement": "[1983, 7, 21],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-38",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1982, 7, 21],",
+      "replacement": "[1982, 8, 21],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-39",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1982, 7, 21],",
+      "replacement": "[1982, 7, 22],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-40",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1983, 7, 22],",
+      "replacement": "[1984, 7, 22],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-41",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1983, 7, 22],",
+      "replacement": "[1983, 8, 22],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-42",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1983, 7, 22],",
+      "replacement": "[1983, 7, 23],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-43",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1985, 7, 23],",
+      "replacement": "[1986, 7, 23],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-44",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1985, 7, 23],",
+      "replacement": "[1985, 8, 23],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-45",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1985, 7, 23],",
+      "replacement": "[1985, 7, 24],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-46",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1988, 1, 24],",
+      "replacement": "[1989, 1, 24],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-47",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1988, 1, 24],",
+      "replacement": "[1988, 2, 24],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-48",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1988, 1, 24],",
+      "replacement": "[1988, 1, 25],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-49",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1990, 1, 25],",
+      "replacement": "[1991, 1, 25],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-50",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1990, 1, 25],",
+      "replacement": "[1990, 2, 25],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-51",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1990, 1, 25],",
+      "replacement": "[1990, 1, 26],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-52",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1991, 1, 26],",
+      "replacement": "[1992, 1, 26],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-53",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1991, 1, 26],",
+      "replacement": "[1991, 2, 26],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-54",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1991, 1, 26],",
+      "replacement": "[1991, 1, 27],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-55",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1992, 7, 27],",
+      "replacement": "[1993, 7, 27],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-56",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1992, 7, 27],",
+      "replacement": "[1992, 8, 27],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-57",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1992, 7, 27],",
+      "replacement": "[1992, 7, 28],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-58",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1993, 7, 28],",
+      "replacement": "[1994, 7, 28],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-59",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1993, 7, 28],",
+      "replacement": "[1993, 8, 28],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-60",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1993, 7, 28],",
+      "replacement": "[1993, 7, 29],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-61",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1994, 7, 29],",
+      "replacement": "[1995, 7, 29],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-62",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1994, 7, 29],",
+      "replacement": "[1994, 8, 29],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-63",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1994, 7, 29],",
+      "replacement": "[1994, 7, 30],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-64",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1996, 1, 30],",
+      "replacement": "[1997, 1, 30],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-65",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1996, 1, 30],",
+      "replacement": "[1996, 2, 30],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-66",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1996, 1, 30],",
+      "replacement": "[1996, 1, 31],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-67",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1997, 7, 31],",
+      "replacement": "[1998, 7, 31],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-68",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1997, 7, 31],",
+      "replacement": "[1997, 8, 31],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-69",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1997, 7, 31],",
+      "replacement": "[1997, 7, 32],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-70",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1999, 1, 32],",
+      "replacement": "[2000, 1, 32],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-71",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1999, 1, 32],",
+      "replacement": "[1999, 2, 32],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-72",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[1999, 1, 32],",
+      "replacement": "[1999, 1, 33],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-73",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2006, 1, 33],",
+      "replacement": "[2007, 1, 33],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-74",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2006, 1, 33],",
+      "replacement": "[2006, 2, 33],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-75",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2006, 1, 33],",
+      "replacement": "[2006, 1, 34],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-76",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2009, 1, 34],",
+      "replacement": "[2010, 1, 34],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-77",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2009, 1, 34],",
+      "replacement": "[2009, 2, 34],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-78",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2009, 1, 34],",
+      "replacement": "[2009, 1, 35],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-79",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2012, 7, 35],",
+      "replacement": "[2013, 7, 35],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-80",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2012, 7, 35],",
+      "replacement": "[2012, 8, 35],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-81",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2012, 7, 35],",
+      "replacement": "[2012, 7, 36],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-82",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2015, 7, 36],",
+      "replacement": "[2016, 7, 36],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-83",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2015, 7, 36],",
+      "replacement": "[2015, 8, 36],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-84",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2015, 7, 36],",
+      "replacement": "[2015, 7, 37],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-85",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2017, 1, 37],",
+      "replacement": "[2018, 1, 37],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-86",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2017, 1, 37],",
+      "replacement": "[2017, 2, 37],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-87",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "[2017, 1, 37],",
+      "replacement": "[2017, 1, 38],",
+      "equivalent": null
+    },
+    {
+      "id": "ct-88",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": ").map(([year, month, seconds]) => [Date.UTC(year, month - 1, 1), seconds] as const);",
+      "replacement": ").map(([year, month, seconds]) => [Date.UTC(year, month + 1, 1), seconds] as const);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-89",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": ").map(([year, month, seconds]) => [Date.UTC(year, month - 1, 1), seconds] as const);",
+      "replacement": ").map(([year, month, seconds]) => [Date.UTC(year, month - 2, 1), seconds] as const);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-90",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": ").map(([year, month, seconds]) => [Date.UTC(year, month - 1, 1), seconds] as const);",
+      "replacement": ").map(([year, month, seconds]) => [Date.UTC(year, month - 1, 2), seconds] as const);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-91",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "export const LEAP_TABLE_END_MS = Date.UTC(2026, 6, 1);",
+      "replacement": "export const LEAP_TABLE_END_MS = Date.UTC(2027, 6, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-92",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "export const LEAP_TABLE_END_MS = Date.UTC(2026, 6, 1);",
+      "replacement": "export const LEAP_TABLE_END_MS = Date.UTC(2026, 7, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-93",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "export const LEAP_TABLE_END_MS = Date.UTC(2026, 6, 1);",
+      "replacement": "export const LEAP_TABLE_END_MS = Date.UTC(2026, 6, 2);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-94",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const J2000_MS = Date.UTC(2000, 0, 1, 12);",
+      "replacement": "const J2000_MS = Date.UTC(2001, 0, 1, 12);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-95",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const J2000_MS = Date.UTC(2000, 0, 1, 12);",
+      "replacement": "const J2000_MS = Date.UTC(2000, 1, 1, 12);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-96",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const J2000_MS = Date.UTC(2000, 0, 1, 12);",
+      "replacement": "const J2000_MS = Date.UTC(2000, 0, 2, 12);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-97",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const J2000_MS = Date.UTC(2000, 0, 1, 12);",
+      "replacement": "const J2000_MS = Date.UTC(2000, 0, 1, 13);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-98",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const TT_MINUS_TAI_MS = 32184;",
+      "replacement": "const TT_MINUS_TAI_MS = 32185;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-99",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "replacement": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS - TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-100",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "replacement": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS - seconds * 1000) * NS_IN_MS);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-101",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "replacement": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date + J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-102",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "replacement": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1001) * NS_IN_MS);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-103",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "replacement": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) / NS_IN_MS);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-104",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1000) * NS_IN_MS);",
+      "replacement": "const LEAP_STARTS: readonly bigint[] = LEAP_SECONDS.map(([date, seconds]) => BigInt(date - J2000_MS + TT_MINUS_TAI_MS + seconds * 1001) * NS_IN_MS);",
+      "equivalent": null
+    },
+    {
+      "id": "ct-105",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return value >= EPOCH_FIRST && value < EPOCH_END;",
+      "replacement": "return value > EPOCH_FIRST && value < EPOCH_END;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-106",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return value >= EPOCH_FIRST && value < EPOCH_END;",
+      "replacement": "return value >= EPOCH_FIRST && value <= EPOCH_END;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-107",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return value >= EPOCH_FIRST && value < EPOCH_END;",
+      "replacement": "return value >= EPOCH_FIRST || value < EPOCH_END;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-108",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(value) ? value - EPOCH_UNIX_MS : undefined;",
+      "replacement": "return hasEpoch(value) ? value + EPOCH_UNIX_MS : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-109",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds * 1000) && pico > 0 && pico < PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-110",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds * 1000) && pico >= 0 && pico <= PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-111",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds * 1000) || pico >= 0 && pico < PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-112",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds * 1000) && pico >= 0 || pico < PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-113",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds / 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-114",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds * 1001) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-115",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch(seconds * 1000) && pico >= 0 && pico < PICO_IN_SECOND;",
+      "replacement": "return hasEpoch(seconds * 1000) && pico >= 1 && pico < PICO_IN_SECOND;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-116",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 - pico / 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-117",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds + EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-118",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) / 1000 + pico / 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-119",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS * 1000) * 1000 + pico / 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-120",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico * 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-121",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1001) * 1000 + pico / 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-122",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1000 + pico / 1e9 : undefined;",
+      "replacement": "return hasEpoch16(seconds, pico) ? (seconds - EPOCH_UNIX_MS / 1000) * 1001 + pico / 1e9 : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-123",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (count < TT2000_NO_VALUE) return { ms: undefined, note: \"\" };",
+      "replacement": "if (count <= TT2000_NO_VALUE) return { ms: undefined, note: \"\" };",
+      "equivalent": null
+    },
+    {
+      "id": "ct-124",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "let entry = -1;",
+      "replacement": "let entry = -2;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-125",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 < LEAP_STARTS.length && count > LEAP_STARTS[entry + 1]!) entry += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-126",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 <= LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "equivalent": "With the index one after the table, the item of LEAP_STARTS is undefined, and the comparison of a count with undefined is false. So the loop stops at the same entry."
+    },
+    {
+      "id": "ct-127",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 < LEAP_STARTS.length || count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-128",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry - 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "equivalent": "The first part of the condition is then always true. At the end of the table the item of LEAP_STARTS is undefined, and the comparison of a count with undefined is false. So the loop stops at the same entry."
+    },
+    {
+      "id": "ct-129",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry - 1]!) entry += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-130",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-131",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 2 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-132",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 2]!) entry += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-133",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 1;",
+      "replacement": "while (entry + 1 < LEAP_STARTS.length && count >= LEAP_STARTS[entry + 1]!) entry += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-134",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const seconds = LEAP_SECONDS[Math.max(entry, 0)]![1];",
+      "replacement": "const seconds = LEAP_SECONDS[Math.max(entry, 1)]![1];",
+      "equivalent": null
+    },
+    {
+      "id": "ct-135",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const seconds = LEAP_SECONDS[Math.max(entry, 0)]![1];",
+      "replacement": "const seconds = LEAP_SECONDS[Math.max(entry, 0)]![2];",
+      "equivalent": null
+    },
+    {
+      "id": "ct-136",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const tt = Number(count / NS_IN_MS) + Number(count % NS_IN_MS) / 1e6;",
+      "replacement": "const tt = Number(count / NS_IN_MS) - Number(count % NS_IN_MS) / 1e6;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-137",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const tt = Number(count / NS_IN_MS) + Number(count % NS_IN_MS) / 1e6;",
+      "replacement": "const tt = Number(count * NS_IN_MS) + Number(count % NS_IN_MS) / 1e6;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-138",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const tt = Number(count / NS_IN_MS) + Number(count % NS_IN_MS) / 1e6;",
+      "replacement": "const tt = Number(count / NS_IN_MS) + Number(count % NS_IN_MS) * 1e6;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-139",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds * 1000;",
+      "replacement": "let ms = J2000_MS - tt - TT_MINUS_TAI_MS - seconds * 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-140",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds * 1000;",
+      "replacement": "let ms = J2000_MS + tt + TT_MINUS_TAI_MS - seconds * 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-141",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds * 1000;",
+      "replacement": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS + seconds * 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-142",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds * 1000;",
+      "replacement": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds / 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-143",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds * 1000;",
+      "replacement": "let ms = J2000_MS + tt - TT_MINUS_TAI_MS - seconds * 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-144",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const next = LEAP_SECONDS[entry + 1];",
+      "replacement": "const next = LEAP_SECONDS[entry - 1];",
+      "equivalent": null
+    },
+    {
+      "id": "ct-145",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "const next = LEAP_SECONDS[entry + 1];",
+      "replacement": "const next = LEAP_SECONDS[entry + 2];",
+      "equivalent": null
+    },
+    {
+      "id": "ct-146",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms >= next[0] - 1) ms = next[0] - 1;",
+      "equivalent": "The new case is a value that is equal to the limit, and the assignment gives that value the same number."
+    },
+    {
+      "id": "ct-147",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next === undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-148",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined || ms > next[0] - 1) ms = next[0] - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-149",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms > next[0] + 1) ms = next[0] - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-150",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms > next[0] - 1) ms = next[0] + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-151",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms > next[1] - 1) ms = next[0] - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-152",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms > next[0] - 2) ms = next[0] - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-153",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms > next[0] - 1) ms = next[1] - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-154",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 1;",
+      "replacement": "if (next !== undefined && ms > next[0] - 1) ms = next[0] - 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ct-155",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return { ms, note: entry < 0 ? \"before\" : ms >= LEAP_TABLE_END_MS ? \"after\" : \"\" };",
+      "replacement": "return { ms, note: entry < 0 ? \"before\" : ms > LEAP_TABLE_END_MS ? \"after\" : \"\" };",
+      "equivalent": null
+    },
+    {
+      "id": "ct-156",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return { ms, note: entry < 0 ? \"before\" : ms >= LEAP_TABLE_END_MS ? \"after\" : \"\" };",
+      "replacement": "return { ms, note: entry <= 0 ? \"before\" : ms >= LEAP_TABLE_END_MS ? \"after\" : \"\" };",
+      "equivalent": null
+    },
+    {
+      "id": "ct-157",
+      "file": "src/cdf/time.ts",
+      "test": "test/unit/cdf-time.test.ts",
+      "original": "return { ms, note: entry < 0 ? \"before\" : ms >= LEAP_TABLE_END_MS ? \"after\" : \"\" };",
+      "replacement": "return { ms, note: entry < 1 ? \"before\" : ms >= LEAP_TABLE_END_MS ? \"after\" : \"\" };",
+      "equivalent": null
+    }
+  ]
+}

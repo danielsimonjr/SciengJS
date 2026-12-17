@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 880
+  totalFiles: 901
   totalModules: 3
-  totalExports: 2714
+  totalExports: 2847
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1542,6 +1542,289 @@ modules:
         - browserEnv
         - RenderDeps
         - renderHtmlPage
+    src/cdf/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/cdf/records.ts
+          imports:
+            - readCdf
+          typeOnly: false
+        - file: src/cdf/source.ts
+          imports:
+            - cdfBytes
+          typeOnly: false
+        - file: src/cdf/structure.ts
+          imports:
+            - cdfStructure
+          typeOnly: false
+      exports:
+        - render
+    src/cdf/figure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - TableFigure
+          typeOnly: true
+        - file: src/cdf/records.ts
+          imports:
+            - readCdf
+            - CdfFile
+            - CdfVariable
+          typeOnly: false
+        - file: src/cdf/time.ts
+          imports:
+            - epoch16ToUnixMs
+            - epochToUnixMs
+            - tt2000ToUnixMs
+          typeOnly: false
+        - file: src/cdf/values.ts
+          imports:
+            - readValues
+            - valuesInRecord
+            - CdfValues
+          typeOnly: false
+      exports:
+        - MAX_CDF_PLOT_RECORDS
+        - MAX_CDF_TRACES
+        - CDF_Y_MAX
+        - CDF_X_MAX
+        - CDF_TIMES
+        - CdfPlotOptions
+        - cdfToFigure
+    src/cdf/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/cdf/records.ts
+          imports:
+            - readCdf
+            - CDF_TYPES
+            - MAX_FILE_RECORDS
+            - MAX_VARIABLES
+            - MAX_ATTRIBUTES
+            - MAX_DIMS
+            - MAX_INDEX_DEPTH
+            - MAX_ENTRY_ELEMENTS
+            - CdfAttribute
+            - CdfCompression
+            - CdfEntry
+            - CdfFile
+            - CdfKind
+            - CdfSegment
+            - CdfType
+            - CdfValue
+            - CdfVariable
+            - CdfVariableEntry
+          typeOnly: false
+        - file: src/cdf/values.ts
+          imports:
+            - readValues
+            - rowPositions
+            - valuesInRecord
+            - MAX_VALUE_BYTES
+            - CdfValues
+          typeOnly: false
+        - file: src/cdf/time.ts
+          imports:
+            - epochToUnixMs
+            - epoch16ToUnixMs
+            - hasEpoch
+            - hasEpoch16
+            - tt2000ToUnixMs
+            - EPOCH_UNIX_MS
+            - LEAP_SECONDS
+            - LEAP_TABLE_END_MS
+            - TT2000_NO_VALUE
+            - Tt2000Date
+          typeOnly: false
+        - file: src/cdf/figure.ts
+          imports:
+            - cdfToFigure
+            - CDF_TIMES
+            - CDF_X_MAX
+            - CDF_Y_MAX
+            - MAX_CDF_PLOT_RECORDS
+            - MAX_CDF_TRACES
+            - CdfPlotOptions
+          typeOnly: false
+        - file: src/cdf/structure.ts
+          imports:
+            - cdfStructure
+          typeOnly: false
+      exports:
+        - readCdf
+        - CDF_TYPES
+        - MAX_FILE_RECORDS
+        - MAX_VARIABLES
+        - MAX_ATTRIBUTES
+        - MAX_DIMS
+        - MAX_INDEX_DEPTH
+        - MAX_ENTRY_ELEMENTS
+        - CdfAttribute
+        - CdfCompression
+        - CdfEntry
+        - CdfFile
+        - CdfKind
+        - CdfSegment
+        - CdfType
+        - CdfValue
+        - CdfVariable
+        - CdfVariableEntry
+        - readValues
+        - rowPositions
+        - valuesInRecord
+        - MAX_VALUE_BYTES
+        - CdfValues
+        - epochToUnixMs
+        - epoch16ToUnixMs
+        - hasEpoch
+        - hasEpoch16
+        - tt2000ToUnixMs
+        - EPOCH_UNIX_MS
+        - LEAP_SECONDS
+        - LEAP_TABLE_END_MS
+        - TT2000_NO_VALUE
+        - Tt2000Date
+        - cdfToFigure
+        - CDF_TIMES
+        - CDF_X_MAX
+        - CDF_Y_MAX
+        - MAX_CDF_PLOT_RECORDS
+        - MAX_CDF_TRACES
+        - CdfPlotOptions
+        - cdfStructure
+    src/cdf/plot-input.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: src/cdf/figure.ts
+          imports:
+            - cdfToFigure
+            - CdfPlotOptions
+          typeOnly: false
+        - file: src/cdf/source.ts
+          imports:
+            - cdfBytes
+          typeOnly: false
+      exports:
+        - cdfPlotInput
+    src/cdf/records.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - MAX_FILE_RECORDS
+        - MAX_VARIABLES
+        - MAX_ATTRIBUTES
+        - MAX_DIMS
+        - MAX_INDEX_DEPTH
+        - MAX_ENTRY_ELEMENTS
+        - CdfKind
+        - CdfType
+        - CDF_TYPES
+        - CdfCompression
+        - CdfValue
+        - CdfVariableEntry
+        - CdfEntry
+        - CdfAttribute
+        - CdfSegment
+        - CdfVariable
+        - CdfFile
+        - readCdf
+    src/cdf/source.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - cdfBytes
+    src/cdf/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - CdfStructure
+          typeOnly: false
+        - file: src/cdf/records.ts
+          imports:
+            - CdfFile
+          typeOnly: true
+      exports:
+        - cdfStructure
+    src/cdf/time.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - EPOCH_UNIX_MS
+        - LEAP_SECONDS
+        - LEAP_TABLE_END_MS
+        - TT2000_NO_VALUE
+        - hasEpoch
+        - epochToUnixMs
+        - hasEpoch16
+        - epoch16ToUnixMs
+        - Tt2000Date
+        - tt2000ToUnixMs
+    src/cdf/values.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/cdf/records.ts
+          imports:
+            - CdfFile
+            - CdfSegment
+            - CdfVariable
+          typeOnly: true
+      exports:
+        - MAX_VALUE_BYTES
+        - CdfValues
+        - valuesInRecord
+        - rowPositions
+        - readValues
     src/check/backend.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1702,6 +1985,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/fits/table.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/cdf/records.ts
           imports:
             - '*'
           typeOnly: false
@@ -4744,6 +5031,10 @@ modules:
             - FitsCardStructure
             - FitsStructure
             - FitsUnitStructure
+            - CdfAttributeStructure
+            - CdfEntryStructure
+            - CdfStructure
+            - CdfVariableStructure
             - GraphStructure
             - PlotAxis
             - PlotStructure
@@ -4838,6 +5129,10 @@ modules:
         - FitsCardStructure
         - FitsStructure
         - FitsUnitStructure
+        - CdfAttributeStructure
+        - CdfEntryStructure
+        - CdfStructure
+        - CdfVariableStructure
         - GraphStructure
         - PlotAxis
         - PlotStructure
@@ -8814,6 +9109,12 @@ modules:
           imports:
             - STRETCHES
           typeOnly: false
+        - file: src/cdf/figure.ts
+          imports:
+            - CDF_TIMES
+            - CDF_X_MAX
+            - CDF_Y_MAX
+          typeOnly: false
         - file: src/types.ts
           imports:
             - RenderOptions
@@ -9008,6 +9309,10 @@ modules:
           imports:
             - touchstoneToFigure
             - TouchstoneOptions
+          typeOnly: false
+        - file: src/cdf/plot-input.ts
+          imports:
+            - cdfPlotInput
           typeOnly: false
       exports:
         - readPlotOptions
@@ -9230,7 +9535,10 @@ modules:
           typeOnly: false
         - file: src/plot/ticks.ts
           imports:
+            - DATE_END_MS
+            - DATE_START_MS
             - MAX_TICKS
+            - dateTicks
             - linearTicks
             - logTicks
             - paddedRange
@@ -9303,6 +9611,11 @@ modules:
         - paddedRange
         - linearTicks
         - logTicks
+        - DateTick
+        - DATE_START_MS
+        - DATE_END_MS
+        - MAX_DATE_TICKS
+        - dateTicks
     src/plot/touchstone.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9701,6 +10014,10 @@ modules:
         - FitsCardStructure
         - FitsUnitStructure
         - FitsStructure
+        - CdfEntryStructure
+        - CdfAttributeStructure
+        - CdfVariableStructure
+        - CdfStructure
         - MapStructure
         - Structure
         - DecisionNode
@@ -11554,6 +11871,37 @@ modules:
             - renderBpmnSvg
           typeOnly: false
       exports: []
+    test/corpus/regenerate-cdf.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/cdf-corpus.ts
+          imports:
+            - BAD_CDF
+            - GOOD_CDF
+            - figureSummary
+            - structureSummary
+            - svgLabels
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
     test/corpus/regenerate-chem.ts:
       externalDependencies: []
       nodeDependencies:
@@ -12219,6 +12567,43 @@ modules:
           imports:
             - inspectPdf
             - pathOperatorCount
+          typeOnly: false
+      exports: []
+    test/integration/cdf-image-formats.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/cdf-corpus.ts
+          imports:
+            - GOOD_CDF
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
           typeOnly: false
       exports: []
     test/integration/chem-pdf.test.ts:
@@ -13198,6 +13583,17 @@ modules:
             - windowsSampleScript
           typeOnly: false
       exports: []
+    test/node/cdf.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:path
+        - node:test
+        - node:url
+        - node:zlib
+      internalDependencies: []
+      exports: []
     test/node/eval-render.node.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -13772,6 +14168,80 @@ modules:
         - StepUnit
         - stepCube
         - igesCube
+    test/support/cdf-corpus.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/cdf/figure.ts
+          imports:
+            - cdfToFigure
+            - CdfPlotOptions
+          typeOnly: false
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - CDF_BYTE
+            - CDF_CHAR
+            - CDF_DOUBLE
+            - CDF_EPOCH
+            - CDF_EPOCH16
+            - CDF_FLOAT
+            - CDF_INT1
+            - CDF_INT2
+            - CDF_INT4
+            - CDF_INT8
+            - CDF_REAL4
+            - CDF_REAL8
+            - CDF_TIME_TT2000
+            - CDF_UCHAR
+            - CDF_UINT1
+            - CDF_UINT2
+            - CDF_UINT4
+            - patch32
+            - patch64
+          typeOnly: false
+      exports:
+        - GoodCdf
+        - BadCdf
+        - GOOD_CDF
+        - BAD_CDF
+        - structureSummary
+        - figureSummary
+        - svgLabels
+    test/support/cdf-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - CdfScalar
+        - CdfData
+        - EntrySpec
+        - AttributeSpec
+        - VariableSpec
+        - CdfSpec
+        - CdfBuilt
+        - CDF_INT1
+        - CDF_INT2
+        - CDF_INT4
+        - CDF_INT8
+        - CDF_UINT1
+        - CDF_UINT2
+        - CDF_UINT4
+        - CDF_REAL4
+        - CDF_REAL8
+        - CDF_EPOCH
+        - CDF_EPOCH16
+        - CDF_TIME_TT2000
+        - CDF_BYTE
+        - CDF_FLOAT
+        - CDF_DOUBLE
+        - CDF_CHAR
+        - CDF_UCHAR
+        - encodeValues
+        - patch32
+        - patch64
+        - buildCdf
     test/support/ci-coverage.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -15573,6 +16043,267 @@ modules:
             - ISOLATED_CONFIG_DEPS
             - renderIsolated
             - TEST_REGISTRY
+          typeOnly: false
+      exports: []
+    test/unit/cdf-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - CHECKED_TYPES
+            - checkSource
+          typeOnly: false
+        - file: src/cdf/source.ts
+          imports:
+            - cdfBytes
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - INPUT_TYPES
+          typeOnly: false
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - CDF_CHAR
+            - CDF_EPOCH
+            - CDF_EPOCH16
+            - CDF_INT4
+            - CDF_INT8
+            - CDF_REAL4
+            - CDF_REAL8
+            - patch64
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: src/cdf/backend-json.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/plot/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
+    test/unit/cdf-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/cdf-corpus.ts
+          imports:
+            - BAD_CDF
+            - GOOD_CDF
+            - figureSummary
+            - structureSummary
+            - svgLabels
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/cdf-figure.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/cdf/figure.ts
+          imports:
+            - CDF_TIMES
+            - CDF_Y_MAX
+            - MAX_CDF_PLOT_RECORDS
+            - MAX_CDF_TRACES
+            - cdfToFigure
+            - CdfPlotOptions
+          typeOnly: false
+        - file: src/plot/reader.ts
+          imports:
+            - readPlotFigure
+          typeOnly: false
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - CDF_CHAR
+            - CDF_DOUBLE
+            - CDF_EPOCH
+            - CDF_EPOCH16
+            - CDF_INT2
+            - CDF_INT4
+            - CDF_INT8
+            - CDF_REAL4
+            - CDF_REAL8
+            - CDF_TIME_TT2000
+            - CdfSpec
+            - VariableSpec
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/cdf-records.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/cdf/records.ts
+          imports:
+            - MAX_ATTRIBUTES
+            - MAX_DIMS
+            - MAX_ENTRY_ELEMENTS
+            - MAX_FILE_RECORDS
+            - MAX_INDEX_DEPTH
+            - MAX_VARIABLES
+            - readCdf
+          typeOnly: false
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - CDF_BYTE
+            - CDF_CHAR
+            - CDF_DOUBLE
+            - CDF_EPOCH
+            - CDF_EPOCH16
+            - CDF_FLOAT
+            - CDF_INT1
+            - CDF_INT2
+            - CDF_INT4
+            - CDF_INT8
+            - CDF_REAL4
+            - CDF_REAL8
+            - CDF_TIME_TT2000
+            - CDF_UCHAR
+            - CDF_UINT1
+            - CDF_UINT2
+            - CDF_UINT4
+            - patch32
+            - patch64
+            - CdfSpec
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/cdf-time.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/cdf/time.ts
+          imports:
+            - EPOCH_UNIX_MS
+            - LEAP_SECONDS
+            - LEAP_TABLE_END_MS
+            - TT2000_NO_VALUE
+            - epoch16ToUnixMs
+            - epochToUnixMs
+            - hasEpoch
+            - tt2000ToUnixMs
+          typeOnly: false
+      exports: []
+    test/unit/cdf-values.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/cdf/records.ts
+          imports:
+            - readCdf
+          typeOnly: false
+        - file: src/cdf/values.ts
+          imports:
+            - MAX_VALUE_BYTES
+            - readValues
+            - rowPositions
+            - valuesInRecord
+          typeOnly: false
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - CDF_BYTE
+            - CDF_CHAR
+            - CDF_DOUBLE
+            - CDF_EPOCH
+            - CDF_EPOCH16
+            - CDF_FLOAT
+            - CDF_INT1
+            - CDF_INT2
+            - CDF_INT4
+            - CDF_INT8
+            - CDF_REAL4
+            - CDF_REAL8
+            - CDF_TIME_TT2000
+            - CDF_UINT1
+            - CDF_UINT2
+            - CDF_UINT4
+            - patch32
+            - patch64
+            - CdfSpec
+            - VariableSpec
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
           typeOnly: false
       exports: []
     test/unit/check-stages.test.ts:
@@ -21251,6 +21982,35 @@ modules:
             - xmlErrors
           typeOnly: false
       exports: []
+    test/unit/plot-date-axis.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: src/plot/reader.ts
+          imports:
+            - readPlotFigure
+          typeOnly: false
+        - file: src/plot/structure.ts
+          imports:
+            - plotStructure
+          typeOnly: false
+        - file: src/plot/ticks.ts
+          imports:
+            - DATE_END_MS
+            - DATE_START_MS
+            - MAX_DATE_TICKS
+            - dateTicks
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
     test/unit/plot-html.test.ts:
       externalDependencies:
         - bun:test
@@ -23663,33 +24423,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 880
-  totalSourceFiles: 880
+  totalTypeScriptFiles: 901
+  totalSourceFiles: 901
   totalModules: 3
-  totalLinesOfCode: 126457
-  totalExports: 2714
-  entryRoots: 335
-  reachableFiles: 336
+  totalLinesOfCode: 130100
+  totalExports: 2847
+  entryRoots: 344
+  reachableFiles: 345
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
-  totalTypeOnlyImports: 346
+  totalTypeOnlyImports: 351
   noImporterFileCount: 8
-  unusedExportsCount: 128
+  unusedExportsCount: 129
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 2
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 5
   totalClasses: 13
-  totalInterfaces: 440
-  totalFunctions: 977
+  totalInterfaces: 462
+  totalFunctions: 999
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 408
-  totalReExports: 764
+  totalConstants: 447
+  totalReExports: 809
 reachability:
   roots:
     - src/index.ts
@@ -23705,6 +24465,7 @@ reachability:
     - src/sysml/index.ts
     - src/wavedrom/index.ts
     - src/fits/index.ts
+    - src/cdf/index.ts
     - src/bpmn/index.ts
     - src/scxml/index.ts
     - src/dxf/index.ts
@@ -23740,6 +24501,14 @@ reachability:
     - src/browser/proxy.ts
     - src/browser/reap.ts
     - src/browser/render.ts
+    - src/cdf/backend-json.ts
+    - src/cdf/figure.ts
+    - src/cdf/plot-input.ts
+    - src/cdf/records.ts
+    - src/cdf/source.ts
+    - src/cdf/structure.ts
+    - src/cdf/time.ts
+    - src/cdf/values.ts
     - src/check/backend.ts
     - src/check/stages.ts
     - src/chem/backend-json.ts
@@ -24027,7 +24796,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 336
+  reachableCount: 345
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

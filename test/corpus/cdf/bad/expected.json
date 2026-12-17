@@ -1,0 +1,74 @@
+{
+  "not-cdf.cdf": {
+    "code": "E_INPUT",
+    "message": "the source is not a CDF file: it starts with 89504e47 0000ffff"
+  },
+  "version-2.cdf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the file is a CDF file of version 2; the reader reads version 3"
+  },
+  "file-compression.cdf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the file has compression of the whole file; the reader reads a file with no such compression"
+  },
+  "multi-file.cdf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the file is a part of a multi-file CDF; the reader reads a CDF in one file"
+  },
+  "vax-encoding.cdf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the encoding 3 uses the VAX number format"
+  },
+  "cut.cdf": {
+    "code": "E_INPUT",
+    "message": "the zVDR record at offset 3563 has the size 344; the source has 3663 bytes"
+  },
+  "offset-outside.cdf": {
+    "code": "E_INPUT",
+    "message": "the GDR: the offset 8155 is outside the source of 4059 bytes"
+  },
+  "offset-negative.cdf": {
+    "code": "E_INPUT",
+    "message": "the index of the variable density: the offset -1 is outside the source of 4059 bytes"
+  },
+  "loop-variables.cdf": {
+    "code": "E_INPUT",
+    "message": "the zVDR at offset 3563: the record at offset 2971 comes a second time; the file has a loop of records"
+  },
+  "loop-index.cdf": {
+    "code": "E_INPUT",
+    "message": "the index of the variable Epoch: the record at offset 3519 comes a second time; the file has a loop of records"
+  },
+  "loop-attributes.cdf": {
+    "code": "E_INPUT",
+    "message": "the ADR at offset 804: the record at offset 404 comes a second time; the file has a loop of records"
+  },
+  "wrong-type.cdf": {
+    "code": "E_INPUT",
+    "message": "the index of the variable density: the record at offset 3907 has the type 4 (ADR); the reader needs VXR, VVR or CVVR"
+  },
+  "huge-record.cdf": {
+    "code": "E_INPUT",
+    "message": "the VVR record at offset 3907 has the size 1099511627776; the source has 4059 bytes"
+  },
+  "count.cdf": {
+    "code": "E_INPUT",
+    "message": "the list of the zVDR records has 2 record(s); the GDR gives the count 5"
+  },
+  "many-variables.cdf": {
+    "code": "E_LIMIT",
+    "message": "the GDR gives 1000000 zVariables; the limit is 4096 variables"
+  },
+  "many-dims.cdf": {
+    "code": "E_LIMIT",
+    "message": "the zVDR at offset 3563 gives 2000000000 dimensions; the limit is 10"
+  },
+  "data-type.cdf": {
+    "code": "E_INPUT",
+    "message": "the zVDR at offset 3563 gives the unknown data type 99"
+  },
+  "records.cdf": {
+    "code": "E_INPUT",
+    "message": "the index of the variable density: the VXR at offset 4015 gives the records 0 to 24; the variable has the records 0 to 23"
+  }
+}

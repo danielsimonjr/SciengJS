@@ -61,6 +61,10 @@
       "types": "./dist/fits/index.d.ts",
       "default": "./dist/fits/index.js"
     },
+    "./cdf": {
+      "types": "./dist/cdf/index.d.ts",
+      "default": "./dist/cdf/index.js"
+    },
     "./bpmn": {
       "types": "./dist/bpmn/index.d.ts",
       "default": "./dist/bpmn/index.js"
@@ -109,6 +113,7 @@
     "./schemas/records.schema.json": "./dist/structure/schemas/records.schema.json",
     "./schemas/waveform.schema.json": "./dist/structure/schemas/waveform.schema.json",
     "./schemas/fits.schema.json": "./dist/structure/schemas/fits.schema.json",
+    "./schemas/cdf.schema.json": "./dist/structure/schemas/cdf.schema.json",
     "./schemas/map.schema.json": "./dist/structure/schemas/map.schema.json",
     "./schemas/decision.schema.json": "./dist/structure/schemas/decision.schema.json",
     "./schemas/molecule.schema.json": "./dist/structure/schemas/molecule.schema.json",
@@ -133,7 +138,7 @@
     "docs:ste": "repo-tools ste README.md AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md docs/ROADMAP.md docs/analysis docs/superpowers changes memory",
     "docs:ste:todo": "repo-tools ste todo.md",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
-    "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/mesh-zip.node.mjs test/node/fits.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs test/node/heap-flags.node.mjs",
+    "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/mesh-zip.node.mjs test/node/fits.node.mjs test/node/cdf.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs test/node/heap-flags.node.mjs",
     "check:release": "node scripts/release-guard.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "changelog:build": "node scripts/build-changelog.mjs",

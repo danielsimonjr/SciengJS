@@ -9,6 +9,7 @@ import { MAX_PROPERTY_NAME_CHARS } from "./geojson/reader.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
 import { MAX_UNITS } from "./fits/reader.ts";
 import { STRETCHES } from "./fits/stretch.ts";
+import { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "./cdf/figure.ts";
 import type { RenderOptions } from "./types.ts";
 
 /** An option that is true or false. */
@@ -177,6 +178,13 @@ const VCD = {
   from: num({ ...TIME, min: 0 }, "The first time of the window, in the time units of the dump. The default is the first time of the dump."),
   to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
   step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
+} as const;
+/** The options of a figure of a CDF file. */
+const CDF = {
+  x: str(1, CDF_X_MAX, "The variable of the horizontal axis. Without it, the horizontal value is the record number, from 0."),
+  y: str(1, CDF_Y_MAX, "One or more variables to draw, with a comma between the names. A render needs this option."),
+  time: oneOf(CDF_TIMES, "The form of a time variable on the horizontal axis: seconds from its first value, or dates in UTC. The default is `seconds`."),
+  title: str(1, TABLE_TITLE_MAX, "The title of the figure."),
 } as const;
 /** The options of an image of a FITS file. */
 const FITS_IMAGE = {
@@ -460,6 +468,13 @@ export const OPTION_TABLE = freezeDeep({
   "fits:pdf": FITS_FIGURE,
   "fits:html": FITS_FIGURE,
   "fits:json": NONE,
+  "cdf:svg": CDF,
+  "cdf:png": { ...CDF, scale: SCALE },
+  "cdf:webp": { ...CDF, ...IMAGE },
+  "cdf:jpeg": { ...CDF, ...IMAGE },
+  "cdf:pdf": CDF,
+  "cdf:html": CDF,
+  "cdf:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
   "cad:webp": { ...MODEL_PNG, quality: QUALITY },

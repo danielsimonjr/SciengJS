@@ -1,0 +1,398 @@
+{
+  "scalar.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "attribute Project: CDF_CHAR \"sciengjs test corpus\"",
+      "attribute TEXT: CDF_CHAR \"An own writer made this file.\"; CDF_CHAR \"It holds no data of a mission.\"",
+      "zVariable Epoch: CDF_EPOCH, dims [], 24 record(s), compression none, attributes [CATDESC,FILLVAL]",
+      "zVariable density: CDF_REAL4, dims [], 24 record(s), compression none, attributes [CATDESC,FILLVAL,UNITS,DEPEND_0]"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "density",
+      "x": "Epoch",
+      "title": "Proton density"
+    },
+    "svg": {
+      "layout": {
+        "title": {
+          "text": "Proton density"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Epoch, seconds from the first value"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "density"
+          }
+        }
+      },
+      "traces": [
+        "density: 24 point(s), from (0, 5) to (1380, 6.965015411376953)"
+      ],
+      "warnings": [],
+      "labels": [
+        "0",
+        "500",
+        "1000",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "Epoch, seconds from the first value",
+        "density",
+        "Proton density"
+      ]
+    }
+  },
+  "scalar-date.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "attribute Project: CDF_CHAR \"sciengjs test corpus\"",
+      "attribute TEXT: CDF_CHAR \"An own writer made this file.\"; CDF_CHAR \"It holds no data of a mission.\"",
+      "zVariable Epoch: CDF_EPOCH, dims [], 24 record(s), compression none, attributes [CATDESC,FILLVAL]",
+      "zVariable density: CDF_REAL4, dims [], 24 record(s), compression none, attributes [CATDESC,FILLVAL,UNITS,DEPEND_0]"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "density",
+      "x": "Epoch",
+      "time": "date"
+    },
+    "svg": {
+      "layout": {
+        "xaxis": {
+          "type": "date",
+          "title": {
+            "text": "Epoch (UTC)"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "density"
+          }
+        }
+      },
+      "traces": [
+        "density: 24 point(s), from (1620129600000, 5) to (1620130980000, 6.965015411376953)"
+      ],
+      "warnings": [],
+      "labels": [
+        "2021-05-04 12:00",
+        "12:05",
+        "12:10",
+        "12:15",
+        "12:20",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "Epoch (UTC)",
+        "density"
+      ]
+    }
+  },
+  "vector.cdf": {
+    "structure": [
+      "big-endian, column majority",
+      "zVariable Epoch: CDF_TIME_TT2000, dims [], 30 record(s), compression none, attributes []",
+      "zVariable B_gse: CDF_REAL4, dims [3], 30 record(s), compression none, attributes [UNITS,FILLVAL,VALIDMIN]"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "B_gse",
+      "x": "Epoch",
+      "time": "date"
+    },
+    "svg": {
+      "layout": {
+        "xaxis": {
+          "type": "date",
+          "title": {
+            "text": "Epoch (UTC)"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "B_gse"
+          }
+        }
+      },
+      "traces": [
+        "B_gse[0]: 28 point(s), from (1667905170000, 3) to (1667905228000, 1.7037725448608398)",
+        "B_gse[1]: 28 point(s), from (1667905170000, 0) to (1667905228000, 2.469242572784424)",
+        "B_gse[2]: 28 point(s), from (1667905170000, -1) to (1667905228000, 0.44999998807907104)"
+      ],
+      "warnings": [
+        "the variable B_gse: 6 value(s) give no point, because they are not finite or are the fill value"
+      ],
+      "labels": [
+        "2022-11-08 10:59:30",
+        "10:59:45",
+        "11:00:00",
+        "11:00:15",
+        "11:00:30",
+        "-2",
+        "0",
+        "2",
+        "Epoch (UTC)",
+        "B_gse",
+        "B_gse[0]",
+        "B_gse[1]",
+        "B_gse[2]"
+      ]
+    }
+  },
+  "types.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "attribute numbers: CDF_INT8 [\"9007199254740993\"]; CDF_DOUBLE [\"NaN\",1.5]; CDF_EPOCH16 [63113904000,500000000000]; CDF_TIME_TT2000 [\"0\"]; CDF_UCHAR \"bytes\"",
+      "rVariable pair: CDF_UINT2, dims [2], 6 record(s), compression none, attributes []",
+      "zVariable i1: CDF_INT1, dims [], 6 record(s), compression none, attributes []",
+      "zVariable byte: CDF_BYTE, dims [], 6 record(s), compression none, attributes []",
+      "zVariable i2: CDF_INT2, dims [], 6 record(s), compression none, attributes []",
+      "zVariable i4: CDF_INT4, dims [], 6 record(s), compression none, attributes []",
+      "zVariable i8: CDF_INT8, dims [], 6 record(s), compression none, attributes []",
+      "zVariable u1: CDF_UINT1, dims [], 6 record(s), compression none, attributes []",
+      "zVariable u2: CDF_UINT2, dims [], 6 record(s), compression none, attributes []",
+      "zVariable u4: CDF_UINT4, dims [], 6 record(s), compression none, attributes []",
+      "zVariable r4: CDF_REAL4, dims [], 6 record(s), compression none, attributes []",
+      "zVariable float: CDF_FLOAT, dims [], 6 record(s), compression none, attributes []",
+      "zVariable r8: CDF_REAL8, dims [], 6 record(s), compression none, attributes []",
+      "zVariable double: CDF_DOUBLE, dims [], 6 record(s), compression none, attributes []",
+      "zVariable label: CDF_CHAR of 3 elements, dims [], 6 record(s), compression none, attributes []"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "pair,i1,byte,i2,i4,i8,u1,u2,u4,r4,float,r8,double"
+    },
+    "svg": {
+      "layout": {},
+      "traces": [
+        "pair[0]: 6 point(s), from (0, 0) to (5, 5)",
+        "pair[1]: 6 point(s), from (0, 0) to (5, 500)",
+        "i1: 6 point(s), from (0, -120) to (5, -76)",
+        "byte: 6 point(s), from (0, 120) to (5, 76)",
+        "i2: 6 point(s), from (0, -32000) to (5, -17536)",
+        "i4: 6 point(s), from (0, -2000000000) to (5, -1294967296)",
+        "i8: 6 point(s), from (0, -2000000000000) to (5, 3000000000000)",
+        "u1: 6 point(s), from (0, 0) to (5, 255)",
+        "u2: 6 point(s), from (0, 0) to (5, 65535)",
+        "u4: 6 point(s), from (0, 0) to (5, 4294967295)",
+        "r4: 6 point(s), from (0, -0.5) to (5, 0.75)",
+        "float: 6 point(s), from (0, 0.5) to (5, -0.75)",
+        "r8: 6 point(s), from (0, -0.002) to (5, 0.003)",
+        "double: 6 point(s), from (0, 0.002) to (5, -0.003)"
+      ],
+      "warnings": [],
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "-2000000000000",
+        "-1000000000000",
+        "0",
+        "1000000000000",
+        "2000000000000",
+        "3000000000000",
+        "pair[0]",
+        "pair[1]",
+        "i1",
+        "byte",
+        "i2",
+        "i4",
+        "i8",
+        "u1",
+        "u2",
+        "u4",
+        "r4",
+        "float",
+        "r8",
+        "double"
+      ]
+    }
+  },
+  "gzip.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "zVariable t: CDF_DOUBLE, dims [], 600 record(s), compression gzip, attributes []",
+      "zVariable wave: CDF_INT2, dims [], 600 record(s), compression gzip, attributes []"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "wave",
+      "x": "t"
+    },
+    "svg": {
+      "layout": {
+        "xaxis": {
+          "title": {
+            "text": "t"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "wave"
+          }
+        }
+      },
+      "traces": [
+        "wave: 600 point(s), from (0, 0) to (2.396, -922)"
+      ],
+      "warnings": [],
+      "labels": [
+        "0.0",
+        "0.5",
+        "1.0",
+        "1.5",
+        "2.0",
+        "2.5",
+        "-1000",
+        "-500",
+        "0",
+        "500",
+        "1000",
+        "t",
+        "wave"
+      ]
+    }
+  },
+  "epoch16.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "zVariable Epoch: CDF_EPOCH16, dims [], 16 record(s), compression none, attributes []",
+      "zVariable counts: CDF_UINT2, dims [], 16 record(s), compression none, attributes []"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "counts",
+      "x": "Epoch"
+    },
+    "svg": {
+      "layout": {
+        "xaxis": {
+          "title": {
+            "text": "Epoch, seconds from the first value"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "counts"
+          }
+        }
+      },
+      "traces": [
+        "counts: 16 point(s), from (0, 100) to (0.00375, 105)"
+      ],
+      "warnings": [],
+      "labels": [
+        "0.000",
+        "0.001",
+        "0.002",
+        "0.003",
+        "100",
+        "102",
+        "104",
+        "106",
+        "108",
+        "110",
+        "Epoch, seconds from the first value",
+        "counts"
+      ]
+    }
+  },
+  "matrix.cdf": {
+    "structure": [
+      "little-endian, column majority",
+      "zVariable m: CDF_INT2, dims [2,3], 5 record(s), compression none, attributes []",
+      "zVariable energy: CDF_REAL4, dims [3], 1 record(s), no record variance, compression none, attributes []",
+      "zVariable gap: CDF_INT2, dims [], 5 record(s), compression none, attributes []"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "m,gap,energy"
+    },
+    "svg": {
+      "layout": {},
+      "traces": [
+        "m[0,0]: 5 point(s), from (0, 0) to (4, 400)",
+        "m[0,1]: 5 point(s), from (0, 1) to (4, 401)",
+        "m[0,2]: 5 point(s), from (0, 2) to (4, 402)",
+        "m[1,0]: 5 point(s), from (0, 10) to (4, 410)",
+        "m[1,1]: 5 point(s), from (0, 11) to (4, 411)",
+        "m[1,2]: 5 point(s), from (0, 12) to (4, 412)",
+        "gap: 4 point(s), from (0, 1) to (4, 5)",
+        "energy[0]: 1 point(s), from (0, 10) to (0, 10)",
+        "energy[1]: 1 point(s), from (0, 100) to (0, 100)",
+        "energy[2]: 1 point(s), from (0, 1000) to (0, 1000)"
+      ],
+      "warnings": [
+        "the variable gap has no stored value for 1 of its 5 records",
+        "the variable gap: 1 value(s) give no point, because they are not finite or are the fill value"
+      ],
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "0",
+        "200",
+        "400",
+        "600",
+        "800",
+        "1000",
+        "m[0,0]",
+        "m[0,1]",
+        "m[0,2]",
+        "m[1,0]",
+        "m[1,1]",
+        "m[1,2]",
+        "gap",
+        "energy[0]",
+        "energy[1]",
+        "energy[2]"
+      ]
+    }
+  },
+  "attributes.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "attribute Title: CDF_CHAR \"attributes only\"",
+      "attribute Versions: CDF_INT4 [1,2,3]; CDF_REAL8 [0.5]"
+    ],
+    "jsonWarnings": [
+      "the file has a checksum; the reader does not check it"
+    ],
+    "options": {
+      "y": "none"
+    },
+    "svg": {
+      "code": "E_INPUT",
+      "message": "the file has no variable"
+    }
+  },
+  "unread.cdf": {
+    "structure": [
+      "little-endian, row majority",
+      "zVariable sparse: CDF_INT4, dims [], 2 record(s), compression none, sparse, attributes []",
+      "zVariable rle: CDF_INT4, dims [], 2 record(s), compression rle, attributes []",
+      "zVariable zstd: CDF_INT4, dims [], 2 record(s), compression zstd, attributes []"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "y": "sparse"
+    },
+    "svg": {
+      "code": "E_UNSUPPORTED",
+      "message": "the variable sparse has sparse records; the reader does not read them"
+    }
+  }
+}

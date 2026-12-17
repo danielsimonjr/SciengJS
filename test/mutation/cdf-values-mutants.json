@@ -1,0 +1,756 @@
+{
+  "mutants": [
+    {
+      "id": "cv-1",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "export const MAX_VALUE_BYTES = 16777216;",
+      "replacement": "export const MAX_VALUE_BYTES = 16777217;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-2",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === true ? product * size : product), 1);",
+      "replacement": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] !== true ? product * size : product), 1);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-3",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === true ? product * size : product), 1);",
+      "replacement": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === true ? product / size : product), 1);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-4",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === true ? product * size : product), 1);",
+      "replacement": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === false ? product * size : product), 1);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-5",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === true ? product * size : product), 1);",
+      "replacement": "return variable.dims.reduce((product, size, k) => (variable.dimVarys[k] === true ? product * size : product), 2);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-6",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const count = sizes.reduce((product, size) => product * size, 1);",
+      "replacement": "const count = sizes.reduce((product, size) => product / size, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-7",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const count = sizes.reduce((product, size) => product * size, 1);",
+      "replacement": "const count = sizes.reduce((product, size) => product * size, 2);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-8",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const index = sizes.map(() => 0);",
+      "replacement": "const index = sizes.map(() => 1);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-9",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let position = 0; position < count; position++) {",
+      "replacement": "for (let position = 0; position <= count; position++) {",
+      "equivalent": "The extra step writes at the position `count`, which is outside the typed array. Such a write has no effect, and the indexes are not read again."
+    },
+    {
+      "id": "cv-10",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let position = 0; position < count; position++) {",
+      "replacement": "for (let position = 1; position < count; position++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-11",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let k = 0; k < sizes.length; k++) row = row * sizes[k]! + index[k]!;",
+      "replacement": "for (let k = 0; k <= sizes.length; k++) row = row * sizes[k]! + index[k]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-12",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let k = 0; k < sizes.length; k++) row = row * sizes[k]! + index[k]!;",
+      "replacement": "for (let k = 0; k < sizes.length; k++) row = row * sizes[k]! - index[k]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-13",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let k = 0; k < sizes.length; k++) row = row * sizes[k]! + index[k]!;",
+      "replacement": "for (let k = 0; k < sizes.length; k++) row = row / sizes[k]! + index[k]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-14",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let k = 0; k < sizes.length; k++) row = row * sizes[k]! + index[k]!;",
+      "replacement": "for (let k = 1; k < sizes.length; k++) row = row * sizes[k]! + index[k]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-15",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let k = 0; k < sizes.length; k++) {",
+      "replacement": "for (let k = 0; k <= sizes.length; k++) {",
+      "equivalent": "The extra step runs only after the last position, when each index went back to 0. It adds one item to the index list, and the loop that reads the list stops at the count of the sizes."
+    },
+    {
+      "id": "cv-16",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let k = 0; k < sizes.length; k++) {",
+      "replacement": "for (let k = 1; k < sizes.length; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-17",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "index[k]! += 1;",
+      "replacement": "index[k]! -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-18",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "index[k]! += 1;",
+      "replacement": "index[k]! += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-19",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (index[k]! < sizes[k]!) break;",
+      "replacement": "if (index[k]! <= sizes[k]!) break;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-20",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "index[k] = 0;",
+      "replacement": "index[k] = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-21",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (type.kind === \"char\") throw new RenderError(\"E_INPUT\", `the variable ${name} has the string type ${type.name}; the value reader reads the number types and the time types`);",
+      "replacement": "if (type.kind !== \"char\") throw new RenderError(\"E_INPUT\", `the variable ${name} has the string type ${type.name}; the value reader reads the number types and the time types`);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-22",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (variable.compression !== \"none\" && variable.compression !== \"gzip\") {",
+      "replacement": "if (variable.compression === \"none\" && variable.compression !== \"gzip\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-23",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (variable.compression !== \"none\" && variable.compression !== \"gzip\") {",
+      "replacement": "if (variable.compression !== \"none\" && variable.compression === \"gzip\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-24",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (variable.compression !== \"none\" && variable.compression !== \"gzip\") {",
+      "replacement": "if (variable.compression !== \"none\" || variable.compression !== \"gzip\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-25",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const inRecord = perRecord * variable.elements;",
+      "replacement": "const inRecord = perRecord / variable.elements;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-26",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const recordBytes = inRecord * type.bytes;",
+      "replacement": "const recordBytes = inRecord / type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-27",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const records = variable.recordVariance ? variable.records : Math.min(variable.records, 1);",
+      "replacement": "const records = variable.recordVariance ? variable.records : Math.min(variable.records, 2);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-28",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const stored = records * recordBytes;",
+      "replacement": "const stored = records / recordBytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-29",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (stored > MAX_VALUE_BYTES) throw new RenderError(\"E_LIMIT\", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`);",
+      "replacement": "if (stored >= MAX_VALUE_BYTES) throw new RenderError(\"E_LIMIT\", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-30",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const segments: CdfSegment[] = [...variable.segments].sort((a, b) => a.first - b.first);",
+      "replacement": "const segments: CdfSegment[] = [...variable.segments].sort((a, b) => a.first + b.first);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-31",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "let next = 0;",
+      "replacement": "let next = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-32",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (segment.last >= records) throw new RenderError(\"E_INPUT\", `the index of the variable ${name} gives the record ${segment.last}; a variable with no record variance has one record`);",
+      "replacement": "if (segment.last > records) throw new RenderError(\"E_INPUT\", `the index of the variable ${name} gives the record ${segment.last}; a variable with no record variance has one record`);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-33",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (segment.first < next) throw new RenderError(\"E_INPUT\", `the index of the variable ${name} gives the record ${segment.first} two times`);",
+      "replacement": "if (segment.first <= next) throw new RenderError(\"E_INPUT\", `the index of the variable ${name} gives the record ${segment.first} two times`);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-34",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "next = segment.last + 1;",
+      "replacement": "next = segment.last - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-35",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "next = segment.last + 1;",
+      "replacement": "next = segment.last + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-36",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const count = records * inRecord;",
+      "replacement": "const count = records / inRecord;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-37",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const wide = type.kind === \"int64\" || type.kind === \"tt2000\";",
+      "replacement": "const wide = type.kind !== \"int64\" || type.kind === \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cv-38",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const wide = type.kind === \"int64\" || type.kind === \"tt2000\";",
+      "replacement": "const wide = type.kind === \"int64\" || type.kind !== \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cv-39",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const wide = type.kind === \"int64\" || type.kind === \"tt2000\";",
+      "replacement": "const wide = type.kind === \"int64\" && type.kind === \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cv-40",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const pico = type.kind === \"epoch16\" ? new Float64Array(count).fill(Number.NaN) : undefined;",
+      "replacement": "const pico = type.kind !== \"epoch16\" ? new Float64Array(count).fill(Number.NaN) : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-41",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === true);",
+      "replacement": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] !== true);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-42",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === true);",
+      "replacement": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === false);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-43",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "replacement": "const map = !file.rowMajority && sizes.length >= 1 ? rowPositions(sizes) : undefined;",
+      "equivalent": "The map of one dimension is the identity, so the values have the same positions with the map and with no map."
+    },
+    {
+      "id": "cv-44",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "replacement": "const map = !file.rowMajority || sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-45",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "replacement": "const map = !file.rowMajority && sizes.length > 2 ? rowPositions(sizes) : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-46",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "let covered = 0;",
+      "replacement": "let covered = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-47",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const rows = segment.last - segment.first + 1;",
+      "replacement": "const rows = segment.last - segment.first - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-48",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const rows = segment.last - segment.first + 1;",
+      "replacement": "const rows = segment.last + segment.first + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-49",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const rows = segment.last - segment.first + 1;",
+      "replacement": "const rows = segment.last - segment.first + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-50",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const need = rows * recordBytes;",
+      "replacement": "const need = rows / recordBytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-51",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (variable.compression !== \"gzip\") throw new RenderError(\"E_INPUT\", `the variable ${name} has a CVVR and no gzip compression`);",
+      "replacement": "if (variable.compression === \"gzip\") throw new RenderError(\"E_INPUT\", `the variable ${name} has a CVVR and no gzip compression`);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-52",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "data = gunzipSync(bytes.subarray(segment.offset, segment.offset + segment.bytes), { maxOutputLength: need });",
+      "replacement": "data = gunzipSync(bytes.subarray(segment.offset, segment.offset - segment.bytes), { maxOutputLength: need });",
+      "equivalent": null
+    },
+    {
+      "id": "cv-53",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (data.byteLength !== need) throw fault;",
+      "replacement": "if (data.byteLength === need) throw fault;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-54",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (segment.bytes < need) {",
+      "replacement": "if (segment.bytes <= need) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-55",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "data = bytes.subarray(segment.offset, segment.offset + need);",
+      "replacement": "data = bytes.subarray(segment.offset, segment.offset - need);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-56",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "covered += rows;",
+      "replacement": "covered -= rows;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-57",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let row = 0; row < rows; row++) {",
+      "replacement": "for (let row = 0; row <= rows; row++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-58",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let row = 0; row < rows; row++) {",
+      "replacement": "for (let row = 1; row < rows; row++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-59",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const from = row * recordBytes;",
+      "replacement": "const from = row / recordBytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-60",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const to = (segment.first + row) * inRecord;",
+      "replacement": "const to = (segment.first - row) * inRecord;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-61",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const to = (segment.first + row) * inRecord;",
+      "replacement": "const to = (segment.first + row) / inRecord;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-62",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let position = 0; position < perRecord; position++) {",
+      "replacement": "for (let position = 0; position <= perRecord; position++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-63",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let position = 0; position < perRecord; position++) {",
+      "replacement": "for (let position = 1; position < perRecord; position++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-64",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const target = to + (map === undefined ? position : map[position]!) * variable.elements;",
+      "replacement": "const target = to + (map !== undefined ? position : map[position]!) * variable.elements;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-65",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const target = to + (map === undefined ? position : map[position]!) * variable.elements;",
+      "replacement": "const target = to - (map === undefined ? position : map[position]!) * variable.elements;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-66",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const target = to + (map === undefined ? position : map[position]!) * variable.elements;",
+      "replacement": "const target = to + (map === undefined ? position : map[position]!) / variable.elements;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-67",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let element = 0; element < variable.elements; element++) {",
+      "replacement": "for (let element = 0; element <= variable.elements; element++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-68",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "for (let element = 0; element < variable.elements; element++) {",
+      "replacement": "for (let element = 1; element < variable.elements; element++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-69",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const p = from + (position * variable.elements + element) * type.bytes;",
+      "replacement": "const p = from - (position * variable.elements + element) * type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-70",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const p = from + (position * variable.elements + element) * type.bytes;",
+      "replacement": "const p = from + (position * variable.elements - element) * type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-71",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const p = from + (position * variable.elements + element) * type.bytes;",
+      "replacement": "const p = from + (position / variable.elements + element) * type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-72",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const p = from + (position * variable.elements + element) * type.bytes;",
+      "replacement": "const p = from + (position * variable.elements + element) / type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-73",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const at = target + element;",
+      "replacement": "const at = target - element;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-74",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "if (exact !== undefined) {",
+      "replacement": "if (exact === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-75",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (pico !== undefined) {",
+      "replacement": "} else if (pico === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-76",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "pico[at] = view.getFloat64(p + 8, little);",
+      "replacement": "pico[at] = view.getFloat64(p - 8, little);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-77",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "pico[at] = view.getFloat64(p + 8, little);",
+      "replacement": "pico[at] = view.getFloat64(p + 9, little);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-78",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.kind === \"float\" || type.kind === \"epoch\") {",
+      "replacement": "} else if (type.kind !== \"float\" || type.kind === \"epoch\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-79",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.kind === \"float\" || type.kind === \"epoch\") {",
+      "replacement": "} else if (type.kind === \"float\" || type.kind !== \"epoch\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-80",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.kind === \"float\" || type.kind === \"epoch\") {",
+      "replacement": "} else if (type.kind === \"float\" && type.kind === \"epoch\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-81",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "numbers[at] = type.bytes === 4 ? view.getFloat32(p, little) : view.getFloat64(p, little);",
+      "replacement": "numbers[at] = type.bytes !== 4 ? view.getFloat32(p, little) : view.getFloat64(p, little);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-82",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "numbers[at] = type.bytes === 4 ? view.getFloat32(p, little) : view.getFloat64(p, little);",
+      "replacement": "numbers[at] = type.bytes === 5 ? view.getFloat32(p, little) : view.getFloat64(p, little);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-83",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.bytes === 1) {",
+      "replacement": "} else if (type.bytes !== 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-84",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.bytes === 1) {",
+      "replacement": "} else if (type.bytes === 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-85",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "numbers[at] = type.kind === \"int\" ? view.getInt8(p) : view.getUint8(p);",
+      "replacement": "numbers[at] = type.kind !== \"int\" ? view.getInt8(p) : view.getUint8(p);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-86",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.bytes === 2) {",
+      "replacement": "} else if (type.bytes !== 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-87",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "} else if (type.bytes === 2) {",
+      "replacement": "} else if (type.bytes === 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "cv-88",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "numbers[at] = type.kind === \"int\" ? view.getInt16(p, little) : view.getUint16(p, little);",
+      "replacement": "numbers[at] = type.kind !== \"int\" ? view.getInt16(p, little) : view.getUint16(p, little);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-89",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "numbers[at] = type.kind === \"int\" ? view.getInt32(p, little) : view.getUint32(p, little);",
+      "replacement": "numbers[at] = type.kind !== \"int\" ? view.getInt32(p, little) : view.getUint32(p, little);",
+      "equivalent": null
+    },
+    {
+      "id": "cv-90",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const missing = records - covered;",
+      "replacement": "const missing = records + covered;",
+      "equivalent": null
+    },
+    {
+      "id": "cv-91",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const warnings = missing > 0 ? [`the variable ${name} has no stored value for ${missing} of its ${records} records`] : [];",
+      "replacement": "const warnings = missing >= 0 ? [`the variable ${name} has no stored value for ${missing} of its ${records} records`] : [];",
+      "equivalent": null
+    },
+    {
+      "id": "cv-92",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "const warnings = missing > 0 ? [`the variable ${name} has no stored value for ${missing} of its ${records} records`] : [];",
+      "replacement": "const warnings = missing > 1 ? [`the variable ${name} has no stored value for ${missing} of its ${records} records`] : [];",
+      "equivalent": null
+    },
+    {
+      "id": "cv-93",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "return { values: { perRecord, records, numbers, ...(exact === undefined ? {} : { exact }), ...(pico === undefined ? {} : { pico }), missing }, warnings };",
+      "replacement": "return { values: { perRecord, records, numbers, ...(exact !== undefined ? {} : { exact }), ...(pico === undefined ? {} : { pico }), missing }, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cv-94",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "return { values: { perRecord, records, numbers, ...(exact === undefined ? {} : { exact }), ...(pico === undefined ? {} : { pico }), missing }, warnings };",
+      "replacement": "return { values: { perRecord, records, numbers, ...(exact === undefined ? {} : { exact }), ...(pico !== undefined ? {} : { pico }), missing }, warnings };",
+      "equivalent": null
+    }
+  ]
+}

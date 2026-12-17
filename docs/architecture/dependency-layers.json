@@ -440,6 +440,14 @@
             ]
           },
           {
+            "file": "./cdf/figure.ts",
+            "imports": [
+              "CDF_TIMES",
+              "CDF_X_MAX",
+              "CDF_Y_MAX"
+            ]
+          },
+          {
             "file": "./types.ts",
             "imports": [
               "RenderOptions"
@@ -2266,6 +2274,506 @@
         ]
       }
     },
+    "cdf": {
+      "src/cdf/backend-json.ts": {
+        "description": "Renders a CDF file to json: the `cdf` schema of the structure output, with each variable and each attribute.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./records.ts",
+            "imports": [
+              "readCdf"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "cdfBytes"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "cdfStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/cdf/figure.ts": {
+        "description": "Builds a figure of the plot subset from the variables of a CDF file. The option `y` names the variables of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../plot/table.ts",
+            "imports": [
+              "TableFigure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./records.ts",
+            "imports": [
+              "readCdf",
+              "CdfFile",
+              "CdfVariable"
+            ]
+          },
+          {
+            "file": "./time.ts",
+            "imports": [
+              "epoch16ToUnixMs",
+              "epochToUnixMs",
+              "tt2000ToUnixMs"
+            ]
+          },
+          {
+            "file": "./values.ts",
+            "imports": [
+              "readValues",
+              "valuesInRecord",
+              "CdfValues"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_CDF_PLOT_RECORDS",
+          "MAX_CDF_TRACES",
+          "CDF_Y_MAX",
+          "CDF_X_MAX",
+          "CDF_TIMES",
+          "cdfToFigure"
+        ],
+        "interfaces": [
+          "CdfPlotOptions"
+        ],
+        "functions": [
+          "cdfToFigure"
+        ],
+        "constants": [
+          "MAX_CDF_PLOT_RECORDS",
+          "MAX_CDF_TRACES",
+          "CDF_Y_MAX",
+          "CDF_X_MAX",
+          "CDF_TIMES"
+        ]
+      },
+      "src/cdf/index.ts": {
+        "description": "The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 3, the value",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./records.ts",
+            "imports": [
+              "readCdf",
+              "CDF_TYPES",
+              "MAX_FILE_RECORDS",
+              "MAX_VARIABLES",
+              "MAX_ATTRIBUTES",
+              "MAX_DIMS",
+              "MAX_INDEX_DEPTH",
+              "MAX_ENTRY_ELEMENTS",
+              "CdfAttribute",
+              "CdfCompression",
+              "CdfEntry",
+              "CdfFile",
+              "CdfKind",
+              "CdfSegment",
+              "CdfType",
+              "CdfValue",
+              "CdfVariable",
+              "CdfVariableEntry"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./values.ts",
+            "imports": [
+              "readValues",
+              "rowPositions",
+              "valuesInRecord",
+              "MAX_VALUE_BYTES",
+              "CdfValues"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./time.ts",
+            "imports": [
+              "epochToUnixMs",
+              "epoch16ToUnixMs",
+              "hasEpoch",
+              "hasEpoch16",
+              "tt2000ToUnixMs",
+              "EPOCH_UNIX_MS",
+              "LEAP_SECONDS",
+              "LEAP_TABLE_END_MS",
+              "TT2000_NO_VALUE",
+              "Tt2000Date"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./figure.ts",
+            "imports": [
+              "cdfToFigure",
+              "CDF_TIMES",
+              "CDF_X_MAX",
+              "CDF_Y_MAX",
+              "MAX_CDF_PLOT_RECORDS",
+              "MAX_CDF_TRACES",
+              "CdfPlotOptions"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "cdfStructure"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readCdf",
+          "CDF_TYPES",
+          "MAX_FILE_RECORDS",
+          "MAX_VARIABLES",
+          "MAX_ATTRIBUTES",
+          "MAX_DIMS",
+          "MAX_INDEX_DEPTH",
+          "MAX_ENTRY_ELEMENTS",
+          "CdfAttribute",
+          "CdfCompression",
+          "CdfEntry",
+          "CdfFile",
+          "CdfKind",
+          "CdfSegment",
+          "CdfType",
+          "CdfValue",
+          "CdfVariable",
+          "CdfVariableEntry",
+          "readValues",
+          "rowPositions",
+          "valuesInRecord",
+          "MAX_VALUE_BYTES",
+          "CdfValues",
+          "epochToUnixMs",
+          "epoch16ToUnixMs",
+          "hasEpoch",
+          "hasEpoch16",
+          "tt2000ToUnixMs",
+          "EPOCH_UNIX_MS",
+          "LEAP_SECONDS",
+          "LEAP_TABLE_END_MS",
+          "TT2000_NO_VALUE",
+          "Tt2000Date",
+          "cdfToFigure",
+          "CDF_TIMES",
+          "CDF_X_MAX",
+          "CDF_Y_MAX",
+          "MAX_CDF_PLOT_RECORDS",
+          "MAX_CDF_TRACES",
+          "CdfPlotOptions",
+          "cdfStructure"
+        ],
+        "reExported": [
+          "readCdf",
+          "CDF_TYPES",
+          "MAX_FILE_RECORDS",
+          "MAX_VARIABLES",
+          "MAX_ATTRIBUTES",
+          "MAX_DIMS",
+          "MAX_INDEX_DEPTH",
+          "MAX_ENTRY_ELEMENTS",
+          "CdfAttribute",
+          "CdfCompression",
+          "CdfEntry",
+          "CdfFile",
+          "CdfKind",
+          "CdfSegment",
+          "CdfType",
+          "CdfValue",
+          "CdfVariable",
+          "CdfVariableEntry",
+          "readValues",
+          "rowPositions",
+          "valuesInRecord",
+          "MAX_VALUE_BYTES",
+          "CdfValues",
+          "epochToUnixMs",
+          "epoch16ToUnixMs",
+          "hasEpoch",
+          "hasEpoch16",
+          "tt2000ToUnixMs",
+          "EPOCH_UNIX_MS",
+          "LEAP_SECONDS",
+          "LEAP_TABLE_END_MS",
+          "TT2000_NO_VALUE",
+          "Tt2000Date",
+          "cdfToFigure",
+          "CDF_TIMES",
+          "CDF_X_MAX",
+          "CDF_Y_MAX",
+          "MAX_CDF_PLOT_RECORDS",
+          "MAX_CDF_TRACES",
+          "CdfPlotOptions",
+          "cdfStructure"
+        ]
+      },
+      "src/cdf/plot-input.ts": {
+        "description": "Reads the figure and the options of a `cdf` request for a plot backend. The options are x, y, time and title, and",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./figure.ts",
+            "imports": [
+              "cdfToFigure",
+              "CdfPlotOptions"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "cdfBytes"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "cdfPlotInput"
+        ],
+        "functions": [
+          "cdfPlotInput"
+        ]
+      },
+      "src/cdf/records.ts": {
+        "description": "Reads the records of a CDF file of version 3 in one file: the CDR, the GDR, each VDR with its index and each ADR",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_FILE_RECORDS",
+          "MAX_VARIABLES",
+          "MAX_ATTRIBUTES",
+          "MAX_DIMS",
+          "MAX_INDEX_DEPTH",
+          "MAX_ENTRY_ELEMENTS",
+          "CDF_TYPES",
+          "readCdf"
+        ],
+        "interfaces": [
+          "CdfType",
+          "CdfVariableEntry",
+          "CdfEntry",
+          "CdfAttribute",
+          "CdfSegment",
+          "CdfVariable",
+          "CdfFile"
+        ],
+        "functions": [
+          "readCdf"
+        ],
+        "constants": [
+          "MAX_FILE_RECORDS",
+          "MAX_VARIABLES",
+          "MAX_ATTRIBUTES",
+          "MAX_DIMS",
+          "MAX_INDEX_DEPTH",
+          "MAX_ENTRY_ELEMENTS",
+          "CDF_TYPES"
+        ]
+      },
+      "src/cdf/source.ts": {
+        "description": "source module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "cdfBytes"
+        ],
+        "functions": [
+          "cdfBytes"
+        ]
+      },
+      "src/cdf/structure.ts": {
+        "description": "The `cdf` structure of a file: the format numbers, the encoding, the majority, each global attribute with its",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "CdfStructure"
+            ]
+          },
+          {
+            "file": "./records.ts",
+            "imports": [
+              "CdfFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "cdfStructure"
+        ],
+        "functions": [
+          "cdfStructure"
+        ]
+      },
+      "src/cdf/time.ts": {
+        "description": "The difference of TAI and UTC in seconds from a UTC date, as the count of milliseconds from 1970. The table ends",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "EPOCH_UNIX_MS",
+          "LEAP_SECONDS",
+          "LEAP_TABLE_END_MS",
+          "TT2000_NO_VALUE",
+          "hasEpoch",
+          "epochToUnixMs",
+          "hasEpoch16",
+          "epoch16ToUnixMs",
+          "tt2000ToUnixMs"
+        ],
+        "interfaces": [
+          "Tt2000Date"
+        ],
+        "functions": [
+          "hasEpoch",
+          "epochToUnixMs",
+          "hasEpoch16",
+          "epoch16ToUnixMs",
+          "tt2000ToUnixMs"
+        ],
+        "constants": [
+          "EPOCH_UNIX_MS",
+          "LEAP_SECONDS",
+          "LEAP_TABLE_END_MS",
+          "TT2000_NO_VALUE"
+        ]
+      },
+      "src/cdf/values.ts": {
+        "description": "The position in row order of each value of a record in column order. In column order the first dimension changes",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "gunzipSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./records.ts",
+            "imports": [
+              "CdfFile",
+              "CdfSegment",
+              "CdfVariable"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_VALUE_BYTES",
+          "valuesInRecord",
+          "rowPositions",
+          "readValues"
+        ],
+        "interfaces": [
+          "CdfValues"
+        ],
+        "functions": [
+          "valuesInRecord",
+          "rowPositions",
+          "readValues"
+        ],
+        "constants": [
+          "MAX_VALUE_BYTES"
+        ]
+      }
+    },
     "check": {
       "src/check/backend.ts": {
         "description": "The worker side of the call `check`. The worker calls this function in place of the `render` of a backend. The",
@@ -2511,6 +3019,12 @@
           },
           {
             "file": "../fits/table.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../cdf/records.ts",
             "imports": [
               "*"
             ]
@@ -7505,6 +8019,10 @@
               "FitsCardStructure",
               "FitsStructure",
               "FitsUnitStructure",
+              "CdfAttributeStructure",
+              "CdfEntryStructure",
+              "CdfStructure",
+              "CdfVariableStructure",
               "GraphStructure",
               "PlotAxis",
               "PlotStructure",
@@ -7612,6 +8130,10 @@
           "FitsCardStructure",
           "FitsStructure",
           "FitsUnitStructure",
+          "CdfAttributeStructure",
+          "CdfEntryStructure",
+          "CdfStructure",
+          "CdfVariableStructure",
           "GraphStructure",
           "PlotAxis",
           "PlotStructure",
@@ -7701,6 +8223,10 @@
           "FitsCardStructure",
           "FitsStructure",
           "FitsUnitStructure",
+          "CdfAttributeStructure",
+          "CdfEntryStructure",
+          "CdfStructure",
+          "CdfVariableStructure",
           "GraphStructure",
           "PlotAxis",
           "PlotStructure",
@@ -14831,6 +15357,12 @@
               "touchstoneToFigure",
               "TouchstoneOptions"
             ]
+          },
+          {
+            "file": "../cdf/plot-input.ts",
+            "imports": [
+              "cdfPlotInput"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -15213,7 +15745,10 @@
           {
             "file": "./ticks.ts",
             "imports": [
+              "DATE_END_MS",
+              "DATE_START_MS",
               "MAX_TICKS",
+              "dateTicks",
               "linearTicks",
               "logTicks",
               "paddedRange"
@@ -15334,7 +15869,7 @@
         ]
       },
       "src/plot/ticks.ts": {
-        "description": "ticks module",
+        "description": "The steps of months: 1, 2, 3 and 6 months, then 1, 2 or 5 years times a power of ten. The last step is 2000 years:",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -15350,18 +15885,27 @@
           "MAX_TICKS",
           "paddedRange",
           "linearTicks",
-          "logTicks"
+          "logTicks",
+          "DATE_START_MS",
+          "DATE_END_MS",
+          "MAX_DATE_TICKS",
+          "dateTicks"
         ],
         "interfaces": [
-          "LogTick"
+          "LogTick",
+          "DateTick"
         ],
         "functions": [
           "paddedRange",
           "linearTicks",
-          "logTicks"
+          "logTicks",
+          "dateTicks"
         ],
         "constants": [
-          "MAX_TICKS"
+          "MAX_TICKS",
+          "DATE_START_MS",
+          "DATE_END_MS",
+          "MAX_DATE_TICKS"
         ]
       },
       "src/plot/touchstone.ts": {
@@ -15950,6 +16494,10 @@
           "FitsCardStructure",
           "FitsUnitStructure",
           "FitsStructure",
+          "CdfEntryStructure",
+          "CdfAttributeStructure",
+          "CdfVariableStructure",
+          "CdfStructure",
           "MapStructure",
           "DecisionNode",
           "DecisionEdge",
@@ -19188,6 +19736,20 @@
         "src/browser/proxy.ts",
         "src/browser/reap.ts",
         "src/browser/render.ts"
+      ]
+    },
+    {
+      "name": "Cdf",
+      "files": [
+        "src/cdf/backend-json.ts",
+        "src/cdf/figure.ts",
+        "src/cdf/index.ts",
+        "src/cdf/plot-input.ts",
+        "src/cdf/records.ts",
+        "src/cdf/source.ts",
+        "src/cdf/structure.ts",
+        "src/cdf/time.ts",
+        "src/cdf/values.ts"
       ]
     },
     {

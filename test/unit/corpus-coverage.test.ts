@@ -66,6 +66,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   obj: { folders: ["obj"], extension: ".obj", expect: { kind: "entry", json: "expected.json" } },
   "3mf": { folders: ["3mf"], extension: ".3mf", expect: { kind: "entry", json: "expected.json" } },
   fits: { folders: ["fits"], extension: ".fits", expect: { kind: "entry", json: "expected.json" } },
+  cdf: { folders: ["cdf"], extension: ".cdf", expect: { kind: "entry", json: "expected.json" } },
   cad: { folders: ["cad"], extension: ".json", expect: { kind: "entry", json: "../mesh/expected.json" } },
   xyz: { folders: ["molecule"], extension: ".xyz", expect: { kind: "entry", json: "expected.json" } },
   pdb: { folders: ["molecule"], extension: ".pdb", expect: { kind: "entry", json: "expected.json" } },

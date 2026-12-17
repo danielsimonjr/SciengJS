@@ -1,0 +1,284 @@
+{
+  "mutants": [
+    {
+      "id": "cw-1",
+      "file": "src/cdf/source.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "if (typeof source === \"string\") throw",
+      "replacement": "if (typeof source !== \"string\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "cw-2",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "const CDF_OPTIONS = [\"x\", \"y\", \"time\", \"title\"];",
+      "replacement": "const CDF_OPTIONS = [\"x\", \"y\", \"time\"];",
+      "equivalent": null
+    },
+    {
+      "id": "cw-3",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "const CDF_OPTIONS = [\"x\", \"y\", \"time\", \"title\"];",
+      "replacement": "const CDF_OPTIONS = [\"x\", \"y\", \"title\"];",
+      "equivalent": null
+    },
+    {
+      "id": "cw-4",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "const CDF_OPTIONS = [\"x\", \"y\", \"time\", \"title\"];",
+      "replacement": "const CDF_OPTIONS = [\"y\", \"time\", \"title\"];",
+      "equivalent": null
+    },
+    {
+      "id": "cw-5",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "const CDF_OPTIONS = [\"x\", \"y\", \"time\", \"title\"];",
+      "replacement": "const CDF_OPTIONS = [\"x\", \"y\", \"time\", \"title\", \"view\"];",
+      "equivalent": null
+    },
+    {
+      "id": "cw-6",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "else if (!extra.includes(key)) throw",
+      "replacement": "else if (extra.includes(key)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "cw-7",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "if (CDF_OPTIONS.includes(key)) options[key] = value;",
+      "replacement": "if (!CDF_OPTIONS.includes(key)) options[key] = value;",
+      "equivalent": null
+    },
+    {
+      "id": "cw-8",
+      "file": "src/cdf/plot-input.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "return { source: read.figure, lenient: false, warnings: read.warnings };",
+      "replacement": "return { source: read.figure, lenient: false, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "cw-9",
+      "file": "src/cdf/backend-json.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "if (names.length > 0) throw",
+      "replacement": "if (names.length > 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "cw-10",
+      "file": "src/cdf/backend-json.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "if (names.length > 0) throw",
+      "replacement": "if (names.length >= 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "cw-11",
+      "file": "src/cdf/backend-json.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "joinWarnings(file.warnings, out.warnings)",
+      "replacement": "joinWarnings([], out.warnings)",
+      "equivalent": null
+    },
+    {
+      "id": "cw-12",
+      "file": "src/cdf/structure.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "encoding: file.littleEndian ? \"little-endian\" : \"big-endian\",",
+      "replacement": "encoding: file.littleEndian ? \"big-endian\" : \"little-endian\",",
+      "equivalent": null
+    },
+    {
+      "id": "cw-13",
+      "file": "src/cdf/structure.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "majority: file.rowMajority ? \"row\" : \"column\",",
+      "replacement": "majority: file.rowMajority ? \"column\" : \"row\",",
+      "equivalent": null
+    },
+    {
+      "id": "cw-14",
+      "file": "src/cdf/structure.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "format: { version: file.version, release: file.release, increment: file.increment },",
+      "replacement": "format: { version: file.version, release: file.increment, increment: file.release },",
+      "equivalent": null
+    },
+    {
+      "id": "cw-15",
+      "file": "src/cdf/structure.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "records: variable.records,",
+      "replacement": "records: variable.records - 1,",
+      "equivalent": null
+    },
+    {
+      "id": "cw-16",
+      "file": "src/cdf/structure.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "type: variable.type.name,",
+      "replacement": "type: variable.type.kind,",
+      "equivalent": null
+    },
+    {
+      "id": "cw-17",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource };",
+      "replacement": "const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkFitsSource };",
+      "equivalent": null
+    },
+    {
+      "id": "cw-18",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "findings.warnings.push(...readCdf(source).warnings);",
+      "replacement": "readCdf(source);",
+      "equivalent": null
+    },
+    {
+      "id": "cw-19",
+      "file": "src/plot/backend-svg.ts",
+      "test": "test/unit/cdf-backends.test.ts",
+      "original": "if (type === \"cdf\") return cdfPlotInput(request, extra);",
+      "replacement": "if (type !== \"cdf\") return cdfPlotInput(request, extra);",
+      "equivalent": null
+    },
+    {
+      "id": "cw-20",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (cfg.type === \"date\" && !(isDate(a!) && isDate(b!))) fail(",
+      "replacement": "if (cfg.type === \"date\" && !(isDate(a!) || isDate(b!))) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "cw-21",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (cfg.type === \"date\" && !(isDate(a!) && isDate(b!))) fail(",
+      "replacement": "if (cfg.type !== \"date\" && !(isDate(a!) && isDate(b!))) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "cw-22",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return value >= DATE_START_MS && value < DATE_END_MS;",
+      "replacement": "return value > DATE_START_MS && value < DATE_END_MS;",
+      "equivalent": null
+    },
+    {
+      "id": "cw-23",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return value >= DATE_START_MS && value < DATE_END_MS;",
+      "replacement": "return value >= DATE_START_MS && value <= DATE_END_MS;",
+      "equivalent": null
+    },
+    {
+      "id": "cw-24",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return value >= DATE_START_MS && value < DATE_END_MS;",
+      "replacement": "return value >= DATE_START_MS || value < DATE_END_MS;",
+      "equivalent": null
+    },
+    {
+      "id": "cw-25",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "!scale.log && cfg.type !== \"date\" && cfg.zeroline !== false",
+      "replacement": "!scale.log && cfg.type === \"date\" && cfg.zeroline !== false",
+      "equivalent": null
+    },
+    {
+      "id": "cw-26",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const date = axisCfg(id).type === \"date\";",
+      "replacement": "const date = axisCfg(id).type !== \"date\";",
+      "equivalent": null
+    },
+    {
+      "id": "cw-27",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (date && !isDate(value)) fail(",
+      "replacement": "if (date && isDate(value)) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "cw-28",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (const key of [\"dtick\", \"tickformat\"]) if (cfg[key] !== undefined) fail(",
+      "replacement": "for (const key of [\"dtick\"]) if (cfg[key] !== undefined) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "cw-29",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (const key of [\"dtick\", \"tickformat\"]) if (cfg[key] !== undefined) fail(",
+      "replacement": "for (const key of [\"tickformat\"]) if (cfg[key] !== undefined) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "cw-30",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (const key of [\"dtick\", \"tickformat\"]) if (cfg[key] !== undefined) fail(",
+      "replacement": "for (const key of [\"dtick\", \"tickformat\"]) if (cfg[key] === undefined) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "cw-31",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return dateTicks(scale.lo, scale.hi).map((tick) => ({ ...tick, major: true }));",
+      "replacement": "return dateTicks(scale.hi, scale.lo).map((tick) => ({ ...tick, major: true }));",
+      "equivalent": null
+    },
+    {
+      "id": "cw-32",
+      "file": "src/plot/plotter.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "  if (cfg.type === \"date\") {",
+      "replacement": "  if (cfg.type !== \"date\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cw-33",
+      "file": "src/plot/structure.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...(config.type === \"date\" ? { type: \"date\" as const } : {}),",
+      "replacement": "...(config.type !== \"date\" ? { type: \"date\" as const } : {}),",
+      "equivalent": null
+    },
+    {
+      "id": "cw-34",
+      "file": "src/plot/reader.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "[\"type\", \"enum:linear|log|date\"],",
+      "replacement": "[\"type\", \"enum:linear|log\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cw-35",
+      "file": "src/plot/reader.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "[\"type\", \"enum:linear|log|date\"],",
+      "replacement": "[\"type\", \"enum:linear|log|date|category\"],",
+      "equivalent": null
+    }
+  ]
+}

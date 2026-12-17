@@ -94,7 +94,8 @@
         "type": {
           "enum": [
             "linear",
-            "log"
+            "log",
+            "date"
           ]
         },
         "title": {

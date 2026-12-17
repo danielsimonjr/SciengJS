@@ -1,7 +1,7 @@
 import { escapeXml, FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg } from "../svg/safe.ts";
 import { RenderError } from "../errors.ts";
 import { readPlotFigure } from "./reader.ts";
-import { MAX_TICKS, linearTicks, logTicks, paddedRange } from "./ticks.ts";
+import { DATE_END_MS, DATE_START_MS, MAX_TICKS, dateTicks, linearTicks, logTicks, paddedRange } from "./ticks.ts";
 
 // Plotly figure subset to standalone SVG. Every number is formatted with a fixed
 // number of decimals, so the same figure always gives the same bytes.
@@ -160,12 +160,18 @@ function fixedDecimals(format: unknown, path: string): number | undefined {
   return decimals;
 }
 
+/** True when a value of a date axis is in the years 1 to 9999. */
+function isDate(value: number): boolean {
+  return value >= DATE_START_MS && value < DATE_END_MS;
+}
+
 /** Chooses the scale of one axis: an explicit range, else the padded data extent. */
 function scaleOf(cfg: Rec, extent: [number, number] | undefined, path: string): Scale {
   const log = str(cfg.type, "linear") === "log";
   if (Array.isArray(cfg.range)) {
     const [a, b] = cfg.range as number[];
     if (a === b) fail(`${path}.range needs two different ends`);
+    if (cfg.type === "date" && !(isDate(a!) && isDate(b!))) fail(`${path}.range must hold dates of the years 1 to 9999 on a date axis`);
     return { log, lo: Math.min(a!, b!), hi: Math.max(a!, b!), reversed: a! > b! };
   }
   if (extent === undefined) return { log, lo: 0, hi: 1, reversed: false };
@@ -190,6 +196,11 @@ function scaleOf(cfg: Rec, extent: [number, number] | undefined, path: string): 
 
 /** Returns the ticks of one axis with their labels. */
 function ticksOf(scale: Scale, cfg: Rec, path: string): Tick[] {
+  if (cfg.type === "date") {
+    // A date axis has its own steps and labels: see dateTicks.
+    for (const key of ["dtick", "tickformat"]) if (cfg[key] !== undefined) fail(`${path}.${key} is not permitted on a date axis`);
+    return dateTicks(scale.lo, scale.hi).map((tick) => ({ ...tick, major: true }));
+  }
   const decimals = fixedDecimals(cfg.tickformat, `${path}.tickformat`);
   if (scale.log) {
     const first = Math.floor(scale.lo);
@@ -377,7 +388,7 @@ function axesSvg(panel: Panel, ctx: Context): string {
       out.push(line(panel.x0 - 4, y, panel.x0, y, DEFAULT_AXIS_LINE, 1, ' class="tick-minor"'));
     }
   }
-  const zeroOn = (cfg: Rec, scale: Scale) => !scale.log && cfg.zeroline !== false && scale.lo <= 0 && scale.hi >= 0;
+  const zeroOn = (cfg: Rec, scale: Scale) => !scale.log && cfg.type !== "date" && cfg.zeroline !== false && scale.lo <= 0 && scale.hi >= 0;
   if (zeroOn(xCfg, xScale)) {
     const x = panel.x0 + frac(xScale, 0) * (panel.x1 - panel.x0);
     out.push(line(x, panel.y0, x, panel.y1, str(xCfg.zerolinecolor, DEFAULT_AXIS_LINE), 1));
@@ -497,8 +508,10 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
   const extent = new Map<string, [number, number]>();
   const addValues = (id: string, values: number[], path: string) => {
     const log = str(axisCfg(id).type, "linear") === "log";
+    const date = axisCfg(id).type === "date";
     values.forEach((value, j) => {
       if (log && value <= 0) fail(`${path}[${j}] must be above zero on a log axis`);
+      if (date && !isDate(value)) fail(`${path}[${j}] must be a date of the years 1 to 9999 on a date axis`);
       const current = extent.get(id);
       extent.set(id, current === undefined ? [value, value] : [Math.min(current[0], value), Math.max(current[1], value)]);
     });

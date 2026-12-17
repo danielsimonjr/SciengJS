@@ -1,11 +1,11 @@
 {
-  "totalFiles": 880,
+  "totalFiles": 901,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 336,
+    "build-entry": 345,
     "test-only": 0,
     "orphan": 7,
-    "test": 489,
+    "test": 501,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 343,
-    "tests": 489
+    "src": 352,
+    "tests": 501
   },
   "byPackage": {
-    "(root)": 544,
-    "@danielsimonjr/sciengjs": 336
+    "(root)": 556,
+    "@danielsimonjr/sciengjs": 345
   },
   "files": [
     {
@@ -187,7 +187,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 73
+      "loc": 74
     },
     {
       "file": "src/browser/cdp.ts",
@@ -281,6 +281,69 @@
       "loc": 1017
     },
     {
+      "file": "src/cdf/backend-json.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 18
+    },
+    {
+      "file": "src/cdf/figure.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 228
+    },
+    {
+      "file": "src/cdf/index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 28
+    },
+    {
+      "file": "src/cdf/plot-input.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 21
+    },
+    {
+      "file": "src/cdf/records.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 459
+    },
+    {
+      "file": "src/cdf/source.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 7
+    },
+    {
+      "file": "src/cdf/structure.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 33
+    },
+    {
+      "file": "src/cdf/time.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 103
+    },
+    {
+      "file": "src/cdf/values.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 138
+    },
+    {
       "file": "src/check/backend.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -292,7 +355,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 299
+      "loc": 305
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -929,7 +992,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 109
+      "loc": 113
     },
     {
       "file": "src/ipynb/ansi.ts",
@@ -1811,14 +1874,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 587
+      "loc": 602
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 348
+      "loc": 355
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1853,7 +1916,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 60
+      "loc": 62
     },
     {
       "file": "src/plot/control.ts",
@@ -1881,7 +1944,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 569
+      "loc": 582
     },
     {
       "file": "src/plot/reader.ts",
@@ -1909,7 +1972,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 76
+      "loc": 171
     },
     {
       "file": "src/plot/touchstone.ts",
@@ -1944,7 +2007,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 339
+      "loc": 346
     },
     {
       "file": "src/sarif.ts",
@@ -2028,14 +2091,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 31
+      "loc": 33
     },
     {
       "file": "src/structure/types.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 485
+      "loc": 529
     },
     {
       "file": "src/structure/write.ts",
@@ -2259,7 +2322,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 157
+      "loc": 158
     },
     {
       "file": "src/vcd/backend-json.ts",
@@ -2463,6 +2526,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 16
+    },
+    {
+      "file": "test/corpus/regenerate-cdf.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
     },
     {
       "file": "test/corpus/regenerate-chem.ts",
@@ -2680,6 +2750,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 39
+    },
+    {
+      "file": "test/integration/cdf-image-formats.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 82
     },
     {
       "file": "test/integration/chem-pdf.test.ts",
@@ -2990,6 +3067,13 @@
       "loc": 82
     },
     {
+      "file": "test/node/cdf.node.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 80
+    },
+    {
       "file": "test/node/eval-render.node.mjs",
       "package": "(root)",
       "area": "tests",
@@ -3239,7 +3323,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 637
+      "loc": 674
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3275,6 +3359,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 156
+    },
+    {
+      "file": "test/support/cdf-corpus.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 252
+    },
+    {
+      "file": "test/support/cdf-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 327
     },
     {
       "file": "test/support/ci-coverage.mjs",
@@ -3757,7 +3855,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 278
+      "loc": 288
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -3984,6 +4082,48 @@
       "loc": 179
     },
     {
+      "file": "test/unit/cdf-backends.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 219
+    },
+    {
+      "file": "test/unit/cdf-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 71
+    },
+    {
+      "file": "test/unit/cdf-figure.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 279
+    },
+    {
+      "file": "test/unit/cdf-records.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 455
+    },
+    {
+      "file": "test/unit/cdf-time.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 143
+    },
+    {
+      "file": "test/unit/cdf-values.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 239
+    },
+    {
       "file": "test/unit/check-stages.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -4107,7 +4247,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 120
+      "loc": 121
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -5164,7 +5304,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 461
+      "loc": 469
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -5193,6 +5333,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 32
+    },
+    {
+      "file": "test/unit/plot-date-axis.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 165
     },
     {
       "file": "test/unit/plot-html.test.ts",
@@ -5388,7 +5535,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 129
+      "loc": 130
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -5465,7 +5612,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 200
+      "loc": 202
     },
     {
       "file": "test/unit/structure-json.test.ts",

@@ -1,0 +1,836 @@
+{
+  "mutants": [
+    {
+      "id": "pd-1",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "export const DATE_START_MS = -62135596800000;",
+      "replacement": "export const DATE_START_MS = -62135596800001;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-2",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "export const DATE_END_MS = 253402300800000;",
+      "replacement": "export const DATE_END_MS = 253402300800001;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-3",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "export const MAX_DATE_TICKS = 6;",
+      "replacement": "export const MAX_DATE_TICKS = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-4",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const SECOND_MS = 1000;",
+      "replacement": "const SECOND_MS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-5",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MINUTE_MS = 60000;",
+      "replacement": "const MINUTE_MS = 60001;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-6",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const HOUR_MS = 3600000;",
+      "replacement": "const HOUR_MS = 3600001;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-7",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const DAY_MS = 86400000;",
+      "replacement": "const DAY_MS = 86400001;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-8",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[2, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-9",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 3, 5, 10, 20, 50, 100, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-10",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 6, 10, 20, 50, 100, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-11",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 5, 11, 20, 50, 100, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-12",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 5, 10, 21, 50, 100, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-13",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 5, 10, 20, 51, 100, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-14",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 5, 10, 20, 50, 101, 200, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-15",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 5, 10, 20, 50, 100, 201, 500],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-16",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 20, 50, 100, 200, 500],",
+      "replacement": "...[1, 2, 5, 10, 20, 50, 100, 200, 501],",
+      "equivalent": null
+    },
+    {
+      "id": "pd-17",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[1, 2, 5, 10, 15, 30].map((n) => n / SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-18",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[2, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-19",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[1, 3, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-20",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[1, 2, 6, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-21",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[1, 2, 5, 11, 15, 30].map((n) => n * SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-22",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[1, 2, 5, 10, 16, 30].map((n) => n * SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-23",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * SECOND_MS),",
+      "replacement": "...[1, 2, 5, 10, 15, 31].map((n) => n * SECOND_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-24",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[1, 2, 5, 10, 15, 30].map((n) => n / MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-25",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[2, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-26",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[1, 3, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-27",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[1, 2, 6, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-28",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[1, 2, 5, 11, 15, 30].map((n) => n * MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-29",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[1, 2, 5, 10, 16, 30].map((n) => n * MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-30",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10, 15, 30].map((n) => n * MINUTE_MS),",
+      "replacement": "...[1, 2, 5, 10, 15, 31].map((n) => n * MINUTE_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-31",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "replacement": "...[1, 2, 3, 6, 12].map((n) => n / HOUR_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-32",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "replacement": "...[2, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-33",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "replacement": "...[1, 3, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-34",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "replacement": "...[1, 2, 4, 6, 12].map((n) => n * HOUR_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-35",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "replacement": "...[1, 2, 3, 7, 12].map((n) => n * HOUR_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-36",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 3, 6, 12].map((n) => n * HOUR_MS),",
+      "replacement": "...[1, 2, 3, 6, 13].map((n) => n * HOUR_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-37",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10].map((n) => n * DAY_MS),",
+      "replacement": "...[1, 2, 5, 10].map((n) => n / DAY_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-38",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10].map((n) => n * DAY_MS),",
+      "replacement": "...[2, 2, 5, 10].map((n) => n * DAY_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-39",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10].map((n) => n * DAY_MS),",
+      "replacement": "...[1, 3, 5, 10].map((n) => n * DAY_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-40",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10].map((n) => n * DAY_MS),",
+      "replacement": "...[1, 2, 6, 10].map((n) => n * DAY_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-41",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "...[1, 2, 5, 10].map((n) => n * DAY_MS),",
+      "replacement": "...[1, 2, 5, 11].map((n) => n * DAY_MS),",
+      "equivalent": null
+    },
+    {
+      "id": "pd-42",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years / 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-43",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [2, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-44",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 3, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-45",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 4, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-46",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 7, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-47",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[2, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-48",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-49",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 6, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-50",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 11, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-51",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 21, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-52",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 51, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-53",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 101, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-54",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 201, 500, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-55",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 501, 1000, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-56",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1001, 2000].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-57",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2001].map((years) => years * 12)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-58",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 12)];",
+      "replacement": "const MONTH_STEPS: readonly number[] = [1, 2, 3, 6, ...[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].map((years) => years * 13)];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-59",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return String(value).padStart(2, \"0\");",
+      "replacement": "return String(value).padStart(3, \"0\");",
+      "equivalent": null
+    },
+    {
+      "id": "pd-60",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const date = new Date(0);",
+      "replacement": "const date = new Date(1);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-61",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "date.setUTCFullYear(Math.floor(index / 12), index % 12, 1);",
+      "replacement": "date.setUTCFullYear(Math.floor(index * 12), index % 12, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-62",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "date.setUTCFullYear(Math.floor(index / 12), index % 12, 1);",
+      "replacement": "date.setUTCFullYear(Math.floor(index / 13), index % 12, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-63",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "date.setUTCFullYear(Math.floor(index / 12), index % 12, 1);",
+      "replacement": "date.setUTCFullYear(Math.floor(index / 12), index % 13, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-64",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "date.setUTCFullYear(Math.floor(index / 12), index % 12, 1);",
+      "replacement": "date.setUTCFullYear(Math.floor(index / 12), index % 12, 2);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-65",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "function dateText(ms: number, length = 10): string {",
+      "replacement": "function dateText(ms: number, length = 11): string {",
+      "equivalent": "The text of a date has 10 characters, so a cut at 11 characters gives the same text."
+    },
+    {
+      "id": "pd-66",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return `${String(date.getUTCFullYear()).padStart(4, \"0\")}-${two(date.getUTCMonth() + 1)}-${two(date.getUTCDate())}`.slice(0, length);",
+      "replacement": "return `${String(date.getUTCFullYear()).padStart(4, \"0\")}-${two(date.getUTCMonth() - 1)}-${two(date.getUTCDate())}`.slice(0, length);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-67",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return `${String(date.getUTCFullYear()).padStart(4, \"0\")}-${two(date.getUTCMonth() + 1)}-${two(date.getUTCDate())}`.slice(0, length);",
+      "replacement": "return `${String(date.getUTCFullYear()).padStart(4, \"0\")}-${two(date.getUTCMonth() + 1)}-${two(date.getUTCDate())}`.slice(1, length);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-68",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const hi = Math.min(max, DATE_END_MS - 1);",
+      "replacement": "const hi = Math.min(max, DATE_END_MS + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-69",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const hi = Math.min(max, DATE_END_MS - 1);",
+      "replacement": "const hi = Math.min(max, DATE_END_MS - 2);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-70",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (lo > hi) return [];",
+      "replacement": "if (lo >= hi) return [];",
+      "equivalent": null
+    },
+    {
+      "id": "pd-71",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const head = Math.ceil(lo / step);",
+      "replacement": "const head = Math.ceil(lo * step);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-72",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const tail = Math.floor(hi / step);",
+      "replacement": "const tail = Math.floor(hi * step);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-73",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (tail - head + 1 > MAX_DATE_TICKS) continue;",
+      "replacement": "if (tail - head + 1 >= MAX_DATE_TICKS) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-74",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (tail - head + 1 > MAX_DATE_TICKS) continue;",
+      "replacement": "if (tail - head - 1 > MAX_DATE_TICKS) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-75",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (tail - head + 1 > MAX_DATE_TICKS) continue;",
+      "replacement": "if (tail + head + 1 > MAX_DATE_TICKS) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-76",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (tail - head + 1 > MAX_DATE_TICKS) continue;",
+      "replacement": "if (tail - head + 2 > MAX_DATE_TICKS) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-77",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (let k = head; k <= tail; k++) {",
+      "replacement": "for (let k = head; k < tail; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "pd-78",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const value = k * step;",
+      "replacement": "const value = k / step;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-79",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (step < DAY_MS) {",
+      "replacement": "if (step <= DAY_MS) {",
+      "equivalent": null
+    },
+    {
+      "id": "pd-80",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (step < MINUTE_MS) time += `:${two(date.getUTCSeconds())}`;",
+      "replacement": "if (step <= MINUTE_MS) time += `:${two(date.getUTCSeconds())}`;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-81",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (step < MINUTE_MS) time += `:${two(date.getUTCSeconds())}`;",
+      "replacement": "if (step < MINUTE_MS) time -= `:${two(date.getUTCSeconds())}`;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-82",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (step < SECOND_MS) time += `.${String(date.getUTCMilliseconds()).padStart(3, \"0\")}`;",
+      "replacement": "if (step <= SECOND_MS) time += `.${String(date.getUTCMilliseconds()).padStart(3, \"0\")}`;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-83",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "if (step < SECOND_MS) time += `.${String(date.getUTCMilliseconds()).padStart(3, \"0\")}`;",
+      "replacement": "if (step < SECOND_MS) time -= `.${String(date.getUTCMilliseconds()).padStart(3, \"0\")}`;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-84",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "label = k === head ? `${label} ${time}` : time;",
+      "replacement": "label = k !== head ? `${label} ${time}` : time;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-85",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return date.getUTCFullYear() * 12 + date.getUTCMonth();",
+      "replacement": "return date.getUTCFullYear() * 12 - date.getUTCMonth();",
+      "equivalent": null
+    },
+    {
+      "id": "pd-86",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return date.getUTCFullYear() * 12 + date.getUTCMonth();",
+      "replacement": "return date.getUTCFullYear() / 12 + date.getUTCMonth();",
+      "equivalent": null
+    },
+    {
+      "id": "pd-87",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "return date.getUTCFullYear() * 12 + date.getUTCMonth();",
+      "replacement": "return date.getUTCFullYear() * 13 + date.getUTCMonth();",
+      "equivalent": null
+    },
+    {
+      "id": "pd-88",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const from = monthStart(indexOf(lo)) < lo ? indexOf(lo) + 1 : indexOf(lo);",
+      "replacement": "const from = monthStart(indexOf(lo)) <= lo ? indexOf(lo) + 1 : indexOf(lo);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-89",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const from = monthStart(indexOf(lo)) < lo ? indexOf(lo) + 1 : indexOf(lo);",
+      "replacement": "const from = monthStart(indexOf(lo)) < lo ? indexOf(lo) - 1 : indexOf(lo);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-90",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const from = monthStart(indexOf(lo)) < lo ? indexOf(lo) + 1 : indexOf(lo);",
+      "replacement": "const from = monthStart(indexOf(lo)) < lo ? indexOf(lo) + 2 : indexOf(lo);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-91",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "replacement": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 < MAX_DATE_TICKS)!;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-92",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "replacement": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) - 1 <= MAX_DATE_TICKS)!;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-93",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "replacement": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) + Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-94",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "replacement": "const step = MONTH_STEPS.find((months) => Math.floor(to * months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-95",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "replacement": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from * months) + 1 <= MAX_DATE_TICKS)!;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-96",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 1 <= MAX_DATE_TICKS)!;",
+      "replacement": "const step = MONTH_STEPS.find((months) => Math.floor(to / months) - Math.ceil(from / months) + 2 <= MAX_DATE_TICKS)!;",
+      "equivalent": null
+    },
+    {
+      "id": "pd-97",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (let k = Math.ceil(from / step); k <= Math.floor(to / step); k++) {",
+      "replacement": "for (let k = Math.ceil(from / step); k < Math.floor(to / step); k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "pd-98",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (let k = Math.ceil(from / step); k <= Math.floor(to / step); k++) {",
+      "replacement": "for (let k = Math.ceil(from * step); k <= Math.floor(to / step); k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "pd-99",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "for (let k = Math.ceil(from / step); k <= Math.floor(to / step); k++) {",
+      "replacement": "for (let k = Math.ceil(from / step); k <= Math.floor(to * step); k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "pd-100",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "const value = monthStart(k * step);",
+      "replacement": "const value = monthStart(k / step);",
+      "equivalent": null
+    },
+    {
+      "id": "pd-101",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "ticks.push({ value, label: dateText(value, step < 12 ? 7 : 4) });",
+      "replacement": "ticks.push({ value, label: dateText(value, step <= 12 ? 7 : 4) });",
+      "equivalent": null
+    },
+    {
+      "id": "pd-102",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "ticks.push({ value, label: dateText(value, step < 12 ? 7 : 4) });",
+      "replacement": "ticks.push({ value, label: dateText(value, step < 13 ? 7 : 4) });",
+      "equivalent": null
+    },
+    {
+      "id": "pd-103",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "ticks.push({ value, label: dateText(value, step < 12 ? 7 : 4) });",
+      "replacement": "ticks.push({ value, label: dateText(value, step < 12 ? 8 : 4) });",
+      "equivalent": null
+    },
+    {
+      "id": "pd-104",
+      "file": "src/plot/ticks.ts",
+      "test": "test/unit/plot-date-axis.test.ts",
+      "original": "ticks.push({ value, label: dateText(value, step < 12 ? 7 : 4) });",
+      "replacement": "ticks.push({ value, label: dateText(value, step < 12 ? 7 : 5) });",
+      "equivalent": null
+    }
+  ]
+}

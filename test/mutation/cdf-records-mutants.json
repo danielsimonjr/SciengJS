@@ -1,0 +1,3508 @@
+{
+  "mutants": [
+    {
+      "id": "cr-1",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "export const MAX_FILE_RECORDS = 100000;",
+      "replacement": "export const MAX_FILE_RECORDS = 100001;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-2",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "export const MAX_VARIABLES = 4096;",
+      "replacement": "export const MAX_VARIABLES = 4097;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-3",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "export const MAX_ATTRIBUTES = 4096;",
+      "replacement": "export const MAX_ATTRIBUTES = 4097;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-4",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "export const MAX_DIMS = 10;",
+      "replacement": "export const MAX_DIMS = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-5",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "export const MAX_INDEX_DEPTH = 8;",
+      "replacement": "export const MAX_INDEX_DEPTH = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-6",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "export const MAX_ENTRY_ELEMENTS = 65536;",
+      "replacement": "export const MAX_ENTRY_ELEMENTS = 65537;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-7",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[1, \"CDF_INT1\", 1, \"int\"],",
+      "replacement": "[2, \"CDF_INT1\", 1, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-8",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[1, \"CDF_INT1\", 1, \"int\"],",
+      "replacement": "[1, \"CDF_INT1\", 2, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-9",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[2, \"CDF_INT2\", 2, \"int\"],",
+      "replacement": "[3, \"CDF_INT2\", 2, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-10",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[2, \"CDF_INT2\", 2, \"int\"],",
+      "replacement": "[2, \"CDF_INT2\", 3, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-11",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[4, \"CDF_INT4\", 4, \"int\"],",
+      "replacement": "[5, \"CDF_INT4\", 4, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-12",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[4, \"CDF_INT4\", 4, \"int\"],",
+      "replacement": "[4, \"CDF_INT4\", 5, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-13",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[8, \"CDF_INT8\", 8, \"int64\"],",
+      "replacement": "[9, \"CDF_INT8\", 8, \"int64\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-14",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[8, \"CDF_INT8\", 8, \"int64\"],",
+      "replacement": "[8, \"CDF_INT8\", 9, \"int64\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-15",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[11, \"CDF_UINT1\", 1, \"uint\"],",
+      "replacement": "[12, \"CDF_UINT1\", 1, \"uint\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-16",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[11, \"CDF_UINT1\", 1, \"uint\"],",
+      "replacement": "[11, \"CDF_UINT1\", 2, \"uint\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-17",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[12, \"CDF_UINT2\", 2, \"uint\"],",
+      "replacement": "[13, \"CDF_UINT2\", 2, \"uint\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-18",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[12, \"CDF_UINT2\", 2, \"uint\"],",
+      "replacement": "[12, \"CDF_UINT2\", 3, \"uint\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-19",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[14, \"CDF_UINT4\", 4, \"uint\"],",
+      "replacement": "[15, \"CDF_UINT4\", 4, \"uint\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-20",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[14, \"CDF_UINT4\", 4, \"uint\"],",
+      "replacement": "[14, \"CDF_UINT4\", 5, \"uint\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-21",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[21, \"CDF_REAL4\", 4, \"float\"],",
+      "replacement": "[22, \"CDF_REAL4\", 4, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-22",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[21, \"CDF_REAL4\", 4, \"float\"],",
+      "replacement": "[21, \"CDF_REAL4\", 5, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-23",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[22, \"CDF_REAL8\", 8, \"float\"],",
+      "replacement": "[23, \"CDF_REAL8\", 8, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-24",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[22, \"CDF_REAL8\", 8, \"float\"],",
+      "replacement": "[22, \"CDF_REAL8\", 9, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-25",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[31, \"CDF_EPOCH\", 8, \"epoch\"],",
+      "replacement": "[32, \"CDF_EPOCH\", 8, \"epoch\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-26",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[31, \"CDF_EPOCH\", 8, \"epoch\"],",
+      "replacement": "[31, \"CDF_EPOCH\", 9, \"epoch\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-27",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[32, \"CDF_EPOCH16\", 16, \"epoch16\"],",
+      "replacement": "[33, \"CDF_EPOCH16\", 16, \"epoch16\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-28",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[32, \"CDF_EPOCH16\", 16, \"epoch16\"],",
+      "replacement": "[32, \"CDF_EPOCH16\", 17, \"epoch16\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-29",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[33, \"CDF_TIME_TT2000\", 8, \"tt2000\"],",
+      "replacement": "[34, \"CDF_TIME_TT2000\", 8, \"tt2000\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-30",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[33, \"CDF_TIME_TT2000\", 8, \"tt2000\"],",
+      "replacement": "[33, \"CDF_TIME_TT2000\", 9, \"tt2000\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-31",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[41, \"CDF_BYTE\", 1, \"int\"],",
+      "replacement": "[42, \"CDF_BYTE\", 1, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-32",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[41, \"CDF_BYTE\", 1, \"int\"],",
+      "replacement": "[41, \"CDF_BYTE\", 2, \"int\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-33",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[44, \"CDF_FLOAT\", 4, \"float\"],",
+      "replacement": "[45, \"CDF_FLOAT\", 4, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-34",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[44, \"CDF_FLOAT\", 4, \"float\"],",
+      "replacement": "[44, \"CDF_FLOAT\", 5, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-35",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[45, \"CDF_DOUBLE\", 8, \"float\"],",
+      "replacement": "[46, \"CDF_DOUBLE\", 8, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-36",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[45, \"CDF_DOUBLE\", 8, \"float\"],",
+      "replacement": "[45, \"CDF_DOUBLE\", 9, \"float\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-37",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[51, \"CDF_CHAR\", 1, \"char\"],",
+      "replacement": "[52, \"CDF_CHAR\", 1, \"char\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-38",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[51, \"CDF_CHAR\", 1, \"char\"],",
+      "replacement": "[51, \"CDF_CHAR\", 2, \"char\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-39",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[52, \"CDF_UCHAR\", 1, \"char\"],",
+      "replacement": "[53, \"CDF_UCHAR\", 1, \"char\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-40",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "[52, \"CDF_UCHAR\", 1, \"char\"],",
+      "replacement": "[52, \"CDF_UCHAR\", 2, \"char\"],",
+      "equivalent": null
+    },
+    {
+      "id": "cr-41",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "replacement": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 1: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-42",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "replacement": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 2: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-43",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "replacement": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 3: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-44",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "replacement": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 4: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-45",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "replacement": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 6: \"gzip\", 16: \"zstd\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-46",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 16: \"zstd\" };",
+      "replacement": "const COMPRESSIONS: Readonly<Record<number, CdfCompression>> = { 0: \"none\", 1: \"rle\", 2: \"huffman\", 3: \"adaptive-huffman\", 5: \"gzip\", 17: \"zstd\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-47",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [2, 2, 5, 7, 9, 11, 12, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-48",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 3, 5, 7, 9, 11, 12, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-49",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 2, 6, 7, 9, 11, 12, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-50",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 8, 9, 11, 12, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-51",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 10, 11, 12, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-52",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 12, 12, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-53",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 13, 18];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-54",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 18];",
+      "replacement": "const BIG_ENDIAN: readonly number[] = [1, 2, 5, 7, 9, 11, 12, 19];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-55",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 19];",
+      "replacement": "const LITTLE_ENDIAN: readonly number[] = [5, 6, 13, 16, 17, 19];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-56",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 19];",
+      "replacement": "const LITTLE_ENDIAN: readonly number[] = [4, 7, 13, 16, 17, 19];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-57",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 19];",
+      "replacement": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 14, 16, 17, 19];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-58",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 19];",
+      "replacement": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 17, 17, 19];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-59",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 19];",
+      "replacement": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 18, 19];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-60",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 19];",
+      "replacement": "const LITTLE_ENDIAN: readonly number[] = [4, 6, 13, 16, 17, 20];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-61",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VAX: readonly number[] = [3, 14, 15, 20, 21];",
+      "replacement": "const VAX: readonly number[] = [4, 14, 15, 20, 21];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-62",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VAX: readonly number[] = [3, 14, 15, 20, 21];",
+      "replacement": "const VAX: readonly number[] = [3, 15, 15, 20, 21];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-63",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VAX: readonly number[] = [3, 14, 15, 20, 21];",
+      "replacement": "const VAX: readonly number[] = [3, 14, 16, 20, 21];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-64",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VAX: readonly number[] = [3, 14, 15, 20, 21];",
+      "replacement": "const VAX: readonly number[] = [3, 14, 15, 21, 21];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-65",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VAX: readonly number[] = [3, 14, 15, 20, 21];",
+      "replacement": "const VAX: readonly number[] = [3, 14, 15, 20, 22];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-66",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 2: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-67",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 3: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-68",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 4: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-69",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 5: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-70",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 6: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-71",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 7: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-72",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 8: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-73",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 9: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-74",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 10: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-75",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 11: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-76",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 12: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-77",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 13: \"SPR\", 13: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-78",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 13: \"CVVR\" };",
+      "replacement": "const RECORD_NAMES: Readonly<Record<number, string>> = { 1: \"CDR\", 2: \"GDR\", 3: \"rVDR\", 4: \"ADR\", 5: \"AgrEDR\", 6: \"VXR\", 7: \"VVR\", 8: \"zVDR\", 9: \"AzEDR\", 10: \"CCR\", 11: \"CPR\", 12: \"SPR\", 14: \"CVVR\" };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-79",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 2: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-80",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 57, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-81",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 3: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-82",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 85, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-83",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 4: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-84",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 341, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-85",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 5: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-86",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 325, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-87",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 6: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-88",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 57, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-89",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 7: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-90",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 29, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-91",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 8: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-92",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 13, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-93",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 9: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-94",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 341, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-95",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 10: 56, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-96",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 57, 11: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-97",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 12: 16, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-98",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 17, 12: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-99",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 13: 12, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-100",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 13, 13: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-101",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 14: 24 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-102",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 24 };",
+      "replacement": "const MIN_SIZES: Readonly<Record<number, number>> = { 1: 56, 2: 84, 3: 340, 4: 324, 5: 56, 6: 28, 7: 12, 8: 340, 9: 56, 11: 16, 12: 12, 13: 25 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-103",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const CDR = 1;",
+      "replacement": "const CDR = 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-104",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const GDR = 2;",
+      "replacement": "const GDR = 3;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-105",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const R_VDR = 3;",
+      "replacement": "const R_VDR = 4;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-106",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const ADR = 4;",
+      "replacement": "const ADR = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-107",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const AGR_EDR = 5;",
+      "replacement": "const AGR_EDR = 6;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-108",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VXR = 6;",
+      "replacement": "const VXR = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-109",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const VVR = 7;",
+      "replacement": "const VVR = 8;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-110",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const Z_VDR = 8;",
+      "replacement": "const Z_VDR = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-111",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const AZ_EDR = 9;",
+      "replacement": "const AZ_EDR = 10;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-112",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const CPR = 11;",
+      "replacement": "const CPR = 12;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-113",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const SPR = 12;",
+      "replacement": "const SPR = 13;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-114",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const CVVR = 13;",
+      "replacement": "const CVVR = 14;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-115",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "replacement": "return names.length !== 1 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-116",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "replacement": "return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length + 1]}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-117",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "replacement": "return names.length === 2 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-118",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "replacement": "return names.length === 1 ? names[1]! : `${names.slice(0, -1).join(\", \")} or ${names[names.length - 1]}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-119",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (total < 8) throw input(`a CDF file has 8 bytes or more; the source has ${total}`);",
+      "replacement": "if (total <= 8) throw input(`a CDF file has 8 bytes or more; the source has ${total}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-120",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (total < 8) throw input(`a CDF file has 8 bytes or more; the source has ${total}`);",
+      "replacement": "if (total < 9) throw input(`a CDF file has 8 bytes or more; the source has ${total}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-121",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const magic = view.getUint32(0);",
+      "replacement": "const magic = view.getUint32(1);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-122",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const second = view.getUint32(4);",
+      "replacement": "const second = view.getUint32(5);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-123",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "replacement": "if (magic !== 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-124",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "replacement": "if (magic === 0xcdf26002 || magic !== 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-125",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "replacement": "if (magic === 0xcdf26002 && magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-126",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "replacement": "if (magic !== 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-127",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "replacement": "if (magic === 0xcdf30001 && second !== 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-128",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "replacement": "if (magic === 0xcdf30001 || second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-129",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic !== 0xcdf30001 || second !== 0x0000ffff) {",
+      "replacement": "if (magic === 0xcdf30001 || second !== 0x0000ffff) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-130",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic !== 0xcdf30001 || second !== 0x0000ffff) {",
+      "replacement": "if (magic !== 0xcdf30001 || second === 0x0000ffff) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-131",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (magic !== 0xcdf30001 || second !== 0x0000ffff) {",
+      "replacement": "if (magic !== 0xcdf30001 && second !== 0x0000ffff) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-132",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const hex = (value: number) => value.toString(16).padStart(8, \"0\");",
+      "replacement": "const hex = (value: number) => value.toString(17).padStart(8, \"0\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-133",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const hex = (value: number) => value.toString(16).padStart(8, \"0\");",
+      "replacement": "const hex = (value: number) => value.toString(16).padStart(9, \"0\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-134",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (offset + 12 > total) throw input(`${from}: the offset ${offset} is outside the source of ${total} bytes`);",
+      "replacement": "if (offset + 12 >= total) throw input(`${from}: the offset ${offset} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-135",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (offset + 12 > total) throw input(`${from}: the offset ${offset} is outside the source of ${total} bytes`);",
+      "replacement": "if (offset - 12 > total) throw input(`${from}: the offset ${offset} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-136",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (offset + 12 > total) throw input(`${from}: the offset ${offset} is outside the source of ${total} bytes`);",
+      "replacement": "if (offset + 13 > total) throw input(`${from}: the offset ${offset} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-137",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (seen.size >= MAX_FILE_RECORDS) throw limit(`the file has more than ${MAX_FILE_RECORDS} records`);",
+      "replacement": "if (seen.size > MAX_FILE_RECORDS) throw limit(`the file has more than ${MAX_FILE_RECORDS} records`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-138",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const type = view.getInt32(offset + 8);",
+      "replacement": "const type = view.getInt32(offset - 8);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-139",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const type = view.getInt32(offset + 8);",
+      "replacement": "const type = view.getInt32(offset + 9);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-140",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (size < BigInt(min)) throw input(`the ${RECORD_NAMES[type]} record at offset ${offset} has the size ${size}; the smallest size is ${min}`);",
+      "replacement": "if (size <= BigInt(min)) throw input(`the ${RECORD_NAMES[type]} record at offset ${offset} has the size ${size}; the smallest size is ${min}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-141",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (size > BigInt(total - offset)) throw input(`the ${RECORD_NAMES[type]} record at offset ${offset} has the size ${size}; the source has ${total} bytes`);",
+      "replacement": "if (size >= BigInt(total - offset)) throw input(`the ${RECORD_NAMES[type]} record at offset ${offset} has the size ${size}; the source has ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-142",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (size > BigInt(total - offset)) throw input(`the ${RECORD_NAMES[type]} record at offset ${offset} has the size ${size}; the source has ${total} bytes`);",
+      "replacement": "if (size > BigInt(total + offset)) throw input(`the ${RECORD_NAMES[type]} record at offset ${offset} has the size ${size}; the source has ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-143",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (count > record.size) throw input(`the ${RECORD_NAMES[record.type]} record at offset ${record.at} has the size ${record.size}; its fields need ${count} bytes`);",
+      "replacement": "if (count >= record.size) throw input(`the ${RECORD_NAMES[record.type]} record at offset ${record.at} has the size ${record.size}; its fields need ${count} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-144",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (value !== 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "replacement": "if (value !== 0n && !(value >= 8n && value + 12n < BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-145",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (value !== 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "replacement": "if (value !== 0n && !(value > 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-146",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (value !== 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "replacement": "if (value === 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-147",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (value !== 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "replacement": "if (value !== 0n || !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-148",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (value !== 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "replacement": "if (value !== 0n && !(value >= 8n || value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-149",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (value !== 0n && !(value >= 8n && value + 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "replacement": "if (value !== 0n && !(value >= 8n && value - 12n <= BigInt(total))) throw input(`${from}: the offset ${value} is outside the source of ${total} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-150",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end <= at + 256 && bytes[end] !== 0) end += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-151",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end < at + 256 && bytes[end] === 0) end += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-153",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end < at - 256 && bytes[end] !== 0) end += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-154",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end < at + 256 && bytes[end] !== 0) end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-155",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end < at + 257 && bytes[end] !== 0) end += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-156",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end < at + 256 && bytes[end] !== 1) end += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-157",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end < at + 256 && bytes[end] !== 0) end += 1;",
+      "replacement": "while (end < at + 256 && bytes[end] !== 0) end += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-158",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (name === \"\") throw input(`${owner} has a name with no character`);",
+      "replacement": "if (name !== \"\") throw input(`${owner} has a name with no character`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-159",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const cdr = open(8, [CDR], \"the file start\");",
+      "replacement": "const cdr = open(9, [CDR], \"the file start\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-160",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const version = view.getInt32(cdr.at + 20);",
+      "replacement": "const version = view.getInt32(cdr.at - 20);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-161",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const version = view.getInt32(cdr.at + 20);",
+      "replacement": "const version = view.getInt32(cdr.at + 21);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-162",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (version !== 3) throw unsupported(`the CDR gives the version ${version}; the reader reads version 3`);",
+      "replacement": "if (version === 3) throw unsupported(`the CDR gives the version ${version}; the reader reads version 3`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-163",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (version !== 3) throw unsupported(`the CDR gives the version ${version}; the reader reads version 3`);",
+      "replacement": "if (version !== 4) throw unsupported(`the CDR gives the version ${version}; the reader reads version 3`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-164",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const encoding = view.getInt32(cdr.at + 28);",
+      "replacement": "const encoding = view.getInt32(cdr.at - 28);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-165",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const encoding = view.getInt32(cdr.at + 28);",
+      "replacement": "const encoding = view.getInt32(cdr.at + 29);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-166",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const flags = view.getInt32(cdr.at + 32);",
+      "replacement": "const flags = view.getInt32(cdr.at - 32);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-167",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const flags = view.getInt32(cdr.at + 32);",
+      "replacement": "const flags = view.getInt32(cdr.at + 33);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-168",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((flags & 2) === 0) throw unsupported(\"the file is a part of a multi-file CDF; the reader reads a CDF in one file\");",
+      "replacement": "if ((flags & 2) !== 0) throw unsupported(\"the file is a part of a multi-file CDF; the reader reads a CDF in one file\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-169",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((flags & 2) === 0) throw unsupported(\"the file is a part of a multi-file CDF; the reader reads a CDF in one file\");",
+      "replacement": "if ((flags & 3) === 0) throw unsupported(\"the file is a part of a multi-file CDF; the reader reads a CDF in one file\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-170",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((flags & 2) === 0) throw unsupported(\"the file is a part of a multi-file CDF; the reader reads a CDF in one file\");",
+      "replacement": "if ((flags & 2) === 1) throw unsupported(\"the file is a part of a multi-file CDF; the reader reads a CDF in one file\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-171",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (!littleEndian && !BIG_ENDIAN.includes(encoding)) throw input(`the CDR gives the unknown encoding ${encoding}`);",
+      "replacement": "if (!littleEndian || !BIG_ENDIAN.includes(encoding)) throw input(`the CDR gives the unknown encoding ${encoding}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-172",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((flags & 4) !== 0) warnings.push(\"the file has a checksum; the reader does not check it\");",
+      "replacement": "if ((flags & 4) === 0) warnings.push(\"the file has a checksum; the reader does not check it\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-173",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((flags & 4) !== 0) warnings.push(\"the file has a checksum; the reader does not check it\");",
+      "replacement": "if ((flags & 5) !== 0) warnings.push(\"the file has a checksum; the reader does not check it\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-174",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((flags & 4) !== 0) warnings.push(\"the file has a checksum; the reader does not check it\");",
+      "replacement": "if ((flags & 4) !== 1) warnings.push(\"the file has a checksum; the reader does not check it\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-175",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const gdr = open(offsetAt(cdr.at + 12, \"the CDR\"), [GDR], \"the CDR\");",
+      "replacement": "const gdr = open(offsetAt(cdr.at - 12, \"the CDR\"), [GDR], \"the CDR\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-176",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const gdr = open(offsetAt(cdr.at + 12, \"the CDR\"), [GDR], \"the CDR\");",
+      "replacement": "const gdr = open(offsetAt(cdr.at + 13, \"the CDR\"), [GDR], \"the CDR\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-177",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const rCount = view.getInt32(gdr.at + 44);",
+      "replacement": "const rCount = view.getInt32(gdr.at - 44);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-178",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const rCount = view.getInt32(gdr.at + 44);",
+      "replacement": "const rCount = view.getInt32(gdr.at + 45);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-179",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const attributeCount = view.getInt32(gdr.at + 48);",
+      "replacement": "const attributeCount = view.getInt32(gdr.at - 48);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-180",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const attributeCount = view.getInt32(gdr.at + 48);",
+      "replacement": "const attributeCount = view.getInt32(gdr.at + 49);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-181",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const rDimCount = view.getInt32(gdr.at + 56);",
+      "replacement": "const rDimCount = view.getInt32(gdr.at - 56);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-182",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const rDimCount = view.getInt32(gdr.at + 56);",
+      "replacement": "const rDimCount = view.getInt32(gdr.at + 57);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-183",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const zCount = view.getInt32(gdr.at + 60);",
+      "replacement": "const zCount = view.getInt32(gdr.at - 60);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-184",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const zCount = view.getInt32(gdr.at + 60);",
+      "replacement": "const zCount = view.getInt32(gdr.at + 61);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-185",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (rCount < 0) throw input(`the GDR gives the count ${rCount} of rVariables`);",
+      "replacement": "if (rCount <= 0) throw input(`the GDR gives the count ${rCount} of rVariables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-186",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (rCount < 0) throw input(`the GDR gives the count ${rCount} of rVariables`);",
+      "replacement": "if (rCount < 1) throw input(`the GDR gives the count ${rCount} of rVariables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-187",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (attributeCount < 0) throw input(`the GDR gives the count ${attributeCount} of attributes`);",
+      "replacement": "if (attributeCount <= 0) throw input(`the GDR gives the count ${attributeCount} of attributes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-188",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (attributeCount < 0) throw input(`the GDR gives the count ${attributeCount} of attributes`);",
+      "replacement": "if (attributeCount < 1) throw input(`the GDR gives the count ${attributeCount} of attributes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-189",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (zCount < 0) throw input(`the GDR gives the count ${zCount} of zVariables`);",
+      "replacement": "if (zCount <= 0) throw input(`the GDR gives the count ${zCount} of zVariables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-190",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (zCount < 0) throw input(`the GDR gives the count ${zCount} of zVariables`);",
+      "replacement": "if (zCount < 1) throw input(`the GDR gives the count ${zCount} of zVariables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-191",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (rCount > MAX_VARIABLES) throw limit(`the GDR gives ${rCount} rVariables; the limit is ${MAX_VARIABLES} variables`);",
+      "replacement": "if (rCount >= MAX_VARIABLES) throw limit(`the GDR gives ${rCount} rVariables; the limit is ${MAX_VARIABLES} variables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-192",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (zCount > MAX_VARIABLES) throw limit(`the GDR gives ${zCount} zVariables; the limit is ${MAX_VARIABLES} variables`);",
+      "replacement": "if (zCount >= MAX_VARIABLES) throw limit(`the GDR gives ${zCount} zVariables; the limit is ${MAX_VARIABLES} variables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-193",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (rCount + zCount > MAX_VARIABLES) throw limit(`the GDR gives ${rCount + zCount} variables; the limit is ${MAX_VARIABLES} variables`);",
+      "replacement": "if (rCount + zCount >= MAX_VARIABLES) throw limit(`the GDR gives ${rCount + zCount} variables; the limit is ${MAX_VARIABLES} variables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-194",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (rCount + zCount > MAX_VARIABLES) throw limit(`the GDR gives ${rCount + zCount} variables; the limit is ${MAX_VARIABLES} variables`);",
+      "replacement": "if (rCount - zCount > MAX_VARIABLES) throw limit(`the GDR gives ${rCount + zCount} variables; the limit is ${MAX_VARIABLES} variables`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-195",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (attributeCount > MAX_ATTRIBUTES) throw limit(`the GDR gives ${attributeCount} attributes; the limit is ${MAX_ATTRIBUTES}`);",
+      "replacement": "if (attributeCount >= MAX_ATTRIBUTES) throw limit(`the GDR gives ${attributeCount} attributes; the limit is ${MAX_ATTRIBUTES}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-196",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (count < 0) throw input(`${owner} gives the dimension count ${count}`);",
+      "replacement": "if (count <= 0) throw input(`${owner} gives the dimension count ${count}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-197",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (count < 0) throw input(`${owner} gives the dimension count ${count}`);",
+      "replacement": "if (count < 1) throw input(`${owner} gives the dimension count ${count}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-198",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (count > MAX_DIMS) throw limit(`${owner} gives ${count} dimensions; the limit is ${MAX_DIMS}`);",
+      "replacement": "if (count >= MAX_DIMS) throw limit(`${owner} gives ${count} dimensions; the limit is ${MAX_DIMS}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-199",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(record, sizesAt - record.at + 4 * count);",
+      "replacement": "need(record, sizesAt - record.at - 4 * count);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-200",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(record, sizesAt - record.at + 4 * count);",
+      "replacement": "need(record, sizesAt + record.at + 4 * count);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-201",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(record, sizesAt - record.at + 4 * count);",
+      "replacement": "need(record, sizesAt - record.at + 4 / count);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-202",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(record, sizesAt - record.at + 4 * count);",
+      "replacement": "need(record, sizesAt - record.at + 5 * count);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-203",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const size = view.getInt32(sizesAt + 4 * k);",
+      "replacement": "const size = view.getInt32(sizesAt - 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-204",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const size = view.getInt32(sizesAt + 4 * k);",
+      "replacement": "const size = view.getInt32(sizesAt + 4 / k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-205",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const size = view.getInt32(sizesAt + 4 * k);",
+      "replacement": "const size = view.getInt32(sizesAt + 5 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-206",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (size < 1) throw input(`${owner} gives the dimension size ${size}`);",
+      "replacement": "if (size <= 1) throw input(`${owner} gives the dimension size ${size}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-207",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (size < 1) throw input(`${owner} gives the dimension size ${size}`);",
+      "replacement": "if (size < 2) throw input(`${owner} gives the dimension size ${size}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-208",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const rDims = dimsAt(gdr, rDimCount, gdr.at + 84, \"the GDR\");",
+      "replacement": "const rDims = dimsAt(gdr, rDimCount, gdr.at - 84, \"the GDR\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-209",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const rDims = dimsAt(gdr, rDimCount, gdr.at + 84, \"the GDR\");",
+      "replacement": "const rDims = dimsAt(gdr, rDimCount, gdr.at + 85, \"the GDR\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-210",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (depth > MAX_INDEX_DEPTH) throw limit(`the index of the variable ${variable.name} has more than ${MAX_INDEX_DEPTH} levels`);",
+      "replacement": "if (depth >= MAX_INDEX_DEPTH) throw limit(`the index of the variable ${variable.name} has more than ${MAX_INDEX_DEPTH} levels`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-211",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const entries = view.getInt32(vxr.at + 20);",
+      "replacement": "const entries = view.getInt32(vxr.at - 20);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-212",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const entries = view.getInt32(vxr.at + 20);",
+      "replacement": "const entries = view.getInt32(vxr.at + 21);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-213",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const used = view.getInt32(vxr.at + 24);",
+      "replacement": "const used = view.getInt32(vxr.at - 24);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-214",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const used = view.getInt32(vxr.at + 24);",
+      "replacement": "const used = view.getInt32(vxr.at + 25);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-215",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (entries < 0) throw input(`${owner} gives the entry count ${entries}`);",
+      "replacement": "if (entries <= 0) throw input(`${owner} gives the entry count ${entries}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-216",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (entries < 0) throw input(`${owner} gives the entry count ${entries}`);",
+      "replacement": "if (entries < 1) throw input(`${owner} gives the entry count ${entries}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-217",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vxr, 28 + 16 * entries);",
+      "replacement": "need(vxr, 28 - 16 * entries);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-218",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vxr, 28 + 16 * entries);",
+      "replacement": "need(vxr, 28 + 16 / entries);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-219",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vxr, 28 + 16 * entries);",
+      "replacement": "need(vxr, 29 + 16 * entries);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-220",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vxr, 28 + 16 * entries);",
+      "replacement": "need(vxr, 28 + 17 * entries);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-221",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (used < 0 || used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "replacement": "if (used <= 0 || used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-222",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (used < 0 || used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "replacement": "if (used < 0 || used >= entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-223",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (used < 0 || used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "replacement": "if (used < 0 && used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-224",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (used < 0 || used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "replacement": "if (used < 1 || used > entries) throw input(`${owner} gives ${used} used entries of ${entries}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-225",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "for (let k = 0; k < used; k++) {",
+      "replacement": "for (let k = 0; k <= used; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-226",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "for (let k = 0; k < used; k++) {",
+      "replacement": "for (let k = 1; k < used; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-227",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const first = view.getInt32(vxr.at + 28 + 4 * k);",
+      "replacement": "const first = view.getInt32(vxr.at - 28 + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-228",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const first = view.getInt32(vxr.at + 28 + 4 * k);",
+      "replacement": "const first = view.getInt32(vxr.at + 28 - 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-229",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const first = view.getInt32(vxr.at + 28 + 4 * k);",
+      "replacement": "const first = view.getInt32(vxr.at + 28 + 4 / k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-230",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const first = view.getInt32(vxr.at + 28 + 4 * k);",
+      "replacement": "const first = view.getInt32(vxr.at + 29 + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-231",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const first = view.getInt32(vxr.at + 28 + 4 * k);",
+      "replacement": "const first = view.getInt32(vxr.at + 28 + 5 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-232",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at - 28 + 4 * entries + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-233",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 28 - 4 * entries + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-234",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 28 + 4 * entries - 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-235",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 28 + 4 / entries + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-236",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 / k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-237",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 29 + 4 * entries + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-238",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 28 + 5 * entries + 4 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-239",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 4 * k);",
+      "replacement": "const last = view.getInt32(vxr.at + 28 + 4 * entries + 5 * k);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-240",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (first < 0 || first > last || last >= variable.records) {",
+      "replacement": "if (first < 0 || first > last || last > variable.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-241",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (first < 0 || first > last || last >= variable.records) {",
+      "replacement": "if (first <= 0 || first > last || last >= variable.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-242",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (first < 0 || first > last || last >= variable.records) {",
+      "replacement": "if (first < 0 || first >= last || last >= variable.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-243",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (first < 0 || first > last || last >= variable.records) {",
+      "replacement": "if (first < 0 && first > last || last >= variable.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-244",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (first < 0 || first > last || last >= variable.records) {",
+      "replacement": "if (first < 0 || first > last && last >= variable.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-245",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (first < 0 || first > last || last >= variable.records) {",
+      "replacement": "if (first < 1 || first > last || last >= variable.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-246",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at - 28 + 8 * entries + 8 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-247",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 28 - 8 * entries + 8 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-248",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 28 + 8 * entries - 8 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-249",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 28 + 8 / entries + 8 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-250",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 / k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-251",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 29 + 8 * entries + 8 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-252",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 28 + 9 * entries + 8 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-253",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const target = offsetAt(vxr.at + 28 + 8 * entries + 8 * k, from);",
+      "replacement": "const target = offsetAt(vxr.at + 28 + 8 * entries + 9 * k, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-254",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (record.type === VXR) {",
+      "replacement": "if (record.type !== VXR) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-255",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readIndex(target, depth + 1, variable, from);",
+      "replacement": "readIndex(target, depth - 1, variable, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-256",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readIndex(target, depth + 1, variable, from);",
+      "replacement": "readIndex(target, depth + 2, variable, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-257",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "} else if (record.type === VVR) {",
+      "replacement": "} else if (record.type !== VVR) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-258",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 12, compressed: false });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at - 12, bytes: record.size - 12, compressed: false });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-259",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 12, compressed: false });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size + 12, compressed: false });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-260",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 12, compressed: false });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 12, compressed: true });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-261",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 12, compressed: false });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at + 13, bytes: record.size - 12, compressed: false });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-262",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 12, compressed: false });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at + 12, bytes: record.size - 13, compressed: false });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-263",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const room = record.size - 24;",
+      "replacement": "const room = record.size + 24;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-264",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const room = record.size - 24;",
+      "replacement": "const room = record.size - 25;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-265",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const packed = view.getBigInt64(record.at + 16);",
+      "replacement": "const packed = view.getBigInt64(record.at - 16);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-266",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const packed = view.getBigInt64(record.at + 16);",
+      "replacement": "const packed = view.getBigInt64(record.at + 17);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-267",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (packed < 0n || packed > BigInt(room)) throw input(`the CVVR at offset ${record.at} gives the compressed size ${packed}; the record has room for ${room} bytes`);",
+      "replacement": "if (packed <= 0n || packed > BigInt(room)) throw input(`the CVVR at offset ${record.at} gives the compressed size ${packed}; the record has room for ${room} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-268",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (packed < 0n || packed > BigInt(room)) throw input(`the CVVR at offset ${record.at} gives the compressed size ${packed}; the record has room for ${room} bytes`);",
+      "replacement": "if (packed < 0n || packed >= BigInt(room)) throw input(`the CVVR at offset ${record.at} gives the compressed size ${packed}; the record has room for ${room} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-269",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (packed < 0n || packed > BigInt(room)) throw input(`the CVVR at offset ${record.at} gives the compressed size ${packed}; the record has room for ${room} bytes`);",
+      "replacement": "if (packed < 0n && packed > BigInt(room)) throw input(`the CVVR at offset ${record.at} gives the compressed size ${packed}; the record has room for ${room} bytes`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-270",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 24, bytes: Number(packed), compressed: true });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at - 24, bytes: Number(packed), compressed: true });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-271",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 24, bytes: Number(packed), compressed: true });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at + 24, bytes: Number(packed), compressed: false });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-272",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.segments.push({ first, last, offset: record.at + 24, bytes: Number(packed), compressed: true });",
+      "replacement": "variable.segments.push({ first, last, offset: record.at + 25, bytes: Number(packed), compressed: true });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-273",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(vxr.at + 12, from);",
+      "replacement": "offset = offsetAt(vxr.at - 12, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-274",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(vxr.at + 12, from);",
+      "replacement": "offset = offsetAt(vxr.at + 13, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-275",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const type = kind === \"r\" ? R_VDR : Z_VDR;",
+      "replacement": "const type = kind !== \"r\" ? R_VDR : Z_VDR;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-276",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (numbers.size >= count) throw input(`the list of the ${kind}VDR records has more than ${count} record(s), the count of the GDR`);",
+      "replacement": "if (numbers.size > count) throw input(`the list of the ${kind}VDR records has more than ${count} record(s), the count of the GDR`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-277",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const dataType = CDF_TYPES.get(view.getInt32(vdr.at + 20));",
+      "replacement": "const dataType = CDF_TYPES.get(view.getInt32(vdr.at - 20));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-278",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const dataType = CDF_TYPES.get(view.getInt32(vdr.at + 20));",
+      "replacement": "const dataType = CDF_TYPES.get(view.getInt32(vdr.at + 21));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-279",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (dataType === undefined) throw input(`${owner} gives the unknown data type ${view.getInt32(vdr.at + 20)}`);",
+      "replacement": "if (dataType !== undefined) throw input(`${owner} gives the unknown data type ${view.getInt32(vdr.at + 20)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-280",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const maxRecord = view.getInt32(vdr.at + 24);",
+      "replacement": "const maxRecord = view.getInt32(vdr.at - 24);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-281",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const maxRecord = view.getInt32(vdr.at + 24);",
+      "replacement": "const maxRecord = view.getInt32(vdr.at + 25);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-282",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (maxRecord < -1) throw input(`${owner} gives the last record ${maxRecord}`);",
+      "replacement": "if (maxRecord <= -1) throw input(`${owner} gives the last record ${maxRecord}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-283",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (maxRecord < -1) throw input(`${owner} gives the last record ${maxRecord}`);",
+      "replacement": "if (maxRecord < -2) throw input(`${owner} gives the last record ${maxRecord}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-284",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const variableFlags = view.getInt32(vdr.at + 44);",
+      "replacement": "const variableFlags = view.getInt32(vdr.at - 44);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-285",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const variableFlags = view.getInt32(vdr.at + 44);",
+      "replacement": "const variableFlags = view.getInt32(vdr.at + 45);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-286",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const elements = view.getInt32(vdr.at + 64);",
+      "replacement": "const elements = view.getInt32(vdr.at - 64);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-287",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const elements = view.getInt32(vdr.at + 64);",
+      "replacement": "const elements = view.getInt32(vdr.at + 65);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-288",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (elements < 1) throw input(`${owner} gives the element count ${elements}`);",
+      "replacement": "if (elements <= 1) throw input(`${owner} gives the element count ${elements}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-289",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (elements < 1) throw input(`${owner} gives the element count ${elements}`);",
+      "replacement": "if (elements < 2) throw input(`${owner} gives the element count ${elements}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-290",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const number = view.getInt32(vdr.at + 68);",
+      "replacement": "const number = view.getInt32(vdr.at - 68);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-291",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const number = view.getInt32(vdr.at + 68);",
+      "replacement": "const number = view.getInt32(vdr.at + 69);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-292",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (number < 0) throw input(`${owner} gives the variable number ${number}`);",
+      "replacement": "if (number <= 0) throw input(`${owner} gives the variable number ${number}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-293",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (number < 0) throw input(`${owner} gives the variable number ${number}`);",
+      "replacement": "if (number < 1) throw input(`${owner} gives the variable number ${number}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-294",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const name = nameAt(vdr.at + 84, owner);",
+      "replacement": "const name = nameAt(vdr.at - 84, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-295",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const name = nameAt(vdr.at + 84, owner);",
+      "replacement": "const name = nameAt(vdr.at + 85, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-296",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let varysAt = vdr.at + 340;",
+      "replacement": "let varysAt = vdr.at - 340;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-297",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let varysAt = vdr.at + 340;",
+      "replacement": "let varysAt = vdr.at + 341;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-298",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (kind === \"z\") {",
+      "replacement": "if (kind !== \"z\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-299",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vdr, 344);",
+      "replacement": "need(vdr, 345);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-300",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dims = dimsAt(vdr, view.getInt32(vdr.at + 340), vdr.at + 344, owner);",
+      "replacement": "dims = dimsAt(vdr, view.getInt32(vdr.at - 340), vdr.at + 344, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-301",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dims = dimsAt(vdr, view.getInt32(vdr.at + 340), vdr.at + 344, owner);",
+      "replacement": "dims = dimsAt(vdr, view.getInt32(vdr.at + 340), vdr.at - 344, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-302",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dims = dimsAt(vdr, view.getInt32(vdr.at + 340), vdr.at + 344, owner);",
+      "replacement": "dims = dimsAt(vdr, view.getInt32(vdr.at + 341), vdr.at + 344, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-303",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dims = dimsAt(vdr, view.getInt32(vdr.at + 340), vdr.at + 344, owner);",
+      "replacement": "dims = dimsAt(vdr, view.getInt32(vdr.at + 340), vdr.at + 345, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-304",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "varysAt = vdr.at + 344 + 4 * dims.length;",
+      "replacement": "varysAt = vdr.at - 344 + 4 * dims.length;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-305",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "varysAt = vdr.at + 344 + 4 * dims.length;",
+      "replacement": "varysAt = vdr.at + 344 - 4 * dims.length;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-306",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "varysAt = vdr.at + 344 + 4 * dims.length;",
+      "replacement": "varysAt = vdr.at + 344 + 4 / dims.length;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-307",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "varysAt = vdr.at + 344 + 4 * dims.length;",
+      "replacement": "varysAt = vdr.at + 345 + 4 * dims.length;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-308",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "varysAt = vdr.at + 344 + 4 * dims.length;",
+      "replacement": "varysAt = vdr.at + 344 + 5 * dims.length;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-309",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vdr, varysAt - vdr.at + 4 * dims.length);",
+      "replacement": "need(vdr, varysAt - vdr.at - 4 * dims.length);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-310",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vdr, varysAt - vdr.at + 4 * dims.length);",
+      "replacement": "need(vdr, varysAt + vdr.at + 4 * dims.length);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-311",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vdr, varysAt - vdr.at + 4 * dims.length);",
+      "replacement": "need(vdr, varysAt - vdr.at + 4 / dims.length);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-312",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(vdr, varysAt - vdr.at + 4 * dims.length);",
+      "replacement": "need(vdr, varysAt - vdr.at + 5 * dims.length);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-313",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) !== 0),",
+      "replacement": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) === 0),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-314",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) !== 0),",
+      "replacement": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt - 4 * k) !== 0),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-315",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) !== 0),",
+      "replacement": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 / k) !== 0),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-316",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) !== 0),",
+      "replacement": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 5 * k) !== 0),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-317",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) !== 0),",
+      "replacement": "dimVarys: dims.map((_size, k) => view.getInt32(varysAt + 4 * k) !== 1),",
+      "equivalent": null
+    },
+    {
+      "id": "cr-318",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "records: maxRecord + 1,",
+      "replacement": "records: maxRecord - 1,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-319",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "records: maxRecord + 1,",
+      "replacement": "records: maxRecord + 2,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-320",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "recordVariance: (variableFlags & 1) !== 0,",
+      "replacement": "recordVariance: (variableFlags & 1) === 0,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-321",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "recordVariance: (variableFlags & 1) !== 0,",
+      "replacement": "recordVariance: (variableFlags & 2) !== 0,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-322",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "recordVariance: (variableFlags & 1) !== 0,",
+      "replacement": "recordVariance: (variableFlags & 1) !== 1,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-323",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "sparse: view.getInt32(vdr.at + 48) !== 0,",
+      "replacement": "sparse: view.getInt32(vdr.at + 48) === 0,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-324",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "sparse: view.getInt32(vdr.at + 48) !== 0,",
+      "replacement": "sparse: view.getInt32(vdr.at - 48) !== 0,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-325",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "sparse: view.getInt32(vdr.at + 48) !== 0,",
+      "replacement": "sparse: view.getInt32(vdr.at + 49) !== 0,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-326",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "sparse: view.getInt32(vdr.at + 48) !== 0,",
+      "replacement": "sparse: view.getInt32(vdr.at + 48) !== 1,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-327",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((variableFlags & 4) !== 0) {",
+      "replacement": "if ((variableFlags & 4) === 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-328",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((variableFlags & 4) !== 0) {",
+      "replacement": "if ((variableFlags & 5) !== 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-329",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if ((variableFlags & 4) !== 0) {",
+      "replacement": "if ((variableFlags & 4) !== 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-330",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const cpr = open(offsetAt(vdr.at + 72, here), [CPR], here);",
+      "replacement": "const cpr = open(offsetAt(vdr.at - 72, here), [CPR], here);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-331",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const cpr = open(offsetAt(vdr.at + 72, here), [CPR], here);",
+      "replacement": "const cpr = open(offsetAt(vdr.at + 73, here), [CPR], here);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-332",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.compression = COMPRESSIONS[view.getInt32(cpr.at + 12)] ?? \"unknown\";",
+      "replacement": "variable.compression = COMPRESSIONS[view.getInt32(cpr.at - 12)] ?? \"unknown\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-333",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.compression = COMPRESSIONS[view.getInt32(cpr.at + 12)] ?? \"unknown\";",
+      "replacement": "variable.compression = COMPRESSIONS[view.getInt32(cpr.at + 12)] && \"unknown\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-334",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "variable.compression = COMPRESSIONS[view.getInt32(cpr.at + 12)] ?? \"unknown\";",
+      "replacement": "variable.compression = COMPRESSIONS[view.getInt32(cpr.at + 13)] ?? \"unknown\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-335",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "} else if (variable.sparse && view.getBigInt64(vdr.at + 72) > 0n) {",
+      "replacement": "} else if (variable.sparse && view.getBigInt64(vdr.at + 72) >= 0n) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-336",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "} else if (variable.sparse && view.getBigInt64(vdr.at + 72) > 0n) {",
+      "replacement": "} else if (variable.sparse || view.getBigInt64(vdr.at + 72) > 0n) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-337",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "} else if (variable.sparse && view.getBigInt64(vdr.at + 72) > 0n) {",
+      "replacement": "} else if (variable.sparse && view.getBigInt64(vdr.at - 72) > 0n) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-338",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "} else if (variable.sparse && view.getBigInt64(vdr.at + 72) > 0n) {",
+      "replacement": "} else if (variable.sparse && view.getBigInt64(vdr.at + 73) > 0n) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-339",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "open(offsetAt(vdr.at + 72, here), [SPR], here);",
+      "replacement": "open(offsetAt(vdr.at - 72, here), [SPR], here);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-340",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "open(offsetAt(vdr.at + 72, here), [SPR], here);",
+      "replacement": "open(offsetAt(vdr.at + 73, here), [SPR], here);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-341",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readIndex(offsetAt(vdr.at + 28, here), 1, variable, `the index of the variable ${name}`);",
+      "replacement": "readIndex(offsetAt(vdr.at - 28, here), 1, variable, `the index of the variable ${name}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-342",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readIndex(offsetAt(vdr.at + 28, here), 1, variable, `the index of the variable ${name}`);",
+      "replacement": "readIndex(offsetAt(vdr.at + 29, here), 1, variable, `the index of the variable ${name}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-343",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readIndex(offsetAt(vdr.at + 28, here), 1, variable, `the index of the variable ${name}`);",
+      "replacement": "readIndex(offsetAt(vdr.at + 28, here), 2, variable, `the index of the variable ${name}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-344",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(vdr.at + 12, owner);",
+      "replacement": "offset = offsetAt(vdr.at - 12, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-345",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(vdr.at + 12, owner);",
+      "replacement": "offset = offsetAt(vdr.at + 13, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-346",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (numbers.size < count) throw input(`the list of the ${kind}VDR records has ${numbers.size} record(s); the GDR gives the count ${count}`);",
+      "replacement": "if (numbers.size <= count) throw input(`the list of the ${kind}VDR records has ${numbers.size} record(s); the GDR gives the count ${count}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-347",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readVariables(offsetAt(gdr.at + 12, \"the GDR\"), \"r\", rCount);",
+      "replacement": "readVariables(offsetAt(gdr.at - 12, \"the GDR\"), \"r\", rCount);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-348",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readVariables(offsetAt(gdr.at + 12, \"the GDR\"), \"r\", rCount);",
+      "replacement": "readVariables(offsetAt(gdr.at + 13, \"the GDR\"), \"r\", rCount);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-349",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readVariables(offsetAt(gdr.at + 20, \"the GDR\"), \"z\", zCount);",
+      "replacement": "readVariables(offsetAt(gdr.at - 20, \"the GDR\"), \"z\", zCount);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-350",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "readVariables(offsetAt(gdr.at + 20, \"the GDR\"), \"z\", zCount);",
+      "replacement": "readVariables(offsetAt(gdr.at + 21, \"the GDR\"), \"z\", zCount);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-351",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (type.kind === \"char\") {",
+      "replacement": "if (type.kind !== \"char\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-352",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let end = at + count;",
+      "replacement": "let end = at - count;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-353",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end >= at && bytes[end - 1] === 0) end -= 1;",
+      "equivalent": "The new case is a value of zero bytes only. The end then goes one byte before the start, and the text of a range with its end before its start is empty too."
+    },
+    {
+      "id": "cr-354",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at && bytes[end - 1] !== 0) end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-355",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at || bytes[end - 1] === 0) end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-356",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at && bytes[end + 1] === 0) end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-357",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at && bytes[end - 1] === 0) end += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-358",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at && bytes[end - 2] === 0) end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-359",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at && bytes[end - 1] === 1) end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-360",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "while (end > at && bytes[end - 1] === 0) end -= 1;",
+      "replacement": "while (end > at && bytes[end - 1] === 0) end -= 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-361",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const p = at + k * type.bytes;",
+      "replacement": "const p = at - k * type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-362",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const p = at + k * type.bytes;",
+      "replacement": "const p = at + k / type.bytes;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-363",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (type.kind === \"int64\" || type.kind === \"tt2000\") out.push(view.getBigInt64(p, littleEndian).toString());",
+      "replacement": "if (type.kind !== \"int64\" || type.kind === \"tt2000\") out.push(view.getBigInt64(p, littleEndian).toString());",
+      "equivalent": null
+    },
+    {
+      "id": "cr-364",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (type.kind === \"int64\" || type.kind === \"tt2000\") out.push(view.getBigInt64(p, littleEndian).toString());",
+      "replacement": "if (type.kind === \"int64\" || type.kind !== \"tt2000\") out.push(view.getBigInt64(p, littleEndian).toString());",
+      "equivalent": null
+    },
+    {
+      "id": "cr-365",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (type.kind === \"int64\" || type.kind === \"tt2000\") out.push(view.getBigInt64(p, littleEndian).toString());",
+      "replacement": "if (type.kind === \"int64\" && type.kind === \"tt2000\") out.push(view.getBigInt64(p, littleEndian).toString());",
+      "equivalent": null
+    },
+    {
+      "id": "cr-366",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"epoch16\") out.push(shown(view.getFloat64(p, littleEndian)), shown(view.getFloat64(p + 8, littleEndian)));",
+      "replacement": "else if (type.kind !== \"epoch16\") out.push(shown(view.getFloat64(p, littleEndian)), shown(view.getFloat64(p + 8, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-367",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"epoch16\") out.push(shown(view.getFloat64(p, littleEndian)), shown(view.getFloat64(p + 8, littleEndian)));",
+      "replacement": "else if (type.kind === \"epoch16\") out.push(shown(view.getFloat64(p, littleEndian)), shown(view.getFloat64(p - 8, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-368",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"epoch16\") out.push(shown(view.getFloat64(p, littleEndian)), shown(view.getFloat64(p + 8, littleEndian)));",
+      "replacement": "else if (type.kind === \"epoch16\") out.push(shown(view.getFloat64(p, littleEndian)), shown(view.getFloat64(p + 9, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-369",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "replacement": "else if (type.kind !== \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-370",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "replacement": "else if (type.kind === \"float\" || type.kind !== \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-371",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "replacement": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes !== 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-372",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "replacement": "else if (type.kind === \"float\" && type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-373",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 4 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "replacement": "else if (type.kind === \"float\" || type.kind === \"epoch\") out.push(shown(type.bytes === 5 ? view.getFloat32(p, littleEndian) : view.getFloat64(p, littleEndian)));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-374",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.bytes === 1) out.push(type.kind === \"int\" ? view.getInt8(p) : view.getUint8(p));",
+      "replacement": "else if (type.bytes !== 1) out.push(type.kind === \"int\" ? view.getInt8(p) : view.getUint8(p));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-375",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.bytes === 1) out.push(type.kind === \"int\" ? view.getInt8(p) : view.getUint8(p));",
+      "replacement": "else if (type.bytes === 1) out.push(type.kind !== \"int\" ? view.getInt8(p) : view.getUint8(p));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-376",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.bytes === 1) out.push(type.kind === \"int\" ? view.getInt8(p) : view.getUint8(p));",
+      "replacement": "else if (type.bytes === 2) out.push(type.kind === \"int\" ? view.getInt8(p) : view.getUint8(p));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-377",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.bytes === 2) out.push(type.kind === \"int\" ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian));",
+      "replacement": "else if (type.bytes !== 2) out.push(type.kind === \"int\" ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-378",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.bytes === 2) out.push(type.kind === \"int\" ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian));",
+      "replacement": "else if (type.bytes === 2) out.push(type.kind !== \"int\" ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-379",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else if (type.bytes === 2) out.push(type.kind === \"int\" ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian));",
+      "replacement": "else if (type.bytes === 3) out.push(type.kind === \"int\" ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-380",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "else out.push(type.kind === \"int\" ? view.getInt32(p, littleEndian) : view.getUint32(p, littleEndian));",
+      "replacement": "else out.push(type.kind !== \"int\" ? view.getInt32(p, littleEndian) : view.getUint32(p, littleEndian));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-381",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const dataType = CDF_TYPES.get(view.getInt32(aedr.at + 24));",
+      "replacement": "const dataType = CDF_TYPES.get(view.getInt32(aedr.at - 24));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-382",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const dataType = CDF_TYPES.get(view.getInt32(aedr.at + 24));",
+      "replacement": "const dataType = CDF_TYPES.get(view.getInt32(aedr.at + 25));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-383",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (dataType === undefined) throw input(`an entry of ${from} gives the unknown data type ${view.getInt32(aedr.at + 24)}`);",
+      "replacement": "if (dataType !== undefined) throw input(`an entry of ${from} gives the unknown data type ${view.getInt32(aedr.at + 24)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-384",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const elements = view.getInt32(aedr.at + 32);",
+      "replacement": "const elements = view.getInt32(aedr.at - 32);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-385",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const elements = view.getInt32(aedr.at + 32);",
+      "replacement": "const elements = view.getInt32(aedr.at + 33);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-386",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (elements < 1) throw input(`an entry of ${from} gives the element count ${elements}`);",
+      "replacement": "if (elements <= 1) throw input(`an entry of ${from} gives the element count ${elements}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-387",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (elements < 1) throw input(`an entry of ${from} gives the element count ${elements}`);",
+      "replacement": "if (elements < 2) throw input(`an entry of ${from} gives the element count ${elements}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-388",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (elements > MAX_ENTRY_ELEMENTS) throw limit(`an entry of ${from} has ${elements} elements; the limit is ${MAX_ENTRY_ELEMENTS}`);",
+      "replacement": "if (elements >= MAX_ENTRY_ELEMENTS) throw limit(`an entry of ${from} has ${elements} elements; the limit is ${MAX_ENTRY_ELEMENTS}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-389",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(aedr, 56 + elements * dataType.bytes);",
+      "replacement": "need(aedr, 56 - elements * dataType.bytes);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-390",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(aedr, 56 + elements * dataType.bytes);",
+      "replacement": "need(aedr, 56 + elements / dataType.bytes);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-391",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "need(aedr, 56 + elements * dataType.bytes);",
+      "replacement": "need(aedr, 57 + elements * dataType.bytes);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-392",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "entries.push({ entry: view.getInt32(aedr.at + 28), type: dataType.name, value: valueAt(dataType, aedr.at + 56, elements) });",
+      "replacement": "entries.push({ entry: view.getInt32(aedr.at - 28), type: dataType.name, value: valueAt(dataType, aedr.at + 56, elements) });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-393",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "entries.push({ entry: view.getInt32(aedr.at + 28), type: dataType.name, value: valueAt(dataType, aedr.at + 56, elements) });",
+      "replacement": "entries.push({ entry: view.getInt32(aedr.at + 28), type: dataType.name, value: valueAt(dataType, aedr.at - 56, elements) });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-394",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "entries.push({ entry: view.getInt32(aedr.at + 28), type: dataType.name, value: valueAt(dataType, aedr.at + 56, elements) });",
+      "replacement": "entries.push({ entry: view.getInt32(aedr.at + 29), type: dataType.name, value: valueAt(dataType, aedr.at + 56, elements) });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-395",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "entries.push({ entry: view.getInt32(aedr.at + 28), type: dataType.name, value: valueAt(dataType, aedr.at + 56, elements) });",
+      "replacement": "entries.push({ entry: view.getInt32(aedr.at + 28), type: dataType.name, value: valueAt(dataType, aedr.at + 57, elements) });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-396",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(aedr.at + 12, from);",
+      "replacement": "offset = offsetAt(aedr.at - 12, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-397",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(aedr.at + 12, from);",
+      "replacement": "offset = offsetAt(aedr.at + 13, from);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-398",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let strays = 0;",
+      "replacement": "let strays = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-399",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let walked = 0;",
+      "replacement": "let walked = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-400",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let offset = offsetAt(gdr.at + 28, \"the GDR\");",
+      "replacement": "let offset = offsetAt(gdr.at - 28, \"the GDR\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-401",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "let offset = offsetAt(gdr.at + 28, \"the GDR\");",
+      "replacement": "let offset = offsetAt(gdr.at + 29, \"the GDR\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-402",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (walked >= attributeCount) throw input(`the list of the ADR records has more than ${attributeCount} record(s), the count of the GDR`);",
+      "replacement": "if (walked > attributeCount) throw input(`the list of the ADR records has more than ${attributeCount} record(s), the count of the GDR`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-403",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "walked += 1;",
+      "replacement": "walked -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-404",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "walked += 1;",
+      "replacement": "walked += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-405",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const scope = view.getInt32(adr.at + 28);",
+      "replacement": "const scope = view.getInt32(adr.at - 28);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-406",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const scope = view.getInt32(adr.at + 28);",
+      "replacement": "const scope = view.getInt32(adr.at + 29);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-407",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope < 1 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "replacement": "if (scope <= 1 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-408",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope < 1 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "replacement": "if (scope < 1 || scope >= 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-409",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope < 1 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "replacement": "if (scope < 1 && scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-410",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope < 1 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "replacement": "if (scope < 2 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-411",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope < 1 || scope > 4) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "replacement": "if (scope < 1 || scope > 5) throw input(`${owner} gives the unknown scope ${scope}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-412",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const name = nameAt(adr.at + 68, owner);",
+      "replacement": "const name = nameAt(adr.at - 68, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-413",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const name = nameAt(adr.at + 68, owner);",
+      "replacement": "const name = nameAt(adr.at + 69, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-414",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const lists = { r: readEntries(offsetAt(adr.at + 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "replacement": "const lists = { r: readEntries(offsetAt(adr.at - 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-415",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const lists = { r: readEntries(offsetAt(adr.at + 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "replacement": "const lists = { r: readEntries(offsetAt(adr.at + 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at - 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-416",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const lists = { r: readEntries(offsetAt(adr.at + 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "replacement": "const lists = { r: readEntries(offsetAt(adr.at + 21, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-417",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "const lists = { r: readEntries(offsetAt(adr.at + 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 48, `the attribute ${name}`), AZ_EDR, name) };",
+      "replacement": "const lists = { r: readEntries(offsetAt(adr.at + 20, `the attribute ${name}`), AGR_EDR, name), z: readEntries(offsetAt(adr.at + 49, `the attribute ${name}`), AZ_EDR, name) };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-418",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope === 1 || scope === 3) {",
+      "replacement": "if (scope !== 1 || scope === 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-419",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope === 1 || scope === 3) {",
+      "replacement": "if (scope === 1 || scope !== 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-420",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope === 1 || scope === 3) {",
+      "replacement": "if (scope === 1 && scope === 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-421",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope === 1 || scope === 3) {",
+      "replacement": "if (scope === 2 || scope === 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-422",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (scope === 1 || scope === 3) {",
+      "replacement": "if (scope === 1 || scope === 4) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-423",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (variable !== undefined) {",
+      "replacement": "if (variable === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-424",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (strays === 0) firstStray = `an entry of the attribute ${name} for the ${kind}Variable ${entry.entry}`;",
+      "replacement": "if (strays !== 0) firstStray = `an entry of the attribute ${name} for the ${kind}Variable ${entry.entry}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-425",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (strays === 0) firstStray = `an entry of the attribute ${name} for the ${kind}Variable ${entry.entry}`;",
+      "replacement": "if (strays === 1) firstStray = `an entry of the attribute ${name} for the ${kind}Variable ${entry.entry}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-426",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "strays += 1;",
+      "replacement": "strays -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-427",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "strays += 1;",
+      "replacement": "strays += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-428",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(adr.at + 12, owner);",
+      "replacement": "offset = offsetAt(adr.at - 12, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-429",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "offset = offsetAt(adr.at + 12, owner);",
+      "replacement": "offset = offsetAt(adr.at + 13, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-430",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (walked < attributeCount) throw input(`the list of the ADR records has ${walked} record(s); the GDR gives the count ${attributeCount}`);",
+      "replacement": "if (walked <= attributeCount) throw input(`the list of the ADR records has ${walked} record(s); the GDR gives the count ${attributeCount}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-431",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (strays > 0) warnings.push(`${strays} entries of variable attributes name a variable that the file does not have; the first is ${firstStray}`);",
+      "replacement": "if (strays >= 0) warnings.push(`${strays} entries of variable attributes name a variable that the file does not have; the first is ${firstStray}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-432",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "if (strays > 0) warnings.push(`${strays} entries of variable attributes name a variable that the file does not have; the first is ${firstStray}`);",
+      "replacement": "if (strays > 1) warnings.push(`${strays} entries of variable attributes name a variable that the file does not have; the first is ${firstStray}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-433",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) === 0, attributes, variables, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-434",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at - 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-435",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at - 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-436",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at + 25), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-437",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 45), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-438",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 2) !== 0, attributes, variables, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-439",
+      "file": "src/cdf/records.ts",
+      "test": "test/unit/cdf-records.test.ts",
+      "original": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 0, attributes, variables, warnings };",
+      "replacement": "return { version, release: view.getInt32(cdr.at + 24), increment: view.getInt32(cdr.at + 44), littleEndian, rowMajority: (flags & 1) !== 1, attributes, variables, warnings };",
+      "equivalent": null
+    }
+  ]
+}

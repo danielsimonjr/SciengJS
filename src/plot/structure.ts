@@ -33,7 +33,7 @@ function axisOf(id: string, layout: Rec): PlotAxis {
   const config = rec(layout[axisKey(id)]);
   const title = text(rec(config.title).text);
   const range = Array.isArray(config.range) && config.range.length === 2 ? ([config.range[0], config.range[1]] as [number, number]) : undefined;
-  return { id, type: config.type === "log" ? "log" : "linear", ...(title === undefined ? {} : { title }), ...(range === undefined ? {} : { range }) };
+  return { id, type: config.type === "log" ? "log" : "linear", ...(config.type === "date" ? { type: "date" as const } : {}), ...(title === undefined ? {} : { title }), ...(range === undefined ? {} : { range }) };
 }
 
 /**
