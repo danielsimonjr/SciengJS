@@ -282,13 +282,16 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 One function, `returnedWarning` in `src/diagnostics.ts`, writes each warning that the engine returns. The function applies at the API boundary, to the field `warnings` and to the `W_STAGE` diagnostics of `render` and `renderAll`. The function also applies to each diagnostic of `check` with the severity `warning`. A stage writes its warnings as before.
 
-- Each control character (U+0000 to U+001F and U+007F to U+009F) becomes an escape. The line feed is a control character.
-- Each bidirectional control character (U+061C, U+200E, U+200F, U+202A to U+202E and U+2066 to U+2069) becomes an escape.
-- Each tag character (U+E0000 to U+E007F) becomes an escape.
+- Each character of these sets becomes an escape. The rule names each set by a Unicode property, not by a list of ranges:
+  - each control character (U+0000 to U+001F and U+007F to U+009F). The line feed is a control character.
+  - each character with the property `Default_Ignorable_Code_Point`, for example a zero width character or a Hangul filler. The variation selectors (U+FE00 to U+FE0F and U+E0100 to U+E01EF) are in the set. The tag characters (U+E0000 to U+E007F) are in the set too.
+  - each format character, with the general category `Cf`. The bidirectional control characters are format characters.
+  - the line separator U+2028 and the paragraph separator U+2029.
 - The escape of a character in the Basic Multilingual Plane is `\u` and four hexadecimal digits in upper case, for example `\u000A`. The escape of a character outside that plane is `\u{`, the hexadecimal digits and `}`, for example `\u{E0041}`.
 - The function changes no other character. A backslash stays as it is.
-- After the escapes, a text of more than 512 code points keeps its first code points and gets ` [N more]`. N is the number of code points that the function removed. The cut does not divide an escape, so the kept text can have fewer than 512 code points.
+- After the escapes, a text of more than 512 code points keeps its first code points and gets ` [N more]`. N is the number of code points that the function removed. The kept text leaves space for ` [N more]`, so the full text has 512 code points or fewer. The cut does not divide an escape, so the full text can have fewer than 512 code points.
 - A warning with no such character and with 512 code points or fewer does not change.
+- The output holds no character of the sets and has 512 code points or fewer. Thus a second pass of the function does not change the output. A test checks each code point and a set of generated texts.
 - A diagnostic of `check` with the severity `error` keeps the message of the `RenderError` that a render gives. The function does not apply to it.
 
 #### SARIF output
@@ -2192,6 +2195,7 @@ The reader checks each limit before the layout runs. A source over a limit rejec
 - the characters of one name: 255, and the characters of one text: 4096;
 - the depth of the inserts: 16 blocks;
 - the size of the expansion: 500 000. Each copy of an insert counts 1, each drawn entity counts 1, each vertex counts 1 and each line of a text counts 1. The expansion checks the limit while it runs. Thus a small file with nested inserts cannot make a very large drawing.
+- the bytes of the text that the expansion puts in the drawing: 10 485 760 (10 MiB, the default of `maxSourceBytes`). Each copy of a text adds the UTF-8 bytes of its text. A copy counts 1 against the size of the expansion, but its text can have 4096 characters. Thus this limit keeps the SVG of a small file small. A text on a layer that does not draw adds 0. The expansion checks the limit while it runs, before the engine writes the SVG. A drawing with no insert stays in this limit when its source is in the default limit of the source.
 
 The limit `maxSourceBytes` and the time limit of the render apply as for each input. The work of the reader is linear in the length of the source.
 
@@ -3906,9 +3910,18 @@ Each layout of this section is not verified against the specification text. Each
 - HTML to Markdown:
   - `parse5` parses the document. The option `browser: true` first loads the page in the browser stage. The converter then reads the DOM after the page scripts run.
   - The output is GitHub Flavored Markdown: headings, lists, task lists, tables, fenced code with its language, footnotes, links and images.
+  - A Markdown reader must read the output as the converter means it. A reader in the CommonMark mode or in the GFM mode must find no link and no image that the rules below refuse. The reader must find no HTML element and no event attribute. A test reads the output with `marked` in the two modes, and it reads the HTML of `marked` with `parse5`. The test reads the pages of the test cases and a generated set of pages.
   - A block with a `data-scieng-source` attribute becomes a fenced block of its source. The fence language is the block type, for example ` ```mermaid ` or ` ```tikz `. The round trip of a scieng page is exact.
   - The fence language of a code block comes from a `language-X` class of its `code` element. The converter keeps a language only when it holds only letters, digits, `_`, `+`, `.`, `#` and `-`. A backtick in the info string breaks a fence. For any other language, the fence has no language, and the converter gives no warning.
-  - Math with a MathML `annotation` of type `application/x-tex` becomes `$…$` or `$$…$$`. Other rendered math keeps its text.
+  - Math with a MathML `annotation` of type `application/x-tex` becomes `$…$` or `$$…$$`. A reader with no math reads the TeX as Markdown. So the converter writes the TeX as follows. TeX ignores a space in math.
+    - The TeX is on one line, with no TeX comment.
+    - A TeX with a backtick becomes an escaped text with its markers. In the text of a link, a TeX with an escaped bracket becomes an escaped text with its markers too.
+    - A bracket with no partner in the formula becomes `\lbrack` or `\rbrack`. TeX reads them as the same bracket.
+    - A space goes after each `<`, in `](` and after a `!` before a bracket. A space also goes after the colon of an `http`, `https` or `ftp` URL and before the dot after `www`. A `~` with no backslash before it gets a space at each side.
+  - Other rendered math keeps its text, as an escaped text.
+  - Inline code: no code span holds a backtick. Each backtick of the code is an escaped backtick between two code spans. A code span that ends with a backslash, or that starts and ends with a space, gets a space at each edge. A zero width space (`&#8203;`) goes between two code spans that touch. A line end in the code becomes a space. In a table cell, each `|` after an even count of backslashes gets a backslash.
+  - Each carriage return of a code block becomes a line feed.
+  - In a text, the converter escapes the colon of an `http`, `https` or `ftp` URL and the dot after `www`. So a GFM reader makes no link of a URL in a text.
   - An inline SVG becomes an asset file and an image link. The converter writes the SVG as XML: each text and each attribute value is escaped, and each comment goes.
   - The converter writes the namespace declarations itself, because an HTML parser ignores them in the source.
   - The asset goes through `sanitizeSvg`. Each warning of the sanitiser comes out with the name of the asset. An SVG that the sanitiser rejects gives no asset and a warning.
@@ -3916,9 +3929,12 @@ Each layout of this section is not verified against the specification text. Each
   - An image keeps its URL only when the URL is a fragment, a relative path, an `http` or `https` URL, or an image data URL. The image data URLs are `data:image/png`, `jpeg`, `gif` and `webp`. Each other image becomes its alt text, with a warning.
   - The check reads the scheme of a URL as a browser does: with no ASCII whitespace and no control character, in lower case. The link rule of the SVG output and of the Markdown output is one function, `linkUrlAllowed` in `src/svg/safe.ts`.
   - Each of the two warnings comes once for a page.
-  - The check reads the URL as `parse5` gives it. The converter writes each backslash of the URL as `\\` and each `&` as `&amp;`. It percent-encodes each control character (U+0000 to U+001F and U+007F), for example a tab as `%09`. So a CommonMark reader decodes the URL that the check read.
-  - The converter escapes the label of a footnote. A `(` directly after a `]` of the output is escaped too. So a footnote reference and the text after it cannot make a link.
-  - The option `downloadImages: true` saves each image as an asset, and the image link names the asset. The download follows the network rules of the configuration.
+  - The check reads the URL as `parse5` gives it. The converter writes each backslash of the URL as `\\` and each `&` as `&amp;`. It percent-encodes each control character, each white space character, `<` and `>`, for example a tab as `%09`. A paren, a bracket, a backtick and a `~` get a backslash. The colon of an `http`, `https` or `ftp` URL and the dot after `www` get a backslash too. A destination has no angle brackets, and an empty destination is `<>`. In a table cell, each `|` of a destination gets a backslash. So a CommonMark reader decodes the URL that the check read.
+  - In the text of a link and in an alt text, each bracket is a character reference (`&#91;` or `&#93;`). Each `"` of an alt text is `&quot;`. A link in the text of a link becomes its text, with no warning.
+  - The converter escapes the label of a footnote, and the label is on one line. A `(` or a `:` directly after a `]` of the output gets a backslash. A `[` directly after a `]` with no backslash gets a space before it. A `!` directly before a `[` gets a backslash. So a footnote reference and the text next to it cannot make a link, an image or a definition.
+  - A reader with no footnotes reads a footnote definition `[^label]: text` as a link reference definition. The converter reads the first word of the footnote text as such a reader reads a destination. It decodes each escape and each character reference. Then the converter applies the link rule to the URL. When the link rule refuses the URL, the `:` gets a backslash, so the line is not a definition. The converter then gives a warning.
+  - The option `downloadImages: true` saves each image as an asset, and the image link names the asset. The download follows the network rules of the configuration. The scheme of a `data:` URL has no case, so `DATA:` is the same scheme.
+  - An SVG image (`image/svg+xml`) from a data URL or from a download goes through `sanitizeSvg` before the engine saves it, as an inline SVG does. Each warning of the sanitiser comes out with the name of the asset. The engine does not save an SVG that the sanitiser rejects. The engine also does not save an SVG that is not UTF-8 text. The image then keeps its URL, and the converter gives a warning.
   - A remote download uses http or https only. An image with another URL gives a warning and no download, and the image rule above then applies. The engine follows a maximum of three redirects. Each hop must resolve to public addresses only: the engine refuses loopback, private, link-local and unspecified addresses. The reply must have an `image/*` type. The download must be in the limits `imageTimeoutMs` and `maxImageBytes`. A refused download keeps the URL of the image and gives a warning.
   - Invariant I5: the fetcher refuses each address that is not public. One table, `src/html/address.ts`, holds the blocked ranges. It covers the IANA special-purpose registries of IPv4 and IPv6, multicast, the reserved range 240/4 and the limited broadcast address. It also covers the NAT64 prefixes 64:ff9b::/96 and 64:ff9b:1::/48, the IPv4-compatible range ::/96, Teredo (in 2001::/23), unique-local, link-local, site-local and the documentation ranges. For an IPv4-mapped address (::ffff:0:0/96) and a 6to4 address (2002::/16), the IPv4 address in it decides.
   - The fetcher checks the address that the connection uses. A host name is resolved once, by the lookup of the connection, and the connection uses an address that passed the check. An IP address is checked before the request. The check applies to each redirect hop.
@@ -4299,7 +4315,9 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A page can hold an SVG inline, and then an HTML parser reads the SVG. So the output must give the same elements to an XML reader and to an HTML parser. The HTML parser reads the content of a `foreignObject` in the insertion mode of the host element of the page. So the output must give the same elements in each host element. An SVG with only allowed markup and no CDATA section comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
 
-- An element that is not an SVG drawing element or an animation element (for example `script`, `iframe` or `set`), with its content. The animation elements are `animate`, `animateTransform` and `animateMotion`. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
+- An element that is not an SVG drawing element or an animation element (for example `script`, `iframe` or `set`), with its content. The animation elements are `animate`, `animateTransform` and `animateMotion`. In a `foreignObject`, only plain XHTML text elements stay. They are `div`, `span`, `p`, `br`, `b`, `i`, `em`, `strong`, `u`, `s`, `sub`, `sup`, `small`, `code`, `pre`, `ul`, `ol`, `li` and `hr`. Each other XHTML element goes, for example `img`, `form`, `video`, `audio`, `object`, `embed`, `table` and its parts, and `a`.
+  - A table and its parts go, because an HTML parser in a table of the page reads them by the rules of the table. No stage of the engine writes a table in a `foreignObject`.
+  - An XHTML `a` goes, because an HTML parser in a link of the page closes that link at the `a`. An SVG `a` stays, with the hyperlink rule below.
 - An animation element whose `attributeName` is not a geometry attribute or a presentation attribute of a drawing, with its content. Geometry attributes are position, size, radius, path, points, view box, transform and offset. Presentation attributes are colour, opacity, stroke, fill, font, visibility, display, clip path, mask, filter and markers. A reference (`href`, `xlink:href`), a style (`style`, `class`), an identity (`id`), an event and an attribute of an animation element are never animated. The values `from`, `to`, `by` and `values` of an animation follow the CSS rule below, as the static value of the same attribute does.
 - An event handler attribute (a name that starts with `on`) and each attribute that is not on the allow-list. `data-` and `aria-` attributes stay.
 - A hyperlink (`href` of `a`) other than a fragment, a relative path, or an `http`, `https` or `mailto` URL. The check reads the URL after the references are decoded and the whitespace and control characters are removed.
@@ -4314,19 +4332,21 @@ The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-form
 - In a `foreignObject`, an XHTML element that an HTML parser puts in another place, with its content. The rules below keep each XHTML element in the place that both readers give it:
   - An element directly in the `foreignObject` needs an `xmlns` attribute with the XHTML namespace. Without the attribute, an XML reader puts the element in the SVG namespace.
   - A `br` or an `hr` has no end tag. An HTML parser reads the end tag `</br>` as one more `br`.
-  - A `thead` or a `tbody` is a child of a `table`. A `tr` is a child of a `thead` or a `tbody`. A `td` or a `th` is a child of a `tr`.
-  - A `table` holds only a `thead` or a `tbody`. A `thead` or a `tbody` holds only a `tr`. A `tr` holds only a `td` or a `th`. An HTML parser adds, closes or moves each other child.
-  - A `table` in a `td` or a `th` stays.
-  - A `p` holds only the phrasing elements, at each depth: `span`, `br`, `b`, `i`, `em`, `strong`, `u`, `s`, `sub`, `sup`, `small`, `code` and `a`. An HTML parser closes the `p` at each other element.
-  - An `li` is a child of a `ul` or an `ol`. An `a` is not in an `a`. An HTML parser closes the open `li` or `a` at such a start tag.
+  - A `p` holds only the phrasing elements, at each depth: `span`, `br`, `b`, `i`, `em`, `strong`, `u`, `s`, `sub`, `sup`, `small` and `code`. An HTML parser closes the `p` at each other element.
+  - An `li` is a child of a `ul` or an `ol`. An HTML parser closes the open `li` at such a start tag.
 - A processing instruction other than the XML declaration. An XML declaration that does not follow the XML 1.0 grammar rejects with `E_INPUT`. A DOCTYPE with an internal subset rejects too.
+- A comment that holds `--`, or that ends with `-` as in `<!--a--->`, rejects with `E_INPUT`. XML 1.0 forbids both, so an XML reader does not read such a file.
 
 The sanitiser also changes two items that an HTML parser reads in another way:
 
 - Each CDATA section becomes escaped text.
 - In a `foreignObject`, each empty element other than `br` and `hr` gets an end tag. An HTML parser keeps such an element open.
 
-A test reads each output of the corpus and of each test case with the XML reader of the engine and with `parse5`. `parse5` reads each output in nine host elements: `body`, `div`, `p`, `li`, `a`, `b`, `td`, `th` and `caption`. The test reads the output as a fragment in the context of the host, and in a page with the host open. In each reading, the HTML parser must find one `svg` element. The tree of its elements must be the tree of the XML reader: the same namespaces, names and attribute names.
+A test reads each output of the corpus and of each test case with the XML reader of the engine and with `parse5`. `parse5` reads each output in fifteen host elements: `body`, `div`, `p`, `li`, `a`, `b`, `td`, `th`, `caption`, `table`, `tbody`, `thead`, `tfoot`, `tr` and `colgroup`. The test reads the output as a fragment in the context of the host, and in a page with the host open. In each reading, the HTML parser must find one `svg` element. The tree of its elements must be the tree of the XML reader: the same namespaces, names and attribute names.
+
+- In a page, HTML permits no `svg` in a `table`, a `tbody`, a `thead`, a `tfoot`, a `tr` or a `colgroup`. The HTML parser moves the `svg` to the place before the table. The test finds the `svg` there, and the table holds only the elements that open the host.
+- A fragment parser in the context of a `colgroup` drops each tag and each text of the `svg`. The test checks that no element and no text stays.
+- In a page link, the text after the `svg` stays in the link.
 
 The warnings of one pass have limits:
 
