@@ -107,6 +107,10 @@ const MOLECULE = {
   style: oneOf(MOLECULE_STYLES, "The style of the drawing. `ball-stick` draws small spheres and thin bonds. `spacefill` draws spheres of the display radius and no bond. `stick` draws thick bonds. The default is `ball-stick`, or `stick` for more than 2000 atoms."),
   hydrogens: bool("Shows the hydrogen atoms and their bonds. The default is `true`."),
 } as const;
+const PDB = {
+  ...MOLECULE,
+  water: bool("Shows the atoms of the water molecules (the residue `HOH`) and their bonds. The default is `false`."),
+} as const;
 /** The views of a DMN render. */
 export const DMN_VIEWS = ["auto", "diagram", "table"] as const;
 /** The longest value of the option `decision` of a DMN render, in characters. */
@@ -426,6 +430,11 @@ export const OPTION_TABLE = freezeDeep({
   "xyz:webp": { ...MODEL_PNG, quality: QUALITY, ...MOLECULE },
   "xyz:jpeg": { ...MODEL_PNG, quality: QUALITY, ...MOLECULE },
   "xyz:glb": MOLECULE,
+  "pdb:html": PDB,
+  "pdb:png": { ...MODEL_PNG, ...PDB },
+  "pdb:webp": { ...MODEL_PNG, quality: QUALITY, ...PDB },
+  "pdb:jpeg": { ...MODEL_PNG, quality: QUALITY, ...PDB },
+  "pdb:glb": PDB,
   "html:png": HTML_PNG,
   "html:webp": { ...HTML_PNG, quality: QUALITY },
   "html:jpeg": { ...HTML_PNG, quality: QUALITY },

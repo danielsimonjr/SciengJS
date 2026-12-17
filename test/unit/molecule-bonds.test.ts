@@ -194,14 +194,15 @@ describe("the bonds of a molecule", () => {
     expect(out.explicit).toBe(0);
   });
 
-  test("explicit bonds come first, and a computed bond needs two atoms with no explicit bond", () => {
+  test("explicit bonds come first, and a computed bond needs an atom with no explicit bond", () => {
     // A chain of five carbon atoms. The source gives the bond of the atoms 0 and 1, and a long bond of the atoms 0 and 4.
     const atoms = [0, 1.5, 3, 4.5, 6].map((x) => atom("C", x));
     const out = moleculeBonds({ type: "pdb", atoms, explicitBonds: [[0, 1], [0, 4]], warnings: [] });
-    expect(out.bonds).toEqual([[0, 1], [0, 4], [2, 3]]);
+    expect(out.bonds).toEqual([[0, 1], [0, 4], [1, 2], [2, 3], [3, 4]]);
     expect(out.explicit).toBe(2);
-    // The first atom of an explicit bond and its second atom each stop a computed bond.
-    expect(moleculeBonds({ type: "pdb", atoms, explicitBonds: [[0, 4]], warnings: [] }).bonds).toEqual([[0, 4], [1, 2], [2, 3]]);
-    expect(moleculeBonds({ type: "pdb", atoms, explicitBonds: [[1, 2]], warnings: [] }).bonds).toEqual([[1, 2], [3, 4]]);
+    // Two atoms that each have an explicit bond get no computed bond: the atoms 1 and 2, and the atoms 2 and 3.
+    expect(moleculeBonds({ type: "pdb", atoms, explicitBonds: [[1, 3], [2, 4]], warnings: [] }).bonds).toEqual([[1, 3], [2, 4], [0, 1]]);
+    expect(moleculeBonds({ type: "pdb", atoms, explicitBonds: [[0, 2], [1, 3]], warnings: [] }).bonds).toEqual([[0, 2], [1, 3], [3, 4]]);
+    expect(moleculeBonds({ type: "pdb", atoms, explicitBonds: [[0, 2], [1, 4]], warnings: [] }).bonds).toEqual([[0, 2], [1, 4], [2, 3], [3, 4]]);
   });
 });

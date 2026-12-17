@@ -1,0 +1,22 @@
+HEADER    PEPTIDE                                 17-DEC-26   XXXX
+TITLE     ALANYLGLYCINE WITH A ZINC ION AND A WATER MOLECULE,
+TITLE    2 WRITTEN BY HAND FOR THE CORPUS
+REMARK   1 THE COLUMNS 77 AND 78 ARE BLANK IN SOME RECORDS.
+ATOM      1  N   ALA A   1       0.000   0.000   0.000  1.00 10.00           N
+ATOM      2  H   ALA A   1      -0.500  -0.850   0.000  1.00 10.00
+ATOM      3  CA  ALA A   1       1.458   0.000   0.000  1.00 10.00
+ATOM      4  C   ALA A   1       2.009   1.420   0.000  1.00 10.00           C
+ATOM      5  O   ALA A   1       1.251   2.390   0.000  1.00 10.00           O
+ATOM      6  CB AALA A   1       1.988  -0.773  -1.199  1.00 10.00           C
+ATOM      7  CB BALA A   1       1.988  -0.773   1.199  1.00 10.00           C
+ATOM      8  N   GLY A   2       3.332   1.536   0.000  1.00 10.00           N
+ATOM      9  CA  GLY A   2       3.970   2.840   0.000  1.00 10.00           C
+ATOM     10  C   GLY A   2       5.490   2.700   0.000  1.00 10.00           C
+ATOM     11  O   GLY A   2       6.020   1.580   0.000  1.00 10.00           O
+ATOM     12  OXT GLY A   2       6.200   3.780   0.000  1.00 10.00           O
+TER      13      GLY A   2
+HETATM   14 ZN    ZN A 101       8.100   4.300   0.000  1.00 10.00
+HETATM   15  O   HOH A 201       9.900   5.300   0.000  1.00 10.00           O
+CONECT   12   14
+CONECT   14   12   15
+END

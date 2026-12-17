@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 802
+  totalFiles: 804
   totalModules: 3
-  totalExports: 2402
+  totalExports: 2405
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -6622,6 +6622,10 @@ modules:
             - Molecule
             - MoleculeType
           typeOnly: true
+        - file: src/molecule/read-pdb.ts
+          imports:
+            - readPdb
+          typeOnly: false
         - file: src/molecule/read-xyz.ts
           imports:
             - readXyz
@@ -6656,6 +6660,10 @@ modules:
         - file: src/molecule/read-xyz.ts
           imports:
             - readXyz
+          typeOnly: false
+        - file: src/molecule/read-pdb.ts
+          imports:
+            - readPdb
           typeOnly: false
         - file: src/molecule/bonds.ts
           imports:
@@ -6703,6 +6711,7 @@ modules:
         - MoleculeCell
         - MoleculeType
         - readXyz
+        - readPdb
         - findBonds
         - moleculeBonds
         - BondSearch
@@ -6750,6 +6759,35 @@ modules:
         - checkAtomCount
         - unknownElementWarnings
         - symbolOf
+    src/molecule/read-pdb.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - isKnownElement
+            - normalizeSymbol
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - checkAtomCount
+            - cutText
+            - lineReader
+            - MAX_ATOMS
+            - MAX_TEXT_CHARS
+            - readCoordinate
+            - unknownElementWarnings
+            - Molecule
+            - MoleculeAtom
+          typeOnly: false
+      exports:
+        - MAX_EXPLICIT_BONDS_PER_ATOM
+        - readPdb
     src/molecule/read-xyz.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -17986,6 +18024,28 @@ modules:
             - UnitShape
           typeOnly: false
       exports: []
+    test/unit/molecule-pdb.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/molecule/bonds.ts
+          imports:
+            - moleculeBonds
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - MAX_ATOMS
+            - MAX_TEXT_CHARS
+          typeOnly: false
+        - file: src/molecule/read-pdb.ts
+          imports:
+            - readPdb
+          typeOnly: false
+      exports: []
     test/unit/molecule-xyz.test.ts:
       externalDependencies:
         - bun:test
@@ -21069,13 +21129,13 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 802
-  totalSourceFiles: 802
+  totalTypeScriptFiles: 804
+  totalSourceFiles: 804
   totalModules: 3
-  totalLinesOfCode: 111666
-  totalExports: 2402
-  entryRoots: 299
-  reachableFiles: 300
+  totalLinesOfCode: 112130
+  totalExports: 2405
+  entryRoots: 300
+  reachableFiles: 301
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
@@ -21083,7 +21143,7 @@ statistics:
   typeOnlyCircularDeps: 2
   totalTypeOnlyImports: 313
   noImporterFileCount: 8
-  unusedExportsCount: 118
+  unusedExportsCount: 119
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
@@ -21091,11 +21151,11 @@ statistics:
   typeOnlyFilesInCycles: 3
   totalClasses: 13
   totalInterfaces: 391
-  totalFunctions: 895
+  totalFunctions: 896
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 348
-  totalReExports: 651
+  totalConstants: 349
+  totalReExports: 652
 reachability:
   roots:
     - src/index.ts
@@ -21290,6 +21350,7 @@ reachability:
     - src/molecule/elements.ts
     - src/molecule/index.ts
     - src/molecule/model.ts
+    - src/molecule/read-pdb.ts
     - src/molecule/read-xyz.ts
     - src/molecule/render.ts
     - src/molecule/shapes.ts
@@ -21397,7 +21458,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 300
+  reachableCount: 301
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

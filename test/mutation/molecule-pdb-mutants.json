@@ -1,0 +1,636 @@
+{
+  "mutants": [
+    {
+      "id": "mp-1",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "export const MAX_EXPLICIT_BONDS_PER_ATOM = 16;",
+      "replacement": "export const MAX_EXPLICIT_BONDS_PER_ATOM = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-2",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "export const MAX_EXPLICIT_BONDS_PER_ATOM = 16;",
+      "replacement": "export const MAX_EXPLICIT_BONDS_PER_ATOM = 19;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-3",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const SERIAL = /^\\d+$/;",
+      "replacement": "const SERIAL = /^\\d+/;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-4",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const SERIAL = /^\\d+$/;",
+      "replacement": "const SERIAL = /^-?\\d+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-5",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const ELEMENT = /^[A-Za-z]{1,2}$/;",
+      "replacement": "const ELEMENT = /^[A-Za-z]{1,2}/;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-6",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const field = text.slice(76, 78).trim();",
+      "replacement": "const field = text.slice(76, 79).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-7",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const field = text.slice(76, 78).trim();",
+      "replacement": "const field = text.slice(77, 78).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-8",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const field = text.slice(76, 78).trim();",
+      "replacement": "const field = text.slice(76, 78);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-9",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    return normalizeSymbol(field);",
+      "replacement": "    return field;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-10",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const first = text.charAt(12);",
+      "replacement": "const first = text.charAt(13);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-11",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const second = text.charAt(13);",
+      "replacement": "const second = text.charAt(14);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-12",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
+      "replacement": "return isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-13",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
+      "replacement": "return hetero && isLetter(second) ? two : first.toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-14",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
+      "replacement": "return hetero && isLetter(second) && isKnownElement(two) ? two : first;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-15",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
+      "replacement": "return hetero && isKnownElement(two) ? two : first.toUpperCase();",
+      "equivalent": "The table holds no symbol with a character that is not a letter. Thus isKnownElement gives false for each pair whose second character is not a letter, and the check of the letter adds nothing."
+    },
+    {
+      "id": "mp-16",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if ((first === \" \" || (first >= \"0\" && first <= \"9\")) && isLetter(second)) return second.toUpperCase();",
+      "replacement": "if ((first === \" \" || (first >= \"0\" && first <= \"9\"))) return second.toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-17",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if ((first === \" \" || (first >= \"0\" && first <= \"9\")) && isLetter(second)) return second.toUpperCase();",
+      "replacement": "if (first === \" \" && isLetter(second)) return second.toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-18",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if ((first === \" \" || (first >= \"0\" && first <= \"9\")) && isLetter(second)) return second.toUpperCase();",
+      "replacement": "if ((first >= \"0\" && first <= \"9\") && isLetter(second)) return second.toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-19",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const record = text.slice(0, 6).trimEnd();",
+      "replacement": "const record = text.slice(0, 6);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-20",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const record = text.slice(0, 6).trimEnd();",
+      "replacement": "const record = text.slice(0, 5).trimEnd();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-21",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const record = text.slice(0, 6).trimEnd();",
+      "replacement": "const record = text.slice(0, 3).trimEnd();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-22",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    if (record === \"END\") break;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-23",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "      if (pastModel) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-24",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (text.length < 54) throw",
+      "replacement": "if (text.length < 55) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mp-25",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (text.length < 54) throw",
+      "replacement": "if (text.length < 53) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mp-26",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const location = text.charAt(16);",
+      "replacement": "const location = text.charAt(15);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-27",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (location !== \" \" && location !== \"A\") continue;",
+      "replacement": "if (location !== \" \") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-28",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (location !== \" \" && location !== \"A\") continue;",
+      "replacement": "if (location !== \"A\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-29",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (location !== \" \" && location !== \"A\") continue;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-30",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "      checkAtomCount(atoms.length + 1, line);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-31",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "      checkAtomCount(atoms.length + 1, line);\n",
+      "replacement": "      checkAtomCount(atoms.length, line);\n",
+      "equivalent": null
+    },
+    {
+      "id": "mp-32",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const x = readCoordinate(text.slice(30, 38).trim(), \"x\", line);",
+      "replacement": "const x = readCoordinate(text.slice(31, 38).trim(), \"x\", line);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-33",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const y = readCoordinate(text.slice(38, 46).trim(), \"y\", line);",
+      "replacement": "const y = readCoordinate(text.slice(38, 45).trim(), \"y\", line);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-34",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);",
+      "replacement": "const z = readCoordinate(text.slice(46, 55).trim(), \"z\", line);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-35",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);",
+      "replacement": "const z = readCoordinate(text.slice(46, 54).trim(), \"y\", line);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-36",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const element = elementOf(text, record === \"HETATM\", line);",
+      "replacement": "const element = elementOf(text, true, line);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-37",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const label = text.slice(12, 16).trim();",
+      "replacement": "const label = text.slice(12, 15).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-38",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const residue = text.slice(17, 20).trim();",
+      "replacement": "const residue = text.slice(17, 21).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-39",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const residue = text.slice(17, 20).trim();",
+      "replacement": "const residue = text.slice(16, 20).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-40",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const serial = text.slice(6, 11).trim();",
+      "replacement": "const serial = text.slice(6, 10).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-41",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (SERIAL.test(serial) && !bySerial.has(Number(serial))) bySerial.set",
+      "replacement": "if (SERIAL.test(serial)) bySerial.set",
+      "equivalent": null
+    },
+    {
+      "id": "mp-42",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (SERIAL.test(serial) && !bySerial.has(Number(serial))) bySerial.set",
+      "replacement": "if (!bySerial.has(Number(serial))) bySerial.set",
+      "equivalent": null
+    },
+    {
+      "id": "mp-43",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "...(label === \"\" ? {} : { label }), ...(residue === \"\" ? {} : { residue }) });",
+      "replacement": "...{ label }, ...(residue === \"\" ? {} : { residue }) });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-44",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "...(label === \"\" ? {} : { label }), ...(residue === \"\" ? {} : { residue }) });",
+      "replacement": "...(label === \"\" ? {} : { label }), ...{ residue } });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-45",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (text.length < 11) throw",
+      "replacement": "if (text.length < 10) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mp-46",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (text.length < 11) throw",
+      "replacement": "if (text.length < 12) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mp-47",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "for (let start = 6; start < 31; start += 5) {",
+      "replacement": "for (let start = 6; start < 26; start += 5) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-48",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "for (let start = 6; start < 31; start += 5) {",
+      "replacement": "for (let start = 6; start < 36; start += 5) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-49",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (field === \"\" && start > 6) continue;",
+      "replacement": "if (field === \"\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-50",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "for (let i = 1; i < serials.length; i++) pending.push([serials[0]!, serials[i]!, line]);",
+      "replacement": "for (let i = 2; i < serials.length; i++) pending.push([serials[0]!, serials[i]!, line]);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-51",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "for (let i = 1; i < serials.length; i++) pending.push([serials[0]!, serials[i]!, line]);",
+      "replacement": "for (let i = 1; i < serials.length; i++) pending.push([serials[i - 1]!, serials[i]!, line]);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-52",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (pending.length > MAX_EXPLICIT_BONDS_PER_ATOM * MAX_ATOMS) {",
+      "replacement": "if (pending.length > MAX_EXPLICIT_BONDS_PER_ATOM) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-53",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (models === 2) warnings.push",
+      "replacement": "if (models >= 2) warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "mp-54",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (models === 2) warnings.push",
+      "replacement": "if (models === 1) warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "mp-55",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "      if (models > 1) pastModel = true;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-56",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    } else if (record === \"ENDMDL\") {\n      pastModel = true;",
+      "replacement": "    } else if (record === \"ENDMDL\") {\n      pastModel = false;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-57",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "} else if (record === \"TITLE\" && titleChars < MAX_TEXT_CHARS) {",
+      "replacement": "} else if (titleChars < MAX_TEXT_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-58",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "} else if (record === \"TITLE\" && titleChars < MAX_TEXT_CHARS) {",
+      "replacement": "} else if (record === \"TITLE\" && titleChars < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-59",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const part = text.slice(10).trim();",
+      "replacement": "const part = text.slice(9).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "mp-60",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const part = text.slice(10).trim();",
+      "replacement": "const part = text.slice(10);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-61",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "      if (part !== \"\") {\n        titles.push(part);",
+      "replacement": "      {\n        titles.push(part);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-62",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (atoms.length === 0) throw inputError(Math.max(1, lines.line), \"the source has no ATOM or HETATM record that the engine reads\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-63",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "throw inputError(Math.max(1, lines.line), \"the source has no ATOM",
+      "replacement": "throw inputError(lines.line, \"the source has no ATOM",
+      "equivalent": null
+    },
+    {
+      "id": "mp-64",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    if (a === undefined || b === undefined) {",
+      "replacement": "    if (a === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-65",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    if (a === undefined || b === undefined) {",
+      "replacement": "    if (b === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-66",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "      if (!unknown) {\n",
+      "replacement": "      {\n",
+      "equivalent": null
+    },
+    {
+      "id": "mp-67",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "names the serial number ${a === undefined ? from : to},",
+      "replacement": "names the serial number ${from},",
+      "equivalent": null
+    },
+    {
+      "id": "mp-68",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    if (a === b) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-69",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const key = Math.min(a, b) * atoms.length + Math.max(a, b);",
+      "replacement": "const key = a * atoms.length + b;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-70",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const key = Math.min(a, b) * atoms.length + Math.max(a, b);",
+      "replacement": "const key = Math.min(a, b) + Math.max(a, b);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-71",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "    if (seen.has(key)) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-72",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "explicitBonds.push([Math.min(a, b), Math.max(a, b)]);",
+      "replacement": "explicitBonds.push([a, b]);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-73",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "if (explicitBonds.length > MAX_EXPLICIT_BONDS_PER_ATOM * atoms.length) {",
+      "replacement": "if (explicitBonds.length >= MAX_EXPLICIT_BONDS_PER_ATOM * atoms.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-74",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "explicitBonds.sort((p, q) => p[0] - q[0] || p[1] - q[1]);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-75",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "explicitBonds.sort((p, q) => p[0] - q[0] || p[1] - q[1]);",
+      "replacement": "explicitBonds.sort((p, q) => p[0] - q[0]);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-76",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "  warnings.push(...unknownElementWarnings(atoms));\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-77",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const title = cutText(titles.join(\" \"));",
+      "replacement": "const title = titles.join(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-78",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "const title = cutText(titles.join(\" \"));",
+      "replacement": "const title = cutText(titles.join(\"\"));",
+      "equivalent": null
+    },
+    {
+      "id": "mp-79",
+      "file": "src/molecule/read-pdb.ts",
+      "test": "test/unit/molecule-pdb.test.ts",
+      "original": "return { type: \"pdb\", ...(title === \"\" ? {} : { title }), atoms, explicitBonds, warnings };",
+      "replacement": "return { type: \"pdb\", ...{ title }, atoms, explicitBonds, warnings };",
+      "equivalent": null
+    }
+  ]
+}

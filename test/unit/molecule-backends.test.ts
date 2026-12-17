@@ -23,9 +23,9 @@ const render = (type: InputType, source: string, format: OutputFormat, options: 
   renderWithRegistry({ type, source, format, options }, config, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
 
 /** The molecule input types that this test file knows. A new type adds its rows to each table below. */
-const TYPES = ["xyz"] as const;
-const DRAWING_OPTIONS: Record<(typeof TYPES)[number], string[]> = { xyz: ["style", "hydrogens"] };
-const SAMPLE: Record<(typeof TYPES)[number], string> = { xyz: "water.xyz" };
+const TYPES = ["xyz", "pdb"] as const;
+const DRAWING_OPTIONS: Record<(typeof TYPES)[number], string[]> = { xyz: ["style", "hydrogens"], pdb: ["style", "hydrogens", "water"] };
+const SAMPLE: Record<(typeof TYPES)[number], string> = { xyz: "water.xyz", pdb: "peptide.pdb" };
 
 describe("the tables of the molecule input types", () => {
   test("each type goes to html, png, webp, jpeg and glb through the mesh stage and the browser stage", () => {
@@ -108,6 +108,54 @@ describe("xyz to glb", () => {
     const out = await renderGlb(request("xyz", lines.join("\n"), "glb", { style: "spacefill" }));
     expect(glbSummary(out.bytes).triangles).toBe(4000 * 80);
   });
+});
+
+describe("pdb to glb", () => {
+  const triangles = async (options: Record<string, unknown>) => glbSummary((await renderGlb(request("pdb", read("peptide.pdb"), "glb", options))).bytes).triangles;
+
+  test("the peptide draws with its explicit bonds and its computed bonds, and the water is hidden", async () => {
+    const out = await renderGlb(request("pdb", read("peptide.pdb"), "glb"));
+    expect(out.warnings).toBeUndefined();
+    const [mesh] = readGlb(out.bytes, 2_000_000);
+    expect(mesh!.name).toBe("ALANYLGLYCINE WITH A ZINC ION AND A WATER MOLECULE, WRITTEN BY HAND FOR THE CORPUS");
+    expect(mesh!.faces.map((face) => face.name)).toEqual(["N", "H", "C", "O", "Zn"]);
+    // 12 atoms and 11 bonds: 10 computed bonds and the explicit bond of the zinc ion to the peptide.
+    expect(mesh!.indices.length / 3).toBe(12 * 320 + 22 * 32);
+  });
+
+  test("the option water shows the water molecule and its explicit bond", async () => {
+    expect(await triangles({ water: true })).toBe(13 * 320 + 24 * 32);
+    expect(await triangles({ water: false })).toBe(12 * 320 + 22 * 32);
+  });
+
+  test("the option hydrogens hides the hydrogen atom and its bond", async () => {
+    expect(await triangles({ hydrogens: false })).toBe(11 * 320 + 20 * 32);
+    expect(await triangles({ hydrogens: false, water: true, style: "spacefill" })).toBe(12 * 320);
+  });
+
+  test("a large structure draws as stick with one warning, and a given style is kept", async () => {
+    const line = (i: number): string => `ATOM  ${String(i + 1).padStart(5)}  CA  GLY A   1    ${(i % 100 * 1.5).toFixed(3).padStart(8)}${(Math.floor(i / 100) * 1.5).toFixed(3).padStart(8)}   0.000`;
+    const source = Array.from({ length: 2500 }, (_, i) => line(i)).join("\n");
+    const out = await renderGlb(request("pdb", source, "glb"));
+    expect(out.warnings).toEqual(["the source has 2500 atoms to draw, more than 2000; the style is stick. Set the option style to select another style"]);
+    // A grid of 100 by 25 atoms has 99 * 25 + 100 * 24 bonds. The level of detail is 1: 80 and 16 triangles.
+    expect(glbSummary(out.bytes).triangles).toBe(2500 * 80 + 2 * 4875 * 16);
+    const given = await renderGlb(request("pdb", source, "glb", { style: "spacefill" }));
+    expect(given.warnings).toBeUndefined();
+    expect(glbSummary(given.bytes).triangles).toBe(2500 * 80);
+  });
+
+  test("a file with water only rejects with E_INPUT, and the option water draws it", async () => {
+    const source = "HETATM    1  O   HOH A   1       0.000   0.000   0.000\n";
+    expect((await rejectionOf(renderGlb(request("pdb", source, "glb")))).message).toBe("the pdb source has no atom to draw with these options");
+    expect(glbSummary((await renderGlb(request("pdb", source, "glb", { water: true }))).bytes).triangles).toBe(320);
+  });
+
+  test("the public render path takes water for pdb and rejects it for xyz", async () => {
+    expect(glbSummary((await render("pdb", read("peptide.pdb"), "glb", { water: true })).bytes).triangles).toBe(13 * 320 + 24 * 32);
+    const err = await rejectionOf(render("xyz", read("water.xyz"), "glb", { water: true }));
+    expect(err.code).toBe("E_INPUT");
+  }, 60000);
 });
 
 describe("xyz to html", () => {
