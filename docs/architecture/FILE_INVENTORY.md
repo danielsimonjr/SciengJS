@@ -8,37 +8,37 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 753
+**Total files**: 755
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 274 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
+| `build-entry` | 275 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 424 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 425 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **753** | |
+| **Total** | **755** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 281 |
-| `tests` | 424 |
+| `src` | 282 |
+| `tests` | 425 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 479 |
-| `@danielsimonjr/sciengjs` | 274 |
+| `(root)` | 480 |
+| `@danielsimonjr/sciengjs` | 275 |
 
 ## All files
 
@@ -160,7 +160,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/math/mathml-write.ts` | @danielsimonjr/sciengjs | src | build-entry | 99 |
 | `src/math/mathml.ts` | @danielsimonjr/sciengjs | src | build-entry | 264 |
 | `src/math/source.ts` | @danielsimonjr/sciengjs | src | build-entry | 37 |
-| `src/math/tex.ts` | @danielsimonjr/sciengjs | src | build-entry | 247 |
+| `src/math/tag.ts` | @danielsimonjr/sciengjs | src | build-entry | 125 |
+| `src/math/tex.ts` | @danielsimonjr/sciengjs | src | build-entry | 249 |
 | `src/mermaid/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 14 |
 | `src/mermaid/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 21 |
 | `src/mermaid/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 23 |
@@ -368,7 +369,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/integration/mermaid-embedded-reach.test.ts` | (root) | tests | test | 178 |
 | `test/integration/mesh-viewer.test.ts` | (root) | tests | test | 167 |
 | `test/integration/page-checker.test.ts` | (root) | tests | test | 125 |
-| `test/integration/pdf-pages.test.ts` | (root) | tests | test | 91 |
+| `test/integration/pdf-pages.test.ts` | (root) | tests | test | 94 |
 | `test/integration/plot-pdf.test.ts` | (root) | tests | test | 139 |
 | `test/integration/svg-output-safety-browser.test.ts` | (root) | tests | test | 106 |
 | `test/integration/tex-font-rdf.test.ts` | (root) | tests | test | 82 |
@@ -587,9 +588,10 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/math-font-ranges.test.ts` | (root) | tests | test | 88 |
 | `test/unit/math-registry.test.ts` | (root) | tests | test | 34 |
 | `test/unit/math-svg.test.ts` | (root) | tests | test | 134 |
+| `test/unit/math-tag.test.ts` | (root) | tests | test | 222 |
 | `test/unit/mathml-check.test.ts` | (root) | tests | test | 482 |
-| `test/unit/mathml-input.test.ts` | (root) | tests | test | 353 |
-| `test/unit/mathml-output.test.ts` | (root) | tests | test | 232 |
+| `test/unit/mathml-input.test.ts` | (root) | tests | test | 358 |
+| `test/unit/mathml-output.test.ts` | (root) | tests | test | 239 |
 | `test/unit/mermaid-browser-route.test.ts` | (root) | tests | test | 22 |
 | `test/unit/mermaid-class.test.ts` | (root) | tests | test | 283 |
 | `test/unit/mermaid-common.test.ts` | (root) | tests | test | 120 |

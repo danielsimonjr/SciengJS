@@ -658,6 +658,8 @@ Other Mermaid diagram types (for example flowchart and gantt) go through the bro
 
 The `math` input renders LaTeX math through MathJax. The output draws each glyph as a path, so it needs no font. The packages `ams`, `boldsymbol`, `color` and `mhchem` are loaded. A `\require` of a loaded package has no effect. A `\require` of a different package rejects with `E_UNSUPPORTED`. A character that the math font does not hold also rejects with `E_UNSUPPORTED`. The message names the character.
 
+A formula with a tag (`\tag`, `\tag*`, or a tag in an `align`) gives a picture at the smallest width that MathJax states for it. The formula is at the center and each tag is at the right edge, so the left margin is as wide as the right one. An `equation` environment gets no automatic number.
+
 A `png` takes the option `scale` (a finite number above 0, default 1). The `svg` takes no option.
 
 ```js

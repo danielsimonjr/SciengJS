@@ -13,6 +13,7 @@ import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { count } from "../scan-work.ts";
 import { defineMhchemVariant, loadFontRanges } from "./font-ranges.ts";
+import { fixedWidthSvg, isFullWidth } from "./tag.ts";
 
 /** The TeX packages that this build holds. Each one is imported above; no other package loads. */
 export const MATH_PACKAGES: readonly string[] = ["base", "ams", "boldsymbol", "color", "mhchem"];
@@ -241,7 +242,8 @@ export async function mathToSvg(source: string, options: MathOptions): Promise<s
   const doc = mathjax.document("", { InputJax: reader.input, OutputJax: output });
   const node = doc.convert(tex,{ display: options.display });
   reader.rejectInputError();
-  const svg = standaloneSvg(adaptor.serializeXML(node));
+  const container = adaptor.serializeXML(node);
+  const svg = standaloneSvg(isFullWidth(container) ? fixedWidthSvg(container) : container);
   rejectFontFallback(svg);
   return svg;
 }

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 753,
+  "totalFiles": 755,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 274,
+    "build-entry": 275,
     "test-only": 0,
     "orphan": 7,
-    "test": 424,
+    "test": 425,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 281,
-    "tests": 424
+    "src": 282,
+    "tests": 425
   },
   "byPackage": {
-    "(root)": 479,
-    "@danielsimonjr/sciengjs": 274
+    "(root)": 480,
+    "@danielsimonjr/sciengjs": 275
   },
   "files": [
     {
@@ -834,11 +834,18 @@
       "loc": 37
     },
     {
+      "file": "src/math/tag.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 125
+    },
+    {
       "file": "src/math/tex.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 247
+      "loc": 249
     },
     {
       "file": "src/mermaid/backend-json.ts",
@@ -2294,7 +2301,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 91
+      "loc": 94
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -3823,6 +3830,13 @@
       "loc": 134
     },
     {
+      "file": "test/unit/math-tag.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 222
+    },
+    {
       "file": "test/unit/mathml-check.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -3834,14 +3848,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 353
+      "loc": 358
     },
     {
       "file": "test/unit/mathml-output.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 232
+      "loc": 239
     },
     {
       "file": "test/unit/mermaid-browser-route.test.ts",

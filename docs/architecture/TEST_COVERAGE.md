@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 280 |
-| Total Test Files | 315 |
-| Source Files with Tests | 216 |
+| Total Source Files | 281 |
+| Total Test Files | 316 |
+| Source Files with Tests | 217 |
 | Source Files without Tests | 64 |
-| Coverage (raw, direct-import) | **77.1%** |
+| Coverage (raw, direct-import) | **77.2%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -244,11 +244,12 @@ The following 64 source files are not directly imported by any test file:
 | `math/backend-png.ts` | `math-backends.test.ts`, `math-char-limit.test.ts` |
 | `math/backend-svg.ts` | `math-backends.test.ts`, `math-char-limit.test.ts` |
 | `math/font-ranges.ts` | `math-font-ranges.test.ts`, `mathml-output.test.ts` |
-| `math/index.ts` | `math-backends.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-draw.ts` | `math-backends.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-write.ts` | `math-backends.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/mathml.ts` | `math-backends.test.ts`, `mathml-check.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/tex.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `mathml-input.test.ts`, `nesting.test.ts` |
+| `math/index.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
+| `math/mathml-draw.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
+| `math/mathml-write.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
+| `math/mathml.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-check.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
+| `math/tag.ts` | `math-tag.test.ts` |
+| `math/tex.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts` |
 | `mermaid/backend-json.ts` | `structure-json.test.ts` |
 | `mermaid/browser.ts` | `browser-svg-page-policy.test.ts`, `mermaid-browser-capture.test.ts`, `browser-pinned.test.ts` |
 | `mermaid/class.ts` | `mermaid-class.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-xml.test.ts` |
@@ -537,6 +538,7 @@ The following 64 source files are not directly imported by any test file:
 | `unit/math-font-ranges.test.ts` | 1 files |
 | `unit/math-registry.test.ts` | 2 files |
 | `unit/math-svg.test.ts` | 1 files |
+| `unit/math-tag.test.ts` | 6 files |
 | `unit/mathml-check.test.ts` | 2 files |
 | `unit/mathml-input.test.ts` | 11 files |
 | `unit/mathml-output.test.ts` | 7 files |

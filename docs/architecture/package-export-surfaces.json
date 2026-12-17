@@ -454,6 +454,8 @@
       "defineMhchemVariant",
       "drawMathml",
       "exToPx",
+      "fixedWidthSvg",
+      "isFullWidth",
       "loadFontRanges",
       "mathToMathml",
       "mathToSvg",
