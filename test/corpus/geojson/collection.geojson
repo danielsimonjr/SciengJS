@@ -1,0 +1,61 @@
+{
+ "type": "GeometryCollection",
+ "geometries": [
+  {
+   "type": "Point",
+   "coordinates": [
+    30,
+    10
+   ]
+  },
+  {
+   "type": "LineString",
+   "coordinates": [
+    [
+     30,
+     10
+    ],
+    [
+     40,
+     40
+    ],
+    [
+     20,
+     40
+    ]
+   ]
+  },
+  {
+   "type": "GeometryCollection",
+   "geometries": [
+    {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        35,
+        10
+       ],
+       [
+        45,
+        45
+       ],
+       [
+        15,
+        40
+       ],
+       [
+        10,
+        20
+       ],
+       [
+        35,
+        10
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

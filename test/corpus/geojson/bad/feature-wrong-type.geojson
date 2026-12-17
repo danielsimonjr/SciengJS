@@ -1,0 +1,17 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": null,
+   "geometry": null
+  },
+  {
+   "type": "Point",
+   "coordinates": [
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "type": "Feature",
+ "properties": null,
+ "geometry": {
+  "type": "Point",
+  "crs": {
+   "type": "name"
+  },
+  "coordinates": [
+   0,
+   0
+  ]
+ }
+}

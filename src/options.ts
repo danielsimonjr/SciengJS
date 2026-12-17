@@ -4,6 +4,8 @@ import { describeNumber, inRange, type NumberRange } from "./range.ts";
 import { LABEL_OPTION_MAX, NETWORK_LAYOUTS, RANK_DIRECTIONS } from "./network/options.ts";
 import { TABLE_TYPES } from "./plot/table.ts";
 import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "./plot/touchstone.ts";
+import { MAX_MAP_SIDE, MIN_MAP_SIDE } from "./geojson/project.ts";
+import { MAX_PROPERTY_NAME_CHARS } from "./geojson/reader.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
 import { MAX_UNITS } from "./fits/reader.ts";
 import { STRETCHES } from "./fits/stretch.ts";
@@ -47,6 +49,9 @@ export const SYSML_VIEWS = ["bdd", "ibd", "requirements"] as const;
 
 /** The layouts of a Newick tree. */
 export const NEWICK_LAYOUTS = ["rectangular", "cladogram"] as const;
+
+/** The projections of a GeoJSON map. */
+export const GEOJSON_PROJECTIONS = ["equirectangular", "mercator"] as const;
 
 /** The longest title of a CAD drawing, in characters. */
 export const TITLE_MAX = 80;
@@ -109,6 +114,15 @@ const NETWORK = {
   layout: oneOf(NETWORK_LAYOUTS, "The layout engine of Graphviz. The default is `dot`. Each engine has its own node limit and edge limit."),
   label: NETWORK_LABEL,
   rankdir: oneOf(RANK_DIRECTIONS, "The direction of the ranks. The option is permitted only with the layout `dot`."),
+} as const;
+const GEOJSON_PROJECTION = oneOf(GEOJSON_PROJECTIONS, "The projection of the map. `equirectangular` scales the longitude by the cosine of the middle latitude of the data. `mercator` cuts a latitude beyond 85.05113 degrees. The default is `equirectangular`.");
+const GEOJSON = {
+  projection: GEOJSON_PROJECTION,
+  width: num({ integer: true, min: MIN_MAP_SIDE, max: MAX_MAP_SIDE }, "The width of the map page in CSS pixels. The default is 800."),
+  height: num({ integer: true, min: MIN_MAP_SIDE, max: MAX_MAP_SIDE }, "The height of the map page in CSS pixels. The default is 600."),
+  label: str(1, MAX_PROPERTY_NAME_CHARS, "The name of a property of the features. Its value, a string or a number, is the label of each feature."),
+  graticule: bool("Draws a frame, meridians and parallels at a round step, with degree labels. The default is false."),
+  scaleBar: bool("Draws a scale bar of a round length in km. Only the projection `equirectangular` has a scale bar. The default is false."),
 } as const;
 /** The longest title of a table figure, in characters. */
 export const TABLE_TITLE_MAX = 200;
@@ -291,6 +305,12 @@ export const OPTION_TABLE = freezeDeep({
   "gexf:jpeg": { ...NETWORK, ...IMAGE },
   "gexf:pdf": NETWORK,
   "gexf:json": { label: NETWORK_LABEL },
+  "geojson:svg": GEOJSON,
+  "geojson:png": { ...GEOJSON, scale: SCALE },
+  "geojson:webp": { ...GEOJSON, ...IMAGE },
+  "geojson:jpeg": { ...GEOJSON, ...IMAGE },
+  "geojson:pdf": GEOJSON,
+  "geojson:json": { projection: GEOJSON_PROJECTION },
   "step:html": { linearUnit: LINEAR_UNIT },
   "step:png": { ...MODEL_PNG, linearUnit: LINEAR_UNIT },
   "step:webp": { ...MODEL_PNG, quality: QUALITY, linearUnit: LINEAR_UNIT },

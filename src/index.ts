@@ -39,6 +39,7 @@ export {
   type SolidStructure,
   type TreeNode,
   type TreeStructure,
+  type MapStructure,
   type Structure,
   type StructureRecord,
   type WaveformScope,

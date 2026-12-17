@@ -1,0 +1,1116 @@
+{
+  "mutants": [
+    {
+      "id": "gd-1",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (properties === null || name === undefined) return undefined;\n  // A member",
+      "replacement": "  if (properties === null) return undefined;\n  // A member",
+      "equivalent": null
+    },
+    {
+      "id": "gd-2",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "export const MAX_LABEL_CHARS = 64;",
+      "replacement": "export const MAX_LABEL_CHARS = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-3",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const MARGIN = 20;",
+      "replacement": "const MARGIN = 21;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-4",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const GRATICULE_MARGIN = 40;",
+      "replacement": "const GRATICULE_MARGIN = 41;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-5",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const BAR_SPACE = 40;",
+      "replacement": "const BAR_SPACE = 41;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-6",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const BAR_RISE = 10;",
+      "replacement": "const BAR_RISE = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-7",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const BAR_TICK = 4;",
+      "replacement": "const BAR_TICK = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-8",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const BAR_TEXT_DROP = 16;",
+      "replacement": "const BAR_TEXT_DROP = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-9",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const BAR_PART = 4;",
+      "replacement": "const BAR_PART = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-10",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const POINT_RADIUS = 4;",
+      "replacement": "const POINT_RADIUS = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-11",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const LABEL_SIZE = 11;",
+      "replacement": "const LABEL_SIZE = 12;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-12",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const POINT_LABEL_SHIFT = 7;",
+      "replacement": "const POINT_LABEL_SHIFT = 8;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-13",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const LABEL_BASELINE = 4;",
+      "replacement": "const LABEL_BASELINE = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-14",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const LINE_LABEL_RISE = 6;",
+      "replacement": "const LINE_LABEL_RISE = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-15",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const DEGREE_SIZE = 10;",
+      "replacement": "const DEGREE_SIZE = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-16",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const MERIDIAN_LABEL_DROP = 14;",
+      "replacement": "const MERIDIAN_LABEL_DROP = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-17",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const PARALLEL_LABEL_GAP = 5;",
+      "replacement": "const PARALLEL_LABEL_GAP = 6;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-18",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const PARALLEL_LABEL_BASELINE = 3.5;",
+      "replacement": "const PARALLEL_LABEL_BASELINE = 4.5;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-19",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-20",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-21",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/m;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-22",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#(?:[0-9a-fA-F]{3,6})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-23",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#(?:[0-9a-zA-Z]{3}|[0-9a-fA-F]{6})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-24",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-25",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6,})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-26",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const COLOR = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;",
+      "replacement": "const COLOR = /^#(?:[0-9a-fA-F]{2,3}|[0-9a-fA-F]{6})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-27",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    bad.set(name, (bad.get(name) ?? 0) + 1);",
+      "replacement": "    bad.set(name, (bad.get(name) ?? 0) + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-28",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    bad.set(name, (bad.get(name) ?? 0) + 1);",
+      "replacement": "    bad.set(name, (bad.get(name) ?? 1) + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-29",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"string\" && COLOR.test(value)) return value;",
+      "replacement": "    if (typeof value === \"string\") return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-30",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"string\" && COLOR.test(value)) return value;",
+      "replacement": "    if (COLOR.test(value as string)) return value as string;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-31",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"string\" && COLOR.test(value)) return value;\n    fail(name);",
+      "replacement": "    if (typeof value === \"string\" && COLOR.test(value)) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-32",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "replacement": "    if (typeof value === \"number\" && value > 0 && value <= most) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-33",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "replacement": "    if (typeof value === \"number\" && value >= 0 && value < most) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-34",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "replacement": "    if (typeof value === \"number\" && value >= 0) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-35",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "replacement": "    if (typeof value === \"number\" && value <= most) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-36",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "replacement": "    if ((value as number) >= 0 && (value as number) <= most) return value as number;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-37",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;\n    fail(name);",
+      "replacement": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-38",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    stroke: color(\"stroke\", \"#555555\"),",
+      "replacement": "    stroke: color(\"stroke\", \"#555556\"),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-39",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    strokeWidth: number(\"stroke-width\", 20, 2),",
+      "replacement": "    strokeWidth: number(\"stroke-width\", 21, 2),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-40",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    strokeWidth: number(\"stroke-width\", 20, 2),",
+      "replacement": "    strokeWidth: number(\"stroke-width\", 20, 3),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-41",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    strokeOpacity: number(\"stroke-opacity\", 1, 1),",
+      "replacement": "    strokeOpacity: number(\"stroke-opacity\", 2, 1),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-42",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    fill: color(\"fill\", \"#555555\"),",
+      "replacement": "    fill: color(\"stroke\", \"#555555\"),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-43",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    fillOpacity: number(\"fill-opacity\", 1, 0.6),",
+      "replacement": "    fillOpacity: number(\"fill-opacity\", 2, 0.6),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-44",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    fillOpacity: number(\"fill-opacity\", 1, 0.6),",
+      "replacement": "    fillOpacity: number(\"fill-opacity\", 1, 0.7),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-45",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    markerColor: color(\"marker-color\", \"#7e7e7e\"),",
+      "replacement": "    markerColor: color(\"marker-color\", \"#7e7e7f\"),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-46",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (typeof value === \"number\") return String(value);",
+      "replacement": "  if (typeof value === \"number\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-47",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (typeof value !== \"string\" || value === \"\") return undefined;",
+      "replacement": "  if (typeof value !== \"string\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-48",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (typeof value !== \"string\" || value === \"\") return undefined;",
+      "replacement": "  if (value === \"\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-49",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const chars = Array.from(value.slice(0, 2 * MAX_LABEL_CHARS + 2));",
+      "replacement": "const chars = Array.from(value.slice(0, MAX_LABEL_CHARS + 2));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-50",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const chars = Array.from(value.slice(0, 2 * MAX_LABEL_CHARS + 2));",
+      "replacement": "const chars = Array.from(value.slice(0, 2 * MAX_LABEL_CHARS));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-51",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const chars = Array.from(value.slice(0, 2 * MAX_LABEL_CHARS + 2));",
+      "replacement": "const chars = value.slice(0, 2 * MAX_LABEL_CHARS + 2).split(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "gd-52",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  return chars.length > MAX_LABEL_CHARS ? `${chars.slice(0, MAX_LABEL_CHARS).join(\"\")}…` : value;",
+      "replacement": "  return chars.length >= MAX_LABEL_CHARS ? `${chars.slice(0, MAX_LABEL_CHARS).join(\"\")}…` : value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-53",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  return chars.length > MAX_LABEL_CHARS ? `${chars.slice(0, MAX_LABEL_CHARS).join(\"\")}…` : value;",
+      "replacement": "  return chars.length > MAX_LABEL_CHARS ? `${chars.slice(0, MAX_LABEL_CHARS).join(\"\")}` : value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-54",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(Math.round(value * 10) / 10);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-55",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(value);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-56",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": ">${escapeXml(value)}</text>`;",
+      "replacement": ">${value}</text>`;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-57",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    out[index] = fit.x(flat[index] as number);",
+      "replacement": "    out[index] = fit.y(flat[index] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-58",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    out[index + 1] = fit.y(flat[index + 1] as number);",
+      "replacement": "    out[index + 1] = fit.x(flat[index + 1] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-59",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    out += `${index > 2 ? \" \" : \"\"}${fmt(",
+      "replacement": "    out += `${index > 0 ? \" \" : \"\"}${fmt(",
+      "equivalent": null
+    },
+    {
+      "id": "gd-60",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    out += `${index > 2 ? \" \" : \"\"}${fmt(",
+      "replacement": "    out += `${index > 4 ? \" \" : \"\"}${fmt(",
+      "equivalent": null
+    },
+    {
+      "id": "gd-61",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  for (let index = 2; index < pixels.length; index += 2) {",
+      "replacement": "  for (let index = 4; index < pixels.length; index += 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "gd-62",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const wanted = index === 0 && label !== undefined;",
+      "replacement": "    const wanted = label !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-63",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const wanted = index === 0 && label !== undefined;",
+      "replacement": "    const wanted = index === 1 && label !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-64",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "labels.push(text(x + POINT_LABEL_SHIFT, y + LABEL_BASELINE, \"start\", LABEL_SIZE, INK, label));",
+      "replacement": "labels.push(text(x - POINT_LABEL_SHIFT, y + LABEL_BASELINE, \"start\", LABEL_SIZE, INK, label));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-65",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "labels.push(text(x + POINT_LABEL_SHIFT, y + LABEL_BASELINE, \"start\", LABEL_SIZE, INK, label));",
+      "replacement": "labels.push(text(x + POINT_LABEL_SHIFT, y - LABEL_BASELINE, \"start\", LABEL_SIZE, INK, label));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-66",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "        labels.push(text(x, y - LINE_LABEL_RISE, \"middle\", LABEL_SIZE, INK, label));",
+      "replacement": "        labels.push(text(x, y + LINE_LABEL_RISE, \"middle\", LABEL_SIZE, INK, label));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-67",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "        const [x, y] = lineMiddle(first);",
+      "replacement": "        const [x, y] = ringCentroid(first);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-68",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const d = rings.map((ring) => `${pathData(ring)}Z`).join(\"\");",
+      "replacement": "      const d = rings.map((ring) => `${pathData(ring)}`).join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "gd-69",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const d = rings.map((ring) => `${pathData(ring)}Z`).join(\"\");",
+      "replacement": "      const d = `${pathData(first)}Z`;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-70",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "<path d=\"${d}\" fill-rule=\"evenodd\" fill=",
+      "replacement": "<path d=\"${d}\" fill-rule=\"nonzero\" fill=",
+      "equivalent": null
+    },
+    {
+      "id": "gd-71",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "        const [x, y] = ringCentroid(first);",
+      "replacement": "        const [x, y] = lineMiddle(first);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-72",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "        labels.push(text(x, y + LABEL_BASELINE, \"middle\", LABEL_SIZE, INK, label));",
+      "replacement": "        labels.push(text(x, y - LABEL_BASELINE, \"middle\", LABEL_SIZE, INK, label));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-73",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "graticuleStep(Math.max(bounds.east - bounds.west, bounds.north - bounds.south));",
+      "replacement": "graticuleStep(Math.min(bounds.east - bounds.west, bounds.north - bounds.south));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-74",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "graticuleStep(Math.max(bounds.east - bounds.west, bounds.north - bounds.south));",
+      "replacement": "graticuleStep(bounds.north - bounds.south);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-75",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  const meridians = graticuleLines(bounds.west, bounds.east, step);",
+      "replacement": "  const meridians = graticuleLines(bounds.south, bounds.north, step);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-76",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (d !== \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${GRID_INK}\" stroke-width=\"0.5\"/>`);",
+      "replacement": "  out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${GRID_INK}\" stroke-width=\"0.5\"/>`);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-77",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "width=\"${fmt(fit.right - fit.left)}\" height=\"${fmt(fit.bottom - fit.top)}\"",
+      "replacement": "width=\"${fmt(fit.right + fit.left)}\" height=\"${fmt(fit.bottom - fit.top)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "gd-78",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "width=\"${fmt(fit.right - fit.left)}\" height=\"${fmt(fit.bottom - fit.top)}\"",
+      "replacement": "width=\"${fmt(fit.right - fit.left)}\" height=\"${fmt(fit.bottom + fit.top)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "gd-79",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "fit.bottom + MERIDIAN_LABEL_DROP, \"middle\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lon, \"lon\")));",
+      "replacement": "fit.bottom - MERIDIAN_LABEL_DROP, \"middle\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lon, \"lon\")));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-80",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "fit.bottom + MERIDIAN_LABEL_DROP, \"middle\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lon, \"lon\")));",
+      "replacement": "fit.bottom + MERIDIAN_LABEL_DROP, \"middle\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lon, \"lat\")));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-81",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "text(fit.left - PARALLEL_LABEL_GAP, fit.y(lat) + PARALLEL_LABEL_BASELINE, \"end\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lat, \"lat\"))",
+      "replacement": "text(fit.left + PARALLEL_LABEL_GAP, fit.y(lat) + PARALLEL_LABEL_BASELINE, \"end\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lat, \"lat\"))",
+      "equivalent": null
+    },
+    {
+      "id": "gd-82",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "text(fit.left - PARALLEL_LABEL_GAP, fit.y(lat) + PARALLEL_LABEL_BASELINE, \"end\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lat, \"lat\"))",
+      "replacement": "text(fit.left - PARALLEL_LABEL_GAP, fit.y(lat) - PARALLEL_LABEL_BASELINE, \"end\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lat, \"lat\"))",
+      "equivalent": null
+    },
+    {
+      "id": "gd-83",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "text(fit.left - PARALLEL_LABEL_GAP, fit.y(lat) + PARALLEL_LABEL_BASELINE, \"end\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lat, \"lat\"))",
+      "replacement": "text(fit.left - PARALLEL_LABEL_GAP, fit.y(lat) + PARALLEL_LABEL_BASELINE, \"end\", DEGREE_SIZE, DEGREE_INK, degreeLabel(lat, \"lon\"))",
+      "equivalent": null
+    },
+    {
+      "id": "gd-84",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  const warnings = [...data.warnings];",
+      "replacement": "  const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "gd-85",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  const withBar = options.scaleBar && options.projection === \"equirectangular\";",
+      "replacement": "  const withBar = options.scaleBar;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-86",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  const withBar = options.scaleBar && options.projection === \"equirectangular\";",
+      "replacement": "  const withBar = options.projection === \"equirectangular\";",
+      "equivalent": null
+    },
+    {
+      "id": "gd-87",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const margin = options.graticule ? GRATICULE_MARGIN : MARGIN;",
+      "replacement": "    const margin = options.graticule ? MARGIN : GRATICULE_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-88",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (shown.cut) warnings.push(",
+      "replacement": "    if (!shown.cut) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "gd-89",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const midLat = (data.bounds.south + data.bounds.north) / 2;",
+      "replacement": "    const midLat = (data.bounds.south + data.bounds.north) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-90",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const midLat = (data.bounds.south + data.bounds.north) / 2;",
+      "replacement": "    const midLat = (data.bounds.south - data.bounds.north) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-91",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const midLat = (data.bounds.south + data.bounds.north) / 2;",
+      "replacement": "    const midLat = data.bounds.south;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-92",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "width: width - 2 * margin, height: height - 2 * margin - (withBar ? BAR_SPACE : 0) };",
+      "replacement": "width: width - margin, height: height - 2 * margin - (withBar ? BAR_SPACE : 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "gd-93",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "width: width - 2 * margin, height: height - 2 * margin - (withBar ? BAR_SPACE : 0) };",
+      "replacement": "width: width - 2 * margin, height: height - margin - (withBar ? BAR_SPACE : 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "gd-94",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "width: width - 2 * margin, height: height - 2 * margin - (withBar ? BAR_SPACE : 0) };",
+      "replacement": "width: width - 2 * margin, height: height - 2 * margin - (withBar ? 0 : BAR_SPACE) };",
+      "equivalent": null
+    },
+    {
+      "id": "gd-95",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "width: width - 2 * margin, height: height - 2 * margin - (withBar ? BAR_SPACE : 0) };",
+      "replacement": "width: height - 2 * margin, height: height - 2 * margin - (withBar ? BAR_SPACE : 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "gd-96",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    if (options.graticule) drawGraticule(shown.bounds, fit, out);",
+      "replacement": "    if (!options.graticule) drawGraticule(shown.bounds, fit, out);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-97",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    const fit = fitMap(shown.bounds, options.projection, midLat, box);",
+      "replacement": "    const fit = fitMap(data.bounds, options.projection, midLat, box);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-98",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "const label = feature.shapes.length > 0 ? labelText(feature.properties, options.label) : undefined;",
+      "replacement": "const label = labelText(feature.properties, options.label);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-99",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      if (label !== undefined) labels.push(label);",
+      "replacement": "      if (label === undefined) labels.push(label as unknown as string);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-100",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      drawFeature(feature, style, label, fit, out, texts);",
+      "replacement": "      drawFeature(feature, style, label, fit, texts, out);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-101",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      if (count !== undefined) warnings.push(",
+      "replacement": "      if (count === undefined) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "gd-102",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const bar = scaleBar(fit.scale, width / BAR_PART);",
+      "replacement": "      const bar = scaleBar(fit.scale, height / BAR_PART);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-103",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const bar = scaleBar(fit.scale, width / BAR_PART);",
+      "replacement": "      const bar = scaleBar(fit.scale, width * BAR_PART);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-104",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const y = height - margin - BAR_RISE;",
+      "replacement": "      const y = height - margin + BAR_RISE;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-105",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const y = height - margin - BAR_RISE;",
+      "replacement": "      const y = height + margin - BAR_RISE;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-106",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const x1 = margin + bar.pixels;",
+      "replacement": "      const x1 = margin - bar.pixels;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-107",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const x1 = margin + bar.pixels;",
+      "replacement": "      const x1 = bar.pixels;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-108",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "      const ticks = `V${fmt(y + BAR_TICK)}`;",
+      "replacement": "      const ticks = `V${fmt(y - BAR_TICK)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-109",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "M${margin} ${fmt(y - BAR_TICK)}${ticks}M${fmt(x1)} ${fmt(y - BAR_TICK)}${ticks}",
+      "replacement": "M${margin} ${fmt(y + BAR_TICK)}${ticks}M${fmt(x1)} ${fmt(y - BAR_TICK)}${ticks}",
+      "equivalent": null
+    },
+    {
+      "id": "gd-110",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "M${margin} ${fmt(y - BAR_TICK)}${ticks}M${fmt(x1)} ${fmt(y - BAR_TICK)}${ticks}",
+      "replacement": "M${margin} ${fmt(y - BAR_TICK)}${ticks}M${fmt(x1)} ${fmt(y + BAR_TICK)}${ticks}",
+      "equivalent": null
+    },
+    {
+      "id": "gd-111",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "out.push(text((margin + x1) / 2, y + BAR_TEXT_DROP, \"middle\", DEGREE_SIZE, INK, `${bar.km} km`));",
+      "replacement": "out.push(text((margin + x1) / 3, y + BAR_TEXT_DROP, \"middle\", DEGREE_SIZE, INK, `${bar.km} km`));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-112",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "out.push(text((margin + x1) / 2, y + BAR_TEXT_DROP, \"middle\", DEGREE_SIZE, INK, `${bar.km} km`));",
+      "replacement": "out.push(text((margin + x1) / 2, y - BAR_TEXT_DROP, \"middle\", DEGREE_SIZE, INK, `${bar.km} km`));",
+      "equivalent": null
+    },
+    {
+      "id": "gd-113",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (options.scaleBar && !withBar) warnings.push(",
+      "replacement": "  if (!withBar) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "gd-114",
+      "file": "src/geojson/draw.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (options.scaleBar && !withBar) warnings.push(",
+      "replacement": "  if (options.scaleBar && withBar) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "gd-115",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (value === undefined) return \"equirectangular\";",
+      "replacement": "  if (value === undefined) return \"mercator\";",
+      "equivalent": null
+    },
+    {
+      "id": "gd-116",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "if (!(GEOJSON_PROJECTIONS as readonly unknown[]).includes(value)) throw",
+      "replacement": "if ((GEOJSON_PROJECTIONS as readonly unknown[]).includes(value)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gd-117",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "Number.isInteger(value) && value >= MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "replacement": "Number.isInteger(value) && value > MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-118",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "Number.isInteger(value) && value >= MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "replacement": "Number.isInteger(value) && value >= MIN_MAP_SIDE && value < MAX_MAP_SIDE) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-119",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "Number.isInteger(value) && value >= MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "replacement": "Number.isFinite(value) && value >= MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-120",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "Number.isInteger(value) && value >= MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "replacement": "Number.isInteger(value) && value <= MAX_MAP_SIDE) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-121",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "Number.isInteger(value) && value >= MIN_MAP_SIDE && value <= MAX_MAP_SIDE) return value;",
+      "replacement": "Number.isInteger(value) && value >= MIN_MAP_SIDE) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-122",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (value === undefined) return false;",
+      "replacement": "  if (value === undefined) return true;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-123",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  if (typeof value !== \"boolean\") throw",
+      "replacement": "  if (typeof value === \"string\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "gd-124",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    width: readSide(options, \"width\", 800),",
+      "replacement": "    width: readSide(options, \"width\", 801),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-125",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    width: readSide(options, \"width\", 800),",
+      "replacement": "    width: readSide(options, \"height\", 800),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-126",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    height: readSide(options, \"height\", 600),",
+      "replacement": "    height: readSide(options, \"height\", 601),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-127",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    graticule: readFlag(options, \"graticule\"),",
+      "replacement": "    graticule: readFlag(options, \"scaleBar\"),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-128",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    scaleBar: readFlag(options, \"scaleBar\"),",
+      "replacement": "    scaleBar: readFlag(options, \"graticule\"),",
+      "equivalent": null
+    },
+    {
+      "id": "gd-129",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "typeof label !== \"string\" || label.length < 1 || label.length > MAX_PROPERTY_NAME_CHARS",
+      "replacement": "typeof label !== \"string\" || label.length < 1 || label.length >= MAX_PROPERTY_NAME_CHARS",
+      "equivalent": null
+    },
+    {
+      "id": "gd-130",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "typeof label !== \"string\" || label.length < 1 || label.length > MAX_PROPERTY_NAME_CHARS",
+      "replacement": "typeof label !== \"string\" || label.length < 0 || label.length > MAX_PROPERTY_NAME_CHARS",
+      "equivalent": null
+    },
+    {
+      "id": "gd-131",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "typeof label !== \"string\" || label.length < 1 || label.length > MAX_PROPERTY_NAME_CHARS",
+      "replacement": "label.length < 1 || label.length > MAX_PROPERTY_NAME_CHARS",
+      "equivalent": null
+    },
+    {
+      "id": "gd-132",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "    out.label = label;",
+      "replacement": "    out.label = undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-133",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  const clean = sanitizeSvg(drawing.svg);\n  const warnings = [...drawing.warnings, ...clean.warnings];",
+      "replacement": "  const clean = sanitizeSvg(drawing.svg);\n  const warnings = [...clean.warnings];",
+      "equivalent": null
+    },
+    {
+      "id": "gd-134",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "if (holdsForbiddenChar(drawing.labels) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "replacement": "if (!warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "equivalent": null
+    },
+    {
+      "id": "gd-135",
+      "file": "src/geojson/render.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "  return { svg: clean.svg, width: drawing.width, height: drawing.height, warnings };",
+      "replacement": "  return { svg: drawing.svg, width: drawing.height, height: drawing.width, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "gd-136",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "export const MIN_MAP_SIDE = 200;",
+      "replacement": "export const MIN_MAP_SIDE = 199;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-137",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "export const MIN_MAP_SIDE = 200;",
+      "replacement": "export const MIN_MAP_SIDE = 201;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-138",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "export const MAX_MAP_SIDE = 4096;",
+      "replacement": "export const MAX_MAP_SIDE = 4097;",
+      "equivalent": null
+    },
+    {
+      "id": "gd-139",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-draw.test.ts",
+      "original": "export const MAX_MAP_SIDE = 4096;",
+      "replacement": "export const MAX_MAP_SIDE = 4095;",
+      "equivalent": null
+    }
+  ]
+}

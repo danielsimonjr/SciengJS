@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/map.schema.json",
+  "title": "The map structure output of sciengjs: the projection, the bounds and the counts of a GeoJSON source.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "projection",
+    "features",
+    "positions",
+    "geometries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "map"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "geojson"
+      ]
+    },
+    "projection": {
+      "enum": [
+        "equirectangular",
+        "mercator"
+      ]
+    },
+    "bounds": {
+      "type": "object",
+      "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "properties": {
+        "west": {
+          "type": "number"
+        },
+        "south": {
+          "type": "number"
+        },
+        "east": {
+          "type": "number"
+        },
+        "north": {
+          "type": "number"
+        }
+      }
+    },
+    "features": {
+      "$ref": "#/$defs/count"
+    },
+    "positions": {
+      "$ref": "#/$defs/count"
+    },
+    "geometries": {
+      "type": "object",
+      "required": [
+        "Point",
+        "MultiPoint",
+        "LineString",
+        "MultiLineString",
+        "Polygon",
+        "MultiPolygon",
+        "GeometryCollection"
+      ],
+      "properties": {
+        "Point": {
+          "$ref": "#/$defs/count"
+        },
+        "MultiPoint": {
+          "$ref": "#/$defs/count"
+        },
+        "LineString": {
+          "$ref": "#/$defs/count"
+        },
+        "MultiLineString": {
+          "$ref": "#/$defs/count"
+        },
+        "Polygon": {
+          "$ref": "#/$defs/count"
+        },
+        "MultiPolygon": {
+          "$ref": "#/$defs/count"
+        },
+        "GeometryCollection": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

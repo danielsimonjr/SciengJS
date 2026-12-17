@@ -1,0 +1,27 @@
+{
+ "type": "Feature",
+ "properties": {
+  "name": "Date line"
+ },
+ "geometry": {
+  "type": "LineString",
+  "coordinates": [
+   [
+    170,
+    -16
+   ],
+   [
+    179.5,
+    -17
+   ],
+   [
+    -179,
+    -18
+   ],
+   [
+    -175,
+    -21
+   ]
+  ]
+ }
+}

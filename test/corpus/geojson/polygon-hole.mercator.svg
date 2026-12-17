@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M53.49 40V560M140.12 40V560M226.75 40V560M313.37 40V560M400 40V560M486.63 40V560M573.25 40V560M659.88 40V560M746.51 40V560M53.49 560H746.51M53.49 473.37H746.51M53.49 386.74H746.51M53.49 300.09H746.51M53.49 213.42H746.51M53.49 126.73H746.51M53.49 40H746.51" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="53.49" y="40" width="693.02" height="520" fill="none" stroke="#999" stroke-width="1"/>
+<text x="53.49" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">100°E</text>
+<text x="140.12" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">100.5°E</text>
+<text x="226.75" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">101°E</text>
+<text x="313.37" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">101.5°E</text>
+<text x="400" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">102°E</text>
+<text x="486.63" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">102.5°E</text>
+<text x="573.25" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">103°E</text>
+<text x="659.88" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">103.5°E</text>
+<text x="746.51" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">104°E</text>
+<text x="48.49" y="563.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">0°</text>
+<text x="48.49" y="476.87" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">0.5°N</text>
+<text x="48.49" y="390.24" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">1°N</text>
+<text x="48.49" y="303.59" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">1.5°N</text>
+<text x="48.49" y="216.92" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">2°N</text>
+<text x="48.49" y="130.23" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">2.5°N</text>
+<text x="48.49" y="43.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">3°N</text>
+<path d="M53.49 560L746.51 560 746.51 40 53.49 40 53.49 560ZM226.75 386.74L226.75 213.42 573.25 213.42 573.25 386.74 226.75 386.74Z" fill-rule="evenodd" fill="#2ca02c" fill-opacity="0.4" stroke="#060" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+<text x="400" y="304" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">Survey area</text>
+</svg>

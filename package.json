@@ -69,6 +69,10 @@
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"
     },
+    "./geojson": {
+      "types": "./dist/geojson/index.d.ts",
+      "default": "./dist/geojson/index.js"
+    },
     "./vcd": {
       "types": "./dist/vcd/index.d.ts",
       "default": "./dist/vcd/index.js"
@@ -93,6 +97,7 @@
     "./schemas/records.schema.json": "./dist/structure/schemas/records.schema.json",
     "./schemas/waveform.schema.json": "./dist/structure/schemas/waveform.schema.json",
     "./schemas/fits.schema.json": "./dist/structure/schemas/fits.schema.json",
+    "./schemas/map.schema.json": "./dist/structure/schemas/map.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

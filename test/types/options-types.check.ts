@@ -70,6 +70,17 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "newick", source: "", format: "json", options: { layout: "cladogram" } });
   // @ts-expect-error newick:svg takes no scale
   void render({ type: "newick", source: "", format: "svg", options: { scale: 2 } });
+  // geojson
+  void render({ type: "geojson", source: "", format: "svg", options: { projection: "mercator", width: 400, height: 300, label: "name", graticule: true, scaleBar: false } });
+  void render({ type: "geojson", source: "", format: "png", options: { projection: "equirectangular", scale: 2 } });
+  void render({ type: "geojson", source: "", format: "jpeg", options: { graticule: true, scale: 2, quality: 80 } });
+  void render({ type: "geojson", source: "", format: "json", options: { projection: "mercator" } });
+  // @ts-expect-error projection is equirectangular or mercator
+  void render({ type: "geojson", source: "", format: "svg", options: { projection: "robinson" } });
+  // @ts-expect-error geojson:json takes the projection only
+  void render({ type: "geojson", source: "", format: "json", options: { graticule: true } });
+  // @ts-expect-error geojson:svg takes no scale
+  void render({ type: "geojson", source: "", format: "svg", options: { scale: 2 } });
   // vcd
   void render({ type: "vcd", source: "", format: "svg", options: { signals: "a,b", from: 0, to: 10, step: 2 } });
   void render({ type: "vcd", source: "", format: "png", options: { signals: "a", scale: 2 } });

@@ -1,0 +1,23 @@
+{
+  "schema": "map",
+  "version": 1,
+  "source": "geojson",
+  "projection": "equirectangular",
+  "bounds": {
+    "west": -179,
+    "south": -21,
+    "east": 179.5,
+    "north": -16
+  },
+  "features": 1,
+  "positions": 4,
+  "geometries": {
+    "Point": 0,
+    "MultiPoint": 0,
+    "LineString": 1,
+    "MultiLineString": 0,
+    "Polygon": 0,
+    "MultiPolygon": 0,
+    "GeometryCollection": 0
+  }
+}

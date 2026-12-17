@@ -1,0 +1,31 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Station"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.6,
+     89.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.6,
+     78.2
+    ]
+   }
+  }
+ ]
+}

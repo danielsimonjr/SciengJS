@@ -1,0 +1,11 @@
+{
+ "type": "Feature",
+ "properties": null,
+ "geometry": {
+  "type": "Feature",
+  "coordinates": [
+   0,
+   0
+  ]
+ }
+}

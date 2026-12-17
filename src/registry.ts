@@ -247,6 +247,12 @@ export const DEFAULT_REGISTRY: Registry = {
   "gexf:webp": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "gexf:jpeg": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "gexf:json": { backend: "network/structure", moduleUrl: backendUrl("network/backend-json") },
+  "geojson:svg": { backend: "geojson/svg", moduleUrl: backendUrl("geojson/backend-svg") },
+  "geojson:png": { backend: "geojson/svg+raster/resvg", moduleUrl: backendUrl("geojson/backend-png") },
+  "geojson:pdf": { backend: "geojson/svg+browser/chromium", moduleUrl: backendUrl("geojson/backend-pdf") },
+  "geojson:webp": { backend: "geojson/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "geojson:jpeg": { backend: "geojson/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "geojson:json": { backend: "geojson/structure", moduleUrl: backendUrl("geojson/backend-json") },
 };
 
 /** Builds the registry key of a pair. */

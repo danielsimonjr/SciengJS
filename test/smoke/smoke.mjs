@@ -260,6 +260,18 @@ try {
   waveCode = err.code;
 }
 if (waveCode !== "E_INPUT") throw new Error("a wavedrom source that is not JSON must reject with E_INPUT, got " + waveCode);
+const geojson = await import("@danielsimonjr/sciengjs/geojson");
+if (typeof geojson.readGeoJson !== "function" || typeof geojson.renderGeoJsonSvg !== "function") throw new Error("the geojson subpath did not load");
+const geoSource = JSON.stringify({ type: "Feature", properties: { name: "Area", fill: "#0a0" }, geometry: { type: "Polygon", coordinates: [[[0, 0], [10, 0], [10, 5], [0, 5], [0, 0]], [[4, 2], [4, 3], [6, 3], [6, 2], [4, 2]]] } });
+const geoSvg = new TextDecoder().decode((await render({ type: "geojson", source: geoSource, format: "svg", options: { label: "name", graticule: true, scaleBar: true } }, {})).bytes);
+if (!geoSvg.includes('fill-rule="evenodd" fill="#0a0"') || !geoSvg.includes(">Area</text>") || !geoSvg.includes(" km</text>")) throw new Error("geojson to svg returned no styled polygon with a label and a scale bar");
+const geoPng = await render({ type: "geojson", source: geoSource, format: "png", options: { projection: "mercator" } }, {});
+if (geoPng.bytes[1] !== 0x50 || geoPng.bytes[2] !== 0x4e) throw new Error("geojson to png returned no png");
+const geoMap = JSON.parse(new TextDecoder().decode((await render({ type: "geojson", source: geoSource, format: "json" }, {})).bytes));
+if (geoMap.schema !== "map" || geoMap.features !== 1 || geoMap.geometries.Polygon !== 1 || geoMap.bounds.east !== 10) throw new Error("geojson to json returned " + JSON.stringify(geoMap));
+if (STRUCTURE_SCHEMAS.map.properties.schema.const !== "map") throw new Error("the package did not ship the map schema");
+const geoCheck = await check({ type: "geojson", source: '{"type":"Point","coordinates":[181,0]}' }, {});
+if (geoCheck.diagnostics.length !== 1 || geoCheck.diagnostics[0].code !== "E_INPUT" || !geoCheck.diagnostics[0].message.startsWith("coordinates: the longitude 181")) throw new Error("check of geojson returned " + JSON.stringify(geoCheck));
 const vcd = await import("@danielsimonjr/sciengjs/vcd");
 if (typeof vcd.readVcd !== "function" || typeof vcd.renderVcdSvg !== "function") throw new Error("the vcd subpath did not load");
 const vcdSource = "$timescale 1ns $end $scope module top $end $var wire 1 ! clk $end $var wire 8 # bus [7:0] $end $upscope $end $enddefinitions $end\\n#0 0! b0 #\\n#5 1! b10100101 #\\n#10 0!\\n";
@@ -389,7 +401,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 58) throw new Error("capabilities must report 58 webp and jpeg pairs, got " + images.length);
+if (images.length !== 60) throw new Error("capabilities must report 60 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

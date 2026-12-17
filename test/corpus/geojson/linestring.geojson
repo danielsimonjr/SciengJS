@@ -1,0 +1,30 @@
+{
+ "type": "Feature",
+ "id": 7,
+ "properties": {
+  "name": "Route 7",
+  "stroke": "#1f77b4",
+  "stroke-width": 3
+ },
+ "geometry": {
+  "type": "LineString",
+  "coordinates": [
+   [
+    10,
+    50
+   ],
+   [
+    11,
+    50.5
+   ],
+   [
+    12,
+    50.2
+   ],
+   [
+    13,
+    51
+   ]
+  ]
+ }
+}

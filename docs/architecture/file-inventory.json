@@ -1,11 +1,11 @@
 {
-  "totalFiles": 723,
+  "totalFiles": 738,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 256,
+    "build-entry": 265,
     "test-only": 0,
     "orphan": 7,
-    "test": 412,
+    "test": 418,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 263,
-    "tests": 412
+    "src": 272,
+    "tests": 418
   },
   "byPackage": {
-    "(root)": 467,
-    "@danielsimonjr/sciengjs": 256
+    "(root)": 473,
+    "@danielsimonjr/sciengjs": 265
   },
   "files": [
     {
@@ -173,7 +173,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 67
+      "loc": 68
     },
     {
       "file": "src/browser/cdp.ts",
@@ -278,7 +278,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 243
+      "loc": 250
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -512,6 +512,69 @@
       "loc": 23
     },
     {
+      "file": "src/geojson/backend-json.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 32
+    },
+    {
+      "file": "src/geojson/backend-pdf.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 14
+    },
+    {
+      "file": "src/geojson/backend-png.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 15
+    },
+    {
+      "file": "src/geojson/backend-svg.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 9
+    },
+    {
+      "file": "src/geojson/draw.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 253
+    },
+    {
+      "file": "src/geojson/index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 42
+    },
+    {
+      "file": "src/geojson/project.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 221
+    },
+    {
+      "file": "src/geojson/reader.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 306
+    },
+    {
+      "file": "src/geojson/render.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 72
+    },
+    {
       "file": "src/graph/backend-json.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -628,7 +691,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 94
+      "loc": 95
     },
     {
       "file": "src/markdown/backend-html.ts",
@@ -1314,14 +1377,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 451
+      "loc": 471
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 264
+      "loc": 270
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1447,7 +1510,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 255
+      "loc": 261
     },
     {
       "file": "src/sarif.ts",
@@ -1468,14 +1531,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 23
+      "loc": 25
     },
     {
       "file": "src/structure/types.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 316
+      "loc": 333
     },
     {
       "file": "src/structure/write.ts",
@@ -1699,7 +1762,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 145
+      "loc": 146
     },
     {
       "file": "src/vcd/backend-json.ts",
@@ -1926,6 +1989,13 @@
       "loc": 40
     },
     {
+      "file": "test/corpus/regenerate-geojson.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 33
+    },
+    {
       "file": "test/corpus/regenerate-jcamp.ts",
       "package": "(root)",
       "area": "tests",
@@ -2098,7 +2168,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 218
+      "loc": 219
     },
     {
       "file": "test/integration/markdown-pdf.test.ts",
@@ -2154,7 +2224,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 89
+      "loc": 90
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -2595,7 +2665,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 503
+      "loc": 515
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -2679,7 +2749,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 234
+      "loc": 236
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -3043,7 +3113,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 194
+      "loc": 205
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -3337,7 +3407,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 108
+      "loc": 109
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -3453,6 +3523,41 @@
     },
     {
       "file": "test/unit/gallery-page.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 347
+    },
+    {
+      "file": "test/unit/geojson-backends.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 312
+    },
+    {
+      "file": "test/unit/geojson-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 94
+    },
+    {
+      "file": "test/unit/geojson-draw.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 464
+    },
+    {
+      "file": "test/unit/geojson-project.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 337
+    },
+    {
+      "file": "test/unit/geojson-reader.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
@@ -4107,7 +4212,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 376
+      "loc": 383
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -4331,7 +4436,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 118
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -4373,7 +4478,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 169
+      "loc": 170
     },
     {
       "file": "test/unit/structure-json.test.ts",
@@ -4415,7 +4520,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 297
+      "loc": 311
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",
