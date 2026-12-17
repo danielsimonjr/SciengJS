@@ -710,7 +710,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
   The gate also fails when a statistic that must change stays the same. A build that fails a gate does not ship.
 - The format provides the option `dvisvgm` to the graphics and color packages, so pgf selects the driver file `pgfsys-dvisvgm.def`. The DVI to SVG converter reads the `dvisvgm:raw`, `dvisvgm:bbox` and `color` specials of that driver. It ignores all other specials.
-- SVG output of the TeX stage: a source can write any `\special`. The DVI does not tell the specials of the source from the specials of the pgf driver. So the stage gives the whole SVG to the shared output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) before it returns it. The allow-list of the sanitiser holds the drawing markup of the converter and of the pgf driver. It also holds the animation elements of the TikZ `animations` library. An animation may change only a drawing attribute. A value with a backslash goes through the CSS check. The sanitiser removes each other item with a warning. Markup that is not well-formed rejects with `E_INPUT`. An SVG with only allowed markup keeps all its bytes.
+- SVG output of the TeX stage: a source can write any `\special`. The DVI does not tell the specials of the source from the specials of the pgf driver. So the stage gives the whole SVG to the shared output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) before it returns it. The allow-list of the sanitiser holds the drawing markup of the converter and of the pgf driver. It also holds the animation elements of the TikZ `animations` library. An animation may change only a drawing attribute. A value with a backslash goes through the CSS check. The sanitiser removes each other item with a warning. Markup that is not well-formed rejects with `E_INPUT`. An SVG with only allowed markup and no CDATA section keeps all its bytes.
 - Runtime: the engine writes the host functions of the WASM module: file open, read and write on the virtual file system, and the terminal output.
 - The format holds LaTeX, `standalone`, `xcolor`, `tikz` and `circuitikz`. The text language is English only. No bundle holds `latex.fmt`.
 - The format and the bundles build from the packages of one pinned TeX Live year.
@@ -3893,7 +3893,9 @@ Each layout of this section is not verified against the specification text. Each
   - The output is GitHub Flavored Markdown: headings, lists, task lists, tables, fenced code with its language, footnotes, links and images.
   - A block with a `data-scieng-source` attribute becomes a fenced block of its source. The fence language is the block type, for example ` ```mermaid ` or ` ```tikz `. The round trip of a scieng page is exact.
   - Math with a MathML `annotation` of type `application/x-tex` becomes `$…$` or `$$…$$`. Other rendered math keeps its text.
-  - An inline SVG becomes an asset file and an image link.
+  - An inline SVG becomes an asset file and an image link. The converter writes the SVG as XML: each text and each attribute value is escaped, and each comment goes.
+  - The converter writes the namespace declarations itself, because an HTML parser ignores them in the source.
+  - The asset goes through `sanitizeSvg`. Each warning of the sanitiser comes out with the name of the asset. An SVG that the sanitiser rejects gives no asset and a warning.
   - An image keeps its URL. The option `downloadImages: true` saves each image as an asset. The download follows the network rules of the configuration.
   - A remote download uses http or https only. The engine follows a maximum of three redirects. Each hop must resolve to public addresses only: the engine refuses loopback, private, link-local and unspecified addresses. The reply must have an `image/*` type. The download must be in the limits `imageTimeoutMs` and `maxImageBytes`. A refused image keeps its URL and gives a warning.
   - Invariant I5: the fetcher refuses each address that is not public. One table, `src/html/address.ts`, holds the blocked ranges. It covers the IANA special-purpose registries of IPv4 and IPv6, multicast, the reserved range 240/4 and the limited broadcast address. It also covers the NAT64 prefixes 64:ff9b::/96 and 64:ff9b:1::/48, the IPv4-compatible range ::/96, Teredo (in 2001::/23), unique-local, link-local, site-local and the documentation ranges. For an IPv4-mapped address (::ffff:0:0/96) and a 6to4 address (2002::/16), the IPv4 address in it decides.
@@ -4273,15 +4275,28 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 ### SVG output
 
-The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A clean SVG comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
+The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A page can hold an SVG inline, and then an HTML parser reads the SVG. So the output must give the same elements to an XML reader and to an HTML parser. An SVG with only allowed markup and no CDATA section comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
 
 - An element that is not an SVG drawing element or an animation element (for example `script`, `iframe` or `set`), with its content. The animation elements are `animate`, `animateTransform` and `animateMotion`. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
 - An animation element whose `attributeName` is not a geometry attribute or a presentation attribute of a drawing, with its content. Geometry attributes are position, size, radius, path, points, view box, transform and offset. Presentation attributes are colour, opacity, stroke, fill, font, visibility, display, clip path, mask, filter and markers. A reference (`href`, `xlink:href`), a style (`style`, `class`), an identity (`id`), an event and an attribute of an animation element are never animated. The values `from`, `to`, `by` and `values` of an animation follow the CSS rule below, as the static value of the same attribute does.
 - An event handler attribute (a name that starts with `on`) and each attribute that is not on the allow-list. `data-` and `aria-` attributes stay.
 - A hyperlink (`href` of `a`) other than a fragment, a relative path, or an `http`, `https` or `mailto` URL. The check reads the URL after the references are decoded and the whitespace and control characters are removed.
 - A resource reference other than a fragment: the element goes. An `image` keeps a `data:image/png`, `jpeg`, `gif` or `webp` URL.
-- CSS that holds one of these: a `url()` other than a fragment, `@import`, `image-set(`, `expression(`, a script URL, `behavior`, a binding or a CSS escape. CSS here is a `style` attribute, a `style` element, or an attribute value with `url(`.
-- A processing instruction other than the XML declaration, and a DOCTYPE with an internal subset (that one rejects).
+- CSS that loads or runs content. CSS here is a `style` attribute, a `style` element, or an attribute value with `url(`. The check refuses a `url()` other than a fragment, `@import`, a script URL, `behavior`, a binding and a CSS escape. The check also refuses the functions `image-set(`, `image(`, `src(` and `expression(`.
+  - The check reads the comments as the CSS tokenizer of a browser reads them. In a string and in an unquoted `url()` argument, `/*` is text.
+  - Each `url(` gets its own check, so the argument of one `url(` cannot hide the next.
+  - A string with a line end is not safe. The XML reader and the HTML parser end such a string at different places.
+  - The check reads the text of a `style` element twice: with each reference decoded, and as the output writes it.
+- A comment that holds `<` or `>`, and each comment in a `style` element. An HTML parser can end such a comment at another place, or read it as CSS.
+- An element in a `title`, a `desc` or a `style` element, with its content. An HTML parser reads the content of `title` and `desc` as HTML. It ends an HTML `style` element at the first `</style`.
+- A processing instruction other than the XML declaration. An XML declaration that does not follow the XML 1.0 grammar rejects with `E_INPUT`. A DOCTYPE with an internal subset rejects too.
+
+The sanitiser also changes two items that an HTML parser reads in another way:
+
+- Each CDATA section becomes escaped text.
+- In a `foreignObject`, each empty element other than `br` and `hr` gets an end tag. An HTML parser keeps such an element open.
+
+A test reads each output of the corpus with the XML reader of the engine and with `parse5`. The HTML parser must find no element that the XML reader does not find.
 
 The engine is not a sandbox for a hostile process. The worker limits stop a runaway render. They do not isolate the machine from a defect in a WASM engine. A host that renders hostile input at scale runs the engine in a container.
 
