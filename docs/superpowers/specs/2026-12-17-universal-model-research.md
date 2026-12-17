@@ -108,7 +108,5 @@ The owner decided these points:
 - The research comes first, then a decision record, then the code.
 - Pandoc and netCDF are examples of ideas, not a framework.
 - People, model hosts and tools write the model. The model thus needs a readable text form, and a binary form for arrays.
-
-This point stays open for the owner:
-
-- Whether the model becomes a specification apart from the engine, for other tools.
+- A separate specification of the model, for other tools, does not come before phase P6.
+- The owner accepted the decision record on 2026-12-17. A fit check against the 13 current schemas comes before phase P1.

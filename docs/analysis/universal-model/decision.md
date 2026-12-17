@@ -1,6 +1,6 @@
 # Decision record: the structure of the universal model
 
-**Status:** proposal for the review of the owner. This file is not the design. After the owner accepts it, the design file gets the core in its own commit (phase P1, issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
+**Status:** accepted by the owner on 2026-12-17. This file is not the design. Before phase P1, a fit check tests the core against the 13 current schemas. Then the design file gets the core in its own commit (phase P1, issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
 
 **Research issue:** [#269](https://github.com/danielsimonjr/sciengjs/issues/269). **Specification:** [`../../superpowers/specs/2026-12-17-universal-model-research.md`](../../superpowers/specs/2026-12-17-universal-model-research.md).
 
@@ -145,7 +145,7 @@ The example is a sketch for the review. The design names the final fields.
 ## The two open points
 
 - **Who writes the model:** the owner decided on 2026-12-17. People, model hosts and tools write the model. Thus the text form must stay readable, and the container form holds large arrays.
-- **A specification apart from the engine:** the owner did not decide this point yet. This record assumes the answer below, and the owner can change it. The answer is: not in phases P1 to P5. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
+- **A specification apart from the engine:** the owner decided on 2026-12-17. A separate specification does not come before phase P6. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
 
 ## Open risks
 
@@ -170,4 +170,4 @@ The research found these points in the code. Each point is independent of the mo
 
 ## Next step
 
-The owner reviews this record. When the owner accepts the record, phase P1 starts with the design of the core in the design file, in its own commit.
+The owner accepted this record. A fit check now tests the core against the 13 current schemas, with a lossless return for each one. The result goes into `fit-check.md`. Then phase P1 starts with the design of the core in the design file, in its own commit.
