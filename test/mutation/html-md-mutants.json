@@ -388,8 +388,8 @@
       "id": "hm-49",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "text = text.replace(/\\\\*\\|/g, (run) => (run.length % 2 === 1 ? `\\\\${run}` : run));",
-      "replacement": "text = text.replace(/\\|/g, \"\\\\|\");",
+      "original": "return text.replace(/\\\\*\\|/g, (run) => (run.length % 2 === 1 ? `\\\\${run}` : run));",
+      "replacement": "return text.replace(/\\|/g, \"\\\\|\");",
       "equivalent": null
     },
     {
@@ -500,8 +500,8 @@
       "id": "hm-63",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const url = word.startsWith(\"<\") ? undefined : decodedDestination(word);",
-      "replacement": "const url = decodedDestination(word);",
+      "original": "  if (word.startsWith(\"<\")) return false;\n",
+      "replacement": "",
       "equivalent": "No first word of a footnote text starts with \"<\". escapeText escapes each \"<\" of a text, a code span starts with a backtick, and the \"<br>\" of a table cell is not in a footnote: collectFootnotes runs in the block walk, where inCell is false."
     },
     {
@@ -540,9 +540,9 @@
       "id": "hm-68",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "known &&= named !== undefined;",
-      "replacement": "known &&= true;",
-      "equivalent": null
+      "original": "if (mark !== undefined) return mark;\n    if (name !== undefined) {\n      const named = NAMED_REFERENCES.get(name);\n      known &&= named !== undefined;",
+      "replacement": "if (mark !== undefined) return mark;\n    if (name !== undefined) {\n      const named = NAMED_REFERENCES.get(name);\n      known &&= true;",
+      "equivalent": "The word that decodedDestination reads with a named reference outside NAMED_REFERENCES holds the same \"&name;\" for attributeDestination, which reads a name of any length and refuses it. So definitionAllowed refuses the word with or without this line; a run of 2000000 random words found no word against this."
     },
     {
       "id": "hm-69",
@@ -831,6 +831,334 @@
       "original": "out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\\s+/g, \" \"))) : formula(tex, \"$$\", ctx));",
       "replacement": "out.push(tex === undefined ? escapeText(rawText(node).trim().replace(/\\s+/g, \" \")) : formula(tex, \"$$\", ctx));",
       "equivalent": null
+    },
+    {
+      "id": "hm-105",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-106",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:http|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-107",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-108",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\./gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-109",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-110",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-111",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-112",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z]+;)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-113",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-114",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const URL_START_REACH = 7;",
+      "replacement": "const URL_START_REACH = 6;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-115",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const referenceStart = amp !== -1 && /^&[#A-Za-z0-9]*$/.test(out.slice(amp)) ? amp : out.length;",
+      "replacement": "const referenceStart = out.length;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-116",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^&[#A-Za-z0-9]*$/",
+      "replacement": "/^&[#0-9]*$/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-117",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^&[#A-Za-z0-9]*$/",
+      "replacement": "/^&[#A-Za-z]*$/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-118",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (at >= out.length || at + match[0].length <= out.length) continue;",
+      "replacement": "if (at + match[0].length <= out.length) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-119",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (at >= out.length || at + match[0].length <= out.length) continue;",
+      "replacement": "if (at >= out.length) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-120",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return endsWithMark(text.slice(0, at + 1), \"&\") ? [`${out.slice(0, at)}\\\\${out.slice(at)}`, part] : [out, part];",
+      "replacement": "return [out, part];",
+      "equivalent": null
+    },
+    {
+      "id": "hm-121",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return endsWithMark(text.slice(0, at + 1), \"&\") ? [",
+      "replacement": "return true ? [",
+      "equivalent": "escapeText puts a backslash before an \"&\" only when a full reference follows it in the same text, and a join puts one only before a reference that the join completes. Such a reference ends before the join, so an escaped \"&\" never starts a match that holds the join, and endsWithMark is always true here. The check stays so that the function is correct by itself."
+    },
+    {
+      "id": "hm-122",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const mark = at + match[0].search(/[:.]/);",
+      "replacement": "const mark = at;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-123",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (mark < out.length) return [",
+      "replacement": "if (true) return [",
+      "equivalent": null
+    },
+    {
+      "id": "hm-124",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (mark < out.length) return [",
+      "replacement": "if (false) return [",
+      "equivalent": null
+    },
+    {
+      "id": "hm-125",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  const [out, part] = escapedAcross(first, second);\n",
+      "replacement": "  const [out, part] = [first, second];\n",
+      "equivalent": null
+    },
+    {
+      "id": "hm-126",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const CODE_BREAK = /(`|(?<=[\\\\\\]])\\[(?=\\^))/;",
+      "replacement": "const CODE_BREAK = /(`)/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-127",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const CODE_BREAK = /(`|(?<=[\\\\\\]])\\[(?=\\^))/;",
+      "replacement": "const CODE_BREAK = /(`|(?<=[\\\\])\\[(?=\\^))/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-128",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const CODE_BREAK = /(`|(?<=[\\\\\\]])\\[(?=\\^))/;",
+      "replacement": "const CODE_BREAK = /(`|(?<=[\\]])\\[(?=\\^))/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-129",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const CODE_BREAK = /(`|(?<=[\\\\\\]])\\[(?=\\^))/;",
+      "replacement": "const CODE_BREAK = /(`|\\[(?=\\^))/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-130",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const CODE_BREAK = /(`|(?<=[\\\\\\]])\\[(?=\\^))/;",
+      "replacement": "const CODE_BREAK = /(`|(?<=[\\\\\\]])\\[)/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-131",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  const bracket = escapePageText(\"[\", ctx);\n",
+      "replacement": "  const bracket = \"\\\\[\";\n",
+      "equivalent": null
+    },
+    {
+      "id": "hm-132",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(i % 2 === 0 ? codePiece(piece) :",
+      "replacement": "(i % 2 === 1 ? codePiece(piece) :",
+      "equivalent": null
+    },
+    {
+      "id": "hm-133",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  if (ctx.inCell) {\n    text = cellPipes(text);\n  }\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-134",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return `${marker}${ctx.inCell ? cellPipes(text) : text}${marker}`;",
+      "replacement": "return `${marker}${text}${marker}`;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-135",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return read !== undefined && attribute !== undefined && linkUrlAllowed(read) && linkUrlAllowed(attribute);",
+      "replacement": "return read !== undefined && attribute !== undefined && linkUrlAllowed(read);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-136",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return read !== undefined && attribute !== undefined && linkUrlAllowed(read) && linkUrlAllowed(attribute);",
+      "replacement": "return read !== undefined && attribute !== undefined && linkUrlAllowed(attribute);",
+      "equivalent": "attributeDestination decodes each reference that decodedDestination decodes and more of them: a numeric reference with no \";\", a longer number, and a reference after a removed escape. It refuses each unknown name that decodedDestination refuses. So a word whose attribute reading the link rule allows has an allowed CommonMark reading too; a run of 2000000 random words found no word against this."
+    },
+    {
+      "id": "hm-137",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return read !== undefined && attribute !== undefined && linkUrlAllowed(read) && linkUrlAllowed(attribute);",
+      "replacement": "return attribute !== undefined && linkUrlAllowed(attribute);",
+      "equivalent": "attributeDestination decodes each reference that decodedDestination decodes and more of them: a numeric reference with no \";\", a longer number, and a reference after a removed escape. It refuses each unknown name that decodedDestination refuses. So a word whose attribute reading the link rule allows has an allowed CommonMark reading too; a run of 2000000 random words found no word against this."
+    },
+    {
+      "id": "hm-138",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "word.replace(PUNCTUATION_ESCAPE, \"$1\").replace(ATTRIBUTE_REFERENCE,",
+      "replacement": "word.replace(ATTRIBUTE_REFERENCE,",
+      "equivalent": null
+    },
+    {
+      "id": "hm-139",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const PUNCTUATION_ESCAPE = /\\\\([!-/:-@[-`{-~])/g;",
+      "replacement": "const PUNCTUATION_ESCAPE = /\\\\([:])/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-140",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const ATTRIBUTE_REFERENCE = /&(?:#([0-9]+);?|#[xX]([0-9A-Fa-f]+);?|([A-Za-z][A-Za-z0-9]*);)/g;",
+      "replacement": "const ATTRIBUTE_REFERENCE = /&(?:#([0-9]+);|#[xX]([0-9A-Fa-f]+);?|([A-Za-z][A-Za-z0-9]*);)/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-141",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const ATTRIBUTE_REFERENCE = /&(?:#([0-9]+);?|#[xX]([0-9A-Fa-f]+);?|([A-Za-z][A-Za-z0-9]*);)/g;",
+      "replacement": "const ATTRIBUTE_REFERENCE = /&(?:#([0-9]+);?|#[xX]([0-9A-Fa-f]+);|([A-Za-z][A-Za-z0-9]*);)/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-142",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const ATTRIBUTE_REFERENCE = /&(?:#([0-9]+);?|#[xX]([0-9A-Fa-f]+);?|([A-Za-z][A-Za-z0-9]*);)/g;",
+      "replacement": "const ATTRIBUTE_REFERENCE = /&(?:#([0-9]+);?|#[xX]([0-9A-Fa-f]+);?|(\\b\\B));/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-143",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(all, decimal?: string, hex?: string, name?: string) => {\n    if (name !== undefined) {\n      const named = NAMED_REFERENCES.get(name);\n      known &&= named !== undefined;",
+      "replacement": "(all, decimal?: string, hex?: string, name?: string) => {\n    if (name !== undefined) {\n      const named = NAMED_REFERENCES.get(name);\n      known &&= true;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-144",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return code === 0 || code > 0x10ffff ||",
+      "replacement": "return code > 0x10ffff ||",
+      "equivalent": null
+    },
+    {
+      "id": "hm-145",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "|| (code >= 0xd800 && code <= 0xdfff) ?",
+      "replacement": "?",
+      "equivalent": "A lone surrogate and U+FFFD are both not URL scheme characters and not ASCII whitespace or control characters, so the link rule gives the same answer for each word."
     }
   ]
 }

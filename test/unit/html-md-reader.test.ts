@@ -13,6 +13,7 @@ type HtmlNode = DefaultTreeAdapterMap["node"];
 const READERS: Array<[string, Marked]> = [
   ["CommonMark", new Marked({ gfm: false })],
   ["GFM", new Marked({ gfm: true })],
+  ["GFM with breaks", new Marked({ gfm: true, breaks: true })],
 ];
 
 /** The elements that marked writes for Markdown. Any other element comes from raw HTML in the output. */
@@ -289,6 +290,77 @@ describe("the md output of the html input under a Markdown reader", () => {
       `<img alt="a" src="data:image/png;base64,AA|[y](${u})">`,
       `<img alt="a" src="https://e.example/i.png|![y](${u})">`,
     ]).map((cell) => `<table><tr><th>h</th><th>h</th><th>h</th></tr><tr><td>${cell}</td><td>b</td><td>c</td></tr></table>`);
+    expect(pages.flatMap(findings)).toEqual([]);
+  });
+
+  test("a | in the TeX of a formula in a table cell does not cut the cell", () => {
+    const gfm = new Marked({ gfm: true });
+    for (const value of ["a|b", "|x|", "\\|y", "\\\\|z", "a||b"]) {
+      const markdown = convertHtml(`<table><tr><th>h</th><th>h</th></tr><tr><td>${tex(value)}</td><td>b</td></tr></table>`).markdown;
+      const cells = [...(gfm.parse(markdown, { async: false }) as string).matchAll(/<td>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+      expect([value, markdown, cells.length, cells[1]]).toEqual([value, markdown, 2, "b"]);
+    }
+  });
+
+  test("a URL or a reference that elements split gives no link, no image and no element", () => {
+    // Each sequence that a reader reads as a link or as markup, cut at each place by each kind of element.
+    const sequences = ["http://", "https://", "ftp://", "HTTP://", "www.", "WWW.", "javascript:", "&lt;", "&amp;#58;"];
+    const cuts: Array<(a: string, b: string) => string> = [
+      (a, b) => `${a}<!---->${b}`,
+      (a, b) => `${a}<span></span>${b}`,
+      (a, b) => `<span>${a}</span>${b}`,
+      (a, b) => `${a}<span>${b}</span>`,
+      (a, b) => `${a}<b></b>${b}`,
+      (a, b) => `${a}<code></code>${b}`,
+      (a, b) => `${a}<img alt="${b}" src="javascript:x">`,
+      (a, b) => `<img alt="${a}" src="javascript:x">${b}`,
+    ];
+    const tails = ["e.example/&lt;img src=x onerror=y//&gt;", "e.example/<code>&lt;img src=x onerror=y//&gt;</code>", "e.example/\`&lt;b onclick=y&gt;`"];
+    const blocks = [
+      (t: string) => `<p>see ${t}</p>`,
+      (t: string) => `<h2>${t}</h2>`,
+      (t: string) => `<ul><li>a<br>${t}</li></ul>`,
+      (t: string) => `<table><tr><th>h</th></tr><tr><td>${t}</td></tr></table>`,
+      (t: string) => `<p>a<a href="#fn1">1</a></p>${notes(t)}`,
+    ];
+    const pages: string[] = [];
+    let n = 0;
+    for (const sequence of sequences) {
+      for (let at = 1; at < sequence.length; at += 1) {
+        const [a, b] = [sequence.slice(0, at), sequence.slice(at)];
+        for (const cut of cuts) {
+          const tail = tails[n % tails.length]!;
+          pages.push(blocks[n % blocks.length]!(`${cut(a, b)}${tail}`));
+          // A second cut in the second part.
+          if (b.length > 1) pages.push(blocks[(n + 1) % blocks.length]!(`${a}<!---->${cut(b.slice(0, 1), b.slice(1))}${tail}`));
+          n += 1;
+        }
+      }
+    }
+    expect(pages.length).toBeGreaterThan(500);
+    expect(pages.flatMap(findings)).toEqual([]);
+  });
+
+  test("a footnote whose first word holds a character reference gives no link outside the allow-lists", () => {
+    const words = [
+      "javascript&amp;colon;x()", "javascript&amp;#58;x()", "javascript&amp;#58x()", "javascript&amp;#x3a;x()", "&amp;#106;avascript:x()",
+      "y&amp;#58;x", "www&amp;#58;x", "javascript&amp;<!---->colon;x()", "java<span>script</span>&amp;colon;x()",
+      "javascript&amp;Colon;x()", "javascript&amp;amp;colon;x()", "javascript&amp;NewLine;:x()",
+    ];
+    expect(words.flatMap((w) => findings(`<p>note<a href="#fn1">1</a></p>${notes(w)}`))).toEqual([]);
+  });
+
+  test("code that holds a footnote label after a backslash or a bracket gives no element in a page with footnotes", () => {
+    const codes = ["\\[^1]", "a\\[^1]b", "\\\\[^1]", "x][^1]", "a][^1]b", "]\\[^1]", "\\[^1]\\[^2]"];
+    const after = "<i><code>*&lt;img src=x onerror=y&gt;</code></i>";
+    const before = ["[", "\\[", "a", `<a href="#fn2">2</a>`, "<code>[</code>"];
+    const pages = codes.flatMap((c) => before.flatMap((b) => [
+      `<p>${b}<code>${c}</code> ${after}</p>`,
+      `<p><a href="https://e.example/">${b}<code>${c}</code></a>${after}</p>`,
+      `<p><a href="https://e.example/"><i>${b}<code>${c}</code></i></a>${after}</p>`,
+      `<h2>${b}<code>${c}</code>${after}</h2>`,
+      `<table><tr><td>${b}<code>${c}</code> ${after}</td></tr></table>`,
+    ]).map((page) => `${page}${notes("<code>&gt;</code>", "word")}`));
     expect(pages.flatMap(findings)).toEqual([]);
   });
 });

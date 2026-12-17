@@ -964,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 958
+      "loc": 1052
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -992,7 +992,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 161
+      "loc": 167
     },
     {
       "file": "src/index.ts",
@@ -4807,7 +4807,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 684
+      "loc": 717
     },
     {
       "file": "test/unit/html-fetch-image.test.ts",
@@ -4821,14 +4821,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 294
+      "loc": 366
     },
     {
       "file": "test/unit/html-md-render.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 199
+      "loc": 209
     },
     {
       "file": "test/unit/image-formats.test.ts",
