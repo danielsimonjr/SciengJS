@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 306 |
-| Total Test Files | 333 |
-| Source Files with Tests | 242 |
+| Total Source Files | 307 |
+| Total Test Files | 334 |
+| Source Files with Tests | 243 |
 | Source Files without Tests | 64 |
-| Coverage (raw, direct-import) | **79.1%** |
+| Coverage (raw, direct-import) | **79.2%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -317,11 +317,12 @@ The following 64 source files are not directly imported by any test file:
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer-script.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/wall-clearance.ts` | `cad-names.test.ts`, `mesh-dfm.test.ts` |
 | `mesh/zip.ts` | `mesh-zip.test.ts` |
-| `molecule/bonds.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-mesh.test.ts` |
+| `molecule/bonds.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-mesh.test.ts`, `molecule-pdb.test.ts` |
 | `molecule/build.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-mesh.test.ts` |
 | `molecule/elements.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-xyz.test.ts` |
 | `molecule/index.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts` |
-| `molecule/model.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-mesh.test.ts`, `molecule-xyz.test.ts` |
+| `molecule/model.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-mesh.test.ts`, `molecule-pdb.test.ts`, `molecule-xyz.test.ts` |
+| `molecule/read-pdb.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-pdb.test.ts` |
 | `molecule/read-xyz.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-mesh.test.ts`, `molecule-xyz.test.ts` |
 | `molecule/render.ts` | `molecule-backends.test.ts` |
 | `molecule/shapes.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-mesh.test.ts` |
@@ -433,7 +434,7 @@ The following 64 source files are not directly imported by any test file:
 | `integration/mermaid-browser-corpus.test.ts` | 10 files |
 | `integration/mermaid-browser.test.ts` | 9 files |
 | `integration/mermaid-embedded-reach.test.ts` | 12 files |
-| `integration/mesh-viewer.test.ts` | 36 files |
+| `integration/mesh-viewer.test.ts` | 37 files |
 | `integration/molecule-viewer.test.ts` | 10 files |
 | `integration/page-checker.test.ts` | 0 files |
 | `integration/pdf-pages.test.ts` | 9 files |
@@ -612,7 +613,7 @@ The following 64 source files are not directly imported by any test file:
 | `unit/mesh-edges.test.ts` | 1 files |
 | `unit/mesh-file-corpus.test.ts` | 2 files |
 | `unit/mesh-file-drawing.test.ts` | 19 files |
-| `unit/mesh-file-render.test.ts` | 36 files |
+| `unit/mesh-file-render.test.ts` | 37 files |
 | `unit/mesh-finite.test.ts` | 17 files |
 | `unit/mesh-glb.test.ts` | 3 files |
 | `unit/mesh-holes.test.ts` | 3 files |
@@ -624,13 +625,14 @@ The following 64 source files are not directly imported by any test file:
 | `unit/mesh-section-index.test.ts` | 3 files |
 | `unit/mesh-unit-scan.test.ts` | 3 files |
 | `unit/mesh-units.test.ts` | 4 files |
-| `unit/mesh-usd.test.ts` | 31 files |
+| `unit/mesh-usd.test.ts` | 32 files |
 | `unit/mesh-viewer-script.test.ts` | 2 files |
 | `unit/mesh-viewer.test.ts` | 5 files |
 | `unit/mesh-zip.test.ts` | 2 files |
 | `unit/molecule-backends.test.ts` | 9 files |
 | `unit/molecule-bonds.test.ts` | 3 files |
 | `unit/molecule-mesh.test.ts` | 5 files |
+| `unit/molecule-pdb.test.ts` | 3 files |
 | `unit/molecule-xyz.test.ts` | 3 files |
 | `unit/nesting-scan.test.ts` | 4 files |
 | `unit/nesting.test.ts` | 19 files |

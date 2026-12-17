@@ -32,7 +32,10 @@ if (!haveBrowser) {
 }
 
 /** One sample of each molecule input type, with the options of its picture. */
-const SAMPLES: [InputType, string, Record<string, unknown>][] = [["xyz", "water.xyz", { style: "spacefill" }]];
+const SAMPLES: [InputType, string, Record<string, unknown>][] = [
+  ["xyz", "water.xyz", { style: "spacefill" }],
+  ["pdb", "peptide.pdb", { style: "spacefill", water: true }],
+];
 
 /** The numbers of the pixels that are red and that differ from the first pixel, which is the page background. */
 function pixels(rgba: Uint8Array): { red: number; foreground: number } {

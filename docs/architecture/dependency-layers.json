@@ -10962,7 +10962,7 @@
         ]
       },
       "src/molecule/index.ts": {
-        "description": "Package entry point for molecule (re-exports 30 symbols)",
+        "description": "Package entry point for molecule (re-exports 31 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10973,6 +10973,12 @@
               "MoleculeType"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./read-pdb.ts",
+            "imports": [
+              "readPdb"
+            ]
           },
           {
             "file": "./read-xyz.ts",
@@ -11025,6 +11031,13 @@
             "file": "./read-xyz.ts",
             "imports": [
               "readXyz"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-pdb.ts",
+            "imports": [
+              "readPdb"
             ],
             "reExport": true
           },
@@ -11093,6 +11106,7 @@
           "MoleculeCell",
           "MoleculeType",
           "readXyz",
+          "readPdb",
           "findBonds",
           "moleculeBonds",
           "BondSearch",
@@ -11126,6 +11140,7 @@
           "MoleculeCell",
           "MoleculeType",
           "readXyz",
+          "readPdb",
           "findBonds",
           "moleculeBonds",
           "BondSearch",
@@ -11201,6 +11216,52 @@
           "MAX_LINE_CHARS",
           "MAX_TEXT_CHARS",
           "MAX_COORDINATE"
+        ]
+      },
+      "src/molecule/read-pdb.ts": {
+        "description": "Reads the first model of a PDB file: the ATOM and HETATM records, and the CONECT records as explicit bonds. A fault",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "isKnownElement",
+              "normalizeSymbol"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "checkAtomCount",
+              "cutText",
+              "lineReader",
+              "MAX_ATOMS",
+              "MAX_TEXT_CHARS",
+              "readCoordinate",
+              "unknownElementWarnings",
+              "Molecule",
+              "MoleculeAtom"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_EXPLICIT_BONDS_PER_ATOM",
+          "readPdb"
+        ],
+        "functions": [
+          "readPdb"
+        ],
+        "constants": [
+          "MAX_EXPLICIT_BONDS_PER_ATOM"
         ]
       },
       "src/molecule/read-xyz.ts": {
@@ -17248,6 +17309,7 @@
         "src/molecule/elements.ts",
         "src/molecule/index.ts",
         "src/molecule/model.ts",
+        "src/molecule/read-pdb.ts",
         "src/molecule/read-xyz.ts",
         "src/molecule/render.ts",
         "src/molecule/shapes.ts"

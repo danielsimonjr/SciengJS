@@ -98,8 +98,8 @@ export interface MoleculeBonds {
 }
 
 /**
- * The bonds of a molecule. The explicit bonds of the source are kept. A computed bond is kept only when its two atoms
- * have no explicit bond.
+ * The bonds of a molecule. The explicit bonds of the source are kept. A computed bond is kept when one of its two
+ * atoms, or each of them, has no explicit bond.
  */
 export function moleculeBonds(molecule: Molecule): MoleculeBonds {
   const computed = findBonds(molecule.atoms).bonds;
@@ -110,6 +110,6 @@ export function moleculeBonds(molecule: Molecule): MoleculeBonds {
     bound[b] = 1;
   }
   const bonds = [...molecule.explicitBonds];
-  for (const bond of computed) if (bound[bond[0]] === 0 && bound[bond[1]] === 0) bonds.push(bond);
+  for (const bond of computed) if (bound[bond[0]] === 0 || bound[bond[1]] === 0) bonds.push(bond);
   return { bonds, explicit: molecule.explicitBonds.length };
 }

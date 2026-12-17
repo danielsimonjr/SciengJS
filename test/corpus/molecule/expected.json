@@ -55,6 +55,44 @@
     },
     "warnings": []
   },
+  "peptide.pdb": {
+    "glb": {
+      "materials": 5,
+      "primitives": 5,
+      "triangles": 4544,
+      "min": [
+        -0.775,
+        -1.198,
+        -1.624
+      ],
+      "max": [
+        8.448,
+        4.648,
+        0.425
+      ]
+    },
+    "warnings": []
+  },
+  "two-models.pdb": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 1088,
+      "min": [
+        -0.45,
+        -1.245,
+        -1.085
+      ],
+      "max": [
+        0.45,
+        1.245,
+        0.567
+      ]
+    },
+    "warnings": [
+      "line 7: the file has more than one model; the engine reads the first model only"
+    ]
+  },
   "water.xyz": {
     "glb": {
       "materials": 2,

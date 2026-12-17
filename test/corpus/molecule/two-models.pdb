@@ -1,0 +1,12 @@
+TITLE     HYDROGEN SULFIDE IN TWO MODELS
+MODEL        1
+HETATM    1  S   H2S A   1       0.000   0.000   0.117  1.00 10.00           S
+HETATM    2  H1  H2S A   1       0.000   0.970  -0.810  1.00 10.00           H
+HETATM    3  H2  H2S A   1       0.000  -0.970  -0.810  1.00 10.00           H
+ENDMDL
+MODEL        2
+HETATM    1  S   H2S A   1       5.000   0.000   0.117  1.00 10.00           S
+HETATM    2  H1  H2S A   1       5.000   0.970  -0.810  1.00 10.00           H
+HETATM    3  H2  H2S A   1       5.000  -0.970  -0.810  1.00 10.00           H
+ENDMDL
+END

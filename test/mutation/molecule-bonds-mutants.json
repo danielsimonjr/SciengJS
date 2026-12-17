@@ -364,12 +364,28 @@
       "id": "mb-46",
       "file": "src/molecule/bonds.ts",
       "test": "test/unit/molecule-bonds.test.ts",
-      "original": "if (bound[bond[0]] === 0 && bound[bond[1]] === 0) bonds.push(bond);",
-      "replacement": "if (bound[bond[0]] === 0 || bound[bond[1]] === 0) bonds.push(bond);",
+      "original": "if (bound[bond[0]] === 0 || bound[bond[1]] === 0) bonds.push(bond);",
+      "replacement": "if (bound[bond[0]] === 0 && bound[bond[1]] === 0) bonds.push(bond);",
       "equivalent": null
     },
     {
       "id": "mb-47",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (bound[bond[0]] === 0 || bound[bond[1]] === 0) bonds.push(bond);",
+      "replacement": "if (bound[bond[0]] === 0) bonds.push(bond);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-48",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (bound[bond[0]] === 0 || bound[bond[1]] === 0) bonds.push(bond);",
+      "replacement": "if (bound[bond[1]] === 0) bonds.push(bond);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-49",
       "file": "src/molecule/bonds.ts",
       "test": "test/unit/molecule-bonds.test.ts",
       "original": "const bonds = [...molecule.explicitBonds];",
@@ -377,7 +393,7 @@
       "equivalent": null
     },
     {
-      "id": "mb-48",
+      "id": "mb-50",
       "file": "src/molecule/bonds.ts",
       "test": "test/unit/molecule-bonds.test.ts",
       "original": "return { bonds, explicit: molecule.explicitBonds.length };",
