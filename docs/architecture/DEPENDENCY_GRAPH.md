@@ -64,7 +64,7 @@ The codebase is organized into the following modules:
 - **check**: 2 files
 - **chem**: 9 files
 - **dmn**: 12 files
-- **fits**: 12 files
+- **fits**: 16 files
 - **geojson**: 9 files
 - **graph**: 9 files
 - **html**: 7 files
@@ -837,6 +837,7 @@ The codebase is organized into the following modules:
 | `../network/labels.ts` | `*` | Import |
 | `../mesh/cad-document.ts` | `*` | Import |
 | `../fits/reader.ts` | `*` | Import |
+| `../fits/table.ts` | `*` | Import |
 | `../ipynb/reader.ts` | `*` | Import |
 
 **Exports:**
@@ -1233,6 +1234,7 @@ The codebase is organized into the following modules:
 | `../mermaid/browser.ts` | `drawSvgToImage` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./content.ts` | `readContent, renderTable` | Import |
 | `./render.ts` | `renderFitsPng` | Import |
 | `./source.ts` | `fitsBytes` | Import |
 
@@ -1241,7 +1243,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/fits/backend-json.ts` - Renders a FITS file to json: the `fits` schema of the structure output, with the cards and the shape of each unit.
+### `src/fits/backend-json.ts` - Renders a FITS file to json: the `fits` schema of the structure output, with the cards and the shape of each unit,
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1258,12 +1260,27 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/fits/backend-plot.ts` - Renders one table of a FITS file to svg, pdf or html, through the plot stage. The unit is the unit of the option
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./content.ts` | `readContent, renderTable` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/fits/backend-png.ts` - Renders one image of a FITS file to a grey PNG. The PNG writer of the stage writes the file, so the render needs no
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./content.ts` | `readContent, renderTable` | Import |
 | `./render.ts` | `renderFitsPng` | Import |
 | `./source.ts` | `fitsBytes` | Import |
 
@@ -1283,6 +1300,32 @@ The codebase is organized into the following modules:
 - Interfaces: `FitsCard`, `ReadCard`
 - Functions: `readCard`, `continueString`
 - Constants: `CARD_CHARS`, `MAX_STRING_CHARS`
+
+---
+
+### `src/fits/content.ts` - Chooses the content of a render. The option hdu names the unit, and the kind of that unit decides: a table unit is
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./image.ts` | `chooseImage` | Import |
+| `./reader.ts` | `readFits, FitsFile, FitsUnit` | Import |
+| `./render.ts` | `readImageOptions` | Import |
+| `./source.ts` | `fitsBytes` | Import |
+| `./table-figure.ts` | `fitsTableToFigure, readTableOptions, TABLE_OPTION_NAMES` | Import |
+| `./table.ts` | `isTableUnit, isTileImage` | Import |
+| `../plot/backend-svg.ts` | `*` | Import |
+| `../plot/backend-png.ts` | `*` | Import |
+| `../plot/backend-pdf.ts` | `*` | Import |
+| `../plot/backend-html.ts` | `*` | Import |
+| `../browser/backend-svg-image.ts` | `*` | Import |
+
+**Exports:**
+- Types: `FitsContent`
+- Functions: `chooseContent`, `readContent`, `renderTable`
+- Constants: `FIGURE_FORMATS`, `IMAGE_ONLY_OPTIONS`, `TABLE_BACKEND_NAMES`
 
 ---
 
@@ -1313,6 +1356,8 @@ The codebase is organized into the following modules:
 | `./png.ts` | `crc32, writeGreyPng` | Re-export |
 | `./render.ts` | `renderFitsPng, readImageOptions, FitsImageOptions, FitsPng` | Re-export |
 | `./structure.ts` | `fitsStructure` | Re-export |
+| `./table.ts` | `readBinaryFormat, readAsciiFormat, readAsciiNumber, describeTable, readColumn, isDrawable, isTableUnit, isTileImage, checkTables, MAX_FIELDS, ELEMENT_BYTES, AsciiFormat, BinaryFormat, FitsColumn, FitsTable` | Re-export |
+| `./table-figure.ts` | `fitsTableToFigure, readTableOptions, MAX_FITS_POINTS, FitsTableOptions` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -1323,7 +1368,10 @@ The codebase is organized into the following modules:
   readPlane, MAX_PIXELS, MAX_SIDE, WORK_BYTES_PER_PIXEL, ChoiceOptions, ImageChoice, PlaneValues,
   percentileOf, limitsOf, stretchOf, greyOf, greyPixels, STRETCHES, LOG_FACTOR, ASINH_FACTOR,
   DEFAULT_PERCENTILE, Limits, LimitOptions, Stretch, crc32, writeGreyPng, renderFitsPng,
-  readImageOptions, FitsImageOptions, FitsPng, fitsStructure
+  readImageOptions, FitsImageOptions, FitsPng, fitsStructure, readBinaryFormat, readAsciiFormat,
+  readAsciiNumber, describeTable, readColumn, isDrawable, isTableUnit, isTileImage, checkTables,
+  MAX_FIELDS, ELEMENT_BYTES, AsciiFormat, BinaryFormat, FitsColumn, FitsTable, fitsTableToFigure,
+  readTableOptions, MAX_FITS_POINTS, FitsTableOptions
   ```
 
 
@@ -1407,10 +1455,51 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../structure/types.ts` | `STRUCTURE_VERSION, FitsStructure` | Import |
-| `./reader.ts` | `FitsFile` | Import (type-only) |
+| `../errors.ts` | `isRenderError` | Import |
+| `./reader.ts` | `FitsFile, FitsUnit` | Import (type-only) |
+| `./table.ts` | `describeTable, isTableUnit` | Import |
 
 **Exports:**
 - Functions: `fitsStructure`
+
+---
+
+### `src/fits/table-figure.ts` - Reads the selected columns of one table unit and builds a figure of the plot subset. Each y column gives one trace
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../plot/table.ts` | `barFigure, columnOf, MAX_BARS, MAX_TABLE_ROWS, TABLE_TYPES, ySelectors, TableFigure` | Import |
+| `./reader.ts` | `FitsUnit` | Import (type-only) |
+| `./table.ts` | `checkDrawable, columnLabel, describeTable, isDrawable, readColumn, FitsColumn` | Import |
+
+**Exports:**
+- Interfaces: `FitsTableOptions`
+- Functions: `readTableOptions`, `fitsTableToFigure`
+- Constants: `MAX_FITS_POINTS`, `TABLE_OPTION_NAMES`
+
+---
+
+### `src/fits/table.ts` - Reads the TFORM value of a binary table: an optional repeat count, which is 1 by default, and one type letter. Text
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./cards.ts` | `FitsCard` | Import (type-only) |
+| `./reader.ts` | `findCard, FitsFile, FitsUnit` | Import |
+
+**Exports:**
+- Interfaces: `BinaryFormat`, `AsciiFormat`, `FitsColumn`, `FitsTable`
+- Functions:
+
+  ```text
+  readBinaryFormat, readAsciiFormat, readAsciiNumber, isTileImage, isTableUnit, describeTable,
+  columnLabel, isDrawable, checkDrawable, readColumn, checkTables
+  ```
+
+- Constants: `MAX_FIELDS`, `ELEMENT_BYTES`
 
 ---
 
@@ -3929,7 +4018,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `TableOptions`, `TableFigure`
-- Functions: `scanTable`, `parseCell`, `barFigure`, `tableToFigure`
+- Functions: `scanTable`, `parseCell`, `columnOf`, `ySelectors`, `barFigure`, `tableToFigure`
 - Constants: `MAX_TABLE_ROWS`, `MAX_TABLE_COLUMNS`, `MAX_FIELD_CHARS`, `MAX_BARS`, `TABLE_TYPES`
 
 ---
@@ -5193,14 +5282,14 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 128 files |
-| `src/worker/protocol` | 4 files | 95 files |
+| `src/errors` | 0 files | 133 files |
+| `src/worker/protocol` | 4 files | 97 files |
 | `src/graph/text` | 1 file | 62 files |
 | `src/svg/safe` | 1 file | 35 files |
-| `src/check/stages` | 30 files | 2 files |
+| `src/check/stages` | 31 files | 2 files |
 | `src/mermaid/browser` | 6 files | 20 files |
+| `src/browser/backend-svg-image` | 24 files | 1 file |
 | `src/options` | 12 files | 13 files |
-| `src/browser/backend-svg-image` | 24 files | 0 files |
 | `src/graph/backend-png` | 8 files | 16 files |
 | `src/browser/render` | 12 files | 9 files |
 | `src/mesh/backend-glb` | 8 files | 12 files |
@@ -5209,6 +5298,7 @@ The codebase is organized into the following modules:
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/nesting` | 1 file | 16 files |
 | `src/structure/types` | 0 files | 17 files |
+| `src/fits/content` | 13 files | 3 files |
 | `src/structure/write` | 3 files | 13 files |
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/mesh/index` | 15 files | 0 files |
@@ -5217,22 +5307,21 @@ The codebase is organized into the following modules:
 | `src/markdown/blocks` | 11 files | 2 files |
 | `src/mesh/read` | 3 files | 10 files |
 | `src/network/render` | 7 files | 6 files |
+| `src/plot/backend-svg` | 6 files | 7 files |
 | `src/scan-work` | 0 files | 13 files |
 | `src/types` | 3 files | 10 files |
 | `src/xml/strict` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
+| `src/fits/reader` | 2 files | 10 files |
 | `src/ipynb/document` | 10 files | 2 files |
 | `src/markdown/document` | 9 files | 3 files |
-| `src/plot/backend-svg` | 6 files | 6 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/dmn/model` | 2 files | 9 files |
 | `src/geojson/render` | 6 files | 5 files |
 | `src/ipynb/plan` | 6 files | 5 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/plot/plotter` | 4 files | 7 files |
-| `src/tex/stage` | 7 files | 4 files |
-| `src/timer` | 1 file | 10 files |
 
 ---
 
@@ -5330,15 +5419,15 @@ graph TD
     subgraph Fits
         N51[backend-image]
         N52[backend-json]
-        N53[backend-png]
-        N54[cards]
-        N55[image]
-        N56[index]
-        N57[png]
-        N58[reader]
-        N59[render]
-        N60[source]
-        N61[...2 more]
+        N53[backend-plot]
+        N54[backend-png]
+        N55[cards]
+        N56[content]
+        N57[image]
+        N58[index]
+        N59[png]
+        N60[reader]
+        N61[...6 more]
     end
 
     subgraph Geojson
@@ -5676,17 +5765,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 777 |
+| Total Source Files | 788 |
 | Subsystems | 33 |
-| Total Lines of Code | 107756 |
-| Total Exports | 2253 |
-| Total Re-exports | 601 |
+| Total Lines of Code | 109691 |
+| Total Exports | 2312 |
+| Total Re-exports | 620 |
 | Total Classes | 13 |
-| Total Interfaces | 373 |
-| Total Functions | 850 |
-| Total Type Guards | 15 |
+| Total Interfaces | 381 |
+| Total Functions | 872 |
+| Total Type Guards | 18 |
 | Total Enums | 0 |
-| Type-only Imports | 295 |
+| Type-only Imports | 299 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 294,
-    "totalTestFiles": 323,
-    "testedCount": 229,
-    "untestedCount": 65,
-    "coveragePercent": "77.9",
+    "totalSourceFiles": 298,
+    "totalTestFiles": 328,
+    "testedCount": 234,
+    "untestedCount": 64,
+    "coveragePercent": "78.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 294,
-      "testedActive": 229,
-      "activeUntested": 65,
+      "activeFiles": 298,
+      "testedActive": 234,
+      "activeUntested": 64,
       "excludedTotal": 0,
-      "percent": "77.9",
+      "percent": "78.5",
       "breakdown": {
-        "active_untested": 65
+        "active_untested": 64
       }
     }
   },
@@ -28,7 +28,6 @@
     "src/dmn/backend-png.ts",
     "src/dmn/backend-svg.ts",
     "src/dmn/index.ts",
-    "src/fits/backend-png.ts",
     "src/fits/index.ts",
     "src/fits/structure.ts",
     "src/geojson/backend-png.ts",
@@ -129,13 +128,18 @@
     "src/errors.ts",
     "src/fits/backend-image.ts",
     "src/fits/backend-json.ts",
+    "src/fits/backend-plot.ts",
+    "src/fits/backend-png.ts",
     "src/fits/cards.ts",
+    "src/fits/content.ts",
     "src/fits/image.ts",
     "src/fits/png.ts",
     "src/fits/reader.ts",
     "src/fits/render.ts",
     "src/fits/source.ts",
     "src/fits/stretch.ts",
+    "src/fits/table-figure.ts",
+    "src/fits/table.ts",
     "src/geojson/backend-json.ts",
     "src/geojson/backend-pdf.ts",
     "src/geojson/backend-svg.ts",
@@ -507,6 +511,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -566,6 +571,8 @@
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/fits-backends.test.ts",
       "test/unit/fits-corpus.test.ts",
+      "test/unit/fits-table-backends.test.ts",
+      "test/unit/fits-table-corpus.test.ts",
       "test/unit/geojson-backends.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
@@ -605,6 +612,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -694,6 +702,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -768,9 +777,18 @@
     "src/fits/backend-json.ts": [
       "test/unit/fits-backends.test.ts"
     ],
-    "src/fits/backend-png.ts": [],
+    "src/fits/backend-plot.ts": [
+      "test/unit/fits-table-backends.test.ts"
+    ],
+    "src/fits/backend-png.ts": [
+      "test/unit/fits-table-backends.test.ts"
+    ],
     "src/fits/cards.ts": [
       "test/unit/fits-cards.test.ts"
+    ],
+    "src/fits/content.ts": [
+      "test/unit/fits-table-backends.test.ts",
+      "test/unit/fits-table-corpus.test.ts"
     ],
     "src/fits/image.ts": [
       "test/unit/fits-image.test.ts"
@@ -781,7 +799,11 @@
     ],
     "src/fits/reader.ts": [
       "test/unit/fits-image.test.ts",
-      "test/unit/fits-reader.test.ts"
+      "test/unit/fits-reader.test.ts",
+      "test/unit/fits-table-backends.test.ts",
+      "test/unit/fits-table-corpus.test.ts",
+      "test/unit/fits-table-figure.test.ts",
+      "test/unit/fits-table.test.ts"
     ],
     "src/fits/render.ts": [
       "test/unit/fits-image.test.ts"
@@ -793,6 +815,13 @@
       "test/unit/fits-stretch.test.ts"
     ],
     "src/fits/structure.ts": [],
+    "src/fits/table-figure.ts": [
+      "test/unit/fits-table-corpus.test.ts",
+      "test/unit/fits-table-figure.test.ts"
+    ],
+    "src/fits/table.ts": [
+      "test/unit/fits-table.test.ts"
+    ],
     "src/geojson/backend-json.ts": [
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-corpus.test.ts"
@@ -891,6 +920,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -1419,6 +1449,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -1441,6 +1472,7 @@
       "test/unit/dmn-backends.test.ts",
       "test/unit/dmn-md.test.ts",
       "test/unit/dmn-structure.test.ts",
+      "test/unit/fits-table-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1480,6 +1512,7 @@
       "test/unit/corpus-coverage.test.ts",
       "test/unit/dmn-md.test.ts",
       "test/unit/dmn-structure.test.ts",
+      "test/unit/fits-table-backends.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
@@ -1535,6 +1568,7 @@
       "test/unit/structure-write.test.ts"
     ],
     "src/plot/table.ts": [
+      "test/unit/fits-table-figure.test.ts",
       "test/unit/plot-table-corpus.test.ts",
       "test/unit/plot-table.test.ts"
     ],
@@ -1567,6 +1601,8 @@
       "test/unit/dmn-structure.test.ts",
       "test/unit/fits-backends.test.ts",
       "test/unit/fits-corpus.test.ts",
+      "test/unit/fits-table-backends.test.ts",
+      "test/unit/fits-table-corpus.test.ts",
       "test/unit/geojson-backends.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
@@ -1612,6 +1648,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -1701,6 +1738,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -1757,6 +1795,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -1935,6 +1974,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
+      "test/integration/fits-table-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
@@ -2201,6 +2241,17 @@
       "src/types.ts"
     ],
     "test/integration/fits-image-formats.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/fits-table-formats.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/diagnostics.ts",
@@ -2780,6 +2831,32 @@
     ],
     "test/unit/fits-stretch.test.ts": [
       "src/fits/stretch.ts"
+    ],
+    "test/unit/fits-table-backends.test.ts": [
+      "src/core.ts",
+      "src/fits/content.ts",
+      "src/fits/reader.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/fits/backend-plot.ts",
+      "src/fits/backend-png.ts"
+    ],
+    "test/unit/fits-table-corpus.test.ts": [
+      "src/core.ts",
+      "src/fits/content.ts",
+      "src/fits/reader.ts",
+      "src/fits/table-figure.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/fits-table-figure.test.ts": [
+      "src/fits/reader.ts",
+      "src/fits/table-figure.ts",
+      "src/plot/table.ts"
+    ],
+    "test/unit/fits-table.test.ts": [
+      "src/fits/reader.ts",
+      "src/fits/table.ts"
     ],
     "test/unit/gallery-page.test.ts": [
       "src/index.ts",
@@ -4035,10 +4112,6 @@
     },
     {
       "file": "src/dmn/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/fits/backend-png.ts",
       "category": null
     },
     {

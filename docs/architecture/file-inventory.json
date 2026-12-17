@@ -1,11 +1,11 @@
 {
-  "totalFiles": 777,
+  "totalFiles": 788,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 288,
+    "build-entry": 292,
     "test-only": 0,
     "orphan": 7,
-    "test": 434,
+    "test": 441,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 295,
-    "tests": 434
+    "src": 299,
+    "tests": 441
   },
   "byPackage": {
-    "(root)": 489,
-    "@danielsimonjr/sciengjs": 288
+    "(root)": 496,
+    "@danielsimonjr/sciengjs": 292
   },
   "files": [
     {
@@ -278,7 +278,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 264
+      "loc": 266
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -460,21 +460,28 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 34
+      "loc": 38
     },
     {
       "file": "src/fits/backend-json.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 18
+      "loc": 20
+    },
+    {
+      "file": "src/fits/backend-plot.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 14
     },
     {
       "file": "src/fits/backend-png.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 12
+      "loc": 16
     },
     {
       "file": "src/fits/cards.ts",
@@ -482,6 +489,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 137
+    },
+    {
+      "file": "src/fits/content.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 112
     },
     {
       "file": "src/fits/image.ts",
@@ -495,7 +509,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 24
+      "loc": 43
     },
     {
       "file": "src/fits/png.ts",
@@ -537,7 +551,21 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 23
+      "loc": 45
+    },
+    {
+      "file": "src/fits/table-figure.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 118
+    },
+    {
+      "file": "src/fits/table.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 340
     },
     {
       "file": "src/geojson/backend-json.ts",
@@ -1475,14 +1503,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 495
+      "loc": 506
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 281
+      "loc": 284
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1608,7 +1636,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 272
+      "loc": 275
     },
     {
       "file": "src/sarif.ts",
@@ -1699,7 +1727,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 401
+      "loc": 403
     },
     {
       "file": "src/structure/write.ts",
@@ -2147,7 +2175,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 40
+      "loc": 71
     },
     {
       "file": "test/corpus/regenerate-geojson.ts",
@@ -2323,6 +2351,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 92
+    },
+    {
+      "file": "test/integration/fits-table-formats.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 108
     },
     {
       "file": "test/integration/gallery.test.ts",
@@ -2609,7 +2644,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 71
+      "loc": 92
     },
     {
       "file": "test/node/fixtures/render-under-node-test.fixture.mjs",
@@ -2840,7 +2875,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 540
+      "loc": 557
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -2918,6 +2953,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 55
+    },
+    {
+      "file": "test/support/fits-table-corpus.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 163
+    },
+    {
+      "file": "test/support/fits-table-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 107
     },
     {
       "file": "test/support/gallery.ts",
@@ -3302,7 +3351,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 221
+      "loc": 227
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -3723,6 +3772,34 @@
       "area": "tests",
       "disposition": "test",
       "loc": 147
+    },
+    {
+      "file": "test/unit/fits-table-backends.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 276
+    },
+    {
+      "file": "test/unit/fits-table-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
+    },
+    {
+      "file": "test/unit/fits-table-figure.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 148
+    },
+    {
+      "file": "test/unit/fits-table.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 315
     },
     {
       "file": "test/unit/gallery-page.test.ts",
@@ -4450,7 +4527,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 394
+      "loc": 397
     },
     {
       "file": "test/unit/options-types-gate.test.ts",

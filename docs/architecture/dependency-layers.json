@@ -2285,6 +2285,12 @@
             ]
           },
           {
+            "file": "../fits/table.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../ipynb/reader.ts",
             "imports": [
               "*"
@@ -3578,6 +3584,13 @@
             "typeOnly": true
           },
           {
+            "file": "./content.ts",
+            "imports": [
+              "readContent",
+              "renderTable"
+            ]
+          },
+          {
             "file": "./render.ts",
             "imports": [
               "renderFitsPng"
@@ -3601,7 +3614,7 @@
         ]
       },
       "src/fits/backend-json.ts": {
-        "description": "Renders a FITS file to json: the `fits` schema of the structure output, with the cards and the shape of each unit.",
+        "description": "Renders a FITS file to json: the `fits` schema of the structure output, with the cards and the shape of each unit,",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -3653,6 +3666,41 @@
           "render"
         ]
       },
+      "src/fits/backend-plot.ts": {
+        "description": "Renders one table of a FITS file to svg, pdf or html, through the plot stage. The unit is the unit of the option",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./content.ts",
+            "imports": [
+              "readContent",
+              "renderTable"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/fits/backend-png.ts": {
         "description": "Renders one image of a FITS file to a grey PNG. The PNG writer of the stage writes the file, so the render needs no",
         "externalDependencies": [],
@@ -3665,6 +3713,13 @@
               "WorkerJob"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./content.ts",
+            "imports": [
+              "readContent",
+              "renderTable"
+            ]
           },
           {
             "file": "./render.ts",
@@ -3717,6 +3772,117 @@
         "constants": [
           "CARD_CHARS",
           "MAX_STRING_CHARS"
+        ]
+      },
+      "src/fits/content.ts": {
+        "description": "Chooses the content of a render. The option hdu names the unit, and the kind of that unit decides: a table unit is",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./image.ts",
+            "imports": [
+              "chooseImage"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readFits",
+              "FitsFile",
+              "FitsUnit"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readImageOptions"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "fitsBytes"
+            ]
+          },
+          {
+            "file": "./table-figure.ts",
+            "imports": [
+              "fitsTableToFigure",
+              "readTableOptions",
+              "TABLE_OPTION_NAMES"
+            ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "isTableUnit",
+              "isTileImage"
+            ]
+          },
+          {
+            "file": "../plot/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-png.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-pdf.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-html.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../browser/backend-svg-image.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "FIGURE_FORMATS",
+          "IMAGE_ONLY_OPTIONS",
+          "chooseContent",
+          "readContent",
+          "TABLE_BACKEND_NAMES",
+          "renderTable"
+        ],
+        "functions": [
+          "chooseContent",
+          "readContent",
+          "renderTable"
+        ],
+        "constants": [
+          "FIGURE_FORMATS",
+          "IMAGE_ONLY_OPTIONS",
+          "TABLE_BACKEND_NAMES"
         ]
       },
       "src/fits/image.ts": {
@@ -3852,6 +4018,37 @@
               "fitsStructure"
             ],
             "reExport": true
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "readBinaryFormat",
+              "readAsciiFormat",
+              "readAsciiNumber",
+              "describeTable",
+              "readColumn",
+              "isDrawable",
+              "isTableUnit",
+              "isTileImage",
+              "checkTables",
+              "MAX_FIELDS",
+              "ELEMENT_BYTES",
+              "AsciiFormat",
+              "BinaryFormat",
+              "FitsColumn",
+              "FitsTable"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./table-figure.ts",
+            "imports": [
+              "fitsTableToFigure",
+              "readTableOptions",
+              "MAX_FITS_POINTS",
+              "FitsTableOptions"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -3897,7 +4094,26 @@
           "readImageOptions",
           "FitsImageOptions",
           "FitsPng",
-          "fitsStructure"
+          "fitsStructure",
+          "readBinaryFormat",
+          "readAsciiFormat",
+          "readAsciiNumber",
+          "describeTable",
+          "readColumn",
+          "isDrawable",
+          "isTableUnit",
+          "isTileImage",
+          "checkTables",
+          "MAX_FIELDS",
+          "ELEMENT_BYTES",
+          "AsciiFormat",
+          "BinaryFormat",
+          "FitsColumn",
+          "FitsTable",
+          "fitsTableToFigure",
+          "readTableOptions",
+          "MAX_FITS_POINTS",
+          "FitsTableOptions"
         ],
         "reExported": [
           "readCard",
@@ -3941,7 +4157,26 @@
           "readImageOptions",
           "FitsImageOptions",
           "FitsPng",
-          "fitsStructure"
+          "fitsStructure",
+          "readBinaryFormat",
+          "readAsciiFormat",
+          "readAsciiNumber",
+          "describeTable",
+          "readColumn",
+          "isDrawable",
+          "isTableUnit",
+          "isTileImage",
+          "checkTables",
+          "MAX_FIELDS",
+          "ELEMENT_BYTES",
+          "AsciiFormat",
+          "BinaryFormat",
+          "FitsColumn",
+          "FitsTable",
+          "fitsTableToFigure",
+          "readTableOptions",
+          "MAX_FITS_POINTS",
+          "FitsTableOptions"
         ]
       },
       "src/fits/png.ts": {
@@ -4143,11 +4378,25 @@
             ]
           },
           {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError"
+            ]
+          },
+          {
             "file": "./reader.ts",
             "imports": [
-              "FitsFile"
+              "FitsFile",
+              "FitsUnit"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "describeTable",
+              "isTableUnit"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -4156,6 +4405,134 @@
         ],
         "functions": [
           "fitsStructure"
+        ]
+      },
+      "src/fits/table-figure.ts": {
+        "description": "Reads the selected columns of one table unit and builds a figure of the plot subset. Each y column gives one trace",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../plot/table.ts",
+            "imports": [
+              "barFigure",
+              "columnOf",
+              "MAX_BARS",
+              "MAX_TABLE_ROWS",
+              "TABLE_TYPES",
+              "ySelectors",
+              "TableFigure"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "FitsUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "checkDrawable",
+              "columnLabel",
+              "describeTable",
+              "isDrawable",
+              "readColumn",
+              "FitsColumn"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_FITS_POINTS",
+          "TABLE_OPTION_NAMES",
+          "readTableOptions",
+          "fitsTableToFigure"
+        ],
+        "interfaces": [
+          "FitsTableOptions"
+        ],
+        "functions": [
+          "readTableOptions",
+          "fitsTableToFigure"
+        ],
+        "constants": [
+          "MAX_FITS_POINTS",
+          "TABLE_OPTION_NAMES"
+        ]
+      },
+      "src/fits/table.ts": {
+        "description": "Reads the TFORM value of a binary table: an optional repeat count, which is 1 by default, and one type letter. Text",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./cards.ts",
+            "imports": [
+              "FitsCard"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "findCard",
+              "FitsFile",
+              "FitsUnit"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_FIELDS",
+          "ELEMENT_BYTES",
+          "readBinaryFormat",
+          "readAsciiFormat",
+          "readAsciiNumber",
+          "isTileImage",
+          "isTableUnit",
+          "describeTable",
+          "columnLabel",
+          "isDrawable",
+          "checkDrawable",
+          "readColumn",
+          "checkTables"
+        ],
+        "interfaces": [
+          "BinaryFormat",
+          "AsciiFormat",
+          "FitsColumn",
+          "FitsTable"
+        ],
+        "functions": [
+          "readBinaryFormat",
+          "readAsciiFormat",
+          "readAsciiNumber",
+          "isTileImage",
+          "isTableUnit",
+          "describeTable",
+          "columnLabel",
+          "isDrawable",
+          "checkDrawable",
+          "readColumn",
+          "checkTables"
+        ],
+        "constants": [
+          "MAX_FIELDS",
+          "ELEMENT_BYTES"
         ]
       }
     },
@@ -12233,6 +12610,8 @@
           "TABLE_TYPES",
           "scanTable",
           "parseCell",
+          "columnOf",
+          "ySelectors",
           "barFigure",
           "tableToFigure"
         ],
@@ -12243,6 +12622,8 @@
         "functions": [
           "scanTable",
           "parseCell",
+          "columnOf",
+          "ySelectors",
           "barFigure",
           "tableToFigure"
         ],
@@ -16133,8 +16514,10 @@
       "files": [
         "src/fits/backend-image.ts",
         "src/fits/backend-json.ts",
+        "src/fits/backend-plot.ts",
         "src/fits/backend-png.ts",
         "src/fits/cards.ts",
+        "src/fits/content.ts",
         "src/fits/image.ts",
         "src/fits/index.ts",
         "src/fits/png.ts",
@@ -16142,7 +16525,9 @@
         "src/fits/render.ts",
         "src/fits/source.ts",
         "src/fits/stretch.ts",
-        "src/fits/structure.ts"
+        "src/fits/structure.ts",
+        "src/fits/table-figure.ts",
+        "src/fits/table.ts"
       ]
     },
     {

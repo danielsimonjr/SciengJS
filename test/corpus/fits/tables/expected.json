@@ -1,0 +1,746 @@
+{
+  "types.fits": {
+    "columns": [
+      null,
+      [
+        {
+          "name": "BYTE",
+          "format": "B"
+        },
+        {
+          "name": "SHORT",
+          "format": "I"
+        },
+        {
+          "name": "LONG",
+          "format": "J"
+        },
+        {
+          "name": "WIDE",
+          "format": "K"
+        },
+        {
+          "name": "SINGLE",
+          "format": "E"
+        },
+        {
+          "name": "DOUBLE",
+          "format": "D"
+        }
+      ]
+    ],
+    "options": {
+      "x": "BYTE",
+      "type": "scatter"
+    },
+    "figure": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "SHORT",
+          "x": [
+            0,
+            128,
+            255
+          ],
+          "y": [
+            -32768,
+            258,
+            32767
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "LONG",
+          "x": [
+            0,
+            128,
+            255
+          ],
+          "y": [
+            -2147483648,
+            65538,
+            2147483647
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "WIDE",
+          "x": [
+            0,
+            128,
+            255
+          ],
+          "y": [
+            -9007199254740991,
+            4294967298,
+            9007199254740991
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "SINGLE",
+          "x": [
+            0,
+            128,
+            255
+          ],
+          "y": [
+            -2.5,
+            0.15625,
+            10000000000
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "DOUBLE",
+          "x": [
+            0,
+            128,
+            255
+          ],
+          "y": [
+            -0.1,
+            3.141592653589793,
+            1e-300
+          ]
+        }
+      ],
+      "layout": {
+        "xaxis": {
+          "title": {
+            "text": "BYTE"
+          }
+        }
+      }
+    },
+    "svg": {
+      "texts": [
+        "0",
+        "100",
+        "200",
+        "-5000000000000000",
+        "0",
+        "5000000000000000",
+        "BYTE",
+        "SHORT",
+        "LONG",
+        "WIDE",
+        "SINGLE",
+        "DOUBLE"
+      ],
+      "paths": 0,
+      "rects": 3,
+      "warnings": []
+    }
+  },
+  "scaled.fits": {
+    "columns": [
+      null,
+      [
+        {
+          "name": "ROW",
+          "format": "J"
+        },
+        {
+          "name": "UNSIGNED",
+          "format": "I",
+          "unit": "adu"
+        },
+        {
+          "name": "KELVIN",
+          "format": "E",
+          "unit": "K"
+        },
+        {
+          "name": "HALF",
+          "format": "B"
+        }
+      ]
+    ],
+    "options": {
+      "x": "ROW",
+      "y": "UNSIGNED,KELVIN,HALF"
+    },
+    "figure": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "UNSIGNED",
+          "x": [
+            1,
+            2,
+            3
+          ],
+          "y": [
+            0,
+            32768,
+            65535
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "KELVIN",
+          "x": [
+            1,
+            2,
+            3
+          ],
+          "y": [
+            273.15,
+            278.15,
+            283.15
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "HALF",
+          "x": [
+            1,
+            2,
+            3
+          ],
+          "y": [
+            -0.5,
+            -1,
+            -1.5
+          ]
+        }
+      ],
+      "layout": {
+        "xaxis": {
+          "title": {
+            "text": "ROW"
+          }
+        }
+      }
+    },
+    "svg": {
+      "texts": [
+        "1.0",
+        "1.5",
+        "2.0",
+        "2.5",
+        "3.0",
+        "0",
+        "20000",
+        "40000",
+        "60000",
+        "ROW",
+        "UNSIGNED",
+        "KELVIN",
+        "HALF"
+      ],
+      "paths": 3,
+      "rects": 3,
+      "warnings": []
+    }
+  },
+  "nulls.fits": {
+    "columns": [
+      null,
+      [
+        {
+          "name": "TIME",
+          "format": "E",
+          "unit": "d"
+        },
+        {
+          "name": "COUNTS",
+          "format": "J",
+          "unit": "ct"
+        },
+        {
+          "name": "FLUX",
+          "format": "D",
+          "unit": "Jy"
+        },
+        {
+          "name": "QUALITY",
+          "format": "B"
+        }
+      ]
+    ],
+    "options": {
+      "x": "TIME",
+      "title": "Missing values"
+    },
+    "figure": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "COUNTS",
+          "x": [
+            0.5,
+            2.5,
+            3.5
+          ],
+          "y": [
+            100,
+            120,
+            130
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "FLUX",
+          "x": [
+            0.5,
+            1.5,
+            3.5,
+            4.5
+          ],
+          "y": [
+            1.25,
+            1.5,
+            1.75,
+            2
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "QUALITY",
+          "x": [
+            0.5,
+            2.5,
+            3.5,
+            4.5
+          ],
+          "y": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Missing values"
+        },
+        "xaxis": {
+          "title": {
+            "text": "TIME (d)"
+          }
+        }
+      }
+    },
+    "svg": {
+      "texts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "0",
+        "50",
+        "100",
+        "TIME (d)",
+        "Missing values",
+        "COUNTS",
+        "FLUX",
+        "QUALITY"
+      ],
+      "paths": 3,
+      "rects": 3,
+      "warnings": [
+        "4 points have no value and are not in the figure"
+      ]
+    }
+  },
+  "ascii.fits": {
+    "columns": [
+      null,
+      [
+        {
+          "name": "N",
+          "format": "I4"
+        },
+        {
+          "name": "MAG",
+          "format": "F8.3",
+          "unit": "mag"
+        },
+        {
+          "name": "FLUX",
+          "format": "E12.4",
+          "unit": "Jy"
+        },
+        {
+          "name": "ERR",
+          "format": "D12.4"
+        },
+        {
+          "name": "BAND",
+          "format": "A4"
+        }
+      ]
+    ],
+    "options": {
+      "x": "N"
+    },
+    "figure": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "MAG",
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "y": [
+            12.5,
+            13.25,
+            12.75
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "FLUX",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            31,
+            1.5,
+            -1,
+            7
+          ]
+        },
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "ERR",
+          "x": [
+            1,
+            2,
+            4
+          ],
+          "y": [
+            0.01,
+            0.02,
+            0.04
+          ]
+        }
+      ],
+      "layout": {
+        "xaxis": {
+          "title": {
+            "text": "N"
+          }
+        }
+      }
+    },
+    "svg": {
+      "texts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "0",
+        "10",
+        "20",
+        "30",
+        "N",
+        "MAG",
+        "FLUX",
+        "ERR"
+      ],
+      "paths": 3,
+      "rects": 3,
+      "warnings": [
+        "2 points have no value and are not in the figure"
+      ]
+    }
+  },
+  "lightcurve.fits": {
+    "columns": [
+      null,
+      null,
+      [
+        {
+          "name": "TIME",
+          "format": "D",
+          "unit": "s"
+        },
+        {
+          "name": "RATE",
+          "format": "E",
+          "unit": "ct/s"
+        },
+        {
+          "name": "OBSERVER",
+          "format": "8A"
+        },
+        {
+          "name": "SPECTRUM",
+          "format": "1PE(3)"
+        },
+        {
+          "name": "PAIR",
+          "format": "2I"
+        }
+      ]
+    ],
+    "options": {
+      "x": "TIME"
+    },
+    "figure": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "lines",
+          "name": "RATE",
+          "x": [
+            0,
+            10,
+            20,
+            30
+          ],
+          "y": [
+            5,
+            7.5,
+            6,
+            9
+          ]
+        }
+      ],
+      "layout": {
+        "xaxis": {
+          "title": {
+            "text": "TIME (s)"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "RATE (ct/s)"
+          }
+        }
+      }
+    },
+    "svg": {
+      "texts": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "TIME (s)",
+        "RATE (ct/s)"
+      ],
+      "paths": 1,
+      "rects": 3,
+      "warnings": []
+    }
+  },
+  "bars.fits": {
+    "columns": [
+      null,
+      [
+        {
+          "name": "BIN",
+          "format": "B"
+        },
+        {
+          "name": "ON",
+          "format": "J"
+        },
+        {
+          "name": "OFF",
+          "format": "J"
+        }
+      ]
+    ],
+    "options": {
+      "x": "BIN",
+      "type": "bar"
+    },
+    "figure": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "ON",
+          "x": [
+            0.8,
+            2.8000000000000003,
+            3.8000000000000003
+          ],
+          "y": [
+            4,
+            2,
+            7
+          ],
+          "marker": {
+            "symbol": "square",
+            "size": 6,
+            "color": "#1f77b4"
+          }
+        },
+        {
+          "type": "scatter",
+          "mode": "markers",
+          "name": "OFF",
+          "x": [
+            1.2,
+            3.2,
+            4.2
+          ],
+          "y": [
+            3,
+            5,
+            6
+          ],
+          "marker": {
+            "symbol": "square",
+            "size": 6,
+            "color": "#ff7f0e"
+          }
+        }
+      ],
+      "layout": {
+        "xaxis": {
+          "range": [
+            0.5,
+            4.5
+          ],
+          "title": {
+            "text": "BIN"
+          }
+        },
+        "shapes": [
+          {
+            "type": "rect",
+            "xref": "x",
+            "yref": "y",
+            "x0": 0.6,
+            "x1": 1,
+            "y0": 0,
+            "y1": 4,
+            "fillcolor": "#1f77b4",
+            "line": {
+              "color": "#1f77b4",
+              "width": 0
+            }
+          },
+          {
+            "type": "rect",
+            "xref": "x",
+            "yref": "y",
+            "x0": 2.6,
+            "x1": 3,
+            "y0": 0,
+            "y1": 2,
+            "fillcolor": "#1f77b4",
+            "line": {
+              "color": "#1f77b4",
+              "width": 0
+            }
+          },
+          {
+            "type": "rect",
+            "xref": "x",
+            "yref": "y",
+            "x0": 3.6,
+            "x1": 4,
+            "y0": 0,
+            "y1": 7,
+            "fillcolor": "#1f77b4",
+            "line": {
+              "color": "#1f77b4",
+              "width": 0
+            }
+          },
+          {
+            "type": "rect",
+            "xref": "x",
+            "yref": "y",
+            "x0": 1,
+            "x1": 1.4,
+            "y0": 0,
+            "y1": 3,
+            "fillcolor": "#ff7f0e",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 0
+            }
+          },
+          {
+            "type": "rect",
+            "xref": "x",
+            "yref": "y",
+            "x0": 3,
+            "x1": 3.4,
+            "y0": 0,
+            "y1": 5,
+            "fillcolor": "#ff7f0e",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 0
+            }
+          },
+          {
+            "type": "rect",
+            "xref": "x",
+            "yref": "y",
+            "x0": 4,
+            "x1": 4.4,
+            "y0": 0,
+            "y1": 6,
+            "fillcolor": "#ff7f0e",
+            "line": {
+              "color": "#ff7f0e",
+              "width": 0
+            }
+          }
+        ],
+        "yaxis": {
+          "range": [
+            0,
+            7.35
+          ]
+        }
+      }
+    },
+    "svg": {
+      "texts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "0",
+        "2",
+        "4",
+        "6",
+        "BIN",
+        "ON",
+        "OFF"
+      ],
+      "paths": 0,
+      "rects": 17,
+      "warnings": [
+        "2 points have no value and are not in the figure"
+      ]
+    }
+  }
+}

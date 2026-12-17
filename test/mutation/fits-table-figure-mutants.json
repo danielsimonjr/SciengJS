@@ -1,0 +1,492 @@
+{
+  "mutants": [
+    {
+      "id": "fg-1",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "export const MAX_FITS_POINTS = 1000000;",
+      "replacement": "export const MAX_FITS_POINTS = 1000001;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-2",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "export const MAX_FITS_POINTS = 1000000;",
+      "replacement": "export const MAX_FITS_POINTS = 999999;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-3",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (typeof value !== \"string\") throw new RenderError(\"E_INPUT\", `option ${key} must be a string`);",
+      "replacement": "if (typeof value === \"boolean\") throw new RenderError(\"E_INPUT\", `option ${key} must be a string`);",
+      "equivalent": null
+    },
+    {
+      "id": "fg-4",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "for (const key of [\"x\", \"y\", \"title\"] as const) {",
+      "replacement": "for (const key of [\"x\", \"title\"] as const) {",
+      "equivalent": null
+    },
+    {
+      "id": "fg-5",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "column.unit === undefined || column.unit === \"\" ? name",
+      "replacement": "column.unit === undefined ? name",
+      "equivalent": null
+    },
+    {
+      "id": "fg-6",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "return count === 1 ? \"1 point has no value",
+      "replacement": "return count === 0 ? \"1 point has no value",
+      "equivalent": null
+    },
+    {
+      "id": "fg-7",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (rows > MAX_TABLE_ROWS) throw",
+      "replacement": "if (rows >= MAX_TABLE_ROWS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-8",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (rows === 0) throw",
+      "replacement": "if (rows < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-9",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "column.name ?? `column ${column.number}`",
+      "replacement": "column.name ?? `column ${column.number - 1}`",
+      "equivalent": null
+    },
+    {
+      "id": "fg-10",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": ".filter((index) => index !== xIndex && isDrawable(table, table.columns[index]!))",
+      "replacement": ".filter((index) => isDrawable(table, table.columns[index]!))",
+      "equivalent": null
+    },
+    {
+      "id": "fg-11",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": ".filter((index) => index !== xIndex && isDrawable(table, table.columns[index]!))",
+      "replacement": ".filter((index) => index !== xIndex)",
+      "equivalent": null
+    },
+    {
+      "id": "fg-12",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (yIndexes.length === 0) throw",
+      "replacement": "if (yIndexes.length < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-13",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "new Set<number>(xIndex === undefined ? [] : [xIndex]);",
+      "replacement": "new Set<number>();",
+      "equivalent": null
+    },
+    {
+      "id": "fg-14",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (seen.has(index)) throw",
+      "replacement": "if (!seen.has(index)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-15",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (points > MAX_FITS_POINTS) throw",
+      "replacement": "if (points >= MAX_FITS_POINTS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-16",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "const points = rows * yIndexes.length;",
+      "replacement": "const points = rows * (yIndexes.length + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fg-17",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (bar && points > MAX_BARS) throw",
+      "replacement": "if (bar && points >= MAX_BARS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-18",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (bar && points > MAX_BARS) throw",
+      "replacement": "if (points > MAX_BARS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-19",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "(xValues === undefined ? row + 1 : xValues[row]!);",
+      "replacement": "(xValues === undefined ? row : xValues[row]!);",
+      "equivalent": null
+    },
+    {
+      "id": "fg-20",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (options.title !== undefined) layout.title",
+      "replacement": "if (options.title === undefined) layout.title",
+      "equivalent": null
+    },
+    {
+      "id": "fg-21",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (xIndex !== undefined) layout.xaxis",
+      "replacement": "if (xIndex === undefined) layout.xaxis",
+      "equivalent": null
+    },
+    {
+      "id": "fg-22",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (yIndexes.length === 1) layout.yaxis",
+      "replacement": "if (yIndexes.length >= 1) layout.yaxis",
+      "equivalent": null
+    },
+    {
+      "id": "fg-23",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (Number.isNaN(xAt(row)) || yValues.some((values) => Number.isNaN(values[row]!))) {",
+      "replacement": "if (yValues.some((values) => Number.isNaN(values[row]!))) {",
+      "equivalent": null
+    },
+    {
+      "id": "fg-24",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (Number.isNaN(xAt(row)) || yValues.some((values) => Number.isNaN(values[row]!))) {",
+      "replacement": "if (Number.isNaN(xAt(row)) || yValues.every((values) => Number.isNaN(values[row]!))) {",
+      "equivalent": null
+    },
+    {
+      "id": "fg-25",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "dropped += yValues.length;",
+      "replacement": "dropped += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-26",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (xs.length === 0) throw",
+      "replacement": "if (xs.length < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-27",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "const mode = options.type === \"scatter\" ? \"markers\" : \"lines\";",
+      "replacement": "const mode = options.type === \"scatter\" ? \"lines\" : \"markers\";",
+      "equivalent": null
+    },
+    {
+      "id": "fg-28",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (Number.isNaN(xAt(row)) || Number.isNaN(values[row]!)) {",
+      "replacement": "if (Number.isNaN(xAt(row)) && Number.isNaN(values[row]!)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fg-29",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (Number.isNaN(xAt(row)) || Number.isNaN(values[row]!)) {",
+      "replacement": "if (Number.isNaN(values[row]!)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fg-30",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "        dropped += 1;",
+      "replacement": "        dropped += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-31",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "if (y.length === 0) throw",
+      "replacement": "if (y.length < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-32",
+      "file": "src/fits/table-figure.ts",
+      "test": "test/unit/fits-table-figure.test.ts",
+      "original": "const bar = options.type === \"bar\";",
+      "replacement": "const bar = options.type !== \"line\";",
+      "equivalent": null
+    },
+    {
+      "id": "fg-33",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "[\"svg\", \"pdf\", \"html\"];",
+      "replacement": "[\"svg\", \"html\"];",
+      "equivalent": null
+    },
+    {
+      "id": "fg-34",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (isTableUnit(unit)) return { kind: \"table\", unit };",
+      "replacement": "if (unit.kind === \"bintable\") return { kind: \"table\", unit };",
+      "equivalent": null
+    },
+    {
+      "id": "fg-35",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (!figure) return { kind: \"image\" };",
+      "replacement": "if (figure) return { kind: \"image\" };",
+      "equivalent": null
+    },
+    {
+      "id": "fg-36",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (isTileImage(unit)) throw new RenderError(\"E_UNSUPPORTED\"",
+      "replacement": "if (isTileImage(unit)) throw new RenderError(\"E_INPUT\"",
+      "equivalent": null
+    },
+    {
+      "id": "fg-37",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (unit.kind === \"image\") throw",
+      "replacement": "if (unit.kind !== \"image\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-38",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (unit === undefined) throw new RenderError(\"E_INPUT\", `option hdu is ${hdu}; the file has the units 0 to ${file.units.length - 1}`);",
+      "replacement": "if (unit === undefined) throw new RenderError(\"E_INPUT\", `option hdu is ${hdu}; the file has the units 0 to ${file.units.length}`);",
+      "equivalent": null
+    },
+    {
+      "id": "fg-39",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "const table = file.units.find(isTableUnit);",
+      "replacement": "const table = file.units.findLast(isTableUnit);",
+      "equivalent": null
+    },
+    {
+      "id": "fg-40",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "    chooseImage(file, {});",
+      "replacement": "    void file;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-41",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (name === \"hdu\" || (!figure && IMAGE_ONLY_OPTIONS.includes(name))) imageOptions[name] = value;",
+      "replacement": "if (name === \"hdu\" || IMAGE_ONLY_OPTIONS.includes(name)) imageOptions[name] = value;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-42",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (name === \"hdu\" || (!figure && IMAGE_ONLY_OPTIONS.includes(name))) imageOptions[name] = value;",
+      "replacement": "if (!figure && IMAGE_ONLY_OPTIONS.includes(name)) imageOptions[name] = value;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-43",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "(format === \"webp\" || format === \"jpeg\")) continue;",
+      "replacement": "(format === \"webp\")) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-44",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "(format === \"webp\" || format === \"jpeg\")) continue;",
+      "replacement": "(format === \"jpeg\")) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-45",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "else if (name === \"quality\" && (",
+      "replacement": "else if ((",
+      "equivalent": null
+    },
+    {
+      "id": "fg-46",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "else if (!TABLE_OPTION_NAMES.includes(name)) throw",
+      "replacement": "else if (TABLE_OPTION_NAMES.includes(name)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fg-47",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "`fits to ${figure ? \"a figure of a table\" : \"an image\"} takes no option ${name}`",
+      "replacement": "`fits to ${figure ? \"an image\" : \"a figure of a table\"} takes no option ${name}`",
+      "equivalent": null
+    },
+    {
+      "id": "fg-48",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "  const { hdu } = readImageOptions(imageOptions);",
+      "replacement": "  const hdu = imageOptions.hdu as number | undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-49",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "  readTableOptions(request.options);\n  const file",
+      "replacement": "  const file",
+      "equivalent": null
+    },
+    {
+      "id": "fg-50",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "  if (content.kind === \"table\") {",
+      "replacement": "  if (content.kind !== \"table\") {",
+      "equivalent": null
+    },
+    {
+      "id": "fg-51",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": ".find((name) => IMAGE_ONLY_OPTIONS.includes(name));",
+      "replacement": ".find((name) => !IMAGE_ONLY_OPTIONS.includes(name));",
+      "equivalent": null
+    },
+    {
+      "id": "fg-52",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "warnings: [...file.warnings, ...drawn.warnings, ...(out.warnings ?? [])]",
+      "replacement": "warnings: [...drawn.warnings, ...file.warnings, ...(out.warnings ?? [])]",
+      "equivalent": null
+    },
+    {
+      "id": "fg-53",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "warnings: [...file.warnings, ...drawn.warnings, ...(out.warnings ?? [])]",
+      "replacement": "warnings: [...file.warnings, ...(out.warnings ?? [])]",
+      "equivalent": null
+    },
+    {
+      "id": "fg-54",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "...(backend === undefined ? {} : { backend }) };",
+      "replacement": "...(backend !== undefined ? {} : { backend }) };",
+      "equivalent": null
+    },
+    {
+      "id": "fg-55",
+      "file": "src/fits/content.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "readTableOptions(request.options));\n  const options",
+      "replacement": "readTableOptions({}));\n  const options",
+      "equivalent": null
+    },
+    {
+      "id": "fg-56",
+      "file": "src/fits/structure.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (!isTableUnit(unit)) return {};",
+      "replacement": "if (isTableUnit(unit)) return {};",
+      "equivalent": null
+    },
+    {
+      "id": "fg-57",
+      "file": "src/fits/structure.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (!isRenderError(err)) throw err;",
+      "replacement": "if (isRenderError(err)) throw err;",
+      "equivalent": null
+    },
+    {
+      "id": "fg-58",
+      "file": "src/fits/structure.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "...(column.unit === undefined ? {} : { unit: column.unit }),",
+      "replacement": "...(column.unit !== undefined ? {} : { unit: column.unit }),",
+      "equivalent": null
+    },
+    {
+      "id": "fg-59",
+      "file": "src/fits/structure.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "...(column.name === undefined ? {} : { name: column.name }),",
+      "replacement": "...(column.name !== undefined ? {} : { name: column.name }),",
+      "equivalent": null
+    },
+    {
+      "id": "fg-60",
+      "file": "src/fits/backend-png.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (content.kind === \"table\") return renderTable(request, file, content.unit);",
+      "replacement": "if (content.kind !== \"table\") return renderTable(request, file, content.unit!);",
+      "equivalent": null
+    },
+    {
+      "id": "fg-61",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "(await import(\"../fits/table.ts\")).checkTables(file);",
+      "replacement": "void file;",
+      "equivalent": null
+    }
+  ]
+}

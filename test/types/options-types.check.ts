@@ -106,6 +106,12 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "fits", source: new Uint8Array(0), format: "png", options: { scale: 2 } });
   // @ts-expect-error the json pair takes no option
   void render({ type: "fits", source: new Uint8Array(0), format: "json", options: { hdu: 0 } });
+  void render({ type: "fits", source: new Uint8Array(0), format: "svg", options: { hdu: 1, x: "TIME", y: "FLUX,RATE", type: "scatter", title: "Light curve" } });
+  void render({ type: "fits", source: new Uint8Array(0), format: "jpeg", options: { hdu: 1, x: "TIME", quality: 80 } });
+  // @ts-expect-error the svg pair of fits draws a table and takes no option of an image
+  void render({ type: "fits", source: new Uint8Array(0), format: "svg", options: { stretch: "log" } });
+  // @ts-expect-error a trace type that the option does not allow
+  void render({ type: "fits", source: new Uint8Array(0), format: "pdf", options: { type: "area" } });
   // bpmn
   void render({ type: "bpmn", source: "", format: "png", options: { scale: 2 } });
   // @ts-expect-error bpmn:svg takes no option

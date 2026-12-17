@@ -78,6 +78,26 @@
           "type": "integer",
           "minimum": 0
         },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "format"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "format": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
         "cards": {
           "type": "array",
           "items": {

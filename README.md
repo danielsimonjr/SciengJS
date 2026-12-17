@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 33 input types, 15 output formats and 216 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 33 input types, 15 output formats and 219 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -27,7 +27,7 @@ This release holds 33 input types, 15 output formats and 216 pairs. The section 
 | STEP, IGES, BREP | GLB, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | STL (binary or ASCII) | GLB, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
 | glTF binary (`glb`) | STL, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
-| FITS file (`fits`) | PNG, WEBP, JPEG, JSON | The engine's own reader and its own PNG writer, with no other package; WEBP and JPEG through the browser stage. See the section "FITS files". |
+| FITS file (`fits`) | PNG, WEBP, JPEG, JSON, SVG, PDF, HTML | The engine's own reader and its own PNG writer, with no other package; a table through the plot stage; WEBP, JPEG and PDF through the browser stage. See the section "FITS files". |
 | CAD document | GLB, STL, 3MF, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the engine's own USD writer; the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | VCD value change dump (four-state) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader samples a window of the dump; the WaveDrom stage draws it. See the section "VCD". |
 | SCXML state chart | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own mapper on its strict XML reader, then Graphviz. The engine never runs the chart. See the section "SCXML". |
@@ -78,7 +78,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
-| `fits` | `png`, `webp`, `jpeg`, `json` |
+| `fits` | `png`, `webp`, `jpeg`, `json`, `svg`, `pdf`, `html` |
 | `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `html` | `png`, `webp`, `jpeg`, `pdf`, `md` |
 | `markdown` | `html`, `pdf` |
@@ -175,7 +175,7 @@ const out = await render({ type: "dot", source: "digraph { a -> b }", format: "w
 - The browser draws the text with the fonts of the host, as for `pdf`. The `png` of an SVG stage uses the bundled font, so the glyphs can differ.
 - A `webp` side is at most 16383 pixels. A `jpeg` side is at most 65535 pixels. A longer side rejects with `E_LIMIT`.
 - An image of more than 67108864 pixels rejects with `E_INPUT`. Pixels that need more than `maxMemoryMb` reject with `E_LIMIT`.
-- A `fits` image has no option `scale`: one pixel of the file is one pixel of the image.
+- A `fits` image has no option `scale`: one pixel of the file is one pixel of the image. A figure of a `fits` table has no option `scale` also.
 - Measured for one graph at 2607 by 1363 pixels: the `png` has 266307 bytes, the `webp` 151314 bytes and the `jpeg` 288184 bytes.
 
 ## Options
@@ -197,7 +197,8 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `from` | a whole number from 0 to 9007199254740991 | The first time of the window, in the time units of the dump. The default is the first time of the dump. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `graticule` | true or false | Draws a frame, meridians and parallels at a round step, with degree labels. The default is false. |
-| `fits:png`, `fits:webp`, `fits:jpeg` | `hdu` | a whole number from 0 to 999 | The index of the unit that holds the image. The primary unit is 0. The default is the first unit with an image of two or three axes. |
+| `fits:png`, `fits:webp`, `fits:jpeg` | `hdu` | a whole number from 0 to 999 | The index of the unit to draw: an image or a table. The primary unit is 0. The default is the first image of two or three axes, or the first table of a file with no such image. |
+| `fits:svg`, `fits:pdf`, `fits:html` | `hdu` | a whole number from 0 to 999 | The index of the table unit. The primary unit is 0. The default is the first table of the file. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `height` | a whole number from 200 to 4096 | The height of the map page in CSS pixels. The default is 600. |
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
@@ -234,16 +235,20 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `ipynb:html`, `ipynb:pdf` | `strict` | true or false | Rejects the render when a diagram block, an image or a formula fails. Without it, the fault becomes a warning and a fallback. |
 | `markdown:html`, `markdown:pdf` | `strict` | true or false | Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json`, `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
+| `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `title` | a string of 1 to 200 characters | For a table: the title of the figure. |
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `to` | a whole number from 1 to 9007199254740991 | The time where the window ends. The default is 32 steps after `from`, and not after the last time of the dump plus 1 step. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
+| `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `type` | line, scatter or bar | For a table: the trace type. The default is `line`. |
 | `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `view` | auto, diagram or table | The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `view` | db, phase or vswr | The value of the vertical axis: the magnitude in dB, the phase in degrees or the VSWR. The default is `db`. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `width` | a whole number from 200 to 4096 | The width of the map page in CSS pixels. The default is 800. |
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
+| `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `x` | a string of at least 1 character | For a table: the column of the horizontal axis, as a column name or a column number from 1. Without it, the value is the row number. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
+| `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `y` | a string of at least 1 character | For a table: one or more columns to draw, as one CSV record. Without it, the figure shows each number column that is not the `x` column. |
 | `step:dxf`, `iges:dxf`, `brep:dxf`, `stl:dxf`, `glb:dxf`, `cad:dxf` | `z` | a finite number | The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid. |
 
 These pairs take no option:
@@ -365,7 +370,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 | `tree` | `newick` | `nodes` (the tree as a flat list), each with `name`, `length`, `support` and `children` |
 | `records` | `sdf` | `records`, each with its `number`, `atoms`, `bonds` and data `fields` |
 | `waveform` | `vcd` | `timescale`, `scopes` (a flat list with parents), `variables`, `window` and `signals` |
-| `fits` | `fits` | `units`: for each unit of the file its `kind`, `bitpix`, `axes`, `dataBytes` and header `cards` |
+| `fits` | `fits` | `units`: for each unit of the file its `kind`, `bitpix`, `axes`, `dataBytes` and header `cards`, and the `columns` of a table |
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` (the count of each geometry type) |
 | `decision` | `dmn` | `nodes` and `edges` (the requirements graph), and `tables`: each decision table with its hit policy, columns and rules |
 
@@ -377,6 +382,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - The `tree` output gives the root first and a parent before its children. `children` holds the positions of the children in the list.
 - The `decision` output gives each expression of a decision table as text. The section "DMN" shows the fields.
 - The `fits` output reads the headers only. A card has a `keyword`, and a `value` and a `comment` when the file gives them.
+- A table unit of the `fits` output has `columns`. A column has its `format`, and its `name` and its `unit` when the file gives them.
 - The `solid` output builds the solid, and gives its bounding box in millimeters, its volume and its surface area.
 - The `records` output gives each record of an SD file. A data field has a `name`, a `value` and a `line`. The toolkit does not load.
 - The `waveform` output gives the scope tree of a VCD dump and the sample of the selected window. The options are those of the drawing.
@@ -633,9 +639,9 @@ Use it when you draw a window of a VCD dump without the worker, or when you read
 import { readFits, renderFitsPng } from "@danielsimonjr/sciengjs/fits";
 ```
 
-Main exports: `readFits`, `renderFitsPng`, `chooseImage`, `readPlane`, `limitsOf`, `stretchOf` and `writeGreyPng`.
+Main exports: `readFits`, `renderFitsPng`, `chooseImage`, `readPlane`, `limitsOf`, `stretchOf`, `writeGreyPng`, `describeTable`, `readColumn` and `fitsTableToFigure`.
 
-Use it when you read the headers of a FITS file without the worker, or when you need the pixel values for your own tool. `readFits` gives the units of a file. `readPlane` gives the pixel values of one image. `writeGreyPng` writes a grey image of 8 bits as a PNG file.
+Use it when you read the headers of a FITS file without the worker, or when you need the pixel values for your own tool. `readFits` gives the units of a file. `readPlane` gives the pixel values of one image. `writeGreyPng` writes a grey image of 8 bits as a PNG file. `describeTable` gives the columns of a table unit, and `readColumn` gives the values of one column. `fitsTableToFigure` gives the figure of a table for the plot stage.
 
 ### `@danielsimonjr/sciengjs/tex`
 
@@ -1678,8 +1684,44 @@ The options of an image:
 - An image of more than 67108864 pixels rejects with `E_LIMIT`. So does a side of more than 65535 pixels, and a work memory over `maxMemoryMb`.
 - The reader checks the size of each data unit against the size of the file before it makes an array. A file that declares more data than it holds rejects with `E_INPUT`.
 - An image with the tile compression convention rejects with `E_UNSUPPORTED`. Most survey archives give such files. Decompress the file first, for example with `funpack`.
-- Random groups also reject with `E_UNSUPPORTED`. A table unit is in the `json` output, but the engine draws no plot from a table yet.
-- `check` reads the headers and the size of each data unit. It reads no pixel, and it gives the first fault.
+- Random groups also reject with `E_UNSUPPORTED`.
+- `check` reads the headers, the size of each data unit and the keywords of each table. It reads no data value, and it gives the first fault.
+
+### A table of a FITS file
+
+A binary table (`BINTABLE`) and an ASCII table (`TABLE`) draw as a figure of the plot stage. A light curve is such a table.
+
+```js
+const curve = await render({ type: "fits", source, format: "svg", options: { x: "TIME", y: "FLUX" } }, {});
+```
+
+- `svg`, `pdf` and `html` draw a table only. `png`, `webp` and `jpeg` draw an image or a table. `pdf`, `webp` and `jpeg` need the browser stage.
+- The option `hdu` names the unit, from 0. The kind of that unit decides the output: an image or a figure.
+- Without `hdu`, `svg`, `pdf` and `html` use the first table of the file.
+- Without `hdu`, `png`, `webp` and `jpeg` use the first image. A file with no image and with a table gives the figure of its first table.
+- An image unit with `svg`, `pdf` or `html` rejects with `E_INPUT`.
+
+The options of a table:
+
+| Option | Meaning |
+|---|---|
+| `hdu` | The index of the table unit, from 0 for the primary unit. |
+| `x` | The column of the horizontal axis: a `TTYPEn` name, or a column number from 1. Without it, the value is the row number. |
+| `y` | One or more columns, as one CSV record of names or numbers. Without it, the figure shows each number column that is not the `x` column. |
+| `type` | `line` (the default), `scatter` or `bar`. |
+| `title` | The title of the figure. |
+
+- An option of the other kind rejects with `E_INPUT`: for example `stretch` with a table, or `x` with an image.
+- A figure shows these column types of a binary table: `B`, `I`, `J`, `K`, `E` and `D`, with the repeat count 1.
+- A figure shows these column forms of an ASCII table: `I`, `F`, `E` and `D`.
+- A selected column of another type rejects with `E_INPUT`. The message names the column and its format.
+- The engine does not read a variable-length array (`P` or `Q`) from the heap. Such a selected column rejects with `E_UNSUPPORTED`.
+- A `K` column with a value that is not a safe integer rejects with `E_UNSUPPORTED`.
+- The value of a point is `TZEROn` plus `TSCALn` times the stored value.
+- A missing value is a stored integer equal to `TNULLn`, a NaN, or a blank field of an ASCII table. The figure drops such a point and gives one warning with the count.
+- An axis title is the `TTYPEn` name, with the `TUNITn` value in parentheses.
+- A table of more than 100000 rows rejects with `E_LIMIT`. So does a selection of more than 1000000 points.
+- The figure has no date axis and no error bars. The engine does not read the time keywords of the file.
 
 ## Roadmap
 
@@ -1709,7 +1751,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
 | Structure output (`json`) | graph, plot, mesh, newick, fits | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, cad, newick and fits: not released yet |
-| FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to a plot: not released yet |
+| FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to svg, png, pdf, html, webp and jpeg through the plot stage: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |

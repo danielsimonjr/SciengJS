@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 777
+  totalFiles: 788
   totalModules: 3
-  totalExports: 2253
+  totalExports: 2312
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1563,6 +1563,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/fits/table.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: src/ipynb/reader.ts
           imports:
             - '*'
@@ -2456,6 +2460,11 @@ modules:
             - BackendOutput
             - WorkerJob
           typeOnly: true
+        - file: src/fits/content.ts
+          imports:
+            - readContent
+            - renderTable
+          typeOnly: false
         - file: src/fits/render.ts
           imports:
             - renderFitsPng
@@ -2499,6 +2508,26 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/fits/backend-plot.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/fits/content.ts
+          imports:
+            - readContent
+            - renderTable
+          typeOnly: false
+      exports:
+        - render
     src/fits/backend-png.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2508,6 +2537,11 @@ modules:
             - BackendOutput
             - WorkerJob
           typeOnly: true
+        - file: src/fits/content.ts
+          imports:
+            - readContent
+            - renderTable
+          typeOnly: false
         - file: src/fits/render.ts
           imports:
             - renderFitsPng
@@ -2533,6 +2567,76 @@ modules:
         - ReadCard
         - readCard
         - continueString
+    src/fits/content.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/fits/image.ts
+          imports:
+            - chooseImage
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+            - FitsFile
+            - FitsUnit
+          typeOnly: false
+        - file: src/fits/render.ts
+          imports:
+            - readImageOptions
+          typeOnly: false
+        - file: src/fits/source.ts
+          imports:
+            - fitsBytes
+          typeOnly: false
+        - file: src/fits/table-figure.ts
+          imports:
+            - fitsTableToFigure
+            - readTableOptions
+            - TABLE_OPTION_NAMES
+          typeOnly: false
+        - file: src/fits/table.ts
+          imports:
+            - isTableUnit
+            - isTileImage
+          typeOnly: false
+        - file: src/plot/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/plot/backend-png.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/plot/backend-pdf.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/plot/backend-html.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/browser/backend-svg-image.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports:
+        - FIGURE_FORMATS
+        - IMAGE_ONLY_OPTIONS
+        - FitsContent
+        - chooseContent
+        - readContent
+        - TABLE_BACKEND_NAMES
+        - renderTable
     src/fits/image.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2624,6 +2728,31 @@ modules:
           imports:
             - fitsStructure
           typeOnly: false
+        - file: src/fits/table.ts
+          imports:
+            - readBinaryFormat
+            - readAsciiFormat
+            - readAsciiNumber
+            - describeTable
+            - readColumn
+            - isDrawable
+            - isTableUnit
+            - isTileImage
+            - checkTables
+            - MAX_FIELDS
+            - ELEMENT_BYTES
+            - AsciiFormat
+            - BinaryFormat
+            - FitsColumn
+            - FitsTable
+          typeOnly: false
+        - file: src/fits/table-figure.ts
+          imports:
+            - fitsTableToFigure
+            - readTableOptions
+            - MAX_FITS_POINTS
+            - FitsTableOptions
+          typeOnly: false
       exports:
         - readCard
         - continueString
@@ -2667,6 +2796,25 @@ modules:
         - FitsImageOptions
         - FitsPng
         - fitsStructure
+        - readBinaryFormat
+        - readAsciiFormat
+        - readAsciiNumber
+        - describeTable
+        - readColumn
+        - isDrawable
+        - isTableUnit
+        - isTileImage
+        - checkTables
+        - MAX_FIELDS
+        - ELEMENT_BYTES
+        - AsciiFormat
+        - BinaryFormat
+        - FitsColumn
+        - FitsTable
+        - fitsTableToFigure
+        - readTableOptions
+        - MAX_FITS_POINTS
+        - FitsTableOptions
     src/fits/png.ts:
       externalDependencies: []
       nodeDependencies:
@@ -2776,12 +2924,95 @@ modules:
             - STRUCTURE_VERSION
             - FitsStructure
           typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+          typeOnly: false
         - file: src/fits/reader.ts
           imports:
             - FitsFile
+            - FitsUnit
           typeOnly: true
+        - file: src/fits/table.ts
+          imports:
+            - describeTable
+            - isTableUnit
+          typeOnly: false
       exports:
         - fitsStructure
+    src/fits/table-figure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - barFigure
+            - columnOf
+            - MAX_BARS
+            - MAX_TABLE_ROWS
+            - TABLE_TYPES
+            - ySelectors
+            - TableFigure
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - FitsUnit
+          typeOnly: true
+        - file: src/fits/table.ts
+          imports:
+            - checkDrawable
+            - columnLabel
+            - describeTable
+            - isDrawable
+            - readColumn
+            - FitsColumn
+          typeOnly: false
+      exports:
+        - MAX_FITS_POINTS
+        - TABLE_OPTION_NAMES
+        - FitsTableOptions
+        - readTableOptions
+        - fitsTableToFigure
+    src/fits/table.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/fits/cards.ts
+          imports:
+            - FitsCard
+          typeOnly: true
+        - file: src/fits/reader.ts
+          imports:
+            - findCard
+            - FitsFile
+            - FitsUnit
+          typeOnly: false
+      exports:
+        - MAX_FIELDS
+        - ELEMENT_BYTES
+        - BinaryFormat
+        - AsciiFormat
+        - readBinaryFormat
+        - readAsciiFormat
+        - readAsciiNumber
+        - FitsColumn
+        - FitsTable
+        - isTileImage
+        - isTableUnit
+        - describeTable
+        - columnLabel
+        - isDrawable
+        - checkDrawable
+        - readColumn
+        - checkTables
     src/geojson/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7476,6 +7707,8 @@ modules:
         - TableFigure
         - scanTable
         - parseCell
+        - columnOf
+        - ySelectors
         - barFigure
         - tableToFigure
     src/plot/ticks.ts:
@@ -9788,6 +10021,25 @@ modules:
           imports:
             - ISOLATED_CONFIG_DEPS
           typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/table-figure.ts
+          imports:
+            - fitsTableToFigure
+            - readTableOptions
+          typeOnly: false
+        - file: src/fits/content.ts
+          imports:
+            - chooseContent
+          typeOnly: false
+        - file: test/support/fits-table-corpus.ts
+          imports:
+            - BAD_TABLES
+            - GOOD_TABLES
+            - svgSummary
+          typeOnly: false
       exports: []
     test/corpus/regenerate-geojson.ts:
       externalDependencies: []
@@ -10327,6 +10579,54 @@ modules:
         - file: test/support/limits.ts
           imports:
             - LIMITS
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+      exports: []
+    test/integration/fits-table-formats.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/fits-table-corpus.ts
+          imports:
+            - GOOD_TABLES
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - hasStrokeColor
+            - inspectPdf
+            - pathOperatorCount
+            - textOperatorCount
           typeOnly: false
         - file: test/support/png-decode.ts
           imports:
@@ -11753,6 +12053,47 @@ modules:
       exports:
         - GreyPng
         - decodeGreyPng
+    test/support/fits-table-corpus.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/fits-files.ts
+          imports:
+            - arrayData
+            - ascii
+            - card
+            - extensionCards
+            - join
+            - primaryCards
+            - rawCard
+            - unit
+          typeOnly: false
+        - file: test/support/fits-table-files.ts
+          imports:
+            - asciiTable
+            - binaryTable
+          typeOnly: false
+      exports:
+        - BadTable
+        - GOOD_TABLES
+        - BAD_TABLES
+        - svgSummary
+    test/support/fits-table-files.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/fits-files.ts
+          imports:
+            - ascii
+            - card
+            - extensionCards
+            - unit
+          typeOnly: false
+      exports:
+        - BinaryColumn
+        - binaryTable
+        - AsciiColumn
+        - asciiTable
     test/support/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -14202,6 +14543,215 @@ modules:
             - limitsOf
             - percentileOf
             - stretchOf
+          typeOnly: false
+      exports: []
+    test/unit/fits-table-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+            - checkWithDeps
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/fits/content.ts
+          imports:
+            - chooseContent
+            - FIGURE_FORMATS
+            - IMAGE_ONLY_OPTIONS
+            - readContent
+            - TABLE_BACKEND_NAMES
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - findPair
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - realFiles
+          typeOnly: false
+        - file: test/support/fits-corpus.ts
+          imports:
+            - GOOD_FITS
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - arrayData
+            - card
+            - extensionCards
+            - imageFile
+            - join
+            - primaryCards
+            - unit
+          typeOnly: false
+        - file: test/support/fits-table-files.ts
+          imports:
+            - asciiTable
+            - binaryTable
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: src/fits/backend-plot.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/fits/backend-png.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
+    test/unit/fits-table-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/fits/content.ts
+          imports:
+            - chooseContent
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/table-figure.ts
+          imports:
+            - fitsTableToFigure
+            - readTableOptions
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/fits-table-corpus.ts
+          imports:
+            - BAD_TABLES
+            - GOOD_TABLES
+            - svgSummary
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/fits-table-figure.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/table-figure.ts
+          imports:
+            - fitsTableToFigure
+            - MAX_FITS_POINTS
+            - readTableOptions
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - MAX_BARS
+            - MAX_TABLE_ROWS
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - card
+            - extensionCards
+            - join
+            - primaryCards
+            - unit
+          typeOnly: false
+        - file: test/support/fits-table-files.ts
+          imports:
+            - asciiTable
+            - binaryTable
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/fits-table.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/table.ts
+          imports:
+            - describeTable
+            - ELEMENT_BYTES
+            - isDrawable
+            - MAX_FIELDS
+            - readAsciiFormat
+            - readAsciiNumber
+            - readBinaryFormat
+            - readColumn
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - ascii
+            - card
+            - extensionCards
+            - join
+            - primaryCards
+            - rawCard
+            - unit
+          typeOnly: false
+        - file: test/support/fits-table-files.ts
+          imports:
+            - asciiTable
+            - binaryTable
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
           typeOnly: false
       exports: []
     test/unit/gallery-page.test.ts:
@@ -19981,33 +20531,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 777
-  totalSourceFiles: 777
+  totalTypeScriptFiles: 788
+  totalSourceFiles: 788
   totalModules: 3
-  totalLinesOfCode: 107756
-  totalExports: 2253
-  entryRoots: 287
-  reachableFiles: 288
+  totalLinesOfCode: 109691
+  totalExports: 2312
+  entryRoots: 291
+  reachableFiles: 292
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 295
+  totalTypeOnlyImports: 299
   noImporterFileCount: 8
-  unusedExportsCount: 110
+  unusedExportsCount: 107
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 373
-  totalFunctions: 850
-  totalTypeGuards: 15
+  totalInterfaces: 381
+  totalFunctions: 872
+  totalTypeGuards: 18
   totalEnums: 0
-  totalConstants: 316
-  totalReExports: 601
+  totalConstants: 325
+  totalReExports: 620
 reachability:
   roots:
     - src/index.ts
@@ -20081,8 +20631,10 @@ reachability:
     - src/errors.ts
     - src/fits/backend-image.ts
     - src/fits/backend-json.ts
+    - src/fits/backend-plot.ts
     - src/fits/backend-png.ts
     - src/fits/cards.ts
+    - src/fits/content.ts
     - src/fits/image.ts
     - src/fits/png.ts
     - src/fits/reader.ts
@@ -20090,6 +20642,8 @@ reachability:
     - src/fits/source.ts
     - src/fits/stretch.ts
     - src/fits/structure.ts
+    - src/fits/table-figure.ts
+    - src/fits/table.ts
     - src/geojson/backend-json.ts
     - src/geojson/backend-pdf.ts
     - src/geojson/backend-png.ts
@@ -20297,7 +20851,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 288
+  reachableCount: 292
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

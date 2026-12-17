@@ -163,13 +163,21 @@ const VCD = {
 } as const;
 /** The options of an image of a FITS file. */
 const FITS_IMAGE = {
-  hdu: num({ integer: true, min: 0, max: MAX_UNITS - 1 }, "The index of the unit that holds the image. The primary unit is 0. The default is the first unit with an image of two or three axes."),
+  hdu: num({ integer: true, min: 0, max: MAX_UNITS - 1 }, "The index of the unit to draw: an image or a table. The primary unit is 0. The default is the first image of two or three axes, or the first table of a file with no such image."),
   plane: num({ integer: true, min: 1 }, "The plane of a cube, from 1. The default is 1."),
   stretch: oneOf(STRETCHES, "The curve from a pixel value to a grey level. The default is `linear`."),
   min: num({}, "The pixel value that draws black. The default is a percentile of the pixel values."),
   max: num({}, "The pixel value that draws white. The default is a percentile of the pixel values."),
   percentile: num({ min: 50, minExclusive: true, max: 100 }, "The percentile of the pixel values that draws white. The value 100 less this number gives the percentile that draws black. The default is 99.5."),
 } as const;
+/** The options of a figure of a table of a FITS file. An image takes none of them but `hdu`. */
+const FITS_TABLE = {
+  x: str(1, undefined, "For a table: the column of the horizontal axis, as a column name or a column number from 1. Without it, the value is the row number."),
+  y: str(1, undefined, "For a table: one or more columns to draw, as one CSV record. Without it, the figure shows each number column that is not the `x` column."),
+  type: oneOf(TABLE_TYPES, "For a table: the trace type. The default is `line`."),
+  title: str(1, TABLE_TITLE_MAX, "For a table: the title of the figure."),
+} as const;
+const FITS_FIGURE = { hdu: num({ integer: true, min: 0, max: MAX_UNITS - 1 }, "The index of the table unit. The primary unit is 0. The default is the first table of the file."), ...FITS_TABLE } as const;
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
 } as const;
@@ -382,9 +390,12 @@ export const OPTION_TABLE = freezeDeep({
   "stl:pdf": DRAWING,
   "glb:svg": DRAWING,
   "glb:pdf": DRAWING,
-  "fits:png": FITS_IMAGE,
-  "fits:webp": { ...FITS_IMAGE, quality: QUALITY },
-  "fits:jpeg": { ...FITS_IMAGE, quality: QUALITY },
+  "fits:png": { ...FITS_IMAGE, ...FITS_TABLE },
+  "fits:webp": { ...FITS_IMAGE, ...FITS_TABLE, quality: QUALITY },
+  "fits:jpeg": { ...FITS_IMAGE, ...FITS_TABLE, quality: QUALITY },
+  "fits:svg": FITS_FIGURE,
+  "fits:pdf": FITS_FIGURE,
+  "fits:html": FITS_FIGURE,
   "fits:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
