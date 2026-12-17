@@ -70,6 +70,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `geojson` | one GeoJSON text (RFC 7946), see section "GeoJSON" | json | geojson |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
+| `ipynb` | a Jupyter notebook of format 4, see section "Jupyter notebooks" | html, pdf, md | markdown, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
 
 `png` of an SVG that the engine draws comes from the raster stage (resvg), with no browser. `png` of an SVG that the browser stage draws comes from a browser screenshot. Those SVGs can hold `foreignObject` labels, and resvg does not render them. `pdf` needs the browser stage. The stage column of the table names the stage that decides whether a pair is ready on a machine. A pair that needs the browser stage lists `browser`. Any other pair lists the stage that draws its vector output, and a `png` that comes from the raster stage needs no other stage. So `dot` to `png` lists `graph`, and `dot` to `pdf` lists `browser`.
@@ -91,7 +92,7 @@ export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
@@ -241,6 +242,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `cad` | The check of the CAD document, with no build of the solid. | One. The walk measures each node, so it stops at the first bad value. | A fault that only the build finds, for example a solid with no triangles. |
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
 | `mathml` | The strict XML reader and the MathML checker, with no MathJax load. | One. The reader and the checker stop at the first fault. | A glyph that the math font does not hold, and a fault that only MathJax finds. |
+| `ipynb` | The nesting scan, `JSON.parse` and the reader of the notebook structure. The check reads no image and draws nothing. | One. The reader stops at the first fault. | A fault of a Markdown cell, of an image or of a formula. Only a render finds it. |
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
@@ -427,7 +429,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
 | fits | (none) | (none) | the FITS reader, the stretch routines and the PNG writer of a grey image |
 | geojson | (none) | (none) | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
-| markdown | (none) | (none) | the Markdown reader and the document builder |
+| markdown | (none) | (none) | the Markdown reader and the document builder, and the notebook reader with its ANSI remover and its image checks |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
 
 `three` (MIT) loads inside the viewer page. `three` is not a Node dependency of the engine.
@@ -2552,6 +2554,123 @@ These constructs are outside the subset. Each one is shown as text: setext headi
 - The reader scans each inline text in linear time (invariant I4). Each search for a closing marker moves forward only, and a cursor for each marker keeps the last answer.
 - The limits are constants in this increment. Configuration keys for them are left for later.
 
+### Jupyter notebooks
+
+The `ipynb` input is one Jupyter notebook of format 4. The engine shows the notebook as the file holds it. The outputs are `html`, `pdf` and `md`.
+
+Decisions of this increment (issue 230). The owner can change each one:
+
+- The engine never runs the code of a cell. A stored output is data from outside.
+- The engine never puts HTML or script of a notebook into the page. The page shows each text of the notebook as escaped text.
+- The reader is a reader of the engine (`src/ipynb/reader.ts`), with no dependency. The reader uses `JSON.parse` after a scan of the nesting.
+- A Markdown cell goes through the Markdown reader of section "Markdown documents". The subset, the link rule and the image rule of that section apply.
+- The page policy does not change. The policy has `img-src data:`, so the policy permits an image with a `data:` address. A test proves that such an image draws.
+- An image goes into the page only after the checks of section "Image outputs".
+- An image that fails a check becomes a warning and a fallback. The option `strict: true` makes the failure a rejection.
+- A formula in the text of a Markdown cell stays text. Attachments of a cell are not read.
+- The package has no subpath for the notebook stage in this increment.
+
+#### Notebook source
+
+- The source is a JSON object. The reader counts the nesting of the text in one linear scan before `JSON.parse` runs (invariant I3).
+- A text that is not JSON rejects with `E_INPUT`. The error has the line and the column when the JSON parser gives a position.
+- The key `nbformat` must be a whole number. A value other than 4 rejects with `E_UNSUPPORTED`.
+- The key `cells` must be a list. Each cell is an object with a `cell_type` of `markdown`, `code` or `raw`.
+- The `source` of a cell is a string or a list of strings. The reader joins a list with no separator.
+- A code cell can have `outputs`, a list, and `execution_count`, a whole number or `null`.
+- The language of the notebook is `metadata.kernelspec.language`, or else `metadata.language_info.name`.
+- The language has 32 characters at most, from letters, digits, `_`, `+`, `#`, `.` and `-`. Any other language gives a warning, and the code blocks get no language.
+- An output is an object with an `output_type`. The four types are `stream`, `error`, `execute_result` and `display_data`.
+- A `stream` output has a `name` of `stdout` or `stderr` and a `text`, a string or a list of strings.
+- An `error` output has `ename`, `evalue` and `traceback`, a list of strings.
+- A result (`execute_result` or `display_data`) has `data`: an object from a MIME type to a value.
+- The value of a MIME type that the engine uses must be a string or a list of strings.
+- An output with any other `output_type` becomes the line `output not shown` and a warning.
+- A fault of the structure rejects with `E_INPUT`. The message starts with the number of the cell, and the first cell is cell 1.
+
+#### Cells
+
+- A Markdown cell becomes the blocks of its text. A diagram block of a Markdown cell is drawn as section "Diagram blocks" tells.
+- A warning or an error of a Markdown cell starts with the number of the cell. The line in that text is a line of the cell.
+- A code cell becomes a code block with the language of the notebook. A code block is never a diagram block, also when the language is `dot`.
+- A code cell with an execution count gets the label `In [n]:` before its code block.
+- A raw cell becomes plain preformatted text.
+- A cell with an empty source and no output gives nothing.
+
+#### Text outputs
+
+- A `stream` output becomes preformatted text. A `stderr` stream has its own class in the page.
+- An `error` output becomes preformatted text: the lines of `traceback`, or `ename: evalue` when the traceback is empty.
+- The engine removes each ANSI escape sequence from the text of a stream, of an error and of a `text/plain` value.
+- The remover (`src/ipynb/ansi.ts`) is a routine of the engine. The routine reads each character one time (invariant I4).
+- The remover removes a control sequence: `ESC [`, then parameter and intermediate characters, then one final character.
+- The remover removes a string sequence: `ESC ]`, `ESC P`, `ESC X`, `ESC ^` or `ESC _`, then the text up to `BEL` or `ESC \`. A line feed ends a string sequence with no end mark, and the line feed stays.
+- The remover removes each other escape sequence: `ESC`, then intermediate characters, then one final character.
+- The one-character forms count also: U+009B starts a control sequence, and U+009C ends a string sequence.
+- The remover removes each control character other than the tab and the line feed. A carriage return before a line feed goes.
+- Any other carriage return removes the text of its line up to that point, as a terminal shows a progress line.
+
+#### Results
+
+From a result, the engine takes the first form of this list that the result has and that passes its checks:
+
+1. `image/png`, as a `data:` image.
+2. `image/jpeg`, as a `data:` image.
+3. `image/svg+xml`, as an inline SVG.
+4. `text/latex`, as a drawing of the math stage, when the value is one formula.
+5. `text/plain`, as preformatted text.
+
+- The engine never uses `text/html`, `application/javascript`, `application/vnd.jupyter.widget-view+json` or any other MIME type.
+- A result with none of the five forms becomes the line `output not shown`. The render gives one warning for each MIME type that it did not use in this way, with the number of the outputs.
+- A form that fails its checks gives a warning, and the next form of the list is tried. With no next form, the page shows a box with the reason.
+- With `strict: true`, the first form that fails its checks rejects the render. The code is `E_LIMIT` for a limit and `E_INPUT` for each other fault.
+- An `execute_result` with an execution count gets the label `Out[n]:`.
+- An SVG goes through `sanitizeSvg`. Each `id` then gets a prefix, as each diagram of a Markdown document does.
+- A `text/latex` value is one formula when it is `$$…$$`, `\[…\]` or `$…$` with no other `$` character. The math stage draws the text between the marks.
+- Any other `text/latex` value is not drawn. The page then shows `text/plain`, or the LaTeX text when the result has no `text/plain`.
+- A formula that the math stage rejects gives a warning and the same fallback. With `strict: true`, the formula rejects the render.
+
+#### Image outputs
+
+The checks of a PNG or JPEG value run before the page is built, in this order:
+
+1. The text is base64 with the strict alphabet: `A` to `Z`, `a` to `z`, `0` to `9`, `+` and `/`. Line feeds and carriage returns between the characters are permitted.
+2. The padding is at the end only. The length is a multiple of 4. The unused bits of the last character are zero.
+3. The decoded size is 4194304 bytes or fewer (`MAX_IMAGE_BYTES`). The check uses the length of the text, so an image over the limit is not decoded.
+4. The bytes start with the signature of the MIME type: the 8 bytes of PNG, or `FF D8 FF` for JPEG.
+5. The header gives the pixel size. For PNG, the first chunk must be `IHDR` with a length of 13. For JPEG, the reader goes from marker to marker to the first frame header (`SOF`).
+6. Each side is 1 pixel or more and 8192 pixels or fewer (`MAX_IMAGE_SIDE`). The image holds 16777216 pixels or fewer (`MAX_IMAGE_PIXELS`).
+7. The images of the notebook are 256 or fewer (`MAX_NOTEBOOK_IMAGES`), and their sum is 16777216 bytes or fewer (`MAX_NOTEBOOK_IMAGE_BYTES`).
+
+- The engine does not decode the pixels. The browser of the reader decodes the image in its sandbox.
+- The `data:` address of the page holds the base64 text with no line break. The MIME type of the address is the type that the checks proved.
+- An SVG value counts as one image, and the bytes of its text count in the sum. An SVG over `MAX_IMAGE_BYTES` fails.
+
+#### Notebook outputs and options
+
+- The `html` output is the page of section "The page", with the same policy, one `style` element and no script.
+- The `pdf` output prints that page in the browser stage. The client also sends the policy as a response header.
+- The `md` output is a Markdown text. A Markdown cell is copied as it is. A code cell becomes a fenced block with the language of the notebook.
+- In the `md` output, a stream, an error and a `text/plain` value become fenced `text` blocks. A raw cell becomes a fenced block with no language.
+- In the `md` output, an image of any kind becomes the line `[image output not shown]`. One formula of `text/latex` becomes a fenced `math` block.
+- Each fence of the `md` output is longer than each run of backticks in its text.
+- The option `outputs` is a boolean with the default `true`. The value `false` hides each output.
+- The option `code` is a boolean with the default `true`. The value `false` hides each code cell. The outputs stay.
+- The option `strict` is a boolean. The `html` and `pdf` pairs take it. The `md` output draws nothing, so the `md` pair has no `strict`.
+- The call `check` reads the JSON and the structure of the notebook with the reader. The reader stops at the first fault.
+
+#### Notebook limits
+
+- The source obeys `maxSourceBytes`, as each input type does.
+- A notebook holds 2000 cells or fewer (`MAX_NOTEBOOK_CELLS`). A cell holds 200 outputs or fewer (`MAX_CELL_OUTPUTS`).
+- The text of the notebook is 8388608 characters or fewer (`MAX_NOTEBOOK_TEXT`). The sum has each cell source and each text of an output that the engine can show.
+- A notebook over one of these three limits rejects with `E_LIMIT`. The reader checks them before the page is built.
+- The image limits are in section "Image outputs". An image over a limit is not shown, as an image that fails a check.
+- The diagram blocks of all Markdown cells and the formulas of all results are 64 or fewer together (`MAX_DIAGRAM_BLOCKS`).
+- The page limit `MAX_DOCUMENT_BYTES` and the warning limit `MAX_DOCUMENT_WARNINGS` of the Markdown documents apply.
+- The whole notebook renders in one worker. The limits `timeoutMs` and `maxMemoryMb` of the call apply.
+- The limits are constants in this increment.
+
 ## Configuration
 
 One loader reads the configuration. Each key has one default, in the loader. An environment variable overrides the configuration file. A call option overrides both.
@@ -2661,6 +2780,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - The reader reads a character a fixed number of times at most. The reads are the character check, the search for an end, and the copy.
   - A namespace prefix has a stack of its declarations. An element that closes removes its declarations, so a prefix lookup costs one step.
   - A test counts the steps of each construct at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
+- Notebook: the nesting scan, the ANSI remover (`src/ipynb/ansi.ts`), the base64 check and the JPEG marker reader (`src/ipynb/image.ts`) go forward only.
+  - A test counts the steps of the ANSI remover at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - SD file: the record reader (`src/chem/sdf.ts`) splits the source into lines one time and reads each line one time. A line is not read again for a later record.
 - Math: mhchem pays a cost that grows with the square of the length of a `\ce` or `\pu` argument. The pass that checks the nesting also adds the lengths of all `\ce` and `\pu` arguments of a source, with their braces. A sum over `maxChemChars` rejects with `E_LIMIT` before MathJax runs, and the message names the bound. The sum, not each argument, has the cap, because many arguments at a cap per argument add up to a long render.
   - The default of 1000 characters keeps the worst measured source (`\ce{A+A+...}`) at about 1.3 s to 2.0 s of render time on the development host.
