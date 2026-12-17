@@ -139,6 +139,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a rank direction that does not exist
   void render({ type: "gexf", source: "", format: "pdf", options: { rankdir: "UP" } });
 
+  // ipynb
+  void render({ type: "ipynb", source: "", format: "html", options: { strict: true, outputs: false, code: false } });
+  void render({ type: "ipynb", source: "", format: "md", options: { outputs: false, code: true } });
+  // @ts-expect-error ipynb:md takes no strict
+  void render({ type: "ipynb", source: "", format: "md", options: { strict: true } });
+  // @ts-expect-error a boolean, not a string
+  void render({ type: "ipynb", source: "", format: "pdf", options: { outputs: "no" } });
+
   // step
   void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });
   // @ts-expect-error an unknown name

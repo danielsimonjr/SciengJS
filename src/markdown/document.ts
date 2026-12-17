@@ -15,7 +15,7 @@ export const MAX_DIAGRAM_BLOCKS = 64;
 export const MAX_DOCUMENT_BYTES = 33554432;
 
 /** The error codes of a block that fails because of its source. Such a block becomes an error box. Any other error rejects the render. */
-const BLOCK_ERROR_CODES: readonly RenderErrorCode[] = ["E_INPUT", "E_UNSUPPORTED", "E_LIMIT"];
+export const BLOCK_ERROR_CODES: readonly RenderErrorCode[] = ["E_INPUT", "E_UNSUPPORTED", "E_LIMIT"];
 
 /** The style of the page. The page has no other style and no script. */
 const DOCUMENT_STYLE =
@@ -134,18 +134,18 @@ export function bodyHtml(blocks: readonly Block[], diagram: (block: CodeBlock) =
   return { html, title };
 }
 
-/** The page of a body: one file with the policy of the engine pages, one style element and no script. */
-export function pageHtml(body: DocumentBody): string {
+/** The page of a body: one file with the policy of the engine pages, one style element and no script. `style` adds rules to the style of the page. */
+export function pageHtml(body: DocumentBody, style = ""): string {
   return (
     `<!DOCTYPE html>\n<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${SVG_PAGE_POLICY}">` +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     `<title>${escapeXml(body.title === undefined || body.title === "" ? "document" : body.title)}</title>` +
-    `<style>${DOCUMENT_STYLE}</style></head><body>\n<main>\n${body.html}\n</main>\n</body></html>\n`
+    `<style>${DOCUMENT_STYLE}${style}</style></head><body>\n<main>\n${body.html}\n</main>\n</body></html>\n`
   );
 }
 
 /** The diagram blocks of a document in the order of the source, with the blocks of each quote. */
-function diagramBlocks(blocks: readonly Block[], found: { block: CodeBlock; language: DiagramLanguage }[] = []): { block: CodeBlock; language: DiagramLanguage }[] {
+export function diagramBlocks(blocks: readonly Block[], found: { block: CodeBlock; language: DiagramLanguage }[] = []): { block: CodeBlock; language: DiagramLanguage }[] {
   for (const block of blocks) {
     if (block.kind === "quote") {
       diagramBlocks(block.blocks, found);
@@ -158,7 +158,7 @@ function diagramBlocks(blocks: readonly Block[], found: { block: CodeBlock; lang
 }
 
 /** The attributes that let the HTML to Markdown converter give the fenced block again. The source has no line feed at its end, as that converter expects. */
-function sourceAttributes(language: DiagramLanguage, source: string): string {
+export function sourceAttributes(language: DiagramLanguage, source: string): string {
   return `data-scieng-type="${language}" data-scieng-source="${escapeXml(source.endsWith("\n") ? source.slice(0, -1) : source)}"`;
 }
 

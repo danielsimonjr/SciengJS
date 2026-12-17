@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 32 input types, 15 output formats and 211 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 33 input types, 15 output formats and 214 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -23,6 +23,7 @@ This release holds 32 input types, 15 output formats and 211 pairs. The section 
 | HTML | PNG, PDF | The browser stage |
 | Each input type that has PNG | WebP, JPEG | A screenshot of the browser stage. The section "WebP and JPEG" gives the rules. |
 | Markdown document with diagram blocks | HTML, PDF | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
+| Jupyter notebook (`ipynb`, format 4) | HTML, PDF, Markdown | The engine's own notebook reader; no code runs; a Markdown cell goes through the Markdown reader; a stored PNG or JPEG becomes a `data:` image after its checks; PDF through the browser stage |
 | STEP, IGES, BREP | GLB, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | STL (binary or ASCII) | GLB, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
 | glTF binary (`glb`) | STL, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
@@ -81,6 +82,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `html` | `png`, `webp`, `jpeg`, `pdf`, `md` |
 | `markdown` | `html`, `pdf` |
+| `ipynb` | `html`, `pdf`, `md` |
 
 ## Install
 
@@ -188,6 +190,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | Pairs | Option | Allowed values | Meaning |
 |---|---|---|---|
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
+| `ipynb:html`, `ipynb:pdf`, `ipynb:md` | `code` | true or false | Shows the code cells. The default is true. With false, the result holds the text and the outputs only. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `columns` | a whole number from 1 to 8 | The number of columns of a grid. With it, the image is a grid of the first 64 records. |
 | `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `decision` | a string of 1 to 256 characters | The `id` of the decision whose table the engine draws. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
@@ -209,6 +212,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `fits:png`, `fits:webp`, `fits:jpeg` | `min` | a finite number | The pixel value that draws black. The default is a percentile of the pixel values. |
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
+| `ipynb:html`, `ipynb:pdf`, `ipynb:md` | `outputs` | true or false | Shows the stored outputs of the code cells. The default is true. With false, the result holds no output. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `params` | a string of 1 to 200 characters | The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view. |
 | `fits:png`, `fits:webp`, `fits:jpeg` | `percentile` | a finite number greater than 50 and not more than 100 | The percentile of the pixel values that draws white. The value 100 less this number gives the percentile that draws black. The default is 99.5. |
@@ -226,6 +230,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `signals` | a string of 1 to 16384 characters | The signals to show, as a comma list of names or of paths such as `top.cpu.clk`: 64 at most. The default is the first 8 signals of the dump. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `step` | a whole number from 1 to 9007199254740991 | The time of one cell. The default is the smallest time between two changes of the signals in the window. |
 | `fits:png`, `fits:webp`, `fits:jpeg` | `stretch` | linear, log, sqrt or asinh | The curve from a pixel value to a grey level. The default is `linear`. |
+| `ipynb:html`, `ipynb:pdf` | `strict` | true or false | Rejects the render when a diagram block, an image or a formula fails. Without it, the fault becomes a warning and a fallback. |
 | `markdown:html`, `markdown:pdf` | `strict` | true or false | Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json`, `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `title` | a string of 1 to 200 characters | The title of the figure. |
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
@@ -1040,6 +1045,33 @@ The reader obeys these safety rules:
 - A link becomes a hyperlink only when its URL starts with `http://`, `https://`, `mailto:` or `#`. Any other link becomes its text, with a warning.
 - The engine loads no image. An image becomes its alt text, with a warning.
 
+## Jupyter notebooks
+
+The `ipynb` input is one Jupyter notebook of format 4. The engine shows the notebook as the file holds it, for a reader with no Jupyter. The output formats are `html`, `pdf` and `md`.
+
+```js
+import { readFileSync } from "node:fs";
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = readFileSync("analysis.ipynb", "utf8");
+const { bytes, warnings } = await render({ type: "ipynb", source, format: "html" }, {});
+// One HTML file with the text, the code and the stored outputs of the notebook.
+```
+
+- **No code runs.** The engine never runs a cell. Each output is the output that the file holds.
+- **No HTML of the notebook.** The page shows each text of the notebook as escaped text. The engine never uses a `text/html` value, an `application/javascript` value or a widget.
+- **Cells.** A Markdown cell goes through the Markdown reader of the section "Markdown documents", so a diagram block is drawn. A code cell becomes a code block with the language of the notebook and the label `In [n]:`. A raw cell becomes preformatted text.
+- **Text outputs.** A stream and an error become preformatted text. The engine removes each ANSI escape sequence, so a traceback with colours is plain text.
+- **Results.** From one result, the engine takes the first form that it can show: `image/png`, `image/jpeg`, `image/svg+xml`, one formula of `text/latex`, then `text/plain`. A result with none of these forms becomes the line `output not shown`, and the result of the render has one warning for each MIME type.
+- **Images.** A PNG or JPEG goes into the page as a `data:` image after its checks. The checks are strict base64, the signature and the pixel size from the header. An image holds 4 MiB or less, 8192 pixels or fewer on a side and 16777216 pixels or fewer. A notebook holds 256 images or fewer and 16 MiB of images or less. An SVG goes through the sanitiser.
+- **An output that fails.** An image that fails a check becomes a warning, and the next form of the result is shown. Set the option `strict` to `true` to reject the render. The option also applies to a diagram block and to a formula.
+- **Options.** `outputs: false` hides each output. `code: false` hides each code cell. The `md` pair takes these two options and no `strict`.
+- **The `md` output.** A Markdown cell is copied as it is. A code cell and each text output become fenced blocks. An image becomes the line `[image output not shown]`.
+- **The page.** The `html` output is the page of the section "Markdown documents", with the same Content-Security-Policy and no script. The `pdf` output prints that page in the browser stage, so the render needs `SCIENG_BROWSER`.
+- **Check mode.** The call `check` reads the JSON and the structure of the notebook. A fault of the structure names its cell, and the first cell is cell 1. A fault of the JSON has a line and a column when the JSON parser of the runtime gives a position.
+- **Limits.** A notebook holds 2000 cells or fewer, 200 outputs or fewer in a cell and 8388608 characters of text or fewer. The diagram blocks and the formulas are 64 or fewer together. The source obeys `maxSourceBytes`, and many notebooks with plots are larger than its default.
+- **Not read.** The engine does not draw a formula in the text of a Markdown cell. The engine does not read the attachments of a cell. A notebook of format 3 rejects with `E_UNSUPPORTED`.
+
 ## CAD
 
 A CAD document is a CSG model in JSON. The engine reads the document as data. The engine runs no code from the document. The node types are:
@@ -1639,6 +1671,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to a plot: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
+| Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 

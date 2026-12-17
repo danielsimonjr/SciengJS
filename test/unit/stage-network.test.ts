@@ -41,6 +41,24 @@ const REMOTE_DOCUMENT = [
   "```",
 ].join("\n");
 
+/** A notebook whose Markdown cell, raw cell and outputs name remote addresses. The stage must request none of them. */
+const REMOTE_NOTEBOOK = JSON.stringify({
+  nbformat: 4,
+  metadata: {},
+  cells: [
+    { cell_type: "markdown", source: REMOTE_DOCUMENT },
+    { cell_type: "raw", source: '<img src="http://127.0.0.1:9/raw.png">' },
+    {
+      cell_type: "code",
+      source: "x",
+      outputs: [
+        { output_type: "display_data", data: { "text/html": '<img src="http://127.0.0.1:9/html.png">', "image/svg+xml": '<svg xmlns="http://www.w3.org/2000/svg"><image href="http://127.0.0.1:9/svg.png"/></svg>' } },
+        { output_type: "display_data", data: { "text/latex": "$\\href{http://127.0.0.1:9/math}{x}$" } },
+      ],
+    },
+  ],
+});
+
 /** One sample for each input type that the check covers. Each sample is a corpus file or a short source. */
 const SAMPLES: Record<string, () => string | Uint8Array> = {
   dot: () => text("dot/basic.dot"),
@@ -74,6 +92,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   cad: () => text("cad/plate-bore.json"),
   html: () => REMOTE_PAGE,
   markdown: () => REMOTE_DOCUMENT,
+  ipynb: () => REMOTE_NOTEBOOK,
 };
 
 /**

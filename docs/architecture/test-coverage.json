@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 281,
-    "totalTestFiles": 316,
-    "testedCount": 217,
-    "untestedCount": 64,
-    "coveragePercent": "77.2",
+    "totalSourceFiles": 290,
+    "totalTestFiles": 321,
+    "testedCount": 225,
+    "untestedCount": 65,
+    "coveragePercent": "77.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 281,
-      "testedActive": 217,
-      "activeUntested": 64,
+      "activeFiles": 290,
+      "testedActive": 225,
+      "activeUntested": 65,
       "excludedTotal": 0,
-      "percent": "77.2",
+      "percent": "77.6",
       "breakdown": {
-        "active_untested": 64
+        "active_untested": 65
       }
     }
   },
@@ -37,6 +37,7 @@
     "src/graph/index.ts",
     "src/html/backend-md.ts",
     "src/html/index.ts",
+    "src/ipynb/backend-html.ts",
     "src/markdown/backend-html.ts",
     "src/markdown/inline.ts",
     "src/math/source.ts",
@@ -151,6 +152,14 @@
     "src/html/images.ts",
     "src/html/md.ts",
     "src/index.ts",
+    "src/ipynb/ansi.ts",
+    "src/ipynb/backend-md.ts",
+    "src/ipynb/backend-pdf.ts",
+    "src/ipynb/document.ts",
+    "src/ipynb/image.ts",
+    "src/ipynb/markdown.ts",
+    "src/ipynb/plan.ts",
+    "src/ipynb/reader.ts",
     "src/markdown/backend-pdf.ts",
     "src/markdown/blocks.ts",
     "src/markdown/document.ts",
@@ -363,9 +372,11 @@
     ],
     "src/browser/page.ts": [
       "test/integration/browser-svg-page-policy.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/unit/browser-page.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts"
     ],
     "src/browser/pinned.ts": [
@@ -416,6 +427,7 @@
     ],
     "src/browser/render.ts": [
       "test/integration/browser-render.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mesh-viewer.test.ts",
@@ -492,6 +504,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -515,6 +528,7 @@
       "test/unit/heap-floor-bun.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -588,6 +602,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -607,6 +622,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -659,6 +675,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -685,6 +702,8 @@
       "test/unit/graph-png.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
+      "test/unit/ipynb-reader.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -853,6 +872,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -871,6 +891,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -892,14 +913,43 @@
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
+    "src/ipynb/ansi.ts": [
+      "test/unit/ipynb-ansi.test.ts"
+    ],
+    "src/ipynb/backend-html.ts": [],
+    "src/ipynb/backend-md.ts": [
+      "test/unit/ipynb-document.test.ts"
+    ],
+    "src/ipynb/backend-pdf.ts": [
+      "test/unit/ipynb-document.test.ts"
+    ],
+    "src/ipynb/document.ts": [
+      "test/unit/ipynb-document.test.ts"
+    ],
+    "src/ipynb/image.ts": [
+      "test/unit/ipynb-document.test.ts",
+      "test/unit/ipynb-image.test.ts"
+    ],
+    "src/ipynb/markdown.ts": [
+      "test/unit/ipynb-document.test.ts"
+    ],
+    "src/ipynb/plan.ts": [
+      "test/unit/ipynb-document.test.ts"
+    ],
+    "src/ipynb/reader.ts": [
+      "test/unit/ipynb-document.test.ts",
+      "test/unit/ipynb-reader.test.ts"
+    ],
     "src/markdown/backend-html.ts": [],
     "src/markdown/backend-pdf.ts": [
       "test/unit/markdown-document.test.ts"
     ],
     "src/markdown/blocks.ts": [
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts"
     ],
     "src/markdown/document.ts": [
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/markdown-reader.test.ts"
     ],
@@ -908,6 +958,7 @@
     ],
     "src/markdown/inline.ts": [],
     "src/markdown/reader.ts": [
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/markdown-reader.test.ts"
     ],
@@ -1268,6 +1319,7 @@
     "src/nesting.ts": [
       "test/unit/bpmn-xml.test.ts",
       "test/unit/chem-source.test.ts",
+      "test/unit/ipynb-reader.test.ts",
       "test/unit/markdown-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts",
@@ -1348,6 +1400,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1370,6 +1423,7 @@
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -1491,6 +1545,7 @@
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-registry.test.ts",
       "test/unit/mermaid-registry.test.ts",
@@ -1532,6 +1587,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1550,6 +1606,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -1573,6 +1630,7 @@
     ],
     "src/scan-work.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
+      "test/unit/ipynb-ansi.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mesh-dfm-cost.test.ts",
@@ -1618,6 +1676,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1639,6 +1698,7 @@
       "test/unit/geojson-backends.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -1670,6 +1730,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1688,6 +1749,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -1844,6 +1906,7 @@
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/ipynb-pdf.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mermaid-browser-corpus.test.ts",
@@ -1868,6 +1931,7 @@
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
+      "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
@@ -2125,6 +2189,19 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts"
+    ],
+    "test/integration/ipynb-pdf.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/browser/render.ts",
+      "src/browser/page.ts"
     ],
     "test/integration/markdown-pdf.test.ts": [
       "src/index.ts",
@@ -2774,6 +2851,41 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts"
+    ],
+    "test/unit/ipynb-ansi.test.ts": [
+      "src/ipynb/ansi.ts",
+      "src/scan-work.ts"
+    ],
+    "test/unit/ipynb-document.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/browser/page.ts",
+      "src/ipynb/backend-md.ts",
+      "src/ipynb/backend-pdf.ts",
+      "src/ipynb/document.ts",
+      "src/ipynb/image.ts",
+      "src/ipynb/markdown.ts",
+      "src/ipynb/plan.ts",
+      "src/ipynb/reader.ts",
+      "src/markdown/blocks.ts",
+      "src/markdown/document.ts",
+      "src/markdown/reader.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/ipynb-image.test.ts": [
+      "src/ipynb/image.ts"
+    ],
+    "test/unit/ipynb-reader.test.ts": [
+      "src/nesting.ts",
+      "src/errors.ts",
+      "src/ipynb/reader.ts"
     ],
     "test/unit/markdown-document.test.ts": [
       "src/index.ts",
@@ -3901,6 +4013,10 @@
     },
     {
       "file": "src/html/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/ipynb/backend-html.ts",
       "category": null
     },
     {

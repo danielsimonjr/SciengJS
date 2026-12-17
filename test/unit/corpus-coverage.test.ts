@@ -63,6 +63,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   cad: { folders: ["cad"], extension: ".json", expect: { kind: "entry", json: "../mesh/expected.json" } },
   html: { folders: ["html"], extension: ".html", expect: { kind: "file", ending: ".md" } },
   markdown: { folders: ["markdown"], extension: ".md", expect: { kind: "file", ending: ".expected.html" } },
+  ipynb: { folders: ["ipynb"], extension: ".ipynb", expect: { kind: "file", ending: ".expected.html" } },
 };
 
 /** The sample sources of one input type: the files of its folders that end with its extension and are not an expected file. */

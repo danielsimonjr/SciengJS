@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "ipynb", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -197,6 +197,12 @@ const checkFitsSource: ByteCheck = async (source, _limits, findings) => {
 
 const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource };
 
+/** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
+const checkNotebookSource: StageCheck = async (source, _limits, findings) => {
+  const { readNotebook } = await import("../ipynb/reader.ts");
+  findings.warnings.push(...readNotebook(source).warnings);
+};
+
 const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedType>, StageCheck> = {
   dot: checkDotSource,
   mermaid: checkMermaidSource,
@@ -217,6 +223,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   graphml: checkNetworkSource("graphml"),
   gexf: checkNetworkSource("gexf"),
   cad: checkCadSource,
+  ipynb: checkNotebookSource,
 };
 
 /** The diagnostic of an input type whose stage has no check. */

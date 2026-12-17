@@ -36,6 +36,7 @@ export const INPUT_TYPES = [
   "cad",
   "html",
   "markdown",
+  "ipynb",
 ] as const;
 
 /** One input type of the design. */

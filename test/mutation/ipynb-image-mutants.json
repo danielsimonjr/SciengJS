@@ -1,0 +1,940 @@
+{
+  "mutants": [
+    {
+      "id": "ni-1",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "export const MAX_IMAGE_BYTES = 4194304;",
+      "replacement": "export const MAX_IMAGE_BYTES = 4194305;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-2",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "export const MAX_IMAGE_SIDE = 8192;",
+      "replacement": "export const MAX_IMAGE_SIDE = 8193;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-3",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "export const MAX_IMAGE_PIXELS = 16777216;",
+      "replacement": "export const MAX_IMAGE_PIXELS = 16777217;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-4",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 65 && code <= 90) return code - 65;",
+      "replacement": "if (code >= 66 && code <= 90) return code - 65;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-5",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 65 && code <= 90) return code - 65;",
+      "replacement": "if (code >= 64 && code <= 90) return code - 65;",
+      "equivalent": "the new character is @ with the code 64; the result is then 64 - 65 = -1, and -1 is the value of a character outside the alphabet"
+    },
+    {
+      "id": "ni-6",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 65 && code <= 90) return code - 65;",
+      "replacement": "if (code >= 65 && code <= 91) return code - 65;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-7",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 65 && code <= 90) return code - 65;",
+      "replacement": "if (code >= 65 && code <= 89) return code - 65;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-8",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 97 && code <= 122) return code - 71;",
+      "replacement": "if (code >= 96 && code <= 122) return code - 71;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-9",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 97 && code <= 122) return code - 71;",
+      "replacement": "if (code >= 97 && code <= 123) return code - 71;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-10",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 97 && code <= 122) return code - 71;",
+      "replacement": "if (code >= 98 && code <= 122) return code - 71;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-11",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 97 && code <= 122) return code - 71;",
+      "replacement": "if (code >= 97 && code <= 121) return code - 71;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-12",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 48 && code <= 57) return code + 4;",
+      "replacement": "if (code >= 47 && code <= 57) return code + 4;",
+      "equivalent": "the slash then has the value 51 and not 63; the routine uses a value only as not negative and for the test of the unused bits, and 51 and 63 have the same low 4 bits set to a value that is not zero"
+    },
+    {
+      "id": "ni-13",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 48 && code <= 57) return code + 4;",
+      "replacement": "if (code >= 48 && code <= 58) return code + 4;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-14",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 48 && code <= 57) return code + 4;",
+      "replacement": "if (code >= 49 && code <= 57) return code + 4;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-15",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code >= 48 && code <= 57) return code + 4;",
+      "replacement": "if (code >= 48 && code <= 56) return code + 4;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-16",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 43) return 62;",
+      "replacement": "if (code === 45) return 62;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-17",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 47) return 63;",
+      "replacement": "if (code === 95) return 63;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-18",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 43) return 62;",
+      "replacement": "if (code === 43 || code === 45) return 62;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-19",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 47) return 63;",
+      "replacement": "if (code === 47 || code === 95) return 63;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-20",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 43) return 62;",
+      "replacement": "if (code === 43 || code === 32) return 62;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-21",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "Math.ceil(maxBytes / 3) * 4 + 4;",
+      "replacement": "Math.ceil(maxBytes / 3) * 4 + 3;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-22",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "Math.ceil(maxBytes / 3) * 4 + 4;",
+      "replacement": "Math.ceil(maxBytes / 3) * 4 + 5;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-23",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "Math.ceil(maxBytes / 3) * 4 + 4;",
+      "replacement": "Number.POSITIVE_INFINITY;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-24",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 10 || code === 13) {",
+      "replacement": "if (code === 10) {",
+      "equivalent": null
+    },
+    {
+      "id": "ni-25",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 10 || code === 13) {",
+      "replacement": "if (code === 13) {",
+      "equivalent": null
+    },
+    {
+      "id": "ni-26",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 10 || code === 13) {",
+      "replacement": "if (code === 10 || code === 13 || code === 32) {",
+      "equivalent": null
+    },
+    {
+      "id": "ni-27",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (code === 10 || code === 13) {",
+      "replacement": "if (code === 10 || code === 13 || code === 9) {",
+      "equivalent": null
+    },
+    {
+      "id": "ni-28",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "      breaks = true;",
+      "replacement": "      breaks = false;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-29",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (bits < 0) throw fault(",
+      "replacement": "if (bits < -1) throw fault(",
+      "equivalent": null
+    },
+    {
+      "id": "ni-30",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (padding > 0) throw fault(`a base64 character follows",
+      "replacement": "if (padding > 1) throw fault(`a base64 character follows",
+      "equivalent": null
+    },
+    {
+      "id": "ni-31",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (padding > 0) throw fault(`a base64 character follows the padding at offset ${at}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-32",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "      last = bits;",
+      "replacement": "      last = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-33",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (characters > mostCharacters) {",
+      "replacement": "if (characters >= mostCharacters) {",
+      "equivalent": null
+    },
+    {
+      "id": "ni-34",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (characters === 0 && padding === 0) throw fault(\"the base64 text is empty\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-35",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (characters === 0 && padding === 0) throw",
+      "replacement": "if (characters === 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-36",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (padding > 2 || (characters + padding) % 4 !== 0)",
+      "replacement": "if (padding > 3 || (characters + padding) % 4 !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-37",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (padding > 2 || (characters + padding) % 4 !== 0)",
+      "replacement": "if (padding > 2)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-38",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (padding > 2 || (characters + padding) % 4 !== 0)",
+      "replacement": "if ((characters + padding) % 4 !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-39",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(padding === 1 && (last & 3) !== 0)",
+      "replacement": "(padding === 1 && (last & 1) !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-40",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(padding === 1 && (last & 3) !== 0)",
+      "replacement": "(padding === 1 && (last & 2) !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-41",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(padding === 1 && (last & 3) !== 0)",
+      "replacement": "(padding === 1 && (last & 7) !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-42",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(padding === 2 && (last & 15) !== 0)",
+      "replacement": "(padding === 2 && (last & 7) !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-43",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(padding === 2 && (last & 15) !== 0)",
+      "replacement": "(padding === 2 && (last & 14) !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-44",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(padding === 2 && (last & 15) !== 0)",
+      "replacement": "(padding === 2 && (last & 31) !== 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-45",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if ((padding === 1 && (last & 3) !== 0) || (padding === 2 && (last & 15) !== 0)) throw fault(\"the last base64 character has bits that are not zero\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-46",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "const size = ((characters + padding) / 4) * 3 - padding;",
+      "replacement": "const size = ((characters + padding) / 4) * 3;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-47",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "const size = ((characters + padding) / 4) * 3 - padding;",
+      "replacement": "const size = (characters / 4) * 3 - padding;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-48",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (size > maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`);",
+      "replacement": "if (size >= maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-49",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (size > maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-50",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "const base64 = breaks ? text.replace(/[\\r\\n]/g, \"\") : text;",
+      "replacement": "const base64 = text;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-51",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "text.replace(/[\\r\\n]/g, \"\")",
+      "replacement": "text.replace(/[\\n]/g, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "ni-52",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "text.replace(/[\\r\\n]/g, \"\")",
+      "replacement": "text.replace(/[\\r\\n]/, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "ni-53",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]",
+      "replacement": "[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a]",
+      "equivalent": null
+    },
+    {
+      "id": "ni-54",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "[0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]",
+      "replacement": "[0, 0, 0, 13, 0x49, 0x48, 0x44]",
+      "equivalent": null
+    },
+    {
+      "id": "ni-55",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "[0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]",
+      "replacement": "[0, 0, 0, 14, 0x49, 0x48, 0x44, 0x52]",
+      "equivalent": null
+    },
+    {
+      "id": "ni-56",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "expected.every((value, index) => bytes[from + index] === value)",
+      "replacement": "expected.some((value, index) => bytes[from + index] === value)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-57",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "expected.every((value, index) => bytes[from + index] === value)",
+      "replacement": "expected.every((value, index) => bytes[index] === value)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-58",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(bytes[at] as number) * 0x1000000 + (bytes[at + 1] as number) * 0x10000",
+      "replacement": "(bytes[at] as number) * 0x100000 + (bytes[at + 1] as number) * 0x10000",
+      "equivalent": null
+    },
+    {
+      "id": "ni-59",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(bytes[at + 1] as number) * 0x10000 + (bytes[at + 2] as number) * 0x100 + (bytes[at + 3] as number);",
+      "replacement": "(bytes[at + 1] as number) * 0x1000 + (bytes[at + 2] as number) * 0x100 + (bytes[at + 3] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-60",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(bytes[at + 2] as number) * 0x100 + (bytes[at + 3] as number);",
+      "replacement": "(bytes[at + 2] as number) * 0x10 + (bytes[at + 3] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-61",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "(bytes[at + 2] as number) * 0x100 + (bytes[at + 3] as number);",
+      "replacement": "(bytes[at + 2] as number) * 0x100;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-62",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (!holds(bytes, 0, PNG_SIGNATURE)) throw fault(\"the bytes do not start with the PNG signature\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-63",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (bytes.length < 24) throw",
+      "replacement": "if (bytes.length < 23) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-64",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (bytes.length < 24) throw",
+      "replacement": "if (bytes.length < 25) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-65",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (!holds(bytes, 8, PNG_FIRST_CHUNK)) throw fault(\"the first chunk of the PNG is not an IHDR chunk of 13 bytes\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-66",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return { width: u32(bytes, 16), height: u32(bytes, 20) };",
+      "replacement": "return { width: u32(bytes, 20), height: u32(bytes, 16) };",
+      "equivalent": null
+    },
+    {
+      "id": "ni-67",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xc1 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-68",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xbf && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-69",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xc0 && marker <= 0xce && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-70",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xc0 && marker <= 0xe0 && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-71",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc8 && marker !== 0xcc;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-72",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xcc;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-73",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;",
+      "replacement": "return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-74",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (!holds(bytes, 0, [0xff, 0xd8, 0xff])) throw",
+      "replacement": "if (!holds(bytes, 0, [0xff, 0xd8])) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-75",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (!holds(bytes, 0, [0xff, 0xd8, 0xff])) throw",
+      "replacement": "if (!holds(bytes, 0, [0xff])) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-76",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "  let at = 2;\n",
+      "replacement": "  let at = 3;\n",
+      "equivalent": null
+    },
+    {
+      "id": "ni-77",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (at >= bytes.length) throw fault(\"the JPEG ends before a frame header\");",
+      "replacement": "if (at > bytes.length) throw fault(\"the JPEG ends before a frame header\");",
+      "equivalent": null
+    },
+    {
+      "id": "ni-78",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (bytes[at] !== 0xff) throw fault(`the JPEG has no marker at offset ${start}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-79",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "while (bytes[at + 1] === 0xff) at += 1;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-80",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === undefined) throw fault(\"the JPEG ends before a frame header\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-81",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0x00) throw fault(`the JPEG has no marker at offset ${start}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ni-82",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "    at += 2;\n    if (marker === 0x01",
+      "replacement": "    at += 1;\n    if (marker === 0x01",
+      "equivalent": null
+    },
+    {
+      "id": "ni-83",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;",
+      "replacement": "if (marker >= 0xd0 && marker <= 0xd7) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-84",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;",
+      "replacement": "if (marker === 0x01 || (marker >= 0xd1 && marker <= 0xd7)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-85",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;",
+      "replacement": "if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd6)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-86",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;",
+      "replacement": "if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-87",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0xd8 || marker === 0xd9 || marker === 0xda) throw",
+      "replacement": "if (marker === 0xd9 || marker === 0xda) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-88",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0xd8 || marker === 0xd9 || marker === 0xda) throw",
+      "replacement": "if (marker === 0xd8 || marker === 0xda) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-89",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (marker === 0xd8 || marker === 0xd9 || marker === 0xda) throw",
+      "replacement": "if (marker === 0xd8 || marker === 0xd9) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-90",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (at + 2 > bytes.length) throw fault(\"the JPEG ends inside a segment\");",
+      "replacement": "if (at + 1 > bytes.length) throw fault(\"the JPEG ends inside a segment\");",
+      "equivalent": null
+    },
+    {
+      "id": "ni-91",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (at + 2 > bytes.length) throw fault(\"the JPEG ends inside a segment\");",
+      "replacement": "if (at + 3 > bytes.length) throw fault(\"the JPEG ends inside a segment\");",
+      "equivalent": null
+    },
+    {
+      "id": "ni-92",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "const length = (bytes[at] as number) * 0x100 + (bytes[at + 1] as number);",
+      "replacement": "const length = (bytes[at] as number) * 0x10 + (bytes[at + 1] as number);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-93",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "const length = (bytes[at] as number) * 0x100 + (bytes[at + 1] as number);",
+      "replacement": "const length = bytes[at + 1] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "ni-94",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (length < 2) throw",
+      "replacement": "if (length < 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-95",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (length < 2) throw",
+      "replacement": "if (length < 3) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-96",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (at + length > bytes.length) throw",
+      "replacement": "if (at + length >= bytes.length) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-97",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (at + length > bytes.length) throw",
+      "replacement": "if (at + length > bytes.length + 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-98",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (length < 7) throw",
+      "replacement": "if (length < 6) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-99",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (length < 7) throw",
+      "replacement": "if (length < 8) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-100",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "height: (bytes[at + 3] as number) * 0x100 + (bytes[at + 4] as number), width: (bytes[at + 5] as number) * 0x100 + (bytes[at + 6] as number)",
+      "replacement": "height: (bytes[at + 5] as number) * 0x100 + (bytes[at + 6] as number), width: (bytes[at + 3] as number) * 0x100 + (bytes[at + 4] as number)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-101",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "height: (bytes[at + 3] as number) * 0x100 + (bytes[at + 4] as number),",
+      "replacement": "height: (bytes[at + 3] as number) * 0x10 + (bytes[at + 4] as number),",
+      "equivalent": null
+    },
+    {
+      "id": "ni-102",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "width: (bytes[at + 5] as number) * 0x100 + (bytes[at + 6] as number) };",
+      "replacement": "width: (bytes[at + 5] as number) * 0x10 + (bytes[at + 6] as number) };",
+      "equivalent": null
+    },
+    {
+      "id": "ni-103",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "    at += length;\n",
+      "replacement": "    at += length + 1;\n",
+      "equivalent": null
+    },
+    {
+      "id": "ni-104",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "    at += length;\n",
+      "replacement": "    at += length - 1;\n",
+      "equivalent": null
+    },
+    {
+      "id": "ni-105",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "mime === \"image/png\" ? pngSize(decoded.bytes) : jpegSize(decoded.bytes)",
+      "replacement": "mime === \"image/png\" ? jpegSize(decoded.bytes) : pngSize(decoded.bytes)",
+      "equivalent": null
+    },
+    {
+      "id": "ni-106",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width < 1 || height < 1) throw fault(size);",
+      "replacement": "if (width < 1) throw fault(size);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-107",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width < 1 || height < 1) throw fault(size);",
+      "replacement": "if (height < 1) throw fault(size);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-108",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width < 1 || height < 1) throw fault(size);",
+      "replacement": "if (width < 0 || height < 0) throw fault(size);",
+      "equivalent": null
+    },
+    {
+      "id": "ni-109",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw",
+      "replacement": "if (width >= MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-110",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw",
+      "replacement": "if (width > MAX_IMAGE_SIDE || height >= MAX_IMAGE_SIDE) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-111",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw",
+      "replacement": "if (width > MAX_IMAGE_SIDE) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-112",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw",
+      "replacement": "if (height > MAX_IMAGE_SIDE) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-113",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width * height > MAX_IMAGE_PIXELS) throw",
+      "replacement": "if (width * height >= MAX_IMAGE_PIXELS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-114",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "if (width * height > MAX_IMAGE_PIXELS) throw",
+      "replacement": "if (width + height > MAX_IMAGE_PIXELS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ni-115",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "readBase64(text, MAX_IMAGE_BYTES, \"MAX_IMAGE_BYTES\");",
+      "replacement": "readBase64(text, MAX_IMAGE_BYTES * 2, \"MAX_IMAGE_BYTES\");",
+      "equivalent": null
+    },
+    {
+      "id": "ni-116",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return { mime, base64: decoded.base64, bytes: decoded.bytes.length, width, height };",
+      "replacement": "return { mime, base64: text, bytes: decoded.bytes.length, width, height };",
+      "equivalent": null
+    },
+    {
+      "id": "ni-117",
+      "file": "src/ipynb/image.ts",
+      "test": "test/unit/ipynb-image.test.ts",
+      "original": "return { mime, base64: decoded.base64, bytes: decoded.bytes.length, width, height };",
+      "replacement": "return { mime, base64: decoded.base64, bytes: text.length, width, height };",
+      "equivalent": null
+    }
+  ]
+}

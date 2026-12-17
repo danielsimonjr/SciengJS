@@ -1,0 +1,868 @@
+{
+  "mutants": [
+    {
+      "id": "nr-1",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "export const MAX_NOTEBOOK_CELLS = 2000;",
+      "replacement": "export const MAX_NOTEBOOK_CELLS = 2001;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-2",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "export const MAX_CELL_OUTPUTS = 200;",
+      "replacement": "export const MAX_CELL_OUTPUTS = 201;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-3",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "export const MAX_NOTEBOOK_TEXT = 8388608;",
+      "replacement": "export const MAX_NOTEBOOK_TEXT = 8388609;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-4",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const MAX_NAME_CHARS = 64;",
+      "replacement": "const MAX_NAME_CHARS = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-5",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const MAX_NAME_CHARS = 64;",
+      "replacement": "const MAX_NAME_CHARS = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-6",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,33}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-7",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,31}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-8",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /[A-Za-z0-9_+#.-]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-9",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-10",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/m;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-11",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#. -]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-12",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_#.-]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-13",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9+#.-]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-14",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+.-]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-15",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#-]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-16",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z0-9_+#.]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-17",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;",
+      "replacement": "const LANGUAGE = /^[A-Za-z_+#.-]{1,32}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-18",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "[\"image/png\", \"image/jpeg\", \"image/svg+xml\", \"text/latex\", \"text/plain\"] as const",
+      "replacement": "[\"image/png\", \"image/jpeg\", \"image/svg+xml\", \"text/latex\", \"text/plain\", \"text/html\"] as const",
+      "equivalent": null
+    },
+    {
+      "id": "nr-19",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\"];",
+      "replacement": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/plain\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-20",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\"];",
+      "replacement": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-21",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\"];",
+      "replacement": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\", \"image/png\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-22",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\"];",
+      "replacement": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\", \"image/jpeg\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-23",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\"];",
+      "replacement": "const TEXT_MIME_TYPES: readonly UsedMime[] = [\"text/latex\", \"text/plain\", \"image/svg+xml\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-24",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && value !== null;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-25",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && !Array.isArray(value);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-26",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return Object.hasOwn(record, key) ? record[key] : undefined;",
+      "replacement": "return record[key];",
+      "equivalent": "each key that the reader reads is a fixed name, and no such name is a key of the object prototype; the keys of a data object are read with Object.keys"
+    },
+    {
+      "id": "nr-27",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return name.length > MAX_NAME_CHARS ? `${name.slice(0, MAX_NAME_CHARS)}...` : name;",
+      "replacement": "return name.length >= MAX_NAME_CHARS ? `${name.slice(0, MAX_NAME_CHARS)}...` : name;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-28",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return name.length > MAX_NAME_CHARS ? `${name.slice(0, MAX_NAME_CHARS)}...` : name;",
+      "replacement": "return name;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-29",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "    if (code === 10) {\n      line += 1;\n      lineStart = index + 1;",
+      "replacement": "    if (code === 10) {\n      line += 1;\n      lineStart = index;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-30",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "    if (code === 10) {\n      line += 1;\n",
+      "replacement": "    if (code === 10) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "nr-31",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "      if (code === 92) index += 1;",
+      "replacement": "      if (code === 92) index += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-32",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "      if (code === 92) index += 1;\n      else if",
+      "replacement": "      if",
+      "equivalent": null
+    },
+    {
+      "id": "nr-33",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "      else if (code === 34) inString = false;",
+      "replacement": "      else if (code === 34) inString = true;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-34",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "    } else if (code === 34) {\n      inString = true;",
+      "replacement": "    } else if (code === 34) {\n      inString = false;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-35",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "} else if (code === 91 || code === 123) {",
+      "replacement": "} else if (code === 91) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-36",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "} else if (code === 91 || code === 123) {",
+      "replacement": "} else if (code === 123) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-37",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"notebook JSON\", line, index - lineStart + 1);",
+      "replacement": "if (depth >= MAX_NESTING) throw nestingError(\"notebook JSON\", line, index - lineStart + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-38",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"notebook JSON\", line, index - lineStart + 1);",
+      "replacement": "if (depth > MAX_NESTING) throw nestingError(\"notebook JSON\", line, index - lineStart);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-39",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"notebook JSON\", line, index - lineStart + 1);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-40",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "} else if (code === 93 || code === 125) {",
+      "replacement": "} else if (code === 93) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-41",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "} else if (code === 93 || code === 125) {",
+      "replacement": "} else if (code === 125) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-42",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "      depth -= 1;\n",
+      "replacement": "      depth -= 0;\n",
+      "equivalent": null
+    },
+    {
+      "id": "nr-43",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "/at position (\\d{1,15})/",
+      "replacement": "/position (\\d{1,15})/",
+      "equivalent": "the text before the number is in each parser message that has a position, so a shorter pattern finds the same number"
+    },
+    {
+      "id": "nr-44",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "/at position (\\d{1,15})/",
+      "replacement": "/at position (\\d{1,2})/",
+      "equivalent": null
+    },
+    {
+      "id": "nr-45",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (position > source.length) return undefined;",
+      "replacement": "if (position >= source.length) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-46",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (position > source.length) return undefined;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-47",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "index >= 0 && index < position; index = source.indexOf(\"\\n\", index + 1)",
+      "replacement": "index >= 0 && index <= position; index = source.indexOf(\"\\n\", index + 1)",
+      "equivalent": null
+    },
+    {
+      "id": "nr-48",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "index >= 0 && index < position; index = source.indexOf(\"\\n\", index + 1)",
+      "replacement": "index >= 0; index = source.indexOf(\"\\n\", index + 1)",
+      "equivalent": null
+    },
+    {
+      "id": "nr-49",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "    line += 1;\n    lineStart = index + 1;\n  }\n  count(position);",
+      "replacement": "    line += 1;\n    lineStart = index;\n  }\n  count(position);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-50",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return { line, column: position - lineStart + 1 };",
+      "replacement": "return { line, column: position - lineStart };",
+      "equivalent": null
+    },
+    {
+      "id": "nr-51",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!Array.isArray(parts) || parts.some((part) => typeof part !== \"string\")) throw fault(`${place}: ${what} must be a string or a list of strings`);",
+      "replacement": "if (!Array.isArray(parts)) throw fault(`${place}: ${what} must be a string or a list of strings`);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-52",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "  if (counted) {\n",
+      "replacement": "  if (!counted) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "nr-53",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "for (const part of parts as string[]) state.text += part.length;",
+      "replacement": "for (const part of parts as string[]) state.text += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-54",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "for (const part of parts as string[]) state.text += part.length;",
+      "replacement": "for (const part of parts as string[]) state.text = part.length;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-55",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (state.text > MAX_NOTEBOOK_TEXT) throw",
+      "replacement": "if (state.text >= MAX_NOTEBOOK_TEXT) throw",
+      "equivalent": null
+    },
+    {
+      "id": "nr-56",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return (parts as string[]).join(\"\");",
+      "replacement": "return (parts as string[]).join(\"\\n\");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-57",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return (parts as string[]).join(\"\");",
+      "replacement": "return (parts as string[]).join();",
+      "equivalent": null
+    },
+    {
+      "id": "nr-58",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (value === undefined || value === null) return null;\n  if (typeof value !== \"number\" || !Number.isInteger(value)) throw fault(`${place}: the execution_count",
+      "replacement": "if (value === undefined) return null;\n  if (typeof value !== \"number\" || !Number.isInteger(value)) throw fault(`${place}: the execution_count",
+      "equivalent": null
+    },
+    {
+      "id": "nr-59",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (typeof value !== \"number\" || !Number.isInteger(value)) throw fault(`${place}: the execution_count must be a whole number or null`);",
+      "replacement": "if (typeof value !== \"number\") throw fault(`${place}: the execution_count must be a whole number or null`);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-60",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (typeof value !== \"number\" || !Number.isInteger(value)) throw fault(`${place}: the execution_count must be a whole number or null`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-61",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "  if (value === undefined) return \"\";\n  if (typeof value !== \"string\") throw fault(`${place}: the ${key} must be a string`);",
+      "replacement": "  if (value === undefined) return \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "nr-62",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return readText(value, place, `the ${key}`, state);",
+      "replacement": "return value;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-63",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!isRecord(value)) throw fault(`${place}: an output must be an object`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-64",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (typeof type !== \"string\") throw fault(`${place}: the output_type must be a string`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-65",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (name !== \"stdout\" && name !== \"stderr\") throw fault(`${place}: the name of a stream must be stdout or stderr`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-66",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return { kind: \"stream\", name, text: readText(own(value, \"text\"), place, \"the text\", state) };",
+      "replacement": "return { kind: \"stream\", name, text: readText(own(value, \"text\"), place, \"the text\", state, false) };",
+      "equivalent": null
+    },
+    {
+      "id": "nr-67",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!Array.isArray(lines) || lines.some((line) => typeof line !== \"string\")) throw fault(`${place}: the traceback must be a list of strings`);",
+      "replacement": "if (!Array.isArray(lines)) throw fault(`${place}: the traceback must be a list of strings`);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-68",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "    readText(lines, place, \"the traceback\", state);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-69",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return { kind: \"error\", ename, evalue, traceback: lines as string[] };",
+      "replacement": "return { kind: \"error\", ename: evalue, evalue: ename, traceback: lines as string[] };",
+      "equivalent": null
+    },
+    {
+      "id": "nr-70",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (type === \"execute_result\" || type === \"display_data\") {",
+      "replacement": "if (type === \"execute_result\") {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-71",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (type === \"execute_result\" || type === \"display_data\") {",
+      "replacement": "if (type === \"display_data\") {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-72",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!isRecord(data)) throw fault(`${place}: the data of a result must be an object`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-73",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "      if (mime === undefined) other.push(cut(key));",
+      "replacement": "      if (mime === undefined) other.push(key);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-74",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "state, TEXT_MIME_TYPES.includes(mime));",
+      "replacement": "state, true);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-75",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "state, TEXT_MIME_TYPES.includes(mime));",
+      "replacement": "state, false);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-76",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "count: type === \"execute_result\" ? readCount(own(value, \"execution_count\"), place) : null,",
+      "replacement": "count: readCount(own(value, \"execution_count\"), place),",
+      "equivalent": null
+    },
+    {
+      "id": "nr-77",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "count: type === \"execute_result\" ? readCount(own(value, \"execution_count\"), place) : null,",
+      "replacement": "count: null,",
+      "equivalent": null
+    },
+    {
+      "id": "nr-78",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return { kind: \"unknown\", type: cut(type) };",
+      "replacement": "return { kind: \"unknown\", type };",
+      "equivalent": null
+    },
+    {
+      "id": "nr-79",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!isRecord(value)) throw fault(`${place}: a cell must be an object`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-80",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (type !== \"markdown\" && type !== \"code\" && type !== \"raw\") throw fault(`${place}: the cell_type must be markdown, code or raw`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-81",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (type !== \"code\") return { kind: type, source };",
+      "replacement": "if (type === \"markdown\") return { kind: type, source };",
+      "equivalent": null
+    },
+    {
+      "id": "nr-82",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const outputs = Object.hasOwn(value, \"outputs\") ? value.outputs : [];",
+      "replacement": "const outputs = value.outputs ?? [];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-83",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!Array.isArray(outputs)) throw fault(`${place}: the outputs must be a list`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-84",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (outputs.length > MAX_CELL_OUTPUTS) {",
+      "replacement": "if (outputs.length >= MAX_CELL_OUTPUTS) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-85",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (outputs.length > MAX_CELL_OUTPUTS) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-86",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "`${place}, output ${index + 1}`",
+      "replacement": "`${place}, output ${index}`",
+      "equivalent": null
+    },
+    {
+      "id": "nr-87",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const names = [isRecord(kernel) ? own(kernel, \"language\") : undefined, isRecord(info) ? own(info, \"name\") : undefined];",
+      "replacement": "const names = [isRecord(info) ? own(info, \"name\") : undefined, isRecord(kernel) ? own(kernel, \"language\") : undefined];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-88",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const names = [isRecord(kernel) ? own(kernel, \"language\") : undefined, isRecord(info) ? own(info, \"name\") : undefined];",
+      "replacement": "const names = [isRecord(kernel) ? own(kernel, \"name\") : undefined, isRecord(info) ? own(info, \"name\") : undefined];",
+      "equivalent": null
+    },
+    {
+      "id": "nr-89",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "return names.find((name): name is string => typeof name === \"string\" && name !== \"\");",
+      "replacement": "return names.find((name): name is string => typeof name === \"string\");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-90",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "  checkNesting(source);\n  let parsed",
+      "replacement": " let parsed",
+      "equivalent": null
+    },
+    {
+      "id": "nr-91",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "    parsed = parse(source);",
+      "replacement": "    parsed = JSON.parse(source);",
+      "equivalent": null
+    },
+    {
+      "id": "nr-92",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "jsonPosition(detail, source) ?? {});",
+      "replacement": "{});",
+      "equivalent": null
+    },
+    {
+      "id": "nr-93",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!isRecord(parsed)) throw fault(\"the notebook source must be a JSON object\");",
+      "replacement": "if (!isRecord(parsed)) throw fault(\"the notebook source must be an object\");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-94",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (typeof format !== \"number\" || !Number.isInteger(format)) throw fault(\"the key nbformat of the notebook must be a whole number\");",
+      "replacement": "if (typeof format !== \"number\") throw fault(\"the key nbformat of the notebook must be a whole number\");",
+      "equivalent": null
+    },
+    {
+      "id": "nr-95",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (format !== 4) throw new RenderError(\"E_UNSUPPORTED\",",
+      "replacement": "if (format !== 4) throw new RenderError(\"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "nr-96",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (format !== 4) throw new RenderError(\"E_UNSUPPORTED\",",
+      "replacement": "if (format < 4) throw new RenderError(\"E_UNSUPPORTED\",",
+      "equivalent": null
+    },
+    {
+      "id": "nr-97",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (format !== 4) throw new RenderError(\"E_UNSUPPORTED\",",
+      "replacement": "if (format > 4) throw new RenderError(\"E_UNSUPPORTED\",",
+      "equivalent": null
+    },
+    {
+      "id": "nr-98",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const minor = Object.hasOwn(parsed, \"nbformat_minor\") ? parsed.nbformat_minor : 0;",
+      "replacement": "const minor = Object.hasOwn(parsed, \"nbformat_minor\") ? parsed.nbformat_minor : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-99",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (typeof minor !== \"number\" || !Number.isInteger(minor)) throw",
+      "replacement": "if (typeof minor !== \"number\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "nr-100",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const metadata = Object.hasOwn(parsed, \"metadata\") ? parsed.metadata : {};",
+      "replacement": "const metadata = parsed.metadata ?? {};",
+      "equivalent": null
+    },
+    {
+      "id": "nr-101",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!isRecord(metadata)) throw fault(\"the key metadata of the notebook must be an object\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-102",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (!Array.isArray(cells)) throw fault(\"the key cells of the notebook must be a list\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nr-103",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (cells.length > MAX_NOTEBOOK_CELLS) {",
+      "replacement": "if (cells.length >= MAX_NOTEBOOK_CELLS) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-104",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (cells.length > MAX_NOTEBOOK_CELLS) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "nr-105",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const plain = named !== undefined && LANGUAGE.test(named);",
+      "replacement": "const plain = named !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "nr-106",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "if (named !== undefined && !plain) warnings.push(",
+      "replacement": "if (!plain) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "nr-107",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "language: plain ? named : \"\", cells: cells.map((cell, index) => readCell(cell, index + 1, state))",
+      "replacement": "language: plain ? named : \"\", cells: cells.map((cell, index) => readCell(cell, index, state))",
+      "equivalent": null
+    },
+    {
+      "id": "nr-108",
+      "file": "src/ipynb/reader.ts",
+      "test": "test/unit/ipynb-reader.test.ts",
+      "original": "const state: ReadState = { text: 0 };",
+      "replacement": "const state: ReadState = { text: 1 };",
+      "equivalent": null
+    }
+  ]
+}
