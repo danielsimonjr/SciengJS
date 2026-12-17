@@ -319,6 +319,10 @@ jobs:
     needs: [verify, guard]
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The owner can keep the secret NPM in the environment npm, with a deployment rule for the tags v* only. Then a
+    # workflow of another branch or tag cannot read the secret. GitHub makes the environment, with no rule, at the
+    # first run when the environment does not exist.
+    environment: npm
     permissions:
       contents: read
       id-token: write
