@@ -20,7 +20,7 @@ This release holds 46 input types, 15 output formats and 316 pairs. The section 
 | Mermaid (class, state, sequence) | PNG | The same SVG, then resvg compiled to WASM (`@resvg/resvg-wasm`), with a bundled font |
 | Mermaid (all other types) | SVG, PNG, PDF | The pinned Mermaid 11.17.2 build in the browser stage. The engine serves the build from the package. |
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
-| HTML | PNG, PDF | The browser stage |
+| HTML | PNG, PDF, MD | The browser stage for PNG and PDF; the engine's own converter on `parse5` for Markdown |
 | Each input type that has PNG | WebP, JPEG | A screenshot of the browser stage. The section "WebP and JPEG" gives the rules. |
 | Markdown document with diagram blocks | HTML, PDF | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
 | Jupyter notebook (`ipynb`, format 4) | HTML, PDF, Markdown | The engine's own notebook reader; no code runs; a Markdown cell goes through the Markdown reader; a stored PNG or JPEG becomes a `data:` image after its checks; PDF through the browser stage |
@@ -38,7 +38,19 @@ This release holds 46 input types, 15 output formats and 316 pairs. The section 
 | SCXML state chart | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own mapper on its strict XML reader, then Graphviz. The engine never runs the chart. See the section "SCXML". |
 | CMMN case model | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own mapper on its strict XML reader, then Graphviz. The engine never runs the case. See the section "CMMN". |
 | Modelica model (a subset of Modelica 3.6) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own tokenizer and parser, then Graphviz. The engine draws the structure and never simulates the model. See the section "Modelica". |
-| DOT, Mermaid (class, state, sequence), SysML v2, plots and tables | JSON | The parsed source as data, with no drawing. See the section "Structure output". |
+| LaTeX math | SVG, PNG, MathML | MathJax 4 (`@mathjax/src`). Each glyph is a path, so the SVG needs no font. PNG through resvg; PDF through the browser stage. See the section "Math". |
+| Presentation MathML (`mathml`) | SVG, PNG, PDF | MathJax 4, the same path as LaTeX math. PDF through the browser stage. See the section "MathML". |
+| Plotly figure (`plot`), CSV, TSV, Touchstone, JCAMP-DX | SVG, PNG, PDF, HTML, JSON | The engine's own readers and its own plotter for the SVG, with no network request; PNG through resvg. The HTML page loads the pinned Plotly build with an integrity hash. PDF through the browser stage. See the section "Plots". |
+| SMILES, Molfile (V2000), SD file (`sdf`) | SVG, PNG, PDF, JSON (`sdf` only) | OpenChemLib (`openchemlib`) for the layout and the drawing; PNG through resvg; PDF through the browser stage. See the section "Chemical structures". |
+| XYZ, PDB, CIF | GLB, HTML, PNG, WEBP, JPEG, JSON | The engine's own readers; each atom is a sphere and each bond a cylinder in the mesh stage; a Three.js viewer page; PNG through the browser stage. See the section "Molecules and crystals in three dimensions". |
+| WaveDrom (WaveJSON) | SVG, PNG, PDF | The engine's own renderer of a subset; PNG through resvg; PDF through the browser stage. See the section "WaveDrom". |
+| BPMN 2.0 process diagram | SVG, PNG, WEBP, JPEG, PDF | The engine's own mapper on its strict XML reader. A file with complete diagram positions keeps its layout through the engine's own SVG writer. For each other file, Graphviz sets the layout. See the section "BPMN". |
+| DMN decision model | SVG, PNG, WEBP, JPEG, PDF, JSON, MD | The engine's own mapper on its strict XML reader. Graphviz draws the requirements diagram, and the engine's own writer draws a decision table. The engine never evaluates an expression. See the section "DMN". |
+| Newick tree | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own layout. See the section "Newick". |
+| GraphML, GEXF network graph | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers on its strict XML reader, then Graphviz. See the section "GraphML and GEXF". |
+| GeoJSON, WKT, GPX | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers and its own projections, with no background tiles and no network request. See the sections "GeoJSON" and "WKT and GPX". |
+| DXF drawing (ASCII) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own SVG writer. See the section "DXF". |
+| Each input type with a `json` pair (27 types) | JSON | The parsed source as data, with no drawing. The section "Supported pairs" lists the types, and the section "Structure output" gives the schemas. |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
 
@@ -2214,7 +2226,8 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | LaTeX math | math (MathJax) | svg, png and pdf: released in 0.4.0; pdf needs the browser stage. mathml: not released yet |
 | MathML | math (MathJax) | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Content MathML and MathML in a Markdown document: not released yet |
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
-| Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
+| Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage. webp, jpeg and json: not released yet |
+| CSV and TSV tables | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
 | BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the diagram positions of the file: not released yet |
 | DMN decision models | dmn, graph | the requirements diagram and the decision table to svg, png, webp, jpeg, pdf, json and md: not released yet; pdf, webp and jpeg need the browser stage. DMN 1.4 and 1.5: not released yet |
@@ -2234,13 +2247,15 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Molecules and crystals (XYZ, PDB, CIF) | mesh | html, png, webp, jpeg, glb and json: not released yet; png, webp and jpeg need the browser stage. The symmetry operations of a space group, mmCIF, ribbons and surfaces: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
-| USD text files (`usda`) and USD packages (`usdz`) | mesh | html, png, webp, jpeg, glb, stl, usda, usdz, dxf, svg and pdf: not released yet; png, webp, jpeg and pdf need the browser stage. The binary form `usdc`: not supported |
-| Structure output (`json`) | graph, plot, mesh, newick, fits, cdf, dxf | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, cad, newick, fits, cdf and dxf: not released yet |
+| Mesh files (STL, `glb`, OBJ, 3MF) | mesh | html, png, webp, jpeg, glb or stl, usda, usdz, dxf, svg and pdf: not released yet; png, webp, jpeg and pdf need the browser stage. The material file of OBJ: not read |
+| USD text files (`usda`) and USD packages (`usdz`) | mesh | html, png, webp, jpeg, glb, stl, usda, usdz, dxf, svg and pdf: not released yet; png, webp, jpeg and pdf need the browser stage. The binary form `usdc`: planned, see [#253](https://github.com/danielsimonjr/sciengjs/issues/253) |
+| Structure output (`json`) | each stage with a `json` pair | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, sdf, vcd, scxml, cmmn, modelica, dmn, newick, geojson, wkt, gpx, dxf, fits, cdf, cad, xyz, pdb and cif: not released yet |
 | FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to svg, png, pdf, html, webp and jpeg through the plot stage: not released yet |
-| CDF files | cdf, plot | json, svg, png, webp, jpeg, pdf and html: not released yet; webp, jpeg and pdf need the browser stage. The reader is not verified against the NASA library. Version 2, sparse records and the compressions other than gzip: not supported |
+| CDF files | cdf, plot | json, svg, png, webp, jpeg, pdf and html: not released yet; webp, jpeg and pdf need the browser stage. The reader is not verified against the NASA library. Version 2 and the compressions other than gzip: planned, see [#249](https://github.com/danielsimonjr/sciengjs/issues/249). Sparse records: not supported |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
+| Binary formats: binary DXF, PLY, FITS tile compression, CDF version 2, netCDF classic, DICOM, LAS, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 30 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#246](https://github.com/danielsimonjr/sciengjs/issues/246) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 
