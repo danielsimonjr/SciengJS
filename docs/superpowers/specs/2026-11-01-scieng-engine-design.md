@@ -319,13 +319,13 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
 | `drawing` | `dxf` | `units`, `layers`, `blocks`, `entities`, `skipped` and `bounds` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the twelve schemas, and the object `STRUCTURE_SCHEMAS` with the twelve schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the thirteen schemas, and the object `STRUCTURE_SCHEMAS` with the thirteen schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
 The `graph` schema:
 
-- `directed` is true when the edges have a direction. `name` is the name of the graph, when the source gives one. `diagram` is `class` or `state` for a Mermaid source, and the view for a SysML source and for a Modelica source. `direction` is the rank direction of a Mermaid source.
+- `directed` is true when the edges have a direction. `name` is the name of the graph, when the source gives one. `diagram` is `class` or `state` for a Mermaid source, and the view for a SysML source and for a Modelica source. `direction` is the rank direction of a Mermaid source. `root` is the part def of a SysML `ibd` view.
 - A node has an `id`. The optional fields are `label`, `kind`, `members` (the text rows of a class or of a definition), `attributes` and `line`.
 - An edge has `from` and `to`, each the `id` of a node. The optional fields are `label`, `kind`, `fromPort`, `toPort`, `fromLabel`, `toLabel`, `attributes` and `line`.
 - A group has an `id` and `nodes`, the list of the node ids of the group. The list includes the nodes of each group inside it. The optional fields are `label` and `parent`, the `id` of the group that holds it.
@@ -337,7 +337,7 @@ The `graph` output of each input:
 - Mermaid class diagram. Each class is a node with its member rows. Each relation is an edge. Its `kind` is the relation token of the source, and `attributes` holds `tail`, `head` and `stroke` (`solid` or `dashed`). The cardinalities are `fromLabel` and `toLabel`.
 - Mermaid state diagram. Each state is a node. The start state has the `id` `[*]start` and the `kind` `start`, and the end state has the `id` `[*]end` and the `kind` `end`. Each transition is an edge.
 - GraphML and GEXF. Section "GraphML and GEXF" gives the content, under "The structure output".
-- SysML. The output is the graph of one view, with the options `view`, `root` and `lenient` of the drawing. The `bdd` view gives each definition as a node with its `kind`, and the `part` and `specializes` edges. The `ibd` view gives the root as one group, and each part and each port of the root as a node. Each connection is an edge with its ports. The `requirements` view gives each requirement and each requirement definition as a node, and the `contains`, `defined by`, `specializes` and `satisfy` edges.
+- SysML. The output is the graph of one view, with the options `view`, `root` and `lenient` of the drawing. The output of the `ibd` view keeps the option `root` as the field `root`. The `bdd` view gives each definition as a node with its `kind`, and the `part` and `specializes` edges. The `ibd` view gives the root as one group, and each part and each port of the root as a node. Each connection is an edge with its ports. The `requirements` view gives each requirement and each requirement definition as a node, and the `contains`, `defined by`, `specializes` and `satisfy` edges.
 
 The `sequence` schema:
 
@@ -382,6 +382,7 @@ The `waveform` schema:
 - `scopes` is the list of the scopes, the parent before its children. A scope has `name`, `kind` and `line`. A scope inside a scope has `parent`: the position of its parent in `scopes`. The list is flat, so that a deep tree needs no deep JSON.
 - `variables` is the list of the variables, in the order of the dump. A variable has `name`, `type`, `size`, `code`, `path` and `line`. The optional fields are `range` and `scope`, the position of its scope in `scopes`.
 - `window` holds `from`, `to` and `step`: the window that the options select, or the default window.
+- `selection` holds the items of the option `signals`, in the order of the option, with no white space at their ends. The field is absent when the request gives no option `signals`.
 - `signals` is the list of the selected signals. A signal has `name`, `path`, `size` and `wave`. `wave` has one character for each cell, with the characters `0`, `1`, `x`, `z`, `=` and `.` of section "WaveDrom". A vector has `data`: the hex text of each `=` cell, in sequence.
 - The output takes the options `signals`, `from`, `to` and `step` of the drawing, and it gives the same warnings.
 
@@ -2391,7 +2392,7 @@ A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPOR
 
 - Each entry of a rule is the text of the file, with no white space at its ends. An empty input entry is the empty text, not the mark `-`.
 - The engine never evaluates a FEEL expression, also for this output. A test holds that the entry `1 + 1` is the text `1 + 1`.
-- The option `decision` selects one decision by its `id`. The field `tables` then holds only the table of that decision.
+- The option `decision` selects one decision by its `id`. The field `tables` then holds only the table of that decision, and the field `decision` holds the `id`. Without the option, the field `decision` is absent.
   - The fields `nodes` and `edges` hold the whole graph also with the option. Thus each position is the same with and without the option.
   - A `decision` that names no decision, or a decision with no decision table, rejects with `E_INPUT`, as for the drawing.
 - Without the option, the output holds each table of the file. The option `view` is not an option of this pair.
@@ -2780,7 +2781,7 @@ The owner of the project asked for the two types, so the demand is on record. Th
 - A WKT source can hold more than one geometry. Each geometry starts on a new line and gives one feature.
 - An SRID prefix other than `SRID=4326;` rejects, because the engine does not change coordinates from another reference system.
 - A GPX source must have the root `gpx` in the namespace of GPX 1.1. The reader does not read GPX 1.0.
-- The elevation of a GPX point has no place in the `map` schema, because the schema holds no coordinate. The `json` output leaves the elevation out.
+- The elevation and the time of a GPX point have no place in the model of the map, and the `map` schema holds no coordinate. The reader drops them. The render gives one warning with the number of the points that have an elevation or a time.
 - The XML reader takes a larger element limit for a GPX source, because one track point can hold many child elements.
 
 #### WKT source
