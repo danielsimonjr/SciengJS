@@ -1,11 +1,11 @@
 {
-  "totalFiles": 808,
+  "totalFiles": 811,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 303,
+    "build-entry": 305,
     "test-only": 0,
     "orphan": 7,
-    "test": 450,
+    "test": 451,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 310,
-    "tests": 450
+    "src": 312,
+    "tests": 451
   },
   "byPackage": {
-    "(root)": 505,
-    "@danielsimonjr/sciengjs": 303
+    "(root)": 506,
+    "@danielsimonjr/sciengjs": 305
   },
   "files": [
     {
@@ -278,7 +278,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 266
+      "loc": 275
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -747,7 +747,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 102
+      "loc": 105
     },
     {
       "file": "src/ipynb/ansi.ts",
@@ -1345,6 +1345,13 @@
       "loc": 110
     },
     {
+      "file": "src/molecule/backend-json.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 52
+    },
+    {
       "file": "src/molecule/bonds.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1377,7 +1384,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 29
+      "loc": 17
     },
     {
       "file": "src/molecule/model.ts",
@@ -1408,11 +1415,18 @@
       "loc": 58
     },
     {
+      "file": "src/molecule/read.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 26
+    },
+    {
       "file": "src/molecule/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 31
+      "loc": 21
     },
     {
       "file": "src/molecule/shapes.ts",
@@ -1580,14 +1594,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 531
+      "loc": 534
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 299
+      "loc": 302
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1713,7 +1727,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 290
+      "loc": 293
     },
     {
       "file": "src/sarif.ts",
@@ -1797,14 +1811,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 27
+      "loc": 29
     },
     {
       "file": "src/structure/types.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 403
+      "loc": 443
     },
     {
       "file": "src/structure/write.ts",
@@ -2315,7 +2329,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 32
+      "loc": 35
     },
     {
       "file": "test/corpus/regenerate-network.ts",
@@ -2966,7 +2980,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 568
+      "loc": 572
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3442,7 +3456,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 246
+      "loc": 251
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -4499,7 +4513,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 252
+      "loc": 253
     },
     {
       "file": "test/unit/molecule-bonds.test.ts",
@@ -4521,6 +4535,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 330
+    },
+    {
+      "file": "test/unit/molecule-json.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 260
     },
     {
       "file": "test/unit/molecule-mesh.test.ts",
@@ -4667,7 +4688,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 412
+      "loc": 415
     },
     {
       "file": "test/unit/options-types-gate.test.ts",

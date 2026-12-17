@@ -8,12 +8,13 @@ import records from "./schemas/records.schema.json" with { type: "json" };
 import solid from "./schemas/solid.schema.json" with { type: "json" };
 import tree from "./schemas/tree.schema.json" with { type: "json" };
 import waveform from "./schemas/waveform.schema.json" with { type: "json" };
+import molecule from "./schemas/molecule.schema.json" with { type: "json" };
 
 /**
  * The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the
- * same ten files, as the subpaths `./schemas/<name>.schema.json`. The object is frozen at its first level.
+ * same eleven files, as the subpaths `./schemas/<name>.schema.json`. The object is frozen at its first level.
  */
-export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | "solid" | "tree" | "records" | "waveform" | "fits" | "map" | "decision", Readonly<Record<string, unknown>>>> = Object.freeze({
+export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | "solid" | "tree" | "records" | "waveform" | "fits" | "map" | "decision" | "molecule", Readonly<Record<string, unknown>>>> = Object.freeze({
   graph,
   sequence,
   plot,
@@ -24,4 +25,5 @@ export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | 
   fits,
   map,
   decision,
+  molecule,
 });

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const DIR = fileURLToPath(new URL("./molecule/", import.meta.url));
 const { readMolecule } = await import("../../src/molecule/index.ts");
 const { render: renderGlb } = await import("../../src/mesh/backend-glb.ts");
+const { render: renderJson } = await import("../../src/molecule/backend-json.ts");
 const { glbSummary } = await import("../support/mesh-summary.ts");
 const { testSettings } = await import("../support/settings.ts");
 
@@ -15,6 +16,8 @@ for (const file of readdirSync(DIR).filter((name) => /\.(xyz|pdb|cif)$/.test(nam
   const type = file.slice(-3) as "xyz" | "pdb" | "cif";
   const out = await renderGlb({ type: type as never, format: "glb", source: readFileSync(join(DIR, file), "utf8"), options: {}, settings: testSettings() });
   expected[file] = { glb: glbSummary(out.bytes), warnings: out.warnings ?? [] };
+  const json = await renderJson({ type: type as never, format: "json", source: readFileSync(join(DIR, file), "utf8"), options: {}, settings: testSettings() });
+  writeFileSync(join(DIR, `${file}.expected.json`), json.bytes);
 }
 writeFileSync(join(DIR, "expected.json"), JSON.stringify(expected, null, 2) + "\n");
 

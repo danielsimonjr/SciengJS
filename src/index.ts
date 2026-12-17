@@ -53,6 +53,9 @@ export {
   type WaveformSignal,
   type WaveformStructure,
   type WaveformVariable,
+  type MoleculeAtomEntry,
+  type MoleculeCellEntry,
+  type MoleculeStructure,
 } from "./structure/types.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
 export { loadConfig, type SciengConfig, type NetworkPolicy } from "./config.ts";

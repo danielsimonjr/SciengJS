@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/molecule.schema.json",
+  "title": "The molecule structure output of sciengjs: the atoms of an XYZ, PDB or CIF source with their positions in angstrom, the bonds as pairs of atom positions, the unit cell of a crystal and the counts.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "atoms",
+    "bonds",
+    "counts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "molecule"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "xyz",
+        "pdb",
+        "cif"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "atoms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/atom"
+      }
+    },
+    "bonds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bond"
+      }
+    },
+    "cell": {
+      "$ref": "#/$defs/cell"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "atoms",
+        "bonds",
+        "explicitBonds",
+        "elements"
+      ],
+      "properties": {
+        "atoms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bonds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "explicitBonds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elements": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "atom": {
+      "type": "object",
+      "required": [
+        "element",
+        "position"
+      ],
+      "properties": {
+        "element": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vector"
+        },
+        "label": {
+          "type": "string"
+        },
+        "residue": {
+          "type": "string"
+        }
+      }
+    },
+    "bond": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "a",
+        "b",
+        "c",
+        "alpha",
+        "beta",
+        "gamma",
+        "vectors"
+      ],
+      "properties": {
+        "a": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "c": {
+          "type": "number"
+        },
+        "alpha": {
+          "type": "number"
+        },
+        "beta": {
+          "type": "number"
+        },
+        "gamma": {
+          "type": "number"
+        },
+        "vectors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/vector"
+          }
+        }
+      }
+    }
+  }
+}

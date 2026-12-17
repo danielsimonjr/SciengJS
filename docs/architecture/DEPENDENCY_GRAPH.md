@@ -75,7 +75,7 @@ The codebase is organized into the following modules:
 - **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 39 files
-- **molecule**: 11 files
+- **molecule**: 13 files
 - **network**: 13 files
 - **newick**: 8 files
 - **plot**: 14 files
@@ -838,6 +838,7 @@ The codebase is organized into the following modules:
 | `../network/render.ts` | `*` | Import |
 | `../network/labels.ts` | `*` | Import |
 | `../mesh/cad-document.ts` | `*` | Import |
+| `../molecule/read.ts` | `*` | Import |
 | `../fits/reader.ts` | `*` | Import |
 | `../fits/table.ts` | `*` | Import |
 | `../ipynb/reader.ts` | `*` | Import |
@@ -1953,7 +1954,7 @@ The codebase is organized into the following modules:
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
-| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable` | Re-export |
+| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
@@ -1971,10 +1972,11 @@ The codebase is organized into the following modules:
   FitsStructure, FitsUnitStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField,
   RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode,
   SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope,
-  WaveformSignal, WaveformStructure, WaveformVariable, STRUCTURE_SCHEMAS, loadConfig, SciengConfig,
-  NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat,
-  RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset,
-  CheckRequest, CheckResult, Capability, CapabilityRoute
+  WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry,
+  MoleculeStructure, STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES,
+  BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest,
+  TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability,
+  CapabilityRoute
   ```
 
 
@@ -3460,6 +3462,24 @@ The codebase is organized into the following modules:
 
 ## Molecule Dependencies
 
+### `src/molecule/backend-json.ts` - The molecule schema of one molecule: each atom of the source, the bonds and the counts. The explicit bonds of the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION, MoleculeAtomEntry, MoleculeStructure` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./bonds.ts` | `moleculeBonds` | Import |
+| `./model.ts` | `Molecule` | Import (type-only) |
+| `./read.ts` | `readMoleculeRequest` | Import |
+
+**Exports:**
+- Functions: `moleculeStructure`, `render`
+
+---
+
 ### `src/molecule/bonds.ts` - Finds the bonds of the atoms from their distances. The search puts each atom in a cell of a uniform grid and compares
 
 **Internal Dependencies:**
@@ -3513,15 +3533,11 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/molecule/index.ts` - Package entry point for molecule (re-exports 38 symbols)
+### `src/molecule/index.ts` - Package entry point for molecule (re-exports 40 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./model.ts` | `Molecule, MoleculeType` | Import (type-only) |
-| `./read-cif.ts` | `readCif` | Import |
-| `./read-pdb.ts` | `readPdb` | Import |
-| `./read-xyz.ts` | `readXyz` | Import |
 | `./elements.ts` | `ELEMENT_COUNT, elementData, isKnownElement, normalizeSymbol, symbolOfNumber` | Re-export |
 | `./elements.ts` | `ElementData` | Re-export (type-only) |
 | `./model.ts` | `MAX_ATOMS, MAX_COORDINATE, MAX_LINE_CHARS, MAX_TEXT_CHARS, MOLECULE_TYPES` | Re-export |
@@ -3537,9 +3553,9 @@ The codebase is organized into the following modules:
 | `./shapes.ts` | `unitCylinder, unitSphere, DETAIL_LEVELS` | Re-export |
 | `./build.ts` | `buildMoleculeMesh, chooseDetail, readMoleculeOptions, MOLECULE_STYLES` | Re-export |
 | `./build.ts` | `MoleculeMesh, MoleculeOptions, MoleculeStyle` | Re-export (type-only) |
+| `./read.ts` | `isMoleculeType, readMolecule` | Re-export |
 
 **Exports:**
-- Functions: `readMolecule`
 - Re-exports:
 
   ```text
@@ -3548,7 +3564,8 @@ The codebase is organized into the following modules:
   MoleculeCell, MoleculeType, readXyz, readPdb, cifTokens, parseCifNumber, readCif, CifToken,
   cellVectors, fractionalToCartesian, CellVectors, findBonds, moleculeBonds, BondSearch,
   MoleculeBonds, unitCylinder, unitSphere, DETAIL_LEVELS, buildMoleculeMesh, chooseDetail,
-  readMoleculeOptions, MOLECULE_STYLES, MoleculeMesh, MoleculeOptions, MoleculeStyle
+  readMoleculeOptions, MOLECULE_STYLES, MoleculeMesh, MoleculeOptions, MoleculeStyle, isMoleculeType,
+  readMolecule
   ```
 
 
@@ -3617,21 +3634,37 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/molecule/render.ts` - Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The
+### `src/molecule/read.ts` - read module
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
+| `./model.ts` | `MOLECULE_TYPES, Molecule, MoleculeType` | Import |
+| `./read-cif.ts` | `readCif` | Import |
+| `./read-pdb.ts` | `readPdb` | Import |
+| `./read-xyz.ts` | `readXyz` | Import |
+
+**Exports:**
+- Functions: `isMoleculeType`, `readMolecule`, `readMoleculeRequest`
+
+---
+
+### `src/molecule/render.ts` - Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
 | `../mesh/read.ts` | `CadMesh` | Import (type-only) |
 | `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
 | `./bonds.ts` | `moleculeBonds` | Import |
 | `./build.ts` | `buildMoleculeMesh, readMoleculeOptions` | Import |
-| `./index.ts` | `readMolecule` | Import |
-| `./model.ts` | `MOLECULE_TYPES, Molecule, MoleculeType` | Import |
+| `./model.ts` | `MoleculeType` | Import (type-only) |
+| `./read.ts` | `isMoleculeType, readMoleculeRequest` | Import |
 
 **Exports:**
-- Functions: `isMoleculeType`, `readMoleculeRequest`, `moleculeMeshes`
+- Functions: `moleculeMeshes`
 
 ---
 
@@ -4435,7 +4468,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of ten schemas.
+### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of eleven schemas.
 
 **Exports:**
 - Interfaces:
@@ -4446,7 +4479,8 @@ The codebase is organized into the following modules:
   TreeNode, TreeStructure, RecordField, StructureRecord, RecordsStructure, WaveformScope,
   WaveformVariable, WaveformSignal, WaveformStructure, FitsCardStructure, FitsUnitStructure,
   FitsStructure, MapStructure, DecisionNode, DecisionEdge, DecisionInput, DecisionOutput,
-  DecisionRule, DecisionTable, DecisionStructure
+  DecisionRule, DecisionTable, DecisionStructure, MoleculeAtomEntry, MoleculeCellEntry,
+  MoleculeStructure
   ```
 
 - Types: `Structure`
@@ -5474,11 +5508,11 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 140 files |
-| `src/worker/protocol` | 4 files | 98 files |
+| `src/errors` | 0 files | 141 files |
+| `src/worker/protocol` | 4 files | 100 files |
 | `src/graph/text` | 1 file | 62 files |
 | `src/svg/safe` | 1 file | 35 files |
-| `src/check/stages` | 31 files | 2 files |
+| `src/check/stages` | 32 files | 2 files |
 | `src/mermaid/browser` | 6 files | 20 files |
 | `src/options` | 12 files | 14 files |
 | `src/browser/backend-svg-image` | 24 files | 1 file |
@@ -5487,12 +5521,12 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-glb` | 9 files | 12 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/graph/dot` | 5 files | 13 files |
+| `src/structure/types` | 0 files | 18 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/nesting` | 1 file | 16 files |
-| `src/structure/types` | 0 files | 17 files |
+| `src/structure/write` | 3 files | 14 files |
 | `src/fits/content` | 13 files | 3 files |
 | `src/mesh/index` | 16 files | 0 files |
-| `src/structure/write` | 3 files | 13 files |
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/mesh/read` | 3 files | 12 files |
 | `src/dmn/render` | 8 files | 6 files |
@@ -5508,12 +5542,12 @@ The codebase is organized into the following modules:
 | `src/fits/reader` | 2 files | 10 files |
 | `src/ipynb/document` | 10 files | 2 files |
 | `src/markdown/document` | 9 files | 3 files |
+| `src/molecule/model` | 3 files | 9 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/dmn/model` | 2 files | 9 files |
 | `src/geojson/render` | 6 files | 5 files |
 | `src/ipynb/plan` | 6 files | 5 files |
 | `src/mermaid/render` | 7 files | 4 files |
-| `src/molecule/index` | 9 files | 2 files |
 
 ---
 
@@ -5725,17 +5759,17 @@ graph TD
     end
 
     subgraph Molecule
-        N137[bonds]
-        N138[build]
-        N139[cell]
-        N140[elements]
-        N141[index]
-        N142[model]
-        N143[read-cif]
-        N144[read-pdb]
-        N145[read-xyz]
-        N146[render]
-        N147[...1 more]
+        N137[backend-json]
+        N138[bonds]
+        N139[build]
+        N140[cell]
+        N141[elements]
+        N142[index]
+        N143[model]
+        N144[read-cif]
+        N145[read-pdb]
+        N146[read-xyz]
+        N147[...3 more]
     end
 
     subgraph Network
@@ -5971,17 +6005,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 808 |
+| Total Source Files | 811 |
 | Subsystems | 34 |
-| Total Lines of Code | 113029 |
-| Total Exports | 2421 |
-| Total Re-exports | 659 |
+| Total Lines of Code | 113424 |
+| Total Exports | 2432 |
+| Total Re-exports | 664 |
 | Total Classes | 13 |
-| Total Interfaces | 392 |
-| Total Functions | 900 |
+| Total Interfaces | 395 |
+| Total Functions | 902 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 316 |
+| Type-only Imports | 320 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

@@ -1,0 +1,260 @@
+{
+  "mutants": [
+    {
+      "id": "mj-1",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "elements[atom.element] = (elements[atom.element] ?? 0) + 1;",
+      "replacement": "elements[atom.element] = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mj-2",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "position: [atom.x, atom.y, atom.z],",
+      "replacement": "position: [atom.x, atom.z, atom.y],",
+      "equivalent": null
+    },
+    {
+      "id": "mj-3",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "...(atom.label === undefined ? {} : { label: atom.label }),",
+      "replacement": "...{ label: atom.label ?? \"\" },",
+      "equivalent": null
+    },
+    {
+      "id": "mj-4",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "...(atom.residue === undefined ? {} : { residue: atom.residue }),",
+      "replacement": "...{ residue: atom.residue ?? \"\" },",
+      "equivalent": null
+    },
+    {
+      "id": "mj-5",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "...(atom.residue === undefined ? {} : { residue: atom.residue }),",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mj-6",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "...(molecule.title === undefined ? {} : { title: molecule.title }),",
+      "replacement": "...{ title: molecule.title ?? \"\" },",
+      "equivalent": null
+    },
+    {
+      "id": "mj-7",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "...(molecule.title === undefined ? {} : { title: molecule.title }),",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mj-8",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "source: molecule.type,",
+      "replacement": "source: \"xyz\",",
+      "equivalent": null
+    },
+    {
+      "id": "mj-9",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "bonds: bonds.bonds.map(([a, b]): [number, number] => [a, b]),",
+      "replacement": "bonds: bonds.bonds,",
+      "equivalent": null
+    },
+    {
+      "id": "mj-10",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "bonds: bonds.bonds.map(([a, b]): [number, number] => [a, b]),",
+      "replacement": "bonds: bonds.bonds.map(([a, b]): [number, number] => [b, a]),",
+      "equivalent": null
+    },
+    {
+      "id": "mj-11",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "...(cell === undefined ? {} : { cell: {",
+      "replacement": "...(cell !== undefined ? {} : { cell: {",
+      "equivalent": null
+    },
+    {
+      "id": "mj-12",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "alpha: cell.alpha, beta: cell.beta, gamma: cell.gamma,",
+      "replacement": "alpha: cell.beta, beta: cell.alpha, gamma: cell.gamma,",
+      "equivalent": null
+    },
+    {
+      "id": "mj-13",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "counts: { atoms: atoms.length, bonds: bonds.bonds.length, explicitBonds: bonds.explicit, elements },",
+      "replacement": "counts: { atoms: atoms.length, bonds: bonds.bonds.length, explicitBonds: 0, elements },",
+      "equivalent": null
+    },
+    {
+      "id": "mj-14",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "counts: { atoms: atoms.length, bonds: bonds.bonds.length, explicitBonds: bonds.explicit, elements },",
+      "replacement": "counts: { atoms: atoms.length, bonds: bonds.explicit, explicitBonds: bonds.explicit, elements },",
+      "equivalent": null
+    },
+    {
+      "id": "mj-15",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "counts: { atoms: atoms.length, bonds: bonds.bonds.length, explicitBonds: bonds.explicit, elements },",
+      "replacement": "counts: { atoms: bonds.bonds.length, bonds: bonds.bonds.length, explicitBonds: bonds.explicit, elements },",
+      "equivalent": null
+    },
+    {
+      "id": "mj-16",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "  if (names.length > 0) {",
+      "replacement": "  if (names.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "mj-17",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "vectors: cell.vectors.map((vector) => [...vector]) as typeof cell.vectors } }),",
+      "replacement": "vectors: cell.vectors } }),",
+      "equivalent": null
+    },
+    {
+      "id": "mj-18",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "return { bytes: out.bytes, warnings: joinWarnings(molecule.warnings, out.warnings) };",
+      "replacement": "return { bytes: out.bytes, warnings: out.warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "mj-19",
+      "file": "src/molecule/backend-json.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "const out = writeStructure(moleculeStructure(molecule), request.settings.maxMemoryMb);",
+      "replacement": "const out = writeStructure(moleculeStructure(molecule), 1e9);",
+      "equivalent": null
+    },
+    {
+      "id": "mj-20",
+      "file": "src/molecule/read.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "return (MOLECULE_TYPES as readonly string[]).includes(type);",
+      "replacement": "return type !== \"stl\";",
+      "equivalent": null
+    },
+    {
+      "id": "mj-21",
+      "file": "src/molecule/read.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "if (typeof request.source !== \"string\") throw new RenderError(\"E_INPUT\", `${request.type} takes text, not bytes`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mj-22",
+      "file": "src/molecule/read.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "{ xyz: readXyz, pdb: readPdb, cif: readCif };",
+      "replacement": "{ xyz: readXyz, pdb: readXyz, cif: readCif };",
+      "equivalent": null
+    },
+    {
+      "id": "mj-23",
+      "file": "src/molecule/read.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "{ xyz: readXyz, pdb: readPdb, cif: readCif };",
+      "replacement": "{ xyz: readXyz, pdb: readPdb, cif: readPdb };",
+      "equivalent": null
+    },
+    {
+      "id": "mj-24",
+      "file": "src/molecule/render.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "const bonds = options.style === \"spacefill\" ? [] : moleculeBonds(molecule).bonds;",
+      "replacement": "const bonds = moleculeBonds(molecule).bonds;",
+      "equivalent": null
+    },
+    {
+      "id": "mj-25",
+      "file": "src/molecule/render.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "const bonds = options.style === \"spacefill\" ? [] : moleculeBonds(molecule).bonds;",
+      "replacement": "const bonds: [number, number][] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "mj-26",
+      "file": "src/molecule/render.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "return { meshes: [built.mesh], warnings: [...molecule.warnings, ...built.warnings] };",
+      "replacement": "return { meshes: [built.mesh], warnings: [...built.warnings, ...molecule.warnings] };",
+      "equivalent": null
+    },
+    {
+      "id": "mj-27",
+      "file": "src/molecule/render.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "return { meshes: [built.mesh], warnings: [...molecule.warnings, ...built.warnings] };",
+      "replacement": "return { meshes: [built.mesh], warnings: [...molecule.warnings] };",
+      "equivalent": null
+    },
+    {
+      "id": "mj-28",
+      "file": "src/molecule/render.ts",
+      "test": "test/unit/molecule-backends.test.ts",
+      "original": "const built = buildMoleculeMesh(molecule, bonds, options, request.settings.maxCadFacets);",
+      "replacement": "const built = buildMoleculeMesh(molecule, bonds, options, 2000000);",
+      "equivalent": null
+    },
+    {
+      "id": "mj-29",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "  findings.warnings.push(...readMolecule(type, source).warnings);",
+      "replacement": "  readMolecule(type, source);",
+      "equivalent": null
+    },
+    {
+      "id": "mj-30",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "  findings.warnings.push(...readMolecule(type, source).warnings);",
+      "replacement": "  findings.warnings.push(...readMolecule(\"xyz\", source).warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "mj-31",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "  pdb: checkMoleculeSource(\"pdb\"),",
+      "replacement": "  pdb: checkMoleculeSource(\"cif\"),",
+      "equivalent": null
+    },
+    {
+      "id": "mj-32",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/molecule-json.test.ts",
+      "original": "  cif: checkMoleculeSource(\"cif\"),",
+      "replacement": "  cif: checkMoleculeSource(\"pdb\"),",
+      "equivalent": null
+    }
+  ]
+}

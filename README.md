@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 36 input types, 15 output formats and 234 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 36 input types, 15 output formats and 237 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -80,9 +80,9 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `fits` | `png`, `webp`, `jpeg`, `json`, `svg`, `pdf`, `html` |
 | `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg`, `pdf`, `json` |
-| `xyz` | `html`, `png`, `webp`, `jpeg`, `glb` |
-| `pdb` | `html`, `png`, `webp`, `jpeg`, `glb` |
-| `cif` | `html`, `png`, `webp`, `jpeg`, `glb` |
+| `xyz` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
+| `pdb` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
+| `cif` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
 | `html` | `png`, `webp`, `jpeg`, `pdf`, `md` |
 | `markdown` | `html`, `pdf` |
 | `ipynb` | `html`, `pdf`, `md` |
@@ -275,6 +275,9 @@ These pairs take no option:
 - `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`
 - `fits:json`
 - `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:json`
+- `xyz:json`
+- `pdb:json`
+- `cif:json`
 - `html:pdf`
 <!-- options:end -->
 
@@ -333,7 +336,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `jcamp`, `sysml`, `bpmn`, `scxml`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `geojson`, `cad`, `math`, `mathml`, `fits` | the first fault: the reader stops there |
+| `dot`, `jcamp`, `sysml`, `bpmn`, `scxml`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `geojson`, `cad`, `math`, `mathml`, `fits`, `xyz`, `pdb`, `cif` | the first fault: the reader stops there |
 | `sdf` | the first fault of the record reader, or one fault for each record with a bad Molfile |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
@@ -379,6 +382,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 | `fits` | `fits` | `units`: for each unit of the file its `kind`, `bitpix`, `axes`, `dataBytes` and header `cards`, and the `columns` of a table |
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` (the count of each geometry type) |
 | `decision` | `dmn` | `nodes` and `edges` (the requirements graph), and `tables`: each decision table with its hit policy, columns and rules |
+| `molecule` | `xyz`, `pdb`, `cif` | `atoms` with the element and the position of each atom, `bonds` as pairs of atom positions, `counts`, and the `cell` of a crystal |
 
 - A field that the source does not give is absent. A field named `line` is the source line of the item.
 - A DOT subgraph is one group. The engine reads the graph through Graphviz with no layout, and maps the result to the schema.
@@ -392,9 +396,10 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - The `solid` output builds the solid, and gives its bounding box in millimeters, its volume and its surface area.
 - The `records` output gives each record of an SD file. A data field has a `name`, a `value` and a `line`. The toolkit does not load.
 - The `waveform` output gives the scope tree of a VCD dump and the sample of the selected window. The options are those of the drawing.
+- The `molecule` output gives each atom of an XYZ, PDB or CIF source. A bond is a pair of positions in `atoms`, counted from 0. The explicit bonds of a PDB file are first, and `counts.explicitBonds` gives their number. Each other bond is computed from a distance. The output takes no option.
 - Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The files are the subpaths `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json`, `schemas/solid.schema.json`, `schemas/tree.schema.json` and `schemas/records.schema.json` of the package. The seventh file is `schemas/waveform.schema.json`. The file `schemas/fits.schema.json` is also a subpath of the package. The package also ships `schemas/map.schema.json` and `schemas/decision.schema.json`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`, and the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `MapStructure` and `DecisionStructure`.
+The package ships each schema as a JSON Schema file (draft 2020-12). The files are the subpaths `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json`, `schemas/solid.schema.json`, `schemas/tree.schema.json` and `schemas/records.schema.json` of the package. The seventh file is `schemas/waveform.schema.json`. The file `schemas/fits.schema.json` is also a subpath of the package. The package also ships `schemas/map.schema.json` and `schemas/decision.schema.json`. The file of the molecule schema is `schemas/molecule.schema.json`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`, and the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `MapStructure`, `DecisionStructure` and `MoleculeStructure`.
 
 The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 
@@ -1467,7 +1472,9 @@ const page = await render({ type: "xyz", source: water, format: "html" });
 const model = await render({ type: "xyz", source: water, format: "glb", options: { style: "spacefill" } });
 ```
 
-- The outputs are `html` (the viewer page), `png`, `webp`, `jpeg` and `glb`. A molecule has no drawing, no STL, no DXF and no USD output.
+- The outputs are `html` (the viewer page), `png`, `webp`, `jpeg`, `glb` and `json`. A molecule has no drawing, no STL, no DXF and no USD output.
+- `format: "json"` gives the atoms, the bonds, the cell and the counts as data: the `molecule` schema of the section "Structure output".
+- The call `check` reads a source of each of the three types. It gives the first fault with its line. It computes no bond and builds no mesh.
 - An XYZ file has no bonds. **The engine computes each bond from the distance of two atoms.** A computed bond is a guess. A computed bond can be wrong.
 - Two atoms have a bond when their distance is under 1.2 times the sum of their covalent radii, and over 0.4 angstrom.
 - Line 1 of an XYZ file is the atom count. Line 2 is a comment, and it becomes the name of the model. Each next line is an element and the x, y and z values in angstrom.
@@ -1790,6 +1797,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | SD files (`sdf`) | chem (`openchemlib`) | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage |
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Nodes, edge arrows, `head`, `foot` and `config.hscale`: not released yet. JsonML markup in a title and the skins: not supported |
 | VCD waveform dumps | wavedrom | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The extended VCD, real and string variables: not released yet |
+| Molecules and crystals (XYZ, PDB, CIF) | mesh | html, png, webp, jpeg, glb and json: not released yet; png, webp and jpeg need the browser stage. The symmetry operations of a space group, mmCIF, ribbons and surfaces: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
 | Structure output (`json`) | graph, plot, mesh, newick, fits | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, cad, newick and fits: not released yet |

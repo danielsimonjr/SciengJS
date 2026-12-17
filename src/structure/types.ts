@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of ten schemas.
- * The package ships the same ten schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of eleven schemas.
+ * The package ships the same eleven schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the ten schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the eleven schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -332,7 +332,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure | DecisionStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure | DecisionStructure | MoleculeStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -400,4 +400,44 @@ export interface DecisionStructure {
   edges: DecisionEdge[];
   /** One entry for each decision that has a decision table. */
   tables: DecisionTable[];
+}
+
+/** One atom of a molecule. The position is the x, y and z values in angstrom. */
+export interface MoleculeAtomEntry {
+  /** The symbol of the element, for example `Cl`. */
+  element: string;
+  position: [number, number, number];
+  /** The atom name of a PDB file or the label of a CIF file. */
+  label?: string;
+  /** The residue name of a PDB file. */
+  residue?: string;
+}
+
+/** The unit cell of a crystal. The lengths are in angstrom and the angles in degrees. */
+export interface MoleculeCellEntry {
+  a: number;
+  b: number;
+  c: number;
+  alpha: number;
+  beta: number;
+  gamma: number;
+  /** The three cell vectors in angstrom. */
+  vectors: [[number, number, number], [number, number, number], [number, number, number]];
+}
+
+/** The `molecule` schema: the output of xyz, pdb and cif. */
+export interface MoleculeStructure {
+  schema: "molecule";
+  version: typeof STRUCTURE_VERSION;
+  source: "xyz" | "pdb" | "cif";
+  /** The title of the source, when the source gives one. */
+  title?: string;
+  /** The atoms, in the order of the source. */
+  atoms: MoleculeAtomEntry[];
+  /** The bonds as pairs of positions in `atoms`, counted from 0, the smaller position first. The explicit bonds of the source are first. */
+  bonds: [number, number][];
+  /** The unit cell of a CIF file. */
+  cell?: MoleculeCellEntry;
+  /** The counts: the atoms, the bonds, the explicit bonds at the start of `bonds`, and the atoms of each element. */
+  counts: { atoms: number; bonds: number; explicitBonds: number; elements: Record<string, number> };
 }

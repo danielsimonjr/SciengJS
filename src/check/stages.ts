@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "ipynb", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -186,6 +186,12 @@ const checkCadSource: StageCheck = async (source, limits) => {
   parseCadDocument(source, { maxNodes: limits.maxCadNodes, maxFacets: limits.maxCadFacets });
 };
 
+/** The reader of the molecule type reads the source. The check runs no bond search and builds no mesh. The reader stops at the first fault. */
+const checkMoleculeSource = (type: "xyz" | "pdb" | "cif"): StageCheck => async (source, _limits, findings) => {
+  const { readMolecule } = await import("../molecule/read.ts");
+  findings.warnings.push(...readMolecule(type, source).warnings);
+};
+
 /** The reader of one stage whose source is bytes. */
 type ByteCheck = (source: Uint8Array, limits: CheckLimits, findings: Findings) => Promise<void>;
 
@@ -226,6 +232,9 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   gexf: checkNetworkSource("gexf"),
   cad: checkCadSource,
   ipynb: checkNotebookSource,
+  xyz: checkMoleculeSource("xyz"),
+  pdb: checkMoleculeSource("pdb"),
+  cif: checkMoleculeSource("cif"),
 };
 
 /** The diagnostic of an input type whose stage has no check. */

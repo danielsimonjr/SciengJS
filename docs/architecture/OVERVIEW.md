@@ -46,7 +46,7 @@ Status: each stage of the design exists. The stages are graph, raster, mermaid, 
 | `src/tex/` | The tex stage: the own WASM build of `tex.web` with `etex.ch`, the bundle download and check, the package detection, the preamble reader, the file tree and host of the engine, the DVI to SVG converter, and the SVG, PNG and PDF backends. `bundles.json` pins the bundles. `libraries.json` lists the TikZ and pgf libraries. |
 | `src/browser/` | The browser stage: the Chrome DevTools Protocol client, the browser flags and profile, the refusing proxy, the pinned Mermaid and Three.js assets, the page render, and the PNG and PDF backends. |
 | `src/html/` | The html stage: HTML to Markdown through parse5, the image download, and the md backend. |
-| `src/molecule/` | The molecule code of the mesh stage: the XYZ, PDB and CIF readers, the cell matrix, the element table, the bond search on a grid of cells, and the builder of the mesh of spheres and cylinders. |
+| `src/molecule/` | The molecule code of the mesh stage: the XYZ, PDB and CIF readers, the cell matrix, the element table, the bond search on a grid of cells, the builder of the mesh of spheres and cylinders, and the JSON backend. |
 | `src/mesh/` | The mesh stage. It holds the STEP, IGES and BREP reader through occt-import-js, the CAD document reader, the builder functions and the solid operations through manifold-3d. It also holds the writers for glTF binary, STL, 3MF and DXF, the viewer page, the design-for-manufacture report, the drawing, and the backends with their output limits. |
 | `assets/` | The files that ship in the package: the bundled raster font, the licence texts, and the build outputs `index_bg.wasm`, `mermaid.min.js` and six `three.*.js` files. |
 | `scripts/` | `prepare-build.mjs`, which the build runs. The script writes `src/version.ts` and copies `index_bg.wasm`, `mermaid.min.js` and the Three.js files into `assets/`. `mermaid-licenses.mjs` writes `assets/licenses/mermaid-bundle.txt`. |
@@ -74,9 +74,9 @@ The table lists `repo-tools map` metrics. `repo-tools map` parses each source fi
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 808 | repo-tools map |
-| totalLinesOfCode | 113029 | repo-tools map |
-| totalExports | 2421 | repo-tools map |
-| totalTypeOnlyImports | 316 | repo-tools map |
+| totalSourceFiles | 811 | repo-tools map |
+| totalLinesOfCode | 113424 | repo-tools map |
+| totalExports | 2432 | repo-tools map |
+| totalTypeOnlyImports | 320 | repo-tools map |
 | totalModules | 3 | repo-tools map |
-| entryRoots | 302 | repo-tools map |
+| entryRoots | 304 | repo-tools map |

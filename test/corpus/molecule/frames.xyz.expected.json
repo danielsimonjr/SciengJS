@@ -1,0 +1,39 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "xyz",
+  "title": "hydrogen chloride, by atomic number; a second frame follows",
+  "atoms": [
+    {
+      "element": "H",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "element": "Cl",
+      "position": [
+        1.275,
+        0,
+        0
+      ]
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1
+    ]
+  ],
+  "counts": {
+    "atoms": 2,
+    "bonds": 1,
+    "explicitBonds": 0,
+    "elements": {
+      "H": 1,
+      "Cl": 1
+    }
+  }
+}

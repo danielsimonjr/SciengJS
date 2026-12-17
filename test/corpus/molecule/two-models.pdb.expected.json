@@ -1,0 +1,57 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "pdb",
+  "title": "HYDROGEN SULFIDE IN TWO MODELS",
+  "atoms": [
+    {
+      "element": "S",
+      "position": [
+        0,
+        0,
+        0.117
+      ],
+      "label": "S",
+      "residue": "H2S"
+    },
+    {
+      "element": "H",
+      "position": [
+        0,
+        0.97,
+        -0.81
+      ],
+      "label": "H1",
+      "residue": "H2S"
+    },
+    {
+      "element": "H",
+      "position": [
+        0,
+        -0.97,
+        -0.81
+      ],
+      "label": "H2",
+      "residue": "H2S"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "counts": {
+    "atoms": 3,
+    "bonds": 2,
+    "explicitBonds": 0,
+    "elements": {
+      "S": 1,
+      "H": 2
+    }
+  }
+}

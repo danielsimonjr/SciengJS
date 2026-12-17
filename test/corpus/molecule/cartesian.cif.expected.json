@@ -1,0 +1,54 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "cif",
+  "title": "water",
+  "atoms": [
+    {
+      "element": "O",
+      "position": [
+        0,
+        0,
+        0.1173
+      ],
+      "label": "O1"
+    },
+    {
+      "element": "H",
+      "position": [
+        0,
+        0.7572,
+        -0.4692
+      ],
+      "label": "H1"
+    },
+    {
+      "element": "H",
+      "position": [
+        0,
+        -0.7572,
+        -0.4692
+      ],
+      "label": "H2"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "counts": {
+    "atoms": 3,
+    "bonds": 2,
+    "explicitBonds": 0,
+    "elements": {
+      "O": 1,
+      "H": 2
+    }
+  }
+}

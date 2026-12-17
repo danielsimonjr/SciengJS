@@ -1,0 +1,61 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "cif",
+  "title": "NaCl",
+  "atoms": [
+    {
+      "element": "Na",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "label": "Na1"
+    },
+    {
+      "element": "Cl",
+      "position": [
+        2.8201,
+        2.8201,
+        2.8201
+      ],
+      "label": "Cl1"
+    }
+  ],
+  "bonds": [],
+  "cell": {
+    "a": 5.6402,
+    "b": 5.6402,
+    "c": 5.6402,
+    "alpha": 90,
+    "beta": 90,
+    "gamma": 90,
+    "vectors": [
+      [
+        5.6402,
+        0,
+        0
+      ],
+      [
+        0,
+        5.6402,
+        0
+      ],
+      [
+        0,
+        0,
+        5.6402
+      ]
+    ]
+  },
+  "counts": {
+    "atoms": 2,
+    "bonds": 0,
+    "explicitBonds": 0,
+    "elements": {
+      "Na": 1,
+      "Cl": 1
+    }
+  }
+}

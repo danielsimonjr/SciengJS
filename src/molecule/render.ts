@@ -1,22 +1,12 @@
 /** The link of the molecule readers to the backends of the mesh stage. */
-import { RenderError } from "../errors.ts";
 import type { CadMesh } from "../mesh/read.ts";
 import type { WorkerJob } from "../worker/protocol.ts";
 import { moleculeBonds } from "./bonds.ts";
 import { buildMoleculeMesh, readMoleculeOptions } from "./build.ts";
-import { readMolecule } from "./index.ts";
-import { MOLECULE_TYPES, type Molecule, type MoleculeType } from "./model.ts";
+import type { MoleculeType } from "./model.ts";
+import { isMoleculeType, readMoleculeRequest } from "./read.ts";
 
-/** Whether the input type is a molecule input type. */
-export function isMoleculeType(type: string): type is MoleculeType {
-  return (MOLECULE_TYPES as readonly string[]).includes(type);
-}
-
-/** Reads the molecule of a render request. A source that is not text rejects with E_INPUT. */
-export function readMoleculeRequest(request: WorkerJob["request"]): Molecule {
-  if (typeof request.source !== "string") throw new RenderError("E_INPUT", `${request.type} takes text, not bytes`);
-  return readMolecule(request.type as MoleculeType, request.source);
-}
+export { isMoleculeType };
 
 /**
  * Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The
