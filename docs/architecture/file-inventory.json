@@ -964,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1052
+      "loc": 1068
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -3435,7 +3435,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 156
+      "loc": 172
     },
     {
       "file": "test/scripts/repo-tools-pin.test.mjs",
@@ -4807,7 +4807,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 717
+      "loc": 738
     },
     {
       "file": "test/unit/html-fetch-image.test.ts",
