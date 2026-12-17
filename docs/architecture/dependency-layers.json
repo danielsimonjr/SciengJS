@@ -454,6 +454,7 @@
           "NEWICK_LAYOUTS",
           "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
+          "MOLECULE_STYLES",
           "DMN_VIEWS",
           "DECISION_MAX",
           "TABLE_TITLE_MAX",
@@ -477,6 +478,7 @@
           "NEWICK_LAYOUTS",
           "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
+          "MOLECULE_STYLES",
           "DMN_VIEWS",
           "DECISION_MAX",
           "TABLE_TITLE_MAX",
@@ -9002,6 +9004,13 @@
             "imports": [
               "readStl"
             ]
+          },
+          {
+            "file": "../molecule/render.ts",
+            "imports": [
+              "isMoleculeType",
+              "moleculeMeshes"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -9990,7 +9999,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 43 symbols)",
+        "description": "Package entry point for mesh (re-exports 44 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10168,6 +10177,13 @@
               "solidNodes"
             ],
             "reExport": true
+          },
+          {
+            "file": "../molecule/index.ts",
+            "imports": [
+              "*"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -10213,7 +10229,8 @@
           "writeCadDrawingSvg",
           "DrawingOptions",
           "cad",
-          "solidNodes"
+          "solidNodes",
+          "molecule"
         ],
         "reExported": [
           "readCad",
@@ -10258,7 +10275,8 @@
           "writeCadDrawingSvg",
           "DrawingOptions",
           "cad",
-          "solidNodes"
+          "solidNodes",
+          "molecule"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -10773,6 +10791,542 @@
         "functions": [
           "crc32",
           "writeStoredZip"
+        ]
+      }
+    },
+    "molecule": {
+      "src/molecule/bonds.ts": {
+        "description": "Finds the bonds of the atoms from their distances. The search puts each atom in a cell of a uniform grid and compares",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "elementData"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "Molecule",
+              "MoleculeAtom"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "BOND_FACTOR",
+          "MIN_BOND",
+          "MIN_CELL",
+          "MAX_COMPARISONS_PER_ATOM",
+          "MAX_BONDS_PER_ATOM",
+          "findBonds",
+          "moleculeBonds"
+        ],
+        "interfaces": [
+          "BondSearch",
+          "MoleculeBonds"
+        ],
+        "functions": [
+          "findBonds",
+          "moleculeBonds"
+        ],
+        "constants": [
+          "BOND_FACTOR",
+          "MIN_BOND",
+          "MIN_CELL",
+          "MAX_COMPARISONS_PER_ATOM",
+          "MAX_BONDS_PER_ATOM"
+        ]
+      },
+      "src/molecule/build.ts": {
+        "description": "Checks the options of a molecule drawing. An unknown key or a bad value rejects with E_INPUT. Only `pdb` takes",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mesh/read.ts",
+            "imports": [
+              "CadFace",
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "elementData"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "Molecule",
+              "MoleculeType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./shapes.ts",
+            "imports": [
+              "DETAIL_LEVELS",
+              "unitCylinder",
+              "unitSphere",
+              "UnitShape"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "MOLECULE_STYLES"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MOLECULE_STYLES",
+          "DETAIL_BUDGET",
+          "AUTO_STICK_ATOMS",
+          "BALL_FACTOR",
+          "BALL_BOND_RADIUS",
+          "STICK_RADIUS",
+          "CELL_EDGE_RADIUS",
+          "CELL_COLOR",
+          "readMoleculeOptions",
+          "chooseDetail",
+          "buildMoleculeMesh"
+        ],
+        "interfaces": [
+          "MoleculeOptions",
+          "MoleculeMesh"
+        ],
+        "functions": [
+          "readMoleculeOptions",
+          "chooseDetail",
+          "buildMoleculeMesh"
+        ],
+        "constants": [
+          "DETAIL_BUDGET",
+          "AUTO_STICK_ATOMS",
+          "BALL_FACTOR",
+          "BALL_BOND_RADIUS",
+          "STICK_RADIUS",
+          "CELL_EDGE_RADIUS",
+          "CELL_COLOR"
+        ]
+      },
+      "src/molecule/elements.ts": {
+        "description": "The element table of the molecule readers, of the design section \"The element table\". The numbers are common textbook",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "DEFAULT_COVALENT",
+          "DEFAULT_DISPLAY",
+          "DEFAULT_COLOR",
+          "ELEMENT_COUNT",
+          "normalizeSymbol",
+          "isKnownElement",
+          "symbolOfNumber",
+          "elementData"
+        ],
+        "interfaces": [
+          "ElementData"
+        ],
+        "functions": [
+          "normalizeSymbol",
+          "isKnownElement",
+          "symbolOfNumber",
+          "elementData"
+        ],
+        "constants": [
+          "DEFAULT_COVALENT",
+          "DEFAULT_DISPLAY",
+          "DEFAULT_COLOR",
+          "ELEMENT_COUNT"
+        ]
+      },
+      "src/molecule/index.ts": {
+        "description": "Package entry point for molecule (re-exports 30 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./model.ts",
+            "imports": [
+              "Molecule",
+              "MoleculeType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read-xyz.ts",
+            "imports": [
+              "readXyz"
+            ]
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "ELEMENT_COUNT",
+              "elementData",
+              "isKnownElement",
+              "normalizeSymbol",
+              "symbolOfNumber"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "ElementData"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "MAX_ATOMS",
+              "MAX_COORDINATE",
+              "MAX_LINE_CHARS",
+              "MAX_TEXT_CHARS",
+              "MOLECULE_TYPES"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "Molecule",
+              "MoleculeAtom",
+              "MoleculeCell",
+              "MoleculeType"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "./read-xyz.ts",
+            "imports": [
+              "readXyz"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./bonds.ts",
+            "imports": [
+              "findBonds",
+              "moleculeBonds"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./bonds.ts",
+            "imports": [
+              "BondSearch",
+              "MoleculeBonds"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "./shapes.ts",
+            "imports": [
+              "unitCylinder",
+              "unitSphere",
+              "DETAIL_LEVELS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./build.ts",
+            "imports": [
+              "buildMoleculeMesh",
+              "chooseDetail",
+              "readMoleculeOptions",
+              "MOLECULE_STYLES"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./build.ts",
+            "imports": [
+              "MoleculeMesh",
+              "MoleculeOptions",
+              "MoleculeStyle"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ELEMENT_COUNT",
+          "elementData",
+          "isKnownElement",
+          "normalizeSymbol",
+          "symbolOfNumber",
+          "ElementData",
+          "MAX_ATOMS",
+          "MAX_COORDINATE",
+          "MAX_LINE_CHARS",
+          "MAX_TEXT_CHARS",
+          "MOLECULE_TYPES",
+          "Molecule",
+          "MoleculeAtom",
+          "MoleculeCell",
+          "MoleculeType",
+          "readXyz",
+          "findBonds",
+          "moleculeBonds",
+          "BondSearch",
+          "MoleculeBonds",
+          "unitCylinder",
+          "unitSphere",
+          "DETAIL_LEVELS",
+          "buildMoleculeMesh",
+          "chooseDetail",
+          "readMoleculeOptions",
+          "MOLECULE_STYLES",
+          "MoleculeMesh",
+          "MoleculeOptions",
+          "MoleculeStyle",
+          "readMolecule"
+        ],
+        "reExported": [
+          "ELEMENT_COUNT",
+          "elementData",
+          "isKnownElement",
+          "normalizeSymbol",
+          "symbolOfNumber",
+          "ElementData",
+          "MAX_ATOMS",
+          "MAX_COORDINATE",
+          "MAX_LINE_CHARS",
+          "MAX_TEXT_CHARS",
+          "MOLECULE_TYPES",
+          "Molecule",
+          "MoleculeAtom",
+          "MoleculeCell",
+          "MoleculeType",
+          "readXyz",
+          "findBonds",
+          "moleculeBonds",
+          "BondSearch",
+          "MoleculeBonds",
+          "unitCylinder",
+          "unitSphere",
+          "DETAIL_LEVELS",
+          "buildMoleculeMesh",
+          "chooseDetail",
+          "readMoleculeOptions",
+          "MOLECULE_STYLES",
+          "MoleculeMesh",
+          "MoleculeOptions",
+          "MoleculeStyle"
+        ],
+        "functions": [
+          "readMolecule"
+        ]
+      },
+      "src/molecule/model.ts": {
+        "description": "The atom model that the XYZ, PDB and CIF readers share, with the limits and the line reader of the design section",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "isKnownElement",
+              "normalizeSymbol"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MOLECULE_TYPES",
+          "MAX_ATOMS",
+          "MAX_LINE_CHARS",
+          "MAX_TEXT_CHARS",
+          "MAX_COORDINATE",
+          "lineReader",
+          "parseDecimal",
+          "readCoordinate",
+          "cutText",
+          "checkAtomCount",
+          "unknownElementWarnings",
+          "symbolOf"
+        ],
+        "interfaces": [
+          "MoleculeAtom",
+          "MoleculeCell",
+          "Molecule",
+          "LineReader"
+        ],
+        "functions": [
+          "lineReader",
+          "parseDecimal",
+          "readCoordinate",
+          "cutText",
+          "checkAtomCount",
+          "unknownElementWarnings",
+          "symbolOf"
+        ],
+        "constants": [
+          "MOLECULE_TYPES",
+          "MAX_ATOMS",
+          "MAX_LINE_CHARS",
+          "MAX_TEXT_CHARS",
+          "MAX_COORDINATE"
+        ]
+      },
+      "src/molecule/read-xyz.ts": {
+        "description": "Reads the first frame of an XYZ file. A fault of the source rejects with E_INPUT and its line, and a limit with",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError"
+            ]
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "symbolOfNumber"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "checkAtomCount",
+              "cutText",
+              "lineReader",
+              "readCoordinate",
+              "symbolOf",
+              "unknownElementWarnings",
+              "Molecule",
+              "MoleculeAtom"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readXyz"
+        ],
+        "functions": [
+          "readXyz"
+        ]
+      },
+      "src/molecule/render.ts": {
+        "description": "Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./bonds.ts",
+            "imports": [
+              "moleculeBonds"
+            ]
+          },
+          {
+            "file": "./build.ts",
+            "imports": [
+              "buildMoleculeMesh",
+              "readMoleculeOptions"
+            ]
+          },
+          {
+            "file": "./index.ts",
+            "imports": [
+              "readMolecule"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "MOLECULE_TYPES",
+              "Molecule",
+              "MoleculeType"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "isMoleculeType",
+          "readMoleculeRequest",
+          "moleculeMeshes"
+        ],
+        "functions": [
+          "isMoleculeType",
+          "readMoleculeRequest",
+          "moleculeMeshes"
+        ]
+      },
+      "src/molecule/shapes.ts": {
+        "description": "The unit sphere of a level: an icosahedron or an octahedron, with each triangle divided into four as many times as",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "DETAIL_LEVELS",
+          "unitSphere",
+          "unitCylinder"
+        ],
+        "interfaces": [
+          "UnitShape"
+        ],
+        "functions": [
+          "unitSphere",
+          "unitCylinder"
+        ],
+        "constants": [
+          "DETAIL_LEVELS"
         ]
       }
     },
@@ -16684,6 +17238,19 @@
         "src/mesh/viewer.ts",
         "src/mesh/wall-clearance.ts",
         "src/mesh/zip.ts"
+      ]
+    },
+    {
+      "name": "Molecule",
+      "files": [
+        "src/molecule/bonds.ts",
+        "src/molecule/build.ts",
+        "src/molecule/elements.ts",
+        "src/molecule/index.ts",
+        "src/molecule/model.ts",
+        "src/molecule/read-xyz.ts",
+        "src/molecule/render.ts",
+        "src/molecule/shapes.ts"
       ]
     },
     {

@@ -29,27 +29,28 @@ This document provides a comprehensive dependency graph of all files, components
 15. [Math Dependencies](#math-dependencies)
 16. [Mermaid Dependencies](#mermaid-dependencies)
 17. [Mesh Dependencies](#mesh-dependencies)
-18. [Network Dependencies](#network-dependencies)
-19. [Newick Dependencies](#newick-dependencies)
-20. [Plot Dependencies](#plot-dependencies)
-21. [Raster Dependencies](#raster-dependencies)
-22. [Scxml Dependencies](#scxml-dependencies)
-23. [Structure Dependencies](#structure-dependencies)
-24. [Svg Dependencies](#svg-dependencies)
-25. [Sysml Dependencies](#sysml-dependencies)
-26. [Tex Dependencies](#tex-dependencies)
-27. [Vcd Dependencies](#vcd-dependencies)
-28. [Wavedrom Dependencies](#wavedrom-dependencies)
-29. [Worker Dependencies](#worker-dependencies)
-30. [Xml Dependencies](#xml-dependencies)
-31. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-32. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-33. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-34. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-35. [Dependency Matrix](#dependency-matrix)
-36. [Circular Dependency Analysis](#circular-dependency-analysis)
-37. [Visual Dependency Graph](#visual-dependency-graph)
-38. [Summary Statistics](#summary-statistics)
+18. [Molecule Dependencies](#molecule-dependencies)
+19. [Network Dependencies](#network-dependencies)
+20. [Newick Dependencies](#newick-dependencies)
+21. [Plot Dependencies](#plot-dependencies)
+22. [Raster Dependencies](#raster-dependencies)
+23. [Scxml Dependencies](#scxml-dependencies)
+24. [Structure Dependencies](#structure-dependencies)
+25. [Svg Dependencies](#svg-dependencies)
+26. [Sysml Dependencies](#sysml-dependencies)
+27. [Tex Dependencies](#tex-dependencies)
+28. [Vcd Dependencies](#vcd-dependencies)
+29. [Wavedrom Dependencies](#wavedrom-dependencies)
+30. [Worker Dependencies](#worker-dependencies)
+31. [Xml Dependencies](#xml-dependencies)
+32. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+33. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+34. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+35. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+36. [Dependency Matrix](#dependency-matrix)
+37. [Circular Dependency Analysis](#circular-dependency-analysis)
+38. [Visual Dependency Graph](#visual-dependency-graph)
+39. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -74,6 +75,7 @@ The codebase is organized into the following modules:
 - **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 39 files
+- **molecule**: 8 files
 - **network**: 13 files
 - **newick**: 8 files
 - **plot**: 14 files
@@ -236,8 +238,8 @@ The codebase is organized into the following modules:
 - Constants:
 
   ```text
-  LINEAR_UNITS, SYSML_VIEWS, NEWICK_LAYOUTS, GEOJSON_PROJECTIONS, TITLE_MAX, DMN_VIEWS, DECISION_MAX,
-  TABLE_TITLE_MAX, OPTION_TABLE
+  LINEAR_UNITS, SYSML_VIEWS, NEWICK_LAYOUTS, GEOJSON_PROJECTIONS, TITLE_MAX, MOLECULE_STYLES,
+  DMN_VIEWS, DECISION_MAX, TABLE_TITLE_MAX, OPTION_TABLE
   ```
 
 
@@ -2890,6 +2892,7 @@ The codebase is organized into the following modules:
 | `./read.ts` | `LINEAR_UNITS, readCad, CadFormat, CadMesh, LinearUnit` | Import |
 | `./read-glb.ts` | `readGlb` | Import |
 | `./read-stl.ts` | `readStl` | Import |
+| `../molecule/render.ts` | `isMoleculeType, moleculeMeshes` | Import |
 
 **Exports:**
 - Interfaces: `GlbDeps`
@@ -3205,7 +3208,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 43 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 44 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3231,6 +3234,7 @@ The codebase is organized into the following modules:
 | `./drawing.ts` | `DrawingOptions` | Re-export (type-only) |
 | `./cad-builder.ts` | `*` | Re-export |
 | `./structure.ts` | `solidNodes` | Re-export |
+| `../molecule/index.ts` | `*` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -3241,7 +3245,7 @@ The codebase is organized into the following modules:
   writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS,
   MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes,
   measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews,
-  ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad, solidNodes
+  ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad, solidNodes, molecule
   ```
 
 
@@ -3449,6 +3453,145 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `ZipEntry`
 - Functions: `crc32`, `writeStoredZip`
+
+---
+
+<a id="molecule-dependencies"></a>
+
+## Molecule Dependencies
+
+### `src/molecule/bonds.ts` - Finds the bonds of the atoms from their distances. The search puts each atom in a cell of a uniform grid and compares
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./elements.ts` | `elementData` | Import |
+| `./model.ts` | `Molecule, MoleculeAtom` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `BondSearch`, `MoleculeBonds`
+- Functions: `findBonds`, `moleculeBonds`
+- Constants: `BOND_FACTOR`, `MIN_BOND`, `MIN_CELL`, `MAX_COMPARISONS_PER_ATOM`, `MAX_BONDS_PER_ATOM`
+
+---
+
+### `src/molecule/build.ts` - Checks the options of a molecule drawing. An unknown key or a bad value rejects with E_INPUT. Only `pdb` takes
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../mesh/read.ts` | `CadFace, CadMesh` | Import (type-only) |
+| `./elements.ts` | `elementData` | Import |
+| `./model.ts` | `Molecule, MoleculeType` | Import (type-only) |
+| `./shapes.ts` | `DETAIL_LEVELS, unitCylinder, unitSphere, UnitShape` | Import |
+| `../options.ts` | `MOLECULE_STYLES` | Import |
+
+**Exports:**
+- Interfaces: `MoleculeOptions`, `MoleculeMesh`
+- Types: `MoleculeStyle`
+- Functions: `readMoleculeOptions`, `chooseDetail`, `buildMoleculeMesh`
+- Constants: `DETAIL_BUDGET`, `AUTO_STICK_ATOMS`, `BALL_FACTOR`, `BALL_BOND_RADIUS`, `STICK_RADIUS`, `CELL_EDGE_RADIUS`, `CELL_COLOR`
+
+---
+
+### `src/molecule/elements.ts` - The element table of the molecule readers, of the design section "The element table". The numbers are common textbook
+
+**Exports:**
+- Interfaces: `ElementData`
+- Functions: `normalizeSymbol`, `isKnownElement`, `symbolOfNumber`, `elementData`
+- Constants: `DEFAULT_COVALENT`, `DEFAULT_DISPLAY`, `DEFAULT_COLOR`, `ELEMENT_COUNT`
+
+---
+
+### `src/molecule/index.ts` - Package entry point for molecule (re-exports 30 symbols)
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./model.ts` | `Molecule, MoleculeType` | Import (type-only) |
+| `./read-xyz.ts` | `readXyz` | Import |
+| `./elements.ts` | `ELEMENT_COUNT, elementData, isKnownElement, normalizeSymbol, symbolOfNumber` | Re-export |
+| `./elements.ts` | `ElementData` | Re-export (type-only) |
+| `./model.ts` | `MAX_ATOMS, MAX_COORDINATE, MAX_LINE_CHARS, MAX_TEXT_CHARS, MOLECULE_TYPES` | Re-export |
+| `./model.ts` | `Molecule, MoleculeAtom, MoleculeCell, MoleculeType` | Re-export (type-only) |
+| `./read-xyz.ts` | `readXyz` | Re-export |
+| `./bonds.ts` | `findBonds, moleculeBonds` | Re-export |
+| `./bonds.ts` | `BondSearch, MoleculeBonds` | Re-export (type-only) |
+| `./shapes.ts` | `unitCylinder, unitSphere, DETAIL_LEVELS` | Re-export |
+| `./build.ts` | `buildMoleculeMesh, chooseDetail, readMoleculeOptions, MOLECULE_STYLES` | Re-export |
+| `./build.ts` | `MoleculeMesh, MoleculeOptions, MoleculeStyle` | Re-export (type-only) |
+
+**Exports:**
+- Functions: `readMolecule`
+- Re-exports:
+
+  ```text
+  ELEMENT_COUNT, elementData, isKnownElement, normalizeSymbol, symbolOfNumber, ElementData, MAX_ATOMS,
+  MAX_COORDINATE, MAX_LINE_CHARS, MAX_TEXT_CHARS, MOLECULE_TYPES, Molecule, MoleculeAtom,
+  MoleculeCell, MoleculeType, readXyz, findBonds, moleculeBonds, BondSearch, MoleculeBonds,
+  unitCylinder, unitSphere, DETAIL_LEVELS, buildMoleculeMesh, chooseDetail, readMoleculeOptions,
+  MOLECULE_STYLES, MoleculeMesh, MoleculeOptions, MoleculeStyle
+  ```
+
+
+---
+
+### `src/molecule/model.ts` - The atom model that the XYZ, PDB and CIF readers share, with the limits and the line reader of the design section
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, RenderError` | Import |
+| `./elements.ts` | `isKnownElement, normalizeSymbol` | Import |
+
+**Exports:**
+- Interfaces: `MoleculeAtom`, `MoleculeCell`, `Molecule`, `LineReader`
+- Types: `MoleculeType`
+- Functions: `lineReader`, `parseDecimal`, `readCoordinate`, `cutText`, `checkAtomCount`, `unknownElementWarnings`, `symbolOf`
+- Constants: `MOLECULE_TYPES`, `MAX_ATOMS`, `MAX_LINE_CHARS`, `MAX_TEXT_CHARS`, `MAX_COORDINATE`
+
+---
+
+### `src/molecule/read-xyz.ts` - Reads the first frame of an XYZ file. A fault of the source rejects with E_INPUT and its line, and a limit with
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError` | Import |
+| `./elements.ts` | `symbolOfNumber` | Import |
+| `./model.ts` | `checkAtomCount, cutText, lineReader, readCoordinate, symbolOf, unknownElementWarnings, Molecule, MoleculeAtom` | Import |
+
+**Exports:**
+- Functions: `readXyz`
+
+---
+
+### `src/molecule/render.ts` - Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../mesh/read.ts` | `CadMesh` | Import (type-only) |
+| `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
+| `./bonds.ts` | `moleculeBonds` | Import |
+| `./build.ts` | `buildMoleculeMesh, readMoleculeOptions` | Import |
+| `./index.ts` | `readMolecule` | Import |
+| `./model.ts` | `MOLECULE_TYPES, Molecule, MoleculeType` | Import |
+
+**Exports:**
+- Functions: `isMoleculeType`, `readMoleculeRequest`, `moleculeMeshes`
+
+---
+
+### `src/molecule/shapes.ts` - The unit sphere of a level: an icosahedron or an octahedron, with each triangle divided into four as many times as
+
+**Exports:**
+- Interfaces: `UnitShape`
+- Functions: `unitSphere`, `unitCylinder`
+- Constants: `DETAIL_LEVELS`
 
 ---
 
@@ -5282,30 +5425,30 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 133 files |
-| `src/worker/protocol` | 4 files | 97 files |
+| `src/errors` | 0 files | 138 files |
+| `src/worker/protocol` | 4 files | 98 files |
 | `src/graph/text` | 1 file | 62 files |
 | `src/svg/safe` | 1 file | 35 files |
 | `src/check/stages` | 31 files | 2 files |
 | `src/mermaid/browser` | 6 files | 20 files |
+| `src/options` | 12 files | 14 files |
 | `src/browser/backend-svg-image` | 24 files | 1 file |
-| `src/options` | 12 files | 13 files |
 | `src/graph/backend-png` | 8 files | 16 files |
 | `src/browser/render` | 12 files | 9 files |
-| `src/mesh/backend-glb` | 8 files | 12 files |
+| `src/mesh/backend-glb` | 9 files | 12 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/graph/dot` | 5 files | 13 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/nesting` | 1 file | 16 files |
 | `src/structure/types` | 0 files | 17 files |
 | `src/fits/content` | 13 files | 3 files |
+| `src/mesh/index` | 16 files | 0 files |
 | `src/structure/write` | 3 files | 13 files |
 | `src/mermaid/common` | 3 files | 12 files |
-| `src/mesh/index` | 15 files | 0 files |
+| `src/mesh/read` | 3 files | 12 files |
 | `src/dmn/render` | 8 files | 6 files |
 | `src/math/source` | 6 files | 8 files |
 | `src/markdown/blocks` | 11 files | 2 files |
-| `src/mesh/read` | 3 files | 10 files |
 | `src/network/render` | 7 files | 6 files |
 | `src/plot/backend-svg` | 6 files | 7 files |
 | `src/scan-work` | 0 files | 13 files |
@@ -5532,204 +5675,215 @@ graph TD
         N136[...29 more]
     end
 
+    subgraph Molecule
+        N137[bonds]
+        N138[build]
+        N139[elements]
+        N140[index]
+        N141[model]
+        N142[read-xyz]
+        N143[render]
+        N144[shapes]
+    end
+
     subgraph Network
-        N137[backend-json]
-        N138[backend-pdf]
-        N139[backend-png]
-        N140[backend-svg]
-        N141[dot]
-        N142[gexf]
-        N143[graphml]
-        N144[index]
-        N145[labels]
-        N146[model]
-        N147[...3 more]
+        N145[backend-json]
+        N146[backend-pdf]
+        N147[backend-png]
+        N148[backend-svg]
+        N149[dot]
+        N150[gexf]
+        N151[graphml]
+        N152[index]
+        N153[labels]
+        N154[model]
+        N155[...3 more]
     end
 
     subgraph Newick
-        N148[backend-json]
-        N149[backend-pdf]
-        N150[backend-png]
-        N151[backend-svg]
-        N152[draw]
-        N153[index]
-        N154[reader]
-        N155[render]
+        N156[backend-json]
+        N157[backend-pdf]
+        N158[backend-png]
+        N159[backend-svg]
+        N160[draw]
+        N161[index]
+        N162[reader]
+        N163[render]
     end
 
     subgraph Plot
-        N156[backend-html]
-        N157[backend-json]
-        N158[backend-pdf]
-        N159[backend-png]
-        N160[backend-svg]
-        N161[control]
-        N162[index]
-        N163[jcamp]
-        N164[plotter]
-        N165[reader]
-        N166[...4 more]
+        N164[backend-html]
+        N165[backend-json]
+        N166[backend-pdf]
+        N167[backend-png]
+        N168[backend-svg]
+        N169[control]
+        N170[index]
+        N171[jcamp]
+        N172[plotter]
+        N173[reader]
+        N174[...4 more]
     end
 
     subgraph Raster
-        N167[index]
-        N168[warnings]
+        N175[index]
+        N176[warnings]
     end
 
     subgraph Scxml
-        N169[backend-json]
-        N170[backend-pdf]
-        N171[backend-png]
-        N172[backend-svg]
-        N173[dot]
-        N174[index]
-        N175[model]
-        N176[render]
-        N177[structure]
+        N177[backend-json]
+        N178[backend-pdf]
+        N179[backend-png]
+        N180[backend-svg]
+        N181[dot]
+        N182[index]
+        N183[model]
+        N184[render]
+        N185[structure]
     end
 
     subgraph Structure
-        N178[schemas]
-        N179[types]
-        N180[write]
+        N186[schemas]
+        N187[types]
+        N188[write]
     end
 
     subgraph Svg
-        N181[safe]
+        N189[safe]
     end
 
     subgraph Sysml
-        N182[backend-json]
-        N183[backend-pdf]
-        N184[backend-png]
-        N185[backend-svg]
-        N186[index]
-        N187[parse]
-        N188[render]
-        N189[structure]
-        N190[tokens]
-        N191[views]
+        N190[backend-json]
+        N191[backend-pdf]
+        N192[backend-png]
+        N193[backend-svg]
+        N194[index]
+        N195[parse]
+        N196[render]
+        N197[structure]
+        N198[tokens]
+        N199[views]
     end
 
     subgraph Tex
-        N192[backend-pdf]
-        N193[backend-png]
-        N194[backend-svg]
-        N195[bundles]
-        N196[detect]
-        N197[dvi]
-        N198[fontmap]
-        N199[host]
-        N200[index]
-        N201[preamble]
-        N202[...8 more]
+        N200[backend-pdf]
+        N201[backend-png]
+        N202[backend-svg]
+        N203[bundles]
+        N204[detect]
+        N205[dvi]
+        N206[fontmap]
+        N207[host]
+        N208[index]
+        N209[preamble]
+        N210[...8 more]
     end
 
     subgraph Vcd
-        N203[backend-json]
-        N204[backend-pdf]
-        N205[backend-png]
-        N206[backend-svg]
-        N207[index]
-        N208[reader]
-        N209[render]
-        N210[sample]
-        N211[structure]
+        N211[backend-json]
+        N212[backend-pdf]
+        N213[backend-png]
+        N214[backend-svg]
+        N215[index]
+        N216[reader]
+        N217[render]
+        N218[sample]
+        N219[structure]
     end
 
     subgraph Wavedrom
-        N212[annotations]
-        N213[backend-pdf]
-        N214[backend-png]
-        N215[backend-svg]
-        N216[draw]
-        N217[index]
-        N218[overlay]
-        N219[reader]
-        N220[render]
+        N220[annotations]
+        N221[backend-pdf]
+        N222[backend-png]
+        N223[backend-svg]
+        N224[draw]
+        N225[index]
+        N226[overlay]
+        N227[reader]
+        N228[render]
     end
 
     subgraph Worker
-        N221[entry]
-        N222[heap-flags]
-        N223[protocol]
-        N224[run]
-        N225[thrown]
-        N226[wasm-limit]
+        N229[entry]
+        N230[heap-flags]
+        N231[protocol]
+        N232[run]
+        N233[thrown]
+        N234[wasm-limit]
     end
 
     subgraph Xml
-        N227[strict]
+        N235[strict]
     end
 
     subgraph Trials/t1-graph
-        N228[compare-layout.mjs]
-        N229[make-sources.mjs]
-        N230[measure.mjs]
+        N236[compare-layout.mjs]
+        N237[make-sources.mjs]
+        N238[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N231[measure.mjs]
+        N239[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N232[index.cjs]
+        N240[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N233[pinned.js]
-        N234[measure.mjs]
+        N241[pinned.js]
+        N242[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N119
     N11 --> N79
-    N11 --> N223
+    N11 --> N231
     N11 --> N17
     N12 --> N73
     N12 --> N79
-    N12 --> N223
+    N12 --> N231
     N12 --> N17
-    N13 --> N223
+    N13 --> N231
     N13 --> N79
     N13 --> N17
     N14 --> N79
     N14 --> N16
-    N15 --> N227
+    N15 --> N235
     N15 --> N16
     N15 --> N14
     N15 --> N17
     N16 --> N5
-    N16 --> N227
+    N16 --> N235
     N17 --> N75
     N17 --> N14
     N17 --> N16
-    N18 --> N223
+    N18 --> N231
     N18 --> N25
-    N19 --> N223
+    N19 --> N231
     N19 --> N25
     N20 --> N73
     N20 --> N79
     N20 --> N5
     N20 --> N119
     N20 --> N121
-    N20 --> N223
+    N20 --> N231
     N20 --> N25
     N20 --> N74
     N20 --> N118
     N20 --> N110
-    N20 --> N194
-    N20 --> N160
+    N20 --> N202
+    N20 --> N168
     N20 --> N34
-    N20 --> N185
-    N20 --> N215
-    N20 --> N206
+    N20 --> N193
+    N20 --> N223
+    N20 --> N214
     N20 --> N13
-    N20 --> N172
-    N20 --> N151
+    N20 --> N180
+    N20 --> N159
     N20 --> N44
     N20 --> N106
-    N20 --> N140
+    N20 --> N148
     N20 --> N65
     N21 --> N5
     N22 --> N5
@@ -5737,25 +5891,25 @@ graph TD
     N24 --> N21
     N24 --> N23
     N25 --> N5
-    N29 --> N223
+    N29 --> N231
     N29 --> N30
     N30 --> N5
     N30 --> N4
     N30 --> N75
     N30 --> N121
     N30 --> N120
-    N30 --> N165
-    N30 --> N164
+    N30 --> N173
+    N30 --> N172
     N30 --> N38
-    N30 --> N163
-    N30 --> N187
+    N30 --> N171
+    N30 --> N195
     N30 --> N16
-    N30 --> N175
+    N30 --> N183
     N30 --> N69
-    N30 --> N154
-    N30 --> N219
-    N30 --> N208
-    N30 --> N210
+    N30 --> N162
+    N30 --> N227
+    N30 --> N216
+    N30 --> N218
 ```
 
 ---
@@ -5765,17 +5919,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 788 |
-| Subsystems | 33 |
-| Total Lines of Code | 109691 |
-| Total Exports | 2312 |
-| Total Re-exports | 620 |
+| Total Source Files | 802 |
+| Subsystems | 34 |
+| Total Lines of Code | 111666 |
+| Total Exports | 2402 |
+| Total Re-exports | 651 |
 | Total Classes | 13 |
-| Total Interfaces | 381 |
-| Total Functions | 872 |
-| Total Type Guards | 18 |
+| Total Interfaces | 391 |
+| Total Functions | 895 |
+| Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 299 |
+| Type-only Imports | 313 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

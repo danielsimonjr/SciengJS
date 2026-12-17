@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 298,
-    "totalTestFiles": 328,
-    "testedCount": 234,
+    "totalSourceFiles": 306,
+    "totalTestFiles": 333,
+    "testedCount": 242,
     "untestedCount": 64,
-    "coveragePercent": "78.5",
+    "coveragePercent": "79.1",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 298,
-      "testedActive": 234,
+      "activeFiles": 306,
+      "testedActive": 242,
       "activeUntested": 64,
       "excludedTotal": 0,
-      "percent": "78.5",
+      "percent": "79.1",
       "breakdown": {
         "active_untested": 64
       }
@@ -234,6 +234,14 @@
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
     "src/mesh/zip.ts",
+    "src/molecule/bonds.ts",
+    "src/molecule/build.ts",
+    "src/molecule/elements.ts",
+    "src/molecule/index.ts",
+    "src/molecule/model.ts",
+    "src/molecule/read-xyz.ts",
+    "src/molecule/render.ts",
+    "src/molecule/shapes.ts",
     "src/nesting.ts",
     "src/network/backend-json.ts",
     "src/network/dot.ts",
@@ -520,6 +528,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -587,6 +596,7 @@
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/molecule-backends.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/plot-html.test.ts",
@@ -621,6 +631,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -711,6 +722,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -929,6 +941,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -1160,12 +1173,14 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-limit.test.ts",
-      "test/unit/mesh-usd.test.ts"
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-backends.test.ts"
     ],
     "src/mesh/backend-html.ts": [
       "test/unit/cad-build.test.ts",
       "test/unit/cad-names.test.ts",
-      "test/unit/mesh-finite.test.ts"
+      "test/unit/mesh-finite.test.ts",
+      "test/unit/molecule-backends.test.ts"
     ],
     "src/mesh/backend-json.ts": [
       "test/unit/structure-json.test.ts",
@@ -1295,13 +1310,15 @@
     ],
     "src/mesh/pinned-three.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/unit/mesh-viewer.test.ts"
     ],
     "src/mesh/read-glb.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-read-glb.test.ts",
-      "test/unit/mesh-usd.test.ts"
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-backends.test.ts"
     ],
     "src/mesh/read-stl.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -1365,6 +1382,55 @@
     ],
     "src/mesh/zip.ts": [
       "test/unit/mesh-zip.test.ts"
+    ],
+    "src/molecule/bonds.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-bonds.test.ts",
+      "test/unit/molecule-mesh.test.ts"
+    ],
+    "src/molecule/build.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-mesh.test.ts"
+    ],
+    "src/molecule/elements.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-xyz.test.ts"
+    ],
+    "src/molecule/index.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts"
+    ],
+    "src/molecule/model.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-bonds.test.ts",
+      "test/unit/molecule-mesh.test.ts",
+      "test/unit/molecule-xyz.test.ts"
+    ],
+    "src/molecule/read-xyz.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-bonds.test.ts",
+      "test/unit/molecule-mesh.test.ts",
+      "test/unit/molecule-xyz.test.ts"
+    ],
+    "src/molecule/render.ts": [
+      "test/unit/molecule-backends.test.ts"
+    ],
+    "src/molecule/shapes.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-mesh.test.ts"
     ],
     "src/nesting.ts": [
       "test/unit/bpmn-xml.test.ts",
@@ -1458,6 +1524,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -1488,6 +1555,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-backends.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
@@ -1522,6 +1590,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-backends.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
       "test/unit/options-table.test.ts",
@@ -1623,6 +1692,7 @@
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/molecule-backends.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-html.test.ts",
       "test/unit/plot-jcamp-render.test.ts",
@@ -1657,6 +1727,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -1747,6 +1818,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -1804,6 +1876,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -1983,6 +2056,7 @@
       "test/integration/mermaid-browser.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/integration/molecule-viewer.test.ts",
       "test/integration/pdf-pages.test.ts",
       "test/integration/plot-pdf.test.ts",
       "test/integration/svg-output-safety-browser.test.ts",
@@ -2014,6 +2088,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-backends.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
@@ -2381,7 +2456,26 @@
       "src/mesh/drawing.ts",
       "src/mesh/cad-builder.ts",
       "src/mesh/structure.ts",
+      "src/molecule/index.ts",
+      "src/molecule/elements.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-xyz.ts",
+      "src/molecule/bonds.ts",
+      "src/molecule/shapes.ts",
+      "src/molecule/build.ts",
       "src/mesh/viewer.ts"
+    ],
+    "test/integration/molecule-viewer.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/mesh/pinned-three.ts"
     ],
     "test/integration/page-checker.test.ts": [],
     "test/integration/pdf-pages.test.ts": [
@@ -3355,6 +3449,13 @@
       "src/mesh/drawing.ts",
       "src/mesh/cad-builder.ts",
       "src/mesh/structure.ts",
+      "src/molecule/index.ts",
+      "src/molecule/elements.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-xyz.ts",
+      "src/molecule/bonds.ts",
+      "src/molecule/shapes.ts",
+      "src/molecule/build.ts",
       "src/pairs.ts",
       "src/registry.ts",
       "src/worker/protocol.ts"
@@ -3448,6 +3549,13 @@
       "src/mesh/drawing.ts",
       "src/mesh/cad-builder.ts",
       "src/mesh/structure.ts",
+      "src/molecule/index.ts",
+      "src/molecule/elements.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-xyz.ts",
+      "src/molecule/bonds.ts",
+      "src/molecule/shapes.ts",
+      "src/molecule/build.ts",
       "src/options.ts",
       "src/pairs.ts",
       "src/registry.ts",
@@ -3468,6 +3576,34 @@
     "test/unit/mesh-zip.test.ts": [
       "src/mesh/threemf.ts",
       "src/mesh/zip.ts"
+    ],
+    "test/unit/molecule-backends.test.ts": [
+      "src/core.ts",
+      "src/mesh/backend-glb.ts",
+      "src/mesh/backend-html.ts",
+      "src/mesh/read-glb.ts",
+      "src/molecule/render.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/types.ts"
+    ],
+    "test/unit/molecule-bonds.test.ts": [
+      "src/molecule/bonds.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-xyz.ts"
+    ],
+    "test/unit/molecule-mesh.test.ts": [
+      "src/molecule/bonds.ts",
+      "src/molecule/build.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-xyz.ts",
+      "src/molecule/shapes.ts"
+    ],
+    "test/unit/molecule-xyz.test.ts": [
+      "src/molecule/elements.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-xyz.ts"
     ],
     "test/unit/nesting-scan.test.ts": [
       "src/nesting.ts",

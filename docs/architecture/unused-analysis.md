@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 107
+- **Potentially unused exports**: 118
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 102
+  - **Referenced in their own module**: 113
   - **Not classified**: 0
 
 ## Caveats
@@ -118,6 +118,11 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`
+- `src/molecule/bonds.ts`: `MIN_CELL`
+- `src/molecule/build.ts`: `BALL_BOND_RADIUS`, `BALL_FACTOR`, `CELL_COLOR`, `CELL_EDGE_RADIUS`, `STICK_RADIUS`
+- `src/molecule/elements.ts`: `DEFAULT_COLOR`, `DEFAULT_COVALENT`, `DEFAULT_DISPLAY`
+- `src/molecule/model.ts`: `LineReader`
+- `src/molecule/render.ts`: `readMoleculeRequest`
 - `src/network/backend-pdf.ts`: `render`
 - `src/network/backend-png.ts`: `render`
 - `src/network/model.ts`: `AttributeDeclaration`, `NetworkBuilder`

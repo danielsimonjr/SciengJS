@@ -61,6 +61,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   glb: { folders: ["glb"], extension: ".glb", expect: { kind: "entry", json: "expected.json" } },
   fits: { folders: ["fits"], extension: ".fits", expect: { kind: "entry", json: "expected.json" } },
   cad: { folders: ["cad"], extension: ".json", expect: { kind: "entry", json: "../mesh/expected.json" } },
+  xyz: { folders: ["molecule"], extension: ".xyz", expect: { kind: "entry", json: "expected.json" } },
   html: { folders: ["html"], extension: ".html", expect: { kind: "file", ending: ".md" } },
   markdown: { folders: ["markdown"], extension: ".md", expect: { kind: "file", ending: ".expected.html" } },
   ipynb: { folders: ["ipynb"], extension: ".ipynb", expect: { kind: "file", ending: ".expected.html" } },
