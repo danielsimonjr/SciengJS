@@ -44,7 +44,7 @@ Each increment runs the steps below in order. The skills named in brackets hold 
 6. **Review** (relay review phase). A fresh reviewer receives the brief, the diff and the gate output. Each finding is fixed and checked again, or rejected with evidence.
 7. **Sweep** (spawning-agents). After the final return of each agent, the lead runs the sweep against its baseline. The increment is not done until `Clean=True`, or until the lead records the reason for an override.
 8. **Verify** (rfl, honesty). The lead checks each load-bearing claim of the report by a second method. Examples: CI by the head SHA, and the test counts from the test summary.
-9. **Release.** The lead merges and tags. The release machine follows the release procedure below this list. CI holds no publish job. An **A** increment deploys the plugin with the release steps in the `AGENTS.md` of scieng-mcp and checks the plugin cache file by file.
+9. **Release.** The lead merges and tags. The release procedure below this list gives the steps. The workflow `.github/workflows/release.yml` can run the steps after the tag. An **A** increment deploys the plugin with the release steps in the `AGENTS.md` of scieng-mcp and checks the plugin cache file by file.
 
 ### Gates common to every increment
 
@@ -57,7 +57,7 @@ Each increment runs the steps below in order. The skills named in brackets hold 
 
 ### The release procedure
 
-The release machine runs the steps below, in order. Replace `X.Y.Z` with the new version. Stop at the first step that fails. CI holds no publish job.
+The release machine runs the steps below, in order. Replace `X.Y.Z` with the new version. Stop at the first step that fails. The workflow `.github/workflows/release.yml` runs steps 8 to 15 when the tag of step 7 arrives. Each job of the workflow runs only when the repository variable `RELEASES_ENABLED` is `true`. Without the variable, the release machine runs steps 8 to 15.
 
 1. Run `bun install --frozen-lockfile`. Run `bun run clean`.
 2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke`, `bun run test:node` and `bun run check:audit`. Run `bun run pins:sync --check`. The command fails when a pinned version differs from the lockfile.
@@ -73,9 +73,11 @@ The release machine runs the steps below, in order. Replace `X.Y.Z` with the new
 12. Run `bun run check:release <tarball>`. The command stops the release when a check fails. It reads the pin list as the package ships it. It also reads the release URL of the version for each bundle and each release source.
 13. Run `npm publish <tarball> --ignore-scripts --access public`.
 14. Run `bun run check:published <tarball>`. The command reads the registry and checks two facts. The registry shasum equals the shasum of the local tarball. The `latest` tag of the package names `X.Y.Z`. A failed read keeps the release open. A mismatch keeps it open too. Do not announce the release. Do not close its row in `todo.md`. Run the step again when the registry shows the version.
-15. Make an empty folder. Run `npm install @danielsimonjr/sciengjs@X.Y.Z` in it. Render one `dot` input to `svg` and one `tikz` input to `svg`. The `tikz` render downloads the core bundle from the release URL.
+15. Run `bun run check:installed X.Y.Z`. The command makes an empty folder and runs `npm install @danielsimonjr/sciengjs@X.Y.Z` in it. The command renders one `dot` input to `svg` and one `tikz` input to `svg`. The `tikz` render downloads the core bundle from the release URL into an empty cache folder.
 
 The command `npm publish <tarball>` runs no lifecycle script, so step 12 is the guard. The script `prepublishOnly` runs the same guard when someone runs `npm publish` in the package folder. The data of the guard is in `scripts/release-requirements.json`. It holds the required files and the forbidden files. The guard reads the release URL from the function `defaultTexBundleUrl` of the built `dist/config.js`. The engine uses the same function for its default `texBundleUrl`, so the URL is written once, in `src/config.ts`. The package ships no source map, because the package ships no source.
+
+The workflow has five jobs. The job `verify` checks the tag and waits for the CI run and the `tex` run of the tag commit. Then the job checks the bundles of the `tex` run. The job `github-release` compares each file with its pin and makes the release. The job `guard` builds the tarball and runs the release guard on it. The job `publish` publishes that tarball with `--provenance`, so the registry shows the source commit and the workflow run. The job `publish` is the only job that reads the secret `NPM` and the only job that requests an OIDC token. The job runs no package install and no build. The job `installed` runs step 15. A provenance statement needs a public repository. When a job fails, correct the cause and run the failed jobs again. The workflow skips each release file that the release already has. The workflow skips the publish of a version that the registry already has.
 
 ## Increments
 

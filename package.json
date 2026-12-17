@@ -148,6 +148,7 @@
     "changelog:build": "node scripts/build-changelog.mjs",
     "pins:sync": "node scripts/sync-pins.mjs",
     "check:published": "node scripts/release-guard.mjs --after-publish",
+    "check:installed": "node scripts/check-installed.mjs",
     "prepublishOnly": "node scripts/release-guard.mjs"
   },
   "keywords": [
