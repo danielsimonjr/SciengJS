@@ -225,6 +225,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
+| `wavedrom` | The WaveJSON reader, with no drawing. | One. The reader stops at the first fault. The message gives the place: the signal, the edge or the key. | None that is known. |
 | `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
 | `dmn` | The XML reader and the DMN mapper, with each decision table of the file and no layout. | One. The reader stops at the first fault. | A fault of the option `decision` or `view`. A warning that only the layout gives, for example a cell that the table cuts. |
 | `graphml`, `gexf` | The XML reader, the reader of the format and the label selection, with no option and no layout. | One. The reader stops at the first fault. | A fault of an option, a limit of a layout engine and a warning that only the layout gives. |
@@ -1125,7 +1126,7 @@ The input type `wavedrom` draws a timing diagram of digital signals from a WaveJ
 
 - The source is one JSON object. The key `signal` is necessary. Its value is the list of the rows.
 - A row is one of three items:
-  - a signal: an object with the keys `name`, `wave`, `data`, `period` and `phase`, each optional;
+  - a signal: an object with the keys `name`, `wave`, `data`, `period`, `phase` and `node`, each optional;
   - a spacer: an object with no `wave` and no `name`, which gives one empty row;
   - a group: an array whose first item is the name of the group, a text. The other items are rows, and a row can be a group.
 - `name` is a text. The name column of the diagram has the width of the longest name.
@@ -1169,7 +1170,70 @@ The reader rejects each of these sources with `E_INPUT`:
 - a wave character outside the list above. The message names the signal and the position of the character, from 1;
 - a key of a signal with a value of the wrong type or outside its range. The message names the signal and the key.
 
-A top-level key other than `signal` gives a warning, not an error, and the diagram ignores the key. This rule includes the keys `edge`, `head`, `foot` and `config`, which this release does not draw. A key of a signal that the reader does not know, for example `node`, also gives a warning.
+A top-level key other than `signal`, `edge`, `head`, `foot` and `config` gives a warning, not an error, and the diagram ignores the key. A key of a signal that the reader does not know also gives a warning.
+
+#### WaveDrom nodes and edges
+
+A node is a named point of a signal. An edge is a line between two nodes, with an optional arrowhead at each end and an optional label.
+
+- `node` is a key of a signal. Its value is a text with one character for each cell of the wave.
+- The character `.` gives no node. A letter or a digit of ASCII gives a node with that name. The node is at the start of that cell, at the mid height of the row.
+- A node text can have one character more than the wave. That last character gives a node at the end of the last cell.
+- A lower-case letter is a hidden node: the diagram draws no label for it. An upper-case letter or a digit draws its name above the wave, on the right of the node.
+- The name of a node is one character. The same name two times in one source rejects with `E_INPUT`. The message names the two signals and the two positions, from 1.
+- `edge` is a top-level key. Its value is a list of texts of the form `<from><shape><to>`, then optionally one blank and a label.
+- `<from>` is the first character of the text and `<to>` is the last character before the first blank. Each is the name of a node.
+- The characters between them are the shape. The reader knows these 28 shapes and no other:
+  - with no arrowhead: `-`, `~`, `-~`, `~-`, `-|`, `|-`, `-|-`;
+  - with an arrowhead at the end: `->`, `~>`, `-~>`, `~->`, `-|>`, `|->`, `-|->`;
+  - with an arrowhead at the start: `<-`, `<~`, `<-~`, `<~-`, `<-|`, `<|-`, `<-|-`;
+  - with an arrowhead at each end: `<->`, `<~>`, `<-~>`, `<~->`, `<-|>`, `<|->`, `<-|->`.
+- The lines of the shapes:
+  - `-` is a straight line;
+  - `~` is a curve that leaves the first node and arrives at the second node along the time axis;
+  - `-~` is a curve that leaves along the time axis and arrives directly;
+  - `~-` is a curve that leaves directly and arrives along the time axis;
+  - `-|` goes along the time axis, then along the other axis;
+  - `|-` goes along the other axis, then along the time axis;
+  - `-|-` goes along the time axis to the middle, then along the other axis, then along the time axis.
+- An arrowhead is a filled triangle with its point on the node. Its direction is the direction of the line at that end.
+- The label is the text after the first blank, with no blank at its two ends. The label is at the middle of the line, on a white box, so that the label stays readable.
+- The diagram draws the edges above the waves. The label of a node and the label of an edge go through `escapeXml`.
+- The reader rejects each of these edges with `E_INPUT`. The message gives the index of the edge, from 0, for example `edge[2]`:
+  - an edge that is not a text, and an edge with less than 3 characters before the first blank;
+  - a shape outside the list. The message names the shape;
+  - a node name that no signal declares. The message names the node;
+  - an edge from a node to the same node.
+
+Decisions that the owner can change:
+
+- A node character other than `.`, an ASCII letter and an ASCII digit rejects with `E_INPUT`. The original tool accepts each character. The strict rule keeps each edge text unambiguous.
+- A node text with more characters than the wave has cells plus 1 rejects with `E_INPUT`.
+- A node before the first column rejects with `E_INPUT`. A phase above 0 can move a node there, and the diagram has no place for that node.
+- The label of a node is next to the node, not on the node. Thus the label does not hide an arrowhead.
+
+#### WaveDrom head, foot and config
+
+- `head` and `foot` are top-level keys. Each is an object with the keys `text`, `tick`, `tock` and `every`, each optional.
+- `text` is a plain text. `head.text` gives a centered title above the diagram, and `foot.text` gives a centered caption below the diagram.
+- A `text` that is a JsonML array rejects with `E_UNSUPPORTED`. The message tells that the reader reads only plain text. A `text` of any other type rejects with `E_INPUT`.
+- `tick` is a whole number from -1000000 to 1000000. The diagram writes a number on each border of the columns. The first border has the number `tick`, and each next border has 1 more.
+- `tock` is a whole number in the same range. The diagram writes a number at the middle of each column. The first column has the number `tock`.
+- `every` is a whole number from 1 to 4096. The default is 1. With `every`, only each border and each column whose index is a multiple of `every` gets a number. The index starts at 0.
+- The numbers of `head` are above the waves, and the numbers of `foot` are below the waves. One object can have `tick` and `tock` together.
+- A diagram with a title or a caption is as wide as the text needs, by the estimate of the layout. The waves stay on the left.
+- An empty object, and an object with an empty `text` and no numbers, draw nothing.
+- `config` is a top-level key. Its value is an object. `config.hscale` is a whole number from 1 to 8. The default is 1. A column is `hscale` times 40 pixels wide.
+- A key of `head`, `foot` or `config` that the reader does not know gives a warning, and the diagram ignores the key. This rule includes `config.skin`.
+- A `head`, a `foot` and a `config` must each be an object. Any other value rejects with `E_INPUT`.
+- A `tick`, `tock`, `every` or `hscale` of the wrong type or outside its range rejects with `E_INPUT`. The message names the key, for example `head.tick`.
+- A source with none of the keys `node`, `edge`, `head`, `foot` and `config` gives the same SVG bytes as before these keys. The diagram of a `vcd` source also keeps its bytes.
+
+The reader checks these limits also, and a source over one of them rejects with `E_LIMIT`:
+
+- the nodes of all signals together: 512;
+- the edges: 256;
+- the characters of one edge text, of one `head.text` and of one `foot.text`: 256.
 
 #### WaveDrom outputs
 
@@ -1177,7 +1241,8 @@ A top-level key other than `signal` gives a warning, not an error, and the diagr
 - The `png` output comes from the raster stage. It takes the option `scale`, a number above 0. The default is 1.
 - The `pdf` output prints the SVG in the browser stage, on one page of the diagram size. A side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts. A render with no browser path rejects with `E_STAGE_MISSING`.
 - The `svg` and `pdf` outputs take no option.
-- The edge arrows, the `head` and `foot` texts and the `config` scale are part 2 of the feature. The `reg` and `assign` diagrams are out of scope.
+- The `reg` and `assign` diagrams are out of scope. A `head.text` or a `foot.text` with JsonML markup, and the skins of `config.skin`, are not supported.
+- The call `check` reads a `wavedrom` source with the reader and draws nothing. Each fault has the place in its message, and no line number: `JSON.parse` gives no line for a value.
 
 ### VCD
 
