@@ -190,6 +190,16 @@ describe("convertPage image download rules", () => {
     expect(out.warnings[1]?.startsWith(`the image ${REMOTE} is not saved: `)).toBe(true);
   });
 
+  test("a data: URL of a type that is not an image is not saved, with a warning", async () => {
+    const out = await convertPage('<p><img alt="h" src="data:text/html,%3Cb%3Ex"></p>', { downloadImages: true, allowNetwork: "none" });
+    expect(out.assets).toEqual([]);
+    expect(out.markdown).toBe("h\n");
+    expect(out.warnings).toEqual([
+      "the image data:text/html,%3Cb%3Ex is not saved: the data URL is text/html, not an image",
+      "an image with a URL that is not allowed is shown as its alt text",
+    ]);
+  });
+
   test("an SVG image that is not UTF-8 text is not saved, with a warning", async () => {
     const fetchImage: FetchImage = async () => ({ bytes: Uint8Array.from([0x3c, 0x73, 0x76, 0x67, 0xff, 0x3e]), mime: "image/svg+xml" });
     const out = await convertPage(`<img alt="b" src="${REMOTE}">`, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage });

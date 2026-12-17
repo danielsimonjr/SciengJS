@@ -76,16 +76,16 @@
       "id": "hf-10",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "return text.split(\"`\").map(codePiece).join(\"\\\\`\");",
-      "replacement": "return text.split(\"`\").map(codePiece).join(\"`\");",
+      "original": ": piece === \"`\" ? backtick : bracket))",
+      "replacement": ": piece === \"`\" ? \"`\" : bracket))",
       "equivalent": null
     },
     {
       "id": "hf-11",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "return text.split(\"`\").map(codePiece).join(\"\\\\`\");",
-      "replacement": "return codePiece(text);",
+      "original": "    .split(CODE_BREAK)\n",
+      "replacement": "    .split(/(?!)/)\n",
       "equivalent": null
     },
     {

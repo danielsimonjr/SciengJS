@@ -90,8 +90,8 @@ function srcOf(el: Element): { value: string; index: number } | undefined {
 /**
  * Converts one page to Markdown. An image that is a data: URL becomes an asset without a network call. A remote
  * image is saved only when downloadImages is set and the network rule allows images. Any other remote image keeps its URL.
- * An SVG image goes through the SVG sanitiser before it is saved. An SVG that the sanitiser refuses is not saved, and
- * the image keeps its URL, with a warning.
+ * A data: URL must have an image type, as a download must. An SVG image goes through the SVG sanitiser before it is
+ * saved. An SVG that the sanitiser refuses is not saved, and the image keeps its URL, with a warning.
  */
 export async function convertPage(html: string, options: PageOptions): Promise<PageResult> {
   prescanHtmlDepth(html);
@@ -110,7 +110,13 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
     const url = src.value;
     if (isDataUrl(url)) {
       if (!options.downloadImages) continue;
-      slots.push({ el, index: src.index, outcome: Promise.resolve({ image: decodeDataUrl(url) }) });
+      const image = decodeDataUrl(url);
+      // A download must have an image type, and so must a data URL.
+      if (image !== undefined && !image.mime.startsWith("image/")) {
+        warnings.push(`the image ${url} is not saved: the data URL is ${image.mime}, not an image`);
+        continue;
+      }
+      slots.push({ el, index: src.index, outcome: Promise.resolve({ image }) });
     } else if (options.downloadImages) {
       if (!/^https?:\/\//i.test(url)) {
         warnings.push(`the image ${url} is not downloaded: only http and https images are fetched`);

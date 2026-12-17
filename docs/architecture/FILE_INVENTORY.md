@@ -178,11 +178,11 @@ This report lists each source file that the map census finds, with a disposition
 | `src/graph/text.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/html/address.ts` | @danielsimonjr/sciengjs | src | build-entry | 107 |
 | `src/html/backend-md.ts` | @danielsimonjr/sciengjs | src | build-entry | 61 |
-| `src/html/convert.ts` | @danielsimonjr/sciengjs | src | build-entry | 958 |
+| `src/html/convert.ts` | @danielsimonjr/sciengjs | src | build-entry | 1052 |
 | `src/html/fetch-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 165 |
 | `src/html/images.ts` | @danielsimonjr/sciengjs | src | build-entry | 67 |
 | `src/html/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 2 |
-| `src/html/md.ts` | @danielsimonjr/sciengjs | src | build-entry | 161 |
+| `src/html/md.ts` | @danielsimonjr/sciengjs | src | build-entry | 167 |
 | `src/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 113 |
 | `src/ipynb/ansi.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/ipynb/backend-html.ts` | @danielsimonjr/sciengjs | src | build-entry | 11 |
@@ -727,10 +727,10 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/heap-floor-bun.test.ts` | (root) | tests | test | 23 |
 | `test/unit/html-address.test.ts` | (root) | tests | test | 164 |
 | `test/unit/html-convert-escape.test.ts` | (root) | tests | test | 207 |
-| `test/unit/html-convert.test.ts` | (root) | tests | test | 684 |
+| `test/unit/html-convert.test.ts` | (root) | tests | test | 717 |
 | `test/unit/html-fetch-image.test.ts` | (root) | tests | test | 166 |
-| `test/unit/html-md-reader.test.ts` | (root) | tests | test | 294 |
-| `test/unit/html-md-render.test.ts` | (root) | tests | test | 199 |
+| `test/unit/html-md-reader.test.ts` | (root) | tests | test | 366 |
+| `test/unit/html-md-render.test.ts` | (root) | tests | test | 209 |
 | `test/unit/image-formats.test.ts` | (root) | tests | test | 219 |
 | `test/unit/index-exports.test.ts` | (root) | tests | test | 9 |
 | `test/unit/ipynb-ansi.test.ts` | (root) | tests | test | 138 |
