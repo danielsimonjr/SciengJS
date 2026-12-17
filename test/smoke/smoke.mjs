@@ -143,6 +143,10 @@ if (pdbGlb.backend !== "mesh/molecule+glb" || mesh.molecule.readPdb(pdbSource).e
 const cifSource = "data_salt\\n_cell_length_a 5.64\\n_cell_length_b 5.64\\n_cell_length_c 5.64\\nloop_\\n_atom_site_label\\n_atom_site_fract_x\\n_atom_site_fract_y\\n_atom_site_fract_z\\nNa1 0 0 0\\nCl1 0.5 0 0\\n";
 const cifGlb = await render({ type: "cif", source: cifSource, format: "glb" }, {});
 if (cifGlb.backend !== "mesh/molecule+glb" || mesh.readGlb(cifGlb.bytes, 5000)[0].faces.length !== 3 || mesh.molecule.readCif(cifSource).atoms[1].x !== 2.82) throw new Error("cif to glb returned no crystal");
+const cifJson = JSON.parse(new TextDecoder().decode((await render({ type: "cif", source: cifSource, format: "json" }, {})).bytes));
+if (cifJson.schema !== "molecule" || cifJson.counts.atoms !== 2 || cifJson.bonds.length !== 1 || cifJson.cell.a !== 5.64 || STRUCTURE_SCHEMAS.molecule.properties.schema.const !== "molecule") throw new Error("cif to json returned " + JSON.stringify(cifJson));
+const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\n" }, {});
+if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});

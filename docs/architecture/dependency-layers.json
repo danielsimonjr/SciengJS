@@ -2281,6 +2281,12 @@
             ]
           },
           {
+            "file": "../molecule/read.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../fits/reader.ts",
             "imports": [
               "*"
@@ -5955,7 +5961,10 @@
               "WaveformScope",
               "WaveformSignal",
               "WaveformStructure",
-              "WaveformVariable"
+              "WaveformVariable",
+              "MoleculeAtomEntry",
+              "MoleculeCellEntry",
+              "MoleculeStructure"
             ],
             "reExport": true
           },
@@ -6056,6 +6065,9 @@
           "WaveformSignal",
           "WaveformStructure",
           "WaveformVariable",
+          "MoleculeAtomEntry",
+          "MoleculeCellEntry",
+          "MoleculeStructure",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -6138,6 +6150,9 @@
           "WaveformSignal",
           "WaveformStructure",
           "WaveformVariable",
+          "MoleculeAtomEntry",
+          "MoleculeCellEntry",
+          "MoleculeStructure",
           "STRUCTURE_SCHEMAS",
           "loadConfig",
           "SciengConfig",
@@ -10795,6 +10810,70 @@
       }
     },
     "molecule": {
+      "src/molecule/backend-json.ts": {
+        "description": "The molecule schema of one molecule: each atom of the source, the bonds and the counts. The explicit bonds of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "MoleculeAtomEntry",
+              "MoleculeStructure"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./bonds.ts",
+            "imports": [
+              "moleculeBonds"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "Molecule"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "readMoleculeRequest"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "moleculeStructure",
+          "render"
+        ],
+        "functions": [
+          "moleculeStructure",
+          "render"
+        ]
+      },
       "src/molecule/bonds.ts": {
         "description": "Finds the bonds of the atoms from their distances. The search puts each atom in a cell of a uniform grid and compares",
         "externalDependencies": [],
@@ -10977,36 +11056,10 @@
         ]
       },
       "src/molecule/index.ts": {
-        "description": "Package entry point for molecule (re-exports 38 symbols)",
+        "description": "Package entry point for molecule (re-exports 40 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
-          {
-            "file": "./model.ts",
-            "imports": [
-              "Molecule",
-              "MoleculeType"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "./read-cif.ts",
-            "imports": [
-              "readCif"
-            ]
-          },
-          {
-            "file": "./read-pdb.ts",
-            "imports": [
-              "readPdb"
-            ]
-          },
-          {
-            "file": "./read-xyz.ts",
-            "imports": [
-              "readXyz"
-            ]
-          },
           {
             "file": "./elements.ts",
             "imports": [
@@ -11140,6 +11193,14 @@
             ],
             "reExport": true,
             "typeOnly": true
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "isMoleculeType",
+              "readMolecule"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -11182,6 +11243,7 @@
           "MoleculeMesh",
           "MoleculeOptions",
           "MoleculeStyle",
+          "isMoleculeType",
           "readMolecule"
         ],
         "reExported": [
@@ -11222,9 +11284,8 @@
           "MOLECULE_STYLES",
           "MoleculeMesh",
           "MoleculeOptions",
-          "MoleculeStyle"
-        ],
-        "functions": [
+          "MoleculeStyle",
+          "isMoleculeType",
           "readMolecule"
         ]
       },
@@ -11438,8 +11499,8 @@
           "readXyz"
         ]
       },
-      "src/molecule/render.ts": {
-        "description": "Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The",
+      "src/molecule/read.ts": {
+        "description": "read module",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -11449,6 +11510,57 @@
               "RenderError"
             ]
           },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "MOLECULE_TYPES",
+              "Molecule",
+              "MoleculeType"
+            ]
+          },
+          {
+            "file": "./read-cif.ts",
+            "imports": [
+              "readCif"
+            ]
+          },
+          {
+            "file": "./read-pdb.ts",
+            "imports": [
+              "readPdb"
+            ]
+          },
+          {
+            "file": "./read-xyz.ts",
+            "imports": [
+              "readXyz"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "isMoleculeType",
+          "readMolecule",
+          "readMoleculeRequest"
+        ],
+        "functions": [
+          "isMoleculeType",
+          "readMolecule",
+          "readMoleculeRequest"
+        ]
+      },
+      "src/molecule/render.ts": {
+        "description": "Reads the molecule of a render request and builds its mesh. The options are checked before the source is read. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
           {
             "file": "../mesh/read.ts",
             "imports": [
@@ -11477,29 +11589,26 @@
             ]
           },
           {
-            "file": "./index.ts",
-            "imports": [
-              "readMolecule"
-            ]
-          },
-          {
             "file": "./model.ts",
             "imports": [
-              "MOLECULE_TYPES",
-              "Molecule",
               "MoleculeType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "isMoleculeType",
+              "readMoleculeRequest"
             ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "isMoleculeType",
-          "readMoleculeRequest",
           "moleculeMeshes"
         ],
         "functions": [
-          "isMoleculeType",
-          "readMoleculeRequest",
           "moleculeMeshes"
         ]
       },
@@ -13967,7 +14076,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of ten schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of eleven schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -14009,7 +14118,10 @@
           "DecisionOutput",
           "DecisionRule",
           "DecisionTable",
-          "DecisionStructure"
+          "DecisionStructure",
+          "MoleculeAtomEntry",
+          "MoleculeCellEntry",
+          "MoleculeStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -17439,6 +17551,7 @@
     {
       "name": "Molecule",
       "files": [
+        "src/molecule/backend-json.ts",
         "src/molecule/bonds.ts",
         "src/molecule/build.ts",
         "src/molecule/cell.ts",
@@ -17448,6 +17561,7 @@
         "src/molecule/read-cif.ts",
         "src/molecule/read-pdb.ts",
         "src/molecule/read-xyz.ts",
+        "src/molecule/read.ts",
         "src/molecule/render.ts",
         "src/molecule/shapes.ts"
       ]

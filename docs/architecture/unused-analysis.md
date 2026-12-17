@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 119
+- **Potentially unused exports**: 118
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 114
+  - **Referenced in their own module**: 113
   - **Not classified**: 0
 
 ## Caveats
@@ -123,7 +123,6 @@ No other file imports these names, but their own module uses them.
 - `src/molecule/elements.ts`: `DEFAULT_COLOR`, `DEFAULT_COVALENT`, `DEFAULT_DISPLAY`
 - `src/molecule/model.ts`: `LineReader`
 - `src/molecule/read-pdb.ts`: `MAX_EXPLICIT_BONDS_PER_ATOM`
-- `src/molecule/render.ts`: `readMoleculeRequest`
 - `src/network/backend-pdf.ts`: `render`
 - `src/network/backend-png.ts`: `render`
 - `src/network/model.ts`: `AttributeDeclaration`, `NetworkBuilder`

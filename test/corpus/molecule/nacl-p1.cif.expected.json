@@ -1,0 +1,164 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "cif",
+  "title": "NaCl_full_cell",
+  "atoms": [
+    {
+      "element": "Na",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "label": "Na1"
+    },
+    {
+      "element": "Na",
+      "position": [
+        2.8201,
+        2.8201,
+        0
+      ],
+      "label": "Na2"
+    },
+    {
+      "element": "Na",
+      "position": [
+        2.8201,
+        0,
+        2.8201
+      ],
+      "label": "Na3"
+    },
+    {
+      "element": "Na",
+      "position": [
+        0,
+        2.8201,
+        2.8201
+      ],
+      "label": "Na4"
+    },
+    {
+      "element": "Cl",
+      "position": [
+        2.8201,
+        2.8201,
+        2.8201
+      ],
+      "label": "Cl1"
+    },
+    {
+      "element": "Cl",
+      "position": [
+        0,
+        0,
+        2.8201
+      ],
+      "label": "Cl2"
+    },
+    {
+      "element": "Cl",
+      "position": [
+        0,
+        2.8201,
+        0
+      ],
+      "label": "Cl3"
+    },
+    {
+      "element": "Cl",
+      "position": [
+        2.8201,
+        0,
+        0
+      ],
+      "label": "Cl4"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ]
+  ],
+  "cell": {
+    "a": 5.6402,
+    "b": 5.6402,
+    "c": 5.6402,
+    "alpha": 90,
+    "beta": 90,
+    "gamma": 90,
+    "vectors": [
+      [
+        5.6402,
+        0,
+        0
+      ],
+      [
+        0,
+        5.6402,
+        0
+      ],
+      [
+        0,
+        0,
+        5.6402
+      ]
+    ]
+  },
+  "counts": {
+    "atoms": 8,
+    "bonds": 12,
+    "explicitBonds": 0,
+    "elements": {
+      "Na": 4,
+      "Cl": 4
+    }
+  }
+}

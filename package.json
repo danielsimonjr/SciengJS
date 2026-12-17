@@ -103,6 +103,7 @@
     "./schemas/fits.schema.json": "./dist/structure/schemas/fits.schema.json",
     "./schemas/map.schema.json": "./dist/structure/schemas/map.schema.json",
     "./schemas/decision.schema.json": "./dist/structure/schemas/decision.schema.json",
+    "./schemas/molecule.schema.json": "./dist/structure/schemas/molecule.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

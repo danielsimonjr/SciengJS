@@ -32,6 +32,7 @@ describe("the tables of the molecule input types", () => {
     for (const type of TYPES) {
       expect(isMoleculeType(type)).toBe(true);
       const pairs = PAIRS.filter((pair) => pair.type === type).map((pair) => `${pair.format}:${pair.stage}`);
+      expect(pairs).toHaveLength(6);
       expect(pairs.slice(0, 5)).toEqual(["html:mesh", "png:browser", "webp:browser", "jpeg:browser", "glb:mesh"]);
       expect(DEFAULT_REGISTRY[`${type}:glb`]!.backend).toBe("mesh/molecule+glb");
       expect(DEFAULT_REGISTRY[`${type}:html`]!.backend).toBe("mesh/molecule+viewer");
@@ -48,7 +49,7 @@ describe("the tables of the molecule input types", () => {
 
   test("no molecule type has a drawing, an STL, a DXF, a 3MF or a USD output", () => {
     for (const type of ["xyz", "pdb", "cif"]) {
-      for (const format of ["svg", "pdf", "stl", "dxf", "3mf", "usda", "usdz", "md"]) expect(PAIRS.some((pair) => pair.type === type && pair.format === format)).toBe(false);
+      for (const format of ["svg", "pdf", "stl", "dxf", "3mf", "usda", "usdz", "md"] as const) expect(PAIRS.some((pair) => pair.type === type && pair.format === format)).toBe(false);
     }
   });
 });

@@ -1,0 +1,65 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "cif",
+  "title": "diamond",
+  "atoms": [
+    {
+      "element": "C",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "label": "C1"
+    },
+    {
+      "element": "C",
+      "position": [
+        0.8916975,
+        0.8916975,
+        0.8916975
+      ],
+      "label": "C2"
+    }
+  ],
+  "bonds": [
+    [
+      0,
+      1
+    ]
+  ],
+  "cell": {
+    "a": 3.56679,
+    "b": 3.56679,
+    "c": 3.56679,
+    "alpha": 90,
+    "beta": 90,
+    "gamma": 90,
+    "vectors": [
+      [
+        3.56679,
+        0,
+        0
+      ],
+      [
+        0,
+        3.56679,
+        0
+      ],
+      [
+        0,
+        0,
+        3.56679
+      ]
+    ]
+  },
+  "counts": {
+    "atoms": 2,
+    "bonds": 1,
+    "explicitBonds": 0,
+    "elements": {
+      "C": 2
+    }
+  }
+}

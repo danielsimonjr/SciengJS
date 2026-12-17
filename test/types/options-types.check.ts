@@ -199,6 +199,11 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a value of the wrong kind: water is a boolean
   void render({ type: "pdb", source: "", format: "html", options: { water: "yes" } });
 
+  // the json output of a molecule
+  void render({ type: "xyz", source: "", format: "json", options: {} });
+  // @ts-expect-error pdb:json takes no option
+  void render({ type: "pdb", source: "", format: "json", options: { water: true } });
+
   // cif
   void render({ type: "cif", source: "", format: "glb", options: { style: "ball-stick" } });
   // @ts-expect-error an unknown name: only pdb takes water

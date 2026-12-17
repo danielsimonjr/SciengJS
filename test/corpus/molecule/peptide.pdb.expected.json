@@ -1,0 +1,200 @@
+{
+  "schema": "molecule",
+  "version": 1,
+  "source": "pdb",
+  "title": "ALANYLGLYCINE WITH A ZINC ION AND A WATER MOLECULE, WRITTEN BY HAND FOR THE CORPUS",
+  "atoms": [
+    {
+      "element": "N",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "label": "N",
+      "residue": "ALA"
+    },
+    {
+      "element": "H",
+      "position": [
+        -0.5,
+        -0.85,
+        0
+      ],
+      "label": "H",
+      "residue": "ALA"
+    },
+    {
+      "element": "C",
+      "position": [
+        1.458,
+        0,
+        0
+      ],
+      "label": "CA",
+      "residue": "ALA"
+    },
+    {
+      "element": "C",
+      "position": [
+        2.009,
+        1.42,
+        0
+      ],
+      "label": "C",
+      "residue": "ALA"
+    },
+    {
+      "element": "O",
+      "position": [
+        1.251,
+        2.39,
+        0
+      ],
+      "label": "O",
+      "residue": "ALA"
+    },
+    {
+      "element": "C",
+      "position": [
+        1.988,
+        -0.773,
+        -1.199
+      ],
+      "label": "CB",
+      "residue": "ALA"
+    },
+    {
+      "element": "N",
+      "position": [
+        3.332,
+        1.536,
+        0
+      ],
+      "label": "N",
+      "residue": "GLY"
+    },
+    {
+      "element": "C",
+      "position": [
+        3.97,
+        2.84,
+        0
+      ],
+      "label": "CA",
+      "residue": "GLY"
+    },
+    {
+      "element": "C",
+      "position": [
+        5.49,
+        2.7,
+        0
+      ],
+      "label": "C",
+      "residue": "GLY"
+    },
+    {
+      "element": "O",
+      "position": [
+        6.02,
+        1.58,
+        0
+      ],
+      "label": "O",
+      "residue": "GLY"
+    },
+    {
+      "element": "O",
+      "position": [
+        6.2,
+        3.78,
+        0
+      ],
+      "label": "OXT",
+      "residue": "GLY"
+    },
+    {
+      "element": "Zn",
+      "position": [
+        8.1,
+        4.3,
+        0
+      ],
+      "label": "ZN",
+      "residue": "ZN"
+    },
+    {
+      "element": "O",
+      "position": [
+        9.9,
+        5.3,
+        0
+      ],
+      "label": "O",
+      "residue": "HOH"
+    }
+  ],
+  "bonds": [
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      10
+    ]
+  ],
+  "counts": {
+    "atoms": 13,
+    "bonds": 12,
+    "explicitBonds": 2,
+    "elements": {
+      "N": 2,
+      "H": 1,
+      "C": 5,
+      "O": 4,
+      "Zn": 1
+    }
+  }
+}
