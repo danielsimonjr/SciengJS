@@ -71,6 +71,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
 | `fits` | a table of a FITS file, see section "FITS table" | svg, html | plot |
 | `fits` | a table of a FITS file | pdf | browser |
+| `cdf` | a CDF file of version 3, see section "CDF" | svg, png, pdf, html, json | cdf, plot |
 | `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
 | `graphml`, `gexf` | the same sources | pdf | browser |
 | `graphml`, `gexf` | the same sources | json | graph |
@@ -103,13 +104,13 @@ export type InputType =
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "fits" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf and fits
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, fits and cdf
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -265,6 +266,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `stl`, `glb`, `obj`, `3mf` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
+| `cdf` | The record reader, with the offset checks and the index of each variable. The reader reads no value. | One. The reader stops at the first fault. | A fault of a plot option, and a fault in compressed data. |
 
 #### Diagnostics of a render
 
@@ -285,13 +287,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The twelve schemas
+#### The thirteen schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -305,6 +307,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `records` | `sdf` | `records`, each with its data fields |
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`, see section "FITS structure output" |
+| `cdf` | `cdf` | `format`, `attributes` and `variables`, see section "CDF structure output" |
 | `map` | `geojson`, `wkt`, `gpx` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 | `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
@@ -435,13 +438,14 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./dxf` | the DXF reader, the block expansion, the arc geometry and the SVG writer of the drawing |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
 | `./fits` | the FITS header reader, the image reader, the stretch routines, the PNG writer of a grey image, the table reader and the figure of a table |
+| `./cdf` | the CDF record reader, the value reader, the time conversions and the mapper to a figure |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
 | `./geojson` | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL, glTF, OBJ and 3MF readers (`readStl`, `readGlb`, `readObj`, `read3mf`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The name `molecule` holds the XYZ, PDB and CIF readers, the bond search and the mesh builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map` or `decision` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map` or `decision` |
 
 ## Stages
 
@@ -461,6 +465,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
 | fits | (none) | (none) | the FITS reader, the stretch routines, the PNG writer of a grey image and the table reader |
 | dxf | (none) | (none) | the DXF reader, the block expansion and the SVG writer of the drawing |
+| cdf | (none) | (none) | the CDF record reader, the value reader, the time conversions and the mapper to a figure of the plot stage |
 | geojson | (none) | (none) | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | markdown | (none) | (none) | the Markdown reader and the document builder, and the notebook reader with its ANSI remover and its image checks |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
@@ -3348,6 +3353,209 @@ The ZIP reader:
 - Not read: metadata, thumbnails, textures, slices, beams and each other model part.
 
 The owner can change these decisions. An OBJ statement that the reader does not know rejects. A 3MF model part with a wrong content type rejects. A forward reference of a component is permitted. The size limits of the ZIP reader are constants and not settings.
+
+### CDF
+
+The input type `cdf` reads a file of the Common Data Format (CDF) of the NASA Goddard Space Flight Center. The source is the file bytes.
+
+#### CDF decisions
+
+- The owner asked for the feature in issue 221, so the demand is recorded. The owner can change each decision of this list.
+- The engine has its own reader in `src/cdf`. The stage adds no dependency. A gzip variable uses `gunzipSync` of `node:zlib`, which Node and Bun both provide.
+- The feature has four parts. Part 1 is the record reader, the `json` output and the check. Part 2 is the value reader.
+- Part 3 is the plot of a variable through the plot stage. Part 4 is the three time encodings as dates on a date axis.
+- The record layout comes from the knowledge of the author about the CDF Internal Format Description of version 3.
+  - The author had no copy of the specification text and no file of the NASA library. So each layout of section "CDF records" is not verified against the specification text.
+  - The corpus comes from an own writer script, which uses the same layout. Thus the tests prove that the reader agrees with the writer. They do not prove that the reader agrees with the NASA library.
+  - A test against a file of the NASA library is necessary before the owner tells a user that the reader is correct.
+- The size limit of the source stays `maxSourceBytes`. A file over the limit rejects with `E_LIMIT`, as each source does.
+- The engine never follows a path or a URL in the file. The reader reads the bytes of the source only.
+- A time variable gives seconds from its first value by default. This rule needs no table of leap seconds.
+- The option `time: "date"` gives dates. A `CDF_TIME_TT2000` value then needs the table of leap seconds of section "CDF time".
+  - The table is data that becomes old. A value after the end of the table gives one warning, and the engine uses the last entry.
+- Not read: a file of version 2, a multi-file CDF, compression of the whole file, sparse records, and a compression other than gzip. The engine writes no CDF file.
+
+#### CDF records
+
+Each layout of this section is not verified against the specification text. Each field of a record is big-endian. An offset and a record size have 8 bytes. Each other field has 4 bytes.
+
+- The file starts with two magic numbers of 4 bytes. The first is `CDF30001` in hexadecimal. The second is `0000FFFF`.
+  - A second number of `CCCC0001` is a file with compression of the whole file. It rejects with `E_UNSUPPORTED`.
+  - A first number of `CDF26002` or `0000FFFF` is a file of version 2. It rejects with `E_UNSUPPORTED`.
+  - Each other start rejects with `E_INPUT`.
+- Each record starts with its size (8 bytes) and its type (4 bytes). The reader knows these types:
+
+| Type | Name | Content that the reader uses |
+|---|---|---|
+| 1 | CDR | the offset of the GDR, the version, the release, the encoding, the flags and the increment |
+| 2 | GDR | the heads of the three lists, the counts, and the sizes of the dimensions of the rVariables |
+| 3, 8 | rVDR, zVDR | one variable: its data type, its last record, its index, its flags, its element count, its number, its name and its dimensions |
+| 4 | ADR | one attribute: its scope, its number, its name and the heads of its two entry lists |
+| 5, 9 | AgrEDR, AzEDR | one entry of an attribute: its data type, its number, its element count and its value |
+| 6 | VXR | one index record: for each used entry the first record, the last record and an offset |
+| 7 | VVR | the values of a row of records |
+| 11 | CPR | the compression type of a variable |
+| 12 | SPR | the sparse records of a variable; the reader reads its type only |
+| 13 | CVVR | the compressed values of a row of records, with the compressed size |
+
+- The CDR is at byte 8. Its fields after the type are: the GDR offset, the version, the release, the encoding, the flags, two spare fields and the increment.
+  - Bit 0 of the flags is the majority: 1 is row majority, 0 is column majority. Bit 1 is 1 for a CDF in one file. Bit 2 is 1 for a file with a checksum.
+  - A version that is not 3 rejects with `E_UNSUPPORTED`. A file with bit 1 at 0 is a multi-file CDF and rejects with `E_UNSUPPORTED`.
+  - A file with a checksum gives one warning. The reader does not check the checksum.
+- The GDR fields after the type are four offsets: the rVDR list, the zVDR list, the ADR list and the end of file.
+  - Then come the count of rVariables, the count of attributes, the last rVariable record, the count of rVariable dimensions and the count of zVariables.
+  - Then come the offset of the unused records and three spare fields. The dimension sizes of the rVariables start at byte 84 of the record.
+- The VDR fields after the type are: the next VDR, the data type, the last record and the two ends of the index.
+  - Then come the flags, the sparse records field, three spare fields, the element count, the number, the CPR or SPR offset and the blocking factor.
+  - The name has 256 bytes and starts at byte 84 of the record. A zVDR then holds its dimension count and its dimension sizes.
+  - Then comes one variance field for each dimension. A value of zero is a dimension with no variance. The reader does not read the pad value.
+  - Bit 0 of the flags is the record variance. Bit 2 is a compressed variable.
+- The ADR fields after the type are: the next ADR, the head of the AgrEDR list, the scope and the number.
+  - Then come three fields that the reader skips, the head of the AzEDR list and three more such fields.
+  - The name has 256 bytes and starts at byte 68 of the record.
+  - A scope of 1 or 3 is a global attribute. A scope of 2 or 4 is a variable attribute.
+- The AEDR fields after the type are: the next AEDR, the attribute number, the data type, the entry number and the element count.
+  - The value starts at byte 56 of the record.
+- The VXR fields after the type are: the next VXR, the entry count and the used entry count.
+  - Then come the first records, the last records and the offsets, each as one list with the length of the entry count.
+  - An offset points to a VVR, to a CVVR or to a VXR of the next level.
+- The values of a VVR start at byte 12 of the record. A CVVR holds a spare field and the compressed size (8 bytes). Its data start at byte 24.
+- The CPR field after the type is the compression type. The types are 0 (none), 1 (RLE), 2 (Huffman), 3 (adaptive Huffman), 5 (gzip) and 16 (Zstandard).
+- A name ends at its first zero byte. The reader decodes a name and a string as UTF-8.
+  - A name with no character, or with a control character, rejects with `E_INPUT`.
+
+#### CDF data types and encodings
+
+| Code | Name | Bytes | Value in the engine |
+|---|---|---|---|
+| 1, 41 | `CDF_INT1`, `CDF_BYTE` | 1 | a signed whole number |
+| 2 | `CDF_INT2` | 2 | a signed whole number |
+| 4 | `CDF_INT4` | 4 | a signed whole number |
+| 8 | `CDF_INT8` | 8 | a signed whole number of 64 bits |
+| 11 | `CDF_UINT1` | 1 | a whole number |
+| 12 | `CDF_UINT2` | 2 | a whole number |
+| 14 | `CDF_UINT4` | 4 | a whole number |
+| 21, 44 | `CDF_REAL4`, `CDF_FLOAT` | 4 | an IEEE 754 number |
+| 22, 45 | `CDF_REAL8`, `CDF_DOUBLE` | 8 | an IEEE 754 number |
+| 31 | `CDF_EPOCH` | 8 | an IEEE 754 number of milliseconds |
+| 32 | `CDF_EPOCH16` | 16 | two IEEE 754 numbers: seconds and picoseconds |
+| 33 | `CDF_TIME_TT2000` | 8 | a signed whole number of nanoseconds, of 64 bits |
+| 51, 52 | `CDF_CHAR`, `CDF_UCHAR` | 1 | one byte of a string |
+
+- Each other code rejects with `E_INPUT`.
+- The encodings 1, 2, 5, 7, 9, 11, 12 and 18 are big-endian. The encodings 4, 6, 13, 16, 17 and 19 are little-endian.
+  - The encodings 3, 14, 15, 20 and 21 use the VAX number format. They reject with `E_UNSUPPORTED`. Each other code rejects with `E_INPUT`.
+- The encoding applies to the values of the variables and of the attribute entries. The fields of a record are always big-endian.
+- A stored whole number of 64 bits becomes a JavaScript number in a figure. A number above 2 to the power 53 can lose its last digits.
+
+#### CDF limits and rejections
+
+- Each offset of the file is data that the reader does not trust. The reader checks each offset and each size before it reads a byte.
+  - An offset is a whole number of 64 bits. An offset below 8, or with less than 12 bytes before the end of the source, rejects with `E_INPUT`.
+  - A record size below the fixed size of its type rejects with `E_INPUT`. A record that ends after the end of the source rejects too.
+  - A record whose type is not the type that the pointer needs rejects with `E_INPUT`.
+  - Each count and each list of a record must be in the record. So the source size is a limit of each count before an array exists.
+- The reader keeps the set of the offsets that it has read. An offset that comes a second time rejects with `E_INPUT`. Thus a loop of records stops.
+- The limits are constants of the reader. Each limit rejects with `E_LIMIT`:
+  - 100000 records of all types in one file;
+  - 4096 variables, and 4096 attributes;
+  - 10 dimensions of a variable, and 8 levels of index records;
+  - 65536 elements in the value of one attribute entry;
+  - 16777216 bytes for the stored values of one variable that the value reader reads;
+  - 100000 records of one variable in a figure, and 16 traces in a figure.
+- The count of the walked variables must agree with the count of the GDR. The count of the walked attributes must agree too. A difference rejects with `E_INPUT`.
+- Two variables with the same name reject with `E_INPUT`. An entry of a variable that the file does not have gives one warning.
+- Each message names the record type and the offset. The reader keeps no line and no column, because the source is bytes.
+
+#### CDF structure output
+
+- The pair `cdf` to `json` gives the `cdf` schema of section "Structure output". The pair takes no option.
+- `format` holds `version`, `release` and `increment`. `encoding` is `big-endian` or `little-endian`. `majority` is `row` or `column`.
+- `attributes` is the list of the global attributes. An attribute has `name` and `entries`. An entry has `entry`, `type` and `value`.
+- `variables` is the list of the variables: each rVariable, then each zVariable, in the order of the file. A variable has these fields:
+  - `name`, `kind` (`r` or `z`), `number`, `type` (the name of the data type) and `elements`;
+  - `dims` (the sizes of the dimensions) and `dimVarys` (one boolean for each dimension);
+  - `records` (the last record plus 1) and `recordVariance`;
+  - `compression`: `none`, `rle`, `huffman`, `adaptive-huffman`, `gzip`, `zstd` or `unknown`;
+  - `sparse`: true for a variable with sparse records;
+  - `attributes`: the entries of the variable attributes, each with `name`, `type` and `value`.
+- The value of an entry of a string type is one string. The value of each other type is a list.
+  - A type of 64-bit whole numbers gives a list of decimal strings, because a JSON number cannot hold each such value.
+  - `CDF_EPOCH16` gives two numbers for each element: the seconds, then the picoseconds. Each other type gives a list of numbers.
+  - A number that is not finite becomes the string `NaN`, `Infinity` or `-Infinity`.
+- The reader reads no value of a variable for this output. It reads the index of each variable and checks each offset.
+- The output lists a variable that the value reader cannot read, for example a variable with sparse records.
+
+#### CDF check
+
+- `check` reads the file with the same reader as the `json` output. It reads the records and the index of each variable. It reads no value of a variable.
+- The reader stops at its first fault, so one call gives one fault. A warning of the reader is a `W_STAGE` diagnostic.
+- The check does not find a fault of a plot option, for example a `y` that names no variable. The check does not find a fault in compressed data.
+
+#### CDF values
+
+- The value reader (`src/cdf/values.ts`) reads the values of one variable. It uses the index that the record reader checked.
+- One record of a variable holds one value for each combination of the dimensions that have variance. A value has `elements` elements.
+- A variable with no record variance holds one record. That record applies to each record number.
+- The reader computes the stored size before it makes an array: the record count times the bytes of a record. A size over the limit rejects with `E_LIMIT`.
+- An index entry gives a first record, a last record and an offset. The record at the offset must hold the bytes of those records.
+  - A first record above the last record rejects with `E_INPUT`. A last record above the last record of the variable rejects too.
+  - A record that two entries give rejects with `E_INPUT`.
+- A record that no entry gives has no value. Each of its values is not a number, and the read gives one warning.
+- A VVR must hold the bytes of its records. A shorter VVR rejects with `E_INPUT`.
+- A CVVR holds one gzip stream. Its compressed size must be in the record.
+  - The reader knows the expanded size before the call: the record count of the entry times the bytes of a record.
+  - The reader gives that size to `gunzipSync` as `maxOutputLength`. Thus the stream cannot expand to more bytes than the limit.
+  - A stream that fails, and a stream with a different expanded size, reject with `E_INPUT`.
+  - A CVVR in a variable with no gzip compression rejects with `E_INPUT`.
+- A variable with a compression other than gzip rejects with `E_UNSUPPORTED`, and the message names the compression.
+- A variable with sparse records rejects with `E_UNSUPPORTED`.
+- The majority of the file gives the order of the values in a record. The reader gives the values in row order.
+  - In column majority, the first dimension changes fastest in the file. The reader moves each value to its row position.
+
+#### CDF plot
+
+- The pairs `cdf` to `svg`, `png`, `webp`, `jpeg`, `pdf` and `html` draw variables through the plot stage. The mapper is `src/cdf/figure.ts`.
+- The options:
+  - `y` (string, 1 to 1000 characters): one or more variable names, with a comma between them. The option is necessary.
+  - `x` (string): the variable of the horizontal axis. Without it, the horizontal value is the record number, from 0.
+  - `time` (`seconds` or `date`, default `seconds`): the form of a time variable on the horizontal axis.
+  - `title` (string, 1 to 200 characters): the title of the figure.
+  - `scale`, for the `png` output only, as for the `plot` input. `scale`, `width`, `height` and `quality` for `webp` and `jpeg`.
+- A render with no `y` rejects with `E_INPUT`. The message gives the first names of the variables of the file.
+- A name that agrees with no variable rejects with `E_INPUT`. A name cannot hold a comma. Blanks around a name are ignored.
+- A `y` variable must have a number type. A string variable and a time variable reject with `E_INPUT`.
+  - A variable with one value in a record gives one trace, with the variable name as the trace name.
+  - A variable with N values in a record gives N traces. The name of a trace has the index of each dimension, for example `B[2]`.
+  - A value of more than one element rejects with `E_INPUT`.
+- The `x` variable must have one value in a record, and a number type or a time type.
+  - Each `y` variable must have the record count of the `x` variable. A different count rejects with `E_INPUT`.
+- A value that is not finite gives no point. A value that is equal to the first value of the `FILLVAL` attribute of its variable gives no point.
+  - The figure then gives one warning for each variable, with the count of the dropped points.
+  - A trace with no point rejects with `E_INPUT`.
+- The `x` variable name is the title of the horizontal axis. With one `y` variable, its name is the title of the vertical axis.
+- A file text reaches the SVG only as a variable name. The plotter escapes each name with `escapeXml`, and the SVG goes through the sanitiser.
+
+#### CDF time
+
+- `CDF_EPOCH` counts milliseconds from the year 0, 1 January, 00:00. `CDF_EPOCH16` counts seconds from the same start, and picoseconds in the second.
+- `CDF_TIME_TT2000` counts nanoseconds of Terrestrial Time from 1 January 2000, 12:00. Its count includes each leap second.
+- A time value has no value in these cases, and its point is dropped:
+  - a `CDF_EPOCH` or `CDF_EPOCH16` value that is not finite, below zero, or after the year 9999;
+  - a `CDF_TIME_TT2000` value below -9223372036854775800. The fill value and the pad value of the library are in that range.
+- With `time: "seconds"`, the horizontal value is the time minus the first time that has a value, in seconds.
+  - For `CDF_TIME_TT2000`, the engine subtracts the whole numbers of 64 bits. The result is the true count of seconds.
+  - For the two epoch types, the result has no leap second, because these types do not count a leap second.
+- With `time: "date"`, the horizontal value is a count of milliseconds from 1 January 1970, 00:00 UTC, and the axis has the type `date`.
+  - A `CDF_EPOCH` value minus 62167219200000 is that count. The engine reads the two epoch types as UTC.
+  - A `CDF_TIME_TT2000` value becomes UTC in this way: the count, minus 32.184 seconds, minus the difference of TAI and UTC.
+  - The table of the difference has 28 entries, from 10 seconds on 1 January 1972 to 37 seconds on 1 January 2017.
+  - A value in a leap second shows as the last millisecond before the new day, because a date of JavaScript has no leap second.
+  - A value before 1972 uses 10 seconds and gives one warning.
+  - The author knows of no leap second from 2017 to 30 June 2026. This knowledge is not verified against the bulletins of the IERS.
+  - A value after 30 June 2026 uses 37 seconds and gives one warning. The warning says that the table can be old.
+- With `time: "date"` and an `x` variable that is not a time variable, the render rejects with `E_INPUT`.
+- The values of the `y` variables are never times.
 
 ### HTML
 
