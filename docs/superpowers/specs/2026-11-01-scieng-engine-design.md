@@ -786,8 +786,20 @@ The tool makes a new page when the source file changes. If a render fails, the t
   - page: `title.text`, `width`, `height`, `paper_bgcolor`, `plot_bgcolor`, `font.color`, `font.size`, `showlegend`;
   - grid: `grid.rows`, `grid.columns`, `grid.pattern`;
   - shapes: `shapes` of type `line` and `rect`, with `xref` and `yref` set to an axis or to an axis domain;
-  - each axis `xaxisN` and `yaxisN`: `type` (`linear`, `log`), `title.text`, `range`, `dtick`, `tickformat`, `gridcolor`, `zeroline`, `zerolinecolor`, `matches`.
+  - each axis `xaxisN` and `yaxisN`: `type` (`linear`, `log`, `date`), `title.text`, `range`, `dtick`, `tickformat`, `gridcolor`, `zeroline`, `zerolinecolor`, `matches`.
   - A `range` whose first end is larger than its second end reverses the axis: the large end is at the left or at the bottom.
+- A date axis (`type: "date"`) shows each value as a date in UTC. Issue 221 adds it for the time variables of a CDF file.
+  - A value is a number: the count of milliseconds from 1 January 1970, 00:00 UTC. Plotly reads a number on a date axis in the same way.
+  - A date as a string rejects, as each value that is not a number does. A count has no leap second, as a date of JavaScript has none.
+  - Each value and each end of a `range` must be in the years 1 to 9999. A value outside rejects with `E_INPUT`.
+  - The tick step comes from a fixed list. The steps of milliseconds are 1, 2, 5, 10, 20, 50, 100, 200 and 500.
+  - The steps of seconds and of minutes are 1, 2, 5, 10, 15 and 30. The steps of hours are 1, 2, 3, 6 and 12.
+  - The steps of days are 1, 2, 5 and 10. The steps of months are 1, 2, 3 and 6. A step of years is 1, 2 or 5 times a power of ten.
+  - The plotter uses the smallest step that gives 6 ticks or less. A tick of months or years is on the first day of a month.
+  - The label of a tick is `YYYY` for a step of years, `YYYY-MM` for months and `YYYY-MM-DD` for days.
+  - For a smaller step, the label is the time: `HH:MM`, `HH:MM:SS` or `HH:MM:SS.mmm`. The first tick has the date before its time.
+  - A date axis takes no `dtick` and no `tickformat`: each of them rejects with `E_INPUT`. A date axis has no zero line.
+  - The `json` output gives `date` as the type of the axis.
 - A key outside the subset rejects with `E_INPUT` and the key path. The option `lenient: true` ignores the key and reports a warning.
 - Helpers build a figure from a transfer function given as numerator and denominator coefficients: `bode`, `step`, `impulse`, `nyquist`, `poleZero`, `rootLocus`. Each helper computes every point. Each helper returns the key numbers (crossover frequencies, gain and phase margins, rise time, overshoot, settling time) with the figure.
 - The `html` output is a page that draws the same figure with Plotly, for interactive use.
@@ -822,7 +834,7 @@ The tool makes a new page when the source file changes. If a render fails, the t
   - A cell that is not a finite number rejects with `E_INPUT`, the line, the column name and the start of the cell. An empty cell rejects in the same way.
   - The reader does not read a cell of a column that is not selected, so that column can hold text.
 - The reader never evaluates a cell. A cell that starts with `=`, `+`, `-` or `@` is text or a number. A header cell with such a start is a name, and `escapeXml` escapes it in the SVG.
-- Dates: the plot stage has no date axis. A selected column of dates rejects as a column of cells that are not numbers. The reader does not show a date as a category. A caller converts each date to a number first, or does not select the column.
+- Dates: the table reader reads no date. A selected column of dates rejects as a column of cells that are not numbers. The reader does not show a date as a category. A caller converts each date to a number first, or does not select the column.
 - The reader builds a figure of the subset of section "PLOT". The plot backends then draw that figure, so the SVG rules of the plot stage apply.
   - Each `y` column gives one trace, with the column name as the trace name. The colours are the default colours of the plotter.
   - `line` gives the mode `lines`. `scatter` gives the mode `markers`.
