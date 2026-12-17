@@ -1,0 +1,331 @@
+{
+  "bitpix8.fits": {
+    "units": [
+      "0 image: BITPIX 8, axes [4, 3], 12 data bytes, 5 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "percentile": 100
+    },
+    "png": {
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "b9 d1 e8 ff",
+        "5d 74 8b a2",
+        "00 17 2e 46"
+      ],
+      "warnings": []
+    }
+  },
+  "bitpix16.fits": {
+    "units": [
+      "0 image: BITPIX 16, axes [4, 3], 24 data bytes, 8 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "percentile": 100
+    },
+    "png": {
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "b3 cc e6 ff",
+        "4d 66 80 99",
+        "00 00 1a 33"
+      ],
+      "warnings": [
+        "1 pixel has no value and draws black"
+      ]
+    }
+  },
+  "bitpix32.fits": {
+    "units": [
+      "0 image: BITPIX 32, axes [4, 3], 48 data bytes, 5 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "min": 0,
+      "max": 22000000,
+      "stretch": "sqrt"
+    },
+    "png": {
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "d9 e7 f3 ff",
+        "9a ac bc cb",
+        "00 4d 6d 85"
+      ],
+      "warnings": []
+    }
+  },
+  "bitpix64.fits": {
+    "units": [
+      "0 image: BITPIX 64, axes [4, 3], 96 data bytes, 5 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "percentile": 100,
+      "stretch": "log"
+    },
+    "png": {
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "f3 f8 fb ff",
+        "da e2 e9 ee",
+        "00 a7 c0 cf"
+      ],
+      "warnings": []
+    }
+  },
+  "float32.fits": {
+    "units": [
+      "0 image: BITPIX -32, axes [4, 3], 48 data bytes, 5 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "percentile": 100,
+      "stretch": "asinh"
+    },
+    "png": {
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "e4 ee f7 ff",
+        "aa 00 cc d9",
+        "00 45 74 93"
+      ],
+      "warnings": [
+        "1 pixel has no value and draws black"
+      ]
+    }
+  },
+  "float64.fits": {
+    "units": [
+      "0 image: BITPIX -64, axes [4, 3], 96 data bytes, 7 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "percentile": 100
+    },
+    "png": {
+      "width": 4,
+      "height": 3,
+      "rows": [
+        "b9 d1 e8 ff",
+        "5d 74 8b a2",
+        "00 17 2e 46"
+      ],
+      "warnings": []
+    }
+  },
+  "cube.fits": {
+    "units": [
+      "0 image: BITPIX 16, axes [3, 2, 2], 24 data bytes, 6 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "plane": 2,
+      "percentile": 100
+    },
+    "png": {
+      "width": 3,
+      "height": 2,
+      "rows": [
+        "66 33 00",
+        "ff cc 99"
+      ],
+      "warnings": []
+    }
+  },
+  "star.fits": {
+    "units": [
+      "0 image: BITPIX -32, axes [64, 48], 12288 data bytes, 7 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "stretch": "asinh"
+    },
+    "png": {
+      "width": 64,
+      "height": 48,
+      "levels": {
+        "0": 31,
+        "1": 26,
+        "2": 44,
+        "3": 44,
+        "4": 66,
+        "5": 79,
+        "6": 72,
+        "7": 101,
+        "8": 90,
+        "9": 124,
+        "10": 136,
+        "11": 118,
+        "12": 158,
+        "13": 128,
+        "14": 156,
+        "15": 142,
+        "16": 110,
+        "17": 129,
+        "18": 119,
+        "19": 97,
+        "20": 111,
+        "21": 91,
+        "22": 72,
+        "23": 81,
+        "24": 71,
+        "25": 76,
+        "26": 89,
+        "27": 78,
+        "28": 69,
+        "29": 46,
+        "30": 36,
+        "31": 20,
+        "32": 8,
+        "33": 5,
+        "34": 5,
+        "35": 8,
+        "36": 2,
+        "37": 1,
+        "38": 4,
+        "39": 1,
+        "40": 2,
+        "41": 6,
+        "42": 1,
+        "43": 2,
+        "44": 3,
+        "45": 2,
+        "46": 6,
+        "47": 3,
+        "48": 1,
+        "49": 3,
+        "50": 3,
+        "51": 4,
+        "52": 2,
+        "53": 1,
+        "54": 1,
+        "55": 1,
+        "56": 1,
+        "57": 4,
+        "59": 2,
+        "61": 2,
+        "62": 1,
+        "67": 1,
+        "68": 2,
+        "69": 1,
+        "70": 3,
+        "71": 1,
+        "72": 4,
+        "73": 1,
+        "74": 2,
+        "75": 4,
+        "76": 1,
+        "77": 2,
+        "78": 3,
+        "79": 3,
+        "80": 2,
+        "81": 1,
+        "82": 1,
+        "90": 3,
+        "92": 2,
+        "93": 2,
+        "94": 1,
+        "103": 2,
+        "104": 2,
+        "105": 2,
+        "106": 3,
+        "107": 2,
+        "108": 2,
+        "109": 3,
+        "117": 2,
+        "118": 2,
+        "119": 2,
+        "120": 2,
+        "121": 1,
+        "122": 1,
+        "123": 2,
+        "128": 1,
+        "129": 2,
+        "130": 3,
+        "131": 2,
+        "136": 1,
+        "137": 1,
+        "138": 2,
+        "149": 4,
+        "150": 4,
+        "161": 3,
+        "162": 4,
+        "163": 1,
+        "165": 3,
+        "166": 6,
+        "167": 3,
+        "187": 3,
+        "188": 5,
+        "196": 3,
+        "197": 1,
+        "200": 3,
+        "201": 5,
+        "205": 4,
+        "218": 3,
+        "219": 5,
+        "232": 8,
+        "237": 4,
+        "241": 4,
+        "255": 21
+      },
+      "warnings": [
+        "2 pixels have no value and draw black"
+      ]
+    }
+  },
+  "cards.fits": {
+    "units": [
+      "0 image: BITPIX 8, axes [], 0 data bytes, 17 cards"
+    ],
+    "jsonWarnings": [
+      "1 card holds a value that the reader does not know; each value stays as text (the first is COMPLEX of unit 0)"
+    ],
+    "options": {},
+    "png": {
+      "code": "E_INPUT",
+      "message": "the file holds no image of two or three axes"
+    }
+  },
+  "tables.fits": {
+    "units": [
+      "0 image: BITPIX 8, axes [], 0 data bytes, 3 cards",
+      "1 image SCI: BITPIX -32, axes [2, 2], 16 data bytes, 8 cards",
+      "2 bintable LIGHTCURVE: BITPIX 8, axes [12, 3], 43 data bytes, 13 cards",
+      "3 table: BITPIX 8, axes [10, 2], 20 data bytes, 11 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {
+      "hdu": 1,
+      "percentile": 100
+    },
+    "png": {
+      "width": 2,
+      "height": 2,
+      "rows": [
+        "aa ff",
+        "00 55"
+      ],
+      "warnings": []
+    }
+  },
+  "tiles.fits": {
+    "units": [
+      "0 image: BITPIX 8, axes [], 0 data bytes, 3 cards",
+      "1 bintable: BITPIX 8, axes [8, 1], 8 data bytes, 9 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {},
+    "png": {
+      "code": "E_UNSUPPORTED",
+      "message": "unit 1 holds a tile-compressed image; the engine does not read the tile compression convention"
+    }
+  }
+}

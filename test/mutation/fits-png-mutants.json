@@ -1,0 +1,372 @@
+{
+  "mutants": [
+    {
+      "id": "fp-1",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];",
+      "replacement": "[0x89, 0x50, 0x4e, 0x47, 0x0a, 0x0d, 0x1a, 0x0a];",
+      "equivalent": null
+    },
+    {
+      "id": "fp-2",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "const CHUNK_OVERHEAD = 12;",
+      "replacement": "const CHUNK_OVERHEAD = 13;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-3",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "const IHDR_BYTES = 13;",
+      "replacement": "const IHDR_BYTES = 14;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-4",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "for (let n = 0; n < 256; n++) {",
+      "replacement": "for (let n = 0; n < 255; n++) {",
+      "equivalent": null
+    },
+    {
+      "id": "fp-5",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "for (let k = 0; k < 8; k++)",
+      "replacement": "for (let k = 0; k < 7; k++)",
+      "equivalent": null
+    },
+    {
+      "id": "fp-6",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "c = c & 1 ? 0xedb88321 ^ (c >>> 1) : c >>> 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-7",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "c = c & 1 ? 0xedb88320 ^ (c >> 1) : c >>> 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-8",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >> 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-9",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "c = c & 1 ? c >>> 1 : 0xedb88320 ^ (c >>> 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-10",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "let crc = 0xffffffff;",
+      "replacement": "let crc = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-11",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "CRC_TABLE[(crc ^ bytes[i]!) & 0x7f]! ^ (crc >>> 8);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-12",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >> 8);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-13",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 7);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-14",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "CRC_TABLE[bytes[i]! & 0xff]! ^ (crc >>> 8);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-15",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "return (crc ^ 0xffffffff) >>> 0;",
+      "replacement": "return crc ^ 0xffffffff;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-16",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "return (crc ^ 0xffffffff) >>> 0;",
+      "replacement": "return crc >>> 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-17",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(offset, data.byteLength);",
+      "replacement": "view.setUint32(offset, data.byteLength + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-18",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(offset, data.byteLength);",
+      "replacement": "view.setUint32(offset, data.byteLength, true);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-19",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "out[offset + 4 + i] = type.charCodeAt(i);",
+      "replacement": "out[offset + 5 + i] = type.charCodeAt(i);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-20",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "out.set(data, offset + 8);",
+      "replacement": "out.set(data, offset + 9);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-21",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(end, crc32(out.subarray(offset + 4, end)));",
+      "replacement": "view.setUint32(end, crc32(out.subarray(offset + 8, end)));",
+      "equivalent": null
+    },
+    {
+      "id": "fp-22",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(end, crc32(out.subarray(offset + 4, end)));",
+      "replacement": "view.setUint32(end, crc32(out.subarray(offset, end)));",
+      "equivalent": null
+    },
+    {
+      "id": "fp-23",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(end, crc32(out.subarray(offset + 4, end)));",
+      "replacement": "view.setUint32(end, crc32(out.subarray(offset + 4, end)), true);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-24",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "return end + 4;",
+      "replacement": "return end + 5;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-25",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "if (!Number.isInteger(width) || !Number.isInteger(height) ||",
+      "replacement": "if (!Number.isInteger(height) ||",
+      "equivalent": null
+    },
+    {
+      "id": "fp-26",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "if (!Number.isInteger(width) || !Number.isInteger(height) ||",
+      "replacement": "if (!Number.isInteger(width) ||",
+      "equivalent": null
+    },
+    {
+      "id": "fp-27",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "width < 1 || height < 1 || pixels.byteLength",
+      "replacement": "height < 1 || pixels.byteLength",
+      "equivalent": null
+    },
+    {
+      "id": "fp-28",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "width < 1 || height < 1 || pixels.byteLength",
+      "replacement": "width < 1 || pixels.byteLength",
+      "equivalent": null
+    },
+    {
+      "id": "fp-29",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "pixels.byteLength !== width * height) {",
+      "replacement": "pixels.byteLength < width * height) {",
+      "equivalent": null
+    },
+    {
+      "id": "fp-30",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "pixels.byteLength !== width * height) {",
+      "replacement": "pixels.byteLength > width * height) {",
+      "equivalent": null
+    },
+    {
+      "id": "fp-31",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "throw new RenderError(\"E_INTERNAL\", `the PNG writer got",
+      "replacement": "throw new RenderError(\"E_INPUT\", `the PNG writer got",
+      "equivalent": null
+    },
+    {
+      "id": "fp-32",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "const rows = new Uint8Array(height * (width + 1));",
+      "replacement": "const rows = new Uint8Array(height * width + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-33",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);",
+      "replacement": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1));",
+      "equivalent": null
+    },
+    {
+      "id": "fp-34",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);",
+      "replacement": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * width + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-35",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);",
+      "replacement": "rows.set(pixels.subarray(0, width), y * (width + 1) + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-36",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "const data = deflateSync(rows);",
+      "replacement": "const data = rows;",
+      "equivalent": null
+    },
+    {
+      "id": "fp-37",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(0, width);",
+      "replacement": "view.setUint32(0, height);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-38",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(4, height);",
+      "replacement": "view.setUint32(4, width);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-39",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "view.setUint32(0, width);",
+      "replacement": "view.setUint16(2, width);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-40",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "  header[8] = 8;\n",
+      "replacement": "  header[8] = 16;\n",
+      "equivalent": null
+    },
+    {
+      "id": "fp-41",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "  header[8] = 8;\n",
+      "replacement": "  header[8] = 8;\n  header[9] = 2;\n",
+      "equivalent": null
+    },
+    {
+      "id": "fp-42",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "  out.set(SIGNATURE);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fp-43",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "data.byteLength + 3 * CHUNK_OVERHEAD);",
+      "replacement": "data.byteLength + 4 * CHUNK_OVERHEAD);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-44",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "let at = writeChunk(out, SIGNATURE.length, \"IHDR\", header);",
+      "replacement": "let at = writeChunk(out, SIGNATURE.length, \"IHDr\", header);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-45",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "at = writeChunk(out, at, \"IDAT\", data);",
+      "replacement": "at = writeChunk(out, at, \"IDAt\", data);",
+      "equivalent": null
+    },
+    {
+      "id": "fp-46",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/fits-png.test.ts",
+      "original": "writeChunk(out, at, \"IEND\", new Uint8Array(0));",
+      "replacement": "writeChunk(out, at, \"IENd\", new Uint8Array(0));",
+      "equivalent": null
+    }
+  ]
+}

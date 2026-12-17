@@ -1,0 +1,700 @@
+{
+  "mutants": [
+    {
+      "id": "fr-1",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "export const BLOCK_BYTES = 2880;",
+      "replacement": "export const BLOCK_BYTES = 2881;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-2",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "export const MAX_UNITS = 1000;",
+      "replacement": "export const MAX_UNITS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-3",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "export const MAX_AXES = 999;",
+      "replacement": "export const MAX_AXES = 998;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-4",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "[8, 16, 32, 64, -32, -64];",
+      "replacement": "[8, 16, 32, 64, -32];",
+      "equivalent": null
+    },
+    {
+      "id": "fr-5",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "[8, 16, 32, 64, -32, -64];",
+      "replacement": "[8, 16, 32, -32, -64];",
+      "equivalent": null
+    },
+    {
+      "id": "fr-6",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "[8, 16, 32, 64, -32, -64];",
+      "replacement": "[8, 16, 64, -32, -64];",
+      "equivalent": null
+    },
+    {
+      "id": "fr-7",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "{ IMAGE: \"image\", TABLE: \"table\", BINTABLE: \"bintable\" }",
+      "replacement": "{ IMAGE: \"table\", TABLE: \"image\", BINTABLE: \"bintable\" }",
+      "equivalent": null
+    },
+    {
+      "id": "fr-8",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "{ IMAGE: \"image\", TABLE: \"table\", BINTABLE: \"bintable\" }",
+      "replacement": "{ IMAGE: \"image\", TABLE: \"table\" }",
+      "equivalent": null
+    },
+    {
+      "id": "fr-9",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (bytes[offset + i] !== text.charCodeAt(i)) return false;",
+      "replacement": "if (bytes[offset + i] === text.charCodeAt(i)) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-10",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "    if (bytes[offset + i] !== text.charCodeAt(i)) return false;\n  }\n  return true;",
+      "replacement": "    if (bytes[offset + i] !== text.charCodeAt(i)) return false;\n  }\n  return false;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-11",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "  if (offset + text.length > bytes.byteLength) return false;\n",
+      "replacement": "",
+      "equivalent": "a byte past the end of the array reads as undefined, which equals no character code, so the loop returns false for the same inputs"
+    },
+    {
+      "id": "fr-12",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return card.value === undefined ? \"it has no value\"",
+      "replacement": "return card.value !== undefined ? \"it has no value\"",
+      "equivalent": null
+    },
+    {
+      "id": "fr-13",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return cards.find((card) => card.keyword === keyword);",
+      "replacement": "return cards.find((card) => card.keyword !== keyword);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-14",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "Number.isInteger(value) && value >= 0;",
+      "replacement": "Number.isInteger(value) && value > 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-15",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "typeof value === \"number\" && Number.isInteger(value) && value >= 0;",
+      "replacement": "typeof value === \"number\" && value >= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-16",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (at + CARD_CHARS > bytes.byteLength) {",
+      "replacement": "if (at + CARD_CHARS >= bytes.byteLength) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-17",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (byte < 32 || byte > 126) {",
+      "replacement": "if (byte < 31 || byte > 126) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-18",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (byte < 32 || byte > 126) {",
+      "replacement": "if (byte < 32 || byte > 127) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-19",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (byte < 32 || byte > 126) {",
+      "replacement": "if (byte <= 32 || byte > 126) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-20",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (byte < 32 || byte > 126) {",
+      "replacement": "if (byte < 32 || byte >= 126) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-21",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "at column ${i + 1} is not",
+      "replacement": "at column ${i} is not",
+      "equivalent": null
+    },
+    {
+      "id": "fr-22",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (text.slice(0, 8) === \"END     \") return",
+      "replacement": "if (text.slice(0, 3) === \"END\") return",
+      "equivalent": null
+    },
+    {
+      "id": "fr-23",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return { cards, end: at + CARD_CHARS, unread };",
+      "replacement": "return { cards, end: at, unread };",
+      "equivalent": null
+    },
+    {
+      "id": "fr-24",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (continueString(previous, text, where)) continue;",
+      "replacement": "if (false) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-25",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (previous.unread === true) unread.push(previous);",
+      "replacement": "if (previous.unread !== true) unread.push(previous);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-26",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const where = `unit ${unit}, card ${position + 1}`;",
+      "replacement": "const where = `unit ${unit}, card ${position}`;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-27",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (card.keyword !== keyword) throw",
+      "replacement": "if (card.keyword === keyword) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fr-28",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "mandatory(cards, 1, \"BITPIX\", unit);",
+      "replacement": "mandatory(cards, 2, \"BITPIX\", unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-29",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "mandatory(cards, 2, \"NAXIS\", unit);",
+      "replacement": "mandatory(cards, 3, \"NAXIS\", unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-30",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (!isCount(naxis) || naxis > MAX_AXES) {",
+      "replacement": "if (!isCount(naxis) || naxis >= MAX_AXES) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-31",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (!isCount(naxis) || naxis > MAX_AXES) {",
+      "replacement": "if (naxis > MAX_AXES) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-32",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "for (let n = 1; n <= naxis; n++) {",
+      "replacement": "for (let n = 1; n < naxis; n++) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-33",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "mandatory(cards, 2 + n, `NAXIS${n}`, unit);",
+      "replacement": "mandatory(cards, 3 + n, `NAXIS${n}`, unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-34",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "card ${3 + n}: NAXIS${n} must",
+      "replacement": "card ${2 + n}: NAXIS${n} must",
+      "equivalent": null
+    },
+    {
+      "id": "fr-35",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "    if (!isCount(axisCard.value)) {",
+      "replacement": "    if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-36",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "  if (card === undefined) return fallback;\n  if (!isCount(card.value))",
+      "replacement": "  if (card === undefined) return fallback;\n  if (isCount(card.value))",
+      "equivalent": null
+    },
+    {
+      "id": "fr-37",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (!Number.isSafeInteger(value)) throw",
+      "replacement": "if (!Number.isFinite(value)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fr-38",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "  if (axes.length === 0) return 0;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fr-39",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "for (let i = groups ? 1 : 0; i < axes.length; i++)",
+      "replacement": "for (let i = groups ? 0 : 1; i < axes.length; i++)",
+      "equivalent": null
+    },
+    {
+      "id": "fr-40",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "for (let i = groups ? 1 : 0; i < axes.length; i++)",
+      "replacement": "for (let i = 0; i < axes.length; i++)",
+      "equivalent": null
+    },
+    {
+      "id": "fr-41",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "product = safe(product * axes[i]!, unit);",
+      "replacement": "product = safe(product + axes[i]!, unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-42",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "product = safe(product * axes[i]!, unit);",
+      "replacement": "product = product * axes[i]!;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-43",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const group = safe(pcount + product, unit);",
+      "replacement": "const group = safe(pcount * product, unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-44",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const group = safe(pcount + product, unit);",
+      "replacement": "const group = pcount + product;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-45",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return safe(safe(group * gcount, unit) * (Math.abs(bitpix) / 8), unit);",
+      "replacement": "return safe(safe(group + gcount, unit) * (Math.abs(bitpix) / 8), unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-46",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return safe(safe(group * gcount, unit) * (Math.abs(bitpix) / 8), unit);",
+      "replacement": "return safe(safe(group * gcount, unit) * (Math.abs(bitpix) / 4), unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-47",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return safe(safe(group * gcount, unit) * (Math.abs(bitpix) / 8), unit);",
+      "replacement": "return safe(safe(group * gcount, unit) * (bitpix / 8), unit);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-48",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return safe(safe(group * gcount, unit) * (Math.abs(bitpix) / 8), unit);",
+      "replacement": "return safe(group * gcount, unit) * (Math.abs(bitpix) / 8);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-49",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "return safe(safe(group * gcount, unit) * (Math.abs(bitpix) / 8), unit);",
+      "replacement": "return safe(group * gcount * (Math.abs(bitpix) / 8), unit);",
+      "equivalent": "the last factor is 1 or more, so a product that is not a safe integer stays not safe, and the outer check rejects it with the same message"
+    },
+    {
+      "id": "fr-50",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "(typeof bscale.value !== \"number\" || bscale.value === 0)",
+      "replacement": "(typeof bscale.value !== \"number\")",
+      "equivalent": null
+    },
+    {
+      "id": "fr-51",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "(typeof bscale.value !== \"number\" || bscale.value === 0)",
+      "replacement": "(bscale.value === 0)",
+      "equivalent": null
+    },
+    {
+      "id": "fr-52",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (bzero !== undefined && typeof bzero.value !== \"number\") {",
+      "replacement": "if (bzero !== undefined && typeof bzero.value === \"number\") {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-53",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (blank !== undefined && bitpix > 0 && !(",
+      "replacement": "if (blank !== undefined && !(",
+      "equivalent": null
+    },
+    {
+      "id": "fr-54",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "!(typeof blank.value === \"number\" && Number.isInteger(blank.value))",
+      "replacement": "!(typeof blank.value === \"number\" && Number.isFinite(blank.value))",
+      "equivalent": null
+    },
+    {
+      "id": "fr-55",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "  delete card.unread;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fr-56",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "  delete card.quoted;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fr-57",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (bytes.byteLength < BLOCK_BYTES) {",
+      "replacement": "if (bytes.byteLength <= BLOCK_BYTES) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-58",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const SIMPLE_START = \"SIMPLE  =\";",
+      "replacement": "const SIMPLE_START = \"SIMPLE\";",
+      "equivalent": null
+    },
+    {
+      "id": "fr-59",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (index >= MAX_UNITS) throw",
+      "replacement": "if (index > MAX_UNITS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fr-60",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "\"E_LIMIT\", `the file has more than",
+      "replacement": "\"E_INPUT\", `the file has more than",
+      "equivalent": null
+    },
+    {
+      "id": "fr-61",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (typeof simple.value !== \"boolean\") throw",
+      "replacement": "if (typeof simple.value === \"string\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "fr-62",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (!simple.value) throw new RenderError(\"E_UNSUPPORTED\",",
+      "replacement": "if (!simple.value) throw new RenderError(\"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "fr-63",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (!simple.value) throw",
+      "replacement": "if (simple.value) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fr-64",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (typeof xtension.value !== \"string\") throw",
+      "replacement": "if (typeof xtension.value === \"number\" && false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fr-65",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "kind = EXTENSION_KINDS[xtension.value] ?? \"other\";",
+      "replacement": "kind = EXTENSION_KINDS[xtension.value] ?? \"image\";",
+      "equivalent": null
+    },
+    {
+      "id": "fr-66",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const groups = index === 0 && axes[0] === 0 && findCard(cards, \"GROUPS\")?.value === true;",
+      "replacement": "const groups = index === 0 && findCard(cards, \"GROUPS\")?.value === true;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-67",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "findCard(cards, \"GROUPS\")?.value === true;",
+      "replacement": "findCard(cards, \"GROUPS\")?.value !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-68",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "  if (groups) kind = \"groups\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fr-69",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const counted = index > 0 || groups;",
+      "replacement": "const counted = index > 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-70",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const counted = index > 0 || groups;",
+      "replacement": "const counted = true;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-71",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "readCount(cards, \"PCOUNT\", 0, index) : 0;",
+      "replacement": "readCount(cards, \"PCOUNT\", 1, index) : 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-72",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "readCount(cards, \"GCOUNT\", 1, index) : 1;",
+      "replacement": "readCount(cards, \"GCOUNT\", 0, index) : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-73",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "readCount(cards, \"GCOUNT\", 1, index) : 1;",
+      "replacement": "readCount(cards, \"GCOUNT\", 1, index) : 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-74",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (kind === \"image\") checkScaling(cards, bitpix, index);",
+      "replacement": "checkScaling(cards, bitpix, index);",
+      "equivalent": null
+    },
+    {
+      "id": "fr-75",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const dataOffset = offset + Math.ceil((header.end - offset) / BLOCK_BYTES) * BLOCK_BYTES;",
+      "replacement": "const dataOffset = offset + Math.floor((header.end - offset) / BLOCK_BYTES) * BLOCK_BYTES;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-76",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const left = Math.max(0, bytes.byteLength - dataOffset);",
+      "replacement": "const left = bytes.byteLength - dataOffset;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-77",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (dataBytes > left) {",
+      "replacement": "if (dataBytes >= left) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-78",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "...(typeof name === \"string\" ? { name } : {})",
+      "replacement": "...{ name }",
+      "equivalent": null
+    },
+    {
+      "id": "fr-79",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "offset = dataOffset + Math.ceil(dataBytes / BLOCK_BYTES) * BLOCK_BYTES;",
+      "replacement": "offset = dataOffset + Math.floor(dataBytes / BLOCK_BYTES) * BLOCK_BYTES;",
+      "equivalent": null
+    },
+    {
+      "id": "fr-80",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (offset > bytes.byteLength) {",
+      "replacement": "if (offset >= bytes.byteLength) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-81",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "    if (offset === bytes.byteLength) break;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fr-82",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (!startsWith(bytes, offset, XTENSION)) {",
+      "replacement": "if (startsWith(bytes, offset, XTENSION)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-83",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "const XTENSION = \"XTENSION\";",
+      "replacement": "const XTENSION = \"XTENSIO\";",
+      "equivalent": null
+    },
+    {
+      "id": "fr-84",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "${bytes.byteLength - offset} bytes after unit",
+      "replacement": "${bytes.byteLength} bytes after unit",
+      "equivalent": null
+    },
+    {
+      "id": "fr-85",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "unread.length === 1 ? \"1 card holds\"",
+      "replacement": "unread.length === 0 ? \"1 card holds\"",
+      "equivalent": null
+    },
+    {
+      "id": "fr-86",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "if (unread.length > 0) {",
+      "replacement": "if (unread.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "fr-87",
+      "file": "src/fits/reader.ts",
+      "test": "test/unit/fits-reader.test.ts",
+      "original": "for (const card of header.unread) unread.push({ keyword: card.keyword, unit: index });",
+      "replacement": "for (const card of header.unread) unread.unshift({ keyword: card.keyword, unit: index });",
+      "equivalent": null
+    }
+  ]
+}

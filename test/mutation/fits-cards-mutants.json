@@ -1,0 +1,364 @@
+{
+  "mutants": [
+    {
+      "id": "fc-1",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const keyword = text.slice(0, 8).trimEnd();",
+      "replacement": "const keyword = text.slice(0, 7).trimEnd();",
+      "equivalent": null
+    },
+    {
+      "id": "fc-2",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "text[8] !== \"=\" ||",
+      "replacement": "text[8] === \"=\" ||",
+      "equivalent": null
+    },
+    {
+      "id": "fc-3",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": " || text[9] !== \" \") {",
+      "replacement": ") {",
+      "equivalent": null
+    },
+    {
+      "id": "fc-4",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "if (COMMENT_KEYWORDS.has(keyword) || ",
+      "replacement": "if (",
+      "equivalent": null
+    },
+    {
+      "id": "fc-5",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "new Set([\"COMMENT\", \"HISTORY\", \"\"])",
+      "replacement": "new Set([\"COMMENT\", \"HISTORY\"])",
+      "equivalent": null
+    },
+    {
+      "id": "fc-6",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "new Set([\"COMMENT\", \"HISTORY\", \"\"])",
+      "replacement": "new Set([\"COMMENT\", \"\"])",
+      "equivalent": null
+    },
+    {
+      "id": "fc-7",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "new Set([\"COMMENT\", \"HISTORY\", \"\"])",
+      "replacement": "new Set([\"HISTORY\", \"\"])",
+      "equivalent": null
+    },
+    {
+      "id": "fc-8",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return withComment({ keyword }, text.slice(8).trim());",
+      "replacement": "return withComment({ keyword }, text.slice(9).trim());",
+      "equivalent": null
+    },
+    {
+      "id": "fc-9",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "let at = start + 1;",
+      "replacement": "let at = start;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-10",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "} else if (field[at + 1] === \"'\") {",
+      "replacement": "} else if (field[at + 2] === \"'\") {",
+      "equivalent": null
+    },
+    {
+      "id": "fc-11",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "      text += \"'\";\n      at += 2;",
+      "replacement": "      text += \"'\";\n      at += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-12",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return { text: text.trimEnd(), end: at + 1 };",
+      "replacement": "return { text: text, end: at + 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "fc-13",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return { text: text.trimEnd(), end: at + 1 };",
+      "replacement": "return { text: text.trim(), end: at + 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "fc-14",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return { text: text.trimEnd(), end: at + 1 };",
+      "replacement": "return { text: text.trimEnd(), end: at };",
+      "equivalent": null
+    },
+    {
+      "id": "fc-15",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "while (at < field.length && field[at] === \" \") at += 1;",
+      "replacement": "while (at < field.length && field[at] !== \" \") at += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-16",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return text.startsWith(\"/\") ? text.slice(1).trim() : text;",
+      "replacement": "return text.startsWith(\"/\") ? text.slice(1) : text;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-17",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return text.startsWith(\"/\") ? text.slice(1).trim() : text;",
+      "replacement": "return text;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-18",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "if (comment !== \"\") target.comment = comment;",
+      "replacement": "target.comment = comment;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-19",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "\"E_INPUT\", `${where}: the string of ${keyword} has no closing quote`",
+      "replacement": "\"E_LIMIT\", `${where}: the string of ${keyword} has no closing quote`",
+      "equivalent": null
+    },
+    {
+      "id": "fc-20",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const slash = field.indexOf(\"/\");",
+      "replacement": "const slash = field.lastIndexOf(\"/\");",
+      "equivalent": null
+    },
+    {
+      "id": "fc-21",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const token = (slash < 0 ? field : field.slice(0, slash)).trim();",
+      "replacement": "const token = (slash <= 0 ? field : field.slice(0, slash)).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "fc-22",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "slash < 0 ? \"\" : field.slice(slash + 1).trim());",
+      "replacement": "slash < 0 ? \"\" : field.slice(slash).trim());",
+      "equivalent": null
+    },
+    {
+      "id": "fc-23",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "  if (token === \"\") return out;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fc-24",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return { ...out, value: token === \"T\" };",
+      "replacement": "return { ...out, value: token === \"F\" };",
+      "equivalent": null
+    },
+    {
+      "id": "fc-25",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "if (token === \"T\" || token === \"F\")",
+      "replacement": "if (token === \"T\")",
+      "equivalent": null
+    },
+    {
+      "id": "fc-26",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const INTEGER = /^[+-]?\\d+$/;",
+      "replacement": "const INTEGER = /^[+-]?\\d+/;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-27",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return Number.isSafeInteger(value) ?",
+      "replacement": "return Number.isInteger(value) ?",
+      "equivalent": null
+    },
+    {
+      "id": "fc-28",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "(?:[EDed][+-]?\\d+)?$/;",
+      "replacement": "(?:[Ee][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-29",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "(?:[EDed][+-]?\\d+)?$/;",
+      "replacement": "(?:[ED][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-30",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const REAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)",
+      "replacement": "const REAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d*)",
+      "equivalent": "the new matches are a point with no digit, with or without a sign and an exponent; Number gives NaN for each, so the value stays as text with the mark unread, as before"
+    },
+    {
+      "id": "fc-31",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const value = Number(token.replace(/[Dd]/, \"E\"));",
+      "replacement": "const value = Number(token);",
+      "equivalent": null
+    },
+    {
+      "id": "fc-32",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return Number.isFinite(value) ? { ...out, value }",
+      "replacement": "return true ? { ...out, value }",
+      "equivalent": null
+    },
+    {
+      "id": "fc-33",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "  return { ...out, value: token, unread: true };\n}",
+      "replacement": "  return { ...out, value: token };\n}",
+      "equivalent": null
+    },
+    {
+      "id": "fc-34",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "previous.quoted !== true || ",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fc-35",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "!previous.value.endsWith(\"&\")) return false;",
+      "replacement": "false) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-36",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "  if (text.slice(0, 8) !== \"CONTINUE\") return false;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fc-37",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "  if (field[start] !== \"'\") return false;\n  const quoted = readQuoted(field, start);\n  if (quoted === undefined) throw new RenderError(\"E_INPUT\", `${where}: the string of CONTINUE",
+      "replacement": "  const quoted = readQuoted(field, start);\n  if (quoted === undefined) throw new RenderError(\"E_INPUT\", `${where}: the string of CONTINUE",
+      "equivalent": null
+    },
+    {
+      "id": "fc-38",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "\"E_INPUT\", `${where}: the string of CONTINUE has no closing quote`",
+      "replacement": "\"E_LIMIT\", `${where}: the string of CONTINUE has no closing quote`",
+      "equivalent": null
+    },
+    {
+      "id": "fc-39",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "const joined = previous.value.slice(0, -1) + quoted.text;",
+      "replacement": "const joined = previous.value + quoted.text;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-40",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "if (joined.length > MAX_STRING_CHARS) {",
+      "replacement": "if (joined.length >= MAX_STRING_CHARS) {",
+      "equivalent": null
+    },
+    {
+      "id": "fc-41",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "\"E_LIMIT\", `${where}: the string of ${previous.keyword} has more than",
+      "replacement": "\"E_INPUT\", `${where}: the string of ${previous.keyword} has more than",
+      "equivalent": null
+    },
+    {
+      "id": "fc-42",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "export const MAX_STRING_CHARS = 65536;",
+      "replacement": "export const MAX_STRING_CHARS = 65535;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-43",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "previous.comment === undefined ? comment : `${previous.comment} ${comment}`;",
+      "replacement": "previous.comment === undefined ? comment : `${comment} ${previous.comment}`;",
+      "equivalent": null
+    },
+    {
+      "id": "fc-44",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "if (comment !== \"\") previous.comment = previous.comment",
+      "replacement": "previous.comment = previous.comment",
+      "equivalent": null
+    },
+    {
+      "id": "fc-45",
+      "file": "src/fits/cards.ts",
+      "test": "test/unit/fits-cards.test.ts",
+      "original": "return withComment({ keyword, value: quoted.text, quoted: true }, commentAfter(field.slice(quoted.end)));",
+      "replacement": "return withComment({ keyword, value: quoted.text }, commentAfter(field.slice(quoted.end)));",
+      "equivalent": null
+    }
+  ]
+}

@@ -37,6 +37,7 @@ const FORMAT: Record<InputType, OutputFormat> = {
   brep: "glb",
   stl: "glb",
   glb: "stl",
+  fits: "json",
   cad: "glb",
   html: "md",
   markdown: "html",

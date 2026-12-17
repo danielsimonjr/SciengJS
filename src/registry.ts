@@ -231,6 +231,10 @@ export const DEFAULT_REGISTRY: Registry = {
   "mathml:pdf": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("math/backend-mathml-pdf") },
   "mathml:webp": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "mathml:jpeg": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "fits:json": { backend: "fits/structure", moduleUrl: backendUrl("fits/backend-json") },
+  "fits:png": { backend: "fits/png", moduleUrl: backendUrl("fits/backend-png") },
+  "fits:webp": { backend: "fits/png+browser/chromium", moduleUrl: backendUrl("fits/backend-image") },
+  "fits:jpeg": { backend: "fits/png+browser/chromium", moduleUrl: backendUrl("fits/backend-image") },
 };
 
 /** Builds the registry key of a pair. */

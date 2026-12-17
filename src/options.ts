@@ -4,6 +4,8 @@ import { describeNumber, inRange, type NumberRange } from "./range.ts";
 import { TABLE_TYPES } from "./plot/table.ts";
 import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "./plot/touchstone.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
+import { MAX_UNITS } from "./fits/reader.ts";
+import { STRETCHES } from "./fits/stretch.ts";
 import type { RenderOptions } from "./types.ts";
 
 /** An option that is true or false. */
@@ -133,6 +135,15 @@ const VCD = {
   from: num({ ...TIME, min: 0 }, "The first time of the window, in the time units of the dump. The default is the first time of the dump."),
   to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
   step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
+} as const;
+/** The options of an image of a FITS file. */
+const FITS_IMAGE = {
+  hdu: num({ integer: true, min: 0, max: MAX_UNITS - 1 }, "The index of the unit that holds the image. The primary unit is 0. The default is the first unit with an image of two or three axes."),
+  plane: num({ integer: true, min: 1 }, "The plane of a cube, from 1. The default is 1."),
+  stretch: oneOf(STRETCHES, "The curve from a pixel value to a grey level. The default is `linear`."),
+  min: num({}, "The pixel value that draws black. The default is a percentile of the pixel values."),
+  max: num({}, "The pixel value that draws white. The default is a percentile of the pixel values."),
+  percentile: num({ min: 50, minExclusive: true, max: 100 }, "The percentile of the pixel values that draws white. The value 100 less this number gives the percentile that draws black. The default is 99.5."),
 } as const;
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
@@ -311,6 +322,10 @@ export const OPTION_TABLE = freezeDeep({
   "stl:pdf": DRAWING,
   "glb:svg": DRAWING,
   "glb:pdf": DRAWING,
+  "fits:png": FITS_IMAGE,
+  "fits:webp": { ...FITS_IMAGE, quality: QUALITY },
+  "fits:jpeg": { ...FITS_IMAGE, quality: QUALITY },
+  "fits:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
   "cad:webp": { ...MODEL_PNG, quality: QUALITY },

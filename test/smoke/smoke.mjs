@@ -262,6 +262,23 @@ try {
 if (vcdCode !== "E_INPUT line 6") throw new Error("a vcd source with a nine-state value must reject with E_INPUT on line 6, got " + vcdCode);
 const vcdCheck = await check({ type: "vcd", source: vcdSource + "#11\\nU!\\n" }, {});
 if (vcdCheck.diagnostics.length !== 1 || vcdCheck.diagnostics[0].line !== 6 || vcdCheck.diagnostics[0].column !== 1) throw new Error("the check of a vcd source returned no position");
+const fits = await import("@danielsimonjr/sciengjs/fits");
+if (typeof fits.readFits !== "function" || typeof fits.writeGreyPng !== "function") throw new Error("the fits subpath did not load");
+// A FITS file of one block of header and one block of data: 2 by 2 pixels of 8 bits. Row 1 is 0 and 10, row 2 is 20 and 30.
+const fitsCard = (text) => text.padEnd(80, " ");
+const fitsHeader = ["SIMPLE  =                    T", "BITPIX  =                    8", "NAXIS   =                    2", "NAXIS1  =                    2", "NAXIS2  =                    2", "END"].map(fitsCard).join("").padEnd(2880, " ");
+const fitsSource = new Uint8Array(5760);
+fitsSource.set(Buffer.from(fitsHeader, "latin1"));
+fitsSource.set([0, 10, 20, 30], 2880);
+const fitsPng = await render({ type: "fits", source: fitsSource, format: "png", options: { percentile: 100 } }, {});
+const { inflateSync: fitsInflate } = await import("node:zlib");
+const fitsIdat = fitsInflate(fitsPng.bytes.subarray(41, 41 + new DataView(fitsPng.bytes.buffer, fitsPng.bytes.byteOffset).getUint32(33)));
+if (fitsPng.mime !== "image/png" || [...fitsIdat].join(",") !== "0,170,255,0,0,85") throw new Error("fits to png returned the rows " + [...fitsIdat].join(","));
+const fitsJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsSource, format: "json" }, {})).bytes));
+if (fitsJson.schema !== "fits" || fitsJson.units[0].axes.join(",") !== "2,2" || fitsJson.units[0].cards.length !== 5) throw new Error("fits to json returned " + JSON.stringify(fitsJson));
+const fitsCheck = await check({ type: "fits", source: fitsSource.subarray(0, 2881) }, {});
+if (fitsCheck.diagnostics.length !== 1 || fitsCheck.diagnostics[0].code !== "E_INPUT") throw new Error("check of a cut fits file returned " + JSON.stringify(fitsCheck));
+if (STRUCTURE_SCHEMAS.fits.properties.schema.const !== "fits") throw new Error("the package did not ship the fits schema");
 const tex = await import("@danielsimonjr/sciengjs/tex");
 if (!Array.isArray(tex.BUNDLES) || tex.BUNDLES.length !== ${JSON.parse(readFileSync(join(repo, "src", "tex", "bundles.json"), "utf8")).length} || typeof tex.detectBundles !== "function") throw new Error("the tex subpath did not load with its bundle list");
 const texLibraries = tex.knownLibraries();
@@ -355,7 +372,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 52) throw new Error("capabilities must report 52 webp and jpeg pairs, got " + images.length);
+if (images.length !== 54) throw new Error("capabilities must report 54 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

@@ -66,6 +66,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   brep: () => bytes("mesh/cylinder1.brep"),
   stl: () => bytes("stl/box-ascii.stl"),
   glb: () => bytes("glb/two-nodes.glb"),
+  fits: () => bytes("fits/bitpix16.fits"),
   cad: () => text("cad/plate-bore.json"),
   html: () => REMOTE_PAGE,
   markdown: () => REMOTE_DOCUMENT,

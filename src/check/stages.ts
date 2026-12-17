@@ -15,7 +15,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "touchstone", "newick", "vcd", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "touchstone", "newick", "vcd", "cad", "fits"] as const satisfies readonly InputType[];
+
+/** The checked input types whose source is bytes. */
+type ByteCheckedType = "fits";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -153,7 +156,18 @@ const checkCadSource: StageCheck = async (source, limits) => {
   parseCadDocument(source, { maxNodes: limits.maxCadNodes, maxFacets: limits.maxCadFacets });
 };
 
-const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
+/** The reader of one stage whose source is bytes. */
+type ByteCheck = (source: Uint8Array, limits: CheckLimits, findings: Findings) => Promise<void>;
+
+/** The reader of the FITS stage reads the headers and checks the size of each data unit. It reads no pixel and stops at the first fault. */
+const checkFitsSource: ByteCheck = async (source, _limits, findings) => {
+  const { readFits } = await import("../fits/reader.ts");
+  findings.warnings.push(...readFits(source).warnings);
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource };
+
+const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedType>, StageCheck> = {
   dot: checkDotSource,
   mermaid: checkMermaidSource,
   math: checkMathSource,
@@ -181,18 +195,23 @@ function lineOf(error: RenderError): number {
 }
 
 /**
- * Checks one text source with the reader of its stage and returns the diagnostics. No output is made. A fault of the
+ * Checks one source with the reader of its stage and returns the diagnostics. A text source goes to the reader of a
+ * text stage, and a byte source goes to the reader of a byte stage. A source of the other kind has no reader. No output is made. A fault of the
  * source is an `error` diagnostic: each fault that a reader collects, then the fault that stops the reader, in the
  * order of their source lines. Each warning of the reader follows as a `W_STAGE` diagnostic. A thrown value that is
  * not a fault of the source passes through, so the worker maps it as it does for a render.
  */
-export async function checkSource(type: InputType, source: string, limits: CheckLimits): Promise<Diagnostic[]> {
-  const stage = (STAGE_CHECKS as Partial<Record<InputType, StageCheck>>)[type];
+export async function checkSource(type: InputType, source: string | Uint8Array, limits: CheckLimits): Promise<Diagnostic[]> {
+  const textStage = (STAGE_CHECKS as Partial<Record<InputType, StageCheck>>)[type];
+  const byteStage = (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
+  let stage: ((findings: Findings) => Promise<Diagnostic | undefined | void>) | undefined;
+  if (typeof source === "string" && textStage !== undefined) stage = (findings) => textStage(source, limits, findings);
+  if (typeof source !== "string" && byteStage !== undefined) stage = (findings) => byteStage(source, limits, findings);
   if (stage === undefined) return [noCheck(type)];
   const findings: Findings = { errors: [], warnings: [] };
   let note: Diagnostic | undefined;
   try {
-    note = (await stage(source, limits, findings)) ?? undefined;
+    note = (await stage(findings)) ?? undefined;
   } catch (error) {
     if (!isRenderError(error) || !isSourceFault(error)) throw error;
     findings.errors.push(error);

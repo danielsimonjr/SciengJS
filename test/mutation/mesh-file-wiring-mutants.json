@@ -52,16 +52,16 @@
       "id": "mw-7",
       "file": "src/types.ts",
       "test": "test/unit/mesh-file-render.test.ts",
-      "original": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"glb\"];",
-      "replacement": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\"];",
+      "original": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"fits\"];",
+      "replacement": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"fits\"];",
       "equivalent": null
     },
     {
       "id": "mw-8",
       "file": "src/types.ts",
       "test": "test/unit/mesh-file-render.test.ts",
-      "original": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"glb\"];",
-      "replacement": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"glb\"];",
+      "original": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"fits\"];",
+      "replacement": "readonly InputType[] = [\"step\", \"iges\", \"brep\", \"glb\", \"fits\"];",
       "equivalent": null
     },
     {

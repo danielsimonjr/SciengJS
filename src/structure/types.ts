@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of seven schemas.
- * The package ships the same seven schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of eight schemas.
+ * The package ships the same eight schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the seven schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the eight schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -282,5 +282,35 @@ export interface WaveformStructure {
   signals: WaveformSignal[];
 }
 
+/** One card of a FITS header. A comment card has no value. */
+export interface FitsCardStructure {
+  keyword: string;
+  value?: string | number | boolean;
+  comment?: string;
+}
+
+/** One header and data unit of a FITS file. */
+export interface FitsUnitStructure {
+  /** The position of the unit. The primary unit has the index 0. */
+  index: number;
+  kind: "image" | "table" | "bintable" | "groups" | "other";
+  /** The value of EXTNAME, when the header has it as a string. */
+  name?: string;
+  bitpix: number;
+  /** The axis lengths: NAXIS1 is first. */
+  axes: number[];
+  /** The byte count of the data, with no padding. */
+  dataBytes: number;
+  cards: FitsCardStructure[];
+}
+
+/** The `fits` schema: the output of fits. The list holds the units in the order of the file. */
+export interface FitsStructure {
+  schema: "fits";
+  version: typeof STRUCTURE_VERSION;
+  source: "fits";
+  units: FitsUnitStructure[];
+}
+
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure;

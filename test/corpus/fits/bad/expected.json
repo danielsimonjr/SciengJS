@@ -1,0 +1,62 @@
+{
+  "short.fits": {
+    "code": "E_INPUT",
+    "message": "a FITS file has 2880 bytes or more; the source has 800"
+  },
+  "not-fits.fits": {
+    "code": "E_INPUT",
+    "message": "the source is not a FITS file: the first card does not start with SIMPLE  ="
+  },
+  "simple-false.fits": {
+    "code": "E_UNSUPPORTED",
+    "message": "unit 0: the file does not conform to the FITS standard (SIMPLE is F)"
+  },
+  "tab-in-header.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0, card 4: the byte 9 at column 10 is not a printable ASCII character"
+  },
+  "no-end.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0: the header has no END card before the end of the file"
+  },
+  "bitpix-24.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0, card 2: BITPIX must be 8, 16, 32, 64, -32 or -64; it is 24"
+  },
+  "naxis-order.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0, card 2: the card must be BITPIX; it is NAXIS"
+  },
+  "no-naxis2.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0, card 5: the card must be NAXIS2; the header ends"
+  },
+  "negative-axis.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0, card 4: NAXIS1 must be an integer that is not negative; it is -4"
+  },
+  "cut-data.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0: the data needs 8 bytes; the file has 7 bytes after the header"
+  },
+  "huge-axes.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0: the data needs 8000000000000 bytes; the file has 0 bytes after the header"
+  },
+  "unsafe-size.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0: the byte count of the data is not a safe integer"
+  },
+  "open-string.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0, card 4: the string of OBJECT has no closing quote"
+  },
+  "bscale-zero.fits": {
+    "code": "E_INPUT",
+    "message": "unit 0: BSCALE must be a number that is not 0; it is 0"
+  },
+  "bad-extension.fits": {
+    "code": "E_INPUT",
+    "message": "unit 1: PCOUNT must be an integer that is not negative; it is -1"
+  }
+}

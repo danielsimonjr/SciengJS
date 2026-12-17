@@ -80,6 +80,16 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "vcd", source: "", format: "svg", options: { from: "0" } });
   // @ts-expect-error a list of signals given as an array
   void render({ type: "vcd", source: "", format: "pdf", options: { signals: ["a"] } });
+  // fits
+  void render({ type: "fits", source: new Uint8Array(0), format: "png", options: { hdu: 1, plane: 2, stretch: "asinh", min: 0, max: 1, percentile: 99 } });
+  void render({ type: "fits", source: new Uint8Array(0), format: "webp", options: { stretch: "log", quality: 80 } });
+  void render({ type: "fits", source: new Uint8Array(0), format: "json", options: {} });
+  // @ts-expect-error a stretch that the option does not allow
+  void render({ type: "fits", source: new Uint8Array(0), format: "png", options: { stretch: "cube" } });
+  // @ts-expect-error the png pair of fits takes no scale
+  void render({ type: "fits", source: new Uint8Array(0), format: "png", options: { scale: 2 } });
+  // @ts-expect-error the json pair takes no option
+  void render({ type: "fits", source: new Uint8Array(0), format: "json", options: { hdu: 0 } });
   // bpmn
   void render({ type: "bpmn", source: "", format: "png", options: { scale: 2 } });
   // @ts-expect-error bpmn:svg takes no option
