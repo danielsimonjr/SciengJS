@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Roadmap: 3D documents. The roadmap has a fourth table, "3D documents", with ranks 39 to 41. They are U3D output (#266), PRC output (#267) and a 3D PDF (#268). The owner asked for the three items. No rank has code. The README roadmap table has one row for the three ranks. Each issue has a problem statement, an execution plan, a progress list and the gates. A 3D PDF shows its model in Adobe Acrobat and Acrobat Reader only. Most other viewers show the poster image. The issues say so.
+- five-axis (Roadmap: 3D documents). Speed: no change. Stability: no code changes. Reliability: each issue requires a check in a second tool by a person, because no viewer in the CI shows a 3D annotation. Security: the 3D PDF issue forbids JavaScript and actions in the file, with a test. Maintainability: the fourth table follows the form of the third table.
+
 - [x] README format tables. A check of the README against the code found two stale tables. The table "Supported pairs" was correct: 46 input types and 316 pairs, the same as `src/pairs.ts`. The engine table at the top had no row for 23 input types. Its `json` row named only some types. The roadmap table had no row for CSV and TSV or for the mesh files STL, glb, OBJ and 3MF. It also had no row for the planned binary formats. Its structure output row named 15 of the 27 types with a `json` pair. Each row now has the facts of its section of the README and of the code.
 - five-axis (README format tables). Speed: no change. Stability: no code changes. Reliability: a script compared the pairs table with `src/pairs.ts`, row by row, and found no difference. Security: no change. Maintainability: the engine table now names each input type, so a reader finds the engine of each type in one place.
 
