@@ -14622,7 +14622,8 @@ modules:
     test/scripts/check-installed.test.mjs:
       externalDependencies:
         - bun:test
-      nodeDependencies: []
+      nodeDependencies:
+        - node:path
       internalDependencies:
         - file: scripts/check-installed.mjs
           imports:
@@ -25781,7 +25782,7 @@ statistics:
   totalTypeScriptFiles: 953
   totalSourceFiles: 953
   totalModules: 3
-  totalLinesOfCode: 139593
+  totalLinesOfCode: 139595
   totalExports: 3012
   entryRoots: 361
   reachableFiles: 362

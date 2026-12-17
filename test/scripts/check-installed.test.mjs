@@ -1,6 +1,7 @@
 // Tests of the install check of a published version (step 15 of the release procedure). The tests give the check a
 // fake io, so no test installs a package or reads the registry.
 import { describe, expect, test } from "bun:test";
+import path from "node:path";
 import { checkProbe, cleanEnv, parseVersion, runCheck, USAGE } from "../../scripts/check-installed.mjs";
 
 const CORE = "scieng-tex-core.sctb";
@@ -87,7 +88,8 @@ describe("the check", () => {
       "ok    render: dot to svg and tikz to svg, with the core bundle from the release URL",
     ]);
     expect(io.calls.install).toEqual([["/tmp/app", "@danielsimonjr/sciengjs@1.3.0"]]);
-    expect(io.calls.probe).toEqual([["/tmp/app", "/tmp/app/cache"]]);
+    // The cache folder uses the path separator of the system.
+    expect(io.calls.probe).toEqual([["/tmp/app", path.join("/tmp/app", "cache")]]);
     expect(io.calls.remove).toEqual(["/tmp/app"]);
   });
 
