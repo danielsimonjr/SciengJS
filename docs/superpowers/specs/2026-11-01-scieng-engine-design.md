@@ -62,6 +62,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
+| `dmn` | the DMN XML subset of section "DMN" | json, md | dmn |
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
 | `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
 | `graphml`, `gexf` | the same sources | pdf | browser |
@@ -268,13 +269,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson` and `scxml` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson`, `scxml` and `dmn` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The nine schemas
+#### The ten schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -289,8 +290,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`, see section "FITS structure output" |
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` |
+| `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits` or `map`. The root export has the TypeScript types of the nine schemas, and the object `STRUCTURE_SCHEMAS` with the nine schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map` or `decision`. The root export has the TypeScript types of the ten schemas, and the object `STRUCTURE_SCHEMAS` with the ten schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -409,7 +411,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits` or `map` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map` or `decision` |
 
 ## Stages
 
@@ -1662,9 +1664,9 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 
 ### DMN
 
-- The input type `dmn` takes a DMN file as XML text. The outputs are `svg`, `png` and `pdf`.
+- The input type `dmn` takes a DMN file as XML text. The picture outputs are `svg`, `png` and `pdf`. The data outputs are `json` and `md`.
 - The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
-- This increment holds parts 1 and 2 of the feature: the decision requirements diagram and the decision table.
+- The stage holds the three parts of the feature: the requirements diagram, the decision table, and the outputs `json` and `md`.
 - A DMN file has two views. The requirements diagram shows the decisions and what each decision needs. A decision table shows the rules of one decision.
 - Decisions of this increment. The owner can change each decision:
   - The owner asked for the feature. That request is the record of the demand.
@@ -1780,7 +1782,10 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - Each case below gives one warning, and the render continues:
   - an `aggregation` on a hit policy that is not `COLLECT`: the engine ignores it;
   - a `preferredOrientation` that is not `Rule-as-Row`: the engine draws each rule as a row.
-- The mapper ignores the allowed values of a column (`inputValues`, `outputValues`), the `typeRef` of a column and the `description` of a rule.
+- The mapper ignores the allowed values of a column (`inputValues`, `outputValues`) and the `description` of a rule.
+- The mapper reads the type reference of a column: the `typeRef` of an `inputExpression` and the `typeRef` of an `output`.
+  - The drawing does not show a type reference. The output `json` holds it.
+  - A type reference is a header text. Thus a type reference over the limit of a cell rejects with `E_LIMIT`, for each output format.
 - The pdf of a table has the size of the table. A side over 16384 CSS pixels rejects with `E_LIMIT` before the browser starts.
 
 #### The DMN options
@@ -1803,7 +1808,102 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
   - `view` `table` with no `decision`, when the number of decision tables of the file is not 1.
 - The `png`, `webp` and `jpeg` pairs add `scale`, and `webp` and `jpeg` add `quality`, as for the `bpmn` input.
 - The pair table gives the stage `graph` to the `svg` and `png` pairs, also for a decision table. Thus the type needs the graph stage.
-- Part 3 of the feature is not in this increment: the output `json` and the output `md`.
+- The pairs `dmn:json` and `dmn:md` take the option `decision` only. Each other option rejects with `E_INPUT`.
+
+#### DMN structure output
+
+- The pair `dmn:json` gives the `decision` schema of the structure output. The field `source` is `dmn`.
+- The stage of the pair is `dmn`. The pair loads no graph engine, starts no browser and runs no layout.
+- The output uses the mapper of the drawing. Thus a file that rejects for `svg` rejects for `json` with the same error and the same position.
+- The limits of a table apply as for the drawing: the rules, the columns and the length of a text.
+- The field `name` holds the name of the `definitions`. The field is absent when the file gives no name.
+- The field `nodes` holds each node of the requirements diagram, in the order of the file:
+
+| Field | Content |
+|---|---|
+| `id` | the `id` of the file. The field is absent when the element has no `id`. |
+| `name` | the name of the file, or its `id`, or the empty text |
+| `kind` | `decision`, `inputData`, `businessKnowledgeModel` or `knowledgeSource` |
+
+- The field `edges` holds each requirement that the drawing shows as an arrow:
+
+| Field | Content |
+|---|---|
+| `source` | the position in `nodes` of the node that is necessary, from 0 |
+| `target` | the position in `nodes` of the node that holds the requirement, from 0 |
+| `kind` | `information`, `knowledge` or `authority` |
+
+- An edge names a node by its position, because a node can have no `id`.
+- The field `tables` holds one entry for each decision that has a decision table, in the order of the file:
+
+| Field | Content |
+|---|---|
+| `node` | the position in `nodes` of the decision, from 0 |
+| `hitPolicy` | the name of the hit policy, for example `UNIQUE` or `RULE ORDER` |
+| `aggregation` | `SUM`, `COUNT`, `MIN` or `MAX`. The field is present only for the hit policy `COLLECT` with an aggregation. |
+| `inputs` | each input: `label`, `expression` and `typeRef`. An empty text is absent. |
+| `outputs` | each output: `label`, `name` and `typeRef`. An empty text is absent. |
+| `annotations` | the name of each annotation column. A column with no name has the empty text. |
+| `rules` | each rule: `inputs`, `outputs` and `annotations`, each a list of texts |
+
+- Each entry of a rule is the text of the file, with no white space at its ends. An empty input entry is the empty text, not the mark `-`.
+- The engine never evaluates a FEEL expression, also for this output. A test holds that the entry `1 + 1` is the text `1 + 1`.
+- The option `decision` selects one decision by its `id`. The field `tables` then holds only the table of that decision.
+  - The fields `nodes` and `edges` hold the whole graph also with the option. Thus each position is the same with and without the option.
+  - A `decision` that names no decision, or a decision with no decision table, rejects with `E_INPUT`, as for the drawing.
+- Without the option, the output holds each table of the file. The option `view` is not an option of this pair.
+- Each string goes through the forbidden-character rule, and the render then gives the warning of that rule. The warnings of the mapper are also in the result.
+- An output over `maxMemoryMb` rejects with `E_LIMIT`.
+- Decisions of this output. The owner can change each decision:
+  - The schema is a new schema with the name `decision`. The `graph` schema has no field for a table.
+  - An edge names its nodes by position and not by `id`.
+  - The option `decision` limits the tables and never the graph.
+
+#### DMN Markdown output
+
+- The pair `dmn:md` gives one Markdown document as UTF-8 text. The MIME type is `text/markdown`. The stage of the pair is `dmn`.
+- The output uses the mapper of the drawing, with the same rejections and the same limits of a table.
+- The writer is `src/dmn/md.ts`. The document has these parts, in this order, with one empty line between two parts:
+  - A heading of level 1 with the name of the `definitions`. A file with no name gives the heading `Decision model`.
+  - One section for each decision that has a decision table, in the order of the file.
+  - A section has a heading of level 2, the line of the hit policy and one pipe table.
+  - A heading of level 2 with the text `Requirements`, and one bullet line for each requirement.
+- The heading of a decision holds its name. A decision with no name and no `id` gives the text `(no name)`.
+- The line of the hit policy is `Hit policy: ` and the name of the policy. An aggregation follows in parentheses, for example `Hit policy: COLLECT (SUM)`.
+- The pipe table has one header row, one divider row and one row for each rule:
+  - The first header cell is `#`. The first cell of a rule row is the number of the rule, from 1.
+  - The header cell of an input is `in: ` and its label. When the label and the expression are different, the expression follows in parentheses.
+  - An input with no label shows its expression. An input with no label and no expression gives the cell `in`.
+  - The header cell of an output is `out: ` and its label. When the label and the name are different, the name follows in parentheses.
+  - An output with no label shows its name. An output with no label and no name gives the cell `out`.
+  - The header cell of an annotation column is `note: ` and its name. A column with no name gives the cell `note`.
+  - Markdown has no second header row. Thus the prefixes `in`, `out` and `note` tell the three groups of columns apart.
+  - An input entry with no text shows `-`, as in the drawing. An output entry or an annotation with no text gives an empty cell.
+  - A rule with fewer annotation entries than the table has annotation columns gets empty cells.
+  - The document does not show a type reference.
+- A bullet line of a requirement names the node that holds the requirement, then the necessary node, then the kind in parentheses.
+  - An example is `- decision Rate requires input data Order (information)`.
+  - The words of the four node kinds are `decision`, `input data`, `business knowledge model` and `knowledge source`.
+  - The section is absent when the document has no requirement to list.
+- The option `decision` selects one decision by its `id`. The document then holds the table of that decision only.
+  - The section `Requirements` then lists only the requirements that this decision holds.
+  - A `decision` that names no decision, or a decision with no decision table, rejects with `E_INPUT`, as for the drawing.
+- Each text of the file goes through the escape routine `escapeDmnMarkdown` of `src/dmn/md.ts`:
+  - Each line end and each tab becomes one space. Thus a text never ends a table row and never starts a block.
+  - The routine removes the spaces at the start and at the end of the text.
+  - A backslash goes before each of these characters: `\`, `` ` ``, `*`, `_`, `[`, `]`, `<`, `|`, `&`, `~` and `#`.
+  - Thus a `|` does not divide a cell, a backtick does not open code, and a `<` does not open an HTML element.
+  - Thus a `[` does not open a link, and a `&` does not start a character reference.
+- The output holds no raw HTML, also no `<br>`. A line end of a cell shows as a space.
+- The engine never evaluates a FEEL expression, also for this output. A test holds that the entry `1 + 1` shows as `1 + 1`.
+- The document does not cut a text. The limit of a cell applies to each text before the writer starts.
+- The whole document goes through the forbidden-character rule, and the render then gives the warning of that rule.
+- An output over `maxMemoryMb`, in UTF-8 bytes, rejects with `E_LIMIT`.
+- A text that has the form of a web address stays as text. Some Markdown viewers show such a text as a link to that same address.
+- Decisions of this output. The owner can change each decision:
+  - A line end becomes a space and not `<br>`. Thus the document needs no raw HTML.
+  - The escape adds a backslash to more characters than a pipe table needs. Thus a cell cannot write markup into the page of a viewer.
+  - The document lists the tables only. A decision with other logic is only in the section `Requirements`.
 - The namespaces of DMN 1.4 and DMN 1.5 are not in this increment. A file of those versions rejects with the list of the three namespaces.
 
 ### GraphML and GEXF
