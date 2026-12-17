@@ -65,6 +65,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
 | `scxml` | the State Chart XML subset of section "SCXML" | svg, png, pdf, json | graph |
 | `cmmn` | the CMMN 1.1 XML subset of section "CMMN" | svg, png, pdf, json | graph |
+| `modelica` | the Modelica subset of section "Modelica" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
 | `dxf` | one ASCII DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
@@ -102,7 +103,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "cmmn" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "cmmn" | "modelica" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
@@ -199,6 +200,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | GraphML reader and GEXF reader | the line of the element that the message names | the position of the `<` of that element. A fault of the XML text has the position that the XML reader gives. A limit of a layout engine and a fault of an option have no position. |
 | SCXML mapper | the line of the element that the message names. A bad target gives the line of its `transition`. | the `<` of that element. An error of the XML reader has the position that the BPMN row gives. |
 | CMMN mapper | the line of the element that the message names. A bad reference gives the line of the element that holds the reference. | the `<` of that element. An error of the XML reader has the position that the BPMN row gives. |
+| Modelica tokenizer and parser | the line of the token where the reader stops. A fault of a `connect` gives the line of its reference. | the column of that token. A fault at the end of the source has the position of the last token. |
 | Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
 | TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
 | TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
@@ -245,6 +247,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `bpmn` | The XML reader, the BPMN mapper and the reader of the positions, with no layout. | One. The reader stops at the first fault. | A warning that only the layout or the SVG writer gives. |
 | `scxml` | The XML reader and the SCXML mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `cmmn` | The XML reader and the CMMN mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
+| `modelica` | The tokenizer and the parser with the checks of each class. | One. The parser stops at the first fault. | A fault of an option, for example a `class` that names no class, and a fault of the placement layout. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
 | `dxf` | The reader of the DXF groups and the block expansion, with no layout. | One. The reader stops at the first fault. | A fault of the option `layers`, and a drawing with no entity to draw. |
@@ -290,7 +293,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -302,7 +305,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 
 | Schema | Inputs | Content |
 |---|---|---|
-| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf`, `scxml`, `cmmn` | `directed`, `nodes`, `edges` and `groups` |
+| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf`, `scxml`, `cmmn`, `modelica` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
 | `plot` | `plot`, `csv`, `tsv`, `touchstone`, `jcamp` | `traces` and `axes`; for `jcamp`, also `records` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
@@ -322,7 +325,7 @@ A field named `line` is the one-based source line of the item. A field that the 
 
 The `graph` schema:
 
-- `directed` is true when the edges have a direction. `name` is the name of the graph, when the source gives one. `diagram` is `class` or `state` for a Mermaid source, and the view for a SysML source. `direction` is the rank direction of a Mermaid source.
+- `directed` is true when the edges have a direction. `name` is the name of the graph, when the source gives one. `diagram` is `class` or `state` for a Mermaid source, and the view for a SysML source and for a Modelica source. `direction` is the rank direction of a Mermaid source.
 - A node has an `id`. The optional fields are `label`, `kind`, `members` (the text rows of a class or of a definition), `attributes` and `line`.
 - An edge has `from` and `to`, each the `id` of a node. The optional fields are `label`, `kind`, `fromPort`, `toPort`, `fromLabel`, `toLabel`, `attributes` and `line`.
 - A group has an `id` and `nodes`, the list of the node ids of the group. The list includes the nodes of each group inside it. The optional fields are `label` and `parent`, the `id` of the group that holds it.
@@ -437,6 +440,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
 | `./scxml` | the SCXML mapper, its DOT writer, its graph structure and the SVG render |
 | `./cmmn` | the CMMN mapper, its DOT writer, its graph structure and the SVG render |
+| `./modelica` | the Modelica tokenizer and parser, the views, the DOT writer, the graph structure and the SVG render |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dxf` | the DXF reader, the block expansion, the arc geometry and the SVG writer of the drawing |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
@@ -456,7 +460,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 
 | Stage | Borrowed engine | Licence | What the engine writes |
 |---|---|---|---|
-| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML, GEXF, SCXML and CMMN into DOT |
+| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML, GEXF, SCXML, CMMN and Modelica into DOT |
 | math | `@mathjax/src` 4.x | Apache-2.0 | the request wrapper and the SVG clean-up |
 | tex | the engine compiles `tex.web` (the TeX program source) with `etex.ch` to WASM | `tex.web` and `etex.ch`: the licences of their authors; the TeX packages: LPPL; the outline fonts: OFL or GFL (see "tex") | the Pascal to WASM compiler, the change files, the WASM host functions, the format build, the bundle manager, the package detection, the DVI to SVG converter with glyph paths |
 | mesh | `occt-import-js` (OpenCascade, WASM); `manifold-3d` | LGPL-2.1; Apache-2.0 | the CSG document reader, the glTF, STL and 3MF writers, the Three.js viewer page |
@@ -523,7 +527,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf, geojson, scxml and dxf has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf, geojson, scxml, dxf and modelica has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -1853,6 +1857,143 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
 - The check mode runs the XML reader and the mapper with its reference checks. It draws nothing.
 - Left for later: the positions of the `CMMNDI` part. A drawing at the positions of the file needs an own layout and an own SVG writer, because the graph stage sets each position itself.
+
+### Modelica
+
+- The input type `modelica` takes one Modelica source text. The engine reads a stated subset of Modelica 3.6. The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`.
+- The engine draws the structure only. The engine never simulates a model, never flattens a model and never evaluates an expression.
+- An equation, an algorithm section, a modification and an annotation are text for the engine. The engine keeps such a text or skips it. The engine never runs it.
+- The engine opens no file and no address that the source names. An `external` clause, an `import` clause and a `loadResource` call open nothing.
+- Decisions of this increment. The owner can change each decision:
+  - The owner asked for the feature. That request is the record of the demand.
+  - The stage has its own tokenizer and its own parser, as the SysML stage has. The stage adds no dependency.
+  - The corpus holds files that the project wrote. The corpus holds no file of a third party and no file of the Modelica Standard Library.
+  - A type name is a label only. The engine has no library. Thus the engine does not look up a type.
+  - The engine does not collect the components of a base class. The connection view shows the components that the selected class declares.
+  - The drawing does not show a modification, a description or a condition of a component. The `json` output holds each of them as text.
+  - The stage has no option `lenient`. The parser always skips the constructs of the skip list, and it always rejects each other fault.
+  - The placement layout draws no icon and no connection line of an annotation. It uses the centre of each component only.
+- The tokenizer is `src/modelica/tokens.ts`, and the parser is `src/modelica/parse.ts`. The reader of a placement is `src/modelica/annotation.ts`.
+- The file `src/modelica/structure.ts` builds the graph of one view. The file `src/modelica/dot.ts` writes that graph as DOT.
+- The graph stage draws the DOT, so the SVG goes through `sanitizeSvg`. Each identifier of the DOT text is a number that the engine makes.
+- Each text of the source goes into a quoted DOT string through `escapeRecord` or `escapeDot`. The writer also changes each `&` to `&amp;`.
+- No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
+
+#### Modelica tokens
+
+- White space is a space, a tab, a carriage return or a line feed. A `//` comment runs to the end of its line. A `/* */` comment can hold several lines. Such a comment does not nest.
+- A name is `[A-Za-z_][A-Za-z0-9_]*`. A name that is a keyword of Modelica 3.6 is a keyword token.
+- A quoted identifier starts and ends with `'`. It holds printable ASCII characters. The escapes `\'` and `\\` are permitted. The quotes are a part of the identifier.
+- A string starts and ends with `"`. A string can hold line ends. The permitted escapes are `\'`, `\"`, `\?`, `\\`, `\a`, `\b`, `\f`, `\n`, `\r`, `\t` and `\v`.
+- A number is digits with an optional fraction and an optional exponent, or a point and digits. Thus `1`, `1.`, `1.5`, `.5` and `1.5e-3` are numbers.
+- The symbols are `( ) { } [ ] ; : , . = + - * / ^ < >` and `:= == <> <= >= .+ .- .* ./ .^`. The longest symbol wins.
+- Each token keeps its line and its column.
+- Each rejection of the tokenizer below gives `E_INPUT` with the line and the column of the start of the construct:
+  - a comment, a string or a quoted identifier that is not closed, and an empty quoted identifier;
+  - an escape that is not in the list, and a line end, a control character or a non-ASCII character in a quoted identifier;
+  - an exponent with no digit;
+  - a character outside the token set, which includes each non-ASCII character outside a string and a comment;
+  - a closing bracket with no opening bracket, a closing bracket of another kind, and an opening bracket that is not closed.
+- Thus the brackets of a token list are balanced. The parser skips a bracketed text in one pass and with no recursion.
+
+#### Modelica grammar
+
+The parser reads these constructs. `Name` is a name with optional parts after a point, for example `A.B.C`. A point before the first part is permitted.
+
+- A source is `(within Name? ;)? (final? class ;)+`. The parser reads the `within` clause and does not use it for a lookup.
+- A long class is `prefix* kind Ident description? element* section* end Ident`. The identifier after `end` must be the name of the class.
+- The kinds are `class`, `model`, `block`, `connector`, `package`, `record`, `function` and `type`.
+- The class prefixes are `encapsulated`, `partial`, `expandable` before `connector`, and `pure` or `impure` before `function`. The parser keeps them as text.
+- A short class is `prefix* kind Ident = text ;`. The parser keeps the text after `=` and does not read it. Thus an enumeration is a short class.
+- An element is an `import` clause, an `extends` clause, a class or a component clause. A class in a class is permitted.
+- The element prefixes `redeclare`, `final`, `inner`, `outer` and `replaceable` are permitted. The parser reads them and does not keep them.
+- `public` and `protected` start a list of elements. The parser keeps which components are protected.
+- `extends Name modification? annotation? ;`. The modification is a text in round brackets.
+- A component clause is `prefix* Name subscripts? declaration (, declaration)* ;`.
+  - The prefixes are `flow`, `stream`, `discrete`, `parameter`, `constant`, `input` and `output`.
+  - A declaration is `Ident subscripts? modification? (if condition)? description? annotation?`.
+  - `subscripts` is a text in square brackets. The engine never expands an array: one array of components is one component.
+  - A modification is a text in round brackets, then optionally `=` or `:=` and an expression. The parser keeps the whole as one text.
+  - An expression ends at a `,`, at a `;` or at the keyword `annotation`, outside each bracket. A string that follows an operand also ends it: that string is the description.
+  - An `if` starts the condition, unless that `if` is the start of an expression or follows `then` or `else`. The parser keeps the condition as text.
+  - A description is a string, or strings that `+` joins.
+- A `constrainedby` clause after a class or a component clause is skipped up to its `;`.
+- `equation` and `initial equation` start an equation section. `algorithm` and `initial algorithm` start an algorithm section.
+- `connect ( reference , reference ) description? annotation? ;` is the one equation that the parser reads. A `connect` is permitted in an equation section only.
+- A reference is `Ident subscripts? (. Ident subscripts?)*`. The first identifier names the component. The text after its point is the port.
+- A kept text is the tokens of the source with single spaces. A kept text that is longer than 256 characters is cut, and it ends with `...`.
+
+#### Modelica skip list
+
+The parser skips each construct below. It reports one warning for each kind, with the line of the first one and the count.
+
+- An `import` clause, up to its `;`.
+- An equation that is not a `connect`, up to its `;` outside each bracket.
+- A `for`, `if` and `when` equation. The parser reads the frame (`for … loop`, `if … then`, `elseif`, `else`, `elsewhen`, `end for`) to find each `connect` in it.
+  - Each `connect` in such a frame gives one edge, with one warning for the kind. The engine does not evaluate the range or the condition.
+  - A frame that is not closed, and an `end` of another frame, reject with `E_INPUT`.
+- An algorithm section, with the same frames and the `while` loop. The parser reads no statement of it.
+- An `external` clause, up to its `;`. The engine opens no library and calls no function.
+- An annotation. The parser skips the text in its brackets. The warning says that the engine reads only a `Placement`.
+
+#### Modelica rejections and checks
+
+- These constructs are outside the subset and reject with `E_UNSUPPORTED`, the line and the column: a class with the prefix `operator`, and `class extends`.
+- Each fault below rejects with `E_INPUT`, the line and the column:
+  - a source with no class, and a token that the grammar does not permit at its place;
+  - a keyword in the place of an identifier;
+  - an `end` with a name that is not the name of its class, and a class that is not closed;
+  - a name that one class declares two times, as a component or as a class in it;
+  - a `connect` in a class with no `extends` clause, when its reference names no component of that class.
+- A class with an `extends` clause can get a component from its base. The engine does not read the base for this check.
+  - There, a `connect` to a name that the class does not declare gives a node of the kind `undeclared` and one warning for the kind.
+- The check stops at these claims. The engine does not check a type name, a base name, a modification, an expression or a cycle of `extends`.
+- The limits are constants of the stage. Each limit rejects with `E_LIMIT`:
+  - 200 000 tokens in one source (`MAX_MODELICA_TOKENS`), with the line and the column of the first token past the limit;
+  - 256 characters in one identifier (`MAX_MODELICA_NAME`), with the line and the column of the identifier;
+  - `MAX_NESTING` open brackets, and `MAX_NESTING` classes in each other, with the line and the column, see invariant I3;
+  - 500 nodes and 1000 edges in one view (`MAX_MODELICA_NODES` and `MAX_MODELICA_EDGES`), before the graph stage runs.
+- The size limit of a source and the time limit of a render apply. The time limit bounds the layout of the graph stage.
+
+#### Modelica views and options
+
+- `class`: the name of the class that the connection view draws, with the names of the classes around it, for example `Plant.Tank`.
+  - Without the option, the engine takes the first class in source order that holds a `connect`.
+  - If no class holds a `connect`, the engine takes the first class that declares a component. A source with no such class rejects with `E_INPUT`.
+  - A `class` that names no class of the source rejects with `E_INPUT`. The option is permitted only with the view `connections`.
+- `view`: `connections` (the default), `inheritance` or `package`. `layout`: `auto` (the default) or `placement`, only with the view `connections`.
+- `connections` draws the selected class as a frame with its name. Each component of the class is one node with the label `name : Type`.
+  - A component with subscripts has the label `name[subscripts] : Type`.
+  - Each `connect` is one line with no arrow between two nodes. A node has one field for each port that a `connect` of the class names. The line ends at that field.
+  - A node of the kind `undeclared` has a dashed border and its name only.
+- `inheritance` draws each class that has an `extends` clause, and each base, as a box with its kind and its name. An arrow with an empty triangle goes from the class to its base.
+  - The engine looks for the first part of a base name in the class and then in each class around that class. The top of the source is last.
+  - A base that the source does not hold is a box with a dashed border and the kind `external`.
+  - A source with no `extends` clause rejects with `E_INPUT`. A short class gives no arrow.
+- `package` draws each class of the source as a box with its kind and its name. A line with a diamond goes from a class to each class in it.
+- `layout: placement` puts each component at the position that its annotation gives. The reader is bounded, and it reads literals only:
+  - The reader takes `annotation(Placement(transformation(extent = {{x1, y1}, {x2, y2}}, origin = {x, y})))`. The `origin` is optional.
+  - Each number is a number token with an optional sign. An expression in the place of a number makes the placement unreadable. So does a number above 1 000 000.
+  - The centre of the component is the middle of the extent plus the origin. The reader ignores each other argument, for example `rotation`.
+  - A component with no readable placement and no `connect` is not drawn. One warning gives the count.
+  - A `connect` to a component with no readable placement rejects with `E_INPUT`.
+  - The engine multiplies each centre by one factor, so the positions keep their proportions. The y axis goes up, as in a Modelica tool.
+  - The factor is the smallest one that separates the estimated boxes of each two nodes. An estimated box comes from the length of the label.
+  - The factor has an upper bound that keeps the drawing below 20 000 points on each side. Two components at one position stay one on the other, with a warning.
+  - The layout engine `neato` of Graphviz draws the nodes at the fixed positions. The frame of the class is not drawn, and the name of the class is the title of the drawing.
+
+#### Modelica outputs
+
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `json` output is the `graph` schema with the source `modelica`. The field `diagram` is the view. The output takes the options of the drawing.
+  - `connections`: `name` is the name of the selected class, and `directed` is false. The class is one group that holds each node.
+    - Each component is a node with its name as the id, its label, the kind `component` and its line. The `members` are the ports that a `connect` names.
+    - The attributes of a node hold `type`, and, when the source gives them, `prefixes`, `subscripts`, `modification`, `condition`, `description` and `protected`.
+    - A node with a readable placement also has the attributes `x`, `y`, `width` and `height`, in the units of the source.
+    - Each `connect` is an edge of the kind `connect` with `fromPort` and `toPort`. An edge from a frame has the attribute `conditional` with the value `true`.
+  - `inheritance`: each class is a node with its full name as the id and its kind. A base outside the source has the id `external:` and its name, and the kind `external`. Each edge has the kind `extends`.
+  - `package`: each class is a node with its full name as the id and its kind. Each edge has the kind `contains`. A short class has the attribute `definition` with its text.
+- The check mode runs the tokenizer and the parser with the checks of the section "Modelica rejections and checks". The check draws nothing and reads no option.
 
 ### Newick
 
@@ -4020,6 +4161,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - GraphML and GEXF: the same XML reader, so the same limit. The readers and the DOT writer walk a tree that is not deeper than that limit.
   - SCXML: the same XML reader bounds the depth. Thus the nesting of the states is not deeper than the bound.
   - CMMN: the same XML reader bounds the depth of the file. The mapper bounds a chain of stages through plan items at the same number.
+  - Modelica: the tokenizer counts the open brackets, and the parser counts the open classes before it reads a class in a class. Each skip of a bracketed text is a loop.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
@@ -4041,6 +4183,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - A test counts the steps of a header and of a list of changes at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - SCXML: the mapper (`src/scxml/model.ts`) reads each element of the tree one time. A map gives the state of an id in one step.
 - CMMN: the mapper (`src/cmmn/model.ts`) reads each element of the case one time. A map gives the element of an id in one step.
+- Modelica: the tokenizer and the parser (`src/modelica`) read each token one time. A map gives the component of a name in one step. The scale of the placement layout compares each two nodes, and the node limit bounds it.
   - A state has the range of the keys inside it, so the check of an initial state costs one step.
   - The group lists of the `json` output hold a node one time for each state around it. The state limit and the nesting limit bound that count.
 - BPMN and DMN: the XML reader (`src/xml/strict.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
@@ -4138,7 +4281,7 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 - **Corpus.** Each input type has a folder of example sources. Each example has an expected output.
 - **SVG comparison.** The test normalizes each SVG (ids, number precision, attribute order) and compares it with the expected file. A change to an expected file needs a review of its image.
 - **Visual check.** A page checker loads each HTML output in the browser stage and fails on a script error, a renderer error or an empty drawing. A test page with a deliberate defect proves that the checker can fail.
-- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader, the BPMN mapper, the DMN mapper and the SCXML mapper have the same tests. The OBJ reader, the ZIP reader and the 3MF model reader have the same tests.
+- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader, the BPMN mapper, the DMN mapper and the SCXML mapper have the same tests. The OBJ reader, the ZIP reader and the 3MF model reader have the same tests. So have the Modelica tokenizer and the Modelica parser.
 - **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover. The conversions of the Touchstone views compare their results with constants from a hand calculation.
 - **Network.** A test of each stage runs with `allowNetwork: none` and asserts that no request leaves the process.
 - **Runtimes and platforms.** CI runs the tests under Bun on Windows, Linux and macOS. CI also runs a smoke test of the built package under Node 22 on the same three systems.
