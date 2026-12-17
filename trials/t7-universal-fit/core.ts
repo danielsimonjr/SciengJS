@@ -1,6 +1,8 @@
 import { join } from "node:path";
 // A prototype of the accepted core (docs/analysis/universal-model/decision.md), for the fit check only.
 // Every deviation from the decision record is marked "BEND:" and goes into the report.
+// NOT FOR REUSE: the validator is not safe with a hostile document. Prototype names and deep nesting crash it
+// (phase R1, themes R1-02 and R1-03 of docs/analysis/universal-model/challenge-register.md). Phase P1 writes a new one.
 
 export type Scalar = string | number | boolean;
 export interface Quantity { value: number; unit: string }

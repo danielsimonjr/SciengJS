@@ -83,19 +83,19 @@ Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank sta
 
 ### Universal model
 
-The fifth table holds one research item and six build phases. The owner asked for one universal model of the input types. The model becomes the hub of the engine: each reader writes the model, and later each writer reads it. The [research specification](superpowers/specs/2026-12-17-universal-model-research.md) and the [plan](superpowers/plans/2026-12-17-universal-model-plan.md) give the details. The umbrella issue is [#276](https://github.com/danielsimonjr/sciengjs/issues/276). The ranks continue from the fourth table, and the order is the order of the phases.
+The fifth table holds one research item and six build phases. The research item has two phases: R0 and the adversarial review R1. The owner asked for one universal model of the input types. The model becomes the hub of the engine: each reader writes the model, and later each writer reads it. The [research specification](superpowers/specs/2026-12-17-universal-model-research.md) and the [plan](superpowers/plans/2026-12-17-universal-model-plan.md) give the details. The umbrella issue is [#276](https://github.com/danielsimonjr/sciengjs/issues/276). The ranks continue from the fourth table, and the order is the order of the phases.
 
 | Rank | Phase | Scope | Gate | Issue |
 |---|---|---|---|---|
-| 42 | R0 Research | The concept matrix, the survey of the prior art and the decision record | The owner accepts the decision record. | [#269](https://github.com/danielsimonjr/sciengjs/issues/269) |
-| 43 | P1 Design and core | The core, the version rule, the limits, the strict check, and a prototype on a varied set of types | The prototype holds each type of the set with no special case. | [#270](https://github.com/danielsimonjr/sciengjs/issues/270) |
-| 44 | P2 Graphs | Graphs, trees, records and molecules; the types of eight current schemas | The lossless return passes for each of the eight schemas. | [#271](https://github.com/danielsimonjr/sciengjs/issues/271) |
-| 45 | P3 Arrays and time | Dimensions, typed variables, units and binary chunks; the types of four current schemas | The lossless return passes for each of the four schemas. | [#272](https://github.com/danielsimonjr/sciengjs/issues/272) |
-| 46 | P4 Documents | Markdown, notebooks, an outline of HTML, and math | Each type of the phase has a `json` output in the model. | [#273](https://github.com/danielsimonjr/sciengjs/issues/273) |
-| 47 | P5 The model as an input | A new input type that reads the model and renders it | Each limit has a test. | [#274](https://github.com/danielsimonjr/sciengjs/issues/274) |
-| 48 | P6 Geometry and lowering | Meshes as arrays, the drawing level, `tikz`, and the retirement of the 13 current schemas | Each of the 46 input types has a `json` output in the model. | [#275](https://github.com/danielsimonjr/sciengjs/issues/275) |
+| 42 | R0 Research and R1 adversarial review | The concept matrix, the survey of the prior art, the decision record, and rounds of adversaries until a round has zero critical and zero high findings | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#269](https://github.com/danielsimonjr/sciengjs/issues/269), [#278](https://github.com/danielsimonjr/sciengjs/issues/278) |
+| 43 | P1 Design and core | The current-code items and a signed kill criterion first. Then the core with arrays, units, axes and tables, a second fit check, the security gates, a risky slice, a pilot with model hosts, a go or no-go and a core freeze | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#270](https://github.com/danielsimonjr/sciengjs/issues/270) |
+| 44 | P2 Structure schemas | Graphs, trees, records, molecules, solids, maps and drawings; the types of nine current schemas | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#271](https://github.com/danielsimonjr/sciengjs/issues/271) |
+| 45 | P3 Arrays and time | FITS and CDF values in the container, complex data types, time axes and the unit table; the types of four current schemas | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#272](https://github.com/danielsimonjr/sciengjs/issues/272) |
+| 46 | P4 Documents | Markdown, notebooks, an outline of HTML, math, and embedded documents | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#273](https://github.com/danielsimonjr/sciengjs/issues/273) |
+| 47 | P5 The model as an input | A new input type that reads the model and renders it | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#274](https://github.com/danielsimonjr/sciengjs/issues/274) |
+| 48 | P6 Geometry and lowering | Meshes as arrays, the drawing level, definition and use, and `tikz`; the 13 current schemas stay as views of the model | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#275](https://github.com/danielsimonjr/sciengjs/issues/275) |
 
-No phase has code. Rank 42 is research only. No build phase starts before the owner accepts its decision record. The 13 current schemas stay valid and unchanged until rank 48.
+No phase has code. Rank 42 is research only. No build phase starts before the owner accepts its decision record. The plan holds the gate of each phase, so this table does not repeat it. The 13 current schemas stay valid. Later, the engine makes them as views of the model.
 
 ## Implemented
 

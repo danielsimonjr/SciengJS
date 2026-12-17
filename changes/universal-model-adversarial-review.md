@@ -1,0 +1,3 @@
+kind: None
+
+A change of the research documents only. Phase R1 (#278) attacks the design of the universal model with adversaries before any code. Round 1 had five adversaries and 109 findings, merged into 32 themes. Round 2 had four new adversaries and 60 findings, merged into 36 themes. The decision record now holds each mitigation in its body. The register `docs/analysis/universal-model/challenge-register.md` gives each finding, its decision and the test that proves it. The plan has the new phase order, the security gates, the kill criterion, the pilot and the core freeze. The review stops only after a round with zero critical and zero high findings.
