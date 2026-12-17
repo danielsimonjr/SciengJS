@@ -1,0 +1,52 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <munderover>
+    <mo>&#x2211;</mo>
+    <mrow>
+      <mi>n</mi>
+      <mo>=</mo>
+      <mn>1</mn>
+    </mrow>
+    <mrow>
+      <mi>N</mi>
+    </mrow>
+  </munderover>
+  <msub>
+    <mi>&#x3B1;</mi>
+    <mi>n</mi>
+  </msub>
+  <msup>
+    <mi>&#x3B2;</mi>
+    <mrow>
+      <mi>n</mi>
+    </mrow>
+  </msup>
+  <mo>&#x2264;</mo>
+  <mi mathvariant="normal">&#x393;</mi>
+  <mrow>
+    <mo>(</mo>
+    <mstyle displaystyle="false">
+      <mfrac>
+        <mn>1</mn>
+        <mn>2</mn>
+      </mfrac>
+    </mstyle>
+    <mo>)</mo>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <munder>
+    <mo movablelimits="true">lim</mo>
+    <mrow>
+      <mi>x</mi>
+      <mo accent="false" stretchy="false">&#x2192;</mo>
+      <mn>0</mn>
+    </mrow>
+  </munder>
+  <mfrac>
+    <mrow>
+      <mi>sin</mi>
+      <mo>&#x2061;</mo>
+      <mi>x</mi>
+    </mrow>
+    <mi>x</mi>
+  </mfrac>
+</math>

@@ -1,0 +1,1556 @@
+{
+  "mutants": [
+    {
+      "id": "mc-1",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (element.namespace !== MATHML_NAMESPACE) {",
+      "replacement": "if (element.namespace !== MATHML_NAMESPACE && parent === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mc-2",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (element.namespace !== MATHML_NAMESPACE) {",
+      "replacement": "if (element.namespace !== MATHML_NAMESPACE && parent !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mc-3",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "export const MATHML_NAMESPACE = \"http://www.w3.org/1998/Math/MathML\";",
+      "replacement": "export const MATHML_NAMESPACE = \"http://www.w3.org/1998/Math/MathML/\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-4",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const advice = parent === undefined && name === \"math\" ?",
+      "replacement": "const advice = parent === undefined || name === \"math\" ?",
+      "equivalent": null
+    },
+    {
+      "id": "mc-5",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (parent === undefined && name !== \"math\") throw",
+      "replacement": "if (parent === undefined && name === \"math\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-6",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (parent === undefined && name !== \"math\") throw",
+      "replacement": "if (parent !== undefined && name !== \"math\" && false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-7",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (parent !== undefined && name === \"math\") throw",
+      "replacement": "if (parent !== undefined && name === \"math\" && false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-8",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (parent !== undefined && TOKENS.has(parent.local)) throw",
+      "replacement": "if (parent !== undefined && EMPTY.has(parent.local) && TOKENS.has(parent.local)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-9",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (parent !== undefined && EMPTY.has(parent.local)) throw",
+      "replacement": "if (parent !== undefined && TOKENS.has(parent.local) && EMPTY.has(parent.local)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-10",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (!MATHML_ELEMENTS.has(name)) throw",
+      "replacement": "if (!MATHML_ELEMENTS.has(name) && false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-11",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (!MATHML_ELEMENTS.has(name)) throw",
+      "replacement": "if (!MATHML_ELEMENTS.has(element.name)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-12",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"maction\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-13",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"annotation\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-14",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"annotation-xml\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-15",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"mglyph\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-16",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"merror\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-17",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"mlabeledtr\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-18",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"mstack\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-19",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "  \"mtable\", \"mtr\", \"mtd\",\n]);",
+      "replacement": "  \"mtable\", \"mtr\", \"mtd\", \"script\",\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-20",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "\"math\", \"semantics\", \"mrow\",",
+      "replacement": "\"math\", \"mrow\",",
+      "equivalent": null
+    },
+    {
+      "id": "mc-21",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "\"menclose\", \"msqrt\", \"mroot\", \"mfrac\",",
+      "replacement": "\"menclose\", \"msqrt\", \"mroot\",",
+      "equivalent": null
+    },
+    {
+      "id": "mc-22",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const TOKENS: ReadonlySet<string> = new Set([\"mi\", \"mn\", \"mo\", \"mtext\", \"ms\"]);",
+      "replacement": "const TOKENS: ReadonlySet<string> = new Set([\"mi\", \"mn\", \"mo\", \"mtext\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-23",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const TOKENS: ReadonlySet<string> = new Set([\"mi\", \"mn\", \"mo\", \"mtext\", \"ms\"]);",
+      "replacement": "const TOKENS: ReadonlySet<string> = new Set([\"mi\", \"mn\", \"mo\", \"mtext\", \"ms\", \"mrow\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-24",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const EMPTY: ReadonlySet<string> = new Set([\"mspace\", \"none\", \"mprescripts\"]);",
+      "replacement": "const EMPTY: ReadonlySet<string> = new Set([\"mspace\", \"none\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-25",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"mfrac\", 2]",
+      "replacement": "[\"mfrac\", 3]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-26",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"mroot\", 2]",
+      "replacement": "[\"mroot\", 3]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-27",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"msub\", 2]",
+      "replacement": "[\"msub\", 3]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-28",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"msup\", 2]",
+      "replacement": "[\"msup\", 3]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-29",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"munder\", 2]",
+      "replacement": "[\"munder\", 3]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-30",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"mover\", 2]",
+      "replacement": "[\"mover\", 3]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-31",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"msubsup\", 3]",
+      "replacement": "[\"msubsup\", 2]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-32",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"munderover\", 3]",
+      "replacement": "[\"munderover\", 2]",
+      "equivalent": null
+    },
+    {
+      "id": "mc-33",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (needCount !== undefined && count !== needCount) throw",
+      "replacement": "if (needCount !== undefined && count < needCount) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-34",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (needCount !== undefined && count !== needCount) throw",
+      "replacement": "if (needCount !== undefined && count > needCount) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-35",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const PARENT: ReadonlyMap<string, string> = new Map([\n  [\"mtr\", \"mtable\"], [\"mtd\", \"mtr\"], [\"none\", \"mmultiscripts\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "replacement": "const PARENT: ReadonlyMap<string, string> = new Map([\n  [\"mtd\", \"mtr\"], [\"none\", \"mmultiscripts\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-36",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const PARENT: ReadonlyMap<string, string> = new Map([\n  [\"mtr\", \"mtable\"], [\"mtd\", \"mtr\"], [\"none\", \"mmultiscripts\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "replacement": "const PARENT: ReadonlyMap<string, string> = new Map([\n  [\"mtr\", \"mtable\"], [\"none\", \"mmultiscripts\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-37",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const PARENT: ReadonlyMap<string, string> = new Map([\n  [\"mtr\", \"mtable\"], [\"mtd\", \"mtr\"], [\"none\", \"mmultiscripts\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "replacement": "const PARENT: ReadonlyMap<string, string> = new Map([\n  [\"mtr\", \"mtable\"], [\"mtd\", \"mtr\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-38",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "[\"none\", \"mmultiscripts\"], [\"mprescripts\", \"mmultiscripts\"],\n]);",
+      "replacement": "[\"none\", \"mmultiscripts\"],\n]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-39",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (needParent !== undefined && parent?.local !== needParent) throw",
+      "replacement": "if (needParent !== undefined && parent?.local !== needParent && parent !== undefined) throw",
+      "equivalent": "The root must be math, and math has no entry in the parent table. So the check before this one rejects each element with an entry that has no parent."
+    },
+    {
+      "id": "mc-40",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "new Map([[\"mtable\", \"mtr\"], [\"mtr\", \"mtd\"]]);",
+      "replacement": "new Map([[\"mtr\", \"mtd\"]]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-41",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "new Map([[\"mtable\", \"mtr\"], [\"mtr\", \"mtd\"]]);",
+      "replacement": "new Map([[\"mtable\", \"mtr\"]]);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-42",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (needChild !== undefined && name !== needChild) throw",
+      "replacement": "if (needChild !== undefined && name === needChild) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-43",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (name === \"semantics\" && count !== 1) {",
+      "replacement": "if (name === \"semantics\" && count < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "mc-44",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (name === \"semantics\" && count !== 1) {",
+      "replacement": "if (name === \"semantics\" && count > 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "mc-45",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (count === 0) throw reject(element, \"a semantics element has one child; got 0\");",
+      "replacement": "if (count === 0) throw reject(element, \"a semantics element has one child\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-46",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const second = element.children[1]!;",
+      "replacement": "const second = element.children[0]!;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-47",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "throw reject(second, `a semantics element",
+      "replacement": "throw reject(element, `a semantics element",
+      "equivalent": null
+    },
+    {
+      "id": "mc-48",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (first === undefined || first === \"mprescripts\" || first === \"none\") throw",
+      "replacement": "if (first === \"mprescripts\" || first === \"none\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-49",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (first === undefined || first === \"mprescripts\" || first === \"none\") throw",
+      "replacement": "if (first === undefined || first === \"none\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-50",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (first === undefined || first === \"mprescripts\" || first === \"none\") throw",
+      "replacement": "if (first === undefined || first === \"mprescripts\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-51",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": ".filter((child) => child.local === \"mprescripts\").length > 1) throw",
+      "replacement": ".filter((child) => child.local === \"mprescripts\").length > 2) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-52",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "elements += 1;",
+      "replacement": "elements += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-53",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (elements > maxMathChars) throw",
+      "replacement": "if (elements >= maxMathChars) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-54",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "elements (maxMathChars)`, \"E_LIMIT\");",
+      "replacement": "elements (maxMathChars)`);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-55",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "textChars += element.text.length;",
+      "replacement": "textChars = element.text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-56",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (textChars > maxMathChars) throw",
+      "replacement": "if (textChars >= maxMathChars) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-57",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "characters (maxMathChars)`, \"E_LIMIT\");",
+      "replacement": "characters (maxMathChars)`);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-58",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "text = escapeMathml(element.text);",
+      "replacement": "text = element.text;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-59",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "} else if (!BLANK.test(element.text)) {",
+      "replacement": "} else if (!BLANK.test(element.text) && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "mc-60",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
+      "replacement": "const BLANK = /^[ \\t\\r\\n]*/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-61",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
+      "replacement": "const BLANK = /^[ \\t\\r]*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-62",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
+      "replacement": "const BLANK = /^[ \\r\\n]*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-63",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
+      "replacement": "const BLANK = /^[ \\t\\n]*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-64",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
+      "replacement": "const BLANK = /^[\\w \\t\\r\\n]*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-65",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (EMPTY.has(name)) throw reject(element, `the element ${name} must be empty`);\n      throw",
+      "replacement": "throw",
+      "equivalent": null
+    },
+    {
+      "id": "mc-66",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const known = attribute.namespace === \"\" && MATHML_ATTRIBUTES",
+      "replacement": "const known = MATHML_ATTRIBUTES",
+      "equivalent": null
+    },
+    {
+      "id": "mc-67",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "MATHML_ATTRIBUTES[attribute.local] !== undefined && (attribute.local",
+      "replacement": "(attribute.local",
+      "equivalent": null
+    },
+    {
+      "id": "mc-68",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "(attribute.local !== \"display\" || name === \"math\");",
+      "replacement": "true;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-69",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "(attribute.local !== \"display\" || name === \"math\");",
+      "replacement": "(attribute.local !== \"display\" || parent !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-70",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (!mathmlValueAllowed(attribute.local, attribute.value)) {",
+      "replacement": "if (!mathmlValueAllowed(attribute.local, attribute.value) && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "mc-71",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const MAX_SHOWN_VALUE = 40;",
+      "replacement": "const MAX_SHOWN_VALUE = 41;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-72",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "attribute.value.length > MAX_SHOWN_VALUE ?",
+      "replacement": "attribute.value.length >= MAX_SHOWN_VALUE ?",
+      "equivalent": null
+    },
+    {
+      "id": "mc-73",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "else attributes += ` ${attribute.local}=\"${escapeMathml(attribute.value)}\"`;",
+      "replacement": "else attributes += ` ${attribute.local}=\"${attribute.value}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-74",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "else attributes += ` ${attribute.local}=\"${escapeMathml(attribute.value)}\"`;",
+      "replacement": "else attributes += ` ${attribute.name}=\"${escapeMathml(attribute.value)}\"`;",
+      "equivalent": "The line runs only for an attribute with no namespace. The XML reader gives such an attribute the same text as its name and as its local name."
+    },
+    {
+      "id": "mc-75",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "Object.create(null) as Record<string, MathmlAttributeKind>,",
+      "replacement": "{} as Record<string, MathmlAttributeKind>,",
+      "equivalent": null
+    },
+    {
+      "id": "mc-76",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"href\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-77",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"id\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-78",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"class\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-79",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"style\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-80",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"alttext\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-81",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"src\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-82",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"onclick\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-83",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\"]),",
+      "replacement": "...kinds(\"text\", [\"open\", \"close\", \"separators\", \"lquote\", \"rquote\", \"xlink:href\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-84",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"colour\", [\"mathcolor\", \"mathbackground\"]),",
+      "replacement": "...kinds(\"text\", [\"mathcolor\", \"mathbackground\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-85",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"list\", [\"display\", \"dir\", \"form\", \"mathvariant\"]),",
+      "replacement": "...kinds(\"words\", [\"display\", \"dir\", \"form\", \"mathvariant\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-86",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"integer\", [\"scriptlevel\", \"rowspan\", \"columnspan\"]),",
+      "replacement": "...kinds(\"words\", [\"scriptlevel\", \"rowspan\", \"columnspan\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-87",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "...kinds(\"size\", [\"mathsize\"]),",
+      "replacement": "...kinds(\"length\", [\"mathsize\"]),",
+      "equivalent": null
+    },
+    {
+      "id": "mc-88",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (name === \"math\" && attribute.local === \"display\") display = attribute.value;",
+      "replacement": "if (name === \"math\" && attribute.local === \"display\") attributes += \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-89",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "else if (name === \"math\" && attribute.local === \"displaystyle\") displayStyle = attribute.value;",
+      "replacement": "else if (name === \"math\" && attribute.local === \"displaystyle\") attributes += \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-90",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "else if (name === \"math\" && attribute.local === \"displaystyle\") displayStyle = attribute.value;",
+      "replacement": "else if (attribute.local === \"displaystyle\") displayStyle = attribute.value;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-91",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "displayStyle ?? String(display === \"block\")",
+      "replacement": "String(display === \"block\")",
+      "equivalent": null
+    },
+    {
+      "id": "mc-92",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "displayStyle ?? String(display === \"block\")",
+      "replacement": "displayStyle ?? String(display !== \"inline\")",
+      "equivalent": null
+    },
+    {
+      "id": "mc-93",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "displayStyle ?? String(display === \"block\")",
+      "replacement": "displayStyle ?? \"true\"",
+      "equivalent": null
+    },
+    {
+      "id": "mc-94",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "<math xmlns=\"${MATHML_NAMESPACE}\" display=\"block\"${attributes}>",
+      "replacement": "<math xmlns=\"${MATHML_NAMESPACE}\"${attributes}>",
+      "equivalent": null
+    },
+    {
+      "id": "mc-95",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "<math xmlns=\"${MATHML_NAMESPACE}\" display=\"block\"${attributes}>",
+      "replacement": "<math display=\"block\"${attributes}>",
+      "equivalent": null
+    },
+    {
+      "id": "mc-96",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "out.push(`<${name}${attributes}>${text}`);",
+      "replacement": "out.push(`<${element.name}${attributes}>${text}`);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-97",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "out.push(frame.close);",
+      "replacement": "out.push(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-98",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "stack.push({ element: child, next: 0, close: open(child, frame.element) });",
+      "replacement": "stack.push({ element: child, next: 0, close: open(child, undefined) });",
+      "equivalent": null
+    },
+    {
+      "id": "mc-99",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return { text: out.join(\"\"), elements, textChars, warnings: document.warnings };",
+      "replacement": "return { text: out.join(\"\"), elements, textChars, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "mc-100",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return value === \"true\" || value === \"false\";",
+      "replacement": "return value === \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-101",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return value === \"true\" || value === \"false\";",
+      "replacement": "return value === \"true\" || value === \"false\" || value === \"1\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-102",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return (name === \"scriptlevel\" ? SIGNED_INTEGER : INTEGER).test(value);",
+      "replacement": "return (name !== \"scriptlevel\" ? SIGNED_INTEGER : INTEGER).test(value);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-103",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return (name === \"scriptlevel\" ? SIGNED_INTEGER : INTEGER).test(value);",
+      "replacement": "return SIGNED_INTEGER.test(value);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-104",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const SIGNED_INTEGER = /^[+-]?\\d{1,3}$/;",
+      "replacement": "const SIGNED_INTEGER = /^[+-]?\\d{1,4}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-105",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const SIGNED_INTEGER = /^[+-]?\\d{1,3}$/;",
+      "replacement": "const SIGNED_INTEGER = /^[+-]*\\d{1,3}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-106",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const SIGNED_INTEGER = /^[+-]?\\d{1,3}$/;",
+      "replacement": "const SIGNED_INTEGER = /^[+-]?\\d{1,3}/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-107",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const SIGNED_INTEGER = /^[+-]?\\d{1,3}$/;",
+      "replacement": "const SIGNED_INTEGER = /[+-]?\\d{1,3}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-108",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const INTEGER = /^\\d{1,3}$/;",
+      "replacement": "const INTEGER = /^\\d{1,4}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-109",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const INTEGER = /^\\d{1,3}$/;",
+      "replacement": "const INTEGER = /\\d{1,3}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-110",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const INTEGER = /^\\d{1,3}$/;",
+      "replacement": "const INTEGER = /^\\d{0,3}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-111",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return list.length > 0 && list.every((item) => LENGTH_ITEM.test(item));",
+      "replacement": "return list.every((item) => LENGTH_ITEM.test(item));",
+      "equivalent": null
+    },
+    {
+      "id": "mc-112",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return list.length > 0 && list.every((item) => LENGTH_ITEM.test(item));",
+      "replacement": "return list.length > 0 && list.some((item) => LENGTH_ITEM.test(item));",
+      "equivalent": null
+    },
+    {
+      "id": "mc-113",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return list.length > 0 && list.every((item) => WORD_ITEM.test(item));",
+      "replacement": "return list.every((item) => WORD_ITEM.test(item));",
+      "equivalent": null
+    },
+    {
+      "id": "mc-114",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return list.length > 0 && list.every((item) => WORD_ITEM.test(item));",
+      "replacement": "return list.length > 0 && list.some((item) => WORD_ITEM.test(item));",
+      "equivalent": null
+    },
+    {
+      "id": "mc-115",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const LENGTH_ITEM = new RegExp(`^(?:[+-]?${NUMBER}",
+      "replacement": "const LENGTH_ITEM = new RegExp(`(?:[+-]?${NUMBER}",
+      "equivalent": null
+    },
+    {
+      "id": "mc-116",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "veryverythick)mathspace)$`);",
+      "replacement": "veryverythick)mathspace)`);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-117",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const LENGTH_ITEM = new RegExp(`^(?:[+-]?${NUMBER}${UNIT}?|",
+      "replacement": "const LENGTH_ITEM = new RegExp(`^(?:[+-]*${NUMBER}${UNIT}?|",
+      "equivalent": null
+    },
+    {
+      "id": "mc-118",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const LENGTH_ITEM = new RegExp(`^(?:[+-]?${NUMBER}${UNIT}?|",
+      "replacement": "const LENGTH_ITEM = new RegExp(`^(?:[+-]?${NUMBER}${UNIT}*|",
+      "equivalent": null
+    },
+    {
+      "id": "mc-119",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "|thin|medium|thick|infinity|auto|fit|(?:negative)?",
+      "replacement": "|thin|medium|thick|infinity|auto|fit|(?:negative)?(?:mathspace)?|(?:negative)?",
+      "equivalent": null
+    },
+    {
+      "id": "mc-120",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "|thin|medium|thick|infinity|auto|fit|(?:negative)?",
+      "replacement": "|thin|medium|thick|auto|fit|(?:negative)?",
+      "equivalent": null
+    },
+    {
+      "id": "mc-121",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const NUMBER = String.raw`(?:\\d{1,6}(?:\\.\\d{1,6})?|\\.\\d{1,6})`;",
+      "replacement": "const NUMBER = String.raw`(?:\\d{1,7}(?:\\.\\d{1,6})?|\\.\\d{1,6})`;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-122",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const NUMBER = String.raw`(?:\\d{1,6}(?:\\.\\d{1,6})?|\\.\\d{1,6})`;",
+      "replacement": "const NUMBER = String.raw`(?:\\d{1,6}(?:\\.\\d{1,7})?|\\.\\d{1,6})`;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-123",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const NUMBER = String.raw`(?:\\d{1,6}(?:\\.\\d{1,6})?|\\.\\d{1,6})`;",
+      "replacement": "const NUMBER = String.raw`(?:\\d{1,6}(?:\\.\\d{0,6})?|\\.\\d{1,6})`;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-124",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const NUMBER = String.raw`(?:\\d{1,6}(?:\\.\\d{1,6})?|\\.\\d{1,6})`;",
+      "replacement": "const NUMBER = String.raw`(?:\\d{1,6}(?:.\\d{1,6})?|\\.\\d{1,6})`;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-125",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const UNIT = \"(?:em|ex|px|pt|pc|in|cm|mm|%|width|height|depth)\";",
+      "replacement": "const UNIT = \"(?:em|ex|px|pt|pc|in|cm|mm|%|width|height|depth|EM)\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-126",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const UNIT = \"(?:em|ex|px|pt|pc|in|cm|mm|%|width|height|depth)\";",
+      "replacement": "const UNIT = \"(?:em|ex|px|pt|pc|in|cm|mm|width|height|depth)\";",
+      "equivalent": null
+    },
+    {
+      "id": "mc-127",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "(SIZE.test(value) && Number.parseFloat(value) > 0)",
+      "replacement": "(SIZE.test(value) && Number.parseFloat(value) >= 0)",
+      "equivalent": null
+    },
+    {
+      "id": "mc-128",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "(SIZE.test(value) && Number.parseFloat(value) > 0)",
+      "replacement": "(SIZE.test(value))",
+      "equivalent": null
+    },
+    {
+      "id": "mc-129",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "(SIZE.test(value) && Number.parseFloat(value) > 0)",
+      "replacement": "(LENGTH_ITEM.test(value) && Number.parseFloat(value) > 0)",
+      "equivalent": null
+    },
+    {
+      "id": "mc-130",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return value === \"small\" || value === \"normal\" || value === \"big\" ||",
+      "replacement": "return value === \"small\" || value === \"normal\" ||",
+      "equivalent": null
+    },
+    {
+      "id": "mc-131",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const SIZE = new RegExp(`^${NUMBER}${UNIT}?$`);",
+      "replacement": "const SIZE = new RegExp(`^${NUMBER}${UNIT}?`);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-132",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /^(?:[a-z]{1,33}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-133",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,4}|[+-]?\\d{1,3})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-134",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /^(?:[a-zA-Z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-135",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,4})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-136",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-137",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-138",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const WORD_ITEM = /^(?:[a-z]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "replacement": "const WORD_ITEM = /^(?:[a-z_]{1,32}(?:-[a-z]{1,32}){0,3}|[+-]?\\d{1,3})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-139",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{2,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-140",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,5}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-141",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{7}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-142",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{9})|[A-Za-z]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-143",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,33})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-144",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-145",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-146",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z-]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-147",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "replacement": "const COLOUR = /^(?:#(?:[0-9A-Fa-f]{3,4}|[0-9A-Za-z]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{1,32})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-148",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return LISTS[name]!.includes(value);",
+      "replacement": "return LISTS[name]!.some((item) => item.includes(value));",
+      "equivalent": null
+    },
+    {
+      "id": "mc-149",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "display: [\"block\", \"inline\"],",
+      "replacement": "display: [\"block\", \"inline\", \"none\"],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-150",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "dir: [\"ltr\", \"rtl\"],",
+      "replacement": "dir: [\"ltr\", \"rtl\", \"auto\"],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-151",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "form: [\"prefix\", \"infix\", \"postfix\"],",
+      "replacement": "form: [\"prefix\", \"infix\", \"postfix\", \"zz\"],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-152",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "\"sans-serif-bold-italic\", \"monospace\",\n  ],",
+      "replacement": "\"sans-serif-bold-italic\", \"monospace\", \"initial\",\n  ],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-153",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "\"normal\", \"bold\", \"italic\", \"bold-italic\", \"double-struck\",",
+      "replacement": "\"normal\", \"bold\", \"italic\", \"bold-italic\", \"double-struck\", \"-tex-calligraphic\",",
+      "equivalent": null
+    },
+    {
+      "id": "mc-154",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return [...value].length <= MAX_TEXT_VALUE;",
+      "replacement": "return [...value].length < MAX_TEXT_VALUE;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-155",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const MAX_TEXT_VALUE = 16;",
+      "replacement": "const MAX_TEXT_VALUE = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-156",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const MAX_ITEMS = 64;",
+      "replacement": "const MAX_ITEMS = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-157",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const MAX_ITEMS = 64;",
+      "replacement": "const MAX_ITEMS = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-158",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return list.length > MAX_ITEMS ? [] : list;",
+      "replacement": "return list;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-159",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (value.length > MAX_ITEMS * 64) return [];",
+      "replacement": "if (value.length > MAX_ITEMS) return [];",
+      "equivalent": null
+    },
+    {
+      "id": "mc-160",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "if (value.length > MAX_ITEMS * 64) return [];",
+      "replacement": "if (value.length > MAX_ITEMS * 64) return [value];",
+      "equivalent": "A value that long has an item of more than 64 characters or more than 64 items, so the item rules reject it with the early return and with no early return. The early return only bounds the work of the split."
+    },
+    {
+      "id": "mc-161",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const list = value.split(/[ \\t\\r\\n]+/).filter((item) => item !== \"\");",
+      "replacement": "const list = value.split(/[ \\t\\r\\n]+/);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-162",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const list = value.split(/[ \\t\\r\\n]+/).filter((item) => item !== \"\");",
+      "replacement": "const list = value.split(/[ ]/).filter((item) => item !== \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-163",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "replacement": "return text.replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-164",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "replacement": "return text.replace(/&/g, \"&amp;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-165",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "replacement": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/\"/g, \"&quot;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-166",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "replacement": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-167",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+      "replacement": "return text.replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\").replace(/&/g, \"&amp;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mc-168",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "err.code === \"E_INPUT\" && err.message.includes(\"is not predefined\")",
+      "replacement": "err.code === \"E_INPUT\" && err.message.includes(\"is not predefined\") && false",
+      "equivalent": null
+    },
+    {
+      "id": "mc-169",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "err.code === \"E_INPUT\" && err.message.includes(\"is not predefined\")",
+      "replacement": "err.code === \"E_INPUT\"",
+      "equivalent": null
+    },
+    {
+      "id": "mc-170",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "err.column === undefined ? { line: err.line } : { line: err.line, column: err.column };",
+      "replacement": "{ line: err.line };",
+      "equivalent": null
+    },
+    {
+      "id": "mc-171",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const position = xmlPosition(source, element.offset);\n    return new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "const position = xmlPosition(source, element.offset);\n    return new RenderError(code, `line ${position.line}: ${message}`, { line: position.line });",
+      "equivalent": null
+    },
+    {
+      "id": "mc-172",
+      "file": "src/math/mathml.ts",
+      "test": "test/unit/mathml-check.test.ts",
+      "original": "const position = xmlPosition(source, element.offset);\n    return new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "const position = xmlPosition(source, 0);\n    return new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "equivalent": null
+    },
+    {
+      "id": "mw-1",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "if (name === \"display\" || !mathmlValueAllowed(name, value)) continue;",
+      "replacement": "if (name === \"display\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-2",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "if (name === \"display\" || !mathmlValueAllowed(name, value)) continue;",
+      "replacement": "if (!mathmlValueAllowed(name, value)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-3",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const parts = isRoot ? [`xmlns=\"${MATHML_NAMESPACE}\"`, 'display=\"block\"'] : [];",
+      "replacement": "const parts = isRoot ? [`xmlns=\"${MATHML_NAMESPACE}\"`] : [];",
+      "equivalent": null
+    },
+    {
+      "id": "mw-4",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const parts = isRoot ? [`xmlns=\"${MATHML_NAMESPACE}\"`, 'display=\"block\"'] : [];",
+      "replacement": "const parts = isRoot ? ['display=\"block\"'] : [];",
+      "equivalent": null
+    },
+    {
+      "id": "mw-5",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const parts = isRoot ? [`xmlns=\"${MATHML_NAMESPACE}\"`, 'display=\"block\"'] : [];",
+      "replacement": "const parts = [`xmlns=\"${MATHML_NAMESPACE}\"`, 'display=\"block\"'];",
+      "equivalent": null
+    },
+    {
+      "id": "mw-6",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "parts.push(`${name}=\"${this.quoteHTML(value)}\"`);",
+      "replacement": "parts.push(`${name}=\"${value}\"`);",
+      "equivalent": "The value rules of the attribute table accept none of the characters that quoteHTML changes in a value of the kinds that the TeX parser gives. A value of the kind text can hold one, but no package of this build writes the attributes open, close, separators, lquote or rquote."
+    },
+    {
+      "id": "mw-7",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const PRIVATE_USE = /[\\uE000-\\uF8FF]/g;",
+      "replacement": "const PRIVATE_USE = /[\\uE001-\\uF8FF]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-8",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const PRIVATE_USE = /[\\uE000-\\uF8FF]/g;",
+      "replacement": "const PRIVATE_USE = /[\\uE000-\\uF8FE]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-9",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const PRIVATE_USE = /[\\uE000-\\uF8FF]/g;",
+      "replacement": "const PRIVATE_USE = /[\\uE000-\\uF900]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-10",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const PRIVATE_USE = /[\\uE000-\\uF8FF]/g;",
+      "replacement": "const PRIVATE_USE = /[\\uD7FF-\\uF8FF]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-11",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const PRIVATE_USE = /[\\uE000-\\uF8FF]/g;",
+      "replacement": "const PRIVATE_USE = /[\\uE000-\\uF8FF]/;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-12",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "if (arrow === undefined) {",
+      "replacement": "if (arrow === undefined && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "mw-13",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "return arrow;",
+      "replacement": "return ch;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-14",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "[String.fromCharCode(pua), String.fromCharCode(real)]",
+      "replacement": "[String.fromCharCode(real), String.fromCharCode(pua)]",
+      "equivalent": null
+    },
+    {
+      "id": "mw-15",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const text = this.safe(node.getText()).replace(",
+      "replacement": "const text = node.getText().replace(",
+      "equivalent": null
+    },
+    {
+      "id": "mw-16",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "if (safe !== text) this.changed = true;",
+      "replacement": "if (safe !== text) this.changed = false;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-17",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "return this.quoteHTML(text);",
+      "replacement": "return text;",
+      "equivalent": null
+    },
+    {
+      "id": "mw-18",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "reader.rejectInputError();",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mw-19",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "checkTexNesting(source, options.maxChemChars);",
+      "replacement": "checkTexNesting(source);",
+      "equivalent": null
+    },
+    {
+      "id": "mw-20",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const tex = stripRequires(source);",
+      "replacement": "const tex = source.replace(/\\\\require\\s*\\{[^}]*\\}/g, \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "mw-21",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "warnings: writer.changed ? [FORBIDDEN_CHAR_WARNING] : []",
+      "replacement": "warnings: []",
+      "equivalent": null
+    },
+    {
+      "id": "mw-22",
+      "file": "src/math/mathml-write.ts",
+      "test": "test/unit/mathml-output.test.ts",
+      "original": "const value = this.safe(String(attributes[name]));",
+      "replacement": "const value = String(attributes[name]);",
+      "equivalent": "The value rules accept no character that XML forbids, except in a value of the kind text. No package of this build writes the attributes of that kind, so the rule never changes a kept value."
+    }
+  ]
+}

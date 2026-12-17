@@ -225,6 +225,12 @@ export const DEFAULT_REGISTRY: Registry = {
   "dmn:pdf": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("dmn/backend-pdf") },
   "dmn:webp": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "dmn:jpeg": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "math:mathml": { backend: "math/mathjax", moduleUrl: backendUrl("math/backend-mathml") },
+  "mathml:svg": { backend: "math/mathjax", moduleUrl: backendUrl("math/backend-mathml-svg") },
+  "mathml:png": { backend: "math/mathjax+raster/resvg", moduleUrl: backendUrl("math/backend-mathml-png") },
+  "mathml:pdf": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("math/backend-mathml-pdf") },
+  "mathml:webp": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "mathml:jpeg": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
 };
 
 /** Builds the registry key of a pair. */

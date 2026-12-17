@@ -355,7 +355,36 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 50) throw new Error("capabilities must report 50 webp and jpeg pairs, got " + images.length);
+if (images.length !== 52) throw new Error("capabilities must report 52 webp and jpeg pairs, got " + images.length);
+const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
+const mathMmlText = new TextDecoder().decode(mathMml.bytes);
+if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");
+if (/href|data-|maction/.test(mathMmlText) || !mathMmlText.includes("<mfrac>")) throw new Error("math to mathml returned a link, a data attribute or no fraction");
+const mathModule = await import("@danielsimonjr/sciengjs/math");
+if (typeof mathModule.readMathml !== "function" || typeof mathModule.mathmlToSvg !== "function" || typeof mathModule.mathToMathml !== "function") throw new Error("the math subpath did not export the MathML functions");
+const mmlSvg = await render({ type: "mathml", source: mathMmlText, format: "svg" }, {});
+const mmlSvgText = new TextDecoder().decode(mmlSvg.bytes);
+if (!mmlSvgText.startsWith("<svg") || /<text[\\s>]|font-family|href/i.test(mmlSvgText)) throw new Error("mathml to svg returned no standalone svg");
+const mmlPng = await render({ type: "mathml", source: mathMmlText, format: "png" }, {});
+if (mmlPng.bytes[0] !== 0x89 || mmlPng.bytes[1] !== 0x50) throw new Error("mathml to png returned no PNG");
+const mmlBad = [
+  ['<!DOCTYPE math [<!ENTITY x "y">]>' + mathMmlText, "E_INPUT line 1"],
+  ['<math xmlns="http://www.w3.org/1998/Math/MathML">\\n<mi href="https://example.com">x</mi></math>', "E_INPUT line 2"],
+  ['<math xmlns="http://www.w3.org/1998/Math/MathML">\\n\\n<maction><mi>x</mi></maction></math>', "E_INPUT line 3"],
+  ['<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>&InvisibleTimes;</mo></math>', "E_INPUT line 1"],
+];
+for (const [source, want] of mmlBad) {
+  let got = "none";
+  try {
+    await render({ type: "mathml", source, format: "svg" }, {});
+  } catch (err) {
+    if (!(err instanceof RenderError)) throw err;
+    got = err.code + " line " + err.line;
+  }
+  if (got !== want) throw new Error("a bad mathml source must reject with " + want + ", got " + got);
+}
+const checkedMml = await check({ type: "mathml", source: '<math xmlns="http://www.w3.org/1998/Math/MathML"><mi onclick="x">a</mi></math>' }, {});
+if (checkedMml.diagnostics.length !== 1 || checkedMml.diagnostics[0].code !== "E_INPUT" || checkedMml.diagnostics[0].line !== 1) throw new Error("check of mathml returned " + JSON.stringify(checkedMml));
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

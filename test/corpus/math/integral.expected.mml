@@ -1,0 +1,27 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msubsup>
+    <mo>&#x222B;</mo>
+    <mn>0</mn>
+    <mi mathvariant="normal">&#x221E;</mi>
+  </msubsup>
+  <msup>
+    <mi>e</mi>
+    <mrow>
+      <mo>&#x2212;</mo>
+      <msup>
+        <mi>x</mi>
+        <mn>2</mn>
+      </msup>
+    </mrow>
+  </msup>
+  <mspace width="0.167em"></mspace>
+  <mi>d</mi>
+  <mi>x</mi>
+  <mo>=</mo>
+  <mfrac>
+    <msqrt>
+      <mi>&#x3C0;</mi>
+    </msqrt>
+    <mn>2</mn>
+  </mfrac>
+</math>

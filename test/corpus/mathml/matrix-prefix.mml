@@ -1,0 +1,17 @@
+<m:math xmlns:m="http://www.w3.org/1998/Math/MathML" display="block">
+  <m:mi mathvariant="bold">A</m:mi>
+  <m:mo>=</m:mo>
+  <m:mfenced open="[" close="]" separators="">
+    <m:mtable columnalign="right center left" rowspacing="4pt" columnspacing="1em">
+      <m:mtr>
+        <m:mtd><m:mn>1</m:mn></m:mtd>
+        <m:mtd><m:mn>0</m:mn></m:mtd>
+        <m:mtd><m:mi>&#x3B1;</m:mi></m:mtd>
+      </m:mtr>
+      <m:mtr>
+        <m:mtd columnspan="2"><m:mrow><m:mi>x</m:mi><m:mo>+</m:mo><m:mi>y</m:mi></m:mrow></m:mtd>
+        <m:mtd><m:mfrac linethickness="2px"><m:mn>1</m:mn><m:mn>2</m:mn></m:mfrac></m:mtd>
+      </m:mtr>
+    </m:mtable>
+  </m:mfenced>
+</m:math>

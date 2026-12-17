@@ -47,6 +47,10 @@ const CASES: { name: string; request: RenderRequest }[] = [
   },
   { name: "dmn table", request: { type: "dmn", format: "pdf", source: '<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><decision id="d" name="D"><decisionTable><output name="o"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule></decisionTable></decision></definitions>' } },
   { name: "dmn diagram", request: { type: "dmn", format: "pdf", options: { view: "diagram" }, source: '<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><decision id="d" name="D"><decisionTable><output name="o"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule></decisionTable></decision></definitions>' } },
+  {
+    name: "mathml",
+    request: { type: "mathml", format: "pdf", source: '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mi>a</mi><mn>2</mn></mfrac></math>' },
+  },
   { name: "math", request: { type: "math", format: "pdf", source: String.raw`\frac{a+b}{c-d}` } },
   { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
   { name: "touchstone", request: { type: "touchstone", format: "pdf", source: "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40\n", options: { view: "vswr" } } },

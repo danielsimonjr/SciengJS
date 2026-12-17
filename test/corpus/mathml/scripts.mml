@@ -1,0 +1,33 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" mathcolor="#203040">
+  <semantics>
+    <mrow>
+      <mmultiscripts>
+        <mi mathvariant="normal">C</mi>
+        <none/>
+        <none/>
+        <mprescripts/>
+        <mn>6</mn>
+        <mn>14</mn>
+      </mmultiscripts>
+      <mo stretchy="false">&#x2192;</mo>
+      <mover accent="true"><mi>v</mi><mo>&#x2192;</mo></mover>
+      <mo>+</mo>
+      <munder><mi>lim</mi><mrow><mi>n</mi><mo>&#x2192;</mo><mi mathvariant="normal">&#x221E;</mi></mrow></munder>
+      <mroot><mi>x</mi><mn>3</mn></mroot>
+      <mo>+</mo>
+      <menclose notation="box"><mi>y</mi></menclose>
+      <mpadded width="+1em" height="+2pt"><mi>p</mi></mpadded>
+      <mphantom><mi>q</mi></mphantom>
+      <mstyle mathcolor="red" mathsize="150%" displaystyle="false"><mfrac bevelled="true"><mi>a</mi><mi>b</mi></mfrac></mstyle>
+      <mspace linebreak="newline"/>
+      <mtext>if&#xA0;</mtext>
+      <ms lquote="&quot;" rquote="&quot;">s</ms>
+      <mo>&lt;</mo>
+      <mn mathvariant="monospace">0.5</mn>
+      <mo>&amp;</mo>
+      <mi mathvariant="double-struck">R</mi>
+      <mi mathvariant="script">L</mi>
+      <mi mathvariant="fraktur">g</mi>
+    </mrow>
+  </semantics>
+</math>

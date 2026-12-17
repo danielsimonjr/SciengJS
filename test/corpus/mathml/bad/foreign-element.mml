@@ -1,0 +1,5 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mtext>
+    <script xmlns="http://www.w3.org/1999/xhtml">alert(1)</script>
+  </mtext>
+</math>

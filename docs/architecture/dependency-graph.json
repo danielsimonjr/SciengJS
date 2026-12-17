@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 662,
+    "totalFiles": 673,
     "totalModules": 3,
-    "totalExports": 1781
+    "totalExports": 1808
   },
   "modules": {
     "tools": {
@@ -1493,6 +1493,13 @@
               "*"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-mathml-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -2102,6 +2109,13 @@
           },
           {
             "file": "src/math/tex.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
             "imports": [
               "*"
             ],
@@ -4376,6 +4390,152 @@
           "readMarkdown"
         ]
       },
+      "src/math/backend-mathml-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/math/source.ts",
+            "imports": [
+              "mathmlRequestToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/math/backend-mathml-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/math/source.ts",
+            "imports": [
+              "mathmlRequestToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/math/backend-mathml-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/math/source.ts",
+            "imports": [
+              "mathmlRequestToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/math/backend-mathml.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/math/source.ts",
+            "imports": [
+              "checkMathChars"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml-write.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
       "src/math/backend-pdf.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -4552,11 +4712,194 @@
               "MathOptions"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "src/math/mathml-write.ts",
+            "imports": [
+              "mathToMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "readMathml",
+              "mathmlValueAllowed",
+              "MATHML_ATTRIBUTES",
+              "MATHML_ELEMENTS",
+              "MATHML_NAMESPACE",
+              "CheckedMathml",
+              "MathmlAttributeKind"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml-draw.ts",
+            "imports": [
+              "mathmlToSvg",
+              "MathmlSvg"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
           "mathToSvg",
-          "MathOptions"
+          "MathOptions",
+          "mathToMathml",
+          "readMathml",
+          "mathmlValueAllowed",
+          "MATHML_ATTRIBUTES",
+          "MATHML_ELEMENTS",
+          "MATHML_NAMESPACE",
+          "CheckedMathml",
+          "MathmlAttributeKind",
+          "mathmlToSvg",
+          "MathmlSvg"
+        ]
+      },
+      "src/math/mathml-draw.ts": {
+        "externalDependencies": [
+          "@mathjax/src/js/adaptors/liteAdaptor.js",
+          "@mathjax/src/js/handlers/html.js",
+          "@mathjax/src/js/input/mathml.js",
+          "@mathjax/src/js/mathjax.js",
+          "@mathjax/src/js/output/svg.js",
+          "@mathjax/src/js/util/Entities.js"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/font-ranges.ts",
+            "imports": [
+              "defineMhchemVariant",
+              "loadFontRanges"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "MATHML_ATTRIBUTES",
+              "readMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/tex.ts",
+            "imports": [
+              "rejectFontFallback",
+              "standaloneSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MathmlSvg",
+          "drawMathml",
+          "mathmlToSvg"
+        ]
+      },
+      "src/math/mathml-write.ts": {
+        "externalDependencies": [
+          "@mathjax/src/js/adaptors/liteAdaptor.js",
+          "@mathjax/src/js/core/MathItem.js",
+          "@mathjax/src/js/core/MmlTree/MmlNode.js",
+          "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js",
+          "@mathjax/src/js/handlers/html.js",
+          "@mathjax/src/js/mathjax.js"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "xmlSafe"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/font-ranges.ts",
+            "imports": [
+              "MHCHEM_ALIASES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "MATHML_NAMESPACE",
+              "mathmlValueAllowed"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/tex.ts",
+            "imports": [
+              "checkTexNesting",
+              "stripRequires",
+              "texReader",
+              "MathOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "mathToMathml"
+        ]
+      },
+      "src/math/mathml.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "readXml",
+              "xmlPosition",
+              "XmlElement"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MATHML_NAMESPACE",
+          "MATHML_ELEMENTS",
+          "MathmlAttributeKind",
+          "MATHML_ATTRIBUTES",
+          "mathmlValueAllowed",
+          "CheckedMathml",
+          "readMathml"
         ]
       },
       "src/math/source.ts": {
@@ -4567,6 +4910,13 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
             ],
             "typeOnly": false
           },
@@ -4583,11 +4933,26 @@
               "*"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml-draw.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
           "checkMathChars",
-          "requestToSvg"
+          "requestToSvg",
+          "mathmlRequestToSvg"
         ]
       },
       "src/math/tex.ts": {
@@ -4646,6 +5011,7 @@
           "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
+          "texReader",
           "checkMath",
           "mathToSvg"
         ]
@@ -11034,6 +11400,13 @@
         ],
         "internalDependencies": [
           {
+            "file": "src/math/backend-mathml.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/math/backend-svg.ts",
             "imports": [
               "render"
@@ -11044,6 +11417,24 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-mathml.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/math/mathml-draw.ts",
+            "imports": [
+              "mathmlToSvg"
             ],
             "typeOnly": false
           }
@@ -17776,6 +18167,251 @@
         ],
         "exports": []
       },
+      "test/unit/mathml-check.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "MATHML_ATTRIBUTES",
+              "MATHML_ELEMENTS",
+              "MATHML_NAMESPACE",
+              "mathmlValueAllowed",
+              "readMathml"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mathml-input.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "checkSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-mathml-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-mathml-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-mathml-svg.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/index.ts",
+            "imports": [
+              "mathmlToSvg",
+              "mathToMathml",
+              "readMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "MATHML_ATTRIBUTES",
+              "MATHML_NAMESPACE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml-draw.ts",
+            "imports": [
+              "drawMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "realFiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "countDarkPixels",
+              "decodePng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/xml-wellformed.ts",
+            "imports": [
+              "xmlErrors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mathml-output.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "readXml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "MATHML_ATTRIBUTES",
+              "MATHML_NAMESPACE",
+              "mathmlValueAllowed",
+              "readMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml-write.ts",
+            "imports": [
+              "mathToMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/backend-mathml.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/font-ranges.ts",
+            "imports": [
+              "MHCHEM_ALIASES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "XmlElement"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mermaid-browser-route.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -24435,19 +25071,19 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 662,
-    "totalSourceFiles": 662,
+    "totalTypeScriptFiles": 673,
+    "totalSourceFiles": 673,
     "totalModules": 3,
-    "totalLinesOfCode": 91279,
-    "totalExports": 1781,
-    "entryRoots": 221,
-    "reachableFiles": 222,
+    "totalLinesOfCode": 92980,
+    "totalExports": 1808,
+    "entryRoots": 228,
+    "reachableFiles": 229,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 239,
+    "totalTypeOnlyImports": 246,
     "noImporterFileCount": 8,
     "unusedExportsCount": 95,
     "circularDepsTruncated": false,
@@ -24456,12 +25092,12 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 310,
-    "totalFunctions": 707,
+    "totalInterfaces": 312,
+    "totalFunctions": 718,
     "totalTypeGuards": 14,
     "totalEnums": 0,
-    "totalConstants": 237,
-    "totalReExports": 433
+    "totalConstants": 240,
+    "totalReExports": 443
   },
   "reachability": {
     "roots": [
@@ -24547,10 +25183,17 @@
       "src/markdown/inline-svg.ts",
       "src/markdown/inline.ts",
       "src/markdown/reader.ts",
+      "src/math/backend-mathml-pdf.ts",
+      "src/math/backend-mathml-png.ts",
+      "src/math/backend-mathml-svg.ts",
+      "src/math/backend-mathml.ts",
       "src/math/backend-pdf.ts",
       "src/math/backend-png.ts",
       "src/math/backend-svg.ts",
       "src/math/font-ranges.ts",
+      "src/math/mathml-draw.ts",
+      "src/math/mathml-write.ts",
+      "src/math/mathml.ts",
       "src/math/source.ts",
       "src/math/tex.ts",
       "src/mermaid/backend-json.ts",
@@ -24687,7 +25330,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 222,
+    "reachableCount": 229,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

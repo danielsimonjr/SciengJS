@@ -1235,6 +1235,12 @@
             "imports": [
               "*"
             ]
+          },
+          {
+            "file": "../math/backend-mathml-svg.ts",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -2107,6 +2113,12 @@
           },
           {
             "file": "../math/tex.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../math/mathml.ts",
             "imports": [
               "*"
             ]
@@ -4570,6 +4582,161 @@
       }
     },
     "math": {
+      "src/math/backend-mathml-pdf.ts": {
+        "description": "backend-mathml-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "mathmlRequestToSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/math/backend-mathml-png.ts": {
+        "description": "backend-mathml-png module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "mathmlRequestToSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/math/backend-mathml-svg.ts": {
+        "description": "backend-mathml-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "mathmlRequestToSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/math/backend-mathml.ts": {
+        "description": "Renders math to MathML text. The backend takes no options, so any option is an input error. The length check runs",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "checkMathChars"
+            ]
+          },
+          {
+            "file": "./mathml-write.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/math/backend-pdf.ts": {
         "description": "backend-pdf module",
         "externalDependencies": [],
@@ -4866,7 +5033,7 @@
         ]
       },
       "src/math/index.ts": {
-        "description": "Package entry point for math (re-exports 2 symbols)",
+        "description": "Package entry point for math (re-exports 12 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4884,16 +5051,283 @@
             ],
             "reExport": true,
             "typeOnly": true
+          },
+          {
+            "file": "./mathml-write.ts",
+            "imports": [
+              "mathToMathml"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./mathml.ts",
+            "imports": [
+              "readMathml",
+              "mathmlValueAllowed",
+              "MATHML_ATTRIBUTES",
+              "MATHML_ELEMENTS",
+              "MATHML_NAMESPACE",
+              "CheckedMathml",
+              "MathmlAttributeKind"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./mathml-draw.ts",
+            "imports": [
+              "mathmlToSvg",
+              "MathmlSvg"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "mathToSvg",
-          "MathOptions"
+          "MathOptions",
+          "mathToMathml",
+          "readMathml",
+          "mathmlValueAllowed",
+          "MATHML_ATTRIBUTES",
+          "MATHML_ELEMENTS",
+          "MATHML_NAMESPACE",
+          "CheckedMathml",
+          "MathmlAttributeKind",
+          "mathmlToSvg",
+          "MathmlSvg"
         ],
         "reExported": [
           "mathToSvg",
-          "MathOptions"
+          "MathOptions",
+          "mathToMathml",
+          "readMathml",
+          "mathmlValueAllowed",
+          "MATHML_ATTRIBUTES",
+          "MATHML_ELEMENTS",
+          "MATHML_NAMESPACE",
+          "CheckedMathml",
+          "MathmlAttributeKind",
+          "mathmlToSvg",
+          "MathmlSvg"
+        ]
+      },
+      "src/math/mathml-draw.ts": {
+        "description": "MathJax copies an attribute to the SVG group of its element when the element defines no such attribute, for example",
+        "externalDependencies": [
+          {
+            "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
+            "imports": [
+              "liteAdaptor"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/handlers/html.js",
+            "imports": [
+              "RegisterHTMLHandler"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/input/mathml.js",
+            "imports": [
+              "MathML"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/mathjax.js",
+            "imports": [
+              "mathjax"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/output/svg.js",
+            "imports": [
+              "SVG"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/util/Entities.js",
+            "imports": [
+              "options"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./font-ranges.ts",
+            "imports": [
+              "defineMhchemVariant",
+              "loadFontRanges"
+            ]
+          },
+          {
+            "file": "./mathml.ts",
+            "imports": [
+              "MATHML_ATTRIBUTES",
+              "readMathml"
+            ]
+          },
+          {
+            "file": "./tex.ts",
+            "imports": [
+              "rejectFontFallback",
+              "standaloneSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "drawMathml",
+          "mathmlToSvg"
+        ],
+        "interfaces": [
+          "MathmlSvg"
+        ],
+        "functions": [
+          "drawMathml",
+          "mathmlToSvg"
+        ]
+      },
+      "src/math/mathml-write.ts": {
+        "description": "The writer of the MathML output. It writes the internal tree of MathJax as presentation MathML. It keeps an attribute",
+        "externalDependencies": [
+          {
+            "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
+            "imports": [
+              "liteAdaptor"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/core/MathItem.js",
+            "imports": [
+              "STATE"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/core/MmlTree/MmlNode.js",
+            "imports": [
+              "MmlNode",
+              "TextNode"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js",
+            "imports": [
+              "SerializedMmlVisitor"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/handlers/html.js",
+            "imports": [
+              "RegisterHTMLHandler"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/mathjax.js",
+            "imports": [
+              "mathjax"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "xmlSafe"
+            ]
+          },
+          {
+            "file": "./font-ranges.ts",
+            "imports": [
+              "MHCHEM_ALIASES"
+            ]
+          },
+          {
+            "file": "./mathml.ts",
+            "imports": [
+              "MATHML_NAMESPACE",
+              "mathmlValueAllowed"
+            ]
+          },
+          {
+            "file": "./tex.ts",
+            "imports": [
+              "checkTexNesting",
+              "stripRequires",
+              "texReader",
+              "MathOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "mathToMathml"
+        ],
+        "functions": [
+          "mathToMathml"
+        ]
+      },
+      "src/math/mathml.ts": {
+        "description": "The checker of the MathML input. The strict XML reader reads the source first, so a DOCTYPE, each entity declaration",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MATHML_NAMESPACE",
+          "MATHML_ELEMENTS",
+          "MATHML_ATTRIBUTES",
+          "mathmlValueAllowed",
+          "readMathml"
+        ],
+        "interfaces": [
+          "CheckedMathml"
+        ],
+        "functions": [
+          "mathmlValueAllowed",
+          "readMathml"
+        ],
+        "constants": [
+          "MATHML_NAMESPACE",
+          "MATHML_ELEMENTS",
+          "MATHML_ATTRIBUTES"
         ]
       },
       "src/math/source.ts": {
@@ -4908,6 +5342,12 @@
             ]
           },
           {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
             "file": "../worker/protocol.ts",
             "imports": [
               "WorkerJob"
@@ -4919,16 +5359,30 @@
             "imports": [
               "*"
             ]
+          },
+          {
+            "file": "./mathml.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./mathml-draw.ts",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "checkMathChars",
-          "requestToSvg"
+          "requestToSvg",
+          "mathmlRequestToSvg"
         ],
         "functions": [
           "checkMathChars",
-          "requestToSvg"
+          "requestToSvg",
+          "mathmlRequestToSvg"
         ]
       },
       "src/math/tex.ts": {
@@ -5029,6 +5483,7 @@
           "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
+          "texReader",
           "checkMath",
           "mathToSvg"
         ],
@@ -5042,6 +5497,7 @@
           "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
+          "texReader",
           "checkMath",
           "mathToSvg"
         ],
@@ -12396,11 +12852,18 @@
     {
       "name": "Math",
       "files": [
+        "src/math/backend-mathml-pdf.ts",
+        "src/math/backend-mathml-png.ts",
+        "src/math/backend-mathml-svg.ts",
+        "src/math/backend-mathml.ts",
         "src/math/backend-pdf.ts",
         "src/math/backend-png.ts",
         "src/math/backend-svg.ts",
         "src/math/font-ranges.ts",
         "src/math/index.ts",
+        "src/math/mathml-draw.ts",
+        "src/math/mathml-write.ts",
+        "src/math/mathml.ts",
         "src/math/source.ts",
         "src/math/tex.ts"
       ]

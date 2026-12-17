@@ -1,0 +1,21 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <munderover>
+    <mo>∑</mo>
+    <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>
+    <mi>n</mi>
+  </munderover>
+  <msub><mi>a</mi><mi>i</mi></msub>
+  <mo>≤</mo>
+  <msubsup>
+    <mo>∫</mo>
+    <mn>0</mn>
+    <mi mathvariant="normal">∞</mi>
+  </msubsup>
+  <mi>f</mi>
+  <mo fence="true" stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo fence="true" stretchy="false">)</mo>
+  <mspace width="0.167em"/>
+  <mi mathvariant="normal">d</mi>
+  <mi>t</mi>
+</math>

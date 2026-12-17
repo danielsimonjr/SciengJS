@@ -95,6 +95,13 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "dmn", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error a number given as an id
   void render({ type: "dmn", source: "", format: "pdf", options: { decision: 1 } });
+  // mathml, and the mathml output of math
+  void render({ type: "mathml", source: "", format: "png", options: { scale: 2 } });
+  void render({ type: "math", source: "", format: "mathml" });
+  // @ts-expect-error mathml:svg takes no option
+  void render({ type: "mathml", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error math:mathml takes no option
+  void render({ type: "math", source: "", format: "mathml", options: { scale: 2 } });
 
   // step
   void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });

@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "touchstone", "newick", "vcd", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "touchstone", "newick", "vcd", "cad"] as const satisfies readonly InputType[];
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -60,6 +60,12 @@ const checkMathSource: StageCheck = async (source, limits) => {
   checkMathChars(source, limits.maxMathChars);
   const { checkMath } = await import("../math/tex.ts");
   await checkMath(source, { display: true, maxChemChars: limits.maxChemChars });
+};
+
+/** The strict XML reader and the MathML checker read the source. They stop at the first fault. The check loads no MathJax module. */
+const checkMathmlSource: StageCheck = async (source, limits, findings) => {
+  const { readMathml } = await import("../math/mathml.ts");
+  findings.warnings.push(...readMathml(source, limits.maxMathChars).warnings);
 };
 
 /**
@@ -151,6 +157,7 @@ const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
   dot: checkDotSource,
   mermaid: checkMermaidSource,
   math: checkMathSource,
+  mathml: checkMathmlSource,
   plot: checkPlotSource,
   sdf: checkSdfSource,
   jcamp: checkJcampSource,

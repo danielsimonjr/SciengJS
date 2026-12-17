@@ -63,7 +63,7 @@ The codebase is organized into the following modules:
 - **html**: 7 files
 - **entry**: 1 file
 - **markdown**: 7 files
-- **math**: 7 files
+- **math**: 14 files
 - **mermaid**: 15 files
 - **mesh**: 39 files
 - **newick**: 8 files
@@ -496,6 +496,7 @@ The codebase is organized into the following modules:
 | `../bpmn/backend-svg.ts` | `*` | Import |
 | `../newick/backend-svg.ts` | `*` | Import |
 | `../dmn/backend-svg.ts` | `*` | Import |
+| `../math/backend-mathml-svg.ts` | `*` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -793,6 +794,7 @@ The codebase is organized into the following modules:
 | `../mermaid/sequence.ts` | `*` | Import |
 | `../math/source.ts` | `*` | Import |
 | `../math/tex.ts` | `*` | Import |
+| `../math/mathml.ts` | `*` | Import |
 | `../plot/reader.ts` | `*` | Import |
 | `../plot/plotter.ts` | `*` | Import |
 | `../chem/sdf.ts` | `*` | Import |
@@ -1541,6 +1543,65 @@ The codebase is organized into the following modules:
 
 ## Math Dependencies
 
+### `src/math/backend-mathml-pdf.ts` - backend-mathml-pdf module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./source.ts` | `mathmlRequestToSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/math/backend-mathml-png.ts` - backend-mathml-png module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./source.ts` | `mathmlRequestToSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/math/backend-mathml-svg.ts` - backend-mathml-svg module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./source.ts` | `mathmlRequestToSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/math/backend-mathml.ts` - Renders math to MathML text. The backend takes no options, so any option is an input error. The length check runs
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./source.ts` | `checkMathChars` | Import |
+| `./mathml-write.ts` | `*` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/math/backend-pdf.ts` - backend-pdf module
 
 **Internal Dependencies:**
@@ -1637,16 +1698,94 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/math/index.ts` - Package entry point for math (re-exports 2 symbols)
+### `src/math/index.ts` - Package entry point for math (re-exports 12 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `./tex.ts` | `mathToSvg` | Re-export |
 | `./tex.ts` | `MathOptions` | Re-export (type-only) |
+| `./mathml-write.ts` | `mathToMathml` | Re-export |
+| `./mathml.ts` | `readMathml, mathmlValueAllowed, MATHML_ATTRIBUTES, MATHML_ELEMENTS, MATHML_NAMESPACE, CheckedMathml, MathmlAttributeKind` | Re-export |
+| `./mathml-draw.ts` | `mathmlToSvg, MathmlSvg` | Re-export |
 
 **Exports:**
-- Re-exports: `mathToSvg`, `MathOptions`
+- Re-exports:
+
+  ```text
+  mathToSvg, MathOptions, mathToMathml, readMathml, mathmlValueAllowed, MATHML_ATTRIBUTES,
+  MATHML_ELEMENTS, MATHML_NAMESPACE, CheckedMathml, MathmlAttributeKind, mathmlToSvg, MathmlSvg
+  ```
+
+
+---
+
+### `src/math/mathml-draw.ts` - MathJax copies an attribute to the SVG group of its element when the element defines no such attribute, for example
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@mathjax/src/js/adaptors/liteAdaptor.js` | `liteAdaptor` |
+| `@mathjax/src/js/handlers/html.js` | `RegisterHTMLHandler` |
+| `@mathjax/src/js/input/mathml.js` | `MathML` |
+| `@mathjax/src/js/mathjax.js` | `mathjax` |
+| `@mathjax/src/js/output/svg.js` | `SVG` |
+| `@mathjax/src/js/util/Entities.js` | `options` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
+| `./font-ranges.ts` | `defineMhchemVariant, loadFontRanges` | Import |
+| `./mathml.ts` | `MATHML_ATTRIBUTES, readMathml` | Import |
+| `./tex.ts` | `rejectFontFallback, standaloneSvg` | Import |
+
+**Exports:**
+- Interfaces: `MathmlSvg`
+- Functions: `drawMathml`, `mathmlToSvg`
+
+---
+
+### `src/math/mathml-write.ts` - The writer of the MathML output. It writes the internal tree of MathJax as presentation MathML. It keeps an attribute
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@mathjax/src/js/adaptors/liteAdaptor.js` | `liteAdaptor` |
+| `@mathjax/src/js/core/MathItem.js` | `STATE` |
+| `@mathjax/src/js/core/MmlTree/MmlNode.js` | `MmlNode, TextNode` |
+| `@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js` | `SerializedMmlVisitor` |
+| `@mathjax/src/js/handlers/html.js` | `RegisterHTMLHandler` |
+| `@mathjax/src/js/mathjax.js` | `mathjax` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
+| `./font-ranges.ts` | `MHCHEM_ALIASES` | Import |
+| `./mathml.ts` | `MATHML_NAMESPACE, mathmlValueAllowed` | Import |
+| `./tex.ts` | `checkTexNesting, stripRequires, texReader, MathOptions` | Import |
+
+**Exports:**
+- Functions: `mathToMathml`
+
+---
+
+### `src/math/mathml.ts` - The checker of the MathML input. The strict XML reader reads the source first, so a DOCTYPE, each entity declaration
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../xml/strict.ts` | `readXml, xmlPosition, XmlElement` | Import |
+| `../errors.ts` | `isRenderError, RenderError` | Import |
+
+**Exports:**
+- Interfaces: `CheckedMathml`
+- Types: `MathmlAttributeKind`
+- Functions: `mathmlValueAllowed`, `readMathml`
+- Constants: `MATHML_NAMESPACE`, `MATHML_ELEMENTS`, `MATHML_ATTRIBUTES`
 
 ---
 
@@ -1656,11 +1795,14 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
 | `./tex.ts` | `*` | Import |
+| `./mathml.ts` | `*` | Import |
+| `./mathml-draw.ts` | `*` | Import |
 
 **Exports:**
-- Functions: `checkMathChars`, `requestToSvg`
+- Functions: `checkMathChars`, `requestToSvg`, `mathmlRequestToSvg`
 
 ---
 
@@ -1691,7 +1833,13 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `MathOptions`
-- Functions: `stripRequires`, `rejectFontFallback`, `exToPx`, `standaloneSvg`, `chemArgumentChars`, `checkTexNesting`, `checkMath`, `mathToSvg`
+- Functions:
+
+  ```text
+  stripRequires, rejectFontFallback, exToPx, standaloneSvg, chemArgumentChars, checkTexNesting,
+  texReader, checkMath, mathToSvg
+  ```
+
 - Constants: `MATH_PACKAGES`
 
 ---
@@ -4010,15 +4158,15 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 100 files |
-| `src/worker/protocol` | 4 files | 70 files |
-| `src/graph/text` | 1 file | 42 files |
-| `src/svg/safe` | 1 file | 26 files |
-| `src/check/stages` | 22 files | 2 files |
-| `src/mermaid/browser` | 6 files | 15 files |
-| `src/browser/backend-svg-image` | 20 files | 0 files |
+| `src/errors` | 0 files | 107 files |
+| `src/worker/protocol` | 4 files | 74 files |
+| `src/graph/text` | 1 file | 43 files |
+| `src/svg/safe` | 1 file | 28 files |
+| `src/check/stages` | 23 files | 2 files |
+| `src/mermaid/browser` | 6 files | 16 files |
+| `src/browser/backend-svg-image` | 21 files | 0 files |
+| `src/graph/backend-png` | 8 files | 13 files |
 | `src/browser/render` | 12 files | 8 files |
-| `src/graph/backend-png` | 8 files | 12 files |
 | `src/mesh/backend-glb` | 8 files | 12 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/options` | 7 files | 10 files |
@@ -4026,6 +4174,7 @@ The codebase is organized into the following modules:
 | `src/graph/dot` | 5 files | 10 files |
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/mesh/index` | 15 files | 0 files |
+| `src/math/source` | 6 files | 8 files |
 | `src/nesting` | 1 file | 13 files |
 | `src/mesh/read` | 3 files | 10 files |
 | `src/types` | 3 files | 10 files |
@@ -4048,8 +4197,7 @@ The codebase is organized into the following modules:
 | `src/tex/render` | 8 files | 2 files |
 | `src/vcd/render` | 5 files | 5 files |
 | `src/worker/run` | 9 files | 1 file |
-| `src/mermaid/sequence` | 4 files | 5 files |
-| `src/mesh/backend-pdf` | 8 files | 1 file |
+| `src/math/tex` | 4 files | 5 files |
 
 ---
 
@@ -4178,239 +4326,243 @@ graph TD
     end
 
     subgraph Math
-        N72[backend-pdf]
-        N73[backend-png]
-        N74[backend-svg]
-        N75[font-ranges]
-        N76[index]
-        N77[source]
-        N78[tex]
+        N72[backend-mathml-pdf]
+        N73[backend-mathml-png]
+        N74[backend-mathml-svg]
+        N75[backend-mathml]
+        N76[backend-pdf]
+        N77[backend-png]
+        N78[backend-svg]
+        N79[font-ranges]
+        N80[index]
+        N81[mathml-draw]
+        N82[...4 more]
     end
 
     subgraph Mermaid
-        N79[backend-json]
-        N80[backend-pdf]
-        N81[backend-png]
-        N82[backend-svg]
-        N83[browser]
-        N84[class]
-        N85[common]
-        N86[diagrams]
-        N87[index]
-        N88[line-reader]
-        N89[...5 more]
+        N83[backend-json]
+        N84[backend-pdf]
+        N85[backend-png]
+        N86[backend-svg]
+        N87[browser]
+        N88[class]
+        N89[common]
+        N90[diagrams]
+        N91[index]
+        N92[line-reader]
+        N93[...5 more]
     end
 
     subgraph Mesh
-        N90[backend-3mf]
-        N91[backend-dfm]
-        N92[backend-dxf]
-        N93[backend-glb]
-        N94[backend-html]
-        N95[backend-json]
-        N96[backend-pdf]
-        N97[backend-png]
-        N98[backend-stl]
-        N99[backend-svg]
-        N100[...29 more]
+        N94[backend-3mf]
+        N95[backend-dfm]
+        N96[backend-dxf]
+        N97[backend-glb]
+        N98[backend-html]
+        N99[backend-json]
+        N100[backend-pdf]
+        N101[backend-png]
+        N102[backend-stl]
+        N103[backend-svg]
+        N104[...29 more]
     end
 
     subgraph Newick
-        N101[backend-json]
-        N102[backend-pdf]
-        N103[backend-png]
-        N104[backend-svg]
-        N105[draw]
-        N106[index]
-        N107[reader]
-        N108[render]
+        N105[backend-json]
+        N106[backend-pdf]
+        N107[backend-png]
+        N108[backend-svg]
+        N109[draw]
+        N110[index]
+        N111[reader]
+        N112[render]
     end
 
     subgraph Plot
-        N109[backend-html]
-        N110[backend-json]
-        N111[backend-pdf]
-        N112[backend-png]
-        N113[backend-svg]
-        N114[control]
-        N115[index]
-        N116[jcamp]
-        N117[plotter]
-        N118[reader]
-        N119[...4 more]
+        N113[backend-html]
+        N114[backend-json]
+        N115[backend-pdf]
+        N116[backend-png]
+        N117[backend-svg]
+        N118[control]
+        N119[index]
+        N120[jcamp]
+        N121[plotter]
+        N122[reader]
+        N123[...4 more]
     end
 
     subgraph Raster
-        N120[index]
-        N121[warnings]
+        N124[index]
+        N125[warnings]
     end
 
     subgraph Structure
-        N122[schemas]
-        N123[types]
-        N124[write]
+        N126[schemas]
+        N127[types]
+        N128[write]
     end
 
     subgraph Svg
-        N125[safe]
+        N129[safe]
     end
 
     subgraph Sysml
-        N126[backend-json]
-        N127[backend-pdf]
-        N128[backend-png]
-        N129[backend-svg]
-        N130[index]
-        N131[parse]
-        N132[render]
-        N133[structure]
-        N134[tokens]
-        N135[views]
+        N130[backend-json]
+        N131[backend-pdf]
+        N132[backend-png]
+        N133[backend-svg]
+        N134[index]
+        N135[parse]
+        N136[render]
+        N137[structure]
+        N138[tokens]
+        N139[views]
     end
 
     subgraph Tex
-        N136[backend-pdf]
-        N137[backend-png]
-        N138[backend-svg]
-        N139[bundles]
-        N140[detect]
-        N141[dvi]
-        N142[fontmap]
-        N143[host]
-        N144[index]
-        N145[preamble]
-        N146[...8 more]
+        N140[backend-pdf]
+        N141[backend-png]
+        N142[backend-svg]
+        N143[bundles]
+        N144[detect]
+        N145[dvi]
+        N146[fontmap]
+        N147[host]
+        N148[index]
+        N149[preamble]
+        N150[...8 more]
     end
 
     subgraph Vcd
-        N147[backend-json]
-        N148[backend-pdf]
-        N149[backend-png]
-        N150[backend-svg]
-        N151[index]
-        N152[reader]
-        N153[render]
-        N154[sample]
-        N155[structure]
+        N151[backend-json]
+        N152[backend-pdf]
+        N153[backend-png]
+        N154[backend-svg]
+        N155[index]
+        N156[reader]
+        N157[render]
+        N158[sample]
+        N159[structure]
     end
 
     subgraph Wavedrom
-        N156[backend-pdf]
-        N157[backend-png]
-        N158[backend-svg]
-        N159[draw]
-        N160[index]
-        N161[reader]
-        N162[render]
+        N160[backend-pdf]
+        N161[backend-png]
+        N162[backend-svg]
+        N163[draw]
+        N164[index]
+        N165[reader]
+        N166[render]
     end
 
     subgraph Worker
-        N163[entry]
-        N164[heap-flags]
-        N165[protocol]
-        N166[run]
-        N167[thrown]
-        N168[wasm-limit]
+        N167[entry]
+        N168[heap-flags]
+        N169[protocol]
+        N170[run]
+        N171[thrown]
+        N172[wasm-limit]
     end
 
     subgraph Xml
-        N169[strict]
+        N173[strict]
     end
 
     subgraph Trials/t1-graph
-        N170[compare-layout.mjs]
-        N171[make-sources.mjs]
-        N172[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
-        N173[measure.mjs]
-    end
-
-    subgraph Trials/t3-tex
-        N174[index.cjs]
-    end
-
-    subgraph Trials/t4-browser
-        N175[pinned.js]
+        N174[compare-layout.mjs]
+        N175[make-sources.mjs]
         N176[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N177[measure.mjs]
+    end
+
+    subgraph Trials/t3-tex
+        N178[index.cjs]
+    end
+
+    subgraph Trials/t4-browser
+        N179[pinned.js]
+        N180[measure.mjs]
+    end
+
     N0 --> N5
-    N11 --> N83
+    N11 --> N87
     N11 --> N56
-    N11 --> N165
+    N11 --> N169
     N11 --> N17
     N12 --> N50
     N12 --> N56
-    N12 --> N165
+    N12 --> N169
     N12 --> N17
-    N13 --> N165
+    N13 --> N169
     N13 --> N56
     N13 --> N17
     N14 --> N56
     N14 --> N16
-    N15 --> N169
+    N15 --> N173
     N15 --> N16
     N15 --> N14
     N15 --> N17
     N16 --> N5
-    N16 --> N169
+    N16 --> N173
     N17 --> N52
     N17 --> N14
     N17 --> N16
-    N18 --> N165
+    N18 --> N169
     N18 --> N25
-    N19 --> N165
+    N19 --> N169
     N19 --> N25
     N20 --> N50
     N20 --> N56
     N20 --> N5
-    N20 --> N83
-    N20 --> N85
-    N20 --> N165
+    N20 --> N87
+    N20 --> N89
+    N20 --> N169
     N20 --> N25
     N20 --> N51
-    N20 --> N82
-    N20 --> N74
-    N20 --> N138
-    N20 --> N113
+    N20 --> N86
+    N20 --> N78
+    N20 --> N142
+    N20 --> N117
     N20 --> N34
-    N20 --> N129
-    N20 --> N158
-    N20 --> N150
+    N20 --> N133
+    N20 --> N162
+    N20 --> N154
     N20 --> N13
-    N20 --> N104
+    N20 --> N108
     N20 --> N42
+    N20 --> N74
     N21 --> N5
     N22 --> N5
     N22 --> N25
     N24 --> N21
     N24 --> N23
     N25 --> N5
-    N29 --> N165
+    N29 --> N169
     N29 --> N30
     N30 --> N5
     N30 --> N4
     N30 --> N52
-    N30 --> N85
-    N30 --> N84
-    N30 --> N77
-    N30 --> N78
-    N30 --> N118
-    N30 --> N117
+    N30 --> N89
+    N30 --> N88
+    N30 --> N122
+    N30 --> N121
     N30 --> N38
-    N30 --> N116
-    N30 --> N131
+    N30 --> N120
+    N30 --> N135
     N30 --> N16
-    N30 --> N107
-    N30 --> N152
-    N30 --> N154
+    N30 --> N111
+    N30 --> N156
+    N30 --> N158
     N30 --> N45
     N31 --> N5
     N31 --> N56
-    N31 --> N123
-    N31 --> N124
+    N31 --> N127
+    N31 --> N128
+    N31 --> N169
 ```
 
 ---
@@ -4420,17 +4572,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 662 |
+| Total Source Files | 673 |
 | Subsystems | 28 |
-| Total Lines of Code | 91279 |
-| Total Exports | 1781 |
-| Total Re-exports | 433 |
+| Total Lines of Code | 92980 |
+| Total Exports | 1808 |
+| Total Re-exports | 443 |
 | Total Classes | 13 |
-| Total Interfaces | 310 |
-| Total Functions | 707 |
+| Total Interfaces | 312 |
+| Total Functions | 718 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 239 |
+| Type-only Imports | 246 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |
