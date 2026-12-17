@@ -46,7 +46,7 @@ describe("sanitizeSvg: a clean SVG", () => {
           '<a xlink:href="https://example.org/a?x=1&amp;y=2" target="_blank"><text>&lt;&#65;&#x42;&quot;&apos;</text></a>' +
           '<a href="mailto:a@example.org"/><a href="#n1"/><a href="page.html"/><use href="#g"/><rect fill="url(#g)" style="fill:red"/>' +
           '<image href="data:image/png;base64,AAAA"/><g data-scieng-id="x" aria-label="y"/>' +
-          '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="l"><span>a</span><br/><a href="https://example.org">b</a></div></foreignObject>',
+          '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="l"><span>a</span><br/><b>b</b></div></foreignObject>',
       );
     expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
   });
@@ -193,34 +193,24 @@ describe("sanitizeSvg: an output that an HTML parser reads as an XML reader does
 
 describe("sanitizeSvg: the place of an XHTML element in a foreignObject", () => {
   const fo = (body: string): string => `<foreignObject>${body}</foreignObject>`;
-  const TABLE = `<table${X}><thead><tr><th>h</th></tr></thead><tbody><tr><td>a</td><td/></tr></tbody></table>`;
   const cases: Array<[string, string, string, string[]]> = [
     ["removes an element directly in a foreignObject with no XHTML namespace", fo(`<div>a<span>b</span></div><span${X}>c</span>`), fo(`<span${X}>c</span>`), ["an element div with no XHTML namespace was removed"]],
     ["keeps the XHTML namespace of a parent for its children", fo(`<div${X}><span>a</span></div>`), fo(`<div${X}><span>a</span></div>`), []],
-    ["removes a tr with no table", fo(`<div${X}><tr><td>a</td></tr>b</div>`), fo(`<div${X}>b</div>`), ["an element tr outside its table was removed"]],
-    ["removes a td with no row", fo(`<div${X}><td>a</td></div>`), fo(`<div${X}></div>`), ["an element td outside its table was removed"]],
-    ["removes a th with no row", fo(`<span${X}><th>a</th></span>`), fo(`<span${X}></span>`), ["an element th outside its table was removed"]],
-    ["removes a tbody with no table", fo(`<div${X}><tbody><tr><td>a</td></tr></tbody></div>`), fo(`<div${X}></div>`), ["an element tbody outside its table was removed"]],
-    ["removes a thead with no table", fo(`<div${X}><thead/></div>`), fo(`<div${X}></div>`), ["an element thead outside its table was removed"]],
-    ["removes a table row in a cell", fo(`<table${X}><tbody><tr><td><div><tr><td>a</td></tr></div>b</td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td><div></div>b</td></tr></tbody></table>`), ["an element tr outside its table was removed"]],
-    ["removes a tr directly in a table", fo(`<table${X}><tr><td>a</td></tr><tbody><tr><td>b</td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td>b</td></tr></tbody></table>`), ["an element tr in table was removed"]],
-    ["removes a td directly in a tbody", fo(`<table${X}><tbody><td>a</td></tbody></table>`), fo(`<table${X}><tbody></tbody></table>`), ["an element td in tbody was removed"]],
-    ["removes a th directly in a thead", fo(`<table${X}><thead><th>a</th></thead></table>`), fo(`<table${X}><thead></thead></table>`), ["an element th in thead was removed"]],
-    ["removes a table directly in a table", fo(`<table${X}><table><tbody/></table><tbody/></table>`), fo(`<table${X}><tbody></tbody></table>`), ["an element table in table was removed"]],
-    ["removes a div directly in a table", fo(`<table${X}><div>a</div></table>`), fo(`<table${X}></table>`), ["an element div in table was removed"]],
-    ["removes a div directly in a row", fo(`<table${X}><tbody><tr><div>a</div><td>b</td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td>b</td></tr></tbody></table>`), ["an element div in tr was removed"]],
-    ["keeps a complete table", fo(TABLE), fo(TABLE.replace("<td/>", "<td></td>")), []],
-    ["keeps a table in a cell", fo(`<table${X}><tbody><tr><td><div><table><tbody><tr><th>a</th></tr></tbody></table></div></td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td><div><table><tbody><tr><th>a</th></tr></tbody></table></div></td></tr></tbody></table>`), []],
+    ["removes a table with its parts and its content", fo(`<div${X}>a<table><tbody><tr><td>b</td></tr></tbody></table>c</div>`), fo(`<div${X}>ac</div>`), ["an element table was removed"]],
+    ["removes a thead with its content", fo(`<div${X}><thead><span>a</span></thead>b</div>`), fo(`<div${X}>b</div>`), ["an element thead was removed"]],
+    ["removes a tbody with its content", fo(`<div${X}><tbody><span>a</span></tbody>b</div>`), fo(`<div${X}>b</div>`), ["an element tbody was removed"]],
+    ["removes a tr with its content", fo(`<div${X}><tr><span>a</span></tr>b</div>`), fo(`<div${X}>b</div>`), ["an element tr was removed"]],
+    ["removes a td with its content", fo(`<div${X}><td><span>a</span></td>b</div>`), fo(`<div${X}>b</div>`), ["an element td was removed"]],
+    ["removes a th with its content", fo(`<div${X}><th><span>a</span></th>b</div>`), fo(`<div${X}>b</div>`), ["an element th was removed"]],
+    ["removes an XHTML a with its content", fo(`<div${X}><a href="#x"><b>a</b></a>b</div><span${X}><a href="https://e.example/">c</a></span>`), fo(`<div${X}>b</div><span${X}></span>`), ["an element a was removed"]],
+    ["keeps an SVG a next to a foreignObject", `<a href="#x">${fo(`<div${X}>a</div>`)}</a>`, `<a href="#x">${fo(`<div${X}>a</div>`)}</a>`, []],
     ["removes a block element in a p", fo(`<p${X}>a<span><div>b</div></span><ul><li>c</li></ul><hr/>d</p>`), fo(`<p${X}>a<span></span>d</p>`), ["an element div in p was removed", "an element ul in p was removed", "an element hr in p was removed"]],
-    ["removes a p and a table in a p", fo(`<p${X}><p>a</p><table><tbody/></table></p>`), fo(`<p${X}></p>`), ["an element p in p was removed", "an element table in p was removed"]],
-    ["removes a table part in a p", fo(`<p${X}><tr/></p>`), fo(`<p${X}></p>`), ["an element tr outside its table was removed"]],
-    ["keeps the phrasing elements in a p", fo(`<p${X}><a href="#x"><b>a</b></a><span><i>b</i><em>c</em><strong>d</strong><u>e</u><s>f</s><sub>g</sub><sup>h</sup><small>i</small><code>j</code></span><br/></p>`), fo(`<p${X}><a href="#x"><b>a</b></a><span><i>b</i><em>c</em><strong>d</strong><u>e</u><s>f</s><sub>g</sub><sup>h</sup><small>i</small><code>j</code></span><br/></p>`), []],
+    ["removes a p and a table in a p", fo(`<p${X}><p>a</p><table><tbody/></table></p>`), fo(`<p${X}></p>`), ["an element p in p was removed", "an element table was removed"]],
+    ["keeps the phrasing elements in a p", fo(`<p${X}><b>a</b><span><i>b</i><em>c</em><strong>d</strong><u>e</u><s>f</s><sub>g</sub><sup>h</sup><small>i</small><code>j</code></span><br/></p>`), fo(`<p${X}><b>a</b><span><i>b</i><em>c</em><strong>d</strong><u>e</u><s>f</s><sub>g</sub><sup>h</sup><small>i</small><code>j</code></span><br/></p>`), []],
     ["removes an li with no list", fo(`<div${X}><li>a</li>b</div>`), fo(`<div${X}>b</div>`), ["an element li outside a list was removed"]],
     ["keeps an li in a ul and in an ol", fo(`<ul${X}><li>a<ol><li>b</li></ol></li></ul>`), fo(`<ul${X}><li>a<ol><li>b</li></ol></li></ul>`), []],
-    ["removes an a in an a", fo(`<a${X} href="#x"><span><a href="#y">a</a></span>b</a><a${X} href="#z">c</a>`), fo(`<a${X} href="#x"><span></span>b</a><a${X} href="#z">c</a>`), ["an element a in a was removed"]],
     ["removes a br with an end tag", fo(`<div${X}>a<br></br>b</div>`), fo(`<div${X}>ab</div>`), ["an element br with an end tag was removed"]],
     ["removes an hr with an end tag and its content", fo(`<div${X}><hr><span>a</span></hr></div>`), fo(`<div${X}></div>`), ["an element hr with an end tag was removed"]],
-    ["checks no element in a removed table part", fo(`<div${X}><tr><div><tr/></div></tr></div>`), fo(`<div${X}></div>`), ["an element tr outside its table was removed"]],
     ["checks the place before the attributes", fo(`<div${X}><li onclick="x" xmlns:xlink="http://www.w3.org/1999/xlink"/></div>`), fo(`<div${X}></div>`), ["an element li outside a list was removed"]],
     ["checks the attributes of an element in its place", fo(`<ul${X}><li onclick="x"/><li xmlns:xlink="http://www.w3.org/1999/xlink"/></ul>`), fo(`<ul${X}><li></li></ul>`), ["an attribute onclick of li was removed", "an element li that referenced a resource was removed"]],
   ];

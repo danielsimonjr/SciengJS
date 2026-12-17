@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 379,
-    "totalTestFiles": 390,
+    "totalTestFiles": 391,
     "testedCount": 291,
     "untestedCount": 88,
     "coveragePercent": "76.8",
@@ -1130,6 +1130,7 @@
     "src/html/convert.ts": [
       "test/unit/html-convert-escape.test.ts",
       "test/unit/html-convert.test.ts",
+      "test/unit/html-md-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
       "test/unit/nesting.test.ts"
     ],
@@ -3759,6 +3760,9 @@
     "test/unit/html-fetch-image.test.ts": [
       "src/html/address.ts",
       "src/html/fetch-image.ts"
+    ],
+    "test/unit/html-md-reader.test.ts": [
+      "src/html/convert.ts"
     ],
     "test/unit/html-md-render.test.ts": [
       "src/index.ts",

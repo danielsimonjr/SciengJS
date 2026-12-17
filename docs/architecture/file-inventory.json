@@ -1,11 +1,11 @@
 {
-  "totalFiles": 954,
+  "totalFiles": 955,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 362,
     "test-only": 0,
     "orphan": 18,
-    "test": 525,
+    "test": 526,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 380,
-    "tests": 525
+    "tests": 526
   },
   "byPackage": {
-    "(root)": 592,
+    "(root)": 593,
     "@danielsimonjr/sciengjs": 362
   },
   "files": [
@@ -509,7 +509,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 94
+      "loc": 119
     },
     {
       "file": "src/dmn/backend-json.ts",
@@ -635,7 +635,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 221
+      "loc": 243
     },
     {
       "file": "src/dxf/geometry.ts",
@@ -964,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 746
+      "loc": 958
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -978,7 +978,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 62
+      "loc": 67
     },
     {
       "file": "src/html/index.ts",
@@ -992,7 +992,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 124
+      "loc": 161
     },
     {
       "file": "src/index.ts",
@@ -2238,7 +2238,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 614
+      "loc": 591
     },
     {
       "file": "src/sysml/backend-json.ts",
@@ -4527,7 +4527,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 332
+      "loc": 356
     },
     {
       "file": "test/unit/dxf-geometry.test.ts",
@@ -4800,14 +4800,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 205
+      "loc": 207
     },
     {
       "file": "test/unit/html-convert.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 491
+      "loc": 684
     },
     {
       "file": "test/unit/html-fetch-image.test.ts",
@@ -4817,11 +4817,18 @@
       "loc": 166
     },
     {
+      "file": "test/unit/html-md-reader.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 294
+    },
+    {
       "file": "test/unit/html-md-render.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 151
+      "loc": 199
     },
     {
       "file": "test/unit/image-formats.test.ts",
@@ -5899,14 +5906,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 175
+      "loc": 224
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 463
+      "loc": 453
     },
     {
       "file": "test/unit/svg-stage-png.test.ts",
@@ -6221,7 +6228,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 137
+      "loc": 224
     },
     {
       "file": "test/unit/wavedrom-annotations.test.ts",

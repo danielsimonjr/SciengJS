@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 379 |
-| Total Test Files | 390 |
+| Total Test Files | 391 |
 | Source Files with Tests | 291 |
 | Source Files without Tests | 88 |
 | Coverage (raw, direct-import) | **76.8%** |
@@ -302,7 +302,7 @@ The following 88 source files are not directly imported by any test file:
 | `graph/structure.ts` | `structure-write.test.ts` |
 | `graph/text.ts` | `graph-svg-backend.test.ts` |
 | `html/address.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
-| `html/convert.ts` | `html-convert-escape.test.ts`, `html-convert.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts` |
+| `html/convert.ts` | `html-convert-escape.test.ts`, `html-convert.test.ts`, `html-md-reader.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts` |
 | `html/fetch-image.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
 | `html/images.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
 | `html/md.ts` | `html-address.test.ts`, `html-convert-escape.test.ts`, `html-md-render.test.ts`, `nesting-scan.test.ts` |
@@ -681,6 +681,7 @@ The following 88 source files are not directly imported by any test file:
 | `unit/html-convert-escape.test.ts` | 3 files |
 | `unit/html-convert.test.ts` | 1 files |
 | `unit/html-fetch-image.test.ts` | 2 files |
+| `unit/html-md-reader.test.ts` | 1 files |
 | `unit/html-md-render.test.ts` | 11 files |
 | `unit/image-formats.test.ts` | 7 files |
 | `unit/index-exports.test.ts` | 9 files |

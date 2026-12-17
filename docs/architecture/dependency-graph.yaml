@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 954
+  totalFiles: 955
   totalModules: 3
-  totalExports: 3016
+  totalExports: 3018
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -3289,6 +3289,7 @@ modules:
       exports:
         - MAX_DXF_DEPTH
         - MAX_DXF_EXPANSION
+        - MAX_DXF_TEXT_BYTES
         - colourOf
         - PathShape
         - TextShape
@@ -4946,6 +4947,7 @@ modules:
       exports:
         - FetchedImage
         - FetchImage
+        - isDataUrl
         - decodeDataUrl
         - extensionForMime
     src/html/index.ts:
@@ -4975,12 +4977,21 @@ modules:
           imports:
             - decodeDataUrl
             - extensionForMime
+            - isDataUrl
             - FetchImage
           typeOnly: false
         - file: src/config.ts
           imports:
             - NetworkPolicy
           typeOnly: true
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
         - file: src/types.ts
           imports:
             - RenderAsset
@@ -18269,6 +18280,7 @@ modules:
             - expandDrawing
             - MAX_DXF_DEPTH
             - MAX_DXF_EXPANSION
+            - MAX_DXF_TEXT_BYTES
             - DxfShape
           typeOnly: false
         - file: src/dxf/reader.ts
@@ -19519,6 +19531,18 @@ modules:
           imports:
             - createImageFetcher
             - LookupAll
+          typeOnly: false
+      exports: []
+    test/unit/html-md-reader.test.ts:
+      externalDependencies:
+        - bun:test
+        - marked
+        - parse5
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/html/convert.ts
+          imports:
+            - convertHtml
           typeOnly: false
       exports: []
     test/unit/html-md-render.test.ts:
@@ -25816,11 +25840,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 954
-  totalSourceFiles: 954
+  totalTypeScriptFiles: 955
+  totalSourceFiles: 955
   totalModules: 3
-  totalLinesOfCode: 140407
-  totalExports: 3016
+  totalLinesOfCode: 141372
+  totalExports: 3018
   entryRoots: 361
   reachableFiles: 362
   dormantFiles: 18
@@ -25838,10 +25862,10 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1044
-  totalTypeGuards: 23
+  totalFunctions: 1045
+  totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 479
+  totalConstants: 480
   totalReExports: 850
 reachability:
   roots:

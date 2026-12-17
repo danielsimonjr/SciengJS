@@ -13,9 +13,39 @@ const withKey = (key: string): string => JSON.stringify({ signal: [{ wave: "0" }
 /** The start of the warning of a top-level key that the reader does not know: 38 code points. */
 const IGNORED = "the diagram ignores the top-level key ";
 
+/**
+ * The rule of the escape, by Unicode property: each code point that is a default ignorable code point or a format
+ * character (general category Cf), each control character, U+2028 and U+2029.
+ */
+const RULE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\u0000-\u001f\u007f-\u009f\u2028\u2029]/u;
+
+/** The escape of one code point. */
+const escapeOf = (cp: number): string =>
+  cp > 0xffff ? `\\u{${cp.toString(16).toUpperCase()}}` : `\\u${cp.toString(16).toUpperCase().padStart(4, "0")}`;
+
+/** A text, with each code point of RULE as its escape. The second value is the end of each piece, in UTF-16 units. */
+function escapedPieces(text: string): [string, Set<number>] {
+  let out = "";
+  const ends = new Set<number>([0]);
+  for (const char of text) {
+    out += RULE.test(char) ? escapeOf(char.codePointAt(0)!) : char;
+    ends.add(out.length);
+  }
+  return [out, ends];
+}
+
+/** A generator of numbers from 0 to 1 with a fixed seed, so that each run checks the same texts. */
+function seeded(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+}
+
 describe("the text of a returned warning", () => {
   test("a text with no control character and 512 code points or fewer does not change", () => {
-    for (const text of ["", "line 3: skipped the unsupported construct \"???\"", "a \\alpha ü ✓ 😀 \u00a0\u2028", "x".repeat(512)]) {
+    for (const text of ["", "line 3: skipped the unsupported construct \"???\"", "a \\alpha ü ✓ 😀 \u00a0", "x".repeat(512)]) {
       expect(bounded(text)).toBe(text);
     }
   });
@@ -42,40 +72,97 @@ describe("the text of a returned warning", () => {
       ["\u{e0000}", "\\u{E0000}"],
       ["\u{e0041}", "\\u{E0041}"],
       ["\u{e007f}", "\\u{E007F}"],
+      ["\u00ad", "\\u00AD"],
+      ["\u115f", "\\u115F"],
+      ["\u180e", "\\u180E"],
+      ["\u200b", "\\u200B"],
+      ["\u200c", "\\u200C"],
+      ["\u200d", "\\u200D"],
+      ["\u2028", "\\u2028"],
+      ["\u2029", "\\u2029"],
+      ["\u2060", "\\u2060"],
+      ["\u2061", "\\u2061"],
+      ["\u2062", "\\u2062"],
+      ["\u2063", "\\u2063"],
+      ["\u2064", "\\u2064"],
+      ["\u3164", "\\u3164"],
+      ["\ufe00", "\\uFE00"],
+      ["\ufe0f", "\\uFE0F"],
+      ["\ufeff", "\\uFEFF"],
+      ["\u{e0100}", "\\u{E0100}"],
+      ["\u{e01ef}", "\\u{E01EF}"],
     ];
     for (const [raw, escape] of escaped) expect(bounded(`a${raw}b`)).toBe(`a${escape}b`);
   });
 
+  test("each code point is an escape exactly when it is a default ignorable code point, a format character, a control character, U+2028 or U+2029", () => {
+    const wrong: string[] = [];
+    for (let cp = 0; cp <= 0x10ffff; cp += 1) {
+      if (cp >= 0xd800 && cp <= 0xdfff) continue;
+      const char = String.fromCodePoint(cp);
+      if (bounded(char) !== (RULE.test(char) ? escapeOf(cp) : char)) wrong.push(cp.toString(16));
+    }
+    expect(wrong).toEqual([]);
+  });
+
   test("the neighbours of each escaped range do not change", () => {
-    for (const text of [" ", "~", "\u00a0", "\u061b", "\u061d", "\u200d", "\u2010", "\u2029", "\u202f", "\u2065", "\u206a", "\u{dffff}", "\u{e0080}"]) {
+    for (const text of [" ", "~", "\u00a0", "\u061b", "\u115e", "\u1161", "\u200a", "\u2010", "\u2027", "\u202f", "\u205f", "\u2070", "\u3163", "\u3165", "\ufdff", "\ufe10", "\ufefc", "\uff01", "\u{dffff}", "\u{e1000}"]) {
       expect(bounded(`a${text}b`)).toBe(`a${text}b`);
     }
   });
 
-  test("a text of 513 code points keeps 512 and names the count of the rest", () => {
-    expect(bounded("x".repeat(513))).toBe(`${"x".repeat(512)} [1 more]`);
-    expect(bounded("x".repeat(2000))).toBe(`${"x".repeat(512)} [1488 more]`);
+  test("a cut text with its count has 512 code points or fewer", () => {
+    expect(bounded("x".repeat(513))).toBe(`${"x".repeat(502)} [11 more]`);
+    expect(bounded("x".repeat(622))).toBe(`${"x".repeat(501)} [121 more]`);
+    expect(bounded("x".repeat(2000))).toBe(`${"x".repeat(500)} [1500 more]`);
   });
 
   test("the count is in code points, so a character outside the BMP counts once and is never divided", () => {
     expect(bounded(`${"x".repeat(511)}😀`)).toBe(`${"x".repeat(511)}😀`);
-    expect(bounded(`${"x".repeat(511)}😀😀`)).toBe(`${"x".repeat(511)}😀 [1 more]`);
+    expect(bounded(`${"x".repeat(501)}${"😀".repeat(12)}`)).toBe(`${"x".repeat(501)}😀 [11 more]`);
   });
 
   test("the limit counts the escapes, and the cut does not divide an escape", () => {
     expect(bounded(`${"x".repeat(506)}\n`)).toBe(`${"x".repeat(506)}\\u000A`);
-    expect(bounded(`${"x".repeat(507)}\n`)).toBe(`${"x".repeat(507)} [6 more]`);
-    expect(bounded(`${"x".repeat(510)}\nyz`)).toBe(`${"x".repeat(510)} [8 more]`);
     expect(bounded(`${"x".repeat(503)}\u{e0041}`)).toBe(`${"x".repeat(503)}\\u{E0041}`);
-    expect(bounded(`${"x".repeat(504)}\u{e0041}`)).toBe(`${"x".repeat(504)} [9 more]`);
+    expect(bounded(`${"x".repeat(497)}\n${"y".repeat(10)}`)).toBe(`${"x".repeat(497)} [16 more]`);
+    expect(bounded(`${"x".repeat(494)}\u{e0041}${"y".repeat(10)}`)).toBe(`${"x".repeat(494)} [19 more]`);
+  });
+
+  test("a second pass does not change a returned text", () => {
+    const parts = ["x", "y", " ", "\\", "[", "]", "1", "\n", "\u202e", "\u200b", "\ufe0f", "😀", "\u{e0041}", "\u{e0100}", "ü"];
+    const random = seeded(131);
+    for (let run = 0; run < 400; run += 1) {
+      const length = Math.floor(random() * 1300);
+      let text = "";
+      for (let i = 0; i < length; i += 1) text += parts[Math.floor(random() * parts.length)];
+      const once = bounded(text);
+      expect([text, bounded(once)]).toEqual([text, once]);
+      expect([text, [...once].length <= 512]).toEqual([text, true]);
+      expect([text, RULE.test(once)]).toEqual([text, false]);
+      const [full, ends] = escapedPieces(text);
+      const total = [...full].length;
+      if (total <= 512) {
+        expect([text, once]).toEqual([text, full]);
+        continue;
+      }
+      const cut = / \[(\d+) more\]$/.exec(once);
+      expect([text, cut !== null]).toEqual([text, true]);
+      const kept = once.slice(0, cut!.index);
+      // The kept text is the start of the escaped text, at the end of a piece, and its count and N give the total.
+      expect([text, full.startsWith(kept), ends.has(kept.length), [...kept].length + Number(cut![1])]).toEqual([text, true, true, total]);
+      // A piece is at most 10 code points, so the kept text is at most 9 code points under its room.
+      expect([text, [...kept].length >= 512 - cut![0].length - 9]).toEqual([text, true]);
+    }
   });
 });
 
 describe("the warnings that the engine returns", () => {
   // The key: 20,000 characters, then a line feed, a right-to-left override and a tag character. The escaped warning
-  // has 38 + 20,000 + 6 + 6 + 9 = 20,059 code points. The first 512 stay: 38 of the start and 474 of the key.
+  // has 38 + 20,000 + 6 + 6 + 9 = 20,059 code points. The first 499 stay: 38 of the start and 461 of the key. With
+  // " [19560 more]", the text has 512 code points.
   const LONG_KEY = `${"k".repeat(20_000)}\n\u202e\u{e0041}`;
-  const LONG_WARNING = `${IGNORED}${"k".repeat(474)} [19547 more]`;
+  const LONG_WARNING = `${IGNORED}${"k".repeat(461)} [19560 more]`;
   const SHORT_KEY = "a\nb\u202ec\u{e0041}d\u0085e\u061cf\u2066g\u0000h";
   const SHORT_WARNING = `${IGNORED}a\\u000Ab\\u202Ec\\u{E0041}d\\u0085e\\u061Cf\\u2066g\\u0000h`;
 
@@ -95,7 +182,7 @@ describe("the warnings that the engine returns", () => {
     const at = await renderIsolated({ type: "wavedrom", format: "svg", source: withKey("k".repeat(474)) });
     expect(at.warnings).toEqual([`${IGNORED}${"k".repeat(474)}`]);
     const over = await renderIsolated({ type: "wavedrom", format: "svg", source: withKey("k".repeat(475)) });
-    expect(over.warnings).toEqual([`${IGNORED}${"k".repeat(474)} [1 more]`]);
+    expect(over.warnings).toEqual([`${IGNORED}${"k".repeat(464)} [11 more]`]);
   });
 
   test("render returns a normal warning as the stage wrote it", async () => {

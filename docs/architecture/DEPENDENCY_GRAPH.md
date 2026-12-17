@@ -1669,7 +1669,7 @@ The codebase is organized into the following modules:
 - Interfaces: `PathShape`, `TextShape`, `Expansion`
 - Types: `DxfShape`
 - Functions: `colourOf`, `checkBlocks`, `expandDrawing`
-- Constants: `MAX_DXF_DEPTH`, `MAX_DXF_EXPANSION`
+- Constants: `MAX_DXF_DEPTH`, `MAX_DXF_EXPANSION`, `MAX_DXF_TEXT_BYTES`
 
 ---
 
@@ -2461,7 +2461,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/html/convert.ts` - A character of a destination that a Markdown reader decodes: a backslash, which starts an escape, or an ampersand,
+### `src/html/convert.ts` - The warning of a footnote whose text starts with a URL that the link rule refuses. A Markdown reader with no footnotes
 
 **External Dependencies:**
 | Package | Import |
@@ -2510,7 +2510,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `FetchedImage`
 - Types: `FetchImage`
-- Functions: `decodeDataUrl`, `extensionForMime`
+- Functions: `isDataUrl`, `decodeDataUrl`, `extensionForMime`
 
 ---
 
@@ -2526,7 +2526,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/html/md.ts` - Converts one page to Markdown. An image that is a data: URL becomes an asset without a network call. A remote
+### `src/html/md.ts` - The bytes of an SVG image after the SVG sanitiser, with its warnings, or the reason that the image is not saved. An
 
 **External Dependencies:**
 | Package | Import |
@@ -2537,8 +2537,10 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./convert.ts` | `checkHtmlDepth, convertHtml, prescanHtmlDepth, isDropped, AssetCounter` | Import |
-| `./images.ts` | `decodeDataUrl, extensionForMime, FetchImage` | Import |
+| `./images.ts` | `decodeDataUrl, extensionForMime, isDataUrl, FetchImage` | Import |
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
+| `../errors.ts` | `RenderError` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `../types.ts` | `RenderAsset` | Import (type-only) |
 
 **Exports:**
@@ -6663,11 +6665,11 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 167 files |
+| `src/errors` | 0 files | 168 files |
 | `src/worker/protocol` | 4 files | 115 files |
 | `src/graph/text` | 1 file | 76 files |
+| `src/svg/safe` | 1 file | 42 files |
 | `src/check/stages` | 40 files | 2 files |
-| `src/svg/safe` | 1 file | 41 files |
 | `src/mermaid/browser` | 6 files | 23 files |
 | `src/options` | 13 files | 16 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
@@ -7232,15 +7234,15 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 954 |
+| Total Source Files | 955 |
 | Subsystems | 39 |
-| Total Lines of Code | 140407 |
-| Total Exports | 3016 |
+| Total Lines of Code | 141372 |
+| Total Exports | 3018 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1044 |
-| Total Type Guards | 23 |
+| Total Functions | 1045 |
+| Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 368 |
 | Runtime Cyclic Components | 0 |

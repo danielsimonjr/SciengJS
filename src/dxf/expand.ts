@@ -11,6 +11,12 @@ import { BY_LAYER, type DxfBlock, type DxfDrawing, type DxfEntity, type DxfVerte
 export const MAX_DXF_DEPTH = 16;
 /** The limit of the expansion: each copy of an insert, each drawn entity, each vertex and each text line counts 1. */
 export const MAX_DXF_EXPANSION = 500_000;
+/**
+ * The limit of the text that the expansion places, in UTF-8 bytes: 10 MiB, the default of `maxSourceBytes`. Each copy of
+ * a text counts the bytes of its text. A copy counts 1 against MAX_DXF_EXPANSION, but its text can have 4096
+ * characters, so the count of the copies alone does not limit the size of the SVG.
+ */
+export const MAX_DXF_TEXT_BYTES = 10_485_760;
 
 /** The distance between two lines of an MTEXT, as a factor of the text height. */
 const LINE_STEP = 5 / 3;
@@ -141,18 +147,33 @@ function pathOf(entity: DxfEntity): { start: [number, number]; curves: number[][
 
 /**
  * Expands a drawing to its shapes. With `layers`, only the layers of the set draw. Without it, each layer draws that
- * is on and not frozen. A block that inserts itself rejects with E_INPUT. A nesting over MAX_DXF_DEPTH and a work
- * count over MAX_DXF_EXPANSION reject with E_LIMIT, with the line of the entity.
+ * is on and not frozen. A block that inserts itself rejects with E_INPUT. A nesting over MAX_DXF_DEPTH, a work count
+ * over MAX_DXF_EXPANSION and placed text over MAX_DXF_TEXT_BYTES reject with E_LIMIT, with the line of the entity.
  */
 export function expandDrawing(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
   checkBlocks(drawing.blocks);
   const shapes: DxfShape[] = [];
   let work = 0;
+  let textBytes = 0;
   let otherColours = 0;
+  const encoder = new TextEncoder();
+  /** The UTF-8 bytes of the text of each text entity, counted one time for each entity. */
+  const bytesOf = new Map<DxfEntity, number>();
 
   const spend = (amount: number, line: number): void => {
     work += amount;
     if (work > MAX_DXF_EXPANSION) throw new RenderError("E_LIMIT", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { line });
+  };
+  const placeText = (entity: DxfEntity & { text: string }): void => {
+    let bytes = bytesOf.get(entity);
+    if (bytes === undefined) {
+      bytes = encoder.encode(entity.text).length;
+      bytesOf.set(entity, bytes);
+    }
+    textBytes += bytes;
+    if (textBytes > MAX_DXF_TEXT_BYTES) {
+      throw new RenderError("E_LIMIT", `the text of the drawing is over the limit of ${MAX_DXF_TEXT_BYTES} bytes`, { line: entity.line });
+    }
   };
   const visible = (name: string): boolean => {
     if (layers !== undefined) return layers.has(name);
@@ -188,6 +209,7 @@ export function expandDrawing(drawing: DxfDrawing, layers?: ReadonlySet<string>)
         const lines = entity.text.split("\n");
         spend(1 + lines.length, entity.line);
         if (!visible(layer)) continue;
+        placeText(entity);
         const angle = entity.rotation * RADIANS;
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);

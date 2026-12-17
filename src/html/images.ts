@@ -8,9 +8,14 @@ export interface FetchedImage {
 /** Fetches one remote image. The engine passes the network fetch; a test passes a double. */
 export type FetchImage = (url: string) => Promise<FetchedImage>;
 
+/** True when a URL has the scheme `data`. A URL scheme has no case, so `DATA:` is the same scheme. */
+export function isDataUrl(url: string): boolean {
+  return /^data:/i.test(url);
+}
+
 /** Decodes a data: URL. Returns undefined when the text is not a data: URL with a comma. */
 export function decodeDataUrl(url: string): FetchedImage | undefined {
-  if (!url.startsWith("data:")) return undefined;
+  if (!isDataUrl(url)) return undefined;
   const commaIndex = url.indexOf(",");
   if (commaIndex === -1) return undefined;
   let header = url.slice(5, commaIndex).trim();

@@ -1,0 +1,836 @@
+{
+  "mutants": [
+    {
+      "id": "hm-1",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const URL_COLON = /(https?|ftp):(?=\\/\\/)/gi;",
+      "replacement": "const URL_COLON = /(https?):(?=\\/\\/)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-2",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const URL_COLON = /(https?|ftp):(?=\\/\\/)/gi;",
+      "replacement": "const URL_COLON = /(https|ftp):(?=\\/\\/)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-3",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const URL_COLON = /(https?|ftp):(?=\\/\\/)/gi;",
+      "replacement": "const URL_COLON = /(https?|ftp):(?=\\/\\/)/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-4",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const URL_COLON = /(https?|ftp):(?=\\/\\/)/gi;",
+      "replacement": "const URL_COLON = /(https?|ftp):/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-5",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const URL_COLON = /(https?|ftp):(?=\\/\\/)/gi;",
+      "replacement": "const URL_COLON = /(https?|ftp):(?=\\/)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-6",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const WWW_DOT = /(www)\\./gi;",
+      "replacement": "const WWW_DOT = /(www)\\./g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-7",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const WWW_DOT = /(www)\\./gi;",
+      "replacement": "const WWW_DOT = /(www)/gi;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-8",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": ".replace(ENTITY_START, \"\\\\&\").replace(URL_COLON, \"$1\\\\:\")",
+      "replacement": ".replace(ENTITY_START, \"\\\\&\")",
+      "equivalent": null
+    },
+    {
+      "id": "hm-9",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": ".replace(URL_COLON, \"$1\\\\:\").replace(WWW_DOT, \"$1\\\\.\");",
+      "replacement": ".replace(URL_COLON, \"$1\\\\:\");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-10",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert-escape.test.ts",
+      "original": "  if (url === \"\") return \"<>\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-11",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(ENCODED, (c) => encodeURIComponent(c))\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-12",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(DESTINATION_MARK, \"\\\\$&\")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-13",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(URL_COLON, \"$1\\\\:\")\n    .replace(WWW_DOT, \"$1\\\\.\");\n  return inCell",
+      "replacement": "    .replace(WWW_DOT, \"$1\\\\.\");\n  return inCell",
+      "equivalent": null
+    },
+    {
+      "id": "hm-14",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(WWW_DOT, \"$1\\\\.\");\n  return inCell",
+      "replacement": "    ;\n  return inCell",
+      "equivalent": null
+    },
+    {
+      "id": "hm-15",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const DESTINATION_MARK = /[()[\\]`~]/g;",
+      "replacement": "const DESTINATION_MARK = /[()[\\]`]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-16",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const DESTINATION_MARK = /[()[\\]`~]/g;",
+      "replacement": "const DESTINATION_MARK = /[()[\\]~]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-17",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const DESTINATION_MARK = /[()[\\]`~]/g;",
+      "replacement": "const DESTINATION_MARK = /[()`~]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-18",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const DESTINATION_MARK = /[()[\\]`~]/g;",
+      "replacement": "const DESTINATION_MARK = /[[\\]`~]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-19",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const DESTINATION_MARK = /[()[\\]`~]/g;",
+      "replacement": "const DESTINATION_MARK = /[()[\\]`~]/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-20",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return inCell ? flat.replace(/\\|/g, \"\\\\|\") : flat;",
+      "replacement": "return flat;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-21",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "destination(href, ctx.inCell)",
+      "replacement": "destination(href, false)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-22",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "destination(src, ctx.inCell)",
+      "replacement": "destination(src, false)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-23",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return ctx.inLink ? bracketReferences(text) : text;",
+      "replacement": "return text;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-24",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return ctx.inLink ? bracketReferences(text) : text;",
+      "replacement": "return bracketReferences(text);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-25",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const BRACKET_ESCAPE = /\\\\([[\\]])/g;",
+      "replacement": "const BRACKET_ESCAPE = /\\\\([[])/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-26",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const BRACKET_ESCAPE = /\\\\([[\\]])/g;",
+      "replacement": "const BRACKET_ESCAPE = /\\\\([\\]])/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-27",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const BRACKET_ESCAPE = /\\\\([[\\]])/g;",
+      "replacement": "const BRACKET_ESCAPE = /\\\\([[\\]])/;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-28",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(bracket === \"[\" ? \"&#91;\" : \"&#93;\")",
+      "replacement": "(bracket === \"[\" ? \"&#91;\" : \"]\")",
+      "equivalent": null
+    },
+    {
+      "id": "hm-29",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(bracket === \"[\" ? \"&#91;\" : \"&#93;\")",
+      "replacement": "(bracket === \"[\" ? \"[\" : \"&#93;\")",
+      "equivalent": null
+    },
+    {
+      "id": "hm-30",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/g, \"&quot;\");",
+      "replacement": "const alt = escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \")).replace(/\"/g, \"&quot;\");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-31",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/g, \"&quot;\");",
+      "replacement": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \")));",
+      "equivalent": null
+    },
+    {
+      "id": "hm-32",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/g, \"&quot;\");",
+      "replacement": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/, \"&quot;\");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-33",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const part = isText(node) ? escapePageText(node.value.replace(/\\s+/g, \" \"), ctx)",
+      "replacement": "const part = isText(node) ? escapeText(node.value.replace(/\\s+/g, \" \"))",
+      "equivalent": null
+    },
+    {
+      "id": "hm-34",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return tex === undefined ? escapePageText(rawText(el).trim().replace(/\\s+/g, \" \"), ctx) : formula(tex, \"$\", ctx);",
+      "replacement": "return tex === undefined ? escapeText(rawText(el).trim().replace(/\\s+/g, \" \")) : formula(tex, \"$\", ctx);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-35",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "      if (ctx.inLink) {\n        return children();\n      }\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-36",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "      ctx.inLink = true;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-37",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "      } finally {\n        ctx.inLink = false;\n      }",
+      "replacement": "      } finally {\n      }",
+      "equivalent": null
+    },
+    {
+      "id": "hm-38",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    inLink: false,\n  };",
+      "replacement": "    inLink: true,\n  };",
+      "equivalent": null
+    },
+    {
+      "id": "hm-39",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  if (part.startsWith(\"[\") && endsWithMark(out, \"]\")) return `${out} ${part}`;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-40",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (part.startsWith(\"[\") && endsWithMark(out, \"]\")) return",
+      "replacement": "if (part.startsWith(\"[\") && out.endsWith(\"]\")) return",
+      "equivalent": null
+    },
+    {
+      "id": "hm-41",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  if (part.startsWith(\"[\") && out.endsWith(\"!\")) return `${out.slice(0, -1)}\\\\!${part}`;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-42",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (part.startsWith(\"[\") && out.endsWith(\"!\")) return",
+      "replacement": "if (part.startsWith(\"[\") && endsWithMark(out, \"!\")) return",
+      "equivalent": "No run of the converter ends with a \"!\" after an odd count of backslashes. escapeText writes each backslash of the page as two backslashes and does not escape a \"!\", and joined() writes \"\\\\!\" only before a \"[\". So endsWithMark(out, \"!\") and out.endsWith(\"!\") give the same result."
+    },
+    {
+      "id": "hm-43",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  if (part.startsWith(\"`\") && endsWithMark(out, \"`\")) return `${out}&#8203;${part}`;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-44",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (part.startsWith(\"`\") && endsWithMark(out, \"`\")) return",
+      "replacement": "if (part.startsWith(\"`\") && out.endsWith(\"`\")) return",
+      "equivalent": null
+    },
+    {
+      "id": "hm-45",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  if (!text.endsWith(mark)) return false;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-46",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "for (let i = text.length - 2; i >= 0",
+      "replacement": "for (let i = text.length - 1; i >= 0",
+      "equivalent": null
+    },
+    {
+      "id": "hm-47",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return slashes % 2 === 0;",
+      "replacement": "return slashes % 2 === 1;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-48",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "let text = raw.replace(/\\r\\n?|\\n/g, \" \");",
+      "replacement": "let text = raw.replace(/\\r?\\n/g, \" \");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-49",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "text = text.replace(/\\\\*\\|/g, (run) => (run.length % 2 === 1 ? `\\\\${run}` : run));",
+      "replacement": "text = text.replace(/\\|/g, \"\\\\|\");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-50",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(run) => (run.length % 2 === 1 ? `\\\\${run}` : run)",
+      "replacement": "(run) => (run.length % 2 === 0 ? `\\\\${run}` : run)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-51",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  if (text === \"\") {\n    return \"\";\n  }\n  const allSpace",
+      "replacement": "  const allSpace",
+      "equivalent": null
+    },
+    {
+      "id": "hm-52",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const pad = !allSpace && (text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \")));",
+      "replacement": "const pad = !allSpace && text.startsWith(\" \") && text.endsWith(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-53",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const pad = !allSpace && (text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \")));",
+      "replacement": "const pad = text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \"));",
+      "equivalent": null
+    },
+    {
+      "id": "hm-54",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert-escape.test.ts",
+      "original": "const pad = !allSpace && (text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \")));",
+      "replacement": "const pad = !allSpace && (text.endsWith(\"\\\\\") || text.startsWith(\" \") || text.endsWith(\" \"));",
+      "equivalent": null
+    },
+    {
+      "id": "hm-55",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const word = /^[^\\t\\n\\v\\f\\r ]*/.exec(line)![0];",
+      "replacement": "const word = /^[^\\s]*/.exec(line)![0];",
+      "equivalent": null
+    },
+    {
+      "id": "hm-56",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const word = /^[^\\t\\n\\v\\f\\r ]*/.exec(line)![0];",
+      "replacement": "const word = /^[^ ]*/.exec(line)![0];",
+      "equivalent": null
+    },
+    {
+      "id": "hm-57",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (word === \"\" || !/^[ \\t]*(?:$|[\"'(])/.test(line.slice(word.length))) return true;",
+      "replacement": "if (word === \"\") return true;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-58",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^[ \\t]*(?:$|[\"'(])/",
+      "replacement": "/^[ \\t]*(?:$|[\"'])/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-59",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^[ \\t]*(?:$|[\"'(])/",
+      "replacement": "/^[ \\t]*(?:$|[\"(])/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-60",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^[ \\t]*(?:$|[\"'(])/",
+      "replacement": "/^[ \\t]*(?:$|['(])/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-61",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^[ \\t]*(?:$|[\"'(])/",
+      "replacement": "/^ *(?:$|[\"'(])/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-62",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "/^[ \\t]*(?:$|[\"'(])/",
+      "replacement": "/^[ \\t]*(?:[\"'(])/",
+      "equivalent": null
+    },
+    {
+      "id": "hm-63",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const url = word.startsWith(\"<\") ? undefined : decodedDestination(word);",
+      "replacement": "const url = decodedDestination(word);",
+      "equivalent": "No first word of a footnote text starts with \"<\". escapeText escapes each \"<\" of a text, a code span starts with a backtick, and the \"<br>\" of a table cell is not in a footnote: collectFootnotes runs in the block walk, where inCell is false."
+    },
+    {
+      "id": "hm-64",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const line = text.split(\"\\n\", 1)[0]!;",
+      "replacement": "const line = text;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-65",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    if (mark !== undefined) return mark;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-66",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  [\"quot\", '\"'],\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-67",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  [\"amp\", \"&\"],\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-68",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "known &&= named !== undefined;",
+      "replacement": "known &&= true;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-69",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "        if (!allowed) warnOnce(ctx, FOOTNOTE_WARNING);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-70",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "${allowed ? \"\" : \"\\\\\"}",
+      "replacement": "${\"\"}",
+      "equivalent": null
+    },
+    {
+      "id": "hm-71",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const allowed = definitionAllowed(text);",
+      "replacement": "const allowed = true;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-72",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const FOOTNOTE_WARNING = \"a footnote that starts with a URL that is not allowed is shown as text\";",
+      "replacement": "const FOOTNOTE_WARNING = \"a footnote is shown as text\";",
+      "equivalent": null
+    },
+    {
+      "id": "hm-73",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return escapeText(text.replace(/^-/, \"\").replace(/\\s+/g, \" \"));",
+      "replacement": "return escapeText(text.replace(/^-/, \"\"));",
+      "equivalent": null
+    },
+    {
+      "id": "hm-74",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const match = /(?:^|[^\\\\])(?:\\\\\\\\)*%/.exec(line);",
+      "replacement": "const match = /%/.exec(line);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-75",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const match = /(?:^|[^\\\\])(?:\\\\\\\\)*%/.exec(line);",
+      "replacement": "const match = /(?:^|[^\\\\])%/.exec(line);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-76",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "line.slice(0, match.index + match[0].length - 1)",
+      "replacement": "line.slice(0, match.index)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-77",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return tex.split(/\\r\\n?|\\n/).map(withoutComment).join(\" \").replace(/\\s+/g, \" \").trim();",
+      "replacement": "return tex.split(/\\n/).map(withoutComment).join(\" \").replace(/\\s+/g, \" \").trim();",
+      "equivalent": null
+    },
+    {
+      "id": "hm-78",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return tex.split(/\\r\\n?|\\n/).map(withoutComment).join(\" \").replace(/\\s+/g, \" \").trim();",
+      "replacement": "return tex.split(/\\r\\n?|\\n/).join(\" \").replace(/\\s+/g, \" \").trim();",
+      "equivalent": null
+    },
+    {
+      "id": "hm-79",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "return tex.split(/\\r\\n?|\\n/).map(withoutComment).join(\" \").replace(/\\s+/g, \" \").trim();",
+      "replacement": "return tex.split(/\\r\\n?|\\n/).map(withoutComment).join(\" \").replace(/\\s+/g, \" \");",
+      "equivalent": null
+    },
+    {
+      "id": "hm-80",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (line.includes(\"`\") || (ctx.inLink",
+      "replacement": "if ((ctx.inLink",
+      "equivalent": null
+    },
+    {
+      "id": "hm-81",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(ctx.inLink && /(?:^|[^\\\\])(?:\\\\\\\\)*\\\\[[\\]]/.test(line))",
+      "replacement": "(false)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-82",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(ctx.inLink && /(?:^|[^\\\\])(?:\\\\\\\\)*\\\\[[\\]]/.test(line))",
+      "replacement": "(/(?:^|[^\\\\])(?:\\\\\\\\)*\\\\[[\\]]/.test(line))",
+      "equivalent": null
+    },
+    {
+      "id": "hm-83",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(ctx.inLink && /(?:^|[^\\\\])(?:\\\\\\\\)*\\\\[[\\]]/.test(line))",
+      "replacement": "(ctx.inLink && /(?:^|[^\\\\])\\\\[[\\]]/.test(line))",
+      "equivalent": null
+    },
+    {
+      "id": "hm-84",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(ctx.inLink && /(?:^|[^\\\\])(?:\\\\\\\\)*\\\\[[\\]]/.test(line))",
+      "replacement": "(ctx.inLink && /(?:^|[^\\\\])(?:\\\\\\\\)*\\\\\\[/.test(line))",
+      "equivalent": null
+    },
+    {
+      "id": "hm-85",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const text = balancedBrackets(line)",
+      "replacement": "const text = line",
+      "equivalent": null
+    },
+    {
+      "id": "hm-86",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(/<(?! )/g, \"< \")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-87",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": ".replace(/<(?! )/g, \"< \")",
+      "replacement": ".replace(/</g, \"< \")",
+      "equivalent": null
+    },
+    {
+      "id": "hm-88",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(/\\]\\(/g, \"] (\")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-89",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(/!(?=\\\\*\\[)/g, \"! \")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-90",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": ".replace(/!(?=\\\\*\\[)/g, \"! \")",
+      "replacement": ".replace(/!(?=\\[)/g, \"! \")",
+      "equivalent": null
+    },
+    {
+      "id": "hm-91",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(URL_COLON, \"$1: \")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-92",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(WWW_DOT, \"$1 .\")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-93",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(run) => (run.length % 2 === 1 ? `${run.slice(0, -1)} ~ ` : run)",
+      "replacement": "(run) => (run.length % 2 === 0 ? `${run.slice(0, -1)} ~ ` : run)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-94",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(run) => (run.length % 2 === 1 ? `${run.slice(0, -1)} ~ ` : run)",
+      "replacement": "(run) => run",
+      "equivalent": null
+    },
+    {
+      "id": "hm-95",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    if (match[0].length % 2 === 0) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-96",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const at = match.index + match[0].length - 1;",
+      "replacement": "const at = match.index;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-97",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "if (tex[at] === \"[\") open.push(at);",
+      "replacement": "if (tex[at] === \"]\") open.push(at);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-98",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "else if (open.pop() === undefined) lone.add(at);",
+      "replacement": "else lone.add(at);",
+      "equivalent": null
+    },
+    {
+      "id": "hm-99",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "else if (open.pop() === undefined) lone.add(at);",
+      "replacement": "else open.pop();",
+      "equivalent": null
+    },
+    {
+      "id": "hm-100",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  for (const at of open) lone.add(at);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-101",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(lone.has(at) ? (c === \"[\" ? \"\\\\lbrack \" : \"\\\\rbrack \") : c)",
+      "replacement": "(lone.has(at) ? (c === \"[\" ? \"\\\\rbrack \" : \"\\\\lbrack \") : c)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-102",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "(lone.has(at) ? (c === \"[\" ? \"\\\\lbrack \" : \"\\\\rbrack \") : c)",
+      "replacement": "(lone.has(at) ? (c === \"[\" ? \"\\\\lbrack\" : \"\\\\rbrack\") : c)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-103",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\\s+/g, \" \"))) : formula(tex, \"$$\", ctx));",
+      "replacement": "out.push(tex === undefined ? rawText(node).trim() : formula(tex, \"$$\", ctx));",
+      "equivalent": null
+    },
+    {
+      "id": "hm-104",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\\s+/g, \" \"))) : formula(tex, \"$$\", ctx));",
+      "replacement": "out.push(tex === undefined ? escapeText(rawText(node).trim().replace(/\\s+/g, \" \")) : formula(tex, \"$$\", ctx));",
+      "equivalent": null
+    }
+  ]
+}

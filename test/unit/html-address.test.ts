@@ -150,7 +150,7 @@ describe("the concurrency of the downloads of one page", () => {
     expect(page.warnings).toEqual(["the image http://x.test/bad.png is not downloaded: HTTP 404"]);
     expect(page.assets.map((a) => a.name)).toEqual(["image-1.png", "image-2.gif", "image-3.png", "image-4.png", "image-5.png", "image-6.png", "image-7.gif", "image-8.png", "image-9.png"]);
     expect(page.markdown).toContain("image-2.gif");
-    expect(page.markdown).toContain("http://x.test/bad.png");
+    expect(page.markdown).toContain("http\\://x.test/bad.png");
   });
 
   test("the pool runs each item once, and runs no task for an empty list", async () => {

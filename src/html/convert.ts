@@ -47,6 +47,8 @@ interface Context {
   readonly counter: AssetCounter;
   /** True while the walk is inside a table cell. */
   inCell: boolean;
+  /** True while the walk is inside the text of a link. */
+  inLink: boolean;
 }
 
 /** The warning of a link whose URL is not a fragment, a relative path, or an http, https or mailto URL. */
@@ -56,14 +58,53 @@ const LINK_WARNING = "a link with a URL that is not allowed is shown as its text
 const IMAGE_WARNING = "an image with a URL that is not allowed is shown as its alt text";
 
 /**
+ * The warning of a footnote whose text starts with a URL that the link rule refuses. A Markdown reader with no footnotes
+ * reads `[^label]: text` as a link reference definition, with that URL as its destination.
+ */
+const FOOTNOTE_WARNING = "a footnote that starts with a URL that is not allowed is shown as text";
+
+/**
+ * The colon of an http, https or ftp URL. A GFM reader makes a link of such a URL in a text: the link rule refuses the ftp
+ * scheme, and some readers put the characters after the URL in the link up to a space or a "<", a backslash and a
+ * backtick too. So a text holds no such link.
+ */
+const URL_COLON = /(https?|ftp):(?=\/\/)/gi;
+
+/** The dot after "www", which a GFM reader makes a link of in a text, as it does an http URL. */
+const WWW_DOT = /(www)\./gi;
+
+/** The backslash escape of a bracket. */
+const BRACKET_ESCAPE = /\\([[\]])/g;
+
+/** A backslash escape or a character reference, as a Markdown reader decodes them in a link destination. */
+const DESTINATION_ESCAPE = /\\([!-/:-@[-`{-~])|&(?:#([0-9]{1,7})|#[xX]([0-9A-Fa-f]{1,6})|([A-Za-z][A-Za-z0-9]{0,31}));/g;
+
+/** The named character references that the converter writes, with their characters. */
+const NAMED_REFERENCES: ReadonlyMap<string, string> = new Map([
+  ["amp", "&"],
+  ["quot", '"'],
+]);
+
+/**
  * A character of a destination that a Markdown reader decodes: a backslash, which starts an escape, or an ampersand,
  * which starts a character reference. Some readers leave a reference in the HTML that they write, and the browser then
  * decodes it.
  */
 const DECODED = /[\\&]/g;
 
-/** A control character. A destination with no angle brackets cannot hold one, and a line ending ends a destination. */
-const CONTROL = /[\u0000-\u001f\u007f]/g;
+/**
+ * A character that a destination holds percent-encoded: a control character, a white space character, "<" or ">". A
+ * destination with no angle brackets cannot hold a control character or a space, and some readers remove each white
+ * space character at the edges of a destination. A browser percent-encodes each of these characters in a URL.
+ */
+const ENCODED = /[\s\u0000-\u001f\u007f<>]/g;
+
+/**
+ * A character that a destination holds with a backslash: a paren, a bracket, a backtick or a "~". Some readers do not
+ * read a link that holds an image with a bracket or a backtick in its destination. When a reader does not read a link,
+ * a "~" of its text can start a GFM strikethrough that ends in a later code span.
+ */
+const DESTINATION_MARK = /[()[\]`~]/g;
 
 /** The block type of a scieng page block when the page does not name it. */
 const RAW_HTML = "raw-html";
@@ -224,10 +265,14 @@ function longestBacktickRun(text: string): number {
   return longest;
 }
 
-/** A fenced block. The fence is longer than any backtick run in the content. */
+/**
+ * A fenced block. The fence is longer than any backtick run in the content. Each carriage return becomes a line feed: a
+ * reader ends a line at a carriage return, and a list or a quote indents each line that the converter splits.
+ */
 function fenced(content: string, language: string): string {
-  const fence = "`".repeat(Math.max(3, longestBacktickRun(content) + 1));
-  return `${fence}${language}\n${content}\n${fence}`;
+  const flat = content.replace(/\r\n?/g, "\n");
+  const fence = "`".repeat(Math.max(3, longestBacktickRun(flat) + 1));
+  return `${fence}${language}\n${flat}\n${fence}`;
 }
 
 /** The block type of a scieng block, from its markup, when the page does not name the type. */
@@ -359,8 +404,27 @@ function svgAsset(el: Element, ctx: Context): string {
   return `![](${ctx.assetPrefix}${name})`;
 }
 
+/**
+ * Escapes a text for Markdown: each special character, each `&` that starts a reference, the colon of an http, https or
+ * ftp URL and the dot after "www".
+ */
 function escapeText(value: string): string {
-  return value.replace(SPECIAL, "\\$&").replace(ENTITY_START, "\\&");
+  return value.replace(SPECIAL, "\\$&").replace(ENTITY_START, "\\&").replace(URL_COLON, "$1\\:").replace(WWW_DOT, "$1\\.");
+}
+
+/**
+ * Writes each escaped bracket of an escaped text as a character reference. Some Markdown readers remove the backslash
+ * before a bracket in the text of a link or an image and then read that text again, so an escaped bracket can start a
+ * link there. In the output of `escapeText`, a backslash before a bracket is always the escape of that bracket.
+ */
+function bracketReferences(text: string): string {
+  return text.replace(BRACKET_ESCAPE, (_all, bracket: string) => (bracket === "[" ? "&#91;" : "&#93;"));
+}
+
+/** Escapes a text of the page. In the text of a link, each bracket is a character reference. */
+function escapePageText(value: string, ctx: Context): string {
+  const text = escapeText(value);
+  return ctx.inLink ? bracketReferences(text) : text;
 }
 
 /**
@@ -383,13 +447,22 @@ function blockText(nodes: readonly Node[], ctx: Context): string {
 }
 
 /**
- * A link destination. Each control character is percent-encoded, each backslash becomes `\\` and each ampersand
- * becomes `&amp;`, so a Markdown reader decodes the URL that the check read. A destination with a space, a paren or an
- * angle bracket goes in angle brackets.
+ * A link destination. Each character of ENCODED is percent-encoded, each backslash becomes `\\`, each ampersand becomes
+ * `&amp;`, and each character of DESTINATION_MARK, the colon of an http, https or ftp URL and the dot after "www" get a
+ * backslash, so a Markdown reader decodes the URL that the check read. Some readers do not read some links. The text of
+ * such a link then holds no angle bracket, which can start an element, and no URL, which a GFM reader makes a link of.
+ * An empty destination is `<>`. In a table cell, each "|" gets a backslash: a GFM reader cuts a row at each "|" with no
+ * backslash, and then removes the backslash.
  */
-function destination(url: string): string {
-  const flat = url.replace(CONTROL, (c) => encodeURIComponent(c)).replace(DECODED, (c) => (c === "&" ? "&amp;" : "\\\\"));
-  return /[\s()<>]/.test(flat) || flat === "" ? `<${flat.replace(/[<>]/g, "\\$&")}>` : flat;
+function destination(url: string, inCell: boolean): string {
+  if (url === "") return "<>";
+  const flat = url
+    .replace(ENCODED, (c) => encodeURIComponent(c))
+    .replace(DECODED, (c) => (c === "&" ? "&amp;" : "\\\\"))
+    .replace(DESTINATION_MARK, "\\$&")
+    .replace(URL_COLON, "$1\\:")
+    .replace(WWW_DOT, "$1\\.");
+  return inCell ? flat.replace(/\|/g, "\\|") : flat;
 }
 
 /** Emphasis around a text. The spaces at the edges of the text move outside the markers. */
@@ -403,19 +476,31 @@ function emphasis(text: string, marker: string): string {
   return `${lead}${marker}${inner}${marker}${trail}`;
 }
 
-/** A code span. The fence is longer than any backtick run. Padding keeps an edge backtick or edge spaces. */
+/**
+ * Inline code. No code span holds a backtick: each backtick of the code is an escaped backtick between two code spans.
+ * Some Markdown readers do not read a code span with a backtick in it as one span, and the markup in it then takes
+ * effect. In a table cell, each "|" after an even count of backslashes gets a backslash, so a GFM reader does not cut
+ * the row there.
+ */
 function codeSpan(raw: string, inCell: boolean): string {
-  let text = raw.replace(/\r?\n/g, " ");
+  let text = raw.replace(/\r\n?|\n/g, " ");
+  if (inCell) {
+    text = text.replace(/\\*\|/g, (run) => (run.length % 2 === 1 ? `\\${run}` : run));
+  }
+  return text.split("`").map(codePiece).join("\\`");
+}
+
+/**
+ * One code span, with a one-backtick fence. A code that ends with a backslash, or that starts and ends with a space,
+ * gets a space at each edge: a reader removes one space at each edge, and a backslash before the fence can hide it.
+ */
+function codePiece(text: string): string {
   if (text === "") {
     return "";
   }
-  if (inCell) {
-    text = text.replace(/\|/g, "\\|");
-  }
-  const fence = "`".repeat(longestBacktickRun(text) + 1);
   const allSpace = /^ +$/.test(text);
-  const pad = !allSpace && (text.startsWith("`") || text.endsWith("`") || (text.startsWith(" ") && text.endsWith(" ")));
-  return pad ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;
+  const pad = !allSpace && (text.endsWith("\\") || (text.startsWith(" ") && text.endsWith(" ")));
+  return pad ? `\` ${text} \`` : `\`${text}\``;
 }
 
 /** The text of a node with no escape, for code. */
@@ -436,22 +521,133 @@ function warnOnce(ctx: Context, warning: string): void {
   ctx.warnings.push(warning);
 }
 
-/** The label of a footnote, from the text after "fn" in its id. The label is escaped, so it cannot end the reference. */
+/**
+ * The label of a footnote, from the text after "fn" in its id. The label is escaped, so it cannot end the reference, and
+ * it is on one line.
+ */
 function footnoteLabel(text: string): string {
-  return escapeText(text.replace(/^-/, ""));
+  return escapeText(text.replace(/^-/, "").replace(/\s+/g, " "));
+}
+
+/** True when a run of Markdown ends with the character `mark` and no backslash escapes it. */
+function endsWithMark(text: string, mark: string): boolean {
+  if (!text.endsWith(mark)) return false;
+  let slashes = 0;
+  for (let i = text.length - 2; i >= 0 && text[i] === "\\"; i -= 1) slashes += 1;
+  return slashes % 2 === 0;
 }
 
 /**
- * Inline Markdown for a run of nodes. A "(" right after a "]" is escaped: after a footnote reference, the two would
- * make a link that the page does not hold.
+ * Joins two runs of inline Markdown. A Markdown reader reads a "]" of a footnote reference with the next character: a
+ * "(" starts an inline link, a ":" at the start of a paragraph starts a link reference definition, and a "[" starts a
+ * full reference link. So a "(" or a ":" right after a "]" gets a backslash, and a "[" right after an unescaped "]"
+ * gets a space. A "!" right before a "[" makes an image of a link, so the "!" gets a backslash. Two code spans that
+ * touch make one run of backticks, so a zero width space goes between them.
  */
+function joined(out: string, part: string): string {
+  if (out.endsWith("]") && (part.startsWith("(") || part.startsWith(":"))) return `${out}\\${part}`;
+  if (part.startsWith("[") && endsWithMark(out, "]")) return `${out} ${part}`;
+  if (part.startsWith("[") && out.endsWith("!")) return `${out.slice(0, -1)}\\!${part}`;
+  if (part.startsWith("`") && endsWithMark(out, "`")) return `${out}&#8203;${part}`;
+  return out + part;
+}
+
+/** Inline Markdown for a run of nodes. The runs are joined by `joined`. */
 function inline(nodes: readonly Node[], ctx: Context): string {
   let out = "";
   for (const node of nodes) {
-    const part = isText(node) ? escapeText(node.value.replace(/\s+/g, " ")) : isElement(node) ? inlineElement(node, ctx) : "";
-    out += out.endsWith("]") && part.startsWith("(") ? `\\${part}` : part;
+    const part = isText(node) ? escapePageText(node.value.replace(/\s+/g, " "), ctx) : isElement(node) ? inlineElement(node, ctx) : "";
+    out = joined(out, part);
   }
   return out;
+}
+
+/**
+ * The text of a link destination as a Markdown reader decodes it: each backslash escape and each character reference.
+ * Undefined for a named reference other than `&amp;` and `&quot;`. The converter writes only these two names, and
+ * another name can come only from the text of a code span. The check does not know the character of that name, so it
+ * refuses the word.
+ */
+function decodedDestination(word: string): string | undefined {
+  let known = true;
+  const url = word.replace(DESTINATION_ESCAPE, (all, mark?: string, decimal?: string, hex?: string, name?: string) => {
+    if (mark !== undefined) return mark;
+    if (name !== undefined) {
+      const named = NAMED_REFERENCES.get(name);
+      known &&= named !== undefined;
+      return named ?? all;
+    }
+    const code = decimal !== undefined ? Number(decimal) : Number.parseInt(hex!, 16);
+    return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? "\ufffd" : String.fromCodePoint(code);
+  });
+  return known ? url : undefined;
+}
+
+/**
+ * True when a Markdown reader with no footnotes reads no refused link in `[^label]: text`. Such a reader reads the first
+ * word of the text as a link destination when the rest of its line is empty or starts a title. The word ends at a space,
+ * a tab or a line ending: some readers end it at another control character or at a Unicode space, and the longer word
+ * holds each of those. The check then decodes the word as the reader does and applies the link rule. A word that starts
+ * with "<" is refused.
+ */
+function definitionAllowed(text: string): boolean {
+  const line = text.split("\n", 1)[0]!;
+  const word = /^[^\t\n\v\f\r ]*/.exec(line)![0];
+  if (word === "" || !/^[ \t]*(?:$|["'(])/.test(line.slice(word.length))) return true;
+  const url = word.startsWith("<") ? undefined : decodedDestination(word);
+  return url !== undefined && linkUrlAllowed(url);
+}
+
+/** The text of one line of TeX with no comment: a comment starts at a "%" after an even count of backslashes. */
+function withoutComment(line: string): string {
+  const match = /(?:^|[^\\])(?:\\\\)*%/.exec(line);
+  return match === null ? line : line.slice(0, match.index + match[0].length - 1);
+}
+
+/**
+ * The TeX of a formula with each bracket that has no partner in the formula as `\\lbrack` or `\\rbrack`, which TeX reads
+ * as the same bracket. A bracket after an odd count of backslashes is not a bracket for a Markdown reader. Some readers
+ * read the text from a "[" up to the next "]" as one part of a link text, and that part can then end in a code span.
+ */
+function balancedBrackets(tex: string): string {
+  const open: number[] = [];
+  const lone = new Set<number>();
+  for (const match of tex.matchAll(/\\*[[\]]/g)) {
+    if (match[0].length % 2 === 0) continue;
+    const at = match.index + match[0].length - 1;
+    if (tex[at] === "[") open.push(at);
+    else if (open.pop() === undefined) lone.add(at);
+  }
+  for (const at of open) lone.add(at);
+  return tex.replace(/[[\]]/g, (c, at: number) => (lone.has(at) ? (c === "[" ? "\\lbrack " : "\\rbrack ") : c));
+}
+
+/** The TeX of a formula on one line, with no TeX comment. */
+function texLine(tex: string): string {
+  return tex.split(/\r\n?|\n/).map(withoutComment).join(" ").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * A formula between two markers, `$` or `$$`. A Markdown reader with no math reads the TeX as Markdown. A backtick of
+ * the TeX can end or start a code span of the output, so a TeX with a backtick is an escaped text with its markers. In
+ * any other TeX, a space goes where that reader would start markup, an autolink, a link or an image: after each "<",
+ * in "](", after a "!" before a bracket, after the colon of an http, https or ftp URL and before the dot after "www".
+ * A "~" with no backslash before it gets a space at each side, so it cannot start or end a GFM strikethrough, which can
+ * end in a later code span. TeX ignores a space in math.
+ */
+function formula(tex: string, marker: string, ctx: Context): string {
+  const line = texLine(tex);
+  if (line.includes("`") || (ctx.inLink && /(?:^|[^\\])(?:\\\\)*\\[[\]]/.test(line))) {
+    return escapePageText(`${marker}${line}${marker}`, ctx);
+  }
+  const text = balancedBrackets(line)
+    .replace(/<(?! )/g, "< ")
+    .replace(/\]\(/g, "] (")
+    .replace(/!(?=\\*\[)/g, "! ")
+    .replace(URL_COLON, "$1: ")
+    .replace(WWW_DOT, "$1 .")
+    .replace(/\\*~/g, (run) => (run.length % 2 === 1 ? `${run.slice(0, -1)} ~ ` : run));
+  return `${marker}${text}${marker}`;
 }
 
 function inlineElement(el: Element, ctx: Context): string {
@@ -483,20 +679,30 @@ function inlineElement(el: Element, ctx: Context): string {
         warnOnce(ctx, LINK_WARNING);
         return children();
       }
-      return `[${children()}](${destination(href)})`;
+      // The HTML parser can nest a link in a table cell of a link. A Markdown link holds no link, so the inner link is text.
+      if (ctx.inLink) {
+        return children();
+      }
+      ctx.inLink = true;
+      try {
+        return `[${children()}](${destination(href, ctx.inCell)})`;
+      } finally {
+        ctx.inLink = false;
+      }
     }
     case "img": {
-      const alt = escapeText((attr(el, "alt") ?? "").replace(/\s+/g, " "));
+      // A reader can write the alt text into the HTML attribute with no escape, so a double quote is a reference.
+      const alt = bracketReferences(escapeText((attr(el, "alt") ?? "").replace(/\s+/g, " "))).replace(/"/g, "&quot;");
       const src = attr(el, "src") ?? "";
       if (!imageUrlAllowed(src)) {
         warnOnce(ctx, IMAGE_WARNING);
         return alt;
       }
-      return `![${alt}](${destination(src)})`;
+      return `![${alt}](${destination(src, ctx.inCell)})`;
     }
     case "math": {
       const tex = texOf(el);
-      return tex === undefined ? escapeText(rawText(el).trim().replace(/\s+/g, " ")) : `$${tex.replace(/\s+/g, " ")}$`;
+      return tex === undefined ? escapePageText(rawText(el).trim().replace(/\s+/g, " "), ctx) : formula(tex, "$", ctx);
     }
     case "svg":
       return svgAsset(el, ctx);
@@ -524,7 +730,7 @@ function blocks(nodes: readonly Node[], ctx: Context): string[] {
     if (isDisplayMath(node)) {
       flush();
       const tex = texOf(node);
-      out.push(tex === undefined ? rawText(node).trim() : `$$${tex}$$`);
+      out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\s+/g, " "))) : formula(tex, "$$", ctx));
     } else if (isText(node) || (isElement(node) && INLINE.has(node.tagName))) {
       run.push(node);
     } else if (isElement(node)) {
@@ -699,7 +905,10 @@ function quote(el: Element, ctx: Context): string {
     .join("\n");
 }
 
-/** Reads the footnote definitions of a footnote container. The container itself renders nothing. */
+/**
+ * Reads the footnote definitions of a footnote container. The container itself renders nothing. A definition whose text
+ * a Markdown reader reads as a refused link destination gets a backslash before its ":", so it is not a definition.
+ */
 function collectFootnotes(el: Element, ctx: Context): void {
   const visit = (node: Element): void => {
     for (const child of node.childNodes) {
@@ -709,7 +918,9 @@ function collectFootnotes(el: Element, ctx: Context): void {
       const id = attr(child, "id") ?? "";
       if (child.tagName === "li" && id.startsWith("fn")) {
         const text = blockText(child.childNodes, ctx);
-        ctx.footnotes.push(`[^${footnoteLabel(id.slice(2))}]: ${text}`);
+        const allowed = definitionAllowed(text);
+        if (!allowed) warnOnce(ctx, FOOTNOTE_WARNING);
+        ctx.footnotes.push(`[^${footnoteLabel(id.slice(2))}]${allowed ? "" : "\\"}: ${text}`);
       } else {
         visit(child);
       }
@@ -734,6 +945,7 @@ export function convertHtml(html: string, options: ConvertOptions = {}): Convert
     assetPrefix: options.assetPrefix ?? "",
     counter: options.counter ?? { count: 0 },
     inCell: false,
+    inLink: false,
   };
   const out = [...blocks(document.childNodes, ctx), ...ctx.footnotes];
   const markdown = out.length === 0 ? "" : `${out.join("\n\n")}\n`;
