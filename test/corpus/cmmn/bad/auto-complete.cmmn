@@ -1,0 +1,8 @@
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+<case>
+<casePlanModel>
+<planItem definitionRef="s"/>
+<stage id="s" autoComplete="yes"/>
+</casePlanModel>
+</case>
+</definitions>

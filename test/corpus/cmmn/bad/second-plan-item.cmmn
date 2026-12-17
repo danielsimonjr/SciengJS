@@ -1,0 +1,9 @@
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+<case>
+<casePlanModel>
+<planItem id="p1" definitionRef="s"/>
+<planItem id="p2" definitionRef="s"/>
+<stage id="s"/>
+</casePlanModel>
+</case>
+</definitions>

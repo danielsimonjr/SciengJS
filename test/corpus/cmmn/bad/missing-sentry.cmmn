@@ -1,0 +1,9 @@
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+<case>
+<casePlanModel>
+<planItem definitionRef="t">
+  <exitCriterion sentryRef="s9"/>
+</planItem><task id="t"/><sentry id="s"/>
+</casePlanModel>
+</case>
+</definitions>

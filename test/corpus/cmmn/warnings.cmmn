@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Elements with no drawing. The project wrote this file. Each construct gives one warning. -->
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL" xmlns:tool="urn:sciengjs:corpus:tool">
+  <case id="first">
+    <casePlanModel id="plan" name="Support">
+      <planItem id="answer" definitionRef="t_answer">
+        <entryCriterion sentryRef="s_escalated"/>
+      </planItem>
+      <planningTable id="table">
+        <discretionaryItem id="d_call" definitionRef="t_call"/>
+      </planningTable>
+      <tool:layout mode="auto"/>
+      <tool:layout mode="manual"/>
+      <sentry id="s_escalated">
+        <planItemOnPart sourceRef="escalate"><standardEvent>complete</standardEvent></planItemOnPart>
+      </sentry>
+      <humanTask id="t_answer" name="Answer">
+        <planningTable/>
+      </humanTask>
+      <humanTask id="t_call" name="Call"/>
+      <stage id="st_later" name="Later">
+        <planItem id="escalate" definitionRef="t_call"/>
+      </stage>
+    </casePlanModel>
+  </case>
+  <case id="second">
+    <casePlanModel id="plan2"/>
+  </case>
+</definitions>

@@ -59,6 +59,11 @@ const cases: { name: string; what: string; source: (n: number) => { type: string
     what: "XML source",
     source: (n) => ({ type: "scxml", format: "svg", source: `<scxml xmlns="http://www.w3.org/2005/07/scxml">${"<state>".repeat(n - 1)}${"</state>".repeat(n - 1)}</scxml>` }),
   },
+  {
+    name: "CMMN stages",
+    what: "XML source",
+    source: (n) => ({ type: "cmmn", format: "svg", source: `<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case><casePlanModel>${"<stage>".repeat(n - 3)}${"</stage>".repeat(n - 3)}</casePlanModel></case></definitions>` }),
+  },
   { name: "Mermaid sequence blocks", what: "sequence diagram", source: (n) => ({ type: "mermaid", format: "svg", source: "sequenceDiagram\n" + "alt x\n".repeat(n) + "A->>B: m\n" + "end\n".repeat(n) }) },
   { name: "html divs", what: "page", source: (n) => ({ type: "html", format: "md", source: "<div>".repeat(n) + "x" }) },
   { name: "html lists", what: "page", source: (n) => ({ type: "html", format: "md", source: "<ul><li>".repeat(n) + "x" }), perLevel: 2 },

@@ -254,6 +254,17 @@ const scxmlJson = JSON.parse(new TextDecoder().decode((await render({ type: "scx
 if (scxmlJson.schema !== "graph" || scxmlJson.source !== "scxml" || scxmlJson.groups[0].id !== "on") throw new Error("scxml to json returned no graph");
 const scxmlCheck = await check({ type: "scxml", source: scxmlSource.replace('target="on"', 'target="up"') }, {});
 if (scxmlCheck.diagnostics.length !== 1 || scxmlCheck.diagnostics[0].code !== "E_INPUT" || scxmlCheck.diagnostics[0].line !== 2 || scxmlCheck.diagnostics[0].column !== 17) throw new Error("the check of a scxml source returned no position");
+const cmmn = await import("@danielsimonjr/sciengjs/cmmn");
+if (typeof cmmn.readCmmn !== "function" || typeof cmmn.renderCmmnSvg !== "function") throw new Error("the cmmn subpath did not load");
+const cmmnSource = '<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case><casePlanModel id="plan" name="Claim">\\n<planItem id="a" definitionRef="t"/><planItem id="b" definitionRef="s"><entryCriterion sentryRef="y"/></planItem><task id="t" name="Review"/><stage id="s"><planItem definitionRef="t"/></stage>\\n<sentry id="y"><planItemOnPart sourceRef="a"><standardEvent>complete</standardEvent></planItemOnPart><ifPart><condition>ok</condition></ifPart></sentry></casePlanModel></case></definitions>';
+const cmmnSvg = await render({ type: "cmmn", source: cmmnSource, format: "svg" }, {});
+if (!new TextDecoder().decode(cmmnSvg.bytes).includes(">complete [ok]</text>")) throw new Error("cmmn to svg returned no arrow label");
+const cmmnPng = await render({ type: "cmmn", source: cmmnSource, format: "png" }, {});
+if (cmmnPng.bytes[1] !== 0x50 || cmmnPng.bytes[2] !== 0x4e) throw new Error("cmmn to png returned no png");
+const cmmnJson = JSON.parse(new TextDecoder().decode((await render({ type: "cmmn", source: cmmnSource, format: "json" }, {})).bytes));
+if (cmmnJson.schema !== "graph" || cmmnJson.source !== "cmmn" || cmmnJson.groups[1].id !== "b") throw new Error("cmmn to json returned no graph");
+const cmmnCheck = await check({ type: "cmmn", source: cmmnSource.replace('sourceRef="a"', 'sourceRef="up"') }, {});
+if (cmmnCheck.diagnostics.length !== 1 || cmmnCheck.diagnostics[0].code !== "E_INPUT" || cmmnCheck.diagnostics[0].line !== 3 || cmmnCheck.diagnostics[0].column !== 16) throw new Error("the check of a cmmn source returned no position");
 const newick = await import("@danielsimonjr/sciengjs/newick");
 if (typeof newick.readNewick !== "function" || typeof newick.renderNewickSvg !== "function") throw new Error("the newick subpath did not load");
 const newickSource = "((Human:0.11,Chimpanzee:0.12)95:0.05,Macaque:0.56);";
@@ -504,7 +515,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 78) throw new Error("capabilities must report 78 webp and jpeg pairs, got " + images.length);
+if (images.length !== 80) throw new Error("capabilities must report 80 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

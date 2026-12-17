@@ -95,6 +95,11 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "scxml", source: "", format: "json" });
   // @ts-expect-error the svg pair takes no scale
   void render({ type: "scxml", source: "", format: "svg", options: { scale: 2 } });
+  // cmmn
+  void render({ type: "cmmn", source: "", format: "png", options: { scale: 2 } });
+  void render({ type: "cmmn", source: "", format: "json" });
+  // @ts-expect-error the svg pair takes no scale
+  void render({ type: "cmmn", source: "", format: "svg", options: { scale: 2 } });
   // vcd
   void render({ type: "vcd", source: "", format: "svg", options: { signals: "a,b", from: 0, to: 10, step: 2 } });
   void render({ type: "vcd", source: "", format: "png", options: { signals: "a", scale: 2 } });

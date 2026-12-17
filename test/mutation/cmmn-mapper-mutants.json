@@ -1,0 +1,1140 @@
+{
+  "mutants": [
+    {
+      "id": "cd-1",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "humanTask: \"<<human>>\"",
+      "replacement": "humanTask: \"<<process>>\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-2",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "processTask: \"<<process>>\"",
+      "replacement": "processTask: \"<<human>>\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-3",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "caseTask: \"<<case>>\"",
+      "replacement": "caseTask: \"<<decision>>\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-4",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "decisionTask: \"<<decision>>\"",
+      "replacement": "decisionTask: \"<<case>>\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-5",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "stage: \"shape=octagon, style=solid, \"",
+      "replacement": "stage: \"shape=box, style=solid, \"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-6",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "stage: \"shape=octagon, style=solid, \"",
+      "replacement": "stage: \"shape=octagon, \"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-7",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "milestone: \"shape=oval, style=solid, \"",
+      "replacement": "milestone: \"shape=box, style=solid, \"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-8",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "caseFileItem: \"shape=note, style=solid, \"",
+      "replacement": "caseFileItem: \"shape=box, style=solid, \"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-9",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "{ eventListener: \"\", timerEventListener",
+      "replacement": "{ eventListener: \"E\", timerEventListener",
+      "equivalent": null
+    },
+    {
+      "id": "cd-10",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "timerEventListener: \"T\"",
+      "replacement": "timerEventListener: \"U\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-11",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "userEventListener: \"U\"",
+      "replacement": "userEventListener: \"T\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-12",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "function escaped(text: string, lineEnd = \"\\\\n\")",
+      "replacement": "function escaped(text: string, lineEnd = \"\\\\l\")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-13",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "return escapeDot(text).replace(/&/g, \"&amp;\")",
+      "replacement": "return text.replace(/&/g, \"&amp;\")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-14",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "escapeDot(text).replace(/&/g, \"&amp;\").replace",
+      "replacement": "escapeDot(text).replace",
+      "equivalent": null
+    },
+    {
+      "id": "cd-15",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, lineEnd)",
+      "replacement": ".replace(/\\r\\n|\\n/g, lineEnd)",
+      "equivalent": null
+    },
+    {
+      "id": "cd-16",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, lineEnd)",
+      "replacement": ".replace(/\\r\\n?/g, lineEnd)",
+      "equivalent": null
+    },
+    {
+      "id": "cd-17",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, lineEnd)",
+      "replacement": ".replace(/\\r|\\n/g, lineEnd)",
+      "equivalent": null
+    },
+    {
+      "id": "cd-18",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, lineEnd).replace(/\\t/g, \" \");",
+      "replacement": ".replace(/\\r\\n?|\\n/g, lineEnd);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-19",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.required ? \"!\" : \"\"",
+      "replacement": "item.required ? \"#\" : \"\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-20",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.repetition ? \"#\" : \"\"",
+      "replacement": "item.repetition ? \"!\" : \"\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-21",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.manualActivation ? \"|>\" : \"\"",
+      "replacement": "item.manualActivation ? \">\" : \"\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-22",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.autoComplete ? \"[]\" : \"\"",
+      "replacement": "item.autoComplete ? \"[ ]\" : \"\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-23",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[item.required ? \"!\" : \"\", item.repetition ? \"#\" : \"\",",
+      "replacement": "[item.repetition ? \"#\" : \"\", item.required ? \"!\" : \"\",",
+      "equivalent": null
+    },
+    {
+      "id": "cd-24",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.manualActivation ? \"|>\" : \"\", item.autoComplete ? \"[]\" : \"\"]",
+      "replacement": "item.autoComplete ? \"[]\" : \"\", item.manualActivation ? \"|>\" : \"\"]",
+      "equivalent": null
+    },
+    {
+      "id": "cd-25",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".filter((marker) => marker !== \"\").join(\" \");",
+      "replacement": ".filter((marker) => marker !== \"\").join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "cd-26",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".filter((marker) => marker !== \"\").join(\" \");",
+      "replacement": ".join(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "cd-27",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[kindRow, escaped(item.name), markerRow(item)].filter((row) => row !== \"\").join(\"\\\\n\")",
+      "replacement": "[kindRow, escaped(item.name), markerRow(item)].join(\"\\\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-28",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[kindRow, escaped(item.name), markerRow(item)].filter((row) => row !== \"\").join(\"\\\\n\")",
+      "replacement": "[kindRow, escaped(item.name), markerRow(item)].filter((row) => row !== \"\").join(\"\\\\l\")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-29",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[kindRow, escaped(item.name), markerRow(item)]",
+      "replacement": "[escaped(item.name), kindRow, markerRow(item)]",
+      "equivalent": null
+    },
+    {
+      "id": "cd-30",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[kindRow, escaped(item.name), markerRow(item)]",
+      "replacement": "[kindRow, markerRow(item), escaped(item.name)]",
+      "equivalent": null
+    },
+    {
+      "id": "cd-31",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[kindRow, escaped(item.name), markerRow(item)]",
+      "replacement": "[kindRow, item.name, markerRow(item)]",
+      "equivalent": null
+    },
+    {
+      "id": "cd-32",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[escaped(item.name, \"\\\\l\"), markerRow(item)]",
+      "replacement": "[escaped(item.name), markerRow(item)]",
+      "equivalent": null
+    },
+    {
+      "id": "cd-33",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[escaped(item.name, \"\\\\l\"), markerRow(item)]",
+      "replacement": "[markerRow(item), escaped(item.name, \"\\\\l\")]",
+      "equivalent": null
+    },
+    {
+      "id": "cd-34",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[escaped(item.name, \"\\\\l\"), markerRow(item)].filter((row) => row !== \"\").map",
+      "replacement": "[escaped(item.name, \"\\\\l\"), markerRow(item)].map",
+      "equivalent": null
+    },
+    {
+      "id": "cd-35",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".map((row) => `${row}\\\\l`).join(\"\")",
+      "replacement": ".map((row) => `${row}\\\\n`).join(\"\")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-36",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".map((row) => `${row}\\\\l`).join(\"\")",
+      "replacement": ".join(\"\\\\l\")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-37",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "condition === \"\" ? \"\" : `[${condition}]`",
+      "replacement": "condition === \"\" ? \"\" : `(${condition})`",
+      "equivalent": null
+    },
+    {
+      "id": "cd-38",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "condition === \"\" ? \"\" : `[${condition}]`",
+      "replacement": "`[${condition}]`",
+      "equivalent": null
+    },
+    {
+      "id": "cd-39",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[event, condition === \"\" ? \"\" : `[${condition}]`].filter((part) => part !== \"\").join(\" \")",
+      "replacement": "[event, condition === \"\" ? \"\" : `[${condition}]`].join(\" \")",
+      "equivalent": null
+    },
+    {
+      "id": "cd-40",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": ".filter((part) => part !== \"\").join(\" \");",
+      "replacement": ".filter((part) => part !== \"\").join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "cd-41",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[event, condition === \"\"",
+      "replacement": "[condition === \"\" ? \"\" : event, condition === \"\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-42",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "if (letter === undefined) return",
+      "replacement": "if (letter !== undefined) return",
+      "equivalent": null
+    },
+    {
+      "id": "cd-43",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "label=${itemLabel(item, KIND_ROWS[item.kind])}];`;",
+      "replacement": "label=${itemLabel(item)}];`;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-44",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[${SHAPES[item.kind] ?? \"\"}label=",
+      "replacement": "[label=",
+      "equivalent": null
+    },
+    {
+      "id": "cd-45",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "fixedsize=true, width=0.4, label=\"${letter}\"",
+      "replacement": "fixedsize=true, width=0.4, label=\"\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-46",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "fixedsize=true, width=0.4,",
+      "replacement": "fixedsize=false, width=0.4,",
+      "equivalent": null
+    },
+    {
+      "id": "cd-47",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "fixedsize=true, width=0.4,",
+      "replacement": "fixedsize=true, width=0.5,",
+      "equivalent": null
+    },
+    {
+      "id": "cd-48",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "`n${item.key} [shape=doublecircle, style=solid,",
+      "replacement": "`n${item.key} [shape=circle, style=solid,",
+      "equivalent": null
+    },
+    {
+      "id": "cd-49",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "`n${item.key} [shape=doublecircle, style=solid,",
+      "replacement": "`n${item.key} [shape=doublecircle,",
+      "equivalent": null
+    },
+    {
+      "id": "cd-50",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "label === '\"\"' ? \"\" : `, xlabel=${label}`",
+      "replacement": "`, xlabel=${label}`",
+      "equivalent": null
+    },
+    {
+      "id": "cd-51",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "label === '\"\"' ? \"\" : `, xlabel=${label}`",
+      "replacement": "label === '\"\"' ? \"\" : `, label=${label}`",
+      "equivalent": null
+    },
+    {
+      "id": "cd-52",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "\"  rankdir=TB;\"",
+      "replacement": "\"  rankdir=LR;\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-53",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "\"  compound=true;\"",
+      "replacement": "\"  compound=false;\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-54",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "\"  labeljust=l;\"",
+      "replacement": "\"  labeljust=r;\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-55",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "node [shape=box, style=rounded, fontsize=11];",
+      "replacement": "node [shape=box, style=solid, fontsize=11];",
+      "equivalent": null
+    },
+    {
+      "id": "cd-56",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "edge [fontsize=10, arrowsize=0.8, style=dashed];",
+      "replacement": "edge [fontsize=10, arrowsize=0.8, style=solid];",
+      "equivalent": null
+    },
+    {
+      "id": "cd-57",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "const holder: number[] = [0];",
+      "replacement": "const holder: number[] = [1];",
+      "equivalent": null
+    },
+    {
+      "id": "cd-58",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "      holder[child.key] = item.key;",
+      "replacement": "      holder[child.key] = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-59",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "      collect(child);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cd-60",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.children.length > 0;",
+      "replacement": "item.children.length >= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-61",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "item.children.length > 0;",
+      "replacement": "item.children.length > 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-62",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key <= outer.last;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-63",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key >= outer.key;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-64",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key > outer.key && inner.key <= outer.last;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-65",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key >= outer.key && inner.key < outer.last;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-66",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "const attributes = label === \"\" ? [] : [`label=\"${escaped(label)}\"`];",
+      "replacement": "const attributes = [`label=\"${escaped(label)}\"`];",
+      "equivalent": null
+    },
+    {
+      "id": "cd-67",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "[`label=\"${escaped(label)}\"`];",
+      "replacement": "[`label=\"${label}\"`];",
+      "equivalent": null
+    },
+    {
+      "id": "cd-68",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "arrowLabel(arrow.event, arrow.condition);",
+      "replacement": "arrowLabel(arrow.condition, arrow.event);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-69",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "let tailNode = `p${index}`;",
+      "replacement": "let tailNode = `p${head.key}`;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-70",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "tail = byKey[holder[head.key]!]!;",
+      "replacement": "tail = head;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-71",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "tail = byKey[holder[head.key]!]!;",
+      "replacement": "tail = model.plan;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-72",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "points.set(tail.key, [...(points.get(tail.key) ?? []), tailNode]);",
+      "replacement": "points.set(tail.key, [tailNode]);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-73",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "points.set(tail.key, [...(points.get(tail.key) ?? []), tailNode]);",
+      "replacement": "points.set(tail.key, [tailNode, ...(points.get(tail.key) ?? [])]);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-74",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "      tailNode = `n${tail.key}`;\n      if (isCluster(tail)) {",
+      "replacement": "      tailNode = `n${tail.key}`;\n      if (!isCluster(tail)) {",
+      "equivalent": null
+    },
+    {
+      "id": "cd-75",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "const clip = !within(head, tail);",
+      "replacement": "const clip = within(head, tail);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-76",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "const clip = !within(head, tail);",
+      "replacement": "const clip = true;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-77",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchors.set(tail.key, anchors.get(tail.key) === true || !clip);",
+      "replacement": "anchors.set(tail.key, !clip);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-78",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchors.set(tail.key, anchors.get(tail.key) === true || !clip);",
+      "replacement": "anchors.set(tail.key, anchors.get(tail.key) === true || clip);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-79",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchors.set(tail.key, anchors.get(tail.key) === true || !clip);",
+      "replacement": "anchors.set(tail.key, true);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-80",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "if (clip) attributes.push(`ltail=cluster_${tail.key}`);",
+      "replacement": "if (!clip) attributes.push(`ltail=cluster_${tail.key}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-81",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "attributes.push(`ltail=cluster_${tail.key}`);",
+      "replacement": "attributes.push(`lhead=cluster_${tail.key}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-82",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "    if (isCluster(head)) {",
+      "replacement": "    if (!isCluster(head)) {",
+      "equivalent": null
+    },
+    {
+      "id": "cd-83",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "const clip = !within(tail, head);",
+      "replacement": "const clip = within(tail, head);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-84",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "const clip = !within(tail, head);",
+      "replacement": "const clip = true;",
+      "equivalent": null
+    },
+    {
+      "id": "cd-85",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchors.set(head.key, anchors.get(head.key) === true || !clip);",
+      "replacement": "anchors.set(head.key, !clip);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-86",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchors.set(head.key, anchors.get(head.key) === true || !clip);",
+      "replacement": "anchors.set(head.key, anchors.get(head.key) === true || clip);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-87",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchors.set(head.key, anchors.get(head.key) === true || !clip);",
+      "replacement": "anchors.set(head.key, true);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-88",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "if (clip) attributes.push(`lhead=cluster_${head.key}`);",
+      "replacement": "if (!clip) attributes.push(`lhead=cluster_${head.key}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-89",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "attributes.push(`lhead=cluster_${head.key}`);",
+      "replacement": "attributes.push(`ltail=cluster_${head.key}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-90",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "arrow.exit ? \"diamond\" : \"odiamond\"",
+      "replacement": "arrow.exit ? \"odiamond\" : \"diamond\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-91",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "arrow.exit ? \"diamond\" : \"odiamond\"",
+      "replacement": "arrow.exit ? \"diamond\" : \"normal\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-92",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "lines.push(`  ${tailNode} -> ${headNode} [",
+      "replacement": "lines.push(`  ${headNode} -> ${tailNode} [",
+      "equivalent": null
+    },
+    {
+      "id": "cd-93",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "    if (!isCluster(item)) {\n      out.push(`${indent}${nodeLine(item)}`);",
+      "replacement": "    if (isCluster(item)) {\n      out.push(`${indent}${nodeLine(item)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-94",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "`${indent}  fontsize=12;`,",
+      "replacement": "`${indent}  fontsize=11;`,",
+      "equivalent": null
+    },
+    {
+      "id": "cd-95",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "`${indent}  label=${clusterLabel(item)};`);",
+      "replacement": "`${indent}  label=${itemLabel(item)};`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-96",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "out.push(`${indent}  ${point} [shape=point, width=0.06, label=\"\"];`);",
+      "replacement": "out.push(`${indent}  ${point} [shape=point, style=invis, width=0, label=\"\"];`);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-97",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "if (anchor !== undefined) out.push",
+      "replacement": "if (anchor === true) out.push",
+      "equivalent": null
+    },
+    {
+      "id": "cd-98",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "anchor ? \"width=0.06\" : \"style=invis, width=0\"",
+      "replacement": "anchor ? \"style=invis, width=0\" : \"width=0.06\"",
+      "equivalent": null
+    },
+    {
+      "id": "cd-99",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "for (const child of item.children) write(child, `${indent}  `);",
+      "replacement": "for (const child of item.children) write(child, indent);",
+      "equivalent": null
+    },
+    {
+      "id": "cd-100",
+      "file": "src/cmmn/dot.ts",
+      "test": "test/unit/cmmn-dot.test.ts",
+      "original": "    out.push(`${indent}}`);",
+      "replacement": "    out.push(`${indent}};`);",
+      "equivalent": null
+    },
+    {
+      "id": "cs-1",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "`[item ${item.key + 1}]`",
+      "replacement": "`[item ${item.key}]`",
+      "equivalent": null
+    },
+    {
+      "id": "cs-2",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "return item.id === \"\" ?",
+      "replacement": "return item.id !== \"\" ?",
+      "equivalent": null
+    },
+    {
+      "id": "cs-3",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "    ids[item.key] = id;",
+      "replacement": "    ids[item.last] = id;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-4",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (item.required) attributes.required = \"true\";",
+      "replacement": "if (!item.required) attributes.required = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-5",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (item.repetition) attributes.repetition = \"true\";",
+      "replacement": "if (!item.repetition) attributes.repetition = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-6",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (item.manualActivation) attributes.manualActivation = \"true\";",
+      "replacement": "if (!item.manualActivation) attributes.manualActivation = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-7",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (item.autoComplete) attributes.autoComplete = \"true\";",
+      "replacement": "if (!item.autoComplete) attributes.autoComplete = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-8",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.required = \"true\";",
+      "replacement": "attributes.required = \"false\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-9",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.repetition = \"true\";",
+      "replacement": "attributes.required = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-10",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.manualActivation = \"true\";",
+      "replacement": "attributes.manual = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-11",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.autoComplete = \"true\";",
+      "replacement": "attributes.autocomplete = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-12",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (item.definition !== \"\") attributes.definition = item.definition;",
+      "replacement": "attributes.definition = item.definition;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-13",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.definition = item.definition;",
+      "replacement": "attributes.definition = item.id;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-14",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "...(item.name === \"\" ? {} : { label: item.name })",
+      "replacement": "...({ label: item.name })",
+      "equivalent": null
+    },
+    {
+      "id": "cs-15",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "{ label: item.name }), kind: item.kind,",
+      "replacement": "{ label: item.name }), kind: \"item\",",
+      "equivalent": null
+    },
+    {
+      "id": "cs-16",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "...(Object.keys(attributes).length === 0 ? {} : { attributes }), line: item.line });",
+      "replacement": "attributes, line: item.line });",
+      "equivalent": null
+    },
+    {
+      "id": "cs-17",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "{ attributes }), line: item.line });",
+      "replacement": "{ attributes }), line: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "cs-18",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (item.children.length === 0) return [];",
+      "replacement": "if (item.children.length <= 1) return [];",
+      "equivalent": null
+    },
+    {
+      "id": "cs-19",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "...(parent === undefined ? {} : { parent }), nodes: [] };",
+      "replacement": "nodes: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "cs-20",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "...(parent === undefined ? {} : { parent }), nodes: [] };",
+      "replacement": "...(parent === undefined ? {} : { parent: id }), nodes: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "cs-21",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "    groups.push(group);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cs-22",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "group.nodes.push(nodeId(child), ...walk(child, id));",
+      "replacement": "group.nodes.push(nodeId(child), ...walk(child, parent));",
+      "equivalent": null
+    },
+    {
+      "id": "cs-23",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "for (const child of item.children) group.nodes.push(nodeId(child), ...walk(child, id));",
+      "replacement": "for (const child of item.children) { group.nodes.push(nodeId(child)); walk(child, id); }",
+      "equivalent": null
+    },
+    {
+      "id": "cs-24",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "for (const child of item.children) group.nodes.push(nodeId(child), ...walk(child, id));",
+      "replacement": "for (const child of item.children) group.nodes.push(...walk(child, id), nodeId(child));",
+      "equivalent": null
+    },
+    {
+      "id": "cs-25",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "const label = arrowLabel(arrow.event, arrow.condition);",
+      "replacement": "const label = arrowLabel(arrow.event, \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "cs-26",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (arrow.event !== \"\") attributes.event = arrow.event;",
+      "replacement": "attributes.event = arrow.event;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-27",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (arrow.condition !== \"\") attributes.condition = arrow.condition;",
+      "replacement": "attributes.condition = arrow.condition;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-28",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.event = arrow.event;",
+      "replacement": "attributes.event = label;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-29",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.condition = arrow.condition;",
+      "replacement": "attributes.condition = label;",
+      "equivalent": null
+    },
+    {
+      "id": "cs-30",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "    attributes.sentry = arrow.sentry;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cs-31",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "if (arrow.source === undefined) attributes.onPart = \"none\";",
+      "replacement": "if (arrow.source !== undefined) attributes.onPart = \"none\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-32",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "attributes.onPart = \"none\";",
+      "replacement": "attributes.onPart = \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cs-33",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "from: ids[arrow.source ?? arrow.target]!,",
+      "replacement": "from: ids[arrow.target]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cs-34",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "to: ids[arrow.target]!,",
+      "replacement": "to: ids[arrow.source ?? arrow.target]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cs-35",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "...(label === \"\" ? {} : { label }),",
+      "replacement": "label,",
+      "equivalent": null
+    },
+    {
+      "id": "cs-36",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "kind: arrow.exit ? \"exit\" : \"entry\",",
+      "replacement": "kind: arrow.exit ? \"entry\" : \"exit\",",
+      "equivalent": null
+    },
+    {
+      "id": "cs-37",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "      line: arrow.line,",
+      "replacement": "      line: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "cs-38",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "...(model.plan.name === \"\" ? {} : { name: model.plan.name })",
+      "replacement": "name: model.plan.name",
+      "equivalent": null
+    },
+    {
+      "id": "cs-39",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "diagram: \"case\",",
+      "replacement": "diagram: \"state\",",
+      "equivalent": null
+    },
+    {
+      "id": "cs-40",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "direction: \"TB\",",
+      "replacement": "direction: \"LR\",",
+      "equivalent": null
+    },
+    {
+      "id": "cs-41",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "directed: true,",
+      "replacement": "directed: false,",
+      "equivalent": null
+    },
+    {
+      "id": "cs-42",
+      "file": "src/cmmn/structure.ts",
+      "test": "test/unit/cmmn-structure.test.ts",
+      "original": "walk(model.plan, undefined);",
+      "replacement": "walk(model.plan, \"\");",
+      "equivalent": null
+    }
+  ]
+}

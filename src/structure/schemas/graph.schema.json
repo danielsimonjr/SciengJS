@@ -26,7 +26,8 @@
         "sysml",
         "graphml",
         "gexf",
-        "scxml"
+        "scxml",
+        "cmmn"
       ]
     },
     "name": {

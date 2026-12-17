@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE definitions [<!ENTITY e SYSTEM "file:///etc/hostname">]>
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+<case>
+<casePlanModel>
+<planItem definitionRef="t"/><task id="t"/>
+</casePlanModel>
+</case>
+</definitions>

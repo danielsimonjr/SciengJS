@@ -46,6 +46,7 @@ const SVG_SOURCES: [InputType, string][] = [
   ["jcamp", "##TITLE=T\n##JCAMP-DX=4.24\n##DATA TYPE=INFRARED SPECTRUM\n##XUNITS=1/CM\n##YUNITS=A\n##FIRSTX=3\n##LASTX=1\n##XFACTOR=1\n##YFACTOR=1\n##NPOINTS=3\n##XYDATA=(X++(Y..Y))\n3 2 1 3\n##END="],
   ["sysml", "part def Vehicle; part def Engine;"],
   ["scxml", '<scxml xmlns="http://www.w3.org/2005/07/scxml"><state id="a"><transition event="go" target="b"/></state><state id="b"><state id="c"/></state></scxml>'],
+  ["cmmn", '<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case><casePlanModel name="Plan"><planItem id="a" definitionRef="t"/><planItem id="b" definitionRef="s"><entryCriterion sentryRef="y"/></planItem><task id="t" name="Work"/><stage id="s"><planItem definitionRef="t"/></stage><sentry id="y"><planItemOnPart sourceRef="a"><standardEvent>complete</standardEvent></planItemOnPart></sentry></casePlanModel></case></definitions>'],
   ["bpmn", '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="A"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>'],
   ["touchstone", "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40"],
   ["newick", "((A:1,B:2):1,C:4);"],

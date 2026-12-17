@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An insurance claim. The project wrote this file. It holds each kind of element of the subset. -->
+<cmmn:definitions xmlns:cmmn="http://www.omg.org/spec/CMMN/20151109/MODEL"
+                  xmlns:cmmndi="http://www.omg.org/spec/CMMN/20151109/CMMNDI"
+                  xmlns:dc="http://www.omg.org/spec/CMMN/20151109/DC"
+                  targetNamespace="urn:sciengjs:corpus:claim">
+  <cmmn:caseFileItemDefinition id="def_file" name="Document"/>
+  <cmmn:case id="case_claim" name="Claim">
+    <cmmn:caseFileModel>
+      <cmmn:caseFileItem id="file_claim" name="Claim file" definitionRef="def_file">
+        <cmmn:children>
+          <cmmn:caseFileItem id="file_photo" name="Photo" definitionRef="def_file"/>
+        </cmmn:children>
+      </cmmn:caseFileItem>
+    </cmmn:caseFileModel>
+    <cmmn:casePlanModel id="plan" name="Handle a claim" autoComplete="true">
+      <cmmn:planItem id="pi_register" definitionRef="ht_register">
+        <cmmn:entryCriterion id="en_register" sentryRef="s_file"/>
+      </cmmn:planItem>
+      <cmmn:planItem id="pi_assess" definitionRef="st_assess">
+        <cmmn:entryCriterion id="en_assess" sentryRef="s_registered"/>
+        <cmmn:exitCriterion id="ex_assess" sentryRef="s_cancel"/>
+      </cmmn:planItem>
+      <cmmn:planItem id="pi_pay" name="Pay the claim" definitionRef="pt_pay">
+        <cmmn:itemControl>
+          <cmmn:manualActivationRule>
+            <cmmn:condition>amount &gt; limit</cmmn:condition>
+          </cmmn:manualActivationRule>
+        </cmmn:itemControl>
+        <cmmn:entryCriterion id="en_pay" sentryRef="s_assessed"/>
+      </cmmn:planItem>
+      <cmmn:planItem id="pi_closed" definitionRef="ms_closed">
+        <cmmn:entryCriterion id="en_closed" sentryRef="s_paid"/>
+      </cmmn:planItem>
+      <cmmn:planItem id="pi_cancel" definitionRef="ue_cancel"/>
+      <cmmn:planItem id="pi_timeout" definitionRef="te_timeout"/>
+      <cmmn:planItem id="pi_event" definitionRef="el_event"/>
+      <cmmn:exitCriterion id="ex_plan" sentryRef="s_timeout"/>
+      <cmmn:sentry id="s_file">
+        <cmmn:caseFileItemOnPart id="on_file" sourceRef="file_claim">
+          <cmmn:standardEvent>create</cmmn:standardEvent>
+        </cmmn:caseFileItemOnPart>
+      </cmmn:sentry>
+      <cmmn:sentry id="s_registered">
+        <cmmn:planItemOnPart id="on_registered" sourceRef="pi_register">
+          <cmmn:standardEvent>complete</cmmn:standardEvent>
+        </cmmn:planItemOnPart>
+      </cmmn:sentry>
+      <cmmn:sentry id="s_cancel">
+        <cmmn:planItemOnPart id="on_cancel" sourceRef="pi_cancel">
+          <cmmn:standardEvent>occur</cmmn:standardEvent>
+        </cmmn:planItemOnPart>
+      </cmmn:sentry>
+      <cmmn:sentry id="s_assessed">
+        <cmmn:planItemOnPart id="on_assessed" sourceRef="pi_assess">
+          <cmmn:standardEvent>complete</cmmn:standardEvent>
+        </cmmn:planItemOnPart>
+        <cmmn:ifPart>
+          <cmmn:condition><![CDATA[decision == "accept" && amount > 0]]></cmmn:condition>
+        </cmmn:ifPart>
+      </cmmn:sentry>
+      <cmmn:sentry id="s_paid">
+        <cmmn:planItemOnPart id="on_paid" sourceRef="pi_pay">
+          <cmmn:standardEvent>complete</cmmn:standardEvent>
+        </cmmn:planItemOnPart>
+      </cmmn:sentry>
+      <cmmn:sentry id="s_timeout">
+        <cmmn:planItemOnPart id="on_timeout" sourceRef="pi_timeout">
+          <cmmn:standardEvent>occur</cmmn:standardEvent>
+        </cmmn:planItemOnPart>
+      </cmmn:sentry>
+      <cmmn:humanTask id="ht_register" name="Register the claim" isBlocking="true"/>
+      <cmmn:stage id="st_assess" name="Assess" autoComplete="false">
+        <cmmn:planItem id="pi_inspect" definitionRef="ht_inspect">
+          <cmmn:itemControl>
+            <cmmn:requiredRule/>
+            <cmmn:repetitionRule>
+              <cmmn:condition>photos &lt; 3</cmmn:condition>
+            </cmmn:repetitionRule>
+          </cmmn:itemControl>
+        </cmmn:planItem>
+        <cmmn:planItem id="pi_decide" definitionRef="dt_decide">
+          <cmmn:entryCriterion id="en_decide" sentryRef="s_inspected"/>
+        </cmmn:planItem>
+        <cmmn:planItem id="pi_fraud" definitionRef="ct_fraud"/>
+        <cmmn:planItem id="pi_note" definitionRef="t_note"/>
+        <cmmn:sentry id="s_inspected">
+          <cmmn:planItemOnPart id="on_inspected" sourceRef="pi_inspect">
+            <cmmn:standardEvent>complete</cmmn:standardEvent>
+          </cmmn:planItemOnPart>
+        </cmmn:sentry>
+        <cmmn:humanTask id="ht_inspect" name="Inspect the damage"/>
+        <cmmn:decisionTask id="dt_decide" name="Decide" decisionRef="dec_claim"/>
+        <cmmn:caseTask id="ct_fraud" name="Fraud check" caseRef="case_fraud">
+          <cmmn:defaultControl>
+            <cmmn:manualActivationRule/>
+          </cmmn:defaultControl>
+        </cmmn:caseTask>
+        <cmmn:task id="t_note" name="Write a note"/>
+      </cmmn:stage>
+      <cmmn:processTask id="pt_pay" name="Payment" processRef="proc_pay"/>
+      <cmmn:milestone id="ms_closed" name="Claim closed"/>
+      <cmmn:userEventListener id="ue_cancel" name="Cancel"/>
+      <cmmn:timerEventListener id="te_timeout" name="Thirty days">
+        <cmmn:timerExpression>P30D</cmmn:timerExpression>
+      </cmmn:timerEventListener>
+      <cmmn:eventListener id="el_event" name="Letter"/>
+    </cmmn:casePlanModel>
+  </cmmn:case>
+  <cmmndi:CMMNDI>
+    <cmmndi:CMMNDiagram id="diagram">
+      <cmmndi:CMMNShape id="shape_plan" cmmnElementRef="plan">
+        <dc:Bounds x="10" y="10" width="800" height="600"/>
+      </cmmndi:CMMNShape>
+    </cmmndi:CMMNDiagram>
+  </cmmndi:CMMNDI>
+</cmmn:definitions>

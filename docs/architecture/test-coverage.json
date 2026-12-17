@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 333,
-    "totalTestFiles": 359,
-    "testedCount": 265,
-    "untestedCount": 68,
-    "coveragePercent": "79.6",
+    "totalSourceFiles": 342,
+    "totalTestFiles": 364,
+    "testedCount": 270,
+    "untestedCount": 72,
+    "coveragePercent": "78.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 333,
-      "testedActive": 265,
-      "activeUntested": 68,
+      "activeFiles": 342,
+      "testedActive": 270,
+      "activeUntested": 72,
       "excludedTotal": 0,
-      "percent": "79.6",
+      "percent": "78.9",
       "breakdown": {
-        "active_untested": 68
+        "active_untested": 72
       }
     }
   },
@@ -24,6 +24,10 @@
     "src/bpmn/index.ts",
     "src/browser/index.ts",
     "src/check/backend.ts",
+    "src/cmmn/backend-pdf.ts",
+    "src/cmmn/backend-png.ts",
+    "src/cmmn/backend-svg.ts",
+    "src/cmmn/index.ts",
     "src/dmn/backend-pdf.ts",
     "src/dmn/backend-png.ts",
     "src/dmn/backend-svg.ts",
@@ -120,6 +124,11 @@
     "src/chem/sdf-draw.ts",
     "src/chem/sdf.ts",
     "src/chem/source.ts",
+    "src/cmmn/backend-json.ts",
+    "src/cmmn/dot.ts",
+    "src/cmmn/model.ts",
+    "src/cmmn/render.ts",
+    "src/cmmn/structure.ts",
     "src/config.ts",
     "src/core.ts",
     "src/diagnostics.ts",
@@ -553,6 +562,31 @@
       "test/unit/chem-sdf.test.ts",
       "test/unit/chem-source.test.ts"
     ],
+    "src/cmmn/backend-json.ts": [
+      "test/unit/cmmn-structure.test.ts"
+    ],
+    "src/cmmn/backend-pdf.ts": [],
+    "src/cmmn/backend-png.ts": [],
+    "src/cmmn/backend-svg.ts": [],
+    "src/cmmn/dot.ts": [
+      "test/unit/cmmn-dot.test.ts"
+    ],
+    "src/cmmn/index.ts": [],
+    "src/cmmn/model.ts": [
+      "test/unit/cmmn-backends.test.ts",
+      "test/unit/cmmn-corpus.test.ts",
+      "test/unit/cmmn-dot.test.ts",
+      "test/unit/cmmn-model.test.ts",
+      "test/unit/cmmn-structure.test.ts"
+    ],
+    "src/cmmn/render.ts": [
+      "test/unit/cmmn-corpus.test.ts",
+      "test/unit/cmmn-dot.test.ts"
+    ],
+    "src/cmmn/structure.ts": [
+      "test/unit/cmmn-corpus.test.ts",
+      "test/unit/cmmn-structure.test.ts"
+    ],
     "src/config.ts": [
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -583,6 +617,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/config-assets.test.ts",
       "test/unit/config.test.ts",
       "test/unit/gallery-page.test.ts",
@@ -692,6 +727,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check-stages.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -824,6 +860,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
       "test/unit/cleanup-failure.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/config-assets.test.ts",
       "test/unit/error-column.test.ts",
       "test/unit/errors.test.ts",
@@ -1060,6 +1097,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -1641,6 +1679,7 @@
     "src/nesting.ts": [
       "test/unit/bpmn-xml.test.ts",
       "test/unit/chem-source.test.ts",
+      "test/unit/cmmn-model.test.ts",
       "test/unit/ipynb-reader.test.ts",
       "test/unit/markdown-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
@@ -1743,6 +1782,7 @@
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/dmn-backends.test.ts",
       "test/unit/dmn-md.test.ts",
       "test/unit/dmn-structure.test.ts",
@@ -1956,6 +1996,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -2052,6 +2093,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/dmn-corpus.test.ts",
       "test/unit/dmn-structure.test.ts",
       "test/unit/dxf-backends.test.ts",
@@ -2114,6 +2156,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/dmn-structure.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -2301,6 +2344,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/capability-routes.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/cmmn-backends.test.ts",
       "test/unit/corpus-coverage.test.ts",
       "test/unit/dxf-backends.test.ts",
       "test/unit/error-column.test.ts",
@@ -2409,6 +2453,7 @@
       "test/unit/cad-names.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/cmmn-structure.test.ts",
       "test/unit/dmn-corpus.test.ts",
       "test/unit/dmn-md.test.ts",
       "test/unit/dmn-structure.test.ts",
@@ -3095,6 +3140,38 @@
     ],
     "test/unit/cleanup-failure.test.ts": [
       "src/errors.ts"
+    ],
+    "test/unit/cmmn-backends.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/cmmn/model.ts"
+    ],
+    "test/unit/cmmn-corpus.test.ts": [
+      "src/cmmn/model.ts",
+      "src/cmmn/render.ts",
+      "src/cmmn/structure.ts"
+    ],
+    "test/unit/cmmn-dot.test.ts": [
+      "src/cmmn/dot.ts",
+      "src/cmmn/model.ts",
+      "src/cmmn/render.ts"
+    ],
+    "test/unit/cmmn-model.test.ts": [
+      "src/cmmn/model.ts",
+      "src/nesting.ts"
+    ],
+    "test/unit/cmmn-structure.test.ts": [
+      "src/cmmn/backend-json.ts",
+      "src/cmmn/model.ts",
+      "src/cmmn/structure.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/config-assets.test.ts": [
       "src/config.ts",
@@ -4688,6 +4765,22 @@
     },
     {
       "file": "src/check/backend.ts",
+      "category": null
+    },
+    {
+      "file": "src/cmmn/backend-pdf.ts",
+      "category": null
+    },
+    {
+      "file": "src/cmmn/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/cmmn/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/cmmn/index.ts",
       "category": null
     },
     {

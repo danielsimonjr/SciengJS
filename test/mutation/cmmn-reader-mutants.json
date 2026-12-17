@@ -1,0 +1,1284 @@
+{
+  "mutants": [
+    {
+      "id": "cr-1",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "CMMN/20151109/MODEL\";",
+      "replacement": "CMMN/20151109/MODEL/\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-2",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "MAX_CMMN_ITEMS = 500;",
+      "replacement": "MAX_CMMN_ITEMS = 501;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-3",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "MAX_CMMN_ARROWS = 1000;",
+      "replacement": "MAX_CMMN_ARROWS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-4",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "MAX_CMMN_ID = 256;",
+      "replacement": "MAX_CMMN_ID = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-5",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "MAX_CMMN_LABEL = 256;",
+      "replacement": "MAX_CMMN_LABEL = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-6",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": ", \"userEventListener\"] as const",
+      "replacement": "] as const",
+      "equivalent": null
+    },
+    {
+      "id": "cr-7",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "[\"stage\", \"task\", \"humanTask\"",
+      "replacement": "[\"stage\", \"humanTask\"",
+      "equivalent": null
+    },
+    {
+      "id": "cr-8",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "\"extensionElements\", \"defaultControl\"]",
+      "replacement": "\"extensionElements\"]",
+      "equivalent": null
+    },
+    {
+      "id": "cr-9",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "new Set([\"documentation\", ",
+      "replacement": "new Set([",
+      "equivalent": null
+    },
+    {
+      "id": "cr-10",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "new Set([\"documentation\", \"extensionElements\", ",
+      "replacement": "new Set([\"documentation\", ",
+      "equivalent": null
+    },
+    {
+      "id": "cr-11",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[\\t\\n\\r]/;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-12",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[ \\n\\r]/;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-13",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[ \\t\\r]/;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-14",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[ \\t\\n]/;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-15",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const BLANKS = /[ \\t\\n\\r]+/g;",
+      "replacement": "const BLANKS = /[ \\t\\r]+/g;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-16",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const BLANKS = /[ \\t\\n\\r]+/g;",
+      "replacement": "const BLANKS = /[ \\t\\n\\r]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-17",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "element.namespace === CMMN_NAMESPACE && element.local === local;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-18",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "element.namespace === CMMN_NAMESPACE && element.local === local;",
+      "replacement": "element.namespace === CMMN_NAMESPACE;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-19",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (!isCmmn(root, \"definitions\")) fail",
+      "replacement": "if (!isCmmn(root, \"case\")) fail",
+      "equivalent": null
+    },
+    {
+      "id": "cr-20",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "cases[0] ?? fail(root, \"the file holds no case\")",
+      "replacement": "cases[1] ?? fail(root, \"the file holds no case\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-21",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "cases[0] ?? fail(root, \"the file holds no case\")",
+      "replacement": "cases[0] ?? fail(cases[0]!, \"the file holds no case\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-22",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "plans[0] ?? fail(first, \"the case holds no casePlanModel\")",
+      "replacement": "plans[1] ?? fail(first, \"the case holds no casePlanModel\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-23",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "plans[0] ?? fail(first, \"the case holds no casePlanModel\")",
+      "replacement": "plans[0] ?? fail(root, \"the case holds no casePlanModel\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-24",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (plans.length > 1) fail(plans[1]!,",
+      "replacement": "if (plans.length > 2) fail(plans[1]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-25",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (plans.length > 1) fail(plans[1]!,",
+      "replacement": "if (plans.length > 1) fail(plans[0]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-26",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (id === undefined) return \"\";",
+      "replacement": "if (id === undefined || id === \"\") return \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-27",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (BLANK.test(id)) fail",
+      "replacement": "if (!BLANK.test(id)) fail",
+      "equivalent": null
+    },
+    {
+      "id": "cr-28",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (id.length > MAX_CMMN_ID) overLimit",
+      "replacement": "if (id.length >= MAX_CMMN_ID) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "cr-29",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (ids.has(id)) fail",
+      "replacement": "if (!ids.has(id)) fail",
+      "equivalent": null
+    },
+    {
+      "id": "cr-30",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    ids.add(id);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-31",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "name.length > MAX_CMMN_LABEL) overLimit",
+      "replacement": "name.length >= MAX_CMMN_LABEL) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "cr-32",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "name !== undefined && name.length > MAX_CMMN_LABEL",
+      "replacement": "name !== undefined && name.length > MAX_CMMN_ID + 1",
+      "equivalent": null
+    },
+    {
+      "id": "cr-33",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "childrenOf(parent, local)[0];",
+      "replacement": "childrenOf(parent, local)[1];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-34",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "element.text.replace(BLANKS, \" \").trim();",
+      "replacement": "element.text.replace(BLANKS, \" \");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-35",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "element.text.replace(BLANKS, \" \").trim();",
+      "replacement": "element.text.trim();",
+      "equivalent": null
+    },
+    {
+      "id": "cr-36",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (text.length > MAX_CMMN_LABEL) overLimit",
+      "replacement": "if (text.length >= MAX_CMMN_LABEL) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "cr-37",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    itemCount += 1;",
+      "replacement": "    itemCount += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-38",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (itemCount > MAX_CMMN_ITEMS) overLimit",
+      "replacement": "if (itemCount >= MAX_CMMN_ITEMS) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "cr-39",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "set: (line) => (item.line = line) });",
+      "replacement": "set: () => (item.line = 0) });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-40",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "xmlAttribute(element, \"autoComplete\") ?? \"false\";",
+      "replacement": "xmlAttribute(element, \"autoComplete\") ?? \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-41",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "[\"true\", \"false\", \"1\", \"0\"].includes(value)",
+      "replacement": "[\"true\", \"false\", \"1\"].includes(value)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-42",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "[\"true\", \"false\", \"1\", \"0\"].includes(value)",
+      "replacement": "[\"true\", \"1\", \"0\"].includes(value)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-43",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "[\"true\", \"false\", \"1\", \"0\"].includes(value)",
+      "replacement": "[\"true\", \"false\", \"1\", \"0\", \"\"].includes(value)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-44",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "[\"true\", \"false\", \"1\", \"0\"].includes(value)",
+      "replacement": "[\"true\", \"false\", \"1\", \"0\", \"yes\"].includes(value)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-45",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "return value === \"true\" || value === \"1\";",
+      "replacement": "return value === \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-46",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "return value === \"true\" || value === \"1\";",
+      "replacement": "return value === \"1\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-47",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (exit && id !== \"\") exits.add(id);",
+      "replacement": "if (id !== \"\") exits.add(id);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-48",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (exit && id !== \"\") exits.add(id);",
+      "replacement": "if (exit) exits.add(id);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-49",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const criterion: Criterion = { element, exit };",
+      "replacement": "const criterion: Criterion = { element, exit: !exit };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-50",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "?? fail(element, `the ${element.local} has no sentryRef`);",
+      "replacement": "?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-51",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (sentry.id !== \"\") sentries.set(sentry.id, sentry);",
+      "replacement": "sentries.set(sentry.id, sentry);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-52",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (!file && !isCmmn(child, \"planItemOnPart\")) continue;",
+      "replacement": "if (!file) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-53",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (!file && !isCmmn(child, \"planItemOnPart\")) continue;",
+      "replacement": "if (!isCmmn(child, \"planItemOnPart\")) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-54",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const file = isCmmn(child, \"caseFileItemOnPart\");",
+      "replacement": "const file = child.local === \"caseFileItemOnPart\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-55",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "      readId(child);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-56",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "?? fail(child, `the ${child.local} has no sourceRef`);",
+      "replacement": "?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-57",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "event: labelText(child, \"standardEvent\", \"event\")",
+      "replacement": "event: labelText(child, \"event\", \"event\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-58",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "        if (file) {",
+      "replacement": "        if (!file) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-59",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "part.source = () => item;",
+      "replacement": "part.source = () => undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-60",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "part.source = () => planItem.item;",
+      "replacement": "part.source = () => undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-61",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "exitRef !== undefined && !exits.has(exitRef)",
+      "replacement": "exitRef !== undefined && exits.has(exitRef)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-62",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "exitRef !== undefined && !exits.has(exitRef)",
+      "replacement": "exitRef !== undefined && !ids.has(exitRef)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-63",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "      sentry.onParts.push(part);",
+      "replacement": "      sentry.onParts.unshift(part);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-64",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (ifParts.length > 1) fail(ifParts[1]!,",
+      "replacement": "if (ifParts.length > 2) fail(ifParts[1]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-65",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (ifParts.length > 1) fail(ifParts[1]!,",
+      "replacement": "if (ifParts.length > 1) fail(ifParts[0]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-66",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "labelText(ifParts[0], \"condition\", \"condition\");",
+      "replacement": "labelText(ifParts[1], \"condition\", \"condition\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-67",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    countItem(element);\n    const planItem: PlanItem",
+      "replacement": "    const planItem: PlanItem",
+      "equivalent": null
+    },
+    {
+      "id": "cr-68",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    readName(element);\n    if (planItem.id",
+      "replacement": "    if (planItem.id",
+      "equivalent": null
+    },
+    {
+      "id": "cr-69",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (planItem.id !== \"\") planItems.set(planItem.id, planItem);",
+      "replacement": "planItems.set(planItem.id, planItem);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-70",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "?? fail(element, \"the plan item has no definitionRef\");",
+      "replacement": "?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cr-71",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (isCmmn(child, \"entryCriterion\")) planItem.criteria.push(readCriterion(child, false));",
+      "replacement": "if (isCmmn(child, \"entryCriterion\")) planItem.criteria.push(readCriterion(child, true));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-72",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "else if (isCmmn(child, \"exitCriterion\")) planItem.criteria.push(readCriterion(child, true));",
+      "replacement": "else if (isCmmn(child, \"exitCriterion\")) planItem.criteria.push(readCriterion(child, false));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-73",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (isCmmn(child, \"entryCriterion\")) planItem.criteria.push",
+      "replacement": "if (child.local === \"entryCriterion\") planItem.criteria.push",
+      "equivalent": null
+    },
+    {
+      "id": "cr-74",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (definition.kind !== \"stage\") return;",
+      "replacement": "if (definition.kind === \"stage\") return;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-75",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (definition.planItem !== undefined) fail(element, `the stage",
+      "replacement": "if (definition.planItem === undefined) fail(element, `the stage",
+      "equivalent": null
+    },
+    {
+      "id": "cr-76",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "      definition.planItem = planItem;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-77",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    owner.planItems.push(planItem);",
+      "replacement": "    owner.planItems.unshift(planItem);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-78",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (kind !== \"casePlanModel\" && definition.id !== \"\") definitions.set",
+      "replacement": "if (definition.id !== \"\") definitions.set",
+      "equivalent": null
+    },
+    {
+      "id": "cr-79",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (kind !== \"casePlanModel\" && definition.id !== \"\") definitions.set",
+      "replacement": "if (kind !== \"casePlanModel\") definitions.set",
+      "equivalent": null
+    },
+    {
+      "id": "cr-80",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "stage.autoComplete = autoComplete(stage.element);",
+      "replacement": "stage.autoComplete = false;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-81",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (known && local === \"planItem\") {",
+      "replacement": "if (local === \"planItem\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-82",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (known && local === \"sentry\") {",
+      "replacement": "} else if (local === \"sentry\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-83",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (known && local === \"stage\") {",
+      "replacement": "} else if (local === \"stage\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-84",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (known && (DEFINITION_KINDS as readonly string[]).includes(local)) {",
+      "replacement": "} else if ((DEFINITION_KINDS as readonly string[]).includes(local)) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-85",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (known && local === \"exitCriterion\" && stage.kind === \"casePlanModel\") {",
+      "replacement": "} else if (local === \"exitCriterion\" && stage.kind === \"casePlanModel\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-86",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (known && local === \"exitCriterion\" && stage.kind === \"casePlanModel\") {",
+      "replacement": "} else if (known && local === \"exitCriterion\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-87",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "rootCriteria.push(readCriterion(child, true));",
+      "replacement": "rootCriteria.push(readCriterion(child, false));",
+      "equivalent": null
+    },
+    {
+      "id": "cr-88",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (!known || !NO_SHAPE.has(local)) {",
+      "replacement": "} else if (!NO_SHAPE.has(local)) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-89",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "} else if (!known || !NO_SHAPE.has(local)) {",
+      "replacement": "} else if (!known) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-90",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const name = `{${child.namespace}}${local}`;",
+      "replacement": "const name = local;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-91",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const name = `{${child.namespace}}${local}`;",
+      "replacement": "const name = child.namespace;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-92",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "else entry.count += 1;",
+      "replacement": "else entry.count += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-93",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "unknown.set(name, { element: child, count: 1 });",
+      "replacement": "unknown.set(name, { element: child, count: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-94",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "        stages.push(inner);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-95",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "        readStage(inner);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-96",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "      countItem(element);\n      const item = newItem",
+      "replacement": "      const item = newItem",
+      "equivalent": null
+    },
+    {
+      "id": "cr-97",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (item.id !== \"\") files.set(item.id, item);",
+      "replacement": "files.set(item.id, item);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-98",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "      for (const inner of childrenOf(element, \"children\")) readFileItems(inner);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "cr-99",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "for (const inner of childrenOf(element, \"children\")) readFileItems(inner);",
+      "replacement": "readFileItems(element);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-100",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "for (const fileModel of childrenOf(first, \"caseFileModel\")) readFileItems(fileModel);",
+      "replacement": "readFileItems(first);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-101",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (fileItems.length === 0 && rootStage.planItems.length === 0) fail",
+      "replacement": "if (fileItems.length === 0 || rootStage.planItems.length === 0) fail",
+      "equivalent": null
+    },
+    {
+      "id": "cr-102",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (fileItems.length === 0 && rootStage.planItems.length === 0) fail",
+      "replacement": "if (rootStage.planItems.length === 0) fail",
+      "equivalent": null
+    },
+    {
+      "id": "cr-103",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (fileItems.length === 0 && rootStage.planItems.length === 0) fail(planElement,",
+      "replacement": "if (fileItems.length === 0 && rootStage.planItems.length === 0) fail(first,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-104",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "above !== undefined && steps < stages.length; steps += 1",
+      "replacement": "above !== undefined && steps < stages.length - 1; steps += 1",
+      "equivalent": null
+    },
+    {
+      "id": "cr-105",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "above !== undefined && steps < stages.length; steps += 1",
+      "replacement": "above !== undefined && steps < 1; steps += 1",
+      "equivalent": null
+    },
+    {
+      "id": "cr-106",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (above === stage) fail(stage.planItem!.element,",
+      "replacement": "if (above !== stage) fail(stage.planItem!.element,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-107",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (above === stage) fail(stage.planItem!.element,",
+      "replacement": "if (above === stage) fail(stage.element,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-108",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "      above = above.planItem?.owner;",
+      "replacement": "      above = undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-109",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "childrenOf(planItem.element, \"itemControl\")[0] ?? childrenOf(definition.element, \"defaultControl\")[0];",
+      "replacement": "childrenOf(definition.element, \"defaultControl\")[0] ?? childrenOf(planItem.element, \"itemControl\")[0];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-110",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "childrenOf(planItem.element, \"itemControl\")[0] ?? childrenOf(definition.element, \"defaultControl\")[0];",
+      "replacement": "childrenOf(planItem.element, \"itemControl\")[0];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-111",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.required = childrenOf(control, \"requiredRule\").length > 0;",
+      "replacement": "item.required = childrenOf(control, \"requiredRule\").length >= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-112",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.repetition = childrenOf(control, \"repetitionRule\").length > 0;",
+      "replacement": "item.repetition = childrenOf(control, \"repetitionRule\").length >= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-113",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.manualActivation = childrenOf(control, \"manualActivationRule\").length > 0;",
+      "replacement": "item.manualActivation = childrenOf(control, \"manualActivationRule\").length >= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-114",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.required = childrenOf(control, \"requiredRule\")",
+      "replacement": "item.required = childrenOf(control, \"repetitionRule\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-115",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.repetition = childrenOf(control, \"repetitionRule\")",
+      "replacement": "item.repetition = childrenOf(control, \"manualActivationRule\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-116",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.manualActivation = childrenOf(control, \"manualActivationRule\")",
+      "replacement": "item.manualActivation = childrenOf(control, \"requiredRule\")",
+      "equivalent": null
+    },
+    {
+      "id": "cr-117",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (definition.kind === \"stage\" && depth > MAX_NESTING) {",
+      "replacement": "if (definition.kind === \"stage\" && depth >= MAX_NESTING) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-118",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (definition.kind === \"stage\" && depth > MAX_NESTING) {",
+      "replacement": "if (depth > MAX_NESTING) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-119",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "build(inner, depth + 1)",
+      "replacement": "build(inner, depth)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-120",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "build(planItem, 1)",
+      "replacement": "build(planItem, 0)",
+      "equivalent": null
+    },
+    {
+      "id": "cr-121",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "throw nestingError(\"chain of stages\", position.line, position.column);",
+      "replacement": "throw nestingError(\"chain of stages\", position.line);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-122",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "xmlAttribute(planItem.element, \"name\") ?? definition.name);",
+      "replacement": "definition.name);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-123",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "newItem(planItem.element, definition.kind, planItem.id, definition.id,",
+      "replacement": "newItem(planItem.element, definition.kind, planItem.id, \"\",",
+      "equivalent": null
+    },
+    {
+      "id": "cr-124",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "newItem(planItem.element, definition.kind, planItem.id, definition.id,",
+      "replacement": "newItem(definition.element, definition.kind, planItem.id, definition.id,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-125",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    setMarkers(item, planItem, definition);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-126",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    planItem.item = item;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-127",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    drawn.push({ item, criteria: planItem.criteria });",
+      "replacement": "    drawn.push({ item, criteria: [] });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-128",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "item.autoComplete = definition.autoComplete;",
+      "replacement": "item.autoComplete = false;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-129",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "    item.last = keys - 1;\n    return item;",
+      "replacement": "    item.last = item.key;\n    return item;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-130",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "xmlAttribute(planElement, \"name\") ?? caseName);",
+      "replacement": "xmlAttribute(planElement, \"name\") ?? \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "cr-131",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "xmlAttribute(planElement, \"name\") ?? caseName);",
+      "replacement": "caseName);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-132",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "plan.autoComplete = rootStage.autoComplete;",
+      "replacement": "plan.autoComplete = false;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-133",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "drawn.push({ item: plan, criteria: rootCriteria });",
+      "replacement": "drawn.push({ item: plan, criteria: [] });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-134",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "for (const item of fileItems) item.key = item.last = keys++;",
+      "replacement": "for (const item of fileItems) item.key = keys++;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-135",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "plan.children = [...fileItems, ...rootStage.planItems.map((planItem) => build(planItem, 1))];",
+      "replacement": "plan.children = [...rootStage.planItems.map((planItem) => build(planItem, 1)), ...fileItems];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-136",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "  plan.last = keys - 1;",
+      "replacement": "  plan.last = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-137",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "sentry.onParts.length === 0 ? [{",
+      "replacement": "sentry.onParts.length === 1 ? [{",
+      "equivalent": null
+    },
+    {
+      "id": "cr-138",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (from === undefined && !part.none) {",
+      "replacement": "if (from === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "cr-139",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "hidden ??= { element: criterion.element, count: 0 };",
+      "replacement": "hidden = { element: criterion.element, count: hidden?.count ?? 0 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-140",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "          hidden.count += 1;",
+      "replacement": "          hidden.count += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-141",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (arrows.length >= MAX_CMMN_ARROWS) overLimit(criterion.element,",
+      "replacement": "if (arrows.length > MAX_CMMN_ARROWS) overLimit(criterion.element,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-142",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "target: item.key, exit: criterion.exit,",
+      "replacement": "target: item.last, exit: criterion.exit,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-143",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "exit: criterion.exit, event: part.event,",
+      "replacement": "exit: !criterion.exit, event: part.event,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-144",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "event: part.event, condition: sentry.condition,",
+      "replacement": "event: \"\", condition: sentry.condition,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-145",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "condition: sentry.condition, sentry: sentry.id,",
+      "replacement": "condition: \"\", sentry: sentry.id,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-146",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "sentry: sentry.id, line: 0 };",
+      "replacement": "sentry: \"\", line: 0 };",
+      "equivalent": null
+    },
+    {
+      "id": "cr-147",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (from !== undefined) arrow.source = from.key;",
+      "replacement": "if (from !== undefined) arrow.source = from.last;",
+      "equivalent": null
+    },
+    {
+      "id": "cr-148",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "set: (line) => (arrow.line = line) });",
+      "replacement": "set: () => (arrow.line = 0) });",
+      "equivalent": null
+    },
+    {
+      "id": "cr-149",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "lines.push({ offset: criterion.element.offset,",
+      "replacement": "lines.push({ offset: item.key,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-150",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (cases.length > 1) warn(cases[1]!,",
+      "replacement": "if (cases.length > 2) warn(cases[1]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-151",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (cases.length > 1) warn(cases[1]!,",
+      "replacement": "if (cases.length > 0) warn(cases[cases.length - 1]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-152",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (cases.length > 1) warn(cases[1]!,",
+      "replacement": "if (cases.length > 1) warn(cases[0]!,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-153",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (hidden !== undefined) warn(hidden.element,",
+      "replacement": "if (hidden !== undefined) warn(root,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-154",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "stages.filter((stage) => stage.planItem === undefined);",
+      "replacement": "stages.filter((stage) => stage.planItem !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-155",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (unnamed.length > 0) warn(unnamed[0]!.element,",
+      "replacement": "if (unnamed.length > 1) warn(unnamed[0]!.element,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-156",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "if (unnamed.length > 0) warn(unnamed[0]!.element,",
+      "replacement": "if (unnamed.length > 0) warn(unnamed[unnamed.length - 1]!.element,",
+      "equivalent": null
+    },
+    {
+      "id": "cr-157",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "  lines.sort((a, b) => a.offset - b.offset);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "cr-158",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "lines.sort((a, b) => a.offset - b.offset);",
+      "replacement": "lines.sort((a, b) => b.offset - a.offset);",
+      "equivalent": null
+    },
+    {
+      "id": "cr-159",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "const warnings = [...document.warnings];",
+      "replacement": "const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "cr-160",
+      "file": "src/cmmn/model.ts",
+      "test": "test/unit/cmmn-model.test.ts",
+      "original": "set: (line) => (warnings[at] = `line ${line}: ${text}`) });",
+      "replacement": "set: (line) => (warnings[at] = `line ${line + 1}: ${text}`) });",
+      "equivalent": null
+    }
+  ]
+}

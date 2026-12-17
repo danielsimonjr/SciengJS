@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sentries. The project wrote this file. It holds each form of a sentry and a text that needs the escape. -->
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+  <case name="Order &amp; &quot;return&quot;">
+    <caseFileModel>
+      <caseFileItem id="order" name="Order &lt;form&gt;"/>
+      <caseFileItem id="parcel" name="Parcel"/>
+    </caseFileModel>
+    <casePlanModel>
+      <planItem id="pack" definitionRef="t_pack">
+        <entryCriterion sentryRef="s_both"/>
+        <exitCriterion id="ex_pack" sentryRef="s_if"/>
+      </planItem>
+      <planItem id="send" definitionRef="t_send">
+        <entryCriterion sentryRef="s_packed"/>
+        <entryCriterion sentryRef="s_exit"/>
+      </planItem>
+      <planItem id="paid" definitionRef="m_paid"/>
+      <planItem definitionRef="t_plain"/>
+      <exitCriterion sentryRef="s_if"/>
+      <sentry id="s_both">
+        <caseFileItemOnPart sourceRef="order"><standardEvent>create</standardEvent></caseFileItemOnPart>
+        <planItemOnPart sourceRef="paid"><standardEvent>occur</standardEvent></planItemOnPart>
+      </sentry>
+      <sentry id="s_if">
+        <ifPart>
+          <condition>stock &lt; 1 &amp;&amp; note != "]; x [label=\"</condition>
+        </ifPart>
+      </sentry>
+      <sentry id="s_packed">
+        <planItemOnPart sourceRef="pack"><standardEvent>complete</standardEvent></planItemOnPart>
+        <caseFileItemOnPart sourceRef="parcel"/>
+      </sentry>
+      <sentry id="s_exit">
+        <planItemOnPart sourceRef="pack" exitCriterionRef="ex_pack"><standardEvent>exit</standardEvent></planItemOnPart>
+      </sentry>
+      <sentry id="s_free">
+        <planItemOnPart sourceRef="send"><standardEvent>start</standardEvent></planItemOnPart>
+      </sentry>
+      <task id="t_pack" name="Pack"/>
+      <task id="t_send" name="Send"/>
+      <milestone id="m_paid" name="Paid"/>
+      <task id="t_plain"/>
+    </casePlanModel>
+  </case>
+</definitions>
