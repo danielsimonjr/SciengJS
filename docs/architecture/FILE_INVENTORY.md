@@ -987,7 +987,7 @@ This report lists each source file that the map census finds, with a disposition
 | `trials/t7-universal-fit/gen-opts.ts` | (root) | src | orphan | 33 |
 | `trials/t7-universal-fit/gen.ts` | (root) | src | orphan | 62 |
 | `trials/t7-universal-fit/keys.ts` | (root) | src | orphan | 12 |
-| `trials/t7-universal-fit/mappings.ts` | (root) | src | orphan | 554 |
+| `trials/t7-universal-fit/mappings.ts` | (root) | src | orphan | 559 |
 | `trials/t7-universal-fit/sanity.ts` | (root) | src | orphan | 46 |
 | `trials/t7-universal-fit/stats.ts` | (root) | src | orphan | 29 |
 | `trials/t7-universal-fit/v.ts` | (root) | src | orphan | 14 |
