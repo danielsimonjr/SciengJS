@@ -1441,6 +1441,8 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - When `take` gives `true`, the element leaves the tree, and the element count decreases by one.
   - Thus a caller reads a long list of small elements with a small tree. The 3MF reader takes each vertex and each triangle in this way.
   - The caller sets its own limit on the elements that it takes.
+- A caller can set the option `skipBlankText`. Then text of white space only is not text of its element. Such text does not count against the text limit.
+  - Thus the line ends between the elements of a long list are not a limit. The 3MF reader sets this option.
 - The reader is strict. It reads the XML declaration, elements, attributes, text, CDATA sections and comments. It gives a tree of elements.
 - The reader resolves the `xmlns` declarations. Each element and each attribute with a prefix has a namespace URI and a local name.
   - The mapper compares the namespace URI and the local name, and never the prefix. So `bpmn:task`, `bpmn2:task`, `semantic:task` and `task` are the same element when the URI agrees.
@@ -2967,6 +2969,7 @@ The ZIP reader:
 - A ZIP64 record, a ZIP64 field or a ZIP64 marker value rejects with `E_UNSUPPORTED`. An encrypted entry and an archive of more than one disk reject with `E_UNSUPPORTED`.
 - The local header of a part must agree with its central header: the name, the method, the CRC-32 and the two sizes.
 - An entry can have a data descriptor. Then the descriptor must agree with the central header, or the entry rejects with `E_INPUT`.
+  - The local header of such an entry holds zeros or the values of the central header. A descriptor with or with no signature is permitted.
 - The reader inflates with `inflateRawSync` of `node:zlib`. The option `maxOutputLength` is the declared size, so the output cannot be larger.
 - After a part is inflated, its size and its CRC-32 must agree with the central header. A difference rejects with `E_INPUT`.
 - An entry name is UTF-8 text of 1 to 512 bytes. A name with a `..` segment, a leading `/`, a backslash, a drive letter or a control character rejects with `E_INPUT`.
@@ -2982,6 +2985,7 @@ The ZIP reader:
 - The model part is the target of the first relationship of the type `http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel`. A relationship with `TargetMode="External"` rejects with `E_INPUT`.
 - A package with no `_rels/.rels`, or with no such relationship, has the model part `3D/3dmodel.model`. The file gets one warning for this fallback.
 - The content type of the model part must be `application/vnd.ms-package.3dmanufacturing-3dmodel+xml`, or the reader rejects with `E_INPUT`.
+  - The type comes from the `Override` of the part, or from the `Default` of the extension of the part. The case of the letters is not important.
 - Each XML part is UTF-8 text and goes through the strict XML reader. Thus a DOCTYPE or an entity rejects. An error in the model part gives the line in that part.
 - The root is `model` in the core namespace `http://schemas.microsoft.com/3dmanufacturing/core/2015/02`. Any other root rejects with `E_INPUT`.
 - The attribute `unit` is `micron`, `millimeter` (the default), `centimeter`, `inch`, `foot` or `meter`. The reader converts each length to millimetres.
@@ -2997,12 +3001,13 @@ The ZIP reader:
 - A transform that mirrors a mesh also turns the order of each triangle.
 - The reader walks the components with an explicit stack and a set of the open objects. A component that names an open object is a cycle and rejects with `E_INPUT`.
 - A component tree deeper than `MAX_NESTING` rejects with `E_LIMIT`. A build that gives more than 65536 copies of objects rejects with `E_LIMIT`.
-- The reader adds the triangles of all copies before it allocates a mesh. A sum over `maxCadFacets` rejects with `E_LIMIT`.
+- The reader adds the triangles and the vertices of all copies before it allocates a mesh. A triangle sum over `maxCadFacets` rejects with `E_LIMIT`. A vertex sum over three times `maxCadFacets` rejects too.
+- An object that the build does not use is checked as each other object. Its triangles count against the limit of the file.
 - Each copy of a mesh object in the build is one mesh, with the name of the object, or `model`.
 - Colours: `basematerials` holds each `base` with a `name` and a `displaycolor` (`#RRGGBB` or `#RRGGBBAA`). The reader ignores the alpha value.
 - A triangle takes its colour from its `pid` and `p1`. A triangle with no `pid` takes the `pid` and `pindex` of its object. The name of the `base` is the name of the face group.
 - A property that is not a `base` is ignored, and so is a triangle with different `p1`, `p2` and `p3`. The file gets one warning. Such a triangle keeps the colour of `p1` when `p1` is a `base`.
-- A `p1` or a `pindex` that is not less than the count of its `basematerials` rejects with `E_INPUT` and the line.
+- A `p1` or a `pindex` that is not less than the count of its `basematerials` rejects with `E_INPUT` and the line. A `pid` with no index rejects too.
 - Not read: metadata, thumbnails, textures, slices, beams and each other model part.
 
 The owner can change these decisions. An OBJ statement that the reader does not know rejects. A 3MF model part with a wrong content type rejects. A forward reference of a component is permitted. The size limits of the ZIP reader are constants and not settings.
