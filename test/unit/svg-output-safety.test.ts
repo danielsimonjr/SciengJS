@@ -78,6 +78,10 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   gexf: (p) => ({ type: "gexf", source: gexfSource(p) }),
   scxml: (p) => ({ type: "scxml", source: scxmlSource(p) }),
   cmmn: (p) => ({ type: "cmmn", source: cmmnSource(p) }),
+  "modelica connections": (p) => ({ type: "modelica", source: modelicaSource(p) }),
+  "modelica placement": (p) => ({ type: "modelica", source: modelicaSource(p), options: { layout: "placement" } }),
+  "modelica inheritance": (p) => ({ type: "modelica", source: modelicaSource(p), options: { view: "inheritance" } }),
+  "modelica package": (p) => ({ type: "modelica", source: modelicaSource(p), options: { view: "package" } }),
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
@@ -237,6 +241,22 @@ function cmmnSource(p: string): string {
     `<humanTask id="t"/><stage id="s" name="${v}"><planItem definitionRef="t"/></stage><userEventListener id="l" name="${v}"/><milestone id="m" name="${v}"/>` +
     `<sentry id="y"><planItemOnPart sourceRef="a"><standardEvent>${text}</standardEvent></planItemOnPart><caseFileItemOnPart sourceRef="f"/><ifPart><condition>${text}</condition></ifPart></sentry>` +
     `<sentry id="z"><ifPart><condition>${text}</condition></ifPart></sentry></casePlanModel></case></definitions>`
+  );
+}
+
+/**
+ * A Modelica source that puts the payload into each text that the stage draws. A quoted identifier takes the printable
+ * ASCII characters of the payload: it is the name of the class, of a type, of a component, of a port and of a base. A
+ * string in the subscripts takes the whole payload, and the label of the component shows it. The description, the
+ * modification and the annotation also hold the payload, and the stage draws none of them.
+ */
+function modelicaSource(p: string): string {
+  const name = `'${p.replace(/[^ -~]/g, "").slice(0, 100).replace(/[\\']/g, "\\$&")}x'`;
+  const text = `"${p.replace(/[\\"]/g, "\\$&")}"`;
+  const at = "annotation(Placement(transformation(extent = {{0, 0}, {10, 10}})), Documentation(info = " + text + "))";
+  return (
+    `package ${name} model ${name} ${text} extends ${name}.${name}; ${name} ${name}[size(${text}, 1)](v = ${text}) ${text} ${at}; ${name} b[2] ${at};\n` +
+    `equation connect(${name}.${name}[1], b[f(${text})].${name}); end ${name}; end ${name};`
   );
 }
 

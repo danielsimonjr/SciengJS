@@ -293,6 +293,17 @@ const cmmnJson = JSON.parse(new TextDecoder().decode((await render({ type: "cmmn
 if (cmmnJson.schema !== "graph" || cmmnJson.source !== "cmmn" || cmmnJson.groups[1].id !== "b") throw new Error("cmmn to json returned no graph");
 const cmmnCheck = await check({ type: "cmmn", source: cmmnSource.replace('sourceRef="a"', 'sourceRef="up"') }, {});
 if (cmmnCheck.diagnostics.length !== 1 || cmmnCheck.diagnostics[0].code !== "E_INPUT" || cmmnCheck.diagnostics[0].line !== 3 || cmmnCheck.diagnostics[0].column !== 16) throw new Error("the check of a cmmn source returned no position");
+const modelica = await import("@danielsimonjr/sciengjs/modelica");
+if (typeof modelica.parseModelica !== "function" || typeof modelica.renderModelicaSvg !== "function") throw new Error("the modelica subpath did not load");
+const modelicaSource = "model Filter\\n  Resistor r1(R = 10);\\n  Capacitor c1;\\nequation\\n  der(x) = 1;\\n  connect(r1.n, c1.p);\\nend Filter;";
+const modelicaSvg = await render({ type: "modelica", source: modelicaSource, format: "svg" }, {});
+if (!new TextDecoder().decode(modelicaSvg.bytes).includes(">r1 : Resistor</text>") || modelicaSvg.warnings.length !== 1) throw new Error("modelica to svg returned no component label");
+const modelicaPng = await render({ type: "modelica", source: modelicaSource, format: "png" }, {});
+if (modelicaPng.bytes[1] !== 0x50 || modelicaPng.bytes[2] !== 0x4e) throw new Error("modelica to png returned no png");
+const modelicaJson = JSON.parse(new TextDecoder().decode((await render({ type: "modelica", source: modelicaSource, format: "json" }, {})).bytes));
+if (modelicaJson.schema !== "graph" || modelicaJson.source !== "modelica" || modelicaJson.name !== "Filter" || modelicaJson.edges[0].toPort !== "p") throw new Error("modelica to json returned no graph");
+const modelicaCheck = await check({ type: "modelica", source: modelicaSource.replace("c1.p", "c2.p") }, {});
+if (modelicaCheck.diagnostics.length !== 1 || modelicaCheck.diagnostics[0].code !== "E_INPUT" || modelicaCheck.diagnostics[0].line !== 6 || modelicaCheck.diagnostics[0].column !== 17) throw new Error("the check of a modelica source returned no position");
 const newick = await import("@danielsimonjr/sciengjs/newick");
 if (typeof newick.readNewick !== "function" || typeof newick.renderNewickSvg !== "function") throw new Error("the newick subpath did not load");
 const newickSource = "((Human:0.11,Chimpanzee:0.12)95:0.05,Macaque:0.56);";
@@ -580,7 +591,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 86) throw new Error("capabilities must report 86 webp and jpeg pairs, got " + images.length);
+if (images.length !== 88) throw new Error("capabilities must report 88 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

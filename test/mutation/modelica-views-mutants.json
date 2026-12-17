@@ -1,0 +1,1124 @@
+{
+  "mutants": [
+    {
+      "id": "mv-1",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "MAX_DRAWING_SIDE = 20000;",
+      "replacement": "MAX_DRAWING_SIDE = 20001;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-2",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  let factor = 0;\n  let overlap = false;",
+      "replacement": "  let factor = 1;\n  let overlap = false;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-3",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "for (let j = i + 1; j < boxes.length; j += 1) {",
+      "replacement": "for (let j = i + 2; j < boxes.length; j += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "mv-4",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "for (let i = 0; i < boxes.length; i += 1) {",
+      "replacement": "for (let i = 1; i < boxes.length; i += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "mv-5",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const dx = Math.abs(a.x - b.x);",
+      "replacement": "const dx = a.x - b.x;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-6",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const dy = Math.abs(a.y - b.y);",
+      "replacement": "const dy = a.y - b.y;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-7",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const dy = Math.abs(a.y - b.y);",
+      "replacement": "const dy = Math.abs(a.x - b.x);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-8",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "Math.min(dx > 0 ?",
+      "replacement": "Math.max(dx > 0 ?",
+      "equivalent": null
+    },
+    {
+      "id": "mv-9",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "dx > 0 ? (a.width + b.width) / 2 / dx : Infinity,",
+      "replacement": "dx > 0 ? (a.width + b.width) / dx : Infinity,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-10",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "dx > 0 ? (a.width + b.width) / 2 / dx : Infinity,",
+      "replacement": "dx > 0 ? (a.width + a.width) / 2 / dx : Infinity,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-11",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "dx > 0 ? (a.width + b.width) / 2 / dx : Infinity,",
+      "replacement": "dx > 0 ? (a.height + b.height) / 2 / dx : Infinity,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-12",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "dy > 0 ? (a.height + b.height) / 2 / dy : Infinity);",
+      "replacement": "dy > 0 ? (a.height + b.height) / dy : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-13",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "dy > 0 ? (a.height + b.height) / 2 / dy : Infinity);",
+      "replacement": "dy > 0 ? (b.height + b.height) / 2 / dy : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-14",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "dy > 0 ? (a.height + b.height) / 2 / dy : Infinity);",
+      "replacement": "dy > 0 ? (a.width + b.width) / 2 / dy : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-15",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (need === Infinity) overlap = true;\n      else factor = Math.max(factor, need);",
+      "replacement": "if (need === Infinity) overlap = false;\n      else factor = Math.max(factor, need);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-16",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "else factor = Math.max(factor, need);",
+      "replacement": "else factor = Math.min(factor, need);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-17",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "else factor = Math.max(factor, need);",
+      "replacement": "else factor = need;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-18",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (factor === 0) factor = 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-19",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys))",
+      "replacement": "Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys))",
+      "equivalent": null
+    },
+    {
+      "id": "mv-20",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys))",
+      "replacement": "Math.max(Math.max(...xs), Math.max(...ys) - Math.min(...ys))",
+      "equivalent": null
+    },
+    {
+      "id": "mv-21",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "Math.max(...ys) - Math.min(...ys))",
+      "replacement": "Math.max(...ys))",
+      "equivalent": null
+    },
+    {
+      "id": "mv-22",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const ys = boxes.map((box) => box.y);",
+      "replacement": "const ys = boxes.map((box) => box.x);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-23",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (spread * factor > MAX_DRAWING_SIDE) return",
+      "replacement": "if (spread * factor >= MAX_DRAWING_SIDE) return",
+      "equivalent": null
+    },
+    {
+      "id": "mv-24",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "return { factor: MAX_DRAWING_SIDE / spread, overlap: true };",
+      "replacement": "return { factor: MAX_DRAWING_SIDE / spread, overlap };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-25",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "return { factor: MAX_DRAWING_SIDE / spread, overlap: true };",
+      "replacement": "return { factor, overlap: true };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-26",
+      "file": "src/modelica/layout.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const spread = boxes.length === 0 ? 0 :",
+      "replacement": "const spread = boxes.length === 0 ? Infinity :",
+      "equivalent": null
+    },
+    {
+      "id": "mv-27",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "MAX_MODELICA_NODES = 500;",
+      "replacement": "MAX_MODELICA_NODES = 501;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-28",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "MAX_MODELICA_EDGES = 1000;",
+      "replacement": "MAX_MODELICA_EDGES = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-29",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "{ className: undefined, view: \"connections\", layout: \"auto\" };",
+      "replacement": "{ className: undefined, view: \"connections\", layout: \"placement\" };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-30",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    if (value === undefined) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-31",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 || value.length > MODELICA_CLASS_MAX",
+      "replacement": "typeof value !== \"string\" || value.length > MODELICA_CLASS_MAX",
+      "equivalent": null
+    },
+    {
+      "id": "mv-32",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 || value.length > MODELICA_CLASS_MAX",
+      "replacement": "typeof value !== \"string\" || value.length < 1 || value.length >= MODELICA_CLASS_MAX",
+      "equivalent": null
+    },
+    {
+      "id": "mv-33",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 ||",
+      "replacement": "value.length < 1 ||",
+      "equivalent": null
+    },
+    {
+      "id": "mv-34",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      out.className = value;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-35",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      out.view = value as ModelicaView;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-36",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      out.layout = value as ModelicaLayout;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-37",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (!(MODELICA_VIEWS as readonly unknown[]).includes(value)) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-38",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (!(MODELICA_LAYOUTS as readonly unknown[]).includes(value)) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-39",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      throw new RenderError(\"E_INPUT\", `modelica takes no option ${key}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-40",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (out.view !== \"connections\" && out.className !== undefined) throw",
+      "replacement": "if (out.view === \"package\" && out.className !== undefined) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-41",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (out.view !== \"connections\" && out.className !== undefined) throw",
+      "replacement": "if (out.view === \"inheritance\" && out.className !== undefined) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-42",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (out.view !== \"connections\" && out.layout === \"placement\") throw",
+      "replacement": "if (out.view === \"package\" && out.layout === \"placement\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-43",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (out.view !== \"connections\" && out.layout === \"placement\") throw",
+      "replacement": "if (out.view === \"inheritance\" && out.layout === \"placement\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-44",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "model.classes.map((cls) => ({ cls, parent: undefined })).reverse();",
+      "replacement": "model.classes.map((cls) => ({ cls, parent: undefined }));",
+      "equivalent": null
+    },
+    {
+      "id": "mv-45",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "for (let i = entry.cls.classes.length - 1; i >= 0; i -= 1) stack.push({ cls: entry.cls.classes[i]!, parent: entry });",
+      "replacement": "for (let i = 0; i < entry.cls.classes.length; i += 1) stack.push({ cls: entry.cls.classes[i]!, parent: entry });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-46",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "stack.push({ cls: entry.cls.classes[i]!, parent: entry });",
+      "replacement": "stack.push({ cls: entry.cls.classes[i]!, parent: undefined });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-47",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "classes.find((cls) => cls.qualified === className);",
+      "replacement": "classes.find((cls) => cls.name === className);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-48",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (named === undefined) throw new RenderError(\"E_INPUT\", `the option class: ${className} names no class of the source`);\n    return named;",
+      "replacement": "return named ?? classes[0]!;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-49",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "classes.find((cls) => cls.connects.length > 0) ?? classes.find((cls) => cls.components.length > 0);",
+      "replacement": "classes.find((cls) => cls.components.length > 0);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-50",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "classes.find((cls) => cls.connects.length > 0) ?? classes.find((cls) => cls.components.length > 0);",
+      "replacement": "classes.find((cls) => cls.connects.length > 0) ?? classes[0];",
+      "equivalent": null
+    },
+    {
+      "id": "mv-51",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (c.prefixes.length > 0) out.prefixes = c.prefixes.join(\" \");",
+      "replacement": "out.prefixes = c.prefixes.join(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "mv-52",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (c.subscripts !== undefined) out.subscripts = c.subscripts;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-53",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (c.modification !== undefined) out.modification = c.modification;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-54",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (c.condition !== undefined) out.condition = c.condition;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-55",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (c.description !== undefined) out.description = c.description;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-56",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (c.protected) out.protected = \"true\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-57",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    out.y = String(c.placement.y);",
+      "replacement": "    out.y = String(c.placement.x);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-58",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    out.width = String(c.placement.width);",
+      "replacement": "    out.width = String(c.placement.height);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-59",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    out.height = String(c.placement.height);",
+      "replacement": "    out.height = String(c.placement.width);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-60",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (end.port !== \"\" && !list.includes(end.port)) list.push(end.port);",
+      "replacement": "if (!list.includes(end.port)) list.push(end.port);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-61",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (end.port !== \"\" && !list.includes(end.port)) list.push(end.port);",
+      "replacement": "if (end.port !== \"\") list.push(end.port);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-62",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    ports.set(end.component, list);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-63",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "return list === undefined || list.length === 0 ? {} : { members: list };",
+      "replacement": "return list === undefined ? {} : { members: list };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-64",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    if (placed && c.placement === undefined) {",
+      "replacement": "    if (c.placement === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mv-65",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      if (ports.has(c.name)) {\n",
+      "replacement": "      if (false) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "mv-66",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "because a connect names it`, c.column);",
+      "replacement": "because a connect names it`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-67",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      hidden += 1;\n      continue;",
+      "replacement": "      hidden += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-68",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      hidden += 1;\n      continue;",
+      "replacement": "      continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-69",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "label: `${c.name}${c.subscripts ?? \"\"} : ${c.type}`,",
+      "replacement": "label: `${c.name} : ${c.type}`,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-70",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "kind: \"component\", ...members(c.name),",
+      "replacement": "kind: \"component\",",
+      "equivalent": null
+    },
+    {
+      "id": "mv-71",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "attributes: componentAttributes(c), line: c.line });",
+      "replacement": "attributes: componentAttributes(c), line: c.line + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-72",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (end.declared || undeclared.has(end.component)) continue;",
+      "replacement": "if (end.declared) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-73",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (end.declared || undeclared.has(end.component)) continue;",
+      "replacement": "if (undeclared.has(end.component)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-74",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    if (placed) {\n      throw inputError(end.line,",
+      "replacement": "    if (false) {\n      throw inputError(end.line,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-75",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "does not declare it`, end.column);",
+      "replacement": "does not declare it`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-76",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "kind: \"undeclared\", ...members(end.component), line: end.line });",
+      "replacement": "kind: \"undeclared\", line: end.line });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-77",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (nodes.length === 0) {\n",
+      "replacement": "  if (false) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "mv-78",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "placed ? `the class ${cls.name} has no component with a readable placement` : `the class ${cls.qualified} has no component to draw`",
+      "replacement": "`the class ${cls.qualified} has no component to draw`",
+      "equivalent": null
+    },
+    {
+      "id": "mv-79",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (hidden > 0) warnings.push(",
+      "replacement": "  if (hidden >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "mv-80",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "...(connect.from.port === \"\" ? {} : { fromPort: connect.from.port }),",
+      "replacement": "...(connect.from.port === \"\" ? {} : { fromPort: connect.to.port }),",
+      "equivalent": null
+    },
+    {
+      "id": "mv-81",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "...(connect.to.port === \"\" ? {} : { toPort: connect.to.port }),",
+      "replacement": "...{ toPort: connect.to.port },",
+      "equivalent": null
+    },
+    {
+      "id": "mv-82",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "...(connect.conditional ? { attributes: { conditional: \"true\" } } : {}),",
+      "replacement": "...(connect.conditional ? {} : {}),",
+      "equivalent": null
+    },
+    {
+      "id": "mv-83",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    from: connect.from.component,\n    to: connect.to.component,",
+      "replacement": "    from: connect.to.component,\n    to: connect.from.component,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-84",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "return { name: cls.qualified, nodes, edges, groups: [{ id: cls.qualified, label: cls.qualified,",
+      "replacement": "return { name: cls.name, nodes, edges, groups: [{ id: cls.qualified, label: cls.qualified,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-85",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "groups: [{ id: cls.qualified, label: cls.qualified, nodes: nodes.map((node) => node.id) }] };",
+      "replacement": "groups: [{ id: cls.qualified, label: cls.name, nodes: nodes.map((node) => node.id) }] };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-86",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (!nodes.has(cls.qualified)) nodes.set(cls.qualified, { id: cls.qualified, label: cls.qualified, kind: cls.kind, line: cls.line });",
+      "replacement": "if (!nodes.has(cls.qualified)) nodes.set(cls.qualified, { id: cls.qualified, label: cls.name, kind: cls.kind, line: cls.line });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-87",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (name.startsWith(\".\")) return byName.get(name.slice(1));",
+      "replacement": "if (name.startsWith(\".\")) return byName.get(name);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-88",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    if (name.startsWith(\".\")) return byName.get(name.slice(1));\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-89",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "for (let scope: Entry | undefined = from; scope !== undefined; scope = scope.parent) {",
+      "replacement": "for (let scope: Entry | undefined = from.parent; scope !== undefined; scope = scope.parent) {",
+      "equivalent": null
+    },
+    {
+      "id": "mv-90",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "scope !== undefined; scope = scope.parent) {",
+      "replacement": "scope !== undefined; scope = undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mv-91",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    return byName.get(name);\n  };",
+      "replacement": "    return undefined;\n  };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-92",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "      if (target !== undefined) to = classNode(target);\n      else if (!nodes.has(to)) nodes.set(to, { id: to, label: base.name, kind: \"external\" });",
+      "replacement": "      if (target !== undefined) to = classNode(target);\n      else nodes.set(to, { id: to, label: to, kind: \"external\" });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-93",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "let to = `external:${base.name}`;",
+      "replacement": "let to = `${base.name}`;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-94",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "edges.push({ from, to, kind: \"extends\", line: base.line });",
+      "replacement": "edges.push({ from, to, kind: \"extends\", line: entry.cls.line + 0 * base.line + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-95",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (edges.length === 0) throw new RenderError(\"E_INPUT\", \"the source holds no extends clause\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-96",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "nodes.push({ id: cls.qualified, label: cls.name, kind: cls.kind, ...(cls.definition",
+      "replacement": "nodes.push({ id: cls.qualified, label: cls.qualified, kind: cls.kind, ...(cls.definition",
+      "equivalent": null
+    },
+    {
+      "id": "mv-97",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "...(cls.definition === undefined ? {} : { attributes: { definition: cls.definition } }), line: cls.line });",
+      "replacement": "line: cls.line });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-98",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (parent !== undefined) edges.push({ from: parent.cls.qualified, to: cls.qualified, kind: \"contains\", line: cls.line });",
+      "replacement": "if (parent !== undefined) edges.push({ from: cls.qualified, to: parent.cls.qualified, kind: \"contains\", line: cls.line });",
+      "equivalent": null
+    },
+    {
+      "id": "mv-99",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (parts.nodes.length > MAX_MODELICA_NODES) throw",
+      "replacement": "if (parts.nodes.length >= MAX_MODELICA_NODES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-100",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (parts.edges.length > MAX_MODELICA_EDGES) throw",
+      "replacement": "if (parts.edges.length >= MAX_MODELICA_EDGES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mv-101",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "directed: options.view !== \"connections\", ...parts };",
+      "replacement": "directed: true, ...parts };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-102",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "diagram: options.view, directed:",
+      "replacement": "diagram: \"connections\", directed:",
+      "equivalent": null
+    },
+    {
+      "id": "mv-103",
+      "file": "src/modelica/structure.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": ": options.view === \"inheritance\"\n        ? inheritance(model)\n        : packages(model);",
+      "replacement": ": options.view === \"inheritance\"\n        ? packages(model)\n        : inheritance(model);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-104",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const quoted = (text: string): string => `\"${escapeDot(text).replace(/&/g, \"&amp;\")}\"`;",
+      "replacement": "const quoted = (text: string): string => `\"${escapeDot(text)}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-105",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const field = (text: string): string => escapeRecord(text).replace(/&/g, \"&amp;\");",
+      "replacement": "const field = (text: string): string => escapeRecord(text);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-106",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const field = (text: string): string => escapeRecord(text).replace(/&/g, \"&amp;\");",
+      "replacement": "const field = (text: string): string => text.replace(/&/g, \"&amp;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mv-107",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const quoted = (text: string): string => `\"${escapeDot(text).replace(/&/g, \"&amp;\")}\"`;",
+      "replacement": "const quoted = (text: string): string => `\"${text.replace(/&/g, \"&amp;\")}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-108",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "(node.kind === \"undeclared\" || node.kind === \"external\" ? \", style=dashed\" : \"\")",
+      "replacement": "(node.kind === \"undeclared\" ? \", style=dashed\" : \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "mv-109",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "(node.kind === \"undeclared\" || node.kind === \"external\" ? \", style=dashed\" : \"\")",
+      "replacement": "(node.kind === \"external\" ? \", style=dashed\" : \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "mv-110",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const ports = withPorts ? (node.members ?? []).map(",
+      "replacement": "const ports = true ? (node.members ?? []).map(",
+      "equivalent": null
+    },
+    {
+      "id": "mv-111",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "`<p${index}> ${field(port)}`",
+      "replacement": "`<p${index + 1}> ${field(port)}`",
+      "equivalent": null
+    },
+    {
+      "id": "mv-112",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "`<p${index}> ${field(port)}`",
+      "replacement": "`<p${index}> ${port}`",
+      "equivalent": null
+    },
+    {
+      "id": "mv-113",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "return ports.length === 0 ? `\"{${field(node.label!)}}\"` :",
+      "replacement": "return ports.length === 0 ? `\"{${node.label!}}\"` :",
+      "equivalent": null
+    },
+    {
+      "id": "mv-114",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": ": `\"{${field(node.label!)}|{${ports.join(\"|\")}}}\"`;",
+      "replacement": ": `\"{${node.label!}|{${ports.join(\"|\")}}}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-115",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "String(Number((points / POINTS_PER_INCH).toFixed(4)))",
+      "replacement": "String(Number((points).toFixed(4)))",
+      "equivalent": null
+    },
+    {
+      "id": "mv-116",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    scale = result.factor;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-117",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "    if (result.overlap) warnings.push(OVERLAP_WARNING);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-118",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "out.push(`  label=${quoted(graph.name!)};`, \"  labelloc=t;\", \"  overlap=true;\", \"  edge [fontsize=10];\");",
+      "replacement": "out.push(\"  labelloc=t;\", \"  overlap=true;\", \"  edge [fontsize=10];\");",
+      "equivalent": null
+    },
+    {
+      "id": "mv-119",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "out.push(\"  subgraph cluster_0 {\", `    label=${quoted(graph.name!)};`);",
+      "replacement": "out.push(\"  subgraph cluster_0 {\", `    label=\"${graph.name!}\";`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-120",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "`, pos=\"${inches(Number(node.attributes!.x) * scale)},${inches(Number(node.attributes!.y) * scale)}!\"`",
+      "replacement": "`, pos=\"${inches(Number(node.attributes!.y) * scale)},${inches(Number(node.attributes!.x) * scale)}!\"`",
+      "equivalent": null
+    },
+    {
+      "id": "mv-121",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "${inches(Number(node.attributes!.y) * scale)}!\"`",
+      "replacement": "${inches(-Number(node.attributes!.y) * scale)}!\"`",
+      "equivalent": null
+    },
+    {
+      "id": "mv-122",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "  if (!placement) out.push(\"  }\");",
+      "replacement": "  out.push(\"  }\");",
+      "equivalent": null
+    },
+    {
+      "id": "mv-123",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "return placement || port === undefined ? `n${index.get(id)}`",
+      "replacement": "return port === undefined ? `n${index.get(id)}`",
+      "equivalent": null
+    },
+    {
+      "id": "mv-124",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": ": `n${index.get(id)}:p${node.members!.indexOf(port)}`;",
+      "replacement": ": `n${index.get(id)}:p${node.members!.indexOf(port) + 1}`;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-125",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (placement && edge.fromPort !== undefined) attributes.push(`taillabel=${quoted(edge.fromPort)}`);",
+      "replacement": "if (edge.fromPort !== undefined) attributes.push(`taillabel=${quoted(edge.fromPort)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-126",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (placement && edge.toPort !== undefined) attributes.push(`headlabel=${quoted(edge.toPort)}`);",
+      "replacement": "if (placement && edge.toPort !== undefined) attributes.push(`headlabel=${quoted(edge.fromPort ?? \"\")}`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-127",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (edge.attributes?.conditional === \"true\") attributes.push(\"style=dashed\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mv-128",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "`  ${end(edge.from, edge.fromPort)} -- ${end(edge.to, edge.toPort)}",
+      "replacement": "`  ${end(edge.to, edge.toPort)} -- ${end(edge.from, edge.fromPort)}",
+      "equivalent": null
+    },
+    {
+      "id": "mv-129",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "out.push(`  n${i} [label=\"${node.kind}\\\\n${quoted(node.label!).slice(1)}${dashed(node)}];`);",
+      "replacement": "out.push(`  n${i} [label=\"${node.kind}\\\\n${node.label!}\"${dashed(node)}];`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-130",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "for (const edge of graph.edges) out.push(`  n${index.get(edge.from)} -> n${index.get(edge.to)} [${arrow}];`);",
+      "replacement": "for (const edge of graph.edges) out.push(`  n${index.get(edge.to)} -> n${index.get(edge.from)} [${arrow}];`);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-131",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "if (graph.diagram === \"connections\") connections(graph, placement, out, warnings);",
+      "replacement": "if (graph.diagram === \"connections\") connections(graph, false, out, warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-132",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "else if (graph.diagram === \"inheritance\") boxes(graph, \"BT\", \"arrowhead=empty\", out);",
+      "replacement": "else if (graph.diagram === \"inheritance\") boxes(graph, \"TB\", \"arrowhead=empty\", out);",
+      "equivalent": null
+    },
+    {
+      "id": "mv-133",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const head = graph.diagram === \"connections\" ? \"graph modelica {\" : \"digraph modelica {\";",
+      "replacement": "const head = \"digraph modelica {\";",
+      "equivalent": null
+    },
+    {
+      "id": "mv-134",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "engine: placement ? \"neato\" : \"dot\", warnings };",
+      "replacement": "engine: \"dot\", warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-135",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "width: NODE_PAD + CHAR_WIDTH * node.label!.length, height: NODE_HEIGHT };",
+      "replacement": "width: NODE_PAD + CHAR_WIDTH * node.label!.length, height: NODE_HEIGHT * 2 };",
+      "equivalent": null
+    },
+    {
+      "id": "mv-136",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "width: NODE_PAD + CHAR_WIDTH * node.label!.length,",
+      "replacement": "width: NODE_PAD + CHAR_WIDTH,",
+      "equivalent": null
+    },
+    {
+      "id": "mv-137",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "x: Number(node.attributes!.x), y: Number(node.attributes!.y), width:",
+      "replacement": "x: Number(node.attributes!.y), y: Number(node.attributes!.x), width:",
+      "equivalent": null
+    },
+    {
+      "id": "mv-138",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const CHAR_WIDTH = 8;",
+      "replacement": "const CHAR_WIDTH = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-139",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const NODE_PAD = 48;",
+      "replacement": "const NODE_PAD = 49;",
+      "equivalent": null
+    },
+    {
+      "id": "mv-140",
+      "file": "src/modelica/dot.ts",
+      "test": "test/unit/modelica-views.test.ts",
+      "original": "const NODE_HEIGHT = 60;",
+      "replacement": "const NODE_HEIGHT = 61;",
+      "equivalent": null
+    }
+  ]
+}

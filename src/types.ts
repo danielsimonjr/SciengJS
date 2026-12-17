@@ -21,6 +21,7 @@ export const INPUT_TYPES = [
   "bpmn",
   "scxml",
   "cmmn",
+  "modelica",
   "touchstone",
   "newick",
   "dmn",

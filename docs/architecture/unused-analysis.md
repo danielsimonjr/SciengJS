@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 136
-  - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 131
+- **Potentially unused exports**: 139
+  - **Unreferenced anywhere**: 6
+  - **Referenced in their own module**: 133
   - **Not classified**: 0
 
 ## Caveats
@@ -62,6 +62,7 @@ No other file imports these names, and their own module does not use them.
 - `src/graph/backend-pdf.ts`: `render`
 - `src/ipynb/backend-html.ts`: `render`
 - `src/markdown/backend-html.ts`: `render`
+- `src/modelica/backend-json.ts`: `render`
 - `src/tex/backend-pdf.ts`: `render`
 
 ### Notes
@@ -70,6 +71,7 @@ No other file imports these names, and their own module does not use them.
 - `src/graph/backend-pdf.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/graph/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/ipynb/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/ipynb/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/markdown/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/markdown/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/modelica/backend-json.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modelica/backend-json.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/tex/backend-pdf.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tex/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 
 ## Exports referenced in their own module
@@ -127,6 +129,8 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`
+- `src/modelica/backend-pdf.ts`: `render`
+- `src/modelica/backend-png.ts`: `render`
 - `src/molecule/bonds.ts`: `MIN_CELL`
 - `src/molecule/build.ts`: `BALL_BOND_RADIUS`, `BALL_FACTOR`, `CELL_COLOR`, `CELL_EDGE_RADIUS`, `STICK_RADIUS`
 - `src/molecule/elements.ts`: `DEFAULT_COLOR`, `DEFAULT_COVALENT`, `DEFAULT_DISPLAY`

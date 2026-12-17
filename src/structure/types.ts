@@ -50,14 +50,14 @@ export interface GraphGroup {
   attributes?: Record<string, string>;
 }
 
-/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf, of scxml and of cmmn. */
+/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf, of scxml, of cmmn and of modelica. */
 export interface GraphStructure {
   schema: "graph";
   version: typeof STRUCTURE_VERSION;
-  source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml" | "cmmn";
+  source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml" | "cmmn" | "modelica";
   /** The name of the graph, when the source gives one. */
   name?: string;
-  /** `class` or `state` for a Mermaid source, and the view for a SysML source. */
+  /** `class` or `state` for a Mermaid source, and the view for a SysML source and for a Modelica source. */
   diagram?: string;
   /** The rank direction of a Mermaid source. */
   direction?: "TB" | "BT" | "LR" | "RL";

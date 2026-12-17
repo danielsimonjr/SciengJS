@@ -1,0 +1,1604 @@
+{
+  "mutants": [
+    {
+      "id": "mp-1",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "MAX_MODELICA_TEXT = 256;",
+      "replacement": "MAX_MODELICA_TEXT = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-2",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "CLASS_KINDS = [\"class\", \"model\",",
+      "replacement": "CLASS_KINDS = [\"model\",",
+      "equivalent": null
+    },
+    {
+      "id": "mp-3",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "\"record\", \"function\", \"type\"] as const;",
+      "replacement": "\"record\", \"function\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-4",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "[...CLASS_KINDS, \"encapsulated\", \"partial\", \"expandable\", \"pure\", \"impure\", \"operator\"]",
+      "replacement": "[...CLASS_KINDS, \"encapsulated\", \"partial\", \"expandable\", \"pure\", \"impure\"]",
+      "equivalent": null
+    },
+    {
+      "id": "mp-5",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "[...CLASS_KINDS, \"encapsulated\", \"partial\", \"expandable\",",
+      "replacement": "[...CLASS_KINDS, \"encapsulated\", \"expandable\",",
+      "equivalent": null
+    },
+    {
+      "id": "mp-6",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "new Set([\"redeclare\", \"final\", \"inner\", \"outer\", \"replaceable\"])",
+      "replacement": "new Set([\"redeclare\", \"final\", \"inner\", \"replaceable\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-7",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "new Set([\"redeclare\", \"final\", \"inner\", \"outer\", \"replaceable\"])",
+      "replacement": "new Set([\"redeclare\", \"final\", \"inner\", \"outer\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-8",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "new Set([\"flow\", \"stream\", \"discrete\", \"parameter\", \"constant\", \"input\", \"output\"])",
+      "replacement": "new Set([\"flow\", \"discrete\", \"parameter\", \"constant\", \"input\", \"output\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-9",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "\"constant\", \"input\", \"output\"])",
+      "replacement": "\"constant\", \"input\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-10",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "new Set([\"for\", \"if\", \"when\", \"while\"])",
+      "replacement": "new Set([\"for\", \"if\", \"when\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-11",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "new Set([\"public\", \"protected\", \"equation\", \"algorithm\", \"external\", \"annotation\"])",
+      "replacement": "new Set([\"public\", \"equation\", \"algorithm\", \"external\", \"annotation\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-12",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "\"equation\", \"algorithm\", \"external\", \"annotation\"])",
+      "replacement": "\"equation\", \"algorithm\", \"external\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-13",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "new Set([\"if\", \"then\", \"else\", \"elseif\", \"and\", \"or\", \"not\"])",
+      "replacement": "new Set([\"if\", \"then\", \"else\", \"elseif\", \"and\", \"or\"])",
+      "equivalent": null
+    },
+    {
+      "id": "mp-14",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "t !== undefined && (t.kind === \"name\" || t.kind === \"quoted\");",
+      "replacement": "t !== undefined && t.kind === \"name\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-15",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (t.kind === \"symbol\") return isClose(t);",
+      "replacement": "if (t.kind === \"symbol\") return true;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-16",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "return t.kind !== \"keyword\" || !OPERATOR_WORDS.has(t.text);",
+      "replacement": "return t.kind !== \"keyword\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-17",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "return t.kind !== \"keyword\" || !OPERATOR_WORDS.has(t.text);",
+      "replacement": "return !OPERATOR_WORDS.has(t.text) && t.kind !== \"keyword\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-18",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "text.replace(/[\\u0000-\\u001f\\u007f]/g, \" \")",
+      "replacement": "text.replace(/[\\u0000-\\u001f]/g, \" \")",
+      "equivalent": null
+    },
+    {
+      "id": "mp-19",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "text.replace(/[\\u0000-\\u001f\\u007f]/g, \" \")",
+      "replacement": "text",
+      "equivalent": null
+    },
+    {
+      "id": "mp-20",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "clean.length > MAX_MODELICA_TEXT ?",
+      "replacement": "clean.length >= MAX_MODELICA_TEXT ?",
+      "equivalent": null
+    },
+    {
+      "id": "mp-21",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "`${clean.slice(0, MAX_MODELICA_TEXT)}...`",
+      "replacement": "`${clean.slice(0, MAX_MODELICA_TEXT - 1)}...`",
+      "equivalent": null
+    },
+    {
+      "id": "mp-22",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const where = token ?? tokens[tokens.length - 1];",
+      "replacement": "const where = token ?? tokens[0];",
+      "equivalent": null
+    },
+    {
+      "id": "mp-23",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "where === undefined ? inputError(1, message, 1) :",
+      "replacement": "where === undefined ? inputError(1, message) :",
+      "equivalent": null
+    },
+    {
+      "id": "mp-24",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": ": inputError(where.line, message, where.column);",
+      "replacement": ": inputError(where.line, message);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-25",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    else entry.count += 1;",
+      "replacement": "    else entry.count += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-26",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (entry === undefined) skips.set(kind, { line: token.line, count: 1 });\n    else entry.count += 1;",
+      "replacement": "skips.set(kind, { line: token.line, count: (entry?.count ?? 0) + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-27",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!isSymbol(tokens[pos], symbol)) throw fault(`expected \"${symbol}\"`);\n    pos += 1;",
+      "replacement": "if (!isSymbol(tokens[pos], symbol)) throw fault(`expected \"${symbol}\"`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-28",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (t !== undefined && t.kind === \"keyword\") throw fault(`the keyword ${t.text} cannot be ${what}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-29",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "i < to && out.length <= MAX_MODELICA_TEXT; i += 1",
+      "replacement": "i < to && out.length < MAX_MODELICA_TEXT; i += 1",
+      "equivalent": null
+    },
+    {
+      "id": "mp-30",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (i > from && t.offset > before.offset + before.text.length) out += \" \";",
+      "replacement": "if (t.offset > before.offset + before.text.length) out += \" \";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-31",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (i > from && t.offset > before.offset + before.text.length) out += \" \";",
+      "replacement": "if (i > from && t.offset >= before.offset + before.text.length) out += \" \";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-32",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (i > from && t.offset > before.offset + before.text.length) out += \" \";",
+      "replacement": "if (i > from) out += \" \";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-33",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    } while (depth > 0);",
+      "replacement": "    } while (depth > 1);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-34",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      else if (depth === 0 && isSymbol(t, \";\")) return;\n    }\n    throw fault(\"the statement is not closed by ;\", start);",
+      "replacement": "      else if (isSymbol(t, \";\")) return;\n    }\n    throw fault(\"the statement is not closed by ;\", start);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-35",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "throw fault(\"the statement is not closed by ;\", start);",
+      "replacement": "throw fault(\"the statement is not closed by ;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-36",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    toSemicolon(tokens[pos]!);\n    pos += 1;",
+      "replacement": "    toSemicolon(tokens[pos]!);\n    pos += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-37",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    if (isSymbol(start, \".\")) {\n      text = \".\";",
+      "replacement": "    if (isSymbol(start, \".\")) {\n      text = \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-38",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "text += `.${ident(\"a part of a name\").text}`;",
+      "replacement": "text += `${ident(\"a part of a name\").text}`;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-39",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (text.length > MAX_MODELICA_PATH) throw pathError(start!);",
+      "replacement": "if (text.length >= MAX_MODELICA_PATH) throw pathError(start!);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-40",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "characters`, { line: token.line, column: token.column });",
+      "replacement": "characters`, { line: token.line });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-41",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (t === undefined || t.kind !== \"string\") return undefined;",
+      "replacement": "if (t === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-42",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "while (isSymbol(tokens[pos], \"+\") && tokens[pos + 1]?.kind === \"string\") {",
+      "replacement": "while (isSymbol(tokens[pos], \"+\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-43",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      text += stringValue(tokens[pos + 1]!);\n      pos += 2;",
+      "replacement": "      pos += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-44",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    return kept(text);\n  };\n  /** Skips an annotation",
+      "replacement": "    return text;\n  };\n  /** Skips an annotation",
+      "equivalent": null
+    },
+    {
+      "id": "mp-45",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    skipped(\"annotation\", tokens[pos]!);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-46",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!isSymbol(tokens[pos], \"(\")) throw fault('expected \"(\"');\n    const from = pos + 1;",
+      "replacement": "const from = pos + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-47",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    const from = pos + 1;\n    skipBrackets();\n    return [from, pos - 1];",
+      "replacement": "    const from = pos;\n    skipBrackets();\n    return [from, pos - 1];",
+      "equivalent": null
+    },
+    {
+      "id": "mp-48",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (depth > 0) continue;\n      if (isSymbol(t, \",\")",
+      "replacement": "      if (isSymbol(t, \",\")",
+      "equivalent": null
+    },
+    {
+      "id": "mp-49",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isSymbol(t, \",\") || isSymbol(t, \";\") || isWord(t, \"annotation\") || isWord(t, \"constrainedby\")) break;",
+      "replacement": "if (isSymbol(t, \";\") || isWord(t, \"annotation\") || isWord(t, \"constrainedby\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-50",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isSymbol(t, \",\") || isSymbol(t, \";\") || isWord(t, \"annotation\") || isWord(t, \"constrainedby\")) break;",
+      "replacement": "if (isSymbol(t, \",\") || isSymbol(t, \";\") || isWord(t, \"constrainedby\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-51",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isSymbol(t, \",\") || isSymbol(t, \";\") || isWord(t, \"annotation\") || isWord(t, \"constrainedby\")) break;",
+      "replacement": "if (isSymbol(t, \",\") || isSymbol(t, \";\") || isWord(t, \"annotation\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-52",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (pos === start) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-53",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (t.kind === \"string\" && endsOperand(before)) break;",
+      "replacement": "if (t.kind === \"string\") break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-54",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (t.kind === \"string\" && endsOperand(before)) break;",
+      "replacement": "if (false) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-55",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isWord(t, \"if\") && !isWord(before, \"then\") && !isWord(before, \"else\")) break;",
+      "replacement": "if (isWord(t, \"if\") && !isWord(before, \"then\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-56",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isWord(t, \"if\") && !isWord(before, \"then\") && !isWord(before, \"else\")) break;",
+      "replacement": "if (isWord(t, \"if\") && !isWord(before, \"else\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-57",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isWord(t, \"if\") && !isWord(before, \"then\") && !isWord(before, \"else\")) break;",
+      "replacement": "if (false) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-58",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (pos === start) throw fault(\"expected an expression\");",
+      "replacement": "if (false) throw fault(\"expected an expression\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-59",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (pos >= tokens.length) throw fault(\"the statement is not closed by ;\", tokens[start]);",
+      "replacement": "if (pos >= tokens.length) throw fault(\"the statement is not closed by ;\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-60",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      declare(cls.name, declared, id);\n      const component",
+      "replacement": "      const component",
+      "equivalent": null
+    },
+    {
+      "id": "mp-61",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "protected: isProtected, line: id.line, column: id.column };",
+      "replacement": "protected: isProtected, line: id.line, column: id.column + 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "mp-62",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "protected: isProtected, line: id.line,",
+      "replacement": "protected: false, line: id.line,",
+      "equivalent": null
+    },
+    {
+      "id": "mp-63",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        component.subscripts = textOf(from, pos);",
+      "replacement": "        component.subscripts = textOf(from + 1, pos);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-64",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (isSymbol(tokens[pos], \"(\")) skipBrackets();\n      if (isSymbol(tokens[pos], \"=\") || isSymbol(tokens[pos], \":=\")) {",
+      "replacement": "      if (isSymbol(tokens[pos], \"=\") || isSymbol(tokens[pos], \":=\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-65",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isSymbol(tokens[pos], \"=\") || isSymbol(tokens[pos], \":=\")) {",
+      "replacement": "if (isSymbol(tokens[pos], \"=\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-66",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isSymbol(tokens[pos], \"=\") || isSymbol(tokens[pos], \":=\")) {",
+      "replacement": "if (isSymbol(tokens[pos], \":=\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-67",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (pos > from) component.modification = textOf(from, pos);",
+      "replacement": "if (pos >= from) component.modification = textOf(from, pos);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-68",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        const start = pos;\n        expression();\n        component.condition = textOf(start, pos);",
+      "replacement": "        const start = pos - 1;\n        expression();\n        component.condition = textOf(start, pos);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-69",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (text !== undefined) component.description = text;",
+      "replacement": "      if (text === undefined) component.description = text;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-70",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (placement === UNREADABLE) skipped(\"placement\", id);",
+      "replacement": "if (placement === UNREADABLE) skipped(\"placement\", tokens[start]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-71",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        else if (placement !== undefined) component.placement = placement;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-72",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      cls.components.push(component);\n      if (!isSymbol(tokens[pos], \",\")) return;",
+      "replacement": "      if (!isSymbol(tokens[pos], \",\")) return;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-73",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    const from = pos;\n    if (isSymbol(tokens[pos], \"[\")) skipBrackets();\n    while",
+      "replacement": "    const from = pos;\n    while",
+      "equivalent": null
+    },
+    {
+      "id": "mp-74",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      ident(\"a port of a connect\");\n      if (isSymbol(tokens[pos], \"[\")) skipBrackets();",
+      "replacement": "      ident(\"a port of a connect\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-75",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "port: textOf(from, pos).replace(/^\\./, \"\"), declared: true, line: id.line, column: id.column };",
+      "replacement": "port: textOf(from, pos), declared: true, line: id.line, column: id.column };",
+      "equivalent": null
+    },
+    {
+      "id": "mp-76",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "declared: true, line: id.line, column: id.column };",
+      "replacement": "declared: true, line: id.line, column: id.column + 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "mp-77",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      else if (depth === 0 && isSymbol(t, \";\")) break;\n      else if (depth === 0 && isWord(t, \"loop\")) {",
+      "replacement": "      else if (isSymbol(t, \";\")) break;\n      else if (depth === 0 && isWord(t, \"loop\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-78",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      else if (depth === 0 && isSymbol(t, \";\")) break;\n      else if (depth === 0 && isWord(t, \"loop\")) {",
+      "replacement": "      else if (depth === 0 && isWord(t, \"loop\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-79",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "throw fault(`the ${frame.text} has no loop`, frame);",
+      "replacement": "throw fault(`the ${frame.text} has no loop`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-80",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    let depth = 0;\n    let open = 1;",
+      "replacement": "    let depth = 0;\n    let open = 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-81",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (depth > 0) continue;\n      if (isSymbol(t, \";\")) break;",
+      "replacement": "      if (isSymbol(t, \";\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-82",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (isSymbol(t, \";\")) break;\n      if (isWord(t, \"if\") || isWord(t, \"elseif\")) open += 1;",
+      "replacement": "      if (isWord(t, \"if\") || isWord(t, \"elseif\")) open += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-83",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isWord(t, \"if\") || isWord(t, \"elseif\")) open += 1;",
+      "replacement": "if (isWord(t, \"if\")) open += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-84",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isWord(t, \"if\") || isWord(t, \"elseif\")) open += 1;",
+      "replacement": "if (isWord(t, \"elseif\")) open += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-85",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "throw fault(`the ${frame.text} has no then`, frame);",
+      "replacement": "throw fault(`the ${frame.text} has no then`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-86",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (SECTION_WORDS.has(t.text) || t.text === \"end\") return true;",
+      "replacement": "if (SECTION_WORDS.has(t.text)) return true;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-87",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "return t.text === \"initial\" && (isWord(tokens[pos + 1], \"equation\") || isWord(tokens[pos + 1], \"algorithm\"));",
+      "replacement": "return t.text === \"initial\" && isWord(tokens[pos + 1], \"equation\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-88",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "return t.text === \"initial\" && (isWord(tokens[pos + 1], \"equation\") || isWord(tokens[pos + 1], \"algorithm\"));",
+      "replacement": "return t.text === \"initial\" && isWord(tokens[pos + 1], \"algorithm\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-89",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "return t.text === \"initial\" && (isWord(tokens[pos + 1], \"equation\") || isWord(tokens[pos + 1], \"algorithm\"));",
+      "replacement": "return false;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-90",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (top === undefined) return;\n        throw fault(`the ${top.text} of line ${top.line} is not closed`);\n      }\n      const next",
+      "replacement": "        return;\n      }\n      const next",
+      "equivalent": null
+    },
+    {
+      "id": "mp-91",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (top === undefined) throw fault(`the end ${next.text} closes no frame`);",
+      "replacement": "if (top === undefined) return;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-92",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (top.text !== next.text) throw fault(`the end ${next.text} does not close the ${top.text} of line ${top.line}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-93",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        frames.pop();\n        pos += 2;\n        expectSymbol(\";\");",
+      "replacement": "        frames.pop();\n        pos += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-94",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      } else if (endsSection(t)) {\n        if (top === undefined) return;\n        throw",
+      "replacement": "      } else if (endsSection(t)) {\n        return;\n        throw",
+      "equivalent": null
+    },
+    {
+      "id": "mp-95",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "} else if (isWord(t, \"for\") || isWord(t, \"while\")) {",
+      "replacement": "} else if (isWord(t, \"for\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-96",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "} else if (isWord(t, \"if\") || isWord(t, \"when\")) {",
+      "replacement": "} else if (isWord(t, \"if\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-97",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const owner = t.text === \"elsewhen\" ? \"when\" : \"if\";",
+      "replacement": "const owner = t.text === \"elsewhen\" ? \"if\" : \"if\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-98",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (top === undefined || top.text !== owner) throw fault(`the ${t.text} has no ${owner}`);",
+      "replacement": "if (top === undefined) throw fault(`the ${t.text} has no ${owner}`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-99",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (top === undefined || top.text !== owner) throw fault(`the ${t.text} has no ${owner}`);",
+      "replacement": "if (top !== undefined && top.text !== owner) throw fault(`the ${t.text} has no ${owner}`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-100",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (t.text !== \"else\") toThen(t);",
+      "replacement": "        toThen(t);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-101",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "} else if (isEquation && isWord(t, \"connect\") && isSymbol(next, \"(\")) {",
+      "replacement": "} else if (isWord(t, \"connect\") && isSymbol(next, \"(\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-102",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        description();\n        if (isWord(tokens[pos], \"annotation\")) annotation();\n        expectSymbol(\";\");\n        if (top",
+      "replacement": "        if (isWord(tokens[pos], \"annotation\")) annotation();\n        expectSymbol(\";\");\n        if (top",
+      "equivalent": null
+    },
+    {
+      "id": "mp-103",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        description();\n        if (isWord(tokens[pos], \"annotation\")) annotation();\n        expectSymbol(\";\");\n        if (top",
+      "replacement": "        description();\n        expectSymbol(\";\");\n        if (top",
+      "equivalent": null
+    },
+    {
+      "id": "mp-104",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (top !== undefined) skipped(\"conditional\", t);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-105",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "conditional: top !== undefined, line: t.line, column: t.column });",
+      "replacement": "conditional: false, line: t.line, column: t.column });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-106",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "conditional: top !== undefined, line: t.line, column: t.column });",
+      "replacement": "conditional: top !== undefined, line: t.line, column: t.column + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-107",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (isEquation) skipped(\"equation\", t);",
+      "replacement": "        skipped(\"equation\", t);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-108",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (declared.has(id.text)) throw fault(",
+      "replacement": "if (false) throw fault(",
+      "equivalent": null
+    },
+    {
+      "id": "mp-109",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "declares ${id.text} two times`, id);",
+      "replacement": "declares ${id.text} two times`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-110",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    declared.add(id.text);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-111",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (t === undefined) throw fault(`the class ${cls.name} is not closed by end`);\n      if (isWord(t, \"end\")) break;",
+      "replacement": "if (t === undefined) throw fault(`the class ${cls.qualified} is not closed by end`);\n      if (isWord(t, \"end\")) break;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-112",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        isProtected = t.text === \"protected\";",
+      "replacement": "        isProtected = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-113",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!isWord(word, \"equation\") && !isWord(word, \"algorithm\")) throw fault(\"expected equation or algorithm after initial\");",
+      "replacement": "if (!isWord(word, \"equation\")) throw fault(\"expected equation or algorithm after initial\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-114",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (word.text === \"algorithm\") skipped(\"algorithm\", t);",
+      "replacement": "        if (word.text === \"equation\") skipped(\"algorithm\", t);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-115",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        section(cls, word.text === \"equation\");",
+      "replacement": "        section(cls, true);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-116",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        skipped(\"external\", t);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-117",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        annotation();\n        expectSymbol(\";\");\n      } else if (isWord(t, \"import\")) {",
+      "replacement": "        annotation();\n      } else if (isWord(t, \"import\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-118",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        skipped(\"import\", t);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-119",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "line: start!.line, column: start!.column };",
+      "replacement": "line: start!.line, column: start!.column + 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "mp-120",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "          base.modification = textOf(from, pos);",
+      "replacement": "          base.modification = textOf(from, pos - 1);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-121",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (isWord(tokens[pos], \"annotation\")) annotation();\n        expectSymbol(\";\");\n        cls.bases.push(base);",
+      "replacement": "        expectSymbol(\";\");\n        cls.bases.push(base);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-122",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        cls.bases.push(base);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-123",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "cls.classes.push(classDefinition(cls.qualified, declared, depth + 1));",
+      "replacement": "cls.classes.push(classDefinition(cls.qualified, declared, depth));",
+      "equivalent": null
+    },
+    {
+      "id": "mp-124",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "cls.classes.push(classDefinition(cls.qualified, declared, depth + 1));",
+      "replacement": "cls.classes.push(classDefinition(cls.name, declared, depth + 1));",
+      "equivalent": null
+    },
+    {
+      "id": "mp-125",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "          if (!isIdent(start) && !isSymbol(start, \".\")) {",
+      "replacement": "          if (!isIdent(start)) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-126",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "            type += textOf(from, pos);",
+      "replacement": "            type += \" \" + textOf(from, pos);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-127",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (isWord(tokens[pos], \"constrainedby\")) toSemicolon(tokens[pos]!);\n        expectSymbol(\";\");\n      }\n    }",
+      "replacement": "        expectSymbol(\";\");\n      }\n    }",
+      "equivalent": null
+    },
+    {
+      "id": "mp-128",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (names.has(end.component)) continue;",
+      "replacement": "        if (!names.has(end.component)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-129",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        if (cls.bases.length === 0) {",
+      "replacement": "        if (cls.bases.length !== 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-130",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "does not declare it`, end.column);",
+      "replacement": "does not declare it`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-131",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        end.declared = false;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-132",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "        skipped(\"undeclared\", end);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-133",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "for (const end of [connect.from, connect.to]) {",
+      "replacement": "for (const end of [connect.from]) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-134",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"Modelica classes\", start.line, start.column);",
+      "replacement": "if (depth >= MAX_NESTING) throw nestingError(\"Modelica classes\", start.line, start.column);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-135",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "nestingError(\"Modelica classes\", start.line, start.column)",
+      "replacement": "nestingError(\"Modelica classes\", start.line)",
+      "equivalent": null
+    },
+    {
+      "id": "mp-136",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "while (isWord(tokens[pos], \"encapsulated\") || isWord(tokens[pos], \"partial\")) {",
+      "replacement": "while (isWord(tokens[pos], \"encapsulated\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-137",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "while (isWord(tokens[pos], \"encapsulated\") || isWord(tokens[pos], \"partial\")) {",
+      "replacement": "while (isWord(tokens[pos], \"partial\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-138",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "throw new RenderError(\"E_UNSUPPORTED\", \"the engine reads no operator class\", { line: word!.line, column: word!.column });",
+      "replacement": "throw new RenderError(\"E_INPUT\", \"the engine reads no operator class\", { line: word!.line, column: word!.column });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-139",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "\"the engine reads no operator class\", { line: word!.line, column: word!.column }",
+      "replacement": "\"the engine reads no operator class\", { line: word!.line }",
+      "equivalent": null
+    },
+    {
+      "id": "mp-140",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (isWord(word, \"expandable\") || isWord(word, \"pure\") || isWord(word, \"impure\")) {",
+      "replacement": "if (isWord(word, \"expandable\") || isWord(word, \"pure\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-141",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const kind = word!.text === \"expandable\" ? \"connector\" : \"function\";",
+      "replacement": "const kind = word!.text === \"expandable\" ? \"connector\" : \"connector\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-142",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const kind = word!.text === \"expandable\" ? \"connector\" : \"function\";",
+      "replacement": "const kind = word!.text === \"expandable\" ? \"function\" : \"function\";",
+      "equivalent": null
+    },
+    {
+      "id": "mp-143",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      prefixes.push(word!.text);\n      pos += 1;\n      word = tokens[pos];",
+      "replacement": "      pos += 1;\n      word = tokens[pos];",
+      "equivalent": null
+    },
+    {
+      "id": "mp-144",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!isWord(word, kind)) throw fault(`expected the keyword \"${kind}\"`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-145",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "throw new RenderError(\"E_UNSUPPORTED\", \"the engine reads no class extends\", { line: after!.line, column: after!.column });",
+      "replacement": "throw new RenderError(\"E_INPUT\", \"the engine reads no class extends\", { line: after!.line, column: after!.column });",
+      "equivalent": null
+    },
+    {
+      "id": "mp-146",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "\"the engine reads no class extends\", { line: after!.line, column: after!.column }",
+      "replacement": "\"the engine reads no class extends\", { line: after!.line }",
+      "equivalent": null
+    },
+    {
+      "id": "mp-147",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    declare(scope, declared, id);\n    const qualified",
+      "replacement": "    const qualified",
+      "equivalent": null
+    },
+    {
+      "id": "mp-148",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const qualified = scope === undefined ? id.text : `${scope}.${id.text}`;",
+      "replacement": "const qualified = scope === undefined ? id.text : `${scope}${id.text}`;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-149",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (qualified.length > MAX_MODELICA_PATH) throw pathError(id);",
+      "replacement": "if (qualified.length >= MAX_MODELICA_PATH) throw pathError(id);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-150",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (qualified.length > MAX_MODELICA_PATH) throw pathError(id);",
+      "replacement": "if (qualified.length > MAX_MODELICA_PATH) throw pathError(start);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-151",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      line: start.line,\n      column: start.column,",
+      "replacement": "      line: id.line,\n      column: id.column,",
+      "equivalent": null
+    },
+    {
+      "id": "mp-152",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      toSemicolon(tokens[pos - 1]!);\n      if (pos === from) throw fault(`expected the definition of the class ${id.text}`);",
+      "replacement": "      toSemicolon(tokens[pos - 1]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-153",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      cls.definition = textOf(from, pos);\n      return cls;",
+      "replacement": "      cls.definition = textOf(from, pos);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-154",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    if (text !== undefined) cls.description = text;",
+      "replacement": "    if (text === undefined) cls.description = text;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-155",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!isIdent(closer)) throw fault(\"expected the name of the class after end\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-156",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (closer!.text !== id.text) throw fault(",
+      "replacement": "if (false) throw fault(",
+      "equivalent": null
+    },
+    {
+      "id": "mp-157",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "model.within = isSymbol(tokens[pos], \";\") ? \"\" : name(\"the name of the within clause\");\n    expectSymbol(\";\");",
+      "replacement": "model.within = isSymbol(tokens[pos], \";\") ? \"\" : name(\"the name of the within clause\");\n    pos += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-158",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "model.within = isSymbol(tokens[pos], \";\") ? \"\" :",
+      "replacement": "model.within = isSymbol(tokens[pos], \";\") ? undefined :",
+      "equivalent": null
+    },
+    {
+      "id": "mp-159",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    if (isWord(tokens[pos], \"final\")) pos += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-160",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    model.classes.push(classDefinition(undefined, top, 1));\n    expectSymbol(\";\");",
+      "replacement": "    model.classes.push(classDefinition(undefined, top, 1));\n    pos += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-161",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "model.classes.push(classDefinition(undefined, top, 1));",
+      "replacement": "model.classes.push(classDefinition(undefined, top, 2));",
+      "equivalent": null
+    },
+    {
+      "id": "mp-162",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "model.classes.push(classDefinition(undefined, top, 1));",
+      "replacement": "model.classes.push(classDefinition(undefined, new Set<string>(), 1));",
+      "equivalent": null
+    },
+    {
+      "id": "mp-163",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (model.classes.length === 0) throw fault(\"the source holds no class\");",
+      "replacement": "if (false) throw fault(\"the source holds no class\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-164",
+      "file": "src/modelica/parse.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (entry !== undefined) model.warnings.push(`line ${entry.line}: ${SKIP_TEXTS[kind]} (${entry.count} in the source)`);",
+      "replacement": "if (entry !== undefined) model.warnings.unshift(`line ${entry.line}: ${SKIP_TEXTS[kind]} (${entry.count} in the source)`);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-165",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "MAX_PLACEMENT_VALUE = 1_000_000;",
+      "replacement": "MAX_PLACEMENT_VALUE = 1_000_001;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-166",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "MAX_PLACEMENT_VALUE = 1_000_000;",
+      "replacement": "MAX_PLACEMENT_VALUE = 999_999;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-167",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "else if (depth === 0 && t.kind === \"name\" && t.text === name && i + 1 < to && tokens[i + 1]!.text === next) return i + 2;",
+      "replacement": "else if (t.kind === \"name\" && t.text === name && i + 1 < to && tokens[i + 1]!.text === next) return i + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-168",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "else if (depth === 0 && t.kind === \"name\" && t.text === name && i + 1 < to && tokens[i + 1]!.text === next) return i + 2;",
+      "replacement": "else if (depth === 0 && t.kind === \"name\" && t.text === name && i + 1 < to) return i + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-169",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "else if (depth === 0 && t.kind === \"name\" && t.text === name && i + 1 < to && tokens[i + 1]!.text === next) return i + 2;",
+      "replacement": "else if (depth === 0 && t.kind === \"name\" && t.text === name && i + 1 < to && tokens[i + 1]!.text === next) return i + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-170",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    if (isOpen(t)) depth += 1;\n    else if (isClose(t)) depth -= 1;\n    else if (depth === 0",
+      "replacement": "    if (isOpen(t)) depth += 1;\n    else if (depth === 0",
+      "equivalent": null
+    },
+    {
+      "id": "mp-171",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  return [from, to - 1];",
+      "replacement": "  return [from, to];",
+      "equivalent": null
+    },
+    {
+      "id": "mp-172",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  let depth = 1;\n  let to = from;",
+      "replacement": "  let depth = 0;\n  let to = from;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-173",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (i >= to || t!.text !== part) return undefined;",
+      "replacement": "      if (i >= to) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-174",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "    let sign = 1;",
+      "replacement": "    let sign = -1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-175",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "      if (t!.text === \"-\") sign = -1;",
+      "replacement": "      if (t!.text === \"+\") sign = -1;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-176",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (i < to && (t!.text === \"-\" || t!.text === \"+\")) {",
+      "replacement": "if (i < to && t!.text === \"-\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mp-177",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (i >= to || t!.kind !== \"number\") return undefined;",
+      "replacement": "if (i >= to) return undefined;",
+      "equivalent": "The value of Number() for a token that is not a number token is NaN or Infinity, and the range check rejects both. The kind check states the rule of the design."
+    },
+    {
+      "id": "mp-178",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const value = sign * Number(t!.text);",
+      "replacement": "const value = Number(t!.text);",
+      "equivalent": null
+    },
+    {
+      "id": "mp-179",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!(Math.abs(value) <= MAX_PLACEMENT_VALUE)) return undefined;",
+      "replacement": "if (!(value <= MAX_PLACEMENT_VALUE)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-180",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!(Math.abs(value) <= MAX_PLACEMENT_VALUE)) return undefined;",
+      "replacement": "if (!(Math.abs(value) < MAX_PLACEMENT_VALUE)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-181",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "if (!(Math.abs(value) <= MAX_PLACEMENT_VALUE)) return undefined;",
+      "replacement": "if (Math.abs(value) > MAX_PLACEMENT_VALUE + 1e300) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-182",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  if (i < to && tokens[i]!.text !== \",\") return undefined;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mp-183",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  if (placement === undefined) return undefined;",
+      "replacement": "  if (placement === undefined) return UNREADABLE;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-184",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  if (transformation === undefined) return UNREADABLE;",
+      "replacement": "  if (transformation === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-185",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  if (extentAt < 0) return UNREADABLE;",
+      "replacement": "  if (extentAt < 0) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-186",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  if (extent === undefined) return UNREADABLE;",
+      "replacement": "  if (extent === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-187",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "literals(tokens, extentAt, transformation[1], \"{{n,n},{n,n}}\")",
+      "replacement": "literals(tokens, extentAt, transformation[1], \"{{n,n},{n,n}\")",
+      "equivalent": null
+    },
+    {
+      "id": "mp-188",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const origin = originAt < 0 ? [0, 0] :",
+      "replacement": "const origin = originAt < 0 ? [1, 0] :",
+      "equivalent": null
+    },
+    {
+      "id": "mp-189",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "const origin = originAt < 0 ? [0, 0] :",
+      "replacement": "const origin = originAt < 0 ? [0, 1] :",
+      "equivalent": null
+    },
+    {
+      "id": "mp-190",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "  if (origin === undefined) return UNREADABLE;",
+      "replacement": "  if (origin === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mp-191",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "x: origin[0]! + (x1 + x2) / 2,",
+      "replacement": "x: origin[0]! + (x1 + x2),",
+      "equivalent": null
+    },
+    {
+      "id": "mp-192",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "x: origin[0]! + (x1 + x2) / 2,",
+      "replacement": "x: (x1 + x2) / 2,",
+      "equivalent": null
+    },
+    {
+      "id": "mp-193",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "y: origin[1]! + (y1 + y2) / 2,",
+      "replacement": "y: origin[0]! + (y1 + y2) / 2,",
+      "equivalent": null
+    },
+    {
+      "id": "mp-194",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "y: origin[1]! + (y1 + y2) / 2,",
+      "replacement": "y: origin[1]! + (y1 - y2) / 2,",
+      "equivalent": null
+    },
+    {
+      "id": "mp-195",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "width: Math.abs(x2 - x1),",
+      "replacement": "width: x2 - x1,",
+      "equivalent": null
+    },
+    {
+      "id": "mp-196",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "width: Math.abs(x2 - x1),",
+      "replacement": "width: Math.abs(y2 - y1),",
+      "equivalent": null
+    },
+    {
+      "id": "mp-197",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "height: Math.abs(y2 - y1) };",
+      "replacement": "height: y2 - y1 };",
+      "equivalent": null
+    },
+    {
+      "id": "mp-198",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "group(tokens, [from, to], \"Placement\");",
+      "replacement": "group(tokens, [from, to], \"placement\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-199",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "group(tokens, placement, \"transformation\");",
+      "replacement": "group(tokens, [from, to], \"transformation\");",
+      "equivalent": null
+    },
+    {
+      "id": "mp-200",
+      "file": "src/modelica/annotation.ts",
+      "test": "test/unit/modelica-parse.test.ts",
+      "original": "argument(tokens, transformation, \"origin\", \"=\");",
+      "replacement": "argument(tokens, placement, \"origin\", \"=\");",
+      "equivalent": null
+    }
+  ]
+}

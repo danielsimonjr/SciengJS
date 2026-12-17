@@ -26,13 +26,13 @@ The first table ranks seventeen features by feasibility. Rank 1 is the most feas
 | 16 | USD input | `usda` (a subset), `usdz` that holds it | Low to medium. An own parser of a subset; the binary form `usdc` is rank 37. | [#218](https://github.com/danielsimonjr/sciengjs/issues/218) |
 | 17 | Modelica models: components and connections | `modelica` to `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` | Low. An own parser of a subset of a full language; no simulation. | [#215](https://github.com/danielsimonjr/sciengjs/issues/215) |
 
-Status on 2026-12-17, not released yet. Ranks 1, 2, 3, 4, 7, 8 and 10 are on `main`. Ranks 5, 6 and 9 are on `main` in part: the issue of each rank names the part that is open. Ranks 11, 12 and 13 have code on `main`. Rank 14 is on `main` in part: the positions of the CMMNDI part are not done, and the issue stays open for them. Ranks 15, 16 and 17 have no code.
+Status on 2026-12-17, not released yet. Ranks 1, 2, 3, 4, 7, 8 and 10 are on `main`. Ranks 5, 6 and 9 are on `main` in part: the issue of each rank names the part that is open. Ranks 11, 12 and 13 have code on `main`. Rank 14 is on `main` in part: the positions of the CMMNDI part are not done, and the issue stays open for them. Ranks 15, 16 and 17 have code in full: each part of the issue of each rank is done.
 
 Ranks 13 and 14 use the strict XML reader of rank 9. Ranks 14, 15, 16 and 17 each start with a record of the demand or a decision of the owner. Rank 12 shows the pixels of an image, with no coordinate axes. Rank 16 reads the text form of USD only. Rank 17 draws the structure of a model only: the engine does not simulate a model.
 
 ### Formats that reuse a stage
 
-The second table holds twelve more formats. Each one reuses a stage that is in the code and needs an own reader, with no new dependency. The ranks continue from the first table. The order inside this table is by feasibility; the two tables are not merged into one order. Ranks 18 to 29 have no code.
+The second table holds twelve more formats. Each one reuses a stage that is in the code and needs an own reader, with no new dependency. The ranks continue from the first table. The order inside this table is by feasibility; the two tables are not merged into one order. Ranks 18 to 29 have code in full: the todo list records each part of the issue of each rank as done.
 
 | Rank | Feature | Formats | Feasibility | Issue |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ The second table holds twelve more formats. Each one reuses a stage that is in t
 | 28 | XYZ, PDB and CIF in the 3D viewer | `xyz`, `pdb`, `cif` to `html`, `png`, `glb` | Medium to low. A ball-and-stick mesh and the detection of bonds. | [#232](https://github.com/danielsimonjr/sciengjs/issues/232) |
 | 29 | DXF input: 2D drawings as SVG | `dxf` to `svg`, `png`, `pdf`, `json` | Medium to low. Many entity kinds, blocks and text styles. | [#233](https://github.com/danielsimonjr/sciengjs/issues/233) |
 
-The demand for each format of the second table is an assumption. The engine has 20 input types on `main` and no release of them yet. Each new type adds a reader, a corpus, a mutant list and a review of its limits.
+The demand for each format of the second table is an assumption. The engine has 46 input types and no release of them yet. Each new type adds a reader, a corpus, a mutant list and a review of its limits.
 
 ### Binary formats
 

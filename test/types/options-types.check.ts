@@ -90,6 +90,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "wkt", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error gpx:json takes the projection only
   void render({ type: "gpx", source: "", format: "json", options: { label: "name" } });
+  // modelica
+  void render({ type: "modelica", source: "", format: "svg", options: { class: "A.B", view: "connections", layout: "placement" } });
+  void render({ type: "modelica", source: "", format: "json", options: { view: "package" } });
+  void render({ type: "modelica", source: "", format: "png", options: { view: "inheritance", scale: 2 } });
+  // @ts-expect-error the view must be one of the three views
+  void render({ type: "modelica", source: "", format: "svg", options: { view: "bdd" } });
+  // @ts-expect-error the svg pair takes no scale
+  void render({ type: "modelica", source: "", format: "svg", options: { scale: 2 } });
   // scxml
   void render({ type: "scxml", source: "", format: "png", options: { scale: 2 } });
   void render({ type: "scxml", source: "", format: "json" });
