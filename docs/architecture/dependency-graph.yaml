@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 949
+  totalFiles: 950
   totalModules: 3
   totalExports: 3007
 modules:
@@ -18336,6 +18336,14 @@ modules:
             - RENDER_ERROR_CODES
           typeOnly: false
       exports: []
+    test/unit/experimental-label.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies: []
+      exports: []
     test/unit/fits-backends.test.ts:
       externalDependencies:
         - bun:test
@@ -25725,10 +25733,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 949
-  totalSourceFiles: 949
+  totalTypeScriptFiles: 950
+  totalSourceFiles: 950
   totalModules: 3
-  totalLinesOfCode: 139116
+  totalLinesOfCode: 139157
   totalExports: 3007
   entryRoots: 361
   reachableFiles: 362

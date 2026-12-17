@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 379 |
-| Total Test Files | 386 |
+| Total Test Files | 387 |
 | Source Files with Tests | 291 |
 | Source Files without Tests | 88 |
 | Coverage (raw, direct-import) | **76.8%** |
@@ -643,6 +643,7 @@ The following 88 source files are not directly imported by any test file:
 | `unit/dxf-text.test.ts` | 1 files |
 | `unit/error-column.test.ts` | 3 files |
 | `unit/errors.test.ts` | 1 files |
+| `unit/experimental-label.test.ts` | 0 files |
 | `unit/fits-backends.test.ts` | 9 files |
 | `unit/fits-cards.test.ts` | 1 files |
 | `unit/fits-corpus.test.ts` | 2 files |
