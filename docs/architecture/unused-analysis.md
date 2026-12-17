@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 93
+- **Potentially unused exports**: 95
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 87
+  - **Referenced in their own module**: 89
   - **Not classified**: 0
 
 ## Caveats
@@ -92,6 +92,8 @@ No other file imports these names, but their own module uses them.
 - `src/chem/draw.ts`: `ChemCanvas`
 - `src/chem/sdf-draw.ts`: `SdfGridCell`
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
+- `src/dmn/backend-pdf.ts`: `render`
+- `src/dmn/backend-png.ts`: `render`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
 - `src/html/address.ts`: `BlockedRange`

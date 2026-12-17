@@ -1,0 +1,57 @@
+{
+  "discount.dmn": {
+    "version": "1.2",
+    "nodes": 2,
+    "requirements": 1,
+    "tables": 1,
+    "view": "table",
+    "warnings": [],
+    "extra": { "discount.diagram.expected.svg": { "view": "diagram" } }
+  },
+  "dish.dmn": {
+    "version": "1.1",
+    "nodes": 1,
+    "requirements": 0,
+    "tables": 1,
+    "view": "table",
+    "warnings": []
+  },
+  "loan.dmn": {
+    "version": "1.3",
+    "nodes": 8,
+    "requirements": 9,
+    "tables": 2,
+    "view": "diagram",
+    "warnings": ["the engine does not use the diagram positions of the file; the engine sets the layout"],
+    "extra": {
+      "loan.approval.expected.svg": { "decision": "approval" },
+      "loan.risk.expected.svg": { "decision": "risk" }
+    }
+  },
+  "mixed.dmn": {
+    "version": "1.3",
+    "nodes": 6,
+    "requirements": 3,
+    "tables": 0,
+    "view": "diagram",
+    "warnings": [
+      "line 12: the engine draws no requirement for an href to another file (1 in the file)",
+      "line 13: the engine draws no table for the logic literalExpression (2 in the file)",
+      "line 17: the engine draws no table for the logic context (1 in the file)",
+      "line 24: the engine does not draw the element decisionService (1 in the file)",
+      "line 25: the engine does not draw the element textAnnotation (2 in the file)",
+      "line 27: the engine does not draw the element association (1 in the file)"
+    ]
+  },
+  "routing.dmn": {
+    "version": "1.3",
+    "nodes": 1,
+    "requirements": 0,
+    "tables": 1,
+    "view": "table",
+    "warnings": [
+      "line 5: the engine draws each rule as a row, not as Rule-as-Column",
+      "the table cuts the text of 1 cell; each cut text ends with ..."
+    ]
+  }
+}

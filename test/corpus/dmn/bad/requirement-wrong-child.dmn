@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A bad file of the project. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/">
+  <businessKnowledgeModel id="a"/>
+  <decision id="d">
+    <informationRequirement><requiredKnowledge href="#a"/></informationRequirement>
+  </decision>
+</definitions>

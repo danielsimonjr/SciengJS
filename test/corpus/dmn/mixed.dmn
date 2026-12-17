@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file of the project: DMN 1.3 with the prefix dmn. It holds each case that gives a warning. -->
+<dmn:definitions xmlns:dmn="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:vendor="urn:sciengjs:corpus:vendor" id="mixed" namespace="urn:sciengjs:corpus:mixed">
+  <dmn:description>The mapper ignores this text.</dmn:description>
+  <dmn:import namespace="urn:sciengjs:corpus:other" locationURI="other.dmn" importType="https://www.omg.org/spec/DMN/20191111/MODEL/"/>
+  <dmn:itemDefinition name="tAmount"><dmn:typeRef>number</dmn:typeRef></dmn:itemDefinition>
+  <vendor:settings mode="fast"/>
+  <dmn:inputData name="Order"/>
+  <dmn:inputData id="stock"/>
+  <dmn:decision id="price" name="Price">
+    <dmn:informationRequirement><dmn:requiredInput href="#stock"/></dmn:informationRequirement>
+    <dmn:informationRequirement><dmn:requiredDecision href="urn:sciengjs:corpus:other#base"/></dmn:informationRequirement>
+    <dmn:literalExpression><dmn:text>base * 1.2</dmn:text></dmn:literalExpression>
+  </dmn:decision>
+  <dmn:decision id="tax" name="Tax">
+    <dmn:informationRequirement><dmn:requiredDecision href="#price"/></dmn:informationRequirement>
+    <dmn:context/>
+  </dmn:decision>
+  <dmn:decision id="total" name="Total">
+    <dmn:informationRequirement><dmn:requiredDecision href="#tax"/></dmn:informationRequirement>
+    <dmn:literalExpression><dmn:text>price + tax</dmn:text></dmn:literalExpression>
+  </dmn:decision>
+  <dmn:decision id="open" name="No logic yet"/>
+  <dmn:decisionService id="service" name="Pricing"/>
+  <dmn:textAnnotation id="note"><dmn:text>A note</dmn:text></dmn:textAnnotation>
+  <dmn:textAnnotation id="note2"><dmn:text>A second note</dmn:text></dmn:textAnnotation>
+  <dmn:association id="link"/>
+</dmn:definitions>

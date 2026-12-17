@@ -69,6 +69,10 @@
       "types": "./dist/vcd/index.d.ts",
       "default": "./dist/vcd/index.js"
     },
+    "./dmn": {
+      "types": "./dist/dmn/index.d.ts",
+      "default": "./dist/dmn/index.js"
+    },
     "./tex": {
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"

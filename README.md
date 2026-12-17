@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 25 input types, 14 output formats and 172 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps, **BPMN 2.0** process diagrams, **Newick** trees and **HTML**. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 26 input types, 14 output formats and 177 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees and **HTML** are input types too. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -64,6 +64,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `bpmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `newick` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
+| `dmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
@@ -179,6 +180,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 |---|---|---|---|
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `columns` | a whole number from 1 to 8 | The number of columns of a grid. With it, the image is a grid of the first 64 records. |
+| `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `decision` | a string of 1 to 256 characters | The `id` of the decision whose table the engine draws. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `from` | a whole number from 0 to 9007199254740991 | The first time of the window, in the time units of the dump. The default is the first time of the dump. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
@@ -193,11 +195,11 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `params` | a string of 1 to 200 characters | The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `ports` | a whole number from 1 to 4 | The port count of the file. Without it, the count comes from the first data line. |
-| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `record` | a whole number from 1 to 1000 | The number of the record to draw. The default is 1. It cannot be used with `columns`. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
 | `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `jcamp:png`, `smiles:png`, `mol:png`, `sdf:png`, `wavedrom:png`, `vcd:png`, `touchstone:png`, `newick:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `signals` | a string of 1 to 16384 characters | The signals to show, as a comma list of names or of paths such as `top.cpu.clk`: 64 at most. The default is the first 8 signals of the dump. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `step` | a whole number from 1 to 9007199254740991 | The time of one cell. The default is the smallest time between two changes of the signals in the window. |
@@ -206,6 +208,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `step:svg`, `step:pdf`, `iges:svg`, `iges:pdf`, `brep:svg`, `brep:pdf`, `stl:svg`, `stl:pdf`, `glb:svg`, `glb:pdf`, `cad:svg`, `cad:pdf` | `title` | a string of 1 to 80 characters | The title of the drawing. The default is the name of the model, or `model`. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `to` | a whole number from 1 to 9007199254740991 | The time where the window ends. The default is 32 steps after `from`, and not after the last time of the dump plus 1 step. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
+| `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `view` | auto, diagram or table | The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `view` | db, phase or vswr | The value of the vertical axis: the magnitude in dB, the phase in degrees or the VSWR. The default is `db`. |
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
@@ -286,7 +289,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `jcamp`, `sysml`, `bpmn`, `touchstone`, `newick`, `vcd`, `cad`, `math` | the first fault: the reader stops there |
+| `dot`, `jcamp`, `sysml`, `bpmn`, `dmn`, `touchstone`, `newick`, `vcd`, `cad`, `math` | the first fault: the reader stops there |
 | `sdf` | the first fault of the record reader, or one fault for each record with a bad Molfile |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
@@ -505,6 +508,16 @@ import { readBpmn, readXml, renderBpmnSvg } from "@danielsimonjr/sciengjs/bpmn";
 Main exports: `renderBpmnSvg`, `readBpmn`, `bpmnToDot`, `readXml`, `xmlAttribute` and `xmlPosition`.
 
 Use it when you read a BPMN 2.0 file into a model for your own tool, or when you draw a process without the worker. `readBpmn` gives a `BpmnModel`. `readXml` is the strict XML reader of the stage. It gives a tree of elements with a namespace URI on each element.
+
+### `@danielsimonjr/sciengjs/dmn`
+
+```js
+import { drawDmnTable, readDmn, renderDmnSvg } from "@danielsimonjr/sciengjs/dmn";
+```
+
+Main exports: `renderDmnSvg`, `readDmn`, `dmnToDot`, `drawDmnTable`, `readDmnOptions` and `wrapCell`.
+
+Use it when you read a DMN file into a model for your own tool, or when you draw a decision table without the worker. `readDmn` gives a `DmnModel` with the nodes, the requirements and each decision table. `renderDmnSvg` takes the options `decision` and `view`.
 
 ### `@danielsimonjr/sciengjs/chem`
 
@@ -1067,6 +1080,48 @@ The XML reader is a reader of the engine, with no dependency. It opens no file a
 - The count limits are 256 nested elements, 20000 elements and 64 attributes on an element. More rejects with `E_LIMIT`.
 - The length limits are 256 characters in a name, 4096 in an attribute value and 65536 in the text of an element.
 
+## DMN
+
+The `dmn` input draws a DMN decision model. The output formats are `svg`, `png`, `webp`, `jpeg` and `pdf`. A DMN file has two views: the decision requirements diagram, and the decision table of a decision.
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" name="Discount">
+  <inputData id="order" name="Order"/>
+  <decision id="rate" name="Discount rate">
+    <informationRequirement><requiredInput href="#order"/></informationRequirement>
+    <decisionTable hitPolicy="FIRST">
+      <input label="Total"><inputExpression><text>order.total</text></inputExpression></input>
+      <output label="Rate" name="rate"/>
+      <rule><inputEntry><text>&gt; 1000</text></inputEntry><outputEntry><text>0.1</text></outputEntry></rule>
+      <rule><inputEntry><text>-</text></inputEntry><outputEntry><text>0</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+</definitions>`;
+const table = await render({ type: "dmn", source, format: "svg" }, {});
+const diagram = await render({ type: "dmn", source, format: "svg", options: { view: "diagram" } }, {});
+```
+
+- The engine reads DMN 1.1, DMN 1.2 and DMN 1.3. It reads an element by its namespace, so each prefix is permitted.
+- A file with one decision table gives that table. A file with no table or with two or more tables gives the requirements diagram.
+- The option `decision` holds the `id` of a decision, and the engine draws the table of that decision.
+- The option `view` is `auto` (the default), `diagram` or `table`. The value `diagram` gives the requirements diagram of a file with one table.
+- The requirements diagram goes through the graph stage. A decision is a box, and an input data element is an oval.
+- A business knowledge model is a box with cut corners. A knowledge source is a sheet with a folded corner.
+- An information requirement is a solid arrow. A knowledge requirement is a dashed arrow. An authority requirement is a dashed line that ends in a dot.
+- A decision table is an SVG of the engine. The header shows the letter of the hit policy, then the label and the expression of each column.
+- Each rule is one row with its number. An input entry with no text shows `-`. An annotation of a rule has its own column.
+- A cell shows the text of the file. The engine never evaluates a FEEL expression. The engine does not check one.
+- A column is 32 characters wide at most. A longer text continues on the next line. A cell shows 3 lines at most, and a longer text ends with `...` and gives a warning.
+- A table has 500 rules, 32 columns and 1000 characters in a cell at most. More rejects with `E_LIMIT`.
+- A requirement whose `href` names no element of the file rejects with `E_INPUT`, the line and the column.
+- An `href` to another file gives a warning and no arrow. The engine opens no file.
+- This release does not draw decision services, text annotations and the logic of a decision that is not a decision table. Each gives a warning. The engine does not use the diagram positions of the file.
+- The XML reader is the reader of the `bpmn` input. A DOCTYPE and an entity declaration reject with `E_INPUT`.
+- A `png` takes the option `scale`. A `pdf`, a `webp` and a `jpeg` need the browser stage.
+
 ## Chemical structures
 
 The `smiles` input draws a chemical structure from a SMILES text. The `mol` input draws a structure from a V2000 Molfile. The toolkit [OpenChemLib](https://github.com/cheminfo/openchemlib-js) (BSD-3-Clause) computes the layout and draws the structure. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) lists the checks and the limits in the section "Chemical structures".
@@ -1232,6 +1287,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
 | BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the positions of the file: not released yet |
+| DMN decision models | dmn, graph | the requirements diagram and the decision table to svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. The outputs json and md, and DMN 1.4 and 1.5: not released yet |
 | Chemical structures (SMILES, Molfile) | chem (`openchemlib`) | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage |
 | JCAMP-DX spectra | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Compound files and NTUPLES data: not supported |
 | Newick trees | newick | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The Nexus container and a radial layout: not planned |

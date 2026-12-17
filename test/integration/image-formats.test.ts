@@ -48,6 +48,7 @@ const SVG_SOURCES: [InputType, string][] = [
   ["bpmn", '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="A"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>'],
   ["touchstone", "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40"],
   ["newick", "((A:1,B:2):1,C:4);"],
+  ["dmn", '<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><decision id="d" name="D"><decisionTable><output name="o"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule></decisionTable></decision></definitions>'],
   ["wavedrom", '{"signal":[{"name":"clk","wave":"p..."},{"name":"d","wave":"01.0"}]}'],
   ["vcd", "$var wire 1 ! clk $end $var wire 4 # d $end $enddefinitions $end #0 0! b0 # #5 1! b1010 # #10 0!"],
   ["mermaid", "classDiagram\nclass Animal\nclass Dog\nAnimal <|-- Dog"],

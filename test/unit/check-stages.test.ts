@@ -179,6 +179,41 @@ describe("dot: the parser of Graphviz stops at the first fault", () => {
   });
 });
 
+describe("dmn: the XML reader and the mapper stop at the first fault", () => {
+  const file = (body: string): string => `<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/">\n${body}\n</definitions>`;
+  const table = (body: string): string => file(`<decision id="d"><decisionTable>${body}</decisionTable></decision>`);
+
+  test("a fault of the XML reader is one E_INPUT with its line and column", async () => {
+    const out = await run("dmn", file(`<decision name="&nbsp;"/><decision name="&nbsp;"/>`));
+    expect(out.map((d) => [d.code, d.severity, d.line, d.column])).toEqual([["E_INPUT", "error", 2, 17]]);
+    expect(out[0]!.message).toContain("the entity reference &nbsp; is not predefined");
+  });
+
+  test("an href that names no element is one E_INPUT with the position of its element", async () => {
+    const out = await run("dmn", file(`<decision id="d"><informationRequirement>\n  <requiredInput href="#x"/></informationRequirement></decision>`));
+    expect(out.map((d) => [d.code, d.line, d.column])).toEqual([["E_INPUT", 3, 3]]);
+    expect(out[0]!.message).toBe(`line 3: the href "#x" of the requiredInput names no element of the file`);
+  });
+
+  test("the check reads each decision table, also a table that a render does not draw", async () => {
+    const good = `<decision id="a"><decisionTable><output name="o"/></decisionTable></decision>`;
+    const out = await run("dmn", file(`${good}\n<decision id="b"><decisionTable><output name="o"/>\n <rule/></decisionTable></decision>`));
+    expect(out.map((d) => [d.code, d.line, d.column, d.message])).toEqual([["E_INPUT", 4, 2, "line 4: the rule has 0 output entries; the table has 1 outputs"]]);
+  });
+
+  test("a table over a limit is E_LIMIT, and a source that nests too deep is E_LIMIT", async () => {
+    const out = await run("dmn", table(`<output name="o"/>${"<rule><outputEntry/></rule>".repeat(501)}`));
+    expect(out.map((d) => [d.code, d.line])).toEqual([["E_LIMIT", 2]]);
+    expect((await run("dmn", "<a>".repeat(300))).map((d) => d.code)).toEqual(["E_LIMIT"]);
+  });
+
+  test("a clean source gives no diagnostic, and a warning of the mapper is a warning", async () => {
+    expect(await run("dmn", table(`<output name="o"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule>`))).toEqual([]);
+    const out = await run("dmn", file(`<decision id="d"/><textAnnotation/>`));
+    expect(out.map((d) => [d.severity, d.line])).toEqual([["warning", 2]]);
+  });
+});
+
 describe("bpmn: the XML reader and the mapper stop at the first fault", () => {
   const file = (body: string): string => `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">\n<process>${body}</process>\n</definitions>`;
 

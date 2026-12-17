@@ -21,6 +21,7 @@ export const INPUT_TYPES = [
   "bpmn",
   "touchstone",
   "newick",
+  "dmn",
   "step",
   "iges",
   "brep",

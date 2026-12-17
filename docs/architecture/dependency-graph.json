@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 647,
+    "totalFiles": 662,
     "totalModules": 3,
-    "totalExports": 1714
+    "totalExports": 1781
   },
   "modules": {
     "tools": {
@@ -1486,6 +1486,13 @@
               "*"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/dmn/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -2171,6 +2178,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/cad-document.ts",
             "imports": [
               "*"
@@ -2843,6 +2857,392 @@
           "isSourceFault",
           "errorDiagnostic",
           "warningDiagnostic"
+        ]
+      },
+      "src/dmn/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/dmn/backend-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/dmn/backend-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/dmn/dot.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DmnModel",
+              "DmnNodeKind",
+              "DmnRequirementKind"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "dmnToDot"
+        ]
+      },
+      "src/dmn/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "readDmn",
+              "DMN_NAMESPACES",
+              "MAX_DMN_CELL",
+              "MAX_DMN_COLUMNS",
+              "MAX_DMN_RULES",
+              "DmnInput",
+              "DmnModel",
+              "DmnNode",
+              "DmnNodeKind",
+              "DmnOutput",
+              "DmnRequirement",
+              "DmnRequirementKind",
+              "DmnRule",
+              "DmnTable",
+              "DmnVersion"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/dot.ts",
+            "imports": [
+              "dmnToDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/table.ts",
+            "imports": [
+              "drawDmnTable",
+              "textUnits",
+              "wrapCell",
+              "CELL_CAP",
+              "CELL_LINES",
+              "DmnTableDrawing",
+              "WrappedCell"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "renderDmnSvg",
+              "readDmnOptions",
+              "selectDmnDecision",
+              "DMN_VIEWS",
+              "DECISION_MAX",
+              "DmnOptions",
+              "DmnSvg",
+              "DmnView"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readDmn",
+          "DMN_NAMESPACES",
+          "MAX_DMN_CELL",
+          "MAX_DMN_COLUMNS",
+          "MAX_DMN_RULES",
+          "DmnInput",
+          "DmnModel",
+          "DmnNode",
+          "DmnNodeKind",
+          "DmnOutput",
+          "DmnRequirement",
+          "DmnRequirementKind",
+          "DmnRule",
+          "DmnTable",
+          "DmnVersion",
+          "dmnToDot",
+          "drawDmnTable",
+          "textUnits",
+          "wrapCell",
+          "CELL_CAP",
+          "CELL_LINES",
+          "DmnTableDrawing",
+          "WrappedCell",
+          "renderDmnSvg",
+          "readDmnOptions",
+          "selectDmnDecision",
+          "DMN_VIEWS",
+          "DECISION_MAX",
+          "DmnOptions",
+          "DmnSvg",
+          "DmnView"
+        ]
+      },
+      "src/dmn/model.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "DMN_NAMESPACES",
+          "DmnVersion",
+          "MAX_DMN_RULES",
+          "MAX_DMN_COLUMNS",
+          "MAX_DMN_CELL",
+          "DmnNodeKind",
+          "DmnRequirementKind",
+          "DmnInput",
+          "DmnOutput",
+          "DmnRule",
+          "DmnTable",
+          "DmnNode",
+          "DmnRequirement",
+          "DmnModel",
+          "readDmn"
+        ]
+      },
+      "src/dmn/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "DECISION_MAX",
+              "DMN_VIEWS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "shownName"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/dot.ts",
+            "imports": [
+              "dmnToDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "readDmn",
+              "DmnModel",
+              "DmnNode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/table.ts",
+            "imports": [
+              "drawDmnTable"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "DECISION_MAX",
+          "DMN_VIEWS",
+          "DmnView",
+          "DmnOptions",
+          "DmnSvg",
+          "readDmnOptions",
+          "selectDmnDecision",
+          "renderDmnSvg"
+        ]
+      },
+      "src/dmn/table.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DmnTable"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "CELL_CAP",
+          "CELL_LINES",
+          "DmnTableDrawing",
+          "WrappedCell",
+          "textUnits",
+          "wrapCell",
+          "drawDmnTable"
         ]
       },
       "src/errors.ts": {
@@ -7170,6 +7570,8 @@
           "SYSML_VIEWS",
           "NEWICK_LAYOUTS",
           "TITLE_MAX",
+          "DMN_VIEWS",
+          "DECISION_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE",
           "PairKey",
@@ -10554,6 +10956,24 @@
             "file": "src/chem/sdf-draw.ts",
             "imports": [
               "sdfToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-dmn.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "renderDmnSvg"
             ],
             "typeOnly": false
           }
@@ -15984,6 +16404,209 @@
         "exports": [
           "packageOf"
         ]
+      },
+      "test/unit/dmn-backends.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES",
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-compare.ts",
+            "imports": [
+              "compareSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-dot.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/dot.ts",
+            "imports": [
+              "dmnToDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES",
+              "readDmn",
+              "DmnModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-model.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES",
+              "MAX_DMN_CELL",
+              "MAX_DMN_COLUMNS",
+              "MAX_DMN_RULES",
+              "readDmn"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "DMN_VIEWS",
+              "readDmnOptions",
+              "renderDmnSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-table.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DmnTable"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/dmn/table.ts",
+            "imports": [
+              "CELL_CAP",
+              "CELL_LINES",
+              "drawDmnTable",
+              "textUnits",
+              "wrapCell"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
       },
       "test/unit/error-column.test.ts": {
         "externalDependencies": [
@@ -23812,33 +24435,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 647,
-    "totalSourceFiles": 647,
+    "totalTypeScriptFiles": 662,
+    "totalSourceFiles": 662,
     "totalModules": 3,
-    "totalLinesOfCode": 89189,
-    "totalExports": 1714,
-    "entryRoots": 213,
-    "reachableFiles": 214,
+    "totalLinesOfCode": 91279,
+    "totalExports": 1781,
+    "entryRoots": 221,
+    "reachableFiles": 222,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 1,
-    "totalTypeOnlyImports": 233,
+    "totalTypeOnlyImports": 239,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 93,
+    "unusedExportsCount": 95,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 2,
     "totalClasses": 13,
-    "totalInterfaces": 299,
-    "totalFunctions": 696,
+    "totalInterfaces": 310,
+    "totalFunctions": 707,
     "totalTypeGuards": 14,
     "totalEnums": 0,
-    "totalConstants": 229,
-    "totalReExports": 402
+    "totalConstants": 237,
+    "totalReExports": 433
   },
   "reachability": {
     "roots": [
@@ -23857,6 +24480,7 @@
       "src/bpmn/index.ts",
       "src/newick/index.ts",
       "src/vcd/index.ts",
+      "src/dmn/index.ts",
       "src/tex/index.ts",
       "src/assets.ts",
       "src/batch.ts",
@@ -23894,6 +24518,13 @@
       "src/config.ts",
       "src/core.ts",
       "src/diagnostics.ts",
+      "src/dmn/backend-pdf.ts",
+      "src/dmn/backend-png.ts",
+      "src/dmn/backend-svg.ts",
+      "src/dmn/dot.ts",
+      "src/dmn/model.ts",
+      "src/dmn/render.ts",
+      "src/dmn/table.ts",
       "src/errors.ts",
       "src/graph/backend-json.ts",
       "src/graph/backend-pdf.ts",
@@ -24056,7 +24687,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 214,
+    "reachableCount": 222,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

@@ -69,6 +69,8 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     options: { view: "requirements" },
   }),
   bpmn: (p) => ({ type: "bpmn", source: bpmnSource(p) }),
+  "dmn diagram": (p) => ({ type: "dmn", source: dmnSource(p), options: { view: "diagram" } }),
+  "dmn table": (p) => ({ type: "dmn", source: dmnSource(p), options: { decision: "d" } }),
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
@@ -100,6 +102,21 @@ function newickSource(p: string): string {
 /** An XML attribute value that the reader decodes to the payload. A tab and a line end are references, so the name keeps them. */
 const xmlValue = (p: string): string =>
   p.replace(/[&<>"\t\r\n]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** A DMN source that puts the payload into each name of the diagram and into each text of a decision table. */
+function dmnSource(p: string): string {
+  const v = xmlValue(p);
+  return (
+    `<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" name="${v}"><inputData id="i" name="${v}"/>` +
+    `<knowledgeSource id="s" name="${v}"/><businessKnowledgeModel id="b" name="${v}"/><decision id="d" name="${v}">` +
+    `<informationRequirement><requiredInput href="#i"/></informationRequirement>` +
+    `<knowledgeRequirement><requiredKnowledge href="#b"/></knowledgeRequirement>` +
+    `<authorityRequirement><requiredAuthority href="#s"/></authorityRequirement>` +
+    `<decisionTable><input label="${v}"><inputExpression><text>${v}</text></inputExpression></input><output label="${v}" name="${v}"/>` +
+    `<annotation name="${v}"/><rule><inputEntry><text>${v}</text></inputEntry><outputEntry><text>${v}</text></outputEntry>` +
+    `<annotationEntry><text>${v}</text></annotationEntry></rule></decisionTable></decision></definitions>`
+  );
+}
 
 /** A BPMN source that puts the payload into each name that the stage draws. A payload with a character that XML forbids rejects. */
 function bpmnSource(p: string): string {
@@ -244,7 +261,7 @@ describe("the payload matrix", () => {
       expect(faults).toEqual([]);
       // The strict XML reader of the BPMN stage rejects the three payloads with a character that XML forbids, and the
       // payload that is longer than an attribute value can be.
-      expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - (stage === "bpmn" ? 4 : 3));
+      expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - (stage === "bpmn" || stage.startsWith("dmn") ? 4 : 3));
     }, LIMITS.payloadMatrixTestMs);
   }
 });

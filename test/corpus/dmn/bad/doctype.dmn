@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!DOCTYPE definitions [<!ENTITY e SYSTEM "file:///etc/hostname">]>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/">
+  <decision id="d" name="&e;"/>
+</definitions>

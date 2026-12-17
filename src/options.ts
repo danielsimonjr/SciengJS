@@ -93,6 +93,14 @@ const SYSML = {
 const NEWICK = {
   layout: oneOf(NEWICK_LAYOUTS, "The layout of the tree. `rectangular` draws each branch at the scale of its length. `cladogram` puts each leaf at the same position. The default is `rectangular`."),
 } as const;
+/** The views of a DMN render. */
+export const DMN_VIEWS = ["auto", "diagram", "table"] as const;
+/** The longest value of the option `decision` of a DMN render, in characters. */
+export const DECISION_MAX = 256;
+const DMN = {
+  decision: str(1, DECISION_MAX, "The `id` of the decision whose table the engine draws."),
+  view: oneOf(DMN_VIEWS, "The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram."),
+} as const;
 /** The longest title of a table figure, in characters. */
 export const TABLE_TITLE_MAX = 200;
 const TABLE = {
@@ -242,6 +250,11 @@ export const OPTION_TABLE = freezeDeep({
   "newick:jpeg": { ...NEWICK, ...IMAGE },
   "newick:pdf": NEWICK,
   "newick:json": NONE,
+  "dmn:svg": DMN,
+  "dmn:png": { ...DMN, scale: SCALE_CAPPED },
+  "dmn:webp": { ...DMN, ...IMAGE },
+  "dmn:jpeg": { ...DMN, ...IMAGE },
+  "dmn:pdf": DMN,
   "step:html": { linearUnit: LINEAR_UNIT },
   "step:png": { ...MODEL_PNG, linearUnit: LINEAR_UNIT },
   "step:webp": { ...MODEL_PNG, quality: QUALITY, linearUnit: LINEAR_UNIT },
