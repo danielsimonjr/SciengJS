@@ -86,6 +86,8 @@ function graphTo(s: J): CoreDoc {
   const request: Record<string, Value> = {};
   const props: J = { name: s.name, directed: s.directed };
   if (s.diagram !== undefined) { if (VIEW_SOURCES.has(src)) request[`${src}:view`] = s.diagram; else props.diagram = s.diagram; }
+  // The option root of a SysML ibd view (change 10).
+  if (s.root !== undefined) request[`${src}:root`] = s.root;
   const root = node({ type: "graph:graph", props, data: s.direction === undefined ? undefined : { "draw:direction": s.direction }, children });
   return doc(src, root, request);
 }
@@ -95,7 +97,7 @@ function graphFrom(d: CoreDoc): J {
   const keyOf = new Map<string, string>();
   for (const g of ofType(r, "graph:group")) keyOf.set(g.id!, P(g, "key"));
   const out: J = { ...envelope("graph", d) };
-  def(Object.assign(out, { name: P(r, "name"), diagram: P(r, "diagram") ?? d.request?.[`${src}:view`], direction: r.data?.["draw:direction"], directed: P(r, "directed") }));
+  def(Object.assign(out, { name: P(r, "name"), diagram: P(r, "diagram") ?? d.request?.[`${src}:view`], root: d.request?.[`${src}:root`], direction: r.data?.["draw:direction"], directed: P(r, "directed") }));
   out.nodes = ofType(r, "graph:node").map((n) => def({ id: n.id, label: P(n, "label"), kind: P(n, "kind"), members: val(P(n, "members")), attributes: attrsFrom(src, n.data, n.data !== undefined), line: lineOf(n) }));
   out.edges = ofType(r, "graph:edge").map((e) => {
     const [t, h] = ends(e);
@@ -278,7 +280,9 @@ function waveformTo(s: J): CoreDoc {
   if (s.signals.length) children.push(node({ type: "data:axis", props: { name: "cell", length: n, start: s.window.from, step: s.window.step }, derived: ["name", "length", "start", "step"] }));
   for (const g of s.signals) children.push(node({ type: "wave:signal", props: { name: g.name, path: g.path, size: g.size, wave: arr("string", [...g.wave], ["cell"]), data: g.data && arr("string", g.data, ["change"]) }, derived: ["name", "path", "size", "wave", "data"] }));
   const root = node({ type: "wave:dump", props: { timescale: s.timescale && q(s.timescale.value, s.timescale.unit), start: s.start, end: s.end }, children });
-  return doc(s.source, root, { "wave:from": s.window.from, "wave:to": s.window.to, "wave:step": s.window.step });
+  // The items of the option signals, as a list of texts (change 10).
+  const selection = s.selection === undefined ? {} : { "wave:signals": arr("string", s.selection, ["item"]) };
+  return doc(s.source, root, { "wave:from": s.window.from, "wave:to": s.window.to, "wave:step": s.window.step, ...selection });
 }
 function waveformFrom(d: CoreDoc): J {
   const scopes: J[] = [];
@@ -296,6 +300,7 @@ function waveformFrom(d: CoreDoc): J {
     timescale: ts && { value: ts.value, unit: ts.unit },
     start: P(d.root, "start"), end: P(d.root, "end"), scopes, variables,
     window: { from: d.request!["wave:from"], to: d.request!["wave:to"], step: d.request!["wave:step"] },
+    selection: val(d.request!["wave:signals"]),
     signals: ofType(d.root, "wave:signal").map((g) => def({ name: P(g, "name"), path: P(g, "path"), size: P(g, "size"), wave: (val(P(g, "wave")) as string[]).join(""), data: val(P(g, "data")) })),
   });
 }
@@ -427,7 +432,7 @@ function decisionTo(s: J): CoreDoc {
     (els[t.node]!.children ??= []).push(table);
   }
   const edges = s.edges.map((e: J) => node({ type: "graph:edge", props: { ends: [{ ref: `n${e.source}`, role: "tail" }, { ref: `n${e.target}`, role: "head" }], kind: e.kind } }));
-  return doc(s.source, node({ type: "graph:graph", props: { name: s.name }, children: [...els, ...edges] }));
+  return doc(s.source, node({ type: "graph:graph", props: { name: s.name }, children: [...els, ...edges] }), s.decision === undefined ? undefined : { "dmn:decision": s.decision });
 }
 function decisionFrom(d: CoreDoc): J {
   const r = d.root;
@@ -453,7 +458,7 @@ function decisionFrom(d: CoreDoc): J {
     }
   });
   return def({
-    ...envelope("decision", d), name: P(r, "name"),
+    ...envelope("decision", d), name: P(r, "name"), decision: d.request?.["dmn:decision"],
     nodes: nodes.map((n) => def({ id: P(n, "key"), name: P(n, "label"), kind: P(n, "kind") })),
     edges: ofType(r, "graph:edge").map((e) => ({ source: index.get(ends(e)[0]!.ref), target: index.get(ends(e)[1]!.ref), kind: P(e, "kind") })),
     tables,

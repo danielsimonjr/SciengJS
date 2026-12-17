@@ -454,3 +454,9 @@ The concept matrix lists 11 concepts that the hypotheses do not cover. The table
 - The units are free texts. The check does not test a unit vocabulary.
 - The "no cheating" walk matches by value, so the walk is a lower bound. The lossless return proves the leaves that become structure.
 - The prototype makes some choices that a design can make in another way. Examples are the CAD kinds in `geom`, a trace as a relation and one element for each atom.
+
+## Later changes
+
+The engine now writes the three options of change 10: `decision` of DMN, `selection` (the items of `signals`) of VCD and `root` of a SysML `ibd` view. The trial puts each one in the `request` part: `dmn:decision`, `wave:signals` as a list of texts, and `sysml:root`. A new run of `run-all.sh` gives 177 of 177 for each of the three checks again.
+
+The check is not part of CI. A change of a schema can thus break the trial with no failed check. Phase R1 (#278) records this risk.
