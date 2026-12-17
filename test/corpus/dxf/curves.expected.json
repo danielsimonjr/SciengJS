@@ -1,0 +1,48 @@
+{
+  "schema": "drawing",
+  "version": 1,
+  "source": "dxf",
+  "units": {
+    "code": 0,
+    "name": "unitless"
+  },
+  "layers": [
+    {
+      "name": "0",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 7
+    }
+  ],
+  "blocks": [],
+  "entities": [
+    {
+      "kind": "ARC",
+      "count": 3
+    },
+    {
+      "kind": "ELLIPSE",
+      "count": 2
+    },
+    {
+      "kind": "LWPOLYLINE",
+      "count": 1
+    },
+    {
+      "kind": "POLYLINE",
+      "count": 1
+    }
+  ],
+  "skipped": [],
+  "bounds": {
+    "min": [
+      -10,
+      -20.00000000000001
+    ],
+    "max": [
+      172,
+      20
+    ]
+  }
+}

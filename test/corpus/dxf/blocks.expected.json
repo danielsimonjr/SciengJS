@@ -1,0 +1,63 @@
+{
+  "schema": "drawing",
+  "version": 1,
+  "source": "dxf",
+  "units": {
+    "code": 0,
+    "name": "unitless"
+  },
+  "layers": [
+    {
+      "name": "0",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 0
+    },
+    {
+      "name": "frame",
+      "colour": 5,
+      "on": true,
+      "frozen": false,
+      "entities": 4
+    },
+    {
+      "name": "bolts",
+      "colour": 1,
+      "on": true,
+      "frozen": false,
+      "entities": 3
+    }
+  ],
+  "blocks": [
+    {
+      "name": "bolt",
+      "entities": 3
+    },
+    {
+      "name": "flange",
+      "entities": 5
+    },
+    {
+      "name": "corner",
+      "entities": 1
+    }
+  ],
+  "entities": [
+    {
+      "kind": "INSERT",
+      "count": 7
+    }
+  ],
+  "skipped": [],
+  "bounds": {
+    "min": [
+      -1.7763568394002505e-15,
+      0
+    ],
+    "max": [
+      130,
+      45
+    ]
+  }
+}

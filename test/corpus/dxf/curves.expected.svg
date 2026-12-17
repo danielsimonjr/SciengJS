@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="201" viewBox="0 0 800 201">
+<rect width="800" height="201" fill="#fff"/>
+<path d="M142.59 100.5C142.59 53.89 104.81 16.1 58.2 16.1" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89.85 155.32C109.43 144.01 121.49 123.11 121.49 100.5C121.49 77.89 109.43 56.99 89.85 45.68" fill="none" stroke="#0000ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 100.5C16 123.81 34.89 142.7 58.2 142.7" fill="none" stroke="#ff0000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M416.88 100.5C416.88 77.19 369.65 58.3 311.38 58.3C253.12 58.3 205.89 77.19 205.89 100.5C205.89 123.81 253.12 142.7 311.38 142.7C369.65 142.7 416.88 123.81 416.88 100.5Z" fill="none" stroke="#00ff00" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353.58 58.3C341.93 46.65 313.59 56.1 290.29 79.4C266.98 102.71 257.53 131.05 269.19 142.7" fill="none" stroke="#ff00ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480.18 184.9C503.48 184.9 522.37 166 522.37 142.7C522.37 119.39 503.48 100.5 480.18 100.5C456.87 100.5 437.98 81.61 437.98 58.3C437.98 35 456.87 16.1 480.18 16.1C490.14 29.39 505.77 37.2 522.37 37.2C538.98 37.2 554.61 29.39 564.57 16.1" fill="none" stroke="#00ffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606.77 184.9L733.36 184.9C764.53 168.27 784 135.82 784 100.5C784 65.18 764.53 32.73 733.36 16.1L606.77 16.1C640.53 67.3 640.53 133.7 606.77 184.9Z" fill="none" stroke="#ffff00" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

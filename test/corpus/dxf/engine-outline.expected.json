@@ -1,0 +1,36 @@
+{
+  "schema": "drawing",
+  "version": 1,
+  "source": "dxf",
+  "units": {
+    "code": 0,
+    "name": "unitless"
+  },
+  "layers": [
+    {
+      "name": "0",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 2
+    }
+  ],
+  "blocks": [],
+  "entities": [
+    {
+      "kind": "POLYLINE",
+      "count": 2
+    }
+  ],
+  "skipped": [],
+  "bounds": {
+    "min": [
+      -20,
+      -10
+    ],
+    "max": [
+      20,
+      10
+    ]
+  }
+}

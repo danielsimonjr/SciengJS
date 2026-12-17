@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -180,6 +180,14 @@ const checkNetworkSource = (format: "graphml" | "gexf"): StageCheck => async (so
   selectLabel(graph);
 };
 
+/** The DXF reader and the block expansion read the source, with each layer. The reader stops at the first fault. The check draws nothing. */
+const checkDxfSource: StageCheck = async (source, _limits, findings) => {
+  const { readDxf } = await import("../dxf/reader.ts");
+  const { expandDrawing } = await import("../dxf/expand.ts");
+  const drawing = readDxf(source);
+  findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+};
+
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
 const checkCadSource: StageCheck = async (source, limits) => {
   const { parseCadDocument } = await import("../mesh/cad-document.ts");
@@ -230,6 +238,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   dmn: checkDmnSource,
   graphml: checkNetworkSource("graphml"),
   gexf: checkNetworkSource("gexf"),
+  dxf: checkDxfSource,
   cad: checkCadSource,
   ipynb: checkNotebookSource,
   xyz: checkMoleculeSource("xyz"),

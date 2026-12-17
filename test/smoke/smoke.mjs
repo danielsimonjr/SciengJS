@@ -239,6 +239,21 @@ if (newickTree.schema !== "tree" || newickTree.nodes.length !== 5 || newickTree.
 if (STRUCTURE_SCHEMAS.tree.properties.schema.const !== "tree") throw new Error("the package did not ship the tree schema");
 const newickCheck = await check({ type: "newick", source: "(A,\\n B C);" }, {});
 if (newickCheck.diagnostics.length !== 1 || newickCheck.diagnostics[0].code !== "E_INPUT" || newickCheck.diagnostics[0].line !== 2 || newickCheck.diagnostics[0].column !== 4) throw new Error("check of newick returned " + JSON.stringify(newickCheck));
+const dxf = await import("@danielsimonjr/sciengjs/dxf");
+if (typeof dxf.readDxf !== "function" || typeof dxf.renderDxfSvg !== "function") throw new Error("the dxf subpath did not load");
+const dxfSource = ["0", "SECTION", "2", "ENTITIES", "0", "LINE", "8", "walls", "10", "0", "20", "0", "11", "100", "21", "50", "0", "TEXT", "10", "0", "20", "60", "40", "5", "1", "45%%d", "0", "HATCH", "0", "ENDSEC", "0", "EOF", ""].join("\\n");
+const dxfSvg = await render({ type: "dxf", source: dxfSource, format: "svg", options: { width: 400, layers: "walls,0" } }, {});
+if (!new TextDecoder().decode(dxfSvg.bytes).includes(">45\\u00b0</text>") || dxfSvg.warnings.length !== 1) throw new Error("dxf to svg returned no text or no warning for the hatch");
+const dxfPng = await render({ type: "dxf", source: dxfSource, format: "png" }, {});
+if (dxfPng.bytes[1] !== 0x50 || dxfPng.bytes[2] !== 0x4e) throw new Error("dxf to png returned no png");
+const dxfJson = JSON.parse(new TextDecoder().decode((await render({ type: "dxf", source: dxfSource, format: "json" }, {})).bytes));
+if (dxfJson.schema !== "drawing" || dxfJson.layers.length !== 2 || dxfJson.skipped[0].kind !== "HATCH") throw new Error("dxf to json returned " + JSON.stringify(dxfJson));
+if (STRUCTURE_SCHEMAS.drawing.properties.schema.const !== "drawing") throw new Error("the package did not ship the drawing schema");
+const dxfCheck = await check({ type: "dxf", source: dxfSource.replace("100", "wide") }, {});
+if (dxfCheck.diagnostics.length !== 1 || dxfCheck.diagnostics[0].code !== "E_INPUT" || dxfCheck.diagnostics[0].line !== 13) throw new Error("check of dxf returned " + JSON.stringify(dxfCheck));
+const dxfOfCad = await render({ type: "cad", source: JSON.stringify({ version: 1, model: { type: "cube", size: [40, 30, 10] } }), format: "dxf" }, {});
+const backJson = JSON.parse(new TextDecoder().decode((await render({ type: "dxf", source: new TextDecoder().decode(dxfOfCad.bytes), format: "json" }, {})).bytes));
+if (backJson.entities[0].kind !== "POLYLINE" || backJson.bounds.max[0] - backJson.bounds.min[0] !== 40) throw new Error("the dxf of the engine did not read again: " + JSON.stringify(backJson));
 const dmn = await import("@danielsimonjr/sciengjs/dmn");
 if (typeof dmn.readDmn !== "function" || typeof dmn.drawDmnTable !== "function") throw new Error("the dmn subpath did not load");
 const dmnSource = '<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><inputData id="i" name="Order"/><decision id="d" name="Rate"><informationRequirement><requiredInput href="#i"/></informationRequirement><decisionTable><output name="rate"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule></decisionTable></decision></definitions>';
@@ -450,7 +465,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 68) throw new Error("capabilities must report 68 webp and jpeg pairs, got " + images.length);
+if (images.length !== 70) throw new Error("capabilities must report 70 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

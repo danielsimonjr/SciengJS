@@ -1,0 +1,2612 @@
+{
+  "mutants": [
+    {
+      "id": "dg-1",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const dx = x2 - x1;",
+      "replacement": "  const dx = x2 + x1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-2",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const dy = y2 - y1;",
+      "replacement": "  const dy = y2 + y1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-3",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const offset = (1 - bulge * bulge) / (4 * bulge);",
+      "replacement": "  const offset = (1 + bulge * bulge) / (4 * bulge);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-4",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const offset = (1 - bulge * bulge) / (4 * bulge);",
+      "replacement": "  const offset = (1 - bulge / bulge) / (4 * bulge);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-5",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const offset = (1 - bulge * bulge) / (4 * bulge);",
+      "replacement": "  const offset = (1 - bulge * bulge) / (4 / bulge);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-6",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const offset = (1 - bulge * bulge) / (4 * bulge);",
+      "replacement": "  const offset = (1 - bulge * bulge) * (4 * bulge);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-7",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const offset = (1 - bulge * bulge) / (4 * bulge);",
+      "replacement": "  const offset = (2 - bulge * bulge) / (4 * bulge);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-8",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const offset = (1 - bulge * bulge) / (4 * bulge);",
+      "replacement": "  const offset = (1 - bulge * bulge) / (5 * bulge);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-9",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cx = (x1 + x2) / 2 - dy * offset;",
+      "replacement": "  const cx = (x1 - x2) / 2 - dy * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-10",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cx = (x1 + x2) / 2 - dy * offset;",
+      "replacement": "  const cx = (x1 + x2) / 2 + dy * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-11",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cx = (x1 + x2) / 2 - dy * offset;",
+      "replacement": "  const cx = (x1 + x2) / 2 - dy / offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-12",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cx = (x1 + x2) / 2 - dy * offset;",
+      "replacement": "  const cx = (x1 + x2) * 2 - dy * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-13",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cx = (x1 + x2) / 2 - dy * offset;",
+      "replacement": "  const cx = (x1 + x2) / 3 - dy * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-14",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cy = (y1 + y2) / 2 + dx * offset;",
+      "replacement": "  const cy = (y1 - y2) / 2 + dx * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-15",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cy = (y1 + y2) / 2 + dx * offset;",
+      "replacement": "  const cy = (y1 + y2) / 2 - dx * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-16",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cy = (y1 + y2) / 2 + dx * offset;",
+      "replacement": "  const cy = (y1 + y2) / 2 + dx / offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-17",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cy = (y1 + y2) / 2 + dx * offset;",
+      "replacement": "  const cy = (y1 + y2) * 2 + dx * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-18",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cy = (y1 + y2) / 2 + dx * offset;",
+      "replacement": "  const cy = (y1 + y2) / 3 + dx * offset;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-19",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "replacement": "  return { cx, cy, r: Math.hypot(x1 + cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "equivalent": null
+    },
+    {
+      "id": "dg-20",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "replacement": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 + cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "equivalent": null
+    },
+    {
+      "id": "dg-21",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "replacement": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 + cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "equivalent": null
+    },
+    {
+      "id": "dg-22",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "replacement": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 + cx), sweep: 4 * Math.atan(bulge) };",
+      "equivalent": null
+    },
+    {
+      "id": "dg-23",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "replacement": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 / Math.atan(bulge) };",
+      "equivalent": null
+    },
+    {
+      "id": "dg-24",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 4 * Math.atan(bulge) };",
+      "replacement": "  return { cx, cy, r: Math.hypot(x1 - cx, y1 - cy), start: Math.atan2(y1 - cy, x1 - cx), sweep: 5 * Math.atan(bulge) };",
+      "equivalent": null
+    },
+    {
+      "id": "dg-25",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const sweep = (((end - start) % turn) + turn) % turn;",
+      "replacement": "  const sweep = (((end - start) % turn) - turn) % turn;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-26",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const sweep = (((end - start) % turn) + turn) % turn;",
+      "replacement": "  const sweep = (((end + start) % turn) + turn) % turn;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-27",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return sweep === 0 ? turn : sweep;",
+      "replacement": "  return sweep !== 0 ? turn : sweep;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-28",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return sweep === 0 ? turn : sweep;",
+      "replacement": "  return sweep === 1 ? turn : sweep;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-29",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) + 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-30",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) * (Math.PI / 2) - 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-31",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI * 2) - 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-32",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.min(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-33",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(1, Math.floor(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-34",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(2, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-35",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 3) - 1e-9));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-36",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-9));",
+      "replacement": "  const pieces = Math.max(1, Math.ceil(Math.abs(sweep) / (Math.PI / 2) - 1e-10));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-37",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const step = sweep / pieces;",
+      "replacement": "  const step = sweep * pieces;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-38",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const k = (4 / 3) * Math.tan(step / 4);",
+      "replacement": "  const k = (4 / 3) / Math.tan(step / 4);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-39",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const k = (4 / 3) * Math.tan(step / 4);",
+      "replacement": "  const k = (4 * 3) * Math.tan(step / 4);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-40",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const k = (4 / 3) * Math.tan(step / 4);",
+      "replacement": "  const k = (4 / 3) * Math.tan(step * 4);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-41",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const k = (4 / 3) * Math.tan(step / 4);",
+      "replacement": "  const k = (5 / 3) * Math.tan(step / 4);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-42",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const k = (4 / 3) * Math.tan(step / 4);",
+      "replacement": "  const k = (4 / 4) * Math.tan(step / 4);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-43",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const k = (4 / 3) * Math.tan(step / 4);",
+      "replacement": "  const k = (4 / 3) * Math.tan(step / 5);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-44",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  for (let piece = 0; piece < pieces; piece += 1) {",
+      "replacement": "  for (let piece = 0; piece <= pieces; piece += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-45",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  for (let piece = 0; piece < pieces; piece += 1) {",
+      "replacement": "  for (let piece = 1; piece < pieces; piece += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-46",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  for (let piece = 0; piece < pieces; piece += 1) {",
+      "replacement": "  for (let piece = 0; piece < pieces; piece += 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-47",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const t0 = start + piece * step;",
+      "replacement": "    const t0 = start - piece * step;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-48",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const t0 = start + piece * step;",
+      "replacement": "    const t0 = start + piece / step;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-49",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const t1 = t0 + step;",
+      "replacement": "    const t1 = t0 - step;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-50",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const c0 = Math.cos(t0);",
+      "replacement": "    const c0 = Math.sin(t0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-51",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const s0 = Math.sin(t0);",
+      "replacement": "    const s0 = Math.cos(t0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-52",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const c1 = Math.cos(t1);",
+      "replacement": "    const c1 = Math.sin(t1);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-53",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const s1 = Math.sin(t1);",
+      "replacement": "    const s1 = Math.cos(t1);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-54",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x0 = cx + ux * c0 + vx * s0;",
+      "replacement": "    const x0 = cx - ux * c0 + vx * s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-55",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x0 = cx + ux * c0 + vx * s0;",
+      "replacement": "    const x0 = cx + ux * c0 - vx * s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-56",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x0 = cx + ux * c0 + vx * s0;",
+      "replacement": "    const x0 = cx + ux / c0 + vx * s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-57",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x0 = cx + ux * c0 + vx * s0;",
+      "replacement": "    const x0 = cx + ux * c0 + vx / s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-58",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y0 = cy + uy * c0 + vy * s0;",
+      "replacement": "    const y0 = cy - uy * c0 + vy * s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-59",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y0 = cy + uy * c0 + vy * s0;",
+      "replacement": "    const y0 = cy + uy * c0 - vy * s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-60",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y0 = cy + uy * c0 + vy * s0;",
+      "replacement": "    const y0 = cy + uy / c0 + vy * s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-61",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y0 = cy + uy * c0 + vy * s0;",
+      "replacement": "    const y0 = cy + uy * c0 + vy / s0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-62",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x3 = cx + ux * c1 + vx * s1;",
+      "replacement": "    const x3 = cx - ux * c1 + vx * s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-63",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x3 = cx + ux * c1 + vx * s1;",
+      "replacement": "    const x3 = cx + ux * c1 - vx * s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-64",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x3 = cx + ux * c1 + vx * s1;",
+      "replacement": "    const x3 = cx + ux / c1 + vx * s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-65",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const x3 = cx + ux * c1 + vx * s1;",
+      "replacement": "    const x3 = cx + ux * c1 + vx / s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-66",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y3 = cy + uy * c1 + vy * s1;",
+      "replacement": "    const y3 = cy - uy * c1 + vy * s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-67",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y3 = cy + uy * c1 + vy * s1;",
+      "replacement": "    const y3 = cy + uy * c1 - vy * s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-68",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y3 = cy + uy * c1 + vy * s1;",
+      "replacement": "    const y3 = cy + uy / c1 + vy * s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-69",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const y3 = cy + uy * c1 + vy * s1;",
+      "replacement": "    const y3 = cy + uy * c1 + vy / s1;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-70",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 - k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-71",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 - k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-72",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 + ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-73",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 + uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-74",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 + k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-75",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 + ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-76",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 + k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-77",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 + uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-78",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k / (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-79",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx / c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-80",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux / s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-81",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k / (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-82",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy / c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-83",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy / s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-84",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k / (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-85",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx / c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-86",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux / s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-87",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k / (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-88",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy / c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-89",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy / s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-90",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    curves.push([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "replacement": "    curves.unshift([x0 + k * (vx * c0 - ux * s0), y0 + k * (vy * c0 - uy * s0), x3 - k * (vx * c1 - ux * s1), y3 - k * (vy * c1 - uy * s1), x3, y3]);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-91",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  let low = Math.min(p0, p3);",
+      "replacement": "  let low = Math.max(p0, p3);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-92",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  let high = Math.max(p0, p3);",
+      "replacement": "  let high = Math.min(p0, p3);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-93",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 - 3 * p2 - 3 * p1 - p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-94",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 + 3 * p2 + 3 * p1 - p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-95",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 - 3 * p2 + 3 * p1 + p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-96",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 - 3 / p2 + 3 * p1 - p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-97",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 - 3 * p2 + 3 / p1 - p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-98",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 - 4 * p2 + 3 * p1 - p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-99",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = p3 - 3 * p2 + 3 * p1 - p0;",
+      "replacement": "  const a = p3 - 3 * p2 + 4 * p1 - p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-100",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = 2 * (p2 - 2 * p1 + p0);",
+      "replacement": "  const b = 2 * (p2 - 2 * p1 - p0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-101",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = 2 * (p2 - 2 * p1 + p0);",
+      "replacement": "  const b = 2 * (p2 + 2 * p1 + p0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-102",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = 2 * (p2 - 2 * p1 + p0);",
+      "replacement": "  const b = 2 / (p2 - 2 * p1 + p0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-103",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = 2 * (p2 - 2 * p1 + p0);",
+      "replacement": "  const b = 2 * (p2 - 2 / p1 + p0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-104",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = 2 * (p2 - 2 * p1 + p0);",
+      "replacement": "  const b = 3 * (p2 - 2 * p1 + p0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-105",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = 2 * (p2 - 2 * p1 + p0);",
+      "replacement": "  const b = 2 * (p2 - 3 * p1 + p0);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-106",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const c = p1 - p0;",
+      "replacement": "  const c = p1 + p0;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-107",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  if (a === 0) {",
+      "replacement": "  if (a !== 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-108",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  if (a === 0) {",
+      "replacement": "  if (a === 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-109",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (b !== 0) roots.push(-c / b);",
+      "replacement": "    if (b === 0) roots.push(-c / b);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-110",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (b !== 0) roots.push(-c / b);",
+      "replacement": "    if (b !== 0) roots.push(-c * b);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-111",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (b !== 0) roots.push(-c / b);",
+      "replacement": "    if (b !== 0) roots.unshift(-c / b);",
+      "equivalent": "The sequence of the roots has no effect: the loop after it widens the range with each root."
+    },
+    {
+      "id": "dg-112",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (b !== 0) roots.push(-c / b);",
+      "replacement": "    if (b !== 1) roots.push(-c / b);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-113",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const root = Math.sqrt(b * b - 4 * a * c);",
+      "replacement": "    const root = Math.sqrt(b * b + 4 * a * c);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-114",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const root = Math.sqrt(b * b - 4 * a * c);",
+      "replacement": "    const root = Math.sqrt(b / b - 4 * a * c);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-115",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const root = Math.sqrt(b * b - 4 * a * c);",
+      "replacement": "    const root = Math.sqrt(b * b - 4 / a * c);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-116",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const root = Math.sqrt(b * b - 4 * a * c);",
+      "replacement": "    const root = Math.sqrt(b * b - 4 * a / c);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-117",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    const root = Math.sqrt(b * b - 4 * a * c);",
+      "replacement": "    const root = Math.sqrt(b * b - 5 * a * c);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-118",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b - root) / (2 * a), (-b - root) / (2 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-119",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) / (2 * a), (-b + root) / (2 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-120",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) / (2 / a), (-b - root) / (2 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-121",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 / a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-122",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) * (2 * a), (-b - root) / (2 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-123",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) / (2 * a), (-b - root) * (2 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-124",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.unshift((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "equivalent": "The sequence of the roots has no effect: the loop after it widens the range with each root."
+    },
+    {
+      "id": "dg-125",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) / (3 * a), (-b - root) / (2 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-126",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    roots.push((-b + root) / (2 * a), (-b - root) / (2 * a));",
+      "replacement": "    roots.push((-b + root) / (2 * a), (-b - root) / (3 * a));",
+      "equivalent": null
+    },
+    {
+      "id": "dg-127",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (t > 0 && t < 1) {",
+      "replacement": "    if (t >= 0 && t < 1) {",
+      "equivalent": "At t = 0 the value is the first control value, and the range starts with it."
+    },
+    {
+      "id": "dg-128",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (t > 0 && t < 1) {",
+      "replacement": "    if (t > 0 && t <= 1) {",
+      "equivalent": "At t = 1 the value is the last control value, and the range starts with it."
+    },
+    {
+      "id": "dg-129",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (t > 0 && t < 1) {",
+      "replacement": "    if (t > 0 || t < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-130",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (t > 0 && t < 1) {",
+      "replacement": "    if (t > 1 && t < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-131",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "    if (t > 0 && t < 1) {",
+      "replacement": "    if (t > 0 && t < 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "dg-132",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const u = 1 - t;",
+      "replacement": "      const u = 1 + t;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-133",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const u = 1 - t;",
+      "replacement": "      const u = 2 - t;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-134",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 - 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-135",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 - 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-136",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 - t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-137",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u / u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-138",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u / u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-139",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u / p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-140",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 / u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-141",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u / u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-142",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u / t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-143",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t / p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-144",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 / u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-145",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u / t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-146",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t / t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-147",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t / p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-148",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t / t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-149",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t / t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-150",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t / p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-151",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 4 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-152",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;",
+      "replacement": "      const value = u * u * u * p0 + 3 * u * u * t * p1 + 4 * u * t * t * p2 + t * t * t * p3;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-153",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      low = Math.min(low, value);",
+      "replacement": "      low = Math.max(low, value);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-154",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "      high = Math.max(high, value);",
+      "replacement": "      high = Math.min(high, value);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-155",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];",
+      "replacement": "export const IDENTITY: Matrix = [2, 0, 0, 1, 0, 0];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-156",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];",
+      "replacement": "export const IDENTITY: Matrix = [1, 1, 0, 1, 0, 0];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-157",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];",
+      "replacement": "export const IDENTITY: Matrix = [1, 0, 1, 1, 0, 0];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-158",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];",
+      "replacement": "export const IDENTITY: Matrix = [1, 0, 0, 2, 0, 0];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-159",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];",
+      "replacement": "export const IDENTITY: Matrix = [1, 0, 0, 1, 1, 0];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-160",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];",
+      "replacement": "export const IDENTITY: Matrix = [1, 0, 0, 1, 0, 1];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-161",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p - c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-162",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p - d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-163",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r - c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-164",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r - d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-165",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t - c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-166",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u - e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-167",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t - d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-168",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u - f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-169",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a / p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-170",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c / q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-171",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b / p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-172",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d / q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-173",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a / r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-174",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c / s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-175",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b / r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-176",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d / s, a * t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-177",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a / t + c * u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-178",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c / u + e, b * t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-179",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b / t + d * u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-180",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d * u + f];",
+      "replacement": "  return [a * p + c * q, b * p + d * q, a * r + c * s, b * r + d * s, a * t + c * u + e, b * t + d / u + f];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-181",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const angle = (degrees * Math.PI) / 180;",
+      "replacement": "  const angle = (degrees / Math.PI) / 180;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-182",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const angle = (degrees * Math.PI) / 180;",
+      "replacement": "  const angle = (degrees * Math.PI) * 180;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-183",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const angle = (degrees * Math.PI) / 180;",
+      "replacement": "  const angle = (degrees * Math.PI) / 181;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-184",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const cos = Math.cos(angle);",
+      "replacement": "  const cos = Math.sin(angle);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-185",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const sin = Math.sin(angle);",
+      "replacement": "  const sin = Math.cos(angle);",
+      "equivalent": null
+    },
+    {
+      "id": "dg-186",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const a = cos * sx;",
+      "replacement": "  const a = cos / sx;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-187",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const b = sin * sx;",
+      "replacement": "  const b = sin / sx;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-188",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const c = -sin * sy;",
+      "replacement": "  const c = -sin / sy;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-189",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  const d = cos * sy;",
+      "replacement": "  const d = cos / sy;",
+      "equivalent": null
+    },
+    {
+      "id": "dg-190",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x - cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-191",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y - sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-192",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX - cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-193",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX + sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-194",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY + a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-195",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX + c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-196",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY + b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-197",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX + d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-198",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos / cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-199",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin / cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-200",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a / baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-201",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c / baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-202",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin / cellX + cos * cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-203",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos / cellY - b * baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-204",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b / baseX - d * baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dg-205",
+      "file": "src/dxf/geometry.ts",
+      "test": "test/unit/dxf-geometry.test.ts",
+      "original": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d * baseY];",
+      "replacement": "  return [a, b, c, d, x + cos * cellX - sin * cellY - a * baseX - c * baseY, y + sin * cellX + cos * cellY - b * baseX - d / baseY];",
+      "equivalent": null
+    },
+    {
+      "id": "dd-1",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "export const DXF_MARGIN = 16;",
+      "replacement": "export const DXF_MARGIN = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-2",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "export const DXF_DEFAULT_WIDTH = 800;",
+      "replacement": "export const DXF_DEFAULT_WIDTH = 801;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-3",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "export const DXF_MIN_SIDE = 64;",
+      "replacement": "export const DXF_MIN_SIDE = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-4",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "export const DXF_MAX_SIDE = 8192;",
+      "replacement": "export const DXF_MAX_SIDE = 8193;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-5",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "const CHAR_WIDTH = 0.6;",
+      "replacement": "const CHAR_WIDTH = 1.6;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-6",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (shapes.length === 0) return undefined;",
+      "replacement": "  if (shapes.length !== 0) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-7",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (shapes.length === 0) return undefined;",
+      "replacement": "  if (shapes.length === 1) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-8",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    box.minX = Math.min(box.minX, x);",
+      "replacement": "    box.minX = Math.max(box.minX, x);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-9",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    box.maxX = Math.max(box.maxX, x);",
+      "replacement": "    box.maxX = Math.min(box.maxX, x);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-10",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    box.minY = Math.min(box.minY, y);",
+      "replacement": "    box.minY = Math.max(box.minY, y);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-11",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    box.maxY = Math.max(box.maxY, y);",
+      "replacement": "    box.maxY = Math.min(box.maxY, y);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-12",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    box.maxY = Math.max(box.maxY, y);\n  };\n  for (const shape of shapes) {\n    if (shape.kind === \"text\") {",
+      "replacement": "    box.maxY = Math.max(box.maxY, y);\n  };\n  for (const shape of shapes) {\n    if (shape.kind !== \"text\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-13",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      const along = CHAR_WIDTH * shape.height * shape.text.length;",
+      "replacement": "      const along = CHAR_WIDTH / shape.height * shape.text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-14",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      const along = CHAR_WIDTH * shape.height * shape.text.length;",
+      "replacement": "      const along = CHAR_WIDTH * shape.height / shape.text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-15",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      const cos = Math.cos(shape.angle);",
+      "replacement": "      const cos = Math.sin(shape.angle);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-16",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      const sin = Math.sin(shape.angle);",
+      "replacement": "      const sin = Math.cos(shape.angle);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-17",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
+      "replacement": "      add(shape.x - cos * along, shape.y + sin * along);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-18",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
+      "replacement": "      add(shape.x + cos * along, shape.y - sin * along);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-19",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
+      "replacement": "      add(shape.x + cos / along, shape.y + sin * along);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-20",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
+      "replacement": "      add(shape.x + cos * along, shape.y + sin / along);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-21",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
+      "replacement": "      add(shape.x - sin * shape.height, shape.y - cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-22",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
+      "replacement": "      add(shape.x + sin * shape.height, shape.y + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-23",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
+      "replacement": "      add(shape.x - sin / shape.height, shape.y + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-24",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
+      "replacement": "      add(shape.x - sin * shape.height, shape.y + cos / shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-25",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x - cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-26",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y - sin * along + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-27",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along - cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-28",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos * along + sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-29",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos / along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-30",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos * along - sin / shape.height, shape.y + sin * along + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-31",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin / along + cos * shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-32",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos / shape.height);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-33",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      if (curve.length === 6) {",
+      "replacement": "      if (curve.length !== 6) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-34",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      if (curve.length === 6) {",
+      "replacement": "      if (curve.length === 7) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-35",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "        add(xs[0], ys[0]);",
+      "replacement": "        add(xs[1], ys[0]);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-36",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "        add(xs[0], ys[0]);",
+      "replacement": "        add(xs[0], ys[1]);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-37",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "        add(xs[1], ys[1]);",
+      "replacement": "        add(xs[2], ys[1]);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-38",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "        add(xs[1], ys[1]);",
+      "replacement": "        add(xs[1], ys[2]);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-39",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      x = curve[curve.length - 2] as number;",
+      "replacement": "      x = curve[curve.length + 2] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-40",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      x = curve[curve.length - 2] as number;",
+      "replacement": "      x = curve[curve.length - 3] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-41",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      y = curve[curve.length - 1] as number;",
+      "replacement": "      y = curve[curve.length + 1] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-42",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      y = curve[curve.length - 1] as number;",
+      "replacement": "      y = curve[curve.length - 2] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-43",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "replacement": "  if (box === undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-44",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "replacement": "  if (box !== undefined && !(Number.isFinite(box.maxX + box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-45",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "replacement": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY + box.minY))) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-46",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "replacement": "  if (box !== undefined || !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-47",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) && Number.isFinite(box.maxY - box.minY))) {",
+      "replacement": "  if (box !== undefined && !(Number.isFinite(box.maxX - box.minX) || Number.isFinite(box.maxY - box.minY))) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-48",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
+      "replacement": "const fmt = (value: number): string => String(Math.round(value / 100) / 100);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-49",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
+      "replacement": "const fmt = (value: number): string => String(Math.round(value * 100) * 100);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-50",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
+      "replacement": "const fmt = (value: number): string => String(Math.round(value * 101) / 100);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-51",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
+      "replacement": "const fmt = (value: number): string => String(Math.round(value * 100) / 101);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-52",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (box === undefined) throw new RenderError(\"E_INPUT\", \"the drawing has no entity to draw\");",
+      "replacement": "  if (box !== undefined) throw new RenderError(\"E_INPUT\", \"the drawing has no entity to draw\");",
+      "equivalent": null
+    },
+    {
+      "id": "dd-53",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const wide = box.maxX - box.minX;",
+      "replacement": "  const wide = box.maxX + box.minX;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-54",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const high = box.maxY - box.minY;",
+      "replacement": "  const high = box.maxY + box.minY;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-55",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const width = page.width ?? DXF_DEFAULT_WIDTH;",
+      "replacement": "  const width = page.width && DXF_DEFAULT_WIDTH;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-56",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const innerWidth = width - 2 * DXF_MARGIN;",
+      "replacement": "  const innerWidth = width + 2 * DXF_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-57",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const innerWidth = width - 2 * DXF_MARGIN;",
+      "replacement": "  const innerWidth = width - 2 / DXF_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-58",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const innerWidth = width - 2 * DXF_MARGIN;",
+      "replacement": "  const innerWidth = width - 3 * DXF_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-59",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (height === undefined) {",
+      "replacement": "  if (height !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-60",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide >= 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-61",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) - 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-62",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) / innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-63",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 / DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-64",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high * wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-65",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.max(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-66",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.min(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-67",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.floor((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-68",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 1 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-69",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 2 * DXF_MARGIN)) : width;",
+      "replacement": "    height = wide > 0 ? Math.min(DXF_MAX_SIDE, Math.max(DXF_MIN_SIDE, Math.ceil((high / wide) * innerWidth) + 3 * DXF_MARGIN)) : width;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-70",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const innerHeight = height - 2 * DXF_MARGIN;",
+      "replacement": "  const innerHeight = height + 2 * DXF_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-71",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const innerHeight = height - 2 * DXF_MARGIN;",
+      "replacement": "  const innerHeight = height - 2 / DXF_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-72",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const innerHeight = height - 2 * DXF_MARGIN;",
+      "replacement": "  const innerHeight = height - 3 * DXF_MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-73",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.min(wide >= 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "equivalent": "A width of 0 gives a division by 0, and the result is Infinity as in the other branch."
+    },
+    {
+      "id": "dd-74",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high >= 0 ? innerHeight / high : Infinity);",
+      "equivalent": "A height of 0 gives a division by 0, and the result is Infinity as in the other branch."
+    },
+    {
+      "id": "dd-75",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.min(wide > 0 ? innerWidth * wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-76",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight * high : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-77",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.max(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-78",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.min(wide > 1 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-79",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 0 ? innerHeight / high : Infinity);",
+      "replacement": "  let scale = Math.min(wide > 0 ? innerWidth / wide : Infinity, high > 1 ? innerHeight / high : Infinity);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-80",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (!Number.isFinite(scale)) scale = 1;",
+      "replacement": "  if (!Number.isFinite(scale)) scale = 2;",
+      "equivalent": "The scale is not finite only when the box has no width and no height. Each point is then at the least corner, and the scale multiplies a distance of 0."
+    },
+    {
+      "id": "dd-81",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const left = (width - wide * scale) / 2;",
+      "replacement": "  const left = (width + wide * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-82",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const left = (width - wide * scale) / 2;",
+      "replacement": "  const left = (width - wide / scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-83",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const left = (width - wide * scale) / 2;",
+      "replacement": "  const left = (width - wide * scale) * 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-84",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const left = (width - wide * scale) / 2;",
+      "replacement": "  const left = (width - wide * scale) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-85",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const top = (height - high * scale) / 2;",
+      "replacement": "  const top = (height + high * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-86",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const top = (height - high * scale) / 2;",
+      "replacement": "  const top = (height - high / scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-87",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const top = (height - high * scale) / 2;",
+      "replacement": "  const top = (height - high * scale) * 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-88",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const top = (height - high * scale) / 2;",
+      "replacement": "  const top = (height - high * scale) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-89",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  out.push(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${width}\" height=\"${height}\" viewBox=\"0 0 ${width} ${height}\">`);",
+      "replacement": "  out.unshift(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${width}\" height=\"${height}\" viewBox=\"0 0 ${width} ${height}\">`);",
+      "equivalent": "The list is empty at this call, so the first place is also the last place."
+    },
+    {
+      "id": "dd-90",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  out.push(`<rect width=\"${width}\" height=\"${height}\" fill=\"#fff\"/>`);",
+      "replacement": "  out.unshift(`<rect width=\"${width}\" height=\"${height}\" fill=\"#fff\"/>`);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-91",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    if (d !== \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "replacement": "    if (d === \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-92",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    if (d !== \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "replacement": "    if (d !== \"\") out.unshift(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-93",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    d = \"\";\n  };\n  for (const shape of shapes) {\n    if (shape.kind === \"text\") {",
+      "replacement": "    d = \"\";\n  };\n  for (const shape of shapes) {\n    if (shape.kind !== \"text\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dd-94",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      const turn = shape.angle === 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
+      "replacement": "      const turn = shape.angle !== 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-95",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      const turn = shape.angle === 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
+      "replacement": "      const turn = shape.angle === 1 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-96",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      out.push(`<text x=\"${x}\" y=\"${y}\" font-family=\"sans-serif\" font-size=\"${fmt(shape.height * scale)}\" fill=\"${shape.colour}\"${turn}>${escapeXml(shape.text)}</text>`);",
+      "replacement": "      out.unshift(`<text x=\"${x}\" y=\"${y}\" font-family=\"sans-serif\" font-size=\"${fmt(shape.height * scale)}\" fill=\"${shape.colour}\"${turn}>${escapeXml(shape.text)}</text>`);",
+      "equivalent": null
+    },
+    {
+      "id": "dd-97",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    if (shape.colour !== stroke) flush();",
+      "replacement": "    if (shape.colour === stroke) flush();",
+      "equivalent": null
+    },
+    {
+      "id": "dd-98",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    d += `M${at(...shape.start)}`;",
+      "replacement": "    d -= `M${at(...shape.start)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-99",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      if (curve.length === 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "replacement": "      if (curve.length !== 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-100",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      if (curve.length === 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "replacement": "      if (curve.length === 6) d -= `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-101",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      if (curve.length === 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "replacement": "      if (curve.length === 7) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-102",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "      else d += `L${at(curve[0] as number, curve[1] as number)}`;",
+      "replacement": "      else d -= `L${at(curve[0] as number, curve[1] as number)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dd-103",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    if (shape.closed) d += \"Z\";",
+      "replacement": "    if (shape.closed) d -= \"Z\";",
+      "equivalent": null
+    },
+    {
+      "id": "dd-104",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  out.push(\"</svg>\");",
+      "replacement": "  out.unshift(\"</svg>\");",
+      "equivalent": null
+    },
+    {
+      "id": "dd-105",
+      "file": "src/dxf/draw.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  return { svg: out.join(\"\\n\") + \"\\n\", width, height };",
+      "replacement": "  return { svg: out.join(\"\\n\") - \"\\n\", width, height };",
+      "equivalent": null
+    },
+    {
+      "id": "dn-1",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (value === undefined) return undefined;",
+      "replacement": "  if (value !== undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dn-2",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "replacement": "  if (typeof value === \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-3",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "replacement": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value >= DXF_MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-4",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "replacement": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value <= DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-5",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "replacement": "  if (typeof value !== \"number\" && !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-6",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "replacement": "  if (typeof value !== \"number\" || !Number.isInteger(value) && value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-7",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE || value > DXF_MAX_SIDE) {",
+      "replacement": "  if (typeof value !== \"number\" || !Number.isInteger(value) || value < DXF_MIN_SIDE && value > DXF_MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-8",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const page: DxfRenderOptions = { ...(width === undefined ? {} : { width }), ...(height === undefined ? {} : { height }) };",
+      "replacement": "  const page: DxfRenderOptions = { ...(width !== undefined ? {} : { width }), ...(height === undefined ? {} : { height }) };",
+      "equivalent": null
+    },
+    {
+      "id": "dn-9",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const page: DxfRenderOptions = { ...(width === undefined ? {} : { width }), ...(height === undefined ? {} : { height }) };",
+      "replacement": "  const page: DxfRenderOptions = { ...(width === undefined ? {} : { width }), ...(height !== undefined ? {} : { height }) };",
+      "equivalent": null
+    },
+    {
+      "id": "dn-10",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (options.layers !== undefined) {",
+      "replacement": "  if (options.layers === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-11",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "    const names = typeof options.layers === \"string\" ? options.layers.split(\",\").map((name) => name.trim()) : [\"\"];",
+      "replacement": "    const names = typeof options.layers !== \"string\" ? options.layers.split(\",\").map((name) => name.trim()) : [\"\"];",
+      "equivalent": null
+    },
+    {
+      "id": "dn-12",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  for (const name of options.layers ?? []) {",
+      "replacement": "  for (const name of options.layers && []) {",
+      "equivalent": null
+    },
+    {
+      "id": "dn-13",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  const expansion = expandDrawing(drawing, options.layers === undefined ? undefined : new Set(options.layers));",
+      "replacement": "  const expansion = expandDrawing(drawing, options.layers !== undefined ? undefined : new Set(options.layers));",
+      "equivalent": null
+    },
+    {
+      "id": "dn-14",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (holdsForbiddenChar(expansion.shapes.map((shape) => (shape.kind === \"text\" ? shape.text : \"\"))) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "replacement": "  if (holdsForbiddenChar(expansion.shapes.map((shape) => (shape.kind !== \"text\" ? shape.text : \"\"))) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "equivalent": null
+    },
+    {
+      "id": "dn-15",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (holdsForbiddenChar(expansion.shapes.map((shape) => (shape.kind === \"text\" ? shape.text : \"\"))) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "replacement": "  if (holdsForbiddenChar(expansion.shapes.map((shape) => (shape.kind === \"text\" ? shape.text : \"\"))) || !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "equivalent": null
+    },
+    {
+      "id": "dn-16",
+      "file": "src/dxf/render.ts",
+      "test": "test/unit/dxf-draw.test.ts",
+      "original": "  if (holdsForbiddenChar(expansion.shapes.map((shape) => (shape.kind === \"text\" ? shape.text : \"\"))) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "replacement": "  if (holdsForbiddenChar(expansion.shapes.map((shape) => (shape.kind === \"text\" ? shape.text : \"\"))) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.unshift(FORBIDDEN_CHAR_WARNING);",
+      "equivalent": null
+    }
+  ]
+}

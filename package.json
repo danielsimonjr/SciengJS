@@ -69,6 +69,10 @@
       "types": "./dist/scxml/index.d.ts",
       "default": "./dist/scxml/index.js"
     },
+    "./dxf": {
+      "types": "./dist/dxf/index.d.ts",
+      "default": "./dist/dxf/index.js"
+    },
     "./newick": {
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"
@@ -104,6 +108,7 @@
     "./schemas/map.schema.json": "./dist/structure/schemas/map.schema.json",
     "./schemas/decision.schema.json": "./dist/structure/schemas/decision.schema.json",
     "./schemas/molecule.schema.json": "./dist/structure/schemas/molecule.schema.json",
+    "./schemas/drawing.schema.json": "./dist/structure/schemas/drawing.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

@@ -1,4 +1,5 @@
 import decision from "./schemas/decision.schema.json" with { type: "json" };
+import drawing from "./schemas/drawing.schema.json" with { type: "json" };
 import fits from "./schemas/fits.schema.json" with { type: "json" };
 import map from "./schemas/map.schema.json" with { type: "json" };
 import graph from "./schemas/graph.schema.json" with { type: "json" };
@@ -12,9 +13,9 @@ import molecule from "./schemas/molecule.schema.json" with { type: "json" };
 
 /**
  * The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the
- * same eleven files, as the subpaths `./schemas/<name>.schema.json`. The object is frozen at its first level.
+ * same twelve files, as the subpaths `./schemas/<name>.schema.json`. The object is frozen at its first level.
  */
-export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | "solid" | "tree" | "records" | "waveform" | "fits" | "map" | "decision" | "molecule", Readonly<Record<string, unknown>>>> = Object.freeze({
+export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | "solid" | "tree" | "records" | "waveform" | "fits" | "map" | "decision" | "molecule" | "drawing", Readonly<Record<string, unknown>>>> = Object.freeze({
   graph,
   sequence,
   plot,
@@ -26,4 +27,5 @@ export const STRUCTURE_SCHEMAS: Readonly<Record<"graph" | "sequence" | "plot" | 
   map,
   decision,
   molecule,
+  drawing,
 });

@@ -88,6 +88,9 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     }),
     options: { lenient: true },
   }),
+  // A DXF value is one line. The source cuts a long payload below the text limit and the name limit.
+  "dxf text": (p) => ({ type: "dxf", source: dxfSource("TEXT", p) }),
+  "dxf mtext": (p) => ({ type: "dxf", source: dxfSource("MTEXT", p) }),
   // A name in quotes holds each character. The source cuts a long payload below the name limit.
   "newick rectangular": (p) => ({ type: "newick", source: newickSource(p) }),
   "newick cladogram": (p) => ({ type: "newick", source: newickSource(p), options: { layout: "cladogram" } }),
@@ -108,6 +111,13 @@ function geoJsonSource(p: string): string {
     { type: "Polygon", coordinates: [[[0, 0], [4, 0], [4, 4], [0, 0]]] },
   ];
   return JSON.stringify({ type: "FeatureCollection", features: geometries.map((geometry) => ({ type: "Feature", id: p, properties, geometry })) });
+}
+
+/** A DXF source that puts the payload into a text, into a layer name and into a block name. */
+function dxfSource(kind: string, p: string): string {
+  const name = line(p).slice(0, 200);
+  const block = `0\nBLOCK\n2\n${name}\n0\n${kind}\n8\n${name}\n10\n0\n20\n0\n40\n5\n1\n${line(p).slice(0, 4000)}\n0\nENDBLK\n`;
+  return `0\nSECTION\n2\nBLOCKS\n${block}0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\n${name}\n10\n0\n20\n0\n0\n${kind}\n8\n${name}\n10\n0\n20\n9\n40\n5\n1\n${line(p).slice(0, 4000)}\n0\nENDSEC\n0\nEOF\n`;
 }
 
 /** A Newick source that puts the payload into the name of a leaf, of a group and of the root. */
@@ -271,6 +281,7 @@ describe("F15: one rule for a character that XML 1.0 forbids, in every stage", (
     ["wavedrom", { type: "wavedrom", source: JSON.stringify({ signal: [{ name: `a${C1}b`, wave: "0" }] }) }],
     ["newick", { type: "newick", source: `('a${C1}b':1,C:2);` }],
     ["geojson", { type: "geojson", source: JSON.stringify({ type: "Feature", properties: { name: `a${C1}b` }, geometry: { type: "Point", coordinates: [1, 2] } }), options: { label: "name" } }],
+    ["dxf", { type: "dxf", source: `0\nSECTION\n2\nENTITIES\n0\nTEXT\n10\n0\n20\n0\n40\n5\n1\na${C1}b\n0\nENDSEC\n0\nEOF\n` }],
   ];
   for (const [stage, req] of cases) {
     test(`${stage}: the character becomes U+FFFD with one warning`, async () => {

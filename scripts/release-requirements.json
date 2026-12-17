@@ -20,6 +20,7 @@
     "dist/tex/bundles.json",
     "dist/tex/libraries.json",
     "dist/structure/schemas/decision.schema.json",
+    "dist/structure/schemas/drawing.schema.json",
     "dist/structure/schemas/fits.schema.json",
     "dist/structure/schemas/graph.schema.json",
     "dist/structure/schemas/map.schema.json",

@@ -1,0 +1,3204 @@
+{
+  "mutants": [
+    {
+      "id": "dr-1",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "export const MAX_DXF_LAYERS = 1000;",
+      "replacement": "export const MAX_DXF_LAYERS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-2",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "export const MAX_DXF_BLOCKS = 1000;",
+      "replacement": "export const MAX_DXF_BLOCKS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-3",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "export const MAX_DXF_KINDS = 64;",
+      "replacement": "export const MAX_DXF_KINDS = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-4",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "export const MAX_DXF_NAME_CHARS = 255;",
+      "replacement": "export const MAX_DXF_NAME_CHARS = 256;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-5",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "export const MAX_DXF_TEXT_CHARS = 4096;",
+      "replacement": "export const MAX_DXF_TEXT_CHARS = 4097;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-6",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "export const BY_LAYER = 256;",
+      "replacement": "export const BY_LAYER = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-7",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "const COMMENT = 999;",
+      "replacement": "const COMMENT = 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-8",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let at = 0;",
+      "replacement": "  let at = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-9",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let line = 0;",
+      "replacement": "  let line = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-10",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let count = 0;",
+      "replacement": "  let count = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-11",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (at >= end) return undefined;",
+      "replacement": "    if (at > end) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-12",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (stop === -1) stop = end;",
+      "replacement": "    if (stop !== -1) stop = end;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-13",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (stop === -1) stop = end;",
+      "replacement": "    if (stop === -2) stop = end;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-14",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop - 1 : stop);",
+      "replacement": "    const text = source.slice(at, source[stop - 1] !== \"\\r\" ? stop - 1 : stop);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-15",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop - 1 : stop);",
+      "replacement": "    const text = source.slice(at, source[stop + 1] === \"\\r\" ? stop - 1 : stop);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-16",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop - 1 : stop);",
+      "replacement": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop + 1 : stop);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-17",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop - 1 : stop);",
+      "replacement": "    const text = source.slice(at, source[stop - 2] === \"\\r\" ? stop - 1 : stop);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-18",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop - 1 : stop);",
+      "replacement": "    const text = source.slice(at, source[stop - 1] === \"\\r\" ? stop - 2 : stop);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-19",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    at = stop + 1;",
+      "replacement": "    at = stop - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-20",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    at = stop + 1;",
+      "replacement": "    at = stop + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-21",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    line += 1;",
+      "replacement": "    line -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-22",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    line += 1;",
+      "replacement": "    line += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-23",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (codeText === undefined) return undefined;",
+      "replacement": "      if (codeText !== undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-24",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (trimmed === \"\" && source.slice(at).trim() === \"\") return undefined;",
+      "replacement": "        if (trimmed !== \"\" && source.slice(at).trim() === \"\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-25",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (trimmed === \"\" && source.slice(at).trim() === \"\") return undefined;",
+      "replacement": "        if (trimmed === \"\" && source.slice(at).trim() !== \"\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-26",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (trimmed === \"\" && source.slice(at).trim() === \"\") return undefined;",
+      "replacement": "        if (trimmed === \"\" || source.slice(at).trim() === \"\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-27",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (value === undefined) throw inputError(codeLine, `the group code ${trimmed} has no value line`);",
+      "replacement": "      if (value !== undefined) throw inputError(codeLine, `the group code ${trimmed} has no value line`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-28",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      count += 1;",
+      "replacement": "      count -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-29",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      count += 1;",
+      "replacement": "      count += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-30",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (count > MAX_DXF_GROUPS) throw limitError(codeLine, `the file has more than ${MAX_DXF_GROUPS} groups`);",
+      "replacement": "      if (count >= MAX_DXF_GROUPS) throw limitError(codeLine, `the file has more than ${MAX_DXF_GROUPS} groups`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-31",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (code !== COMMENT) return { code, value, line: codeLine };",
+      "replacement": "      if (code === COMMENT) return { code, value, line: codeLine };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-32",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const first = ahead ?? nextGroup();",
+      "replacement": "    const first = ahead && nextGroup();",
+      "equivalent": null
+    },
+    {
+      "id": "dr-33",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (first === undefined) return undefined;",
+      "replacement": "    if (first !== undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-34",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (first.code !== 0) throw inputError(first.line, `the file must start with a group 0, not with a group ${first.code}`);",
+      "replacement": "    if (first.code === 0) throw inputError(first.line, `the file must start with a group 0, not with a group ${first.code}`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-35",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (first.code !== 0) throw inputError(first.line, `the file must start with a group 0, not with a group ${first.code}`);",
+      "replacement": "    if (first.code !== 1) throw inputError(first.line, `the file must start with a group 0, not with a group ${first.code}`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-36",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (type.length > MAX_DXF_NAME_CHARS) throw limitError(first.line, `a name has more than ${MAX_DXF_NAME_CHARS} characters`);",
+      "replacement": "    if (type.length >= MAX_DXF_NAME_CHARS) throw limitError(first.line, `a name has more than ${MAX_DXF_NAME_CHARS} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-37",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (type === \"EOF\") return record;",
+      "replacement": "    if (type !== \"EOF\") return record;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-38",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (group === undefined) return record;",
+      "replacement": "      if (group !== undefined) return record;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-39",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (group.code === 0) {",
+      "replacement": "      if (group.code !== 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-40",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (group.code === 0) {",
+      "replacement": "      if (group.code === 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-41",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      record.groups.push(group);",
+      "replacement": "      record.groups.unshift(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-42",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return record.groups.find((group) => group.code === code);",
+      "replacement": "  return record.groups.find((group) => group.code !== code);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-43",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return group === undefined ? otherwise : numberOf(group);",
+      "replacement": "  return group !== undefined ? otherwise : numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-44",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (group === undefined) throw inputError(record.line, `a ${record.type} needs the group ${code}`);",
+      "replacement": "  if (group !== undefined) throw inputError(record.line, `a ${record.type} needs the group ${code}`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-45",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (name.length > MAX_DXF_NAME_CHARS) throw limitError(group.line, `a name has more than ${MAX_DXF_NAME_CHARS} characters`);",
+      "replacement": "  if (name.length >= MAX_DXF_NAME_CHARS) throw limitError(group.line, `a name has more than ${MAX_DXF_NAME_CHARS} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-46",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (group.code === xCode) {",
+      "replacement": "    if (group.code !== xCode) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-47",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (open !== undefined) break;",
+      "replacement": "      if (open === undefined) break;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-48",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (points.length >= MAX_DXF_VERTICES) throw limitError(group.line, `a ${record.type} has more than ${MAX_DXF_VERTICES} vertices`);",
+      "replacement": "      if (points.length > MAX_DXF_VERTICES) throw limitError(group.line, `a ${record.type} has more than ${MAX_DXF_VERTICES} vertices`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-49",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      points.push({ x: numberOf(group), y: 0, bulge: 0 });",
+      "replacement": "      points.unshift({ x: numberOf(group), y: 0, bulge: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-50",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      points.push({ x: numberOf(group), y: 0, bulge: 0 });",
+      "replacement": "      points.push({ x: numberOf(group), y: 1, bulge: 0 });",
+      "equivalent": "The value is a placeholder. The group of the Y coordinate replaces it, or the reader rejects the point."
+    },
+    {
+      "id": "dr-51",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      points.push({ x: numberOf(group), y: 0, bulge: 0 });",
+      "replacement": "      points.push({ x: numberOf(group), y: 0, bulge: 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-52",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (group.code === yCode) {",
+      "replacement": "    } else if (group.code !== yCode) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-53",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (open === undefined) throw inputError(group.line, `a group ${yCode} of a ${record.type} has no group ${xCode} before it`);",
+      "replacement": "      if (open !== undefined) throw inputError(group.line, `a group ${yCode} of a ${record.type} has no group ${xCode} before it`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-54",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      (points[points.length - 1] as DxfVertex).y = numberOf(group);",
+      "replacement": "      (points[points.length + 1] as DxfVertex).y = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-55",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      (points[points.length - 1] as DxfVertex).y = numberOf(group);",
+      "replacement": "      (points[points.length - 2] as DxfVertex).y = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-56",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (bulges && group.code === 42 && points.length > 0) {",
+      "replacement": "    } else if (bulges && group.code !== 42 && points.length > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-57",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (bulges && group.code === 42 && points.length > 0) {",
+      "replacement": "    } else if (bulges && group.code === 42 && points.length >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-58",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (bulges && group.code === 42 && points.length > 0) {",
+      "replacement": "    } else if (bulges || group.code === 42 && points.length > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-59",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (bulges && group.code === 42 && points.length > 0) {",
+      "replacement": "    } else if (bulges && group.code === 42 || points.length > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-60",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (bulges && group.code === 42 && points.length > 0) {",
+      "replacement": "    } else if (bulges && group.code === 43 && points.length > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-61",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    } else if (bulges && group.code === 42 && points.length > 0) {",
+      "replacement": "    } else if (bulges && group.code === 42 && points.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-62",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      (points[points.length - 1] as DxfVertex).bulge = numberOf(group);",
+      "replacement": "      (points[points.length + 1] as DxfVertex).bulge = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-63",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      (points[points.length - 1] as DxfVertex).bulge = numberOf(group);",
+      "replacement": "      (points[points.length - 2] as DxfVertex).bulge = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-64",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (open !== undefined) throw inputError(open.line, `a point of a ${record.type} has a group ${xCode} and no group ${yCode}`);",
+      "replacement": "  if (open === undefined) throw inputError(open.line, `a point of a ${record.type} has a group ${xCode} and no group ${yCode}`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-65",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (group.code === 3) text += group.value;",
+      "replacement": "    if (group.code !== 3) text += group.value;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-66",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (group.code === 3) text += group.value;",
+      "replacement": "    if (group.code === 3) text -= group.value;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-67",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (group.code === 3) text += group.value;",
+      "replacement": "    if (group.code === 4) text += group.value;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-68",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  text += find(record, 1)?.value ?? \"\";",
+      "replacement": "  text -= find(record, 1)?.value ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-69",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  text += find(record, 1)?.value ?? \"\";",
+      "replacement": "  text += find(record, 1)?.value && \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-70",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  text += find(record, 1)?.value ?? \"\";",
+      "replacement": "  text += find(record, 2)?.value ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-71",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (text.length > MAX_DXF_TEXT_CHARS) throw limitError(record.line, `a text has more than ${MAX_DXF_TEXT_CHARS} characters`);",
+      "replacement": "  if (text.length >= MAX_DXF_TEXT_CHARS) throw limitError(record.line, `a text has more than ${MAX_DXF_TEXT_CHARS} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-72",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) === 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-73",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) === 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-74",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) === 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-75",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 && optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-76",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 && optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-77",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 211, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-78",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 1) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-79",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 1 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-80",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 221, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-81",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 1) !== 0 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-82",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 1 || optional(record, 230, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-83",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 231, 1) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-84",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 2) !== 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-85",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 1;",
+      "replacement": "  return optional(record, 210, 0) !== 0 || optional(record, 220, 0) !== 0 || optional(record, 230, 1) !== 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-86",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  return DXF_UNITS[units] ?? \"unknown\";",
+      "replacement": "  return DXF_UNITS[units] && \"unknown\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-87",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  counts.set(kind, (counts.get(kind) ?? 0) + 1);",
+      "replacement": "  counts.set(kind, (counts.get(kind) ?? 0) - 1);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-88",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  counts.set(kind, (counts.get(kind) ?? 0) + 1);",
+      "replacement": "  counts.set(kind, (counts.get(kind) && 0) + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-89",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  counts.set(kind, (counts.get(kind) ?? 0) + 1);",
+      "replacement": "  counts.set(kind, (counts.get(kind) ?? 1) + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-90",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  counts.set(kind, (counts.get(kind) ?? 0) + 1);",
+      "replacement": "  counts.set(kind, (counts.get(kind) ?? 0) + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-91",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let units = 0;",
+      "replacement": "  let units = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-92",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let entityCount = 0;",
+      "replacement": "  let entityCount = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-93",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let meshes = 0;",
+      "replacement": "  let meshes = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-94",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let extrusions = 0;",
+      "replacement": "  let extrusions = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-95",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let shortShapes = 0;",
+      "replacement": "  let shortShapes = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-96",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let flatTexts = 0;",
+      "replacement": "  let flatTexts = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-97",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let lastLine = 1;",
+      "replacement": "  let lastLine = 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-98",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record !== undefined) lastLine = record.line;",
+      "replacement": "    if (record === undefined) lastLine = record.line;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-99",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record === undefined || record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "replacement": "    if (record !== undefined || record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-100",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record === undefined || record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "replacement": "    if (record === undefined || record.type !== \"SECTION\" || record.type === \"EOF\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-101",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record === undefined || record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "replacement": "    if (record === undefined || record.type === \"SECTION\" || record.type !== \"EOF\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-102",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record === undefined || record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "replacement": "    if (record === undefined && record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-103",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record === undefined || record.type === \"SECTION\" || record.type === \"EOF\") {",
+      "replacement": "    if (record === undefined || record.type === \"SECTION\" && record.type === \"EOF\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-104",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const group = find(record, 8);",
+      "replacement": "    const group = find(record, 9);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-105",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const name = group === undefined ? \"0\" : nameOf(group);",
+      "replacement": "    const name = group !== undefined ? \"0\" : nameOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-106",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (layers.size >= MAX_DXF_LAYERS) throw limitError(record.line, `the file has more than ${MAX_DXF_LAYERS} layers`);",
+      "replacement": "      if (layers.size > MAX_DXF_LAYERS) throw limitError(record.line, `the file has more than ${MAX_DXF_LAYERS} layers`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-107",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      layers.set(name, { name, colour: 7, on: true, frozen: false, defined: false });",
+      "replacement": "      layers.set(name, { name, colour: 7, on: false, frozen: false, defined: false });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-108",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      layers.set(name, { name, colour: 7, on: true, frozen: false, defined: false });",
+      "replacement": "      layers.set(name, { name, colour: 7, on: true, frozen: true, defined: false });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-109",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      layers.set(name, { name, colour: 7, on: true, frozen: false, defined: false });",
+      "replacement": "      layers.set(name, { name, colour: 7, on: true, frozen: false, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-110",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      layers.set(name, { name, colour: 7, on: true, frozen: false, defined: false });",
+      "replacement": "      layers.set(name, { name, colour: 8, on: true, frozen: false, defined: false });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-111",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"SEQEND\") return vertices;",
+      "replacement": "      if (record.type !== \"SEQEND\") return vertices;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-112",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type !== \"VERTEX\") throw inputError(start.line, \"a POLYLINE has no SEQEND\");",
+      "replacement": "      if (record.type === \"VERTEX\") throw inputError(start.line, \"a POLYLINE has no SEQEND\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-113",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (vertices.length >= MAX_DXF_VERTICES) throw limitError(record.line, `a POLYLINE has more than ${MAX_DXF_VERTICES} vertices`);",
+      "replacement": "      if (vertices.length > MAX_DXF_VERTICES) throw limitError(record.line, `a POLYLINE has more than ${MAX_DXF_VERTICES} vertices`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-114",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "replacement": "      vertices.unshift({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-115",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "replacement": "      vertices.push({ x: need(record, 11), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-116",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "replacement": "      vertices.push({ x: need(record, 10), y: need(record, 21), bulge: optional(record, 42, 0) });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-117",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "replacement": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 43, 0) });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-118",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 0) });",
+      "replacement": "      vertices.push({ x: need(record, 10), y: need(record, 20), bulge: optional(record, 42, 1) });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-119",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (type === \"SEQEND\") return undefined;",
+      "replacement": "    if (type !== \"SEQEND\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-120",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (type === \"VERTEX\") throw inputError(record.line, \"a VERTEX is outside a POLYLINE\");",
+      "replacement": "    if (type !== \"VERTEX\") throw inputError(record.line, \"a VERTEX is outside a POLYLINE\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-121",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    entityCount += 1;",
+      "replacement": "    entityCount -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-122",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    entityCount += 1;",
+      "replacement": "    entityCount += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-123",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (entityCount > MAX_DXF_ENTITIES) throw limitError(record.line, `the file has more than ${MAX_DXF_ENTITIES} entities`);",
+      "replacement": "    if (entityCount >= MAX_DXF_ENTITIES) throw limitError(record.line, `the file has more than ${MAX_DXF_ENTITIES} entities`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-124",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (!skipped.has(type) && skipped.size >= MAX_DXF_KINDS) throw limitError(record.line, `the file has more than ${MAX_DXF_KINDS} entity kinds that the engine does not draw`);",
+      "replacement": "      if (!skipped.has(type) && skipped.size > MAX_DXF_KINDS) throw limitError(record.line, `the file has more than ${MAX_DXF_KINDS} entity kinds that the engine does not draw`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-125",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (!skipped.has(type) && skipped.size >= MAX_DXF_KINDS) throw limitError(record.line, `the file has more than ${MAX_DXF_KINDS} entity kinds that the engine does not draw`);",
+      "replacement": "      if (!skipped.has(type) || skipped.size >= MAX_DXF_KINDS) throw limitError(record.line, `the file has more than ${MAX_DXF_KINDS} entity kinds that the engine does not draw`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-126",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const common: Common = { layer: layerOf(record), colour: optional(record, 62, BY_LAYER), line: record.line };",
+      "replacement": "    const common: Common = { layer: layerOf(record), colour: optional(record, 63, BY_LAYER), line: record.line };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-127",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (hasExtrusion(record)) extrusions += 1;",
+      "replacement": "    if (hasExtrusion(record)) extrusions -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-128",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (hasExtrusion(record)) extrusions += 1;",
+      "replacement": "    if (hasExtrusion(record)) extrusions += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-129",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 20), x2: need(record, 11), y2: need(record, 21) };",
+      "replacement": "        return { ...common, kind: \"LINE\", x1: need(record, 11), y1: need(record, 20), x2: need(record, 11), y2: need(record, 21) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-130",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 20), x2: need(record, 11), y2: need(record, 21) };",
+      "replacement": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 21), x2: need(record, 11), y2: need(record, 21) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-131",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 20), x2: need(record, 11), y2: need(record, 21) };",
+      "replacement": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 20), x2: need(record, 12), y2: need(record, 21) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-132",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 20), x2: need(record, 11), y2: need(record, 21) };",
+      "replacement": "        return { ...common, kind: \"LINE\", x1: need(record, 10), y1: need(record, 20), x2: need(record, 11), y2: need(record, 22) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-133",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const radius = needGroup(record, 40);",
+      "replacement": "        const radius = needGroup(record, 41);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-134",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(r > 0)) throw inputError(radius.line, `the radius of a ${type} must be above 0`);",
+      "replacement": "        if (!(r >= 0)) throw inputError(radius.line, `the radius of a ${type} must be above 0`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-135",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(r > 0)) throw inputError(radius.line, `the radius of a ${type} must be above 0`);",
+      "replacement": "        if (!(r > 1)) throw inputError(radius.line, `the radius of a ${type} must be above 0`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-136",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const centre = { cx: need(record, 10), cy: need(record, 20), r };",
+      "replacement": "        const centre = { cx: need(record, 11), cy: need(record, 20), r };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-137",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const centre = { cx: need(record, 10), cy: need(record, 20), r };",
+      "replacement": "        const centre = { cx: need(record, 10), cy: need(record, 21), r };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-138",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (type === \"CIRCLE\") return { ...common, kind: \"CIRCLE\", ...centre };",
+      "replacement": "        if (type !== \"CIRCLE\") return { ...common, kind: \"CIRCLE\", ...centre };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-139",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ARC\", ...centre, start: need(record, 50), end: need(record, 51) };",
+      "replacement": "        return { ...common, kind: \"ARC\", ...centre, start: need(record, 51), end: need(record, 51) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-140",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ARC\", ...centre, start: need(record, 50), end: need(record, 51) };",
+      "replacement": "        return { ...common, kind: \"ARC\", ...centre, start: need(record, 50), end: need(record, 52) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-141",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const flags = optional(record, 70, 0);",
+      "replacement": "        const flags = optional(record, 71, 0);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-142",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const flags = optional(record, 70, 0);",
+      "replacement": "        const flags = optional(record, 70, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-143",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (type === \"LWPOLYLINE\") {",
+      "replacement": "        if (type !== \"LWPOLYLINE\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-144",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          vertices = pointsOf(record, 10, 20, true);",
+      "replacement": "          vertices = pointsOf(record, 10, 20, false);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-145",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          vertices = pointsOf(record, 10, 20, true);",
+      "replacement": "          vertices = pointsOf(record, 11, 20, true);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-146",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          vertices = pointsOf(record, 10, 20, true);",
+      "replacement": "          vertices = pointsOf(record, 10, 21, true);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-147",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          if ((flags & 80) !== 0) {",
+      "replacement": "          if ((flags & 80) === 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-148",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          if ((flags & 80) !== 0) {",
+      "replacement": "          if ((flags | 80) !== 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-149",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          if ((flags & 80) !== 0) {",
+      "replacement": "          if ((flags & 81) !== 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-150",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          if ((flags & 80) !== 0) {",
+      "replacement": "          if ((flags & 80) !== 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-151",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "            meshes += 1;",
+      "replacement": "            meshes -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-152",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "            meshes += 1;",
+      "replacement": "            meshes += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-153",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        }\n        if (vertices.length < 2) {",
+      "replacement": "        }\n        if (vertices.length <= 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-154",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        }\n        if (vertices.length < 2) {",
+      "replacement": "        }\n        if (vertices.length < 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-155",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        }\n        if (vertices.length < 2) {\n          shortShapes += 1;",
+      "replacement": "        }\n        if (vertices.length < 2) {\n          shortShapes -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-156",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        }\n        if (vertices.length < 2) {\n          shortShapes += 1;",
+      "replacement": "        }\n        if (vertices.length < 2) {\n          shortShapes += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-157",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 1) === 1 };",
+      "replacement": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 1) !== 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-158",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 1) === 1 };",
+      "replacement": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags | 1) === 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-159",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 1) === 1 };",
+      "replacement": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 2) === 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-160",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 1) === 1 };",
+      "replacement": "        return { ...common, kind: type as \"LWPOLYLINE\" | \"POLYLINE\", vertices, closed: (flags & 1) === 2 };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-161",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const ratioGroup = needGroup(record, 40);",
+      "replacement": "        const ratioGroup = needGroup(record, 41);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-162",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(ratio > 0 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "replacement": "        if (!(ratio >= 0 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-163",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(ratio > 0 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "replacement": "        if (!(ratio > 0 && ratio < 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-164",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(ratio > 0 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "replacement": "        if (!(ratio > 0 || ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-165",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(ratio > 0 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "replacement": "        if (!(ratio > 1 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-166",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(ratio > 0 && ratio <= 1)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "replacement": "        if (!(ratio > 0 && ratio <= 2)) throw inputError(ratioGroup.line, \"the ratio of an ELLIPSE must be above 0 and not above 1\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-167",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const mx = need(record, 11);",
+      "replacement": "        const mx = need(record, 12);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-168",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const my = need(record, 21);",
+      "replacement": "        const my = need(record, 22);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-169",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (mx === 0 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "replacement": "        if (mx !== 0 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-170",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (mx === 0 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "replacement": "        if (mx === 0 && my !== 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-171",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (mx === 0 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "replacement": "        if (mx === 0 || my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-172",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (mx === 0 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "replacement": "        if (mx === 1 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-173",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (mx === 0 && my === 0) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "replacement": "        if (mx === 0 && my === 1) throw inputError(record.line, \"the major axis of an ELLIPSE has no length\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-174",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 / Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-175",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 11), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-176",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 21), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-177",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 42, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-178",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 1), end: optional(record, 42, 2 * Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-179",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 43, 2 * Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-180",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 2 * Math.PI) };",
+      "replacement": "        return { ...common, kind: \"ELLIPSE\", cx: need(record, 10), cy: need(record, 20), mx, my, ratio, start: optional(record, 41, 0), end: optional(record, 42, 3 * Math.PI) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-181",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          block: nameOf(needGroup(record, 2)),",
+      "replacement": "          block: nameOf(needGroup(record, 3)),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-182",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          x: need(record, 10),",
+      "replacement": "          x: need(record, 11),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-183",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          y: need(record, 20),",
+      "replacement": "          y: need(record, 21),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-184",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          sx: optional(record, 41, 1),",
+      "replacement": "          sx: optional(record, 42, 1),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-185",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          sx: optional(record, 41, 1),",
+      "replacement": "          sx: optional(record, 41, 2),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-186",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          sy: optional(record, 42, 1),",
+      "replacement": "          sy: optional(record, 43, 1),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-187",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          sy: optional(record, 42, 1),",
+      "replacement": "          sy: optional(record, 42, 2),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-188",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rotation: optional(record, 50, 0),",
+      "replacement": "          rotation: optional(record, 51, 0),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-189",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rotation: optional(record, 50, 0),",
+      "replacement": "          rotation: optional(record, 50, 1),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-190",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columns: Math.max(1, Math.trunc(optional(record, 70, 1))),",
+      "replacement": "          columns: Math.min(1, Math.trunc(optional(record, 70, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-191",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columns: Math.max(1, Math.trunc(optional(record, 70, 1))),",
+      "replacement": "          columns: Math.max(1, Math.round(optional(record, 70, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-192",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columns: Math.max(1, Math.trunc(optional(record, 70, 1))),",
+      "replacement": "          columns: Math.max(2, Math.trunc(optional(record, 70, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-193",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columns: Math.max(1, Math.trunc(optional(record, 70, 1))),",
+      "replacement": "          columns: Math.max(1, Math.trunc(optional(record, 71, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-194",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columns: Math.max(1, Math.trunc(optional(record, 70, 1))),",
+      "replacement": "          columns: Math.max(1, Math.trunc(optional(record, 70, 2))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-195",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rows: Math.max(1, Math.trunc(optional(record, 71, 1))),",
+      "replacement": "          rows: Math.min(1, Math.trunc(optional(record, 71, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-196",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rows: Math.max(1, Math.trunc(optional(record, 71, 1))),",
+      "replacement": "          rows: Math.max(1, Math.round(optional(record, 71, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-197",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rows: Math.max(1, Math.trunc(optional(record, 71, 1))),",
+      "replacement": "          rows: Math.max(2, Math.trunc(optional(record, 71, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-198",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rows: Math.max(1, Math.trunc(optional(record, 71, 1))),",
+      "replacement": "          rows: Math.max(1, Math.trunc(optional(record, 72, 1))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-199",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rows: Math.max(1, Math.trunc(optional(record, 71, 1))),",
+      "replacement": "          rows: Math.max(1, Math.trunc(optional(record, 71, 2))),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-200",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columnSpacing: optional(record, 44, 0),",
+      "replacement": "          columnSpacing: optional(record, 45, 0),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-201",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          columnSpacing: optional(record, 44, 0),",
+      "replacement": "          columnSpacing: optional(record, 44, 1),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-202",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rowSpacing: optional(record, 45, 0),",
+      "replacement": "          rowSpacing: optional(record, 46, 0),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-203",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          rowSpacing: optional(record, 45, 0),",
+      "replacement": "          rowSpacing: optional(record, 45, 1),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-204",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "replacement": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 11), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-205",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "replacement": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 21), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-206",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "replacement": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 41, 0), rotation: optional(record, 50, 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-207",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "replacement": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 1), rotation: optional(record, 50, 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-208",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "replacement": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 51, 0) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-209",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 0) };",
+      "replacement": "        const entity = { ...common, kind: type as \"TEXT\" | \"MTEXT\", x: need(record, 10), y: need(record, 20), height: optional(record, 40, 0), rotation: optional(record, 50, 1) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-210",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(entity.height > 0)) {",
+      "replacement": "        if (!(entity.height >= 0)) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-211",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!(entity.height > 0)) {",
+      "replacement": "        if (!(entity.height > 1)) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-212",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          flatTexts += 1;",
+      "replacement": "          flatTexts -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-213",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "          flatTexts += 1;",
+      "replacement": "          flatTexts += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-214",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...entity, text: type === \"TEXT\" ? decodeText(raw) : decodeMtext(raw) };",
+      "replacement": "        return { ...entity, text: type !== \"TEXT\" ? decodeText(raw) : decodeMtext(raw) };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-215",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const fitPoints = pointsOf(record, 11, 21, false);",
+      "replacement": "        const fitPoints = pointsOf(record, 11, 21, true);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-216",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const fitPoints = pointsOf(record, 11, 21, false);",
+      "replacement": "        const fitPoints = pointsOf(record, 12, 21, false);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-217",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const fitPoints = pointsOf(record, 11, 21, false);",
+      "replacement": "        const fitPoints = pointsOf(record, 11, 22, false);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-218",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const fit = fitPoints.length >= 2;",
+      "replacement": "        const fit = fitPoints.length > 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-219",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const fit = fitPoints.length >= 2;",
+      "replacement": "        const fit = fitPoints.length >= 3;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-220",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, true);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-221",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 11, 20, false);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-222",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 21, false);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-223",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 2) {",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length <= 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-224",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 2) {",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-225",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 2) {\n          shortShapes += 1;",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 2) {\n          shortShapes -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-226",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 2) {\n          shortShapes += 1;",
+      "replacement": "        const vertices = fit ? fitPoints : pointsOf(record, 10, 20, false);\n        if (vertices.length < 2) {\n          shortShapes += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-227",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 1, fit };",
+      "replacement": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) !== 1, fit };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-228",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 1, fit };",
+      "replacement": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) | 1) === 1, fit };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-229",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 1, fit };",
+      "replacement": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 71, 0) & 1) === 1, fit };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-230",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 1, fit };",
+      "replacement": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 1) & 1) === 1, fit };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-231",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 1, fit };",
+      "replacement": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 2) === 1, fit };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-232",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 1, fit };",
+      "replacement": "        return { ...common, kind: \"SPLINE\", vertices, closed: (optional(record, 70, 0) & 1) === 2, fit };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-233",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (group.code === 9) name = group.value.trim();",
+      "replacement": "      if (group.code !== 9) name = group.value.trim();",
+      "equivalent": null
+    },
+    {
+      "id": "dr-234",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (group.code === 9) name = group.value.trim();",
+      "replacement": "      if (group.code === 10) name = group.value.trim();",
+      "equivalent": null
+    },
+    {
+      "id": "dr-235",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (name === \"$INSUNITS\" && group.code === 70) units = numberOf(group);",
+      "replacement": "      else if (name !== \"$INSUNITS\" && group.code === 70) units = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-236",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (name === \"$INSUNITS\" && group.code === 70) units = numberOf(group);",
+      "replacement": "      else if (name === \"$INSUNITS\" && group.code !== 70) units = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-237",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (name === \"$INSUNITS\" && group.code === 70) units = numberOf(group);",
+      "replacement": "      else if (name === \"$INSUNITS\" || group.code === 70) units = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-238",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (name === \"$INSUNITS\" && group.code === 70) units = numberOf(group);",
+      "replacement": "      else if (name === \"$INSUNITS\" && group.code === 71) units = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-239",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name !== \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-240",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name !== \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-241",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code !== 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-242",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code !== 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-243",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name - group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-244",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") || (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-245",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" && name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-246",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 && group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-247",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 11 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-248",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 20)) corners[name + group.code] = numberOf(group);",
+      "replacement": "      else if ((name === \"$EXTMIN\" || name === \"$EXTMAX\") && (group.code === 10 || group.code === 21)) corners[name + group.code] = numberOf(group);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-249",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (corners.$EXTMIN10 !== undefined && corners.$EXTMIN20 !== undefined) extMin = [corners.$EXTMIN10, corners.$EXTMIN20];",
+      "replacement": "    if (corners.$EXTMIN10 === undefined && corners.$EXTMIN20 !== undefined) extMin = [corners.$EXTMIN10, corners.$EXTMIN20];",
+      "equivalent": null
+    },
+    {
+      "id": "dr-250",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (corners.$EXTMIN10 !== undefined && corners.$EXTMIN20 !== undefined) extMin = [corners.$EXTMIN10, corners.$EXTMIN20];",
+      "replacement": "    if (corners.$EXTMIN10 !== undefined && corners.$EXTMIN20 === undefined) extMin = [corners.$EXTMIN10, corners.$EXTMIN20];",
+      "equivalent": null
+    },
+    {
+      "id": "dr-251",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (corners.$EXTMIN10 !== undefined && corners.$EXTMIN20 !== undefined) extMin = [corners.$EXTMIN10, corners.$EXTMIN20];",
+      "replacement": "    if (corners.$EXTMIN10 !== undefined || corners.$EXTMIN20 !== undefined) extMin = [corners.$EXTMIN10, corners.$EXTMIN20];",
+      "equivalent": null
+    },
+    {
+      "id": "dr-252",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (corners.$EXTMAX10 !== undefined && corners.$EXTMAX20 !== undefined) extMax = [corners.$EXTMAX10, corners.$EXTMAX20];",
+      "replacement": "    if (corners.$EXTMAX10 === undefined && corners.$EXTMAX20 !== undefined) extMax = [corners.$EXTMAX10, corners.$EXTMAX20];",
+      "equivalent": null
+    },
+    {
+      "id": "dr-253",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (corners.$EXTMAX10 !== undefined && corners.$EXTMAX20 !== undefined) extMax = [corners.$EXTMAX10, corners.$EXTMAX20];",
+      "replacement": "    if (corners.$EXTMAX10 !== undefined && corners.$EXTMAX20 === undefined) extMax = [corners.$EXTMAX10, corners.$EXTMAX20];",
+      "equivalent": null
+    },
+    {
+      "id": "dr-254",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (corners.$EXTMAX10 !== undefined && corners.$EXTMAX20 !== undefined) extMax = [corners.$EXTMAX10, corners.$EXTMAX20];",
+      "replacement": "    if (corners.$EXTMAX10 !== undefined || corners.$EXTMAX20 !== undefined) extMax = [corners.$EXTMAX10, corners.$EXTMAX20];",
+      "equivalent": null
+    },
+    {
+      "id": "dr-255",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    for (let record = take(\"TABLES\"); record.type !== \"ENDSEC\"; record = take(\"TABLES\")) {",
+      "replacement": "    for (let record = take(\"TABLES\"); record.type === \"ENDSEC\"; record = take(\"TABLES\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-256",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"TABLE\") table = find(record, 2)?.value.trim() ?? \"\";",
+      "replacement": "      if (record.type !== \"TABLE\") table = find(record, 2)?.value.trim() ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-257",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"TABLE\") table = find(record, 2)?.value.trim() ?? \"\";",
+      "replacement": "      if (record.type === \"TABLE\") table = find(record, 2)?.value.trim() && \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-258",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"TABLE\") table = find(record, 2)?.value.trim() ?? \"\";",
+      "replacement": "      if (record.type === \"TABLE\") table = find(record, 3)?.value.trim() ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-259",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (record.type === \"ENDTAB\") table = \"\";",
+      "replacement": "      else if (record.type !== \"ENDTAB\") table = \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dr-260",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (record.type === \"LAYER\" && table === \"LAYER\") {",
+      "replacement": "      else if (record.type !== \"LAYER\" && table === \"LAYER\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-261",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (record.type === \"LAYER\" && table === \"LAYER\") {",
+      "replacement": "      else if (record.type === \"LAYER\" && table !== \"LAYER\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-262",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (record.type === \"LAYER\" && table === \"LAYER\") {",
+      "replacement": "      else if (record.type === \"LAYER\" || table === \"LAYER\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-263",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      else if (record.type === \"LAYER\" && table === \"LAYER\") {\n        const name = nameOf(needGroup(record, 2));",
+      "replacement": "      else if (record.type === \"LAYER\" && table === \"LAYER\") {\n        const name = nameOf(needGroup(record, 3));",
+      "equivalent": null
+    },
+    {
+      "id": "dr-264",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!layers.has(name) && layers.size >= MAX_DXF_LAYERS) throw limitError(record.line, `the file has more than ${MAX_DXF_LAYERS} layers`);",
+      "replacement": "        if (!layers.has(name) && layers.size > MAX_DXF_LAYERS) throw limitError(record.line, `the file has more than ${MAX_DXF_LAYERS} layers`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-265",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (!layers.has(name) && layers.size >= MAX_DXF_LAYERS) throw limitError(record.line, `the file has more than ${MAX_DXF_LAYERS} layers`);",
+      "replacement": "        if (!layers.has(name) || layers.size >= MAX_DXF_LAYERS) throw limitError(record.line, `the file has more than ${MAX_DXF_LAYERS} layers`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-266",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const colour = optional(record, 62, 7);",
+      "replacement": "        const colour = optional(record, 63, 7);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-267",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        const colour = optional(record, 62, 7);",
+      "replacement": "        const colour = optional(record, 62, 8);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-268",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) !== 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-269",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour > 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-270",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: false });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-271",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) | 1) === 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-272",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 1, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-273",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 71, 0) & 1) === 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-274",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 1) & 1) === 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-275",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 2) === 1, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-276",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 1, defined: true });",
+      "replacement": "        layers.set(name, { name, colour: Math.abs(colour), on: colour >= 0, frozen: (optional(record, 70, 0) & 1) === 2, defined: true });",
+      "equivalent": null
+    },
+    {
+      "id": "dr-277",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"ENDSEC\" || record.type === \"BLOCK\") {",
+      "replacement": "      if (record.type !== \"ENDSEC\" || record.type === \"BLOCK\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-278",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"ENDSEC\" || record.type === \"BLOCK\") {",
+      "replacement": "      if (record.type === \"ENDSEC\" || record.type !== \"BLOCK\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-279",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (record.type === \"ENDSEC\" || record.type === \"BLOCK\") {",
+      "replacement": "      if (record.type === \"ENDSEC\" && record.type === \"BLOCK\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-280",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (open !== undefined) throw inputError(open.line, `the block ${open.name} has no ENDBLK`);",
+      "replacement": "        if (open === undefined) throw inputError(open.line, `the block ${open.name} has no ENDBLK`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-281",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (record.type === \"ENDSEC\") return;",
+      "replacement": "        if (record.type !== \"ENDSEC\") return;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-282",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (record.type === \"ENDSEC\") return;\n        const name = nameOf(needGroup(record, 2));",
+      "replacement": "        if (record.type === \"ENDSEC\") return;\n        const name = nameOf(needGroup(record, 3));",
+      "equivalent": null
+    },
+    {
+      "id": "dr-283",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (blocks.size >= MAX_DXF_BLOCKS) throw limitError(record.line, `the file has more than ${MAX_DXF_BLOCKS} blocks`);",
+      "replacement": "        if (blocks.size > MAX_DXF_BLOCKS) throw limitError(record.line, `the file has more than ${MAX_DXF_BLOCKS} blocks`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-284",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        open = { name, x: optional(record, 10, 0), y: optional(record, 20, 0), line: record.line, entities: [] };",
+      "replacement": "        open = { name, x: optional(record, 11, 0), y: optional(record, 20, 0), line: record.line, entities: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-285",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        open = { name, x: optional(record, 10, 0), y: optional(record, 20, 0), line: record.line, entities: [] };",
+      "replacement": "        open = { name, x: optional(record, 10, 1), y: optional(record, 20, 0), line: record.line, entities: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-286",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        open = { name, x: optional(record, 10, 0), y: optional(record, 20, 0), line: record.line, entities: [] };",
+      "replacement": "        open = { name, x: optional(record, 10, 0), y: optional(record, 21, 0), line: record.line, entities: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-287",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        open = { name, x: optional(record, 10, 0), y: optional(record, 20, 0), line: record.line, entities: [] };",
+      "replacement": "        open = { name, x: optional(record, 10, 0), y: optional(record, 20, 1), line: record.line, entities: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "dr-288",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      } else if (record.type === \"ENDBLK\") {",
+      "replacement": "      } else if (record.type !== \"ENDBLK\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-289",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (open === undefined) throw inputError(record.line, \"an ENDBLK has no BLOCK before it\");",
+      "replacement": "        if (open !== undefined) throw inputError(record.line, \"an ENDBLK has no BLOCK before it\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-290",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (open === undefined) throw inputError(record.line, `a ${record.type} of the section BLOCKS is outside a block`);",
+      "replacement": "        if (open !== undefined) throw inputError(record.line, `a ${record.type} of the section BLOCKS is outside a block`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-291",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (entity !== undefined) open.entities.push(entity);",
+      "replacement": "        if (entity === undefined) open.entities.push(entity);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-292",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        if (entity !== undefined) open.entities.push(entity);",
+      "replacement": "        if (entity !== undefined) open.entities.unshift(entity);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-293",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    for (let record = take(\"ENTITIES\"); record.type !== \"ENDSEC\"; record = take(\"ENTITIES\")) {",
+      "replacement": "    for (let record = take(\"ENTITIES\"); record.type === \"ENDSEC\"; record = take(\"ENTITIES\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-294",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "      if (entity !== undefined) {",
+      "replacement": "      if (entity === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-295",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "        top.push(entity);",
+      "replacement": "        top.unshift(entity);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-296",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record === undefined) throw inputError(lastLine, \"the file does not end with the group 0 EOF\");",
+      "replacement": "    if (record !== undefined) throw inputError(lastLine, \"the file does not end with the group 0 EOF\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-297",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record.type === \"EOF\") break;",
+      "replacement": "    if (record.type !== \"EOF\") break;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-298",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record.type !== \"SECTION\") throw inputError(record.line, `a ${record.type} is outside a section`);",
+      "replacement": "    if (record.type === \"SECTION\") throw inputError(record.line, `a ${record.type} is outside a section`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-299",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (record.type !== \"SECTION\") throw inputError(record.line, `a ${record.type} is outside a section`);\n    const name = nameOf(needGroup(record, 2));",
+      "replacement": "    if (record.type !== \"SECTION\") throw inputError(record.line, `a ${record.type} is outside a section`);\n    const name = nameOf(needGroup(record, 3));",
+      "equivalent": null
+    },
+    {
+      "id": "dr-300",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (name === \"HEADER\") readHeader(record);",
+      "replacement": "    if (name !== \"HEADER\") readHeader(record);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-301",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    if (name === \"TABLES\") readTables();",
+      "replacement": "    if (name !== \"TABLES\") readTables();",
+      "equivalent": null
+    },
+    {
+      "id": "dr-302",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    else if (name === \"BLOCKS\") readBlocks();",
+      "replacement": "    else if (name !== \"BLOCKS\") readBlocks();",
+      "equivalent": null
+    },
+    {
+      "id": "dr-303",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    else if (name === \"ENTITIES\") readEntities();",
+      "replacement": "    else if (name !== \"ENTITIES\") readEntities();",
+      "equivalent": null
+    },
+    {
+      "id": "dr-304",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    else while (take(name).type !== \"ENDSEC\");",
+      "replacement": "    else while (take(name).type === \"ENDSEC\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-305",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  let lost = 0;",
+      "replacement": "  let lost = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-306",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    for (const entity of list) if (entity.kind === \"INSERT\" && !blocks.has(entity.block)) lost += 1;",
+      "replacement": "    for (const entity of list) if (entity.kind !== \"INSERT\" && !blocks.has(entity.block)) lost += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-307",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    for (const entity of list) if (entity.kind === \"INSERT\" && !blocks.has(entity.block)) lost += 1;",
+      "replacement": "    for (const entity of list) if (entity.kind === \"INSERT\" || !blocks.has(entity.block)) lost += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-308",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    for (const entity of list) if (entity.kind === \"INSERT\" && !blocks.has(entity.block)) lost += 1;",
+      "replacement": "    for (const entity of list) if (entity.kind === \"INSERT\" && !blocks.has(entity.block)) lost -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-309",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    for (const entity of list) if (entity.kind === \"INSERT\" && !blocks.has(entity.block)) lost += 1;",
+      "replacement": "    for (const entity of list) if (entity.kind === \"INSERT\" && !blocks.has(entity.block)) lost += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-310",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  for (const [kind, count] of skipped) warnings.push(`the engine does not draw the entity kind ${kind}: ${count} skipped`);",
+      "replacement": "  for (const [kind, count] of skipped) warnings.unshift(`the engine does not draw the entity kind ${kind}: ${count} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-311",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (meshes > 0) warnings.push(`the engine does not draw a 3D mesh: ${meshes} POLYLINE skipped`);",
+      "replacement": "  if (meshes >= 0) warnings.push(`the engine does not draw a 3D mesh: ${meshes} POLYLINE skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-312",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (meshes > 0) warnings.push(`the engine does not draw a 3D mesh: ${meshes} POLYLINE skipped`);",
+      "replacement": "  if (meshes > 0) warnings.unshift(`the engine does not draw a 3D mesh: ${meshes} POLYLINE skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-313",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (meshes > 0) warnings.push(`the engine does not draw a 3D mesh: ${meshes} POLYLINE skipped`);",
+      "replacement": "  if (meshes > 1) warnings.push(`the engine does not draw a 3D mesh: ${meshes} POLYLINE skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-314",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (shortShapes > 0) warnings.push(`a polyline or a spline with fewer than 2 points is not drawn: ${shortShapes} skipped`);",
+      "replacement": "  if (shortShapes >= 0) warnings.push(`a polyline or a spline with fewer than 2 points is not drawn: ${shortShapes} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-315",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (shortShapes > 0) warnings.push(`a polyline or a spline with fewer than 2 points is not drawn: ${shortShapes} skipped`);",
+      "replacement": "  if (shortShapes > 0) warnings.unshift(`a polyline or a spline with fewer than 2 points is not drawn: ${shortShapes} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-316",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (shortShapes > 0) warnings.push(`a polyline or a spline with fewer than 2 points is not drawn: ${shortShapes} skipped`);",
+      "replacement": "  if (shortShapes > 1) warnings.push(`a polyline or a spline with fewer than 2 points is not drawn: ${shortShapes} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-317",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (flatTexts > 0) warnings.push(`a text with no height above 0 is not drawn: ${flatTexts} skipped`);",
+      "replacement": "  if (flatTexts >= 0) warnings.push(`a text with no height above 0 is not drawn: ${flatTexts} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-318",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (flatTexts > 0) warnings.push(`a text with no height above 0 is not drawn: ${flatTexts} skipped`);",
+      "replacement": "  if (flatTexts > 0) warnings.unshift(`a text with no height above 0 is not drawn: ${flatTexts} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-319",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (flatTexts > 0) warnings.push(`a text with no height above 0 is not drawn: ${flatTexts} skipped`);",
+      "replacement": "  if (flatTexts > 1) warnings.push(`a text with no height above 0 is not drawn: ${flatTexts} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-320",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (lost > 0) warnings.push(`an INSERT of a block that the file does not hold is not drawn: ${lost} skipped`);",
+      "replacement": "  if (lost >= 0) warnings.push(`an INSERT of a block that the file does not hold is not drawn: ${lost} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-321",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (lost > 0) warnings.push(`an INSERT of a block that the file does not hold is not drawn: ${lost} skipped`);",
+      "replacement": "  if (lost > 0) warnings.unshift(`an INSERT of a block that the file does not hold is not drawn: ${lost} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-322",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (lost > 0) warnings.push(`an INSERT of a block that the file does not hold is not drawn: ${lost} skipped`);",
+      "replacement": "  if (lost > 1) warnings.push(`an INSERT of a block that the file does not hold is not drawn: ${lost} skipped`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-323",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (extrusions > 0) warnings.push(`an extrusion direction other than (0, 0, 1) is ignored: ${extrusions} entities draw as in the XY plane`);",
+      "replacement": "  if (extrusions >= 0) warnings.push(`an extrusion direction other than (0, 0, 1) is ignored: ${extrusions} entities draw as in the XY plane`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-324",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (extrusions > 0) warnings.push(`an extrusion direction other than (0, 0, 1) is ignored: ${extrusions} entities draw as in the XY plane`);",
+      "replacement": "  if (extrusions > 0) warnings.unshift(`an extrusion direction other than (0, 0, 1) is ignored: ${extrusions} entities draw as in the XY plane`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-325",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (extrusions > 0) warnings.push(`an extrusion direction other than (0, 0, 1) is ignored: ${extrusions} entities draw as in the XY plane`);",
+      "replacement": "  if (extrusions > 1) warnings.push(`an extrusion direction other than (0, 0, 1) is ignored: ${extrusions} entities draw as in the XY plane`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-326",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  const splines = [...top, ...[...blocks.values()].flatMap((block) => block.entities)].filter((entity) => entity.kind === \"SPLINE\");",
+      "replacement": "  const splines = [...top, ...[...blocks.values()].flatMap((block) => block.entities)].filter((entity) => entity.kind !== \"SPLINE\");",
+      "equivalent": null
+    },
+    {
+      "id": "dr-327",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (splines.length > 0) {",
+      "replacement": "  if (splines.length >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-328",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "  if (splines.length > 0) {",
+      "replacement": "  if (splines.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dr-329",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const control = splines.filter((entity) => entity.kind === \"SPLINE\" && !entity.fit).length;",
+      "replacement": "    const control = splines.filter((entity) => entity.kind !== \"SPLINE\" && !entity.fit).length;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-330",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    const control = splines.filter((entity) => entity.kind === \"SPLINE\" && !entity.fit).length;",
+      "replacement": "    const control = splines.filter((entity) => entity.kind === \"SPLINE\" || !entity.fit).length;",
+      "equivalent": null
+    },
+    {
+      "id": "dr-331",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    warnings.push(`a SPLINE draws as straight lines between its points, so the curve is approximate: ${splines.length} drawn, ${control} through the control points`);",
+      "replacement": "    warnings.unshift(`a SPLINE draws as straight lines between its points, so the curve is approximate: ${splines.length} drawn, ${control} through the control points`);",
+      "equivalent": null
+    },
+    {
+      "id": "dr-332",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    ...(extMin !== undefined && extMax !== undefined ? { extents: { min: extMin, max: extMax } } : {}),",
+      "replacement": "    ...(extMin === undefined && extMax !== undefined ? { extents: { min: extMin, max: extMax } } : {}),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-333",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    ...(extMin !== undefined && extMax !== undefined ? { extents: { min: extMin, max: extMax } } : {}),",
+      "replacement": "    ...(extMin !== undefined && extMax === undefined ? { extents: { min: extMin, max: extMax } } : {}),",
+      "equivalent": null
+    },
+    {
+      "id": "dr-334",
+      "file": "src/dxf/reader.ts",
+      "test": "test/unit/dxf-reader.test.ts",
+      "original": "    ...(extMin !== undefined && extMax !== undefined ? { extents: { min: extMin, max: extMax } } : {}),",
+      "replacement": "    ...(extMin !== undefined || extMax !== undefined ? { extents: { min: extMin, max: extMax } } : {}),",
+      "equivalent": null
+    },
+    {
+      "id": "dt-1",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"%\" && source[at + 1] === \"%\") {",
+      "replacement": "  if (source[at] !== \"%\" && source[at + 1] === \"%\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-2",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"%\" && source[at + 1] === \"%\") {",
+      "replacement": "  if (source[at] === \"%\" && source[at + 1] !== \"%\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-3",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"%\" && source[at + 1] === \"%\") {",
+      "replacement": "  if (source[at] === \"%\" && source[at - 1] === \"%\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-4",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"%\" && source[at + 1] === \"%\") {",
+      "replacement": "  if (source[at] === \"%\" || source[at + 1] === \"%\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-5",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"%\" && source[at + 1] === \"%\") {",
+      "replacement": "  if (source[at] === \"%\" && source[at + 2] === \"%\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-6",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const text = PERCENT[(source[at + 2] ?? \"\").toLowerCase()];",
+      "replacement": "    const text = PERCENT[(source[at - 2] ?? \"\").toLowerCase()];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-7",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const text = PERCENT[(source[at + 2] ?? \"\").toLowerCase()];",
+      "replacement": "    const text = PERCENT[(source[at + 2] && \"\").toLowerCase()];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-8",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const text = PERCENT[(source[at + 2] ?? \"\").toLowerCase()];",
+      "replacement": "    const text = PERCENT[(source[at + 3] ?? \"\").toLowerCase()];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-9",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    return text === undefined ? undefined : { text, length: 3 };",
+      "replacement": "    return text !== undefined ? undefined : { text, length: 3 };",
+      "equivalent": null
+    },
+    {
+      "id": "dt-10",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    return text === undefined ? undefined : { text, length: 3 };",
+      "replacement": "    return text === undefined ? undefined : { text, length: 4 };",
+      "equivalent": null
+    },
+    {
+      "id": "dt-11",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] !== \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-12",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at + 1] !== \"U\" && source[at + 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-13",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] !== \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-14",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at - 1] === \"U\" && source[at + 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-15",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at - 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-16",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" || source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-17",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" || source[at + 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-18",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at + 2] === \"U\" && source[at + 2] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-19",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 2] === \"+\") {",
+      "replacement": "  if (source[at] === \"\\\\\" && source[at + 1] === \"U\" && source[at + 3] === \"+\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-20",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const hex = source.slice(at + 3, at + 7);",
+      "replacement": "    const hex = source.slice(at - 3, at + 7);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-21",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const hex = source.slice(at + 3, at + 7);",
+      "replacement": "    const hex = source.slice(at + 3, at - 7);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-22",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const hex = source.slice(at + 3, at + 7);",
+      "replacement": "    const hex = source.slice(at + 4, at + 7);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-23",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    const hex = source.slice(at + 3, at + 7);",
+      "replacement": "    const hex = source.slice(at + 3, at + 8);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-24",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    if (HEX4.test(hex)) return { text: String.fromCharCode(Number.parseInt(hex, 16)), length: 7 };",
+      "replacement": "    if (HEX4.test(hex)) return { text: String.fromCharCode(Number.parseInt(hex, 17)), length: 7 };",
+      "equivalent": null
+    },
+    {
+      "id": "dt-25",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    if (HEX4.test(hex)) return { text: String.fromCharCode(Number.parseInt(hex, 16)), length: 7 };",
+      "replacement": "    if (HEX4.test(hex)) return { text: String.fromCharCode(Number.parseInt(hex, 16)), length: 8 };",
+      "equivalent": null
+    },
+    {
+      "id": "dt-26",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  for (let at = 0; at < source.length; ) {",
+      "replacement": "  for (let at = 0; at <= source.length; ) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-27",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  for (let at = 0; at < source.length; ) {",
+      "replacement": "  for (let at = 1; at < source.length; ) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-28",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    out += special?.text ?? source[at];",
+      "replacement": "    out -= special?.text ?? source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-29",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    out += special?.text ?? source[at];",
+      "replacement": "    out += special?.text && source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-30",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    at += special?.length ?? 1;",
+      "replacement": "    at += special?.length && 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-31",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    at += special?.length ?? 1;",
+      "replacement": "    at += special?.length ?? 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-32",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  for (let at = 0; at < end; ) {",
+      "replacement": "  for (let at = 0; at <= end; ) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-33",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "  for (let at = 0; at < end; ) {",
+      "replacement": "  for (let at = 1; at < end; ) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-34",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    if (special !== undefined) {",
+      "replacement": "    if (special === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-35",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      out += special.text;",
+      "replacement": "      out -= special.text;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-36",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char === \"{\" || char === \"}\") {",
+      "replacement": "    } else if (char !== \"{\" || char === \"}\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-37",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char === \"{\" || char === \"}\") {",
+      "replacement": "    } else if (char === \"{\" || char !== \"}\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-38",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char === \"{\" || char === \"}\") {",
+      "replacement": "    } else if (char === \"{\" && char === \"}\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-39",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char === \"{\" || char === \"}\") {\n      at += 1;",
+      "replacement": "    } else if (char === \"{\" || char === \"}\") {\n      at += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-40",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char !== \"\\\\\" || at + 1 >= end) {",
+      "replacement": "    } else if (char === \"\\\\\" || at + 1 >= end) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-41",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char !== \"\\\\\" || at + 1 >= end) {",
+      "replacement": "    } else if (char !== \"\\\\\" || at + 1 > end) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-42",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char !== \"\\\\\" || at + 1 >= end) {",
+      "replacement": "    } else if (char !== \"\\\\\" || at - 1 >= end) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-43",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char !== \"\\\\\" || at + 1 >= end) {",
+      "replacement": "    } else if (char !== \"\\\\\" && at + 1 >= end) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-44",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "    } else if (char !== \"\\\\\" || at + 1 >= end) {",
+      "replacement": "    } else if (char !== \"\\\\\" || at + 2 >= end) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-45",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      out += char;",
+      "replacement": "      out -= char;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-46",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      out += char;\n      at += 1;",
+      "replacement": "      out += char;\n      at += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-47",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      const code = source[at + 1] as string;",
+      "replacement": "      const code = source[at - 1] as string;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-48",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      const code = source[at + 1] as string;",
+      "replacement": "      const code = source[at + 2] as string;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-49",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      at += 2;",
+      "replacement": "      at += 3;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-50",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      if (code === \"P\") out += \"\\n\";",
+      "replacement": "      if (code !== \"P\") out += \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "dt-51",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      if (code === \"P\") out += \"\\n\";",
+      "replacement": "      if (code === \"P\") out -= \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "dt-52",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      else if (code === \"~\") out += \"\\u00a0\";",
+      "replacement": "      else if (code !== \"~\") out += \"\\u00a0\";",
+      "equivalent": null
+    },
+    {
+      "id": "dt-53",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      else if (code === \"~\") out += \"\\u00a0\";",
+      "replacement": "      else if (code === \"~\") out -= \"\\u00a0\";",
+      "equivalent": null
+    },
+    {
+      "id": "dt-54",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      else if (code === \"S\") {",
+      "replacement": "      else if (code !== \"S\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-55",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] !== \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-56",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] !== \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-57",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at < end && source[at] === \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-58",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at <= end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-59",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" && source[at] === \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-60",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at < end && source[at] !== \";\"; at += 1) out -= source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-61",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        for (; at < end && source[at] !== \";\"; at += 1) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "replacement": "        for (; at < end && source[at] !== \";\"; at += 2) out += source[at] === \"^\" || source[at] === \"#\" ? \"/\" : source[at];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-62",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "        at += 1;",
+      "replacement": "        at += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-63",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "          at = stop === -1 ? end : stop + 1;",
+      "replacement": "          at = stop !== -1 ? end : stop + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-64",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "          at = stop === -1 ? end : stop + 1;",
+      "replacement": "          at = stop === -1 ? end : stop - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-65",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "          at = stop === -1 ? end : stop + 1;",
+      "replacement": "          at = stop === -1 ? end : stop + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-66",
+      "file": "src/dxf/text.ts",
+      "test": "test/unit/dxf-text.test.ts",
+      "original": "      } else out += code;",
+      "replacement": "      } else out -= code;",
+      "equivalent": null
+    }
+  ]
+}

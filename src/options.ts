@@ -138,6 +138,13 @@ const GEOJSON = {
   graticule: bool("Draws a frame, meridians and parallels at a round step, with degree labels. The default is false."),
   scaleBar: bool("Draws a scale bar of a round length in km. Only the projection `equirectangular` has a scale bar. The default is false."),
 } as const;
+/** The longest value of the option `layers` of a DXF render, in characters. */
+export const DXF_LAYERS_MAX = 4096;
+const DXF = {
+  width: num({ integer: true, min: 64, max: 8192 }, "The width of the page in CSS pixels. The default is 800."),
+  height: num({ integer: true, min: 64, max: 8192 }, "The height of the page in CSS pixels. Without it, the height follows the shape of the drawing."),
+  layers: str(1, DXF_LAYERS_MAX, "The names of the layers to draw, with a comma between the names. Without it, each layer draws that is on and not frozen."),
+} as const;
 /** The longest title of a table figure, in characters. */
 export const TABLE_TITLE_MAX = 200;
 const TABLE = {
@@ -350,6 +357,12 @@ export const OPTION_TABLE = freezeDeep({
   "geojson:jpeg": { ...GEOJSON, ...IMAGE },
   "geojson:pdf": GEOJSON,
   "geojson:json": { projection: GEOJSON_PROJECTION },
+  "dxf:svg": DXF,
+  "dxf:png": { ...DXF, scale: SCALE },
+  "dxf:webp": { ...DXF, ...IMAGE },
+  "dxf:jpeg": { ...DXF, ...IMAGE },
+  "dxf:pdf": DXF,
+  "dxf:json": NONE,
   "step:html": { linearUnit: LINEAR_UNIT },
   "step:png": { ...MODEL_PNG, linearUnit: LINEAR_UNIT },
   "step:webp": { ...MODEL_PNG, quality: QUALITY, linearUnit: LINEAR_UNIT },
