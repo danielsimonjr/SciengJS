@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 753
+  totalFiles: 755
   totalModules: 3
-  totalExports: 2175
+  totalExports: 2177
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -4156,6 +4156,17 @@ modules:
         - checkMathChars
         - requestToSvg
         - mathmlRequestToSvg
+    src/math/tag.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - isFullWidth
+        - fixedWidthSvg
     src/math/tex.ts:
       externalDependencies:
         - '@mathjax/src/js/adaptors/liteAdaptor.js'
@@ -4188,6 +4199,11 @@ modules:
           imports:
             - defineMhchemVariant
             - loadFontRanges
+          typeOnly: false
+        - file: src/math/tag.ts
+          imports:
+            - fixedWidthSvg
+            - isFullWidth
           typeOnly: false
       exports:
         - MATH_PACKAGES
@@ -14427,6 +14443,50 @@ modules:
             - xmlErrors
           typeOnly: false
       exports: []
+    test/unit/math-tag.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - DecodedPng
+          typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - realFiles
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+        - file: src/math/tag.ts
+          imports:
+            - fixedWidthSvg
+            - isFullWidth
+          typeOnly: false
+        - file: src/math/index.ts
+          imports:
+            - mathToSvg
+          typeOnly: false
+      exports: []
     test/unit/mathml-check.test.ts:
       externalDependencies:
         - bun:test
@@ -19110,19 +19170,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 753
-  totalSourceFiles: 753
+  totalTypeScriptFiles: 755
+  totalSourceFiles: 755
   totalModules: 3
-  totalLinesOfCode: 103771
-  totalExports: 2175
-  entryRoots: 273
-  reachableFiles: 274
+  totalLinesOfCode: 104135
+  totalExports: 2177
+  entryRoots: 274
+  reachableFiles: 275
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 279
+  totalTypeOnlyImports: 280
   noImporterFileCount: 8
   unusedExportsCount: 104
   circularDepsTruncated: false
@@ -19132,8 +19192,8 @@ statistics:
   typeOnlyFilesInCycles: 3
   totalClasses: 13
   totalInterfaces: 358
-  totalFunctions: 819
-  totalTypeGuards: 14
+  totalFunctions: 821
+  totalTypeGuards: 15
   totalEnums: 0
   totalConstants: 302
   totalReExports: 589
@@ -19256,6 +19316,7 @@ reachability:
     - src/math/mathml-write.ts
     - src/math/mathml.ts
     - src/math/source.ts
+    - src/math/tag.ts
     - src/math/tex.ts
     - src/mermaid/backend-json.ts
     - src/mermaid/backend-pdf.ts
@@ -19412,7 +19473,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 274
+  reachableCount: 275
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

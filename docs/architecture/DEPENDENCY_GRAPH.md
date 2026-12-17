@@ -69,7 +69,7 @@ The codebase is organized into the following modules:
 - **html**: 7 files
 - **entry**: 1 file
 - **markdown**: 7 files
-- **math**: 14 files
+- **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 39 files
 - **network**: 13 files
@@ -2202,6 +2202,18 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/math/tag.ts` - True when MathJax drew the formula at the full width of its container. MathJax does that for a formula with a tag:
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Functions: `isFullWidth`, `fixedWidthSvg`
+
+---
+
 ### `src/math/tex.ts` - Removes each `\require{...}` command from the source and returns the rest. The build loads every
 
 **External Dependencies:**
@@ -2226,6 +2238,7 @@ The codebase is organized into the following modules:
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `count` | Import |
 | `./font-ranges.ts` | `defineMhchemVariant, loadFontRanges` | Import |
+| `./tag.ts` | `fixedWidthSvg, isFullWidth` | Import |
 
 **Exports:**
 - Interfaces: `MathOptions`
@@ -4954,7 +4967,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 122 files |
+| `src/errors` | 0 files | 123 files |
 | `src/worker/protocol` | 4 files | 89 files |
 | `src/graph/text` | 1 file | 57 files |
 | `src/svg/safe` | 1 file | 32 files |
@@ -4991,9 +5004,9 @@ The codebase is organized into the following modules:
 | `src/tex/stage` | 7 files | 4 files |
 | `src/timer` | 1 file | 10 files |
 | `src/index` | 10 files | 0 files |
+| `src/math/tex` | 5 files | 5 files |
 | `src/scan-work` | 0 files | 10 files |
 | `src/sysml/parse` | 4 files | 6 files |
-| `src/tex/render` | 8 files | 2 files |
 
 ---
 
@@ -5158,7 +5171,7 @@ graph TD
         N99[font-ranges]
         N100[index]
         N101[mathml-draw]
-        N102[...4 more]
+        N102[...5 more]
     end
 
     subgraph Mermaid
@@ -5422,17 +5435,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 753 |
+| Total Source Files | 755 |
 | Subsystems | 32 |
-| Total Lines of Code | 103771 |
-| Total Exports | 2175 |
+| Total Lines of Code | 104135 |
+| Total Exports | 2177 |
 | Total Re-exports | 589 |
 | Total Classes | 13 |
 | Total Interfaces | 358 |
-| Total Functions | 819 |
-| Total Type Guards | 14 |
+| Total Functions | 821 |
+| Total Type Guards | 15 |
 | Total Enums | 0 |
-| Type-only Imports | 279 |
+| Type-only Imports | 280 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

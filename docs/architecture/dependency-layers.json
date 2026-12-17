@@ -6711,6 +6711,28 @@
           "mathmlRequestToSvg"
         ]
       },
+      "src/math/tag.ts": {
+        "description": "True when MathJax drew the formula at the full width of its container. MathJax does that for a formula with a tag:",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "isFullWidth",
+          "fixedWidthSvg"
+        ],
+        "functions": [
+          "isFullWidth",
+          "fixedWidthSvg"
+        ]
+      },
       "src/math/tex.ts": {
         "description": "Removes each `\\require{...}` command from the source and returns the rest. The build loads every",
         "externalDependencies": [
@@ -6797,6 +6819,13 @@
             "imports": [
               "defineMhchemVariant",
               "loadFontRanges"
+            ]
+          },
+          {
+            "file": "./tag.ts",
+            "imports": [
+              "fixedWidthSvg",
+              "isFullWidth"
             ]
           }
         ],
@@ -15482,6 +15511,7 @@
         "src/math/mathml-write.ts",
         "src/math/mathml.ts",
         "src/math/source.ts",
+        "src/math/tag.ts",
         "src/math/tex.ts"
       ]
     },

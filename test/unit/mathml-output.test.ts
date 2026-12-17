@@ -19,6 +19,8 @@ const CORPUS = fileURLToPath(new URL("../corpus/math", import.meta.url));
 const sources = readdirSync(CORPUS).filter((f) => f.endsWith(".tex")).sort();
 const expectedOf = (file: string): string => file.replace(/\.tex$/, ".expected.mml");
 const NONE = { allowNetwork: "none" as const };
+/** The corpus sources that hold a tag. */
+const TAGGED: readonly string[] = ["align-tags.tex", "tag-star.tex", "tag.tex"];
 const reject = (source: string): Promise<{ mathml: string; warnings: string[] }> => mathToMathml(source, { display: true });
 
 /** The MathML of a source that the stage must accept. A rejection fails an assertion with its message. */
@@ -111,6 +113,11 @@ describe("what the output holds", () => {
     for (const [name, source] of all) {
       if (name === "tag" || name === "reference") continue;
       const { mathml } = await write(source);
+      // A corpus source with a tag gives mlabeledtr, which the input does not read.
+      if (mathml.includes("<mlabeledtr>")) {
+        expect([name, TAGGED.includes(name)]).toEqual([name, true]);
+        continue;
+      }
       expect([name, readMathml(mathml, 8000).elements > 1]).toEqual([name, true]);
     }
   }, 60000);

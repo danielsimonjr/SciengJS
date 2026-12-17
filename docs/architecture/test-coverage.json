@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 280,
-    "totalTestFiles": 315,
-    "testedCount": 216,
+    "totalSourceFiles": 281,
+    "totalTestFiles": 316,
+    "testedCount": 217,
     "untestedCount": 64,
-    "coveragePercent": "77.1",
+    "coveragePercent": "77.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 280,
-      "testedActive": 216,
+      "activeFiles": 281,
+      "testedActive": 217,
       "activeUntested": 64,
       "excludedTotal": 0,
-      "percent": "77.1",
+      "percent": "77.2",
       "breakdown": {
         "active_untested": 64
       }
@@ -168,6 +168,7 @@
     "src/math/mathml-draw.ts",
     "src/math/mathml-write.ts",
     "src/math/mathml.ts",
+    "src/math/tag.ts",
     "src/math/tex.ts",
     "src/mermaid/backend-json.ts",
     "src/mermaid/browser.ts",
@@ -940,28 +941,36 @@
     ],
     "src/math/index.ts": [
       "test/unit/math-backends.test.ts",
+      "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts"
     ],
     "src/math/mathml-draw.ts": [
       "test/unit/math-backends.test.ts",
+      "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts"
     ],
     "src/math/mathml-write.ts": [
       "test/unit/math-backends.test.ts",
+      "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/mathml-output.test.ts"
     ],
     "src/math/mathml.ts": [
       "test/unit/math-backends.test.ts",
+      "test/unit/math-tag.test.ts",
       "test/unit/mathml-check.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/mathml-output.test.ts"
     ],
     "src/math/source.ts": [],
+    "src/math/tag.ts": [
+      "test/unit/math-tag.test.ts"
+    ],
     "src/math/tex.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/math-svg.test.ts",
+      "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/nesting.test.ts"
     ],
@@ -2839,6 +2848,14 @@
     ],
     "test/unit/math-svg.test.ts": [
       "src/math/tex.ts"
+    ],
+    "test/unit/math-tag.test.ts": [
+      "src/math/tag.ts",
+      "src/math/index.ts",
+      "src/math/tex.ts",
+      "src/math/mathml-write.ts",
+      "src/math/mathml.ts",
+      "src/math/mathml-draw.ts"
     ],
     "test/unit/mathml-check.test.ts": [
       "src/errors.ts",

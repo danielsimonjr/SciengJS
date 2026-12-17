@@ -1,0 +1,42 @@
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mlabeledtr>
+      <mtd>
+        <mtext>(</mtext>
+        <mtext>2</mtext>
+        <mtext>)</mtext>
+      </mtd>
+      <mtd>
+        <mi>a</mi>
+      </mtd>
+      <mtd>
+        <mstyle indentshift="2em">
+          <mi></mi>
+          <mo>=</mo>
+          <mi>b</mi>
+        </mstyle>
+      </mtd>
+    </mlabeledtr>
+    <mlabeledtr>
+      <mtd>
+        <mtext>(</mtext>
+        <mtext>3</mtext>
+        <mtext>)</mtext>
+      </mtd>
+      <mtd>
+        <mi>c</mi>
+      </mtd>
+      <mtd>
+        <mstyle indentshift="2em">
+          <mi></mi>
+          <mo>=</mo>
+          <mi>d</mi>
+          <mo>+</mo>
+          <mi>e</mi>
+          <mo>+</mo>
+          <mi>f</mi>
+        </mstyle>
+      </mtd>
+    </mlabeledtr>
+  </mtable>
+</math>
