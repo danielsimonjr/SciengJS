@@ -50,7 +50,7 @@ This release holds 46 input types, 15 output formats and 316 pairs. The section 
 | GraphML, GEXF network graph | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers on its strict XML reader, then Graphviz. See the section "GraphML and GEXF". |
 | GeoJSON, WKT, GPX | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers and its own projections, with no background tiles and no network request. See the sections "GeoJSON" and "WKT and GPX". |
 | DXF drawing (ASCII) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own SVG writer. See the section "DXF". |
-| Each input type with a `json` pair (27 types) | JSON | The parsed source as data, with no drawing. The section "Supported pairs" lists the types, and the section "Structure output" gives the schemas. |
+| Each input type with a `json` pair (27 types) | JSON (experimental) | The parsed source as data, with no drawing. The section "Supported pairs" lists the types, and the section "Structure output" gives the schemas. |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
 
@@ -404,6 +404,8 @@ const log = toSarif(diagnostics, { uri: "model/system.sysml" });
 
 The output format `json` gives the parsed source as data. Use it to read the nodes and the edges of a diagram, or to compare two versions of a source in a test. A tool can also write a text for a screen reader from it. The output has no layout position. The call starts no browser and makes no network request.
 
+**Experimental.** The `json` output and the schema files are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The project designs a universal model for all input types (see `docs/ROADMAP.md`), and that work can change this output.
+
 ```js
 import { render } from "@danielsimonjr/sciengjs";
 
@@ -449,7 +451,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - The `molecule` output gives each atom of an XYZ, PDB or CIF source. A bond is a pair of positions in `atoms`, counted from 0. The explicit bonds of a PDB file are first, and `counts.explicitBonds` gives their number. Each other bond is computed from a distance. The output takes no option.
 - Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
 
-The package ships each schema as a JSON Schema file (draft 2020-12). Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `CdfStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
+The package ships each schema as a JSON Schema file (draft 2020-12). The schema files are experimental. Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `CdfStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
 
 The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 

@@ -1,11 +1,11 @@
 {
-  "totalFiles": 949,
+  "totalFiles": 950,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 362,
     "test-only": 0,
     "orphan": 18,
-    "test": 521,
+    "test": 522,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 380,
-    "tests": 521
+    "tests": 522
   },
   "byPackage": {
-    "(root)": 587,
+    "(root)": 588,
     "@danielsimonjr/sciengjs": 362
   },
   "files": [
@@ -4542,6 +4542,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 69
+    },
+    {
+      "file": "test/unit/experimental-label.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 41
     },
     {
       "file": "test/unit/fits-backends.test.ts",
