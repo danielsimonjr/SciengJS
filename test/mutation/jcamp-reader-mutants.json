@@ -1,0 +1,516 @@
+{
+  "mutants": [
+    {
+      "id": "jcr-1",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return label.replace(/[\\s\\-/_]/g, \"\").toUpperCase();",
+      "replacement": "return label.replace(/[\\s\\-/]/g, \"\").toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-2",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return label.replace(/[\\s\\-/_]/g, \"\").toUpperCase();",
+      "replacement": "return label.replace(/[\\s/_]/g, \"\").toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-3",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return label.replace(/[\\s\\-/_]/g, \"\").toUpperCase();",
+      "replacement": "return label.replace(/[\\s\\-_]/g, \"\").toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-4",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return label.replace(/[\\s\\-/_]/g, \"\").toUpperCase();",
+      "replacement": "return label.replace(/[\\-/_]/g, \"\").toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-5",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return label.replace(/[\\s\\-/_]/g, \"\").toUpperCase();",
+      "replacement": "return label.replace(/[\\s\\-/_]/g, \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-6",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const comment = whole.indexOf(\"$$\");",
+      "replacement": "const comment = whole.indexOf(\"$$$\");",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-7",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (whole.length > MAX_JCAMP_LINE_CHARS)",
+      "replacement": "if (whole.length >= MAX_JCAMP_LINE_CHARS)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-8",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (records.length === MAX_JCAMP_RECORDS)",
+      "replacement": "if (records.length > MAX_JCAMP_RECORDS)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-9",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (open.value.length > MAX_JCAMP_VALUE_CHARS)",
+      "replacement": "if (open.value.length >= MAX_JCAMP_VALUE_CHARS)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-10",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (points > most) {",
+      "replacement": "if (points >= most) {",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-11",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const most = peaks ? MAX_BARS : MAX_JCAMP_POINTS;",
+      "replacement": "const most = peaks ? MAX_JCAMP_POINTS : MAX_BARS;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-12",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (points < 1) throw",
+      "replacement": "if (points < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-13",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (value === 0) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-14",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const step = points > 1 ? (lastX - firstX) / (points - 1) : 0;",
+      "replacement": "const step = points > 1 ? (lastX - firstX) / points : 0;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-15",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const xTolerance = Math.abs(step) / 2 +",
+      "replacement": "const xTolerance = Math.abs(step) +",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-16",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const xTolerance = Math.abs(step) / 2 +",
+      "replacement": "const xTolerance = Math.abs(step) / 4 +",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-17",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const X_TOLERANCE = 1e-9;",
+      "replacement": "const X_TOLERANCE = 1e-3;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-18",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!peaks && points > 1 && firstX === lastX)",
+      "replacement": "if (!peaks && firstX === lastX)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-19",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!peaks && points > 1 && firstX === lastX)",
+      "replacement": "if (points > 1 && firstX === lastX)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-20",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "> Y_TOLERANCE * Math.max(1, Math.abs(last))",
+      "replacement": "> Y_TOLERANCE * Math.abs(last)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-21",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const Y_TOLERANCE = 1e-6;",
+      "replacement": "const Y_TOLERANCE = 1e-3;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-22",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (Math.abs(ys[0]! - last) > Y_TOLERANCE",
+      "replacement": "if (ys[0]! - last > Y_TOLERANCE",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-23",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "      ys = ys.slice(1);\n",
+      "replacement": "      ys = ys.slice(0);\n",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-24",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "      index -= 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-25",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "    check = decoded.dif;",
+      "replacement": "    check = false;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-26",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const got = decoded.x * h.xFactor;",
+      "replacement": "const got = decoded.x;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-27",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!(Math.abs(got - expected) <= h.xTolerance)) {",
+      "replacement": "if (!(got - expected <= h.xTolerance)) {",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-28",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const expected = h.firstX + index * h.step;",
+      "replacement": "const expected = h.firstX + (index + 1) * h.step;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-29",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (raw.length + ys.length > h.points) throw",
+      "replacement": "if (raw.length + ys.length >= h.points) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-30",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "        finish(line);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-31",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (values.length % 2 === 1) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-32",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "xs.push(values[k]! * h.xFactor);",
+      "replacement": "xs.push(values[k]!);",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-33",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (raw.length + values.length / 2 > h.points) throw",
+      "replacement": "if (raw.length + values.length / 2 >= h.points) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-34",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "trimmed.split(/[\\s,;]+/)",
+      "replacement": "trimmed.split(/[\\s,]+/)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-35",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (key === \"BLOCKS\") throw",
+      "replacement": "if (key === \"BLOCK\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-36",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(key === \"DATATYPE\" && labelKey(value) === \"LINK\")",
+      "replacement": "(key === \"DATATYPE\" && value === \"LINK\")",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-37",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(key === \"DATACLASS\" && labelKey(value) === \"NTUPLES\")",
+      "replacement": "(key === \"DATACLASS\" && value === \"NTUPLES\")",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-38",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (key === \"NTUPLES\" || (key",
+      "replacement": "if ((key",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-39",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (key === \"XYPOINTS\" || list !==",
+      "replacement": "if (list !==",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-40",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "list !== (peaks ? \"(XY..XY)\" : \"(X++(Y..Y))\")",
+      "replacement": "list !== (peaks ? \"(X++(Y..Y))\" : \"(XY..XY)\")",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-41",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!titled && key !== \"TITLE\") throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-42",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (key === \"END\") throw inputError(`line ${line}: ##END= comes before",
+      "replacement": "if (false) throw inputError(`line ${line}: ##END= comes before",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-43",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (single.has(key)) throw inputError(",
+      "replacement": "if (false) throw inputError(",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-44",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "open.value = open.value === \"\" ? trimmed : `${open.value} ${trimmed}`;",
+      "replacement": "open.value = `${open.value} ${trimmed}`;",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-45",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const y = raw.map((value) => value * h.yFactor);",
+      "replacement": "const y = raw.map((value) => value);",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-46",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "raw.map((_unused, i) => h.firstX + i * h.step)",
+      "replacement": "raw.map((_unused, i) => h.firstX + (i + 1) * h.step)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-47",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return units.replace(/\\s/g, \"\").toUpperCase() === \"1/CM\";",
+      "replacement": "return units.replace(/\\s/g, \"\") === \"1/CM\";",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-48",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "return units.replace(/\\s/g, \"\").toUpperCase() === \"1/CM\";",
+      "replacement": "return units.toUpperCase() === \"1/CM\";",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-49",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (high > low) layout.xaxis = { ...(layout.xaxis as object), range: [high, low] };",
+      "replacement": "if (high > low) layout.xaxis = { ...(layout.xaxis as object), range: [low, high] };",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-50",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (high > low) layout.xaxis = { ...(layout.xaxis as object), range: [high, low] };",
+      "replacement": "if (high >= low) layout.xaxis = { ...(layout.xaxis as object), range: [high, low] };",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-51",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "axis.range = [axis.range[1], axis.range[0]];",
+      "replacement": "axis.range = [axis.range[0], axis.range[1]];",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-52",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text).split(/\\r\\n|\\n|\\r/)",
+      "replacement": "text.split(/\\r\\n|\\n|\\r/)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-53",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": ".split(/\\r\\n|\\n|\\r/)",
+      "replacement": ".split(/\\n|\\r/)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-54",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": ".split(/\\r\\n|\\n|\\r/)",
+      "replacement": ".split(/\\r\\n|\\n/)",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-55",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "for (const key of peaks ? ALWAYS_NECESSARY : XYDATA_NECESSARY) {",
+      "replacement": "for (const key of XYDATA_NECESSARY) {",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-56",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "for (const key of peaks ? ALWAYS_NECESSARY : XYDATA_NECESSARY) {",
+      "replacement": "for (const key of ALWAYS_NECESSARY) {",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-57",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const value = number(key, 1);",
+      "replacement": "const value = number(key, 2);",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-58",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const value = NUMBER_PATTERN.test(record.value) ? Number(record.value) : Number.NaN;",
+      "replacement": "const value = Number(record.value);",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-59",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const points = COUNT_PATTERN.test(count.value) ? Number(count.value) : 0;",
+      "replacement": "const points = Number(count.value);",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-60",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (state === \"header\") throw inputError(\"the file has no data table",
+      "replacement": "if (false) throw inputError(\"the file has no data table",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-61",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (state !== \"end\" || header === undefined) throw",
+      "replacement": "if (header === undefined) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-62",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!values.every(Number.isFinite)) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-63",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (spectrum.title !== \"\") layout.title",
+      "replacement": "if (true) layout.title",
+      "equivalent": null
+    },
+    {
+      "id": "jcr-64",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "export const MAX_JCAMP_POINTS = 100000;",
+      "replacement": "export const MAX_JCAMP_POINTS = 100001;",
+      "equivalent": null
+    }
+  ]
+}

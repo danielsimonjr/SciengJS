@@ -1,11 +1,11 @@
 {
-  "totalFiles": 640,
+  "totalFiles": 647,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 213,
+    "build-entry": 214,
     "test-only": 0,
     "orphan": 7,
-    "test": 372,
+    "test": 378,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 220,
-    "tests": 372
+    "src": 221,
+    "tests": 378
   },
   "byPackage": {
-    "(root)": 427,
-    "@danielsimonjr/sciengjs": 213
+    "(root)": 433,
+    "@danielsimonjr/sciengjs": 214
   },
   "files": [
     {
@@ -180,7 +180,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 62
+      "loc": 63
     },
     {
       "file": "src/browser/cdp.ts",
@@ -285,7 +285,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 180
+      "loc": 189
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -1041,14 +1041,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 391
+      "loc": 398
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 230
+      "loc": 237
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1062,7 +1062,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 19
+      "loc": 25
     },
     {
       "file": "src/plot/backend-pdf.ts",
@@ -1083,7 +1083,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 52
+      "loc": 60
     },
     {
       "file": "src/plot/control.ts",
@@ -1097,7 +1097,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 13
+      "loc": 15
+    },
+    {
+      "file": "src/plot/jcamp.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 437
     },
     {
       "file": "src/plot/plotter.ts",
@@ -1167,7 +1174,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 221
+      "loc": 228
     },
     {
       "file": "src/sarif.ts",
@@ -1195,7 +1202,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 277
+      "loc": 286
     },
     {
       "file": "src/structure/write.ts",
@@ -1419,7 +1426,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 139
+      "loc": 140
     },
     {
       "file": "src/vcd/backend-json.ts",
@@ -1611,6 +1618,13 @@
       "loc": 24
     },
     {
+      "file": "test/corpus/regenerate-jcamp.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 26
+    },
+    {
       "file": "test/corpus/regenerate-math.ts",
       "package": "(root)",
       "area": "tests",
@@ -1755,7 +1769,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 213
+      "loc": 214
     },
     {
       "file": "test/integration/markdown-pdf.test.ts",
@@ -1811,7 +1825,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 73
+      "loc": 81
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -2245,7 +2259,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 415
+      "loc": 425
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -2308,7 +2322,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 224
+      "loc": 226
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -2337,6 +2351,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 53
+    },
+    {
+      "file": "test/support/jcamp-corpus.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 74
+    },
+    {
+      "file": "test/support/jcamp-encode.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 126
     },
     {
       "file": "test/support/json-schema.ts",
@@ -2651,7 +2679,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 155
+      "loc": 158
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -2945,7 +2973,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 102
+      "loc": 103
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -3561,7 +3589,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 340
+      "loc": 347
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -3597,6 +3625,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 91
+    },
+    {
+      "file": "test/unit/plot-jcamp-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 83
+    },
+    {
+      "file": "test/unit/plot-jcamp-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 164
+    },
+    {
+      "file": "test/unit/plot-jcamp.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 542
     },
     {
       "file": "test/unit/plot-pdf.test.ts",
@@ -3764,7 +3813,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 111
+      "loc": 112
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -3806,7 +3855,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 163
+      "loc": 164
     },
     {
       "file": "test/unit/structure-json.test.ts",

@@ -48,6 +48,14 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "math", request: { type: "math", format: "pdf", source: String.raw`\frac{a+b}{c-d}` } },
   { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
   { name: "touchstone", request: { type: "touchstone", format: "pdf", source: "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40\n", options: { view: "vswr" } } },
+  {
+    name: "jcamp",
+    request: {
+      type: "jcamp",
+      format: "pdf",
+      source: "##TITLE=T\n##JCAMP-DX=4.24\n##DATA TYPE=INFRARED SPECTRUM\n##XUNITS=1/CM\n##YUNITS=A\n##FIRSTX=3\n##LASTX=1\n##XFACTOR=1\n##YFACTOR=1\n##NPOINTS=3\n##XYDATA=(X++(Y..Y))\n3 2 1 3\n##END=",
+    },
+  },
 ];
 
 describe.skipIf(!haveBrowser)("pdf of one SVG", () => {

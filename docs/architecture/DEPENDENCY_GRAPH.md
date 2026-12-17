@@ -64,7 +64,7 @@ The codebase is organized into the following modules:
 - **mermaid**: 15 files
 - **mesh**: 39 files
 - **newick**: 8 files
-- **plot**: 13 files
+- **plot**: 14 files
 - **raster**: 2 files
 - **structure**: 3 files
 - **svg**: 1 file
@@ -807,6 +807,7 @@ The codebase is organized into the following modules:
 | `../plot/reader.ts` | `*` | Import |
 | `../plot/plotter.ts` | `*` | Import |
 | `../chem/sdf.ts` | `*` | Import |
+| `../plot/jcamp.ts` | `*` | Import |
 | `../sysml/parse.ts` | `*` | Import |
 | `../bpmn/model.ts` | `*` | Import |
 | `../plot/touchstone.ts` | `*` | Import |
@@ -2610,7 +2611,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/backend-json.ts` - Renders plot, csv, tsv or touchstone to json: the plot schema of the structure output. The reader checks the figure. The
+### `src/plot/backend-json.ts` - Renders plot, csv, tsv, touchstone or jcamp to json: the plot schema of the structure output. The reader checks the figu
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2618,6 +2619,7 @@ The codebase is organized into the following modules:
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-svg.ts` | `plotInput` | Import |
+| `./jcamp.ts` | `readJcamp` | Import |
 | `./plotter.ts` | `plotToSvg` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
 | `./structure.ts` | `plotStructure` | Import |
@@ -2627,7 +2629,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/backend-pdf.ts` - Renders plot, csv, tsv or touchstone to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The p
+### `src/plot/backend-pdf.ts` - Renders plot, csv, tsv, touchstone or jcamp to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2667,6 +2669,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./plotter.ts` | `plotToSvg` | Import |
+| `./jcamp.ts` | `jcampToFigure` | Import |
 | `./table.ts` | `tableToFigure, TableOptions` | Import |
 | `./touchstone.ts` | `touchstoneToFigure, TouchstoneOptions` | Import |
 
@@ -2695,7 +2698,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/index.ts` - Package entry point for plot (re-exports 41 symbols)
+### `src/plot/index.ts` - Package entry point for plot (re-exports 47 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2709,6 +2712,8 @@ The codebase is organized into the following modules:
 | `./table.ts` | `TableFigure, TableOptions` | Re-export (type-only) |
 | `./touchstone.ts` | `readTouchstone, touchstoneToFigure, magnitudeOf, toDb, toPhase, toVswr` | Re-export |
 | `./touchstone.ts` | `TouchstoneData, TouchstoneOptions, TouchstoneFormat, TouchstoneParameter, TouchstoneUnit, TouchstoneView` | Re-export (type-only) |
+| `./jcamp.ts` | `decodeAsdfLine, jcampToFigure, readJcamp` | Re-export |
+| `./jcamp.ts` | `AsdfLine, JcampRecord, JcampSpectrum` | Re-export (type-only) |
 | `./ticks.ts` | `linearTicks, logTicks, paddedRange` | Re-export |
 | `./control.ts` | `bode, step, impulse, poleZero, nyquist, rootLocus, checkTransferFunction, polynomialRoots` | Re-export |
 | `./control.ts` | `TransferFunction, Complex, ControlFigure, ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers` | Re-export (type-only) |
@@ -2720,12 +2725,27 @@ The codebase is organized into the following modules:
   plotToSvg, PlotSvg, readPlotFigure, plotStructure, PlotFigure, tableToFigure, TableFigure,
   TableOptions, readTouchstone, touchstoneToFigure, magnitudeOf, toDb, toPhase, toVswr,
   TouchstoneData, TouchstoneOptions, TouchstoneFormat, TouchstoneParameter, TouchstoneUnit,
-  TouchstoneView, linearTicks, logTicks, paddedRange, bode, step, impulse, poleZero, nyquist,
-  rootLocus, checkTransferFunction, polynomialRoots, TransferFunction, Complex, ControlFigure,
-  ControlResult, BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers,
-  RootLocusNumbers
+  TouchstoneView, decodeAsdfLine, jcampToFigure, readJcamp, AsdfLine, JcampRecord, JcampSpectrum,
+  linearTicks, logTicks, paddedRange, bode, step, impulse, poleZero, nyquist, rootLocus,
+  checkTransferFunction, polynomialRoots, TransferFunction, Complex, ControlFigure, ControlResult,
+  BodeNumbers, StepNumbers, ImpulseNumbers, PoleZeroNumbers, NyquistNumbers, RootLocusNumbers
   ```
 
+
+---
+
+### `src/plot/jcamp.ts` - Decodes one data line of an XYDATA table: one X value, then the Y values in the forms AFFN, PAC, SQZ, DIF and DUP.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./table.ts` | `MAX_BARS, barFigure, TableFigure` | Import |
+
+**Exports:**
+- Interfaces: `JcampRecord`, `AsdfLine`, `JcampSpectrum`
+- Functions: `decodeAsdfLine`, `readJcamp`, `jcampToFigure`
+- Constants: `MAX_JCAMP_POINTS`, `MAX_JCAMP_LINE_CHARS`, `MAX_JCAMP_RECORDS`, `MAX_JCAMP_VALUE_CHARS`
 
 ---
 
@@ -2781,7 +2801,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `TableOptions`, `TableFigure`
-- Functions: `scanTable`, `parseCell`, `tableToFigure`
+- Functions: `scanTable`, `parseCell`, `barFigure`, `tableToFigure`
 - Constants: `MAX_TABLE_ROWS`, `MAX_TABLE_COLUMNS`, `MAX_FIELD_CHARS`, `MAX_BARS`, `TABLE_TYPES`
 
 ---
@@ -2867,9 +2887,9 @@ The codebase is organized into the following modules:
 
   ```text
   GraphNode, GraphEdge, GraphGroup, GraphStructure, SequenceActor, SequenceMessage, SequenceNote,
-  SequenceStructure, PlotTrace, PlotAxis, PlotStructure, SolidNode, SolidStructure, TreeNode,
-  TreeStructure, RecordField, StructureRecord, RecordsStructure, WaveformScope, WaveformVariable,
-  WaveformSignal, WaveformStructure
+  SequenceStructure, PlotTrace, PlotAxis, PlotRecord, PlotStructure, SolidNode, SolidStructure,
+  TreeNode, TreeStructure, RecordField, StructureRecord, RecordsStructure, WaveformScope,
+  WaveformVariable, WaveformSignal, WaveformStructure
   ```
 
 - Types: `Structure`
@@ -3842,11 +3862,11 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 96 files |
+| `src/errors` | 0 files | 97 files |
 | `src/worker/protocol` | 4 files | 67 files |
 | `src/graph/text` | 1 file | 38 files |
 | `src/svg/safe` | 1 file | 24 files |
-| `src/check/stages` | 20 files | 2 files |
+| `src/check/stages` | 21 files | 2 files |
 | `src/browser/render` | 12 files | 8 files |
 | `src/mermaid/browser` | 6 files | 14 files |
 | `src/mesh/backend-glb` | 8 files | 12 files |
@@ -3864,11 +3884,11 @@ The codebase is organized into the following modules:
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/markdown/blocks` | 11 files | 1 file |
+| `src/plot/backend-svg` | 6 files | 6 files |
 | `src/structure/types` | 0 files | 12 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
-| `src/plot/backend-svg` | 5 files | 6 files |
 | `src/plot/plotter` | 4 files | 7 files |
 | `src/structure/write` | 3 files | 8 files |
 | `src/tex/stage` | 7 files | 4 files |
@@ -4056,10 +4076,10 @@ graph TD
         N106[backend-svg]
         N107[control]
         N108[index]
-        N109[plotter]
-        N110[reader]
-        N111[structure]
-        N112[...3 more]
+        N109[jcamp]
+        N110[plotter]
+        N111[reader]
+        N112[...4 more]
     end
 
     subgraph Raster
@@ -4216,9 +4236,10 @@ graph TD
     N31 --> N77
     N31 --> N70
     N31 --> N71
+    N31 --> N111
     N31 --> N110
-    N31 --> N109
     N31 --> N39
+    N31 --> N109
     N31 --> N124
     N31 --> N16
     N31 --> N100
@@ -4228,7 +4249,6 @@ graph TD
     N32 --> N49
     N32 --> N116
     N32 --> N117
-    N32 --> N158
 ```
 
 ---
@@ -4238,17 +4258,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 640 |
+| Total Source Files | 647 |
 | Subsystems | 26 |
-| Total Lines of Code | 87646 |
-| Total Exports | 1685 |
-| Total Re-exports | 396 |
+| Total Lines of Code | 89189 |
+| Total Exports | 1714 |
+| Total Re-exports | 402 |
 | Total Classes | 13 |
-| Total Interfaces | 294 |
-| Total Functions | 684 |
+| Total Interfaces | 299 |
+| Total Functions | 696 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 232 |
+| Type-only Imports | 233 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

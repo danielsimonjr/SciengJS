@@ -171,7 +171,7 @@ function cellError(cell: string, name: string, line: number): RenderError {
 }
 
 /** Builds the shapes, the marker traces and the axis ranges of a bar figure. */
-function barFigure(xs: number[] | undefined, ys: number[][], names: string[], layout: Record<string, unknown>): TableFigure {
+export function barFigure(xs: number[] | undefined, ys: number[][], names: string[], layout: Record<string, unknown>): TableFigure {
   const rows = ys[0]!.length;
   const series = ys.length;
   const x = xs ?? Array.from({ length: rows }, (_unused, j) => j + 1);

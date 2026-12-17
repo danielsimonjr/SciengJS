@@ -134,6 +134,9 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "touchstone", source: "", format: "svg", options: { view: "smith" } });
   // @ts-expect-error touchstone takes no table option
   void render({ type: "touchstone", source: "", format: "json", options: { x: "t" } });
+  void render({ type: "jcamp", source: "", format: "png", options: { scale: 2 } });
+  // @ts-expect-error jcamp to svg takes no option
+  void render({ type: "jcamp", source: "", format: "svg", options: { title: "x" } });
   // @ts-expect-error dot to json takes no option
   void render({ type: "dot", source: "", format: "json", options: { scale: 2 } });
   // @ts-expect-error a png option on the json pair

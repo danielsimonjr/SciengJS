@@ -1,6 +1,7 @@
 import { RenderError } from "../errors.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { plotToSvg } from "./plotter.ts";
+import { jcampToFigure } from "./jcamp.ts";
 import { tableToFigure, type TableOptions } from "./table.ts";
 import { touchstoneToFigure, type TouchstoneOptions } from "./touchstone.ts";
 
@@ -23,11 +24,18 @@ const TOUCHSTONE_OPTIONS = ["ports", "view", "params", "title"];
  * Reads the figure source and the options of a plot backend. A `plot` request gives its JSON text and the lenient
  * option. A `csv` or `tsv` request gives the figure of its table: its options are x, y, type, header and title, and
  * each name of `extra`. A `touchstone` request gives the figure of its file: its options are ports, view, params and
- * title, and each name of `extra`. Any other key rejects with E_INPUT. `warnings` holds the warnings of the
- * Touchstone reader: a backend puts them before the warnings of the plotter.
+ * title, and each name of `extra`. A `jcamp` request gives the figure of its spectrum: its options are the names of
+ * `extra` only. Any other key rejects with E_INPUT. `warnings` holds the warnings of the Touchstone reader: a backend
+ * puts them before the warnings of the plotter.
  */
 export function plotInput(request: WorkerJob["request"], allowed: readonly string[], extra: readonly string[] = []): { source: string | object; lenient: boolean; warnings: string[] } {
   const type = request.type;
+  if (type === "jcamp") {
+    for (const key of Object.keys(request.options)) {
+      if (!extra.includes(key)) throw new RenderError("E_INPUT", `jcamp takes no option ${key}`);
+    }
+    return { source: jcampToFigure(String(request.source)).figure, lenient: false, warnings: [] };
+  }
   if (type !== "csv" && type !== "tsv" && type !== "touchstone") {
     return { source: String(request.source), lenient: readPlotOptions(request.options, allowed).lenient, warnings: [] };
   }
@@ -44,7 +52,7 @@ export function plotInput(request: WorkerJob["request"], allowed: readonly strin
   return { source: tableToFigure(String(request.source), type === "tsv" ? "\t" : ",", options as TableOptions), lenient: false, warnings: [] };
 }
 
-/** Renders plot, csv, tsv or touchstone to svg. The option of plot is lenient only. */
+/** Renders plot, csv, tsv, touchstone or jcamp to svg. The option of plot is lenient only. */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const { source, lenient, warnings } = plotInput(request, ["lenient"]);
   const result = plotToSvg(source, { lenient });

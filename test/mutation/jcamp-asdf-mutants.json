@@ -1,0 +1,380 @@
+{
+  "mutants": [
+    {
+      "id": "asdf-1",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (c === \" \" || c === \"\\t\" || c === \",\") {",
+      "replacement": "if (c === \" \" || c === \"\\t\") {",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-2",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (c === \" \" || c === \"\\t\" || c === \",\") {",
+      "replacement": "if (c === \" \" || c === \",\") {",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-3",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const SQZ_POSITIVE = \"@ABCDEFGHI\";",
+      "replacement": "const SQZ_POSITIVE = \"@ABCDEFGIH\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-4",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const SQZ_NEGATIVE = \"abcdefghi\";",
+      "replacement": "const SQZ_NEGATIVE = \"abcdefgih\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-5",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const DIF_POSITIVE = \"%JKLMNOPQR\";",
+      "replacement": "const DIF_POSITIVE = \"%JKLMNOPRQ\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-6",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const DIF_NEGATIVE = \"jklmnopqr\";",
+      "replacement": "const DIF_NEGATIVE = \"jklmnoprq\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-7",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "const DUP_COUNTS = \"STUVWXYZs\";",
+      "replacement": "const DUP_COUNTS = \"STUVWXYsZ\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-8",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "head = String(k + 1);",
+      "replacement": "head = String(k + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-9",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = SQZ_NEGATIVE.indexOf(c)) >= 0) {\n      head = `-${k + 1}`;",
+      "replacement": "(k = SQZ_NEGATIVE.indexOf(c)) >= 0) {\n      head = `-${k}`;",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-10",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = DIF_NEGATIVE.indexOf(c)) >= 0) {\n      kind = \"dif\";\n      head = `-${k + 1}`;",
+      "replacement": "(k = DIF_NEGATIVE.indexOf(c)) >= 0) {\n      kind = \"dif\";\n      head = `${k + 1}`;",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-11",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = DIF_POSITIVE.indexOf(c)) >= 0) {\n      kind = \"dif\";",
+      "replacement": "(k = DIF_POSITIVE.indexOf(c)) >= 0) {\n      kind = \"value\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-12",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = SQZ_POSITIVE.indexOf(c)) >= 0) {\n      head = String(k);",
+      "replacement": "(k = SQZ_POSITIVE.indexOf(c)) >= 0) {\n      head = String(k + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-13",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = SQZ_POSITIVE.indexOf(c)) >= 0",
+      "replacement": "(k = SQZ_POSITIVE.indexOf(c)) > 0",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-14",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = SQZ_NEGATIVE.indexOf(c)) >= 0",
+      "replacement": "(k = SQZ_NEGATIVE.indexOf(c)) > 0",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-15",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = DIF_POSITIVE.indexOf(c)) >= 0",
+      "replacement": "(k = DIF_POSITIVE.indexOf(c)) > 0",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-16",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = DIF_NEGATIVE.indexOf(c)) >= 0",
+      "replacement": "(k = DIF_NEGATIVE.indexOf(c)) > 0",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-17",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "(k = DUP_COUNTS.indexOf(c)) >= 0",
+      "replacement": "(k = DUP_COUNTS.indexOf(c)) > 0",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-18",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "while (j < n && (isDigit(text[j]) || text[j] === \".\")) j += 1;",
+      "replacement": "while (j < n && isDigit(text[j])) j += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-19",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if ((text[j] === \"E\" || text[j] === \"e\") && isSign(text[j + 1]) && isDigit(text[j + 2])) {",
+      "replacement": "if ((text[j] === \"E\" || text[j] === \"e\") && isDigit(text[j + 2])) {",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-20",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if ((text[j] === \"E\" || text[j] === \"e\") && isSign(text[j + 1]) && isDigit(text[j + 2])) {",
+      "replacement": "if ((text[j] === \"E\" || text[j] === \"e\") && isSign(text[j + 1])) {",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-21",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if ((text[j] === \"E\" || text[j] === \"e\") && isSign(text[j + 1]) && isDigit(text[j + 2])) {",
+      "replacement": "if (text[j] === \"E\" && isSign(text[j + 1]) && isDigit(text[j + 2])) {",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-22",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!COUNT_PATTERN.test(body)) throw fail(",
+      "replacement": "if (false) throw fail(",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-23",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (ys.length === 0) throw fail(\"a DUP count needs",
+      "replacement": "if (false) throw fail(\"a DUP count needs",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-24",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (afterDup) throw fail(",
+      "replacement": "if (false) throw fail(",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-25",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (count - 1 > room - ys.length) throw",
+      "replacement": "if (count > room - ys.length) throw",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-26",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (count - 1 > room - ys.length) throw",
+      "replacement": "if (count - 1 >= room - ys.length) throw",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-27",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (count - 1 > room - ys.length) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-28",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "for (let r = 1; r < count; r += 1)",
+      "replacement": "for (let r = 0; r < count; r += 1)",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-29",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "for (let r = 1; r < count; r += 1)",
+      "replacement": "for (let r = 1; r <= count; r += 1)",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-30",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "ys.push(ys[ys.length - 1]! + (dif ? step : 0));",
+      "replacement": "ys.push(ys[ys.length - 1]! + step);",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-31",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "ys.push(ys[ys.length - 1]! + (dif ? step : 0));",
+      "replacement": "ys.push(ys[ys.length - 1]!);",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-32",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "      afterDup = true;",
+      "replacement": "      afterDup = false;",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-33",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "    afterDup = false;\n    if (x === undefined) {",
+      "replacement": "    if (x === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-34",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (kind === \"dif\") throw fail(\"a line must start",
+      "replacement": "if (false) throw fail(\"a line must start",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-35",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (ys.length === room) throw fail(",
+      "replacement": "if (ys.length > room) throw fail(",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-36",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (ys.length === 0) throw fail(\"a DIF form needs",
+      "replacement": "if (false) throw fail(\"a DIF form needs",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-37",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "      step = value;\n      dif = true;",
+      "replacement": "      step = value;\n      dif = false;",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-38",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "      step = value;\n      dif = true;",
+      "replacement": "      dif = true;",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-39",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "ys.push(ys[ys.length - 1]! + value);",
+      "replacement": "ys.push(ys[ys.length - 1]! - value);",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-40",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "    } else {\n      dif = false;\n      ys.push(value);",
+      "replacement": "    } else {\n      ys.push(value);",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-41",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (x === undefined || ys.length === 0) throw fail(",
+      "replacement": "if (x === undefined) throw fail(",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-42",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!Number.isFinite(value)) throw fail(`the number",
+      "replacement": "if (false) throw fail(`the number",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-43",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "if (!NUMBER_PATTERN.test(body)) throw fail(",
+      "replacement": "if (false) throw fail(",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-44",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "{ line, column: at + 1 });",
+      "replacement": "{ line, column: at });",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-45",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "  return c === \"+\" || c === \"-\";",
+      "replacement": "  return c === \"+\";",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-46",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "c >= \"0\" && c <= \"9\"",
+      "replacement": "c > \"0\" && c <= \"9\"",
+      "equivalent": null
+    },
+    {
+      "id": "asdf-47",
+      "file": "src/plot/jcamp.ts",
+      "test": "test/unit/plot-jcamp.test.ts",
+      "original": "c >= \"0\" && c <= \"9\"",
+      "replacement": "c >= \"0\" && c < \"9\"",
+      "equivalent": null
+    }
+  ]
+}

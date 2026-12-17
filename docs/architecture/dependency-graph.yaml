@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 640
+  totalFiles: 647
   totalModules: 3
-  totalExports: 1685
+  totalExports: 1714
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1508,6 +1508,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/chem/sdf.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/plot/jcamp.ts
           imports:
             - '*'
           typeOnly: false
@@ -4994,6 +4998,10 @@ modules:
           imports:
             - plotInput
           typeOnly: false
+        - file: src/plot/jcamp.ts
+          imports:
+            - readJcamp
+          typeOnly: false
         - file: src/plot/plotter.ts
           imports:
             - plotToSvg
@@ -5079,6 +5087,10 @@ modules:
         - file: src/plot/plotter.ts
           imports:
             - plotToSvg
+          typeOnly: false
+        - file: src/plot/jcamp.ts
+          imports:
+            - jcampToFigure
           typeOnly: false
         - file: src/plot/table.ts
           imports:
@@ -5175,6 +5187,18 @@ modules:
             - TouchstoneUnit
             - TouchstoneView
           typeOnly: true
+        - file: src/plot/jcamp.ts
+          imports:
+            - decodeAsdfLine
+            - jcampToFigure
+            - readJcamp
+          typeOnly: false
+        - file: src/plot/jcamp.ts
+          imports:
+            - AsdfLine
+            - JcampRecord
+            - JcampSpectrum
+          typeOnly: true
         - file: src/plot/ticks.ts
           imports:
             - linearTicks
@@ -5226,6 +5250,12 @@ modules:
         - TouchstoneParameter
         - TouchstoneUnit
         - TouchstoneView
+        - decodeAsdfLine
+        - jcampToFigure
+        - readJcamp
+        - AsdfLine
+        - JcampRecord
+        - JcampSpectrum
         - linearTicks
         - logTicks
         - paddedRange
@@ -5247,6 +5277,31 @@ modules:
         - PoleZeroNumbers
         - NyquistNumbers
         - RootLocusNumbers
+    src/plot/jcamp.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - MAX_BARS
+            - barFigure
+            - TableFigure
+          typeOnly: false
+      exports:
+        - MAX_JCAMP_POINTS
+        - MAX_JCAMP_LINE_CHARS
+        - MAX_JCAMP_RECORDS
+        - MAX_JCAMP_VALUE_CHARS
+        - JcampRecord
+        - AsdfLine
+        - JcampSpectrum
+        - decodeAsdfLine
+        - readJcamp
+        - jcampToFigure
     src/plot/plotter.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5323,6 +5378,7 @@ modules:
         - TableFigure
         - scanTable
         - parseCell
+        - barFigure
         - tableToFigure
     src/plot/ticks.ts:
       externalDependencies: []
@@ -5484,6 +5540,7 @@ modules:
         - SequenceStructure
         - PlotTrace
         - PlotAxis
+        - PlotRecord
         - PlotStructure
         - SolidNode
         - SolidStructure
@@ -7208,6 +7265,27 @@ modules:
         - node:path
         - node:url
       internalDependencies: []
+      exports: []
+    test/corpus/regenerate-jcamp.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/plot/jcamp.ts
+          imports:
+            - jcampToFigure
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: test/support/jcamp-corpus.ts
+          imports:
+            - jcampBadCorpus
+            - jcampCorpus
+          typeOnly: false
       exports: []
     test/corpus/regenerate-math.ts:
       externalDependencies: []
@@ -9019,6 +9097,34 @@ modules:
         - pngSize
         - jpegSize
         - webpSize
+    test/support/jcamp-corpus.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/jcamp-encode.ts
+          imports:
+            - ASDF_FORMS
+            - infraredSpectrum
+            - jcampFile
+            - TestSpectrum
+          typeOnly: false
+      exports:
+        - jcampCorpus
+        - jcampBadCorpus
+    test/support/jcamp-encode.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - ASDF_FORMS
+        - AsdfForm
+        - sqz
+        - dif
+        - dup
+        - encodeXyData
+        - TestSpectrum
+        - jcampFile
+        - infraredSpectrum
     test/support/json-schema.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -13463,6 +13569,115 @@ modules:
             - LIMITS
           typeOnly: false
       exports: []
+    test/unit/plot-jcamp-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/plot/jcamp.ts
+          imports:
+            - jcampToFigure
+            - readJcamp
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: test/support/jcamp-corpus.ts
+          imports:
+            - jcampBadCorpus
+            - jcampCorpus
+          typeOnly: false
+        - file: test/support/jcamp-encode.ts
+          imports:
+            - ASDF_FORMS
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
+    test/unit/plot-jcamp-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - findPair
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - realFiles
+          typeOnly: false
+        - file: test/support/jcamp-corpus.ts
+          imports:
+            - jcampCorpus
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/plot-jcamp.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/plot/jcamp.ts
+          imports:
+            - MAX_JCAMP_LINE_CHARS
+            - MAX_JCAMP_POINTS
+            - MAX_JCAMP_RECORDS
+            - MAX_JCAMP_VALUE_CHARS
+            - decodeAsdfLine
+            - jcampToFigure
+            - readJcamp
+          typeOnly: false
+        - file: src/plot/plotter.ts
+          imports:
+            - plotToSvg
+          typeOnly: false
+        - file: test/support/jcamp-encode.ts
+          imports:
+            - ASDF_FORMS
+            - dif
+            - dup
+            - encodeXyData
+            - infraredSpectrum
+            - jcampFile
+            - sqz
+          typeOnly: false
+      exports: []
     test/unit/plot-pdf.test.ts:
       externalDependencies:
         - bun:test
@@ -15531,33 +15746,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 640
-  totalSourceFiles: 640
+  totalTypeScriptFiles: 647
+  totalSourceFiles: 647
   totalModules: 3
-  totalLinesOfCode: 87646
-  totalExports: 1685
-  entryRoots: 212
-  reachableFiles: 213
+  totalLinesOfCode: 89189
+  totalExports: 1714
+  entryRoots: 213
+  reachableFiles: 214
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 232
+  totalTypeOnlyImports: 233
   noImporterFileCount: 8
-  unusedExportsCount: 92
+  unusedExportsCount: 93
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 294
-  totalFunctions: 684
+  totalInterfaces: 299
+  totalFunctions: 696
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 224
-  totalReExports: 396
+  totalConstants: 229
+  totalReExports: 402
 reachability:
   roots:
     - src/index.ts
@@ -15708,6 +15923,7 @@ reachability:
     - src/plot/backend-png.ts
     - src/plot/backend-svg.ts
     - src/plot/control.ts
+    - src/plot/jcamp.ts
     - src/plot/plotter.ts
     - src/plot/reader.ts
     - src/plot/structure.ts
@@ -15772,7 +15988,7 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
-  reachableCount: 213
+  reachableCount: 214
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

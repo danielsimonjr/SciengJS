@@ -2179,6 +2179,12 @@
             ]
           },
           {
+            "file": "../plot/jcamp.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../sysml/parse.ts",
             "imports": [
               "*"
@@ -7942,7 +7948,7 @@
         ]
       },
       "src/plot/backend-json.ts": {
-        "description": "Renders plot, csv, tsv or touchstone to json: the plot schema of the structure output. The reader checks the figure. The",
+        "description": "Renders plot, csv, tsv, touchstone or jcamp to json: the plot schema of the structure output. The reader checks the figu",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -7965,6 +7971,12 @@
             "file": "./backend-svg.ts",
             "imports": [
               "plotInput"
+            ]
+          },
+          {
+            "file": "./jcamp.ts",
+            "imports": [
+              "readJcamp"
             ]
           },
           {
@@ -7995,7 +8007,7 @@
         ]
       },
       "src/plot/backend-pdf.ts": {
-        "description": "Renders plot, csv, tsv or touchstone to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage. The p",
+        "description": "Renders plot, csv, tsv, touchstone or jcamp to pdf: the SVG of the figure, then the pdf of that SVG in the browser stage",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -8113,6 +8125,12 @@
             ]
           },
           {
+            "file": "./jcamp.ts",
+            "imports": [
+              "jcampToFigure"
+            ]
+          },
+          {
             "file": "./table.ts",
             "imports": [
               "tableToFigure",
@@ -8189,7 +8207,7 @@
         ]
       },
       "src/plot/index.ts": {
-        "description": "Package entry point for plot (re-exports 41 symbols)",
+        "description": "Package entry point for plot (re-exports 47 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -8272,6 +8290,25 @@
             "typeOnly": true
           },
           {
+            "file": "./jcamp.ts",
+            "imports": [
+              "decodeAsdfLine",
+              "jcampToFigure",
+              "readJcamp"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./jcamp.ts",
+            "imports": [
+              "AsdfLine",
+              "JcampRecord",
+              "JcampSpectrum"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
             "file": "./ticks.ts",
             "imports": [
               "linearTicks",
@@ -8334,6 +8371,12 @@
           "TouchstoneParameter",
           "TouchstoneUnit",
           "TouchstoneView",
+          "decodeAsdfLine",
+          "jcampToFigure",
+          "readJcamp",
+          "AsdfLine",
+          "JcampRecord",
+          "JcampSpectrum",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -8377,6 +8420,12 @@
           "TouchstoneParameter",
           "TouchstoneUnit",
           "TouchstoneView",
+          "decodeAsdfLine",
+          "jcampToFigure",
+          "readJcamp",
+          "AsdfLine",
+          "JcampRecord",
+          "JcampSpectrum",
           "linearTicks",
           "logTicks",
           "paddedRange",
@@ -8398,6 +8447,53 @@
           "PoleZeroNumbers",
           "NyquistNumbers",
           "RootLocusNumbers"
+        ]
+      },
+      "src/plot/jcamp.ts": {
+        "description": "Decodes one data line of an XYDATA table: one X value, then the Y values in the forms AFFN, PAC, SQZ, DIF and DUP.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "MAX_BARS",
+              "barFigure",
+              "TableFigure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_JCAMP_POINTS",
+          "MAX_JCAMP_LINE_CHARS",
+          "MAX_JCAMP_RECORDS",
+          "MAX_JCAMP_VALUE_CHARS",
+          "decodeAsdfLine",
+          "readJcamp",
+          "jcampToFigure"
+        ],
+        "interfaces": [
+          "JcampRecord",
+          "AsdfLine",
+          "JcampSpectrum"
+        ],
+        "functions": [
+          "decodeAsdfLine",
+          "readJcamp",
+          "jcampToFigure"
+        ],
+        "constants": [
+          "MAX_JCAMP_POINTS",
+          "MAX_JCAMP_LINE_CHARS",
+          "MAX_JCAMP_RECORDS",
+          "MAX_JCAMP_VALUE_CHARS"
         ]
       },
       "src/plot/plotter.ts": {
@@ -8524,6 +8620,7 @@
           "TABLE_TYPES",
           "scanTable",
           "parseCell",
+          "barFigure",
           "tableToFigure"
         ],
         "interfaces": [
@@ -8533,6 +8630,7 @@
         "functions": [
           "scanTable",
           "parseCell",
+          "barFigure",
           "tableToFigure"
         ],
         "constants": [
@@ -8729,6 +8827,7 @@
           "SequenceStructure",
           "PlotTrace",
           "PlotAxis",
+          "PlotRecord",
           "PlotStructure",
           "SolidNode",
           "SolidStructure",
@@ -11911,6 +12010,7 @@
         "src/plot/backend-svg.ts",
         "src/plot/control.ts",
         "src/plot/index.ts",
+        "src/plot/jcamp.ts",
         "src/plot/plotter.ts",
         "src/plot/reader.ts",
         "src/plot/structure.ts",

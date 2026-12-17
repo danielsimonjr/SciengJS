@@ -3,7 +3,7 @@ import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { plotToSvg } from "./plotter.ts";
 import { plotInput } from "./backend-svg.ts";
 
-/** Renders plot, csv, tsv or touchstone to png: the SVG of the figure, then the PNG of that SVG at the option scale. */
+/** Renders plot, csv, tsv, touchstone or jcamp to png: the SVG of the figure, then the PNG of that SVG at the option scale. */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const { source, lenient, warnings } = plotInput(request, ["lenient", "scale"], ["scale"]);
   const scale = readScale(request.options);
