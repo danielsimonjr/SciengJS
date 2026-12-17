@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M175.02 40V560M239.3 40V560M303.58 40V560M367.86 40V560M432.14 40V560M496.42 40V560M560.7 40V560M624.98 40V560M175.02 560H624.98M175.02 494.14H624.98M175.02 426.71H624.98M175.02 357.1H624.98M175.02 284.6H624.98M175.02 208.34H624.98M175.02 127.26H624.98M175.02 40H624.98" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="175.02" y="40" width="449.96" height="520" fill="none" stroke="#999" stroke-width="1"/>
+<text x="175.02" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">10°E</text>
+<text x="239.3" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">15°E</text>
+<text x="303.58" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">20°E</text>
+<text x="367.86" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">25°E</text>
+<text x="432.14" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">30°E</text>
+<text x="496.42" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">35°E</text>
+<text x="560.7" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">40°E</text>
+<text x="624.98" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">45°E</text>
+<text x="170.02" y="563.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">10°N</text>
+<text x="170.02" y="497.64" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">15°N</text>
+<text x="170.02" y="430.21" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">20°N</text>
+<text x="170.02" y="360.6" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">25°N</text>
+<text x="170.02" y="288.1" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">30°N</text>
+<text x="170.02" y="211.84" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">35°N</text>
+<text x="170.02" y="130.76" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">40°N</text>
+<text x="170.02" y="43.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">45°N</text>
+<circle cx="432.14" cy="560" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<path d="M432.14 560L560.7 127.26 303.58 127.26" fill="none" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M496.42 560L624.98 40 239.3 127.26 175.02 426.71 496.42 560Z" fill-rule="evenodd" fill="#555555" fill-opacity="0.6" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+</svg>

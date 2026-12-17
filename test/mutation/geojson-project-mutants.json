@@ -1,0 +1,1148 @@
+{
+  "mutants": [
+    {
+      "id": "gp-1",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "export const MERCATOR_MAX_LAT = 85.05113;",
+      "replacement": "export const MERCATOR_MAX_LAT = 85.05114;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-2",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "export const MERCATOR_MAX_LAT = 85.05113;",
+      "replacement": "export const MERCATOR_MAX_LAT = 85;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-3",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "export const EARTH_RADIUS_KM = 6371.0088;",
+      "replacement": "export const EARTH_RADIUS_KM = 6378.137;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-4",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "export const KM_PER_UNIT = (Math.PI * EARTH_RADIUS_KM) / 180;",
+      "replacement": "export const KM_PER_UNIT = (Math.PI * EARTH_RADIUS_KM) / 360;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-5",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "export const KM_PER_UNIT = (Math.PI * EARTH_RADIUS_KM) / 180;",
+      "replacement": "export const KM_PER_UNIT = (2 * Math.PI * EARTH_RADIUS_KM) / 180;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-6",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const RAD = Math.PI / 180;",
+      "replacement": "const RAD = Math.PI / 181;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-7",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat));",
+      "replacement": "Math.max(-MERCATOR_MAX_LAT, lat);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-8",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat));",
+      "replacement": "Math.min(MERCATOR_MAX_LAT, lat);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-9",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat));",
+      "replacement": "Math.max(MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat));",
+      "equivalent": null
+    },
+    {
+      "id": "gp-10",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "replacement": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2));",
+      "equivalent": null
+    },
+    {
+      "id": "gp-11",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "replacement": "Math.log(Math.tan(Math.PI / 4 - (cut * RAD) / 2)) / RAD;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-12",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "replacement": "Math.log(Math.tan(Math.PI / 4 + cut * RAD)) / RAD;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-13",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "replacement": "Math.log(Math.tan(Math.PI / 2 + (cut * RAD) / 2)) / RAD;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-14",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "replacement": "Math.tan(Math.PI / 4 + (cut * RAD) / 2) / RAD;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-15",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.log(Math.tan(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "replacement": "Math.log(Math.sin(Math.PI / 4 + (cut * RAD) / 2)) / RAD;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-16",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "return projection === \"mercator\" ? lon : lon * Math.cos(midLat * RAD);",
+      "replacement": "return projection !== \"mercator\" ? lon : lon * Math.cos(midLat * RAD);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-17",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "return projection === \"mercator\" ? lon : lon * Math.cos(midLat * RAD);",
+      "replacement": "return projection === \"mercator\" ? lon : lon * Math.sin(midLat * RAD);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-18",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "return projection === \"mercator\" ? lon : lon * Math.cos(midLat * RAD);",
+      "replacement": "return projection === \"mercator\" ? lon : lon * Math.cos(midLat);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-19",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "return projection === \"mercator\" ? lon : lon * Math.cos(midLat * RAD);",
+      "replacement": "return projection === \"mercator\" ? lon : lon / Math.cos(midLat * RAD);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-20",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "return projection === \"mercator\" ? mercatorY(lat) : lat;",
+      "replacement": "return projection !== \"mercator\" ? mercatorY(lat) : lat;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-21",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "return projection === \"mercator\" ? mercatorY(lat) : lat;",
+      "replacement": "return projection === \"mercator\" ? mercatorY(lat) : -lat;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-22",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const limit = projection === \"mercator\" ? MERCATOR_MAX_LAT : 90;",
+      "replacement": "const limit = projection === \"mercator\" ? MERCATOR_MAX_LAT : 91;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-23",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const limit = projection === \"mercator\" ? MERCATOR_MAX_LAT : 90;",
+      "replacement": "const limit = projection === \"mercator\" ? MERCATOR_MAX_LAT : 89;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-24",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const limit = projection === \"mercator\" ? MERCATOR_MAX_LAT : 90;",
+      "replacement": "const limit = projection !== \"mercator\" ? MERCATOR_MAX_LAT : 90;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-25",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const clamp = (lat: number): number => Math.max(-limit, Math.min(limit, lat));",
+      "replacement": "const clamp = (lat: number): number => Math.max(-limit, lat);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-26",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const clamp = (lat: number): number => Math.max(-limit, Math.min(limit, lat));",
+      "replacement": "const clamp = (lat: number): number => Math.min(limit, lat);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-27",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const cut = data.north > limit || data.south < -limit;",
+      "replacement": "  const cut = data.north >= limit || data.south < -limit;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-28",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const cut = data.north > limit || data.south < -limit;",
+      "replacement": "  const cut = data.north > limit || data.south <= -limit;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-29",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const cut = data.north > limit || data.south < -limit;",
+      "replacement": "  const cut = data.north > limit;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-30",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const cut = data.north > limit || data.south < -limit;",
+      "replacement": "  const cut = data.south < -limit;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-31",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  let south = clamp(data.south);",
+      "replacement": "  let south = data.south;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-32",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  let north = clamp(data.north);",
+      "replacement": "  let north = data.north;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-33",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const width = east - west;",
+      "replacement": "  const width = east + west;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-34",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const height = north - south;",
+      "replacement": "  const height = north + south;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-35",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (width === 0) {\n    const pad = (height === 0 ? 1 : height) / 2;",
+      "replacement": "  if (width !== 0) {\n    const pad = (height === 0 ? 1 : height) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-36",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const pad = (height === 0 ? 1 : height) / 2;",
+      "replacement": "    const pad = (height === 0 ? 2 : height) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-37",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const pad = (height === 0 ? 1 : height) / 2;",
+      "replacement": "    const pad = (height === 0 ? 1 : height) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-38",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const pad = (height === 0 ? 1 : height) / 2;",
+      "replacement": "    const pad = (height !== 0 ? 1 : height) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-39",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    west -= pad;",
+      "replacement": "    west += pad;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-40",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    east += pad;",
+      "replacement": "    east -= pad;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-41",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (height === 0) {\n    const pad = (width === 0 ? 1 : width) / 2;",
+      "replacement": "  if (height !== 0) {\n    const pad = (width === 0 ? 1 : width) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-42",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const pad = (width === 0 ? 1 : width) / 2;",
+      "replacement": "    const pad = (width === 0 ? 2 : width) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-43",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const pad = (width === 0 ? 1 : width) / 2;",
+      "replacement": "    const pad = (width === 0 ? 1 : width) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-44",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const pad = (width === 0 ? 1 : width) / 2;",
+      "replacement": "    const pad = (width !== 0 ? 1 : width) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-45",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    south = clamp(south - pad);",
+      "replacement": "    south = south - pad;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-46",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    south = clamp(south - pad);",
+      "replacement": "    south = clamp(south + pad);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-47",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    north = clamp(north + pad);",
+      "replacement": "    north = north + pad;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-48",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    north = clamp(north + pad);",
+      "replacement": "    north = clamp(north - pad);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-49",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const x0 = projectX(projection, bounds.west, midLat);",
+      "replacement": "  const x0 = projectX(projection, bounds.east, midLat);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-50",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const y0 = projectY(projection, bounds.north);",
+      "replacement": "  const y0 = projectY(projection, bounds.south);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-51",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const spanX = projectX(projection, bounds.east, midLat) - x0;",
+      "replacement": "  const spanX = projectX(projection, bounds.east, midLat) + x0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-52",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const spanY = y0 - projectY(projection, bounds.south);",
+      "replacement": "  const spanY = y0 + projectY(projection, bounds.south);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-53",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const least = Math.min(box.width / spanX, box.height / spanY);",
+      "replacement": "const least = Math.max(box.width / spanX, box.height / spanY);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-54",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const least = Math.min(box.width / spanX, box.height / spanY);",
+      "replacement": "const least = Math.min(box.height / spanX, box.width / spanY);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-55",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const least = Math.min(box.width / spanX, box.height / spanY);",
+      "replacement": "const least = Math.min(box.width * spanX, box.height / spanY);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-56",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const least = Math.min(box.width / spanX, box.height / spanY);",
+      "replacement": "const least = Math.min(box.width / spanX, box.height * spanY);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-57",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const scale = Number.isFinite(least) ? least : 1;",
+      "replacement": "  const scale = Number.isFinite(least) ? least : 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-58",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const scale = Number.isFinite(least) ? least : 1;",
+      "replacement": "  const scale = least;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-59",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const left = box.left + (box.width - spanX * scale) / 2;",
+      "replacement": "  const left = box.left + (box.width - spanX * scale) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-60",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const left = box.left + (box.width - spanX * scale) / 2;",
+      "replacement": "  const left = (box.width - spanX * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-61",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const left = box.left + (box.width - spanX * scale) / 2;",
+      "replacement": "  const left = box.left + (box.width + spanX * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-62",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const top = box.top + (box.height - spanY * scale) / 2;",
+      "replacement": "  const top = box.top + (box.height - spanY * scale) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-63",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const top = box.top + (box.height - spanY * scale) / 2;",
+      "replacement": "  const top = (box.height - spanY * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-64",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const top = box.top + (box.height - spanY * scale) / 2;",
+      "replacement": "  const top = box.left + (box.height - spanY * scale) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-65",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    right: left + spanX * scale,",
+      "replacement": "    right: left + spanX,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-66",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    right: left + spanX * scale,",
+      "replacement": "    right: left - spanX * scale,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-67",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    bottom: top + spanY * scale,",
+      "replacement": "    bottom: top + spanY,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-68",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    bottom: top + spanY * scale,",
+      "replacement": "    bottom: top - spanY * scale,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-69",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,",
+      "replacement": "    x: (lon) => left + (projectX(projection, lon, midLat) + x0) * scale,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-70",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,",
+      "replacement": "    x: (lon) => left - (projectX(projection, lon, midLat) - x0) * scale,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-71",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,",
+      "replacement": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0),",
+      "equivalent": null
+    },
+    {
+      "id": "gp-72",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,",
+      "replacement": "    y: (lat) => top + (y0 + projectY(projection, lat)) * scale,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-73",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,",
+      "replacement": "    y: (lat) => top - (y0 - projectY(projection, lat)) * scale,",
+      "equivalent": null
+    },
+    {
+      "id": "gp-74",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,",
+      "replacement": "    y: (lat) => top + (y0 - projectY(projection, lat)),",
+      "equivalent": null
+    },
+    {
+      "id": "gp-75",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "[0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 45];",
+      "replacement": "[0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 30, 45];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-76",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "[0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 45];",
+      "replacement": "[0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 45];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-77",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "[0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 45];",
+      "replacement": "[0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-78",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const GRATICULE_MOST = 8;",
+      "replacement": "const GRATICULE_MOST = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-79",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const GRATICULE_MOST = 8;",
+      "replacement": "const GRATICULE_MOST = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-80",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const NOISE = 1e-9;",
+      "replacement": "const NOISE = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-81",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const NOISE = 1e-9;",
+      "replacement": "const NOISE = 0.1;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-82",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    if (extent / step <= GRATICULE_MOST + NOISE) return step;",
+      "replacement": "    if (extent / step < GRATICULE_MOST - NOISE) return step;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-83",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    if (extent / step <= GRATICULE_MOST + NOISE) return step;",
+      "replacement": "    if (extent * step <= GRATICULE_MOST + NOISE) return step;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-84",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  }\n  return 45;",
+      "replacement": "  }\n  return 90;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-85",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const last = Math.floor(high / step + NOISE);",
+      "replacement": "  const last = Math.ceil(high / step + NOISE);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-86",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const last = Math.floor(high / step + NOISE);",
+      "replacement": "  const last = Math.floor(high / step - NOISE);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-87",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.ceil(low / step - NOISE); index <= last;",
+      "replacement": "Math.floor(low / step - NOISE); index <= last;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-88",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.ceil(low / step - NOISE); index <= last;",
+      "replacement": "Math.ceil(low / step + NOISE); index <= last;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-89",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "Math.ceil(low / step - NOISE); index <= last;",
+      "replacement": "Math.ceil(low / step - NOISE); index < last;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-90",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "out.push(Math.round(index * step * 1000) / 1000 + 0);",
+      "replacement": "out.push(Math.round(index * step * 1000) / 1000);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-91",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "out.push(Math.round(index * step * 1000) / 1000 + 0);",
+      "replacement": "out.push(index * step + 0);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-92",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "out.push(Math.round(index * step * 1000) / 1000 + 0);",
+      "replacement": "out.push(Math.round(index * step * 100) / 100 + 0);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-93",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (value === 0) return \"0°\";",
+      "replacement": "  if (value === 1) return \"0°\";",
+      "equivalent": null
+    },
+    {
+      "id": "gp-94",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const letter = axis === \"lon\" ? (value > 0 ? \"E\" : \"W\") : value > 0 ? \"N\" : \"S\";",
+      "replacement": "const letter = axis !== \"lon\" ? (value > 0 ? \"E\" : \"W\") : value > 0 ? \"N\" : \"S\";",
+      "equivalent": null
+    },
+    {
+      "id": "gp-95",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const letter = axis === \"lon\" ? (value > 0 ? \"E\" : \"W\") : value > 0 ? \"N\" : \"S\";",
+      "replacement": "const letter = axis === \"lon\" ? (value < 0 ? \"E\" : \"W\") : value > 0 ? \"N\" : \"S\";",
+      "equivalent": null
+    },
+    {
+      "id": "gp-96",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "const letter = axis === \"lon\" ? (value > 0 ? \"E\" : \"W\") : value > 0 ? \"N\" : \"S\";",
+      "replacement": "const letter = axis === \"lon\" ? (value > 0 ? \"E\" : \"W\") : value < 0 ? \"N\" : \"S\";",
+      "equivalent": null
+    },
+    {
+      "id": "gp-97",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return `${Math.abs(value)}°${letter}`;",
+      "replacement": "  return `${value}°${letter}`;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-98",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (!(target > 0)) return 0;",
+      "replacement": "  if (!(target >= 0)) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-99",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (!(target > 0)) return 0;",
+      "replacement": "  if (!(target > 0)) return 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-100",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first > 5 ? 5 : first >= 2 ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-101",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 5 ? 5 : first > 2 ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-102",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-103",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const digit = first >= 5 ? 5 : first >= 2 ? 2 : 1;",
+      "replacement": "  const digit = first >= 4 ? 5 : first >= 2 ? 2 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-104",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const kmPerPixel = KM_PER_UNIT / scale;",
+      "replacement": "  const kmPerPixel = KM_PER_UNIT * scale;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-105",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const km = roundLength(maxPixels * kmPerPixel);",
+      "replacement": "  const km = roundLength(maxPixels / kmPerPixel);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-106",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const km = roundLength(maxPixels * kmPerPixel);",
+      "replacement": "  const km = maxPixels * kmPerPixel;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-107",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return { km, pixels: km / kmPerPixel };",
+      "replacement": "  return { km, pixels: km * kmPerPixel };",
+      "equivalent": null
+    },
+    {
+      "id": "gp-108",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return { km, pixels: km / kmPerPixel };",
+      "replacement": "  return { km, pixels: maxPixels };",
+      "equivalent": null
+    },
+    {
+      "id": "gp-109",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const count = flat.length / 2 - 1;",
+      "replacement": "  const count = flat.length / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-110",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const count = flat.length / 2 - 1;",
+      "replacement": "  const count = flat.length / 2 - 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-111",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const x0 = flat[0] as number;\n  const y0 = flat[1] as number;\n  let area",
+      "replacement": "  const x0 = flat[1] as number;\n  const y0 = flat[1] as number;\n  let area",
+      "equivalent": "The shift is a translation of the ring. The centroid of the moved ring plus the shift is the same point for each shift value, so the result differs only by rounding."
+    },
+    {
+      "id": "gp-112",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const x1 = (flat[2 * index] as number) - x0;",
+      "replacement": "    const x1 = (flat[2 * index] as number) + x0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-113",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const y1 = (flat[2 * index + 1] as number) - y0;",
+      "replacement": "    const y1 = (flat[2 * index + 1] as number) + y0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-114",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const x2 = (flat[2 * index + 2] as number) - x0;",
+      "replacement": "    const x2 = (flat[2 * index + 2] as number) + x0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-115",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const y2 = (flat[2 * index + 3] as number) - y0;",
+      "replacement": "    const y2 = (flat[2 * index + 3] as number) + y0;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-116",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const cross = x1 * y2 - x2 * y1;",
+      "replacement": "    const cross = x1 * y2 + x2 * y1;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-117",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const cross = x1 * y2 - x2 * y1;",
+      "replacement": "    const cross = x1 * y1 - x2 * y2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-118",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    area += cross;",
+      "replacement": "    area -= cross;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-119",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    cx += (x1 + x2) * cross;",
+      "replacement": "    cx += (x1 - x2) * cross;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-120",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    cx += (x1 + x2) * cross;",
+      "replacement": "    cx += (x1 + x2);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-121",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    cy += (y1 + y2) * cross;",
+      "replacement": "    cy += (y1 - y2) * cross;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-122",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    cy += (y1 + y2) * cross;",
+      "replacement": "    cy += (y1 + y2);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-123",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    sumX += x1;",
+      "replacement": "    sumX += x2;",
+      "equivalent": "The ring is closed: its last position repeats its first position. Thus the sum of the next positions is the sum of the positions."
+    },
+    {
+      "id": "gp-124",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    sumY += y1;",
+      "replacement": "    sumY += y2;",
+      "equivalent": "The ring is closed: its last position repeats its first position. Thus the sum of the next positions is the sum of the positions."
+    },
+    {
+      "id": "gp-125",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (area === 0) return [x0 + sumX / count, y0 + sumY / count];",
+      "replacement": "  if (area !== 0) return [x0 + sumX / count, y0 + sumY / count];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-126",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (area === 0) return [x0 + sumX / count, y0 + sumY / count];",
+      "replacement": "  if (area === 0) return [sumX / count, sumY / count];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-127",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  if (area === 0) return [x0 + sumX / count, y0 + sumY / count];",
+      "replacement": "  if (area === 0) return [x0 + sumX, y0 + sumY];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-128",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return [x0 + cx / (3 * area), y0 + cy / (3 * area)];",
+      "replacement": "  return [x0 + cx / (2 * area), y0 + cy / (3 * area)];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-129",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return [x0 + cx / (3 * area), y0 + cy / (3 * area)];",
+      "replacement": "  return [x0 + cx / (3 * area), y0 + cy / (2 * area)];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-130",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return [x0 + cx / (3 * area), y0 + cy / (3 * area)];",
+      "replacement": "  return [cx / (3 * area), cy / (3 * area)];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-131",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const segments = flat.length / 2 - 1;",
+      "replacement": "  const segments = flat.length / 2 - 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-132",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    total += Math.hypot(",
+      "replacement": "    total -= Math.hypot(",
+      "equivalent": null
+    },
+    {
+      "id": "gp-133",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  const half = total / 2;",
+      "replacement": "  const half = total / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-134",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    const length = Math.hypot(x2 - x1, y2 - y1);",
+      "replacement": "    const length = Math.hypot(x2 - x1, y2 + y1);",
+      "equivalent": null
+    },
+    {
+      "id": "gp-135",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    if (length > 0 && walked + length >= half) {",
+      "replacement": "    if (walked + length >= half) {",
+      "equivalent": null
+    },
+    {
+      "id": "gp-136",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    if (length > 0 && walked + length >= half) {",
+      "replacement": "    if (length > 0 && walked + length > half) {",
+      "equivalent": "The walk reaches exactly half of the length only at a corner of the line. The next segment with a length then gives the same corner, with the part 0. The last segment always passes the test, because the full length is above its half."
+    },
+    {
+      "id": "gp-137",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    if (length > 0 && walked + length >= half) {",
+      "replacement": "    if (length > 0 && length >= half) {",
+      "equivalent": null
+    },
+    {
+      "id": "gp-138",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "      const part = (half - walked) / length;",
+      "replacement": "      const part = (half + walked) / length;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-139",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "      const part = (half - walked) / length;",
+      "replacement": "      const part = (half - walked) * length;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-140",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "      return [x1 + (x2 - x1) * part, y1 + (y2 - y1) * part];",
+      "replacement": "      return [x1 + (x2 - x1) * part, y1 + (y2 + y1) * part];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-141",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "      return [x1 + (x2 - x1) * part, y1 + (y2 - y1) * part];",
+      "replacement": "      return [x1 + (x2 + x1) * part, y1 + (y2 - y1) * part];",
+      "equivalent": null
+    },
+    {
+      "id": "gp-142",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "    walked += length;",
+      "replacement": "    walked -= length;",
+      "equivalent": null
+    },
+    {
+      "id": "gp-143",
+      "file": "src/geojson/project.ts",
+      "test": "test/unit/geojson-project.test.ts",
+      "original": "  return [flat[0] as number, flat[1] as number];\n}",
+      "replacement": "  return [flat[1] as number, flat[0] as number];\n}",
+      "equivalent": null
+    }
+  ]
+}

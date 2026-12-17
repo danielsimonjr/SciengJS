@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M258.87 40V520M318.62 40V520M378.37 40V520M438.12 40V520M497.87 40V520M250.62 427.46H549.38M250.62 331.46H549.38M250.62 235.46H549.38M250.62 139.46H549.38M250.62 43.46H549.38" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="250.62" y="40" width="298.76" height="480" fill="none" stroke="#999" stroke-width="1"/>
+<text x="258.87" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">0.6°W</text>
+<text x="318.62" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">0.4°W</text>
+<text x="378.37" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">0.2°W</text>
+<text x="438.12" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">0°</text>
+<text x="497.87" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">0.2°E</text>
+<text x="245.62" y="430.96" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">51.2°N</text>
+<text x="245.62" y="334.96" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">51.4°N</text>
+<text x="245.62" y="238.96" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">51.6°N</text>
+<text x="245.62" y="142.96" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">51.8°N</text>
+<text x="245.62" y="46.96" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">52°N</text>
+<circle cx="400" cy="280" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<path d="M40 550H126.33M40 546V554M126.33 546V554" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="83.17" y="566" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">20 km</text>
+</svg>

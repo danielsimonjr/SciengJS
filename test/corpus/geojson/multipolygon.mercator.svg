@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M40 113.38V486.62M220 113.38V486.62M400 113.38V486.62M580 113.38V486.62M760 113.38V486.62M40 486.62H760M40 297.81H760M40 113.38H760" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="40" y="113.38" width="720" height="373.24" fill="none" stroke="#999" stroke-width="1"/>
+<text x="40" y="500.62" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">60°W</text>
+<text x="220" y="500.62" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">55°W</text>
+<text x="400" y="500.62" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">50°W</text>
+<text x="580" y="500.62" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">45°W</text>
+<text x="760" y="500.62" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">40°W</text>
+<text x="35" y="490.12" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">20°S</text>
+<text x="35" y="301.31" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">15°S</text>
+<text x="35" y="116.88" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">10°S</text>
+<path d="M40 113.38L400 113.38 400 486.62 40 486.62 40 113.38Z" fill-rule="evenodd" fill="#555555" fill-opacity="0.6" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M580 186.73L760 186.73 688 410.47 580 186.73Z" fill-rule="evenodd" fill="#555555" fill-opacity="0.6" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+</svg>

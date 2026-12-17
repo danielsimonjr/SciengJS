@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M128.37 294.7V305.3M218.74 294.7V305.3M309.12 294.7V305.3M399.5 294.7V305.3M489.87 294.7V305.3M580.25 294.7V305.3M670.63 294.7V305.3" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="40" y="294.7" width="720" height="10.59" fill="none" stroke="#999" stroke-width="1"/>
+<text x="128.37" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">135°W</text>
+<text x="218.74" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">90°W</text>
+<text x="309.12" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">45°W</text>
+<text x="399.5" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">0°</text>
+<text x="489.87" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">45°E</text>
+<text x="580.25" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">90°E</text>
+<text x="670.63" y="319.3" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">135°E</text>
+<path d="M740.92 294.7L760 296.8 40 298.9 48.03 305.3" fill="none" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="404.46" y="291.84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">Date line</text>
+</svg>

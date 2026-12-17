@@ -1,0 +1,868 @@
+{
+  "mutants": [
+    {
+      "id": "gr-1",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "export const MAX_FEATURES = 5000;",
+      "replacement": "export const MAX_FEATURES = 5001;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-2",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "export const MAX_POSITIONS = 100000;",
+      "replacement": "export const MAX_POSITIONS = 100001;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-3",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "export const MAX_LINE_POSITIONS = 20000;",
+      "replacement": "export const MAX_LINE_POSITIONS = 20001;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-4",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "export const MAX_COLLECTION_NESTING = 8;",
+      "replacement": "export const MAX_COLLECTION_NESTING = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-5",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "export const MAX_PROPERTY_NAME_CHARS = 256;",
+      "replacement": "export const MAX_PROPERTY_NAME_CHARS = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-6",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "return new RenderError(code, path === \"\" ? message : `${path}: ${message}`);",
+      "replacement": "return new RenderError(code, path !== \"\" ? message : `${path}: ${message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-7",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "return path === \"\" ? name : `${path}.${name}`;",
+      "replacement": "return path !== \"\" ? name : `${path}.${name}`;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-8",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "return path === \"\" ? name : `${path}.${name}`;",
+      "replacement": "return path === \"\" ? name : `${path}${name}`;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-9",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && value !== null;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-10",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && !Array.isArray(value);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-11",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      if (code === 92) index += 1;",
+      "replacement": "      if (code === 92) index += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-12",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      if (code === 92) index += 1;",
+      "replacement": "      if (code === 93) index += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-13",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      else if (code === 34) inString = false;",
+      "replacement": "      else if (code === 34) inString = true;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-14",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    } else if (code === 34) {\n      inString = true;",
+      "replacement": "    } else if (code === 34) {\n      inString = false;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-15",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    } else if (code === 91 || code === 123) {",
+      "replacement": "    } else if (code === 91) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-16",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    } else if (code === 91 || code === 123) {",
+      "replacement": "    } else if (code === 123) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-17",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      depth += 1;\n      if (depth > MAX_NESTING)",
+      "replacement": "      depth += 2;\n      if (depth > MAX_NESTING)",
+      "equivalent": null
+    },
+    {
+      "id": "gr-18",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (depth > MAX_NESTING) throw nestingError(\"GeoJSON source\");",
+      "replacement": "if (depth >= MAX_NESTING) throw nestingError(\"GeoJSON source\");",
+      "equivalent": null
+    },
+    {
+      "id": "gr-19",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    } else if (code === 93 || code === 125) {",
+      "replacement": "    } else if (code === 93) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-20",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    } else if (code === 93 || code === 125) {",
+      "replacement": "    } else if (code === 125) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-21",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      depth -= 1;",
+      "replacement": "      depth -= 0;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-22",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (value.crs !== undefined) {",
+      "replacement": "  if (value.crs === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-23",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "throw fault(\"E_UNSUPPORTED\", member(path, \"crs\"),",
+      "replacement": "throw fault(\"E_INPUT\", member(path, \"crs\"),",
+      "equivalent": null
+    },
+    {
+      "id": "gr-24",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (!Array.isArray(value)) throw fault(\"E_INPUT\", path, \"the member must be a list\");",
+      "replacement": "if (Array.isArray(value)) throw fault(\"E_INPUT\", path, \"the member must be a list\");",
+      "equivalent": null
+    },
+    {
+      "id": "gr-25",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  state.positions += count;",
+      "replacement": "  state.positions += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-26",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (state.positions > MAX_POSITIONS) throw",
+      "replacement": "if (state.positions >= MAX_POSITIONS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-27",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "!Array.isArray(value) || value.length < 2 || value.length > 3 ||",
+      "replacement": "!Array.isArray(value) || value.length < 1 || value.length > 3 ||",
+      "equivalent": null
+    },
+    {
+      "id": "gr-28",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "!Array.isArray(value) || value.length < 2 || value.length > 3 ||",
+      "replacement": "!Array.isArray(value) || value.length < 2 || value.length > 4 ||",
+      "equivalent": null
+    },
+    {
+      "id": "gr-29",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "!Array.isArray(value) || value.length < 2 || value.length > 3 ||",
+      "replacement": "!Array.isArray(value) || value.length < 2 || value.length > 2 ||",
+      "equivalent": null
+    },
+    {
+      "id": "gr-30",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "!value.every((item) => Number.isFinite(item))",
+      "replacement": "!value.every((item) => typeof item === \"number\")",
+      "equivalent": null
+    },
+    {
+      "id": "gr-31",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "!value.every((item) => Number.isFinite(item))",
+      "replacement": "!value.some((item) => Number.isFinite(item))",
+      "equivalent": null
+    },
+    {
+      "id": "gr-32",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  const lon = value[0] as number;",
+      "replacement": "  const lon = value[1] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-33",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  const lat = value[1] as number;",
+      "replacement": "  const lat = value[0] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-34",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lon < -180 || lon > 180) throw",
+      "replacement": "if (lon <= -180 || lon > 180) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-35",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lon < -180 || lon > 180) throw",
+      "replacement": "if (lon < -180 || lon >= 180) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-36",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lon < -180 || lon > 180) throw",
+      "replacement": "if (lon < -181 || lon > 180) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-37",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lon < -180 || lon > 180) throw",
+      "replacement": "if (lon < -180 || lon > 181) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-38",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lon < -180 || lon > 180) throw",
+      "replacement": "if (lon > 180) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-39",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lat < -90 || lat > 90) throw",
+      "replacement": "if (lat <= -90 || lat > 90) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-40",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lat < -90 || lat > 90) throw",
+      "replacement": "if (lat < -90 || lat >= 90) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-41",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lat < -90 || lat > 90) throw",
+      "replacement": "if (lat < -91 || lat > 90) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-42",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lat < -90 || lat > 90) throw",
+      "replacement": "if (lat < -90 || lat > 91) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-43",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (lat < -90 || lat > 90) throw",
+      "replacement": "if (lat < -90) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-44",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (lon < state.west) state.west = lon;",
+      "replacement": "  if (lon > state.west) state.west = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-45",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (lon > state.east) state.east = lon;",
+      "replacement": "  if (lon < state.east) state.east = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-46",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (lat < state.south) state.south = lat;",
+      "replacement": "  if (lat > state.south) state.south = lat;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-47",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (lat > state.north) state.north = lat;",
+      "replacement": "  if (lat < state.north) state.north = lat;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-48",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  out.push(lon, lat);",
+      "replacement": "  out.push(lat, lon);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-49",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (items.length > MAX_LINE_POSITIONS) {",
+      "replacement": "  if (items.length >= MAX_LINE_POSITIONS) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-50",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (items.length < least) throw fault(\"E_INPUT\", path, what);",
+      "replacement": "  if (items.length <= least) throw fault(\"E_INPUT\", path, what);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-51",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  countPositions(items.length, path, state);\n  const out: number[] = [];",
+      "replacement": "  countPositions(0, path, state);\n  const out: number[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "gr-52",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readPosition(items[index], `${path}[${index}]`, out, state);",
+      "replacement": "readPosition(items[index], `${path}[${index + 1}]`, out, state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-53",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  for (let index = 0; index < flat.length; index += 2) {\n    const lon = flat[index] as number;",
+      "replacement": "  for (let index = 1; index < flat.length; index += 2) {\n    const lon = flat[index] as number;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-54",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    if (lon < low) low = lon;",
+      "replacement": "    if (lon > low) low = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-55",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    if (lon > high) high = lon;",
+      "replacement": "    if (lon < high) high = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-56",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (high - low > 180) state.wide += 1;",
+      "replacement": "  if (high - low >= 180) state.wide += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-57",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (high - low > 180) state.wide += 1;",
+      "replacement": "  if (high - low > 181) state.wide += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-58",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (high - low > 180) state.wide += 1;",
+      "replacement": "  if (high - low > 180) state.wide += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-59",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readLine(value, path, 2, \"a line needs two or more positions\", state);",
+      "replacement": "readLine(value, path, 1, \"a line needs two or more positions\", state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-60",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readLine(value, path, 2, \"a line needs two or more positions\", state);",
+      "replacement": "readLine(value, path, 3, \"a line needs two or more positions\", state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-61",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  return { kind: \"line\", rings: [flat] };",
+      "replacement": "  return { kind: \"polygon\", rings: [flat] };",
+      "equivalent": null
+    },
+    {
+      "id": "gr-62",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "const flat = readLine(value, path, 2, \"a line needs two or more positions\", state);\n  checkSpan(flat, state);",
+      "replacement": "const flat = readLine(value, path, 2, \"a line needs two or more positions\", state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-63",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readLine(item, at, 4, \"a ring needs four or more positions\", state);",
+      "replacement": "readLine(item, at, 3, \"a ring needs four or more positions\", state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-64",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readLine(item, at, 4, \"a ring needs four or more positions\", state);",
+      "replacement": "readLine(item, at, 5, \"a ring needs four or more positions\", state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-65",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    const last = flat.length - 2;",
+      "replacement": "    const last = flat.length - 4;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-66",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (flat[0] !== flat[last] || flat[1] !== flat[last + 1]) throw",
+      "replacement": "if (flat[0] !== flat[last]) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-67",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (flat[0] !== flat[last] || flat[1] !== flat[last + 1]) throw",
+      "replacement": "if (flat[1] !== flat[last + 1]) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-68",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (rings.length === 0) return;",
+      "replacement": "  if (rings.length === 1) return;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-69",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  checkSpan(rings[0] as number[], state);\n",
+      "replacement": "  \n",
+      "equivalent": null
+    },
+    {
+      "id": "gr-70",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  shapes.push({ kind: \"polygon\", rings });",
+      "replacement": "  shapes.push({ kind: \"line\", rings });",
+      "equivalent": null
+    },
+    {
+      "id": "gr-71",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (!isRecord(value)) throw fault(\"E_INPUT\", path, \"a geometry must be an object\");",
+      "replacement": "if (isRecord(value)) throw fault(\"E_INPUT\", path, \"a geometry must be an object\");",
+      "equivalent": null
+    },
+    {
+      "id": "gr-72",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (typeof type !== \"string\" || !(GEOMETRY_TYPES as readonly string[]).includes(type)) {\n    throw fault(\"E_INPUT\", member(path, \"type\"), \"the type must be a geometry type of RFC 7946\");",
+      "replacement": "  if (typeof type !== \"string\") {\n    throw fault(\"E_INPUT\", member(path, \"type\"), \"the type must be a geometry type of RFC 7946\");",
+      "equivalent": null
+    },
+    {
+      "id": "gr-73",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  refuseCrs(value, path);\n  if (type === \"GeometryCollection\") {",
+      "replacement": "  if (type === \"GeometryCollection\") {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-74",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    if (level >= MAX_COLLECTION_NESTING) throw",
+      "replacement": "    if (level > MAX_COLLECTION_NESTING) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-75",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    if (!Array.isArray(value.geometries)) throw",
+      "replacement": "    if (Array.isArray(value.geometries)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-76",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    state.geometries.GeometryCollection += 1;",
+      "replacement": "    state.geometries.GeometryCollection += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-77",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readGeometry(item, `${at}[${index}]`, level + 1, state, shapes));",
+      "replacement": "readGeometry(item, `${at}[${index}]`, level, state, shapes));",
+      "equivalent": null
+    },
+    {
+      "id": "gr-78",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "readGeometry(item, `${at}[${index}]`, level + 1, state, shapes));",
+      "replacement": "readGeometry(item, `${at}[${index + 1}]`, level + 1, state, shapes));",
+      "equivalent": null
+    },
+    {
+      "id": "gr-79",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  state.geometries[type as GeometryType] += 1;",
+      "replacement": "  state.geometries[type as GeometryType] += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-80",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (type === \"Point\") {\n    countPositions(1, at, state);",
+      "replacement": "  if (type === \"Point\") {\n    countPositions(2, at, state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-81",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    readPosition(coordinates, at, flat, state);\n    shapes.push({ kind: \"point\", rings: [flat] });",
+      "replacement": "    readPosition(coordinates, at, flat, state);\n    shapes.push({ kind: \"line\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "gr-82",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    const items = list(coordinates, at);\n    countPositions(items.length, at, state);",
+      "replacement": "    const items = list(coordinates, at);\n    countPositions(1, at, state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-83",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      readPosition(item, `${at}[${index}]`, flat, state);\n      shapes.push({ kind: \"point\", rings: [flat] });",
+      "replacement": "      readPosition(item, `${at}[${index}]`, flat, state);\n      shapes.push({ kind: \"line\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "gr-84",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      readPosition(item, `${at}[${index}]`, flat, state);",
+      "replacement": "      readPosition(item, `${at}[${index + 1}]`, flat, state);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-85",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  } else if (type === \"LineString\") {",
+      "replacement": "  } else if (type === \"MultiLineString\") {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-86",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  } else if (type === \"MultiLineString\") {\n    list(coordinates, at).forEach((item, index) => shapes.push(readLineShape(item, `${at}[${index}]`, state)));",
+      "replacement": "  } else if (type === \"MultiLineString\") {\n    list(coordinates, at).forEach((item, index) => shapes.push(readLineShape(item, `${at}[${index + 1}]`, state)));",
+      "equivalent": null
+    },
+    {
+      "id": "gr-87",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  } else if (type === \"Polygon\") {",
+      "replacement": "  } else if (type === \"MultiPolygon\") {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-88",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "list(coordinates, at).forEach((item, index) => readPolygonShape(item, `${at}[${index}]`, state, shapes));",
+      "replacement": "list(coordinates, at).forEach((item, index) => readPolygonShape(item, `${at}[${index + 1}]`, state, shapes));",
+      "equivalent": null
+    },
+    {
+      "id": "gr-89",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  refuseCrs(value, path);\n  const properties = value.properties ?? null;",
+      "replacement": "  const properties = value.properties ?? null;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-90",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (properties !== null && !isRecord(properties)) throw",
+      "replacement": "if (properties !== null && isRecord(properties)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-91",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "some((name) => name.length > MAX_PROPERTY_NAME_CHARS)",
+      "replacement": "some((name) => name.length >= MAX_PROPERTY_NAME_CHARS)",
+      "equivalent": null
+    },
+    {
+      "id": "gr-92",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (geometry !== null) {",
+      "replacement": "  if (geometry === null) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-93",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    readGeometry(geometry, member(path, \"geometry\"), 0, state, shapes);",
+      "replacement": "    readGeometry(geometry, member(path, \"geometry\"), 1, state, shapes);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-94",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  checkNesting(source);\n  let parsed",
+      "replacement": "  let parsed",
+      "equivalent": null
+    },
+    {
+      "id": "gr-95",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (!isRecord(parsed)) throw fault(\"E_INPUT\", \"\", \"the geojson source must be a JSON object with the member type\");",
+      "replacement": "if (isRecord(parsed)) throw fault(\"E_INPUT\", \"\", \"the geojson source must be a JSON object with the member type\");",
+      "equivalent": null
+    },
+    {
+      "id": "gr-96",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (type === \"Topology\") throw fault(\"E_UNSUPPORTED\",",
+      "replacement": "  if (type === \"Topology\") throw fault(\"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "gr-97",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (type === \"FeatureCollection\") {\n    refuseCrs(parsed, \"\");",
+      "replacement": "  if (type === \"FeatureCollection\") {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-98",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "if (!Array.isArray(items)) throw fault(\"E_INPUT\", \"features\",",
+      "replacement": "if (Array.isArray(items)) throw fault(\"E_INPUT\", \"features\",",
+      "equivalent": null
+    },
+    {
+      "id": "gr-99",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    if (items.length > MAX_FEATURES) throw",
+      "replacement": "    if (items.length >= MAX_FEATURES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-100",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      if (!isRecord(item) || item.type !== \"Feature\") throw",
+      "replacement": "      if (!isRecord(item)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "gr-101",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "      const at = `features[${index}]`;",
+      "replacement": "      const at = `features[${index + 1}]`;",
+      "equivalent": null
+    },
+    {
+      "id": "gr-102",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "    readGeometry(parsed, \"\", 0, state, shapes);",
+      "replacement": "    readGeometry(parsed, \"\", 1, state, shapes);",
+      "equivalent": null
+    },
+    {
+      "id": "gr-103",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (state.positions === 0) warnings.push(",
+      "replacement": "  if (state.positions !== 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "gr-104",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (state.wide > 0) {",
+      "replacement": "  if (state.wide >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "gr-105",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (state.positions > 0) data.bounds =",
+      "replacement": "  if (state.positions >= 0) data.bounds =",
+      "equivalent": null
+    },
+    {
+      "id": "gr-106",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "  if (state.positions > 0) data.bounds =",
+      "replacement": "  if (state.positions > 1) data.bounds =",
+      "equivalent": null
+    },
+    {
+      "id": "gr-107",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "data.bounds = { west: state.west, south: state.south, east: state.east, north: state.north };",
+      "replacement": "data.bounds = { west: state.east, south: state.south, east: state.west, north: state.north };",
+      "equivalent": null
+    },
+    {
+      "id": "gr-108",
+      "file": "src/geojson/reader.ts",
+      "test": "test/unit/geojson-reader.test.ts",
+      "original": "data.bounds = { west: state.west, south: state.south, east: state.east, north: state.north };",
+      "replacement": "data.bounds = { west: state.west, south: state.north, east: state.east, north: state.south };",
+      "equivalent": null
+    }
+  ]
+}

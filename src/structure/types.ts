@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of eight schemas.
- * The package ships the same eight schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of nine schemas.
+ * The package ships the same nine schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the eight schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the nine schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -312,5 +312,22 @@ export interface FitsStructure {
   units: FitsUnitStructure[];
 }
 
+/** The `map` schema: the output of geojson. The output holds the bounds and the counts of the source, and no coordinate. */
+export interface MapStructure {
+  schema: "map";
+  version: typeof STRUCTURE_VERSION;
+  source: "geojson";
+  /** The value of the option `projection`, or its default. */
+  projection: "equirectangular" | "mercator";
+  /** The smallest and the largest longitude and latitude of the source, in degrees. A source with no position has none. */
+  bounds?: { west: number; south: number; east: number; north: number };
+  /** The number of the features. A source that is one geometry counts as one feature. */
+  features: number;
+  /** The number of the positions of the source. */
+  positions: number;
+  /** The number of the geometry objects of each type of RFC 7946. */
+  geometries: Record<"Point" | "MultiPoint" | "LineString" | "MultiLineString" | "Polygon" | "MultiPolygon" | "GeometryCollection", number>;
+}
+
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure;

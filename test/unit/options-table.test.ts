@@ -14,6 +14,7 @@ const TABLE = ["header", "title", "type", "x", "y"];
 const TOUCHSTONE = ["params", "ports", "title", "view"];
 const VCD = ["from", "signals", "step", "to"];
 const FITS = ["hdu", "max", "min", "percentile", "plane", "stretch"];
+const GEOJSON = ["graticule", "height", "label", "projection", "scaleBar", "width"];
 
 /**
  * Every option that a reader in src/ takes, for each pair. The list is written by hand from the readers of the stages
@@ -145,6 +146,12 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "gexf:jpeg": [...NETWORK, "scale", "quality"],
   "gexf:pdf": NETWORK,
   "gexf:json": ["label"],
+  "geojson:svg": GEOJSON,
+  "geojson:png": [...GEOJSON, "scale"],
+  "geojson:webp": [...GEOJSON, "scale", "quality"],
+  "geojson:jpeg": [...GEOJSON, "scale", "quality"],
+  "geojson:pdf": GEOJSON,
+  "geojson:json": ["projection"],
   "step:html": MESH,
   "step:png": [...SIZE, ...MESH],
   "step:webp": [...SIZE, ...MESH, "quality"],

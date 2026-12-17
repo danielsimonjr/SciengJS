@@ -35,6 +35,7 @@ export const SVG_BACKENDS: Partial<Record<InputType, () => Promise<SvgBackend>>>
   mathml: () => import("../math/backend-mathml-svg.ts"),
   graphml: () => import("../network/backend-svg.ts"),
   gexf: () => import("../network/backend-svg.ts"),
+  geojson: () => import("../geojson/backend-svg.ts"),
 };
 
 /**

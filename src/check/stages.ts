@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "cad", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -131,6 +131,12 @@ const checkTouchstoneSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...touchstoneToFigure(source).warnings);
 };
 
+/** The GeoJSON reader reads the source, with no projection and no drawing. The reader stops at the first fault. */
+const checkGeoJsonSource: StageCheck = async (source, _limits, findings) => {
+  const { readGeoJson } = await import("../geojson/reader.ts");
+  findings.warnings.push(...readGeoJson(source).warnings);
+};
+
 /** The Newick reader reads the source, with no layout. The reader stops at the first fault. */
 const checkNewickSource: StageCheck = async (source) => {
   const { readNewick } = await import("../newick/reader.ts");
@@ -198,6 +204,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   touchstone: checkTouchstoneSource,
   newick: checkNewickSource,
   wavedrom: checkWavedromSource,
+  geojson: checkGeoJsonSource,
   vcd: checkVcdSource,
   dmn: checkDmnSource,
   graphml: checkNetworkSource("graphml"),

@@ -406,6 +406,19 @@
             ]
           },
           {
+            "file": "./geojson/project.ts",
+            "imports": [
+              "MAX_MAP_SIDE",
+              "MIN_MAP_SIDE"
+            ]
+          },
+          {
+            "file": "./geojson/reader.ts",
+            "imports": [
+              "MAX_PROPERTY_NAME_CHARS"
+            ]
+          },
+          {
             "file": "./vcd/reader.ts",
             "imports": [
               "DEFAULT_VCD_CELLS",
@@ -439,6 +452,7 @@
           "LINEAR_UNITS",
           "SYSML_VIEWS",
           "NEWICK_LAYOUTS",
+          "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
           "DMN_VIEWS",
           "DECISION_MAX",
@@ -461,6 +475,7 @@
           "LINEAR_UNITS",
           "SYSML_VIEWS",
           "NEWICK_LAYOUTS",
+          "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
           "DMN_VIEWS",
           "DECISION_MAX",
@@ -1264,6 +1279,12 @@
           },
           {
             "file": "../network/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../geojson/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2187,6 +2208,12 @@
           },
           {
             "file": "../plot/touchstone.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../geojson/reader.ts",
             "imports": [
               "*"
             ]
@@ -3903,6 +3930,599 @@
         ]
       }
     },
+    "geojson": {
+      "src/geojson/backend-json.ts": {
+        "description": "Renders one GeoJSON source to json: the map schema of the structure output. The output runs no projection, so it",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "MapStructure"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./project.ts",
+            "imports": [
+              "Projection"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readGeoJson",
+              "GeoData"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readProjection"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "geoJsonToMap",
+          "render"
+        ],
+        "functions": [
+          "geoJsonToMap",
+          "render"
+        ]
+      },
+      "src/geojson/backend-pdf.ts": {
+        "description": "Renders one GeoJSON source to pdf: the SVG of the map, then the pdf of that SVG in the browser stage. The page has",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readMapOptions",
+              "renderGeoJsonSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/geojson/backend-png.ts": {
+        "description": "Renders one GeoJSON source to PNG: the SVG of the map, then the raster stage at the option scale. The raster stage",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readMapOptions",
+              "renderGeoJsonSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/geojson/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readMapOptions",
+              "renderGeoJsonSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/geojson/draw.ts": {
+        "description": "The SVG writer of a map of the design section \"GeoJSON\": the style of each feature, the labels, the graticule and",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./project.ts",
+            "imports": [
+              "degreeLabel",
+              "fitMap",
+              "graticuleLines",
+              "graticuleStep",
+              "lineMiddle",
+              "mapBounds",
+              "ringCentroid",
+              "scaleBar",
+              "MapFit",
+              "Projection"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "GeoData",
+              "GeoFeature"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_LABEL_CHARS",
+          "featureStyle",
+          "labelText",
+          "drawMap"
+        ],
+        "interfaces": [
+          "MapOptions",
+          "MapStyle",
+          "MapDrawing"
+        ],
+        "functions": [
+          "featureStyle",
+          "labelText",
+          "drawMap"
+        ],
+        "constants": [
+          "MAX_LABEL_CHARS"
+        ]
+      },
+      "src/geojson/index.ts": {
+        "description": "The public surface of the GeoJSON stage. The surface holds the reader of a GeoJSON text, the projections and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readGeoJson",
+              "GEOMETRY_TYPES",
+              "MAX_COLLECTION_NESTING",
+              "MAX_FEATURES",
+              "MAX_LINE_POSITIONS",
+              "MAX_POSITIONS",
+              "MAX_PROPERTY_NAME_CHARS",
+              "GeoBounds",
+              "GeoData",
+              "GeoFeature",
+              "GeoShape",
+              "GeometryType"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./project.ts",
+            "imports": [
+              "fitMap",
+              "graticuleLines",
+              "graticuleStep",
+              "lineMiddle",
+              "mapBounds",
+              "mercatorY",
+              "projectX",
+              "projectY",
+              "ringCentroid",
+              "scaleBar",
+              "EARTH_RADIUS_KM",
+              "KM_PER_UNIT",
+              "MAX_MAP_SIDE",
+              "MERCATOR_MAX_LAT",
+              "MIN_MAP_SIDE",
+              "MapFit",
+              "PageBox",
+              "Projection"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawMap",
+              "featureStyle",
+              "labelText",
+              "MAX_LABEL_CHARS",
+              "MapDrawing",
+              "MapOptions",
+              "MapStyle"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readMapOptions",
+              "readProjection",
+              "renderGeoJsonSvg",
+              "GeoJsonSvg"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "GEOJSON_PROJECTIONS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./backend-json.ts",
+            "imports": [
+              "geoJsonToMap"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readGeoJson",
+          "GEOMETRY_TYPES",
+          "MAX_COLLECTION_NESTING",
+          "MAX_FEATURES",
+          "MAX_LINE_POSITIONS",
+          "MAX_POSITIONS",
+          "MAX_PROPERTY_NAME_CHARS",
+          "GeoBounds",
+          "GeoData",
+          "GeoFeature",
+          "GeoShape",
+          "GeometryType",
+          "fitMap",
+          "graticuleLines",
+          "graticuleStep",
+          "lineMiddle",
+          "mapBounds",
+          "mercatorY",
+          "projectX",
+          "projectY",
+          "ringCentroid",
+          "scaleBar",
+          "EARTH_RADIUS_KM",
+          "KM_PER_UNIT",
+          "MAX_MAP_SIDE",
+          "MERCATOR_MAX_LAT",
+          "MIN_MAP_SIDE",
+          "MapFit",
+          "PageBox",
+          "Projection",
+          "drawMap",
+          "featureStyle",
+          "labelText",
+          "MAX_LABEL_CHARS",
+          "MapDrawing",
+          "MapOptions",
+          "MapStyle",
+          "readMapOptions",
+          "readProjection",
+          "renderGeoJsonSvg",
+          "GeoJsonSvg",
+          "GEOJSON_PROJECTIONS",
+          "geoJsonToMap"
+        ],
+        "reExported": [
+          "readGeoJson",
+          "GEOMETRY_TYPES",
+          "MAX_COLLECTION_NESTING",
+          "MAX_FEATURES",
+          "MAX_LINE_POSITIONS",
+          "MAX_POSITIONS",
+          "MAX_PROPERTY_NAME_CHARS",
+          "GeoBounds",
+          "GeoData",
+          "GeoFeature",
+          "GeoShape",
+          "GeometryType",
+          "fitMap",
+          "graticuleLines",
+          "graticuleStep",
+          "lineMiddle",
+          "mapBounds",
+          "mercatorY",
+          "projectX",
+          "projectY",
+          "ringCentroid",
+          "scaleBar",
+          "EARTH_RADIUS_KM",
+          "KM_PER_UNIT",
+          "MAX_MAP_SIDE",
+          "MERCATOR_MAX_LAT",
+          "MIN_MAP_SIDE",
+          "MapFit",
+          "PageBox",
+          "Projection",
+          "drawMap",
+          "featureStyle",
+          "labelText",
+          "MAX_LABEL_CHARS",
+          "MapDrawing",
+          "MapOptions",
+          "MapStyle",
+          "readMapOptions",
+          "readProjection",
+          "renderGeoJsonSvg",
+          "GeoJsonSvg",
+          "GEOJSON_PROJECTIONS",
+          "geoJsonToMap"
+        ]
+      },
+      "src/geojson/project.ts": {
+        "description": "The numeric routines of a map of the design section \"GeoJSON\": the two projections, the bounds, the fit to the page,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../options.ts",
+            "imports": [
+              "GEOJSON_PROJECTIONS"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "GeoBounds"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MERCATOR_MAX_LAT",
+          "MIN_MAP_SIDE",
+          "MAX_MAP_SIDE",
+          "EARTH_RADIUS_KM",
+          "KM_PER_UNIT",
+          "mercatorY",
+          "projectX",
+          "projectY",
+          "mapBounds",
+          "fitMap",
+          "graticuleStep",
+          "graticuleLines",
+          "degreeLabel",
+          "roundLength",
+          "scaleBar",
+          "ringCentroid",
+          "lineMiddle"
+        ],
+        "interfaces": [
+          "PageBox",
+          "MapFit"
+        ],
+        "functions": [
+          "mercatorY",
+          "projectX",
+          "projectY",
+          "mapBounds",
+          "fitMap",
+          "graticuleStep",
+          "graticuleLines",
+          "degreeLabel",
+          "roundLength",
+          "scaleBar",
+          "ringCentroid",
+          "lineMiddle"
+        ],
+        "constants": [
+          "MERCATOR_MAX_LAT",
+          "MIN_MAP_SIDE",
+          "MAX_MAP_SIDE",
+          "EARTH_RADIUS_KM",
+          "KM_PER_UNIT"
+        ]
+      },
+      "src/geojson/reader.ts": {
+        "description": "The reader of a GeoJSON text (RFC 7946) of the design section \"GeoJSON\". A linear scan checks the nesting of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_FEATURES",
+          "MAX_POSITIONS",
+          "MAX_LINE_POSITIONS",
+          "MAX_COLLECTION_NESTING",
+          "MAX_PROPERTY_NAME_CHARS",
+          "GEOMETRY_TYPES",
+          "readGeoJson"
+        ],
+        "interfaces": [
+          "GeoShape",
+          "GeoFeature",
+          "GeoBounds",
+          "GeoData"
+        ],
+        "functions": [
+          "readGeoJson"
+        ],
+        "constants": [
+          "MAX_FEATURES",
+          "MAX_POSITIONS",
+          "MAX_LINE_POSITIONS",
+          "MAX_COLLECTION_NESTING",
+          "MAX_PROPERTY_NAME_CHARS",
+          "GEOMETRY_TYPES"
+        ]
+      },
+      "src/geojson/render.ts": {
+        "description": "Reads the options of a map drawing: `projection`, `width`, `height`, `label`, `graticule` and `scaleBar`. A bad",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "GEOJSON_PROJECTIONS"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawMap",
+              "MapOptions"
+            ]
+          },
+          {
+            "file": "./project.ts",
+            "imports": [
+              "MAX_MAP_SIDE",
+              "MIN_MAP_SIDE",
+              "Projection"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "MAX_PROPERTY_NAME_CHARS",
+              "readGeoJson"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readProjection",
+          "readMapOptions",
+          "renderGeoJsonSvg"
+        ],
+        "interfaces": [
+          "GeoJsonSvg"
+        ],
+        "functions": [
+          "readProjection",
+          "readMapOptions",
+          "renderGeoJsonSvg"
+        ]
+      }
+    },
     "graph": {
       "src/graph/backend-json.ts": {
         "description": "Renders dot to json: the graph schema of the structure output. The backend takes no options, so any option is an",
@@ -4714,6 +5334,7 @@
               "SolidStructure",
               "TreeNode",
               "TreeStructure",
+              "MapStructure",
               "Structure",
               "StructureRecord",
               "WaveformScope",
@@ -4806,6 +5427,7 @@
           "SolidStructure",
           "TreeNode",
           "TreeStructure",
+          "MapStructure",
           "Structure",
           "StructureRecord",
           "WaveformScope",
@@ -4880,6 +5502,7 @@
           "SolidStructure",
           "TreeNode",
           "TreeStructure",
+          "MapStructure",
           "Structure",
           "StructureRecord",
           "WaveformScope",
@@ -11060,7 +11683,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of eight schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of nine schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -11094,7 +11717,8 @@
           "WaveformStructure",
           "FitsCardStructure",
           "FitsUnitStructure",
-          "FitsStructure"
+          "FitsStructure",
+          "MapStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -14239,13 +14863,14 @@
     "typeOnly": [
       {
         "members": [
+          "src/geojson/project.ts",
           "src/options.ts",
           "src/types.ts"
         ],
         "cycle": [
+          "src/geojson/project.ts",
           "src/options.ts",
-          "src/types.ts",
-          "src/options.ts"
+          "src/geojson/project.ts"
         ]
       }
     ]
@@ -14354,6 +14979,20 @@
         "src/fits/source.ts",
         "src/fits/stretch.ts",
         "src/fits/structure.ts"
+      ]
+    },
+    {
+      "name": "Geojson",
+      "files": [
+        "src/geojson/backend-json.ts",
+        "src/geojson/backend-pdf.ts",
+        "src/geojson/backend-png.ts",
+        "src/geojson/backend-svg.ts",
+        "src/geojson/draw.ts",
+        "src/geojson/index.ts",
+        "src/geojson/project.ts",
+        "src/geojson/reader.ts",
+        "src/geojson/render.ts"
       ]
     },
     {

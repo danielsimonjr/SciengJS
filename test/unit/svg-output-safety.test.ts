@@ -90,11 +90,24 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   // A name in quotes holds each character. The source cuts a long payload below the name limit.
   "newick rectangular": (p) => ({ type: "newick", source: newickSource(p) }),
   "newick cladogram": (p) => ({ type: "newick", source: newickSource(p), options: { layout: "cladogram" } }),
+  // The payload is the label, each style value and a property name. A style value outside its pattern is never written.
+  geojson: (p) => ({ type: "geojson", source: geoJsonSource(p), options: { label: "name", graticule: true, scaleBar: true } }),
   wavedrom: (p) => ({
     type: "wavedrom",
     source: JSON.stringify({ signal: [[p.slice(0, 256), { name: p.slice(0, 256), wave: "=3x", data: [p.slice(0, 256), p.slice(0, 256)] }]], [p.slice(0, 64)]: p }),
   }),
 };
+
+/** A GeoJSON source that puts the payload into the label, into each style property and into a property name. */
+function geoJsonSource(p: string): string {
+  const properties = { name: p, stroke: p, fill: p, "stroke-width": p, "stroke-opacity": p, "fill-opacity": p, "marker-color": p, [p.slice(0, 200)]: p };
+  const geometries = [
+    { type: "Point", coordinates: [1, 2] },
+    { type: "LineString", coordinates: [[0, 0], [3, 4]] },
+    { type: "Polygon", coordinates: [[[0, 0], [4, 0], [4, 4], [0, 0]]] },
+  ];
+  return JSON.stringify({ type: "FeatureCollection", features: geometries.map((geometry) => ({ type: "Feature", id: p, properties, geometry })) });
+}
 
 /** A Newick source that puts the payload into the name of a leaf, of a group and of the root. */
 function newickSource(p: string): string {
@@ -243,6 +256,7 @@ describe("F15: one rule for a character that XML 1.0 forbids, in every stage", (
     ["plot", { type: "plot", source: JSON.stringify({ data: [{ type: "scatter", x: [1], y: [1] }], layout: { title: { text: `a${C1}b` } } }) }],
     ["wavedrom", { type: "wavedrom", source: JSON.stringify({ signal: [{ name: `a${C1}b`, wave: "0" }] }) }],
     ["newick", { type: "newick", source: `('a${C1}b':1,C:2);` }],
+    ["geojson", { type: "geojson", source: JSON.stringify({ type: "Feature", properties: { name: `a${C1}b` }, geometry: { type: "Point", coordinates: [1, 2] } }), options: { label: "name" } }],
   ];
   for (const [stage, req] of cases) {
     test(`${stage}: the character becomes U+FFFD with one warning`, async () => {

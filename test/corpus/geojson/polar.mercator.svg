@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M372.94 40V560M383.34 40V560M393.75 40V560M404.16 40V560M414.57 40V560M424.98 40V560M435.39 40V560M364.34 517.85H435.66M364.34 460.69H435.66M364.34 397.56H435.66M364.34 327.05H435.66M364.34 247.18H435.66M364.34 155.05H435.66M364.34 46.14H435.66" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="364.34" y="40" width="71.32" height="520" fill="none" stroke="#999" stroke-width="1"/>
+<text x="372.94" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">13°E</text>
+<text x="383.34" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">14°E</text>
+<text x="393.75" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">15°E</text>
+<text x="404.16" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">16°E</text>
+<text x="414.57" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">17°E</text>
+<text x="424.98" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">18°E</text>
+<text x="435.39" y="574" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">19°E</text>
+<text x="359.34" y="521.35" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">79°N</text>
+<text x="359.34" y="464.19" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">80°N</text>
+<text x="359.34" y="401.06" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">81°N</text>
+<text x="359.34" y="330.55" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">82°N</text>
+<text x="359.34" y="250.68" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">83°N</text>
+<text x="359.34" y="158.55" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">84°N</text>
+<text x="359.34" y="49.64" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">85°N</text>
+<circle cx="400" cy="40" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<circle cx="400" cy="560" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<text x="407" y="44" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">Station</text>
+<text x="407" y="564" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">Town</text>
+</svg>
