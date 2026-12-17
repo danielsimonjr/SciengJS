@@ -161,6 +161,9 @@ export const DEFAULT_REGISTRY: Registry = {
   "vcd:jpeg": { backend: "wavedrom/vcd+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "markdown:html": { backend: "markdown/document", moduleUrl: backendUrl("markdown/backend-html") },
   "markdown:pdf": { backend: "markdown/document+browser/chromium", moduleUrl: backendUrl("markdown/backend-pdf") },
+  "ipynb:html": { backend: "markdown/notebook", moduleUrl: backendUrl("ipynb/backend-html") },
+  "ipynb:pdf": { backend: "markdown/notebook+browser/chromium", moduleUrl: backendUrl("ipynb/backend-pdf") },
+  "ipynb:md": { backend: "markdown/notebook", moduleUrl: backendUrl("ipynb/backend-md") },
   // The webp and jpeg pairs. The backend reads the format of the request.
   "dot:webp": { backend: "graph/viz+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "math:webp": { backend: "math/mathjax+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },

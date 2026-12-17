@@ -2283,6 +2283,12 @@
             "imports": [
               "*"
             ]
+          },
+          {
+            "file": "../ipynb/reader.ts",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -5549,6 +5555,459 @@
         ]
       }
     },
+    "ipynb": {
+      "src/ipynb/ansi.ts": {
+        "description": "Removes each ANSI escape sequence and each control character from a text of a notebook output. The tab and the line",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "stripAnsi"
+        ],
+        "functions": [
+          "stripAnsi"
+        ]
+      },
+      "src/ipynb/backend-html.ts": {
+        "description": "backend-html module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./document.ts",
+            "imports": [
+              "buildNotebook"
+            ]
+          },
+          {
+            "file": "./plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/ipynb/backend-md.ts": {
+        "description": "backend-md module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./markdown.ts",
+            "imports": [
+              "notebookMarkdown"
+            ]
+          },
+          {
+            "file": "./plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/ipynb/backend-pdf.ts": {
+        "description": "Renders a Jupyter notebook to pdf: the page of the notebook, then the print of that page in the browser stage. The",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ]
+          },
+          {
+            "file": "../browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ]
+          },
+          {
+            "file": "../browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./document.ts",
+            "imports": [
+              "buildNotebook"
+            ]
+          },
+          {
+            "file": "./plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/ipynb/document.ts": {
+        "description": "Builds the page of a Jupyter notebook. The reader and the plan run first: each limit and each image check is done",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../markdown/blocks.ts",
+            "imports": [
+              "drawBlock",
+              "DiagramLanguage",
+              "DrawBlock"
+            ]
+          },
+          {
+            "file": "../markdown/document.ts",
+            "imports": [
+              "BLOCK_ERROR_CODES",
+              "bodyHtml",
+              "diagramBlocks",
+              "MAX_DIAGRAM_BLOCKS",
+              "MAX_DOCUMENT_BYTES",
+              "pageHtml",
+              "sourceAttributes",
+              "DocumentPage"
+            ]
+          },
+          {
+            "file": "../markdown/inline-svg.ts",
+            "imports": [
+              "inlineSvg"
+            ]
+          },
+          {
+            "file": "../markdown/reader.ts",
+            "imports": [
+              "readMarkdown",
+              "Block",
+              "CodeBlock"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./plan.ts",
+            "imports": [
+              "planNotebook",
+              "NotebookOptions",
+              "Part"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNotebook"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "buildNotebook"
+        ],
+        "functions": [
+          "buildNotebook"
+        ]
+      },
+      "src/ipynb/image.ts": {
+        "description": "Checks a base64 text with the strict alphabet and decodes it. Line feeds and carriage returns between the characters",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_IMAGE_BYTES",
+          "MAX_IMAGE_SIDE",
+          "MAX_IMAGE_PIXELS",
+          "readBase64",
+          "pngSize",
+          "jpegSize",
+          "checkImage"
+        ],
+        "interfaces": [
+          "PixelSize",
+          "CheckedImage",
+          "DecodedBase64"
+        ],
+        "functions": [
+          "readBase64",
+          "pngSize",
+          "jpegSize",
+          "checkImage"
+        ],
+        "constants": [
+          "MAX_IMAGE_BYTES",
+          "MAX_IMAGE_SIDE",
+          "MAX_IMAGE_PIXELS"
+        ]
+      },
+      "src/ipynb/markdown.ts": {
+        "description": "Writes a notebook as a Markdown text. A Markdown cell is copied as it is. A code cell becomes a fenced block with the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./plan.ts",
+            "imports": [
+              "IMAGE_NOT_SHOWN",
+              "planNotebook",
+              "NotebookOptions"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNotebook"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "fenced",
+          "notebookMarkdown"
+        ],
+        "interfaces": [
+          "NotebookMarkdown"
+        ],
+        "functions": [
+          "fenced",
+          "notebookMarkdown"
+        ]
+      },
+      "src/ipynb/plan.ts": {
+        "description": "One part of a notebook page, in the order of the notebook. `cell` is the number of the cell, from 1. `count` is the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../markdown/reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./ansi.ts",
+            "imports": [
+              "stripAnsi"
+            ]
+          },
+          {
+            "file": "./image.ts",
+            "imports": [
+              "checkImage",
+              "MAX_IMAGE_BYTES",
+              "CheckedImage",
+              "ImageMime"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "Notebook",
+              "NotebookOutput"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_NOTEBOOK_IMAGES",
+          "MAX_NOTEBOOK_IMAGE_BYTES",
+          "warningList",
+          "NOT_SHOWN",
+          "IMAGE_NOT_SHOWN",
+          "formulaOf",
+          "planNotebook",
+          "readNotebookOptions"
+        ],
+        "interfaces": [
+          "NotebookOptions",
+          "NotebookPlan",
+          "WarningList"
+        ],
+        "functions": [
+          "warningList",
+          "formulaOf",
+          "planNotebook",
+          "readNotebookOptions"
+        ],
+        "constants": [
+          "MAX_NOTEBOOK_IMAGES",
+          "MAX_NOTEBOOK_IMAGE_BYTES",
+          "NOT_SHOWN",
+          "IMAGE_NOT_SHOWN"
+        ]
+      },
+      "src/ipynb/reader.ts": {
+        "description": "Checks the nesting of a JSON text in one linear scan, before JSON.parse reads the text. Each `[` and each `{` outside",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_NOTEBOOK_CELLS",
+          "MAX_CELL_OUTPUTS",
+          "MAX_NOTEBOOK_TEXT",
+          "USED_MIME_TYPES",
+          "jsonPosition",
+          "readNotebook"
+        ],
+        "interfaces": [
+          "Notebook"
+        ],
+        "functions": [
+          "jsonPosition",
+          "readNotebook"
+        ],
+        "constants": [
+          "MAX_NOTEBOOK_CELLS",
+          "MAX_CELL_OUTPUTS",
+          "MAX_NOTEBOOK_TEXT",
+          "USED_MIME_TYPES"
+        ]
+      }
+    },
     "markdown": {
       "src/markdown/backend-html.ts": {
         "description": "backend-html module",
@@ -5807,8 +6266,11 @@
         "exports": [
           "MAX_DIAGRAM_BLOCKS",
           "MAX_DOCUMENT_BYTES",
+          "BLOCK_ERROR_CODES",
           "bodyHtml",
           "pageHtml",
+          "diagramBlocks",
+          "sourceAttributes",
           "buildDocument",
           "readStrict"
         ],
@@ -5819,12 +6281,15 @@
         "functions": [
           "bodyHtml",
           "pageHtml",
+          "diagramBlocks",
+          "sourceAttributes",
           "buildDocument",
           "readStrict"
         ],
         "constants": [
           "MAX_DIAGRAM_BLOCKS",
-          "MAX_DOCUMENT_BYTES"
+          "MAX_DOCUMENT_BYTES",
+          "BLOCK_ERROR_CODES"
         ]
       },
       "src/markdown/inline-svg.ts": {
@@ -15481,6 +15946,20 @@
       "name": "Entry",
       "files": [
         "src/index.ts"
+      ]
+    },
+    {
+      "name": "Ipynb",
+      "files": [
+        "src/ipynb/ansi.ts",
+        "src/ipynb/backend-html.ts",
+        "src/ipynb/backend-md.ts",
+        "src/ipynb/backend-pdf.ts",
+        "src/ipynb/document.ts",
+        "src/ipynb/image.ts",
+        "src/ipynb/markdown.ts",
+        "src/ipynb/plan.ts",
+        "src/ipynb/reader.ts"
       ]
     },
     {

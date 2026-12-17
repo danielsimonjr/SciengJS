@@ -169,6 +169,15 @@ const FITS_IMAGE = {
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
 } as const;
+/** The options of a notebook render. The `md` pair draws nothing, so that pair has no `strict`. */
+const NOTEBOOK_MD = {
+  outputs: bool("Shows the stored outputs of the code cells. The default is true. With false, the result holds no output."),
+  code: bool("Shows the code cells. The default is true. With false, the result holds the text and the outputs only."),
+} as const;
+const NOTEBOOK = {
+  strict: bool("Rejects the render when a diagram block, an image or a formula fails. Without it, the fault becomes a warning and a fallback."),
+  ...NOTEBOOK_MD,
+} as const;
 const MARGIN = num({ min: 0 }, "The margin around the picture, in points.");
 const Z = num({}, "The height of a section of the solid, in millimeters. Without it, the drawing is the outline of the solid.");
 /** The one option of the drawing of a CAD model: the title of the title block. */
@@ -399,6 +408,9 @@ export const OPTION_TABLE = freezeDeep({
   },
   "markdown:html": MARKDOWN,
   "markdown:pdf": MARKDOWN,
+  "ipynb:html": NOTEBOOK,
+  "ipynb:pdf": NOTEBOOK,
+  "ipynb:md": NOTEBOOK_MD,
 } as const satisfies Record<string, Record<string, OptionSpec>>);
 
 /** The key of one supported pair, as `type:format`. */

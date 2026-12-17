@@ -1,0 +1,580 @@
+{
+  "mutants": [
+    {
+      "id": "np-1",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "export const MAX_NOTEBOOK_IMAGES = 256;",
+      "replacement": "export const MAX_NOTEBOOK_IMAGES = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "np-2",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "export const MAX_NOTEBOOK_IMAGE_BYTES = 16777216;",
+      "replacement": "export const MAX_NOTEBOOK_IMAGE_BYTES = 16777217;",
+      "equivalent": null
+    },
+    {
+      "id": "np-3",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (kept.length < MAX_DOCUMENT_WARNINGS) kept.push(text);",
+      "replacement": "if (kept.length <= MAX_DOCUMENT_WARNINGS) kept.push(text);",
+      "equivalent": null
+    },
+    {
+      "id": "np-4",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "      else hidden += 1;",
+      "replacement": "      else hidden += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "np-5",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "      hidden += more;",
+      "replacement": "      hidden = more;",
+      "equivalent": null
+    },
+    {
+      "id": "np-6",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "return hidden > 0 ? [...kept, `${hidden} more warning${hidden === 1 ? \" is\" : \"s are\"} not shown`] : [...kept];",
+      "replacement": "return hidden >= 0 ? [...kept, `${hidden} more warning${hidden === 1 ? \" is\" : \"s are\"} not shown`] : [...kept];",
+      "equivalent": null
+    },
+    {
+      "id": "np-7",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "`${hidden} more warning${hidden === 1 ? \" is\" : \"s are\"} not shown`",
+      "replacement": "`${hidden} more warning${hidden <= 2 ? \" is\" : \"s are\"} not shown`",
+      "equivalent": null
+    },
+    {
+      "id": "np-8",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "  for (const text of first) list.warn(text);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-9",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (text.startsWith(\"$$\") && text.endsWith(\"$$\")) body = text.slice(2, -2);",
+      "replacement": "if (text.startsWith(\"$$\")) body = text.slice(2, -2);",
+      "equivalent": null
+    },
+    {
+      "id": "np-10",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (text.startsWith(\"$$\") && text.endsWith(\"$$\")) body = text.slice(2, -2);",
+      "replacement": "if (text.endsWith(\"$$\")) body = text.slice(2, -2);",
+      "equivalent": null
+    },
+    {
+      "id": "np-11",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "else if (text.startsWith(\"\\\\[\") && text.endsWith(\"\\\\]\")) body = text.slice(2, -2);",
+      "replacement": "else if (text.startsWith(\"\\\\[\")) body = text.slice(2, -2);",
+      "equivalent": null
+    },
+    {
+      "id": "np-12",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "else if (text.startsWith(\"\\\\[\") && text.endsWith(\"\\\\]\")) body = text.slice(2, -2);",
+      "replacement": "else if (text.endsWith(\"\\\\]\")) body = text.slice(2, -2);",
+      "equivalent": null
+    },
+    {
+      "id": "np-13",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "else if (text.startsWith(\"$\") && text.endsWith(\"$\")) body = text.slice(1, -1);",
+      "replacement": "else if (text.startsWith(\"$\")) body = text.slice(1, -1);",
+      "equivalent": null
+    },
+    {
+      "id": "np-14",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "else if (text.startsWith(\"$\") && text.endsWith(\"$\")) body = text.slice(1, -1);",
+      "replacement": "else if (text.endsWith(\"$\")) body = text.slice(1, -1);",
+      "equivalent": null
+    },
+    {
+      "id": "np-15",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (body === undefined || body.includes(\"$\") || body.trim() === \"\") return undefined;",
+      "replacement": "if (body === undefined || body.trim() === \"\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "np-16",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (body === undefined || body.includes(\"$\") || body.trim() === \"\") return undefined;",
+      "replacement": "if (body === undefined || body.includes(\"$\")) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "np-17",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "  return body.trim();",
+      "replacement": "  return body;",
+      "equivalent": null
+    },
+    {
+      "id": "np-18",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "  const text = latex.trim();",
+      "replacement": "  const text = latex;",
+      "equivalent": null
+    },
+    {
+      "id": "np-19",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (output.traceback.length > 0) return output.traceback.join(\"\\n\");",
+      "replacement": "if (output.traceback.length > 1) return output.traceback.join(\"\\n\");",
+      "equivalent": null
+    },
+    {
+      "id": "np-20",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (output.traceback.length > 0) return output.traceback.join(\"\\n\");",
+      "replacement": "if (output.traceback.length > 0) return output.traceback.join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "np-21",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (output.ename === \"\" && output.evalue === \"\") return \"error\";",
+      "replacement": "if (output.ename === \"\" || output.evalue === \"\") return \"error\";",
+      "equivalent": null
+    },
+    {
+      "id": "np-22",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (output.ename === \"\" && output.evalue === \"\") return \"error\";",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-23",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "const IMAGE_MIMES: readonly ImageMime[] = [\"image/png\", \"image/jpeg\"];",
+      "replacement": "const IMAGE_MIMES: readonly ImageMime[] = [\"image/jpeg\", \"image/png\"];",
+      "equivalent": null
+    },
+    {
+      "id": "np-24",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (imageCount >= MAX_NOTEBOOK_IMAGES) throw",
+      "replacement": "if (imageCount > MAX_NOTEBOOK_IMAGES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "np-25",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (imageBytes + bytes > MAX_NOTEBOOK_IMAGE_BYTES) {",
+      "replacement": "if (imageBytes + bytes >= MAX_NOTEBOOK_IMAGE_BYTES) {",
+      "equivalent": null
+    },
+    {
+      "id": "np-26",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (imageBytes + bytes > MAX_NOTEBOOK_IMAGE_BYTES) {",
+      "replacement": "if (imageBytes > MAX_NOTEBOOK_IMAGE_BYTES) {",
+      "equivalent": null
+    },
+    {
+      "id": "np-27",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    imageCount += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-28",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    imageBytes += bytes;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-29",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!isRenderError(error) || (error.code !== \"E_INPUT\" && error.code !== \"E_LIMIT\")) throw error;",
+      "replacement": "if (!isRenderError(error)) throw error;",
+      "equivalent": "the image checks and the sanitiser throw a render error with E_INPUT or E_LIMIT only, so no render error with another code reaches this line"
+    },
+    {
+      "id": "np-30",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!isRenderError(error) || (error.code !== \"E_INPUT\" && error.code !== \"E_LIMIT\")) throw error;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-31",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (options.strict) throw new RenderError(error.code, `${place}: the ${mime} output failed its checks: ${error.message}`);",
+      "replacement": "if (options.strict) throw new RenderError(\"E_INPUT\", `${place}: the ${mime} output failed its checks: ${error.message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "np-32",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (options.strict) throw new RenderError(error.code, `${place}: the ${mime} output failed its checks: ${error.message}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-33",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "        reasons.push(`${mime}: ${error.message}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-34",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!images && (data[\"image/png\"] !== undefined || data[\"image/jpeg\"] !== undefined || svg !== undefined)) {",
+      "replacement": "if (!images && (data[\"image/jpeg\"] !== undefined || svg !== undefined)) {",
+      "equivalent": null
+    },
+    {
+      "id": "np-35",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!images && (data[\"image/png\"] !== undefined || data[\"image/jpeg\"] !== undefined || svg !== undefined)) {",
+      "replacement": "if (!images && (data[\"image/png\"] !== undefined || svg !== undefined)) {",
+      "equivalent": null
+    },
+    {
+      "id": "np-36",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!images && (data[\"image/png\"] !== undefined || data[\"image/jpeg\"] !== undefined || svg !== undefined)) {",
+      "replacement": "if (!images && (data[\"image/png\"] !== undefined || data[\"image/jpeg\"] !== undefined)) {",
+      "equivalent": null
+    },
+    {
+      "id": "np-37",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!images && (data[\"image/png\"] !== undefined || data[\"image/jpeg\"] !== undefined || svg !== undefined)) {",
+      "replacement": "if (data[\"image/png\"] !== undefined || data[\"image/jpeg\"] !== undefined || svg !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "np-38",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "        admit(image.bytes);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-39",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "        admit(image.bytes);\n",
+      "replacement": "        admit(1);\n",
+      "equivalent": null
+    },
+    {
+      "id": "np-40",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (bytes > MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);",
+      "replacement": "if (bytes >= MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);",
+      "equivalent": null
+    },
+    {
+      "id": "np-41",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (bytes > MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-42",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "const bytes = Buffer.byteLength(svg);",
+      "replacement": "const bytes = svg.length;",
+      "equivalent": null
+    },
+    {
+      "id": "np-43",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "        const clean = sanitizeSvg(svg);",
+      "replacement": "        const clean = { svg, warnings: [] as string[] };",
+      "equivalent": null
+    },
+    {
+      "id": "np-44",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "        admit(bytes);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-45",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "for (const warning of clean.warnings) warnings.warn(`${place}: the image/svg+xml output: ${warning}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-46",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "return { kind: \"svg\", cell, svg: clean.svg, count };",
+      "replacement": "return { kind: \"svg\", cell, svg, count };",
+      "equivalent": null
+    },
+    {
+      "id": "np-47",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    const shown = plain ?? latex;",
+      "replacement": "    const shown = latex ?? plain;",
+      "equivalent": null
+    },
+    {
+      "id": "np-48",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "const tex = latex === undefined ? undefined : formulaOf(latex);",
+      "replacement": "const tex = undefined as string | undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "np-49",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "fallback: stripAnsi(shown as string), count });",
+      "replacement": "fallback: shown as string, count });",
+      "equivalent": null
+    },
+    {
+      "id": "np-50",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "role: \"result\", text: stripAnsi(shown), count });",
+      "replacement": "role: \"result\", text: shown, count });",
+      "equivalent": null
+    },
+    {
+      "id": "np-51",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    } else if (reasons.length > 0) {\n      parts.push({ kind: \"note\", cell, text: IMAGE_NOT_SHOWN, reasons });",
+      "replacement": "    } else if (reasons.length > 1) {\n      parts.push({ kind: \"note\", cell, text: IMAGE_NOT_SHOWN, reasons });",
+      "equivalent": null
+    },
+    {
+      "id": "np-52",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    } else if (output.other.length > 0) {",
+      "replacement": "    } else {",
+      "equivalent": null
+    },
+    {
+      "id": "np-53",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "for (const mime of output.other) tally(`the type ${mime}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-54",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (cell.source.trim() !== \"\") parts.push({ kind: cell.kind, cell: number, source: cell.source });",
+      "replacement": "parts.push({ kind: cell.kind, cell: number, source: cell.source });",
+      "equivalent": null
+    },
+    {
+      "id": "np-55",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (options.code && cell.source.trim() !== \"\") parts.push(",
+      "replacement": "if (cell.source.trim() !== \"\") parts.push(",
+      "equivalent": null
+    },
+    {
+      "id": "np-56",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (options.code && cell.source.trim() !== \"\") parts.push(",
+      "replacement": "if (options.code) parts.push(",
+      "equivalent": null
+    },
+    {
+      "id": "np-57",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    if (!options.outputs) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-58",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "const place = `cell ${number}, output ${at + 1}`;",
+      "replacement": "const place = `cell ${number}, output ${at}`;",
+      "equivalent": null
+    },
+    {
+      "id": "np-59",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "    const number = index + 1;",
+      "replacement": "    const number = index;",
+      "equivalent": null
+    },
+    {
+      "id": "np-60",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "        tally(`the output_type ${output.type}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-61",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "const text = stripAnsi(output.kind === \"stream\" ? output.text : errorText(output));",
+      "replacement": "const text = output.kind === \"stream\" ? output.text : errorText(output);",
+      "equivalent": null
+    },
+    {
+      "id": "np-62",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (text !== \"\") parts.push({ kind: \"text\", cell: number, role: output.kind === \"stream\" ? output.name : \"error\", text, count: null });",
+      "replacement": "parts.push({ kind: \"text\", cell: number, role: output.kind === \"stream\" ? output.name : \"error\", text, count: null });",
+      "equivalent": null
+    },
+    {
+      "id": "np-63",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "role: output.kind === \"stream\" ? output.name : \"error\", text, count: null",
+      "replacement": "role: output.kind === \"stream\" ? \"stdout\" : \"error\", text, count: null",
+      "equivalent": null
+    },
+    {
+      "id": "np-64",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "`${outputs} output${outputs === 1 ? \" is\" : \"s are\"} not shown; the engine does not use ${kind}`",
+      "replacement": "`${outputs} output${outputs <= 2 ? \" is\" : \"s are\"} not shown; the engine does not use ${kind}`",
+      "equivalent": null
+    },
+    {
+      "id": "np-65",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "unused.set(kind, (unused.get(kind) ?? 0) + 1)",
+      "replacement": "unused.set(kind, 1)",
+      "equivalent": null
+    },
+    {
+      "id": "np-66",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "const keys = format === \"md\" ? [\"outputs\", \"code\"] : [\"strict\", \"outputs\", \"code\"];",
+      "replacement": "const keys = [\"strict\", \"outputs\", \"code\"];",
+      "equivalent": null
+    },
+    {
+      "id": "np-67",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (!keys.includes(key)) throw new RenderError(\"E_INPUT\", `ipynb to ${format} takes no option ${key}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-68",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (options[key] !== undefined && typeof options[key] !== \"boolean\") throw",
+      "replacement": "if (typeof options[key] !== \"boolean\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "np-69",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "if (options[key] !== undefined && typeof options[key] !== \"boolean\") throw new RenderError(\"E_INPUT\", `option ${key} must be true or false`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "np-70",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "return { strict: options.strict === true, outputs: options.outputs !== false, code: options.code !== false };",
+      "replacement": "return { strict: options.strict !== false, outputs: options.outputs !== false, code: options.code !== false };",
+      "equivalent": null
+    },
+    {
+      "id": "np-71",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "return { strict: options.strict === true, outputs: options.outputs !== false, code: options.code !== false };",
+      "replacement": "return { strict: options.strict === true, outputs: options.outputs === true, code: options.code !== false };",
+      "equivalent": null
+    },
+    {
+      "id": "np-72",
+      "file": "src/ipynb/plan.ts",
+      "test": "test/unit/ipynb-document.test.ts",
+      "original": "return { strict: options.strict === true, outputs: options.outputs !== false, code: options.code !== false };",
+      "replacement": "return { strict: options.strict === true, outputs: options.outputs !== false, code: options.code === true };",
+      "equivalent": null
+    }
+  ]
+}

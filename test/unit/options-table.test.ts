@@ -233,6 +233,9 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "html:md": ["browser", "downloadImages"],
   "markdown:html": ["strict"],
   "markdown:pdf": ["strict"],
+  "ipynb:html": ["strict", "outputs", "code"],
+  "ipynb:pdf": ["strict", "outputs", "code"],
+  "ipynb:md": ["outputs", "code"],
 };
 
 const tableOf = (key: string): Record<string, OptionSpec> => (OPTION_TABLE as Record<string, Record<string, OptionSpec>>)[key]!;

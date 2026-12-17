@@ -516,6 +516,14 @@ try {
   documentPdfCode = err.code;
 }
 if (documentPdfCode !== "E_STAGE_MISSING") throw new Error("markdown to pdf with no browser must reject with E_STAGE_MISSING, got " + documentPdfCode);
+const notebookSource = JSON.stringify({ nbformat: 4, metadata: { kernelspec: { language: "python" } }, cells: [{ cell_type: "markdown", source: "# Title" }, { cell_type: "code", source: "1/0", execution_count: 1, outputs: [{ output_type: "stream", name: "stdout", text: "\\u001b[31mred\\u001b[0m" }, { output_type: "display_data", data: { "text/html": "<script>x</script>", "image/png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAD0lEQVR4nGNgSDuDQDg5AA5aDlmcgGFhAAAAAElFTkSuQmCC" } }] }] });
+const notebookPage = await render({ type: "ipynb", source: notebookSource, format: "html" }, {});
+const notebookText = new TextDecoder().decode(notebookPage.bytes);
+if (!notebookText.includes('<pre class="output stdout">red</pre>') || !notebookText.includes('src="data:image/png;base64,iVBOR') || /<script/i.test(notebookText) || notebookPage.warnings.length !== 0) throw new Error("ipynb to html returned no page with a plain stream and a data image");
+const notebookMd = new TextDecoder().decode((await render({ type: "ipynb", source: notebookSource, format: "md", options: { code: false } }, {})).bytes);
+if (notebookMd !== "# Title\\n\\n\\x60\\x60\\x60text\\nred\\n\\x60\\x60\\x60\\n\\n[image output not shown]\\n") throw new Error("ipynb to md returned the wrong text");
+const notebookCheck = await check({ type: "ipynb", source: notebookSource.replace('"nbformat":4', '"nbformat":3') }, {});
+if (notebookCheck.diagnostics.length !== 1 || notebookCheck.diagnostics[0].code !== "E_UNSUPPORTED") throw new Error("the check of a notebook of format 3 returned no E_UNSUPPORTED");
 console.log("smoke ok: " + caps.length + " pairs; dot to svg " + svg.bytes.length + " bytes; dot to png " + png.bytes.length + " bytes; mermaid class, state and sequence to svg; mermaid sequence to png " + mermaidPng.bytes.length + " bytes; flowchart rejected with " + flowCode + "; math to svg " + mathSvg.bytes.length + " bytes; math to png " + mathPng.bytes.length + " bytes; math to pdf rejected with " + mathPdfCode + "; plot to pdf rejected with " + plotPdfCode + "; brep to glb " + glb.bytes.length + " bytes; brep to html " + viewer.bytes.length + " bytes; cad to stl " + stlFacets + " facets; cad to glb " + cadGlb.bytes.length + " bytes; cad to 3mf " + cad3mf.bytes.length + " bytes; cad to dxf " + cadDxf.bytes.length + " bytes; brep to dxf " + brepDxf.bytes.length + " bytes; cad to md " + cadDfm.bytes.length + " bytes; cad to pdf rejected with " + cadPdfCode + "; dot to json " + dotGraph.nodes.length + " nodes" + "; dot to webp rejected with " + dotWebpCode + "; renderAll gave " + batchText);
 `,
   );

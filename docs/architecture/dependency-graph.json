@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 755,
+    "totalFiles": 771,
     "totalModules": 3,
-    "totalExports": 2177
+    "totalExports": 2227
   },
   "modules": {
     "tools": {
@@ -2263,6 +2263,13 @@
           },
           {
             "file": "src/fits/reader.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/reader.ts",
             "imports": [
               "*"
             ],
@@ -5126,6 +5133,419 @@
           "capabilities"
         ]
       },
+      "src/ipynb/ansi.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "count"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "stripAnsi"
+        ]
+      },
+      "src/ipynb/backend-html.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/ipynb/document.ts",
+            "imports": [
+              "buildNotebook"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/ipynb/backend-md.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/ipynb/markdown.ts",
+            "imports": [
+              "notebookMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/ipynb/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/ipynb/document.ts",
+            "imports": [
+              "buildNotebook"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/ipynb/document.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/blocks.ts",
+            "imports": [
+              "drawBlock",
+              "DiagramLanguage",
+              "DrawBlock"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/document.ts",
+            "imports": [
+              "BLOCK_ERROR_CODES",
+              "bodyHtml",
+              "diagramBlocks",
+              "MAX_DIAGRAM_BLOCKS",
+              "MAX_DOCUMENT_BYTES",
+              "pageHtml",
+              "sourceAttributes",
+              "DocumentPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/inline-svg.ts",
+            "imports": [
+              "inlineSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "readMarkdown",
+              "Block",
+              "CodeBlock"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "stackOverflowError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/ipynb/plan.ts",
+            "imports": [
+              "planNotebook",
+              "NotebookOptions",
+              "Part"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "readNotebook"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "buildNotebook"
+        ]
+      },
+      "src/ipynb/image.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "count"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_IMAGE_BYTES",
+          "MAX_IMAGE_SIDE",
+          "MAX_IMAGE_PIXELS",
+          "ImageMime",
+          "PixelSize",
+          "CheckedImage",
+          "DecodedBase64",
+          "readBase64",
+          "pngSize",
+          "jpegSize",
+          "checkImage"
+        ]
+      },
+      "src/ipynb/markdown.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/ipynb/plan.ts",
+            "imports": [
+              "IMAGE_NOT_SHOWN",
+              "planNotebook",
+              "NotebookOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "readNotebook"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "fenced",
+          "NotebookMarkdown",
+          "notebookMarkdown"
+        ]
+      },
+      "src/ipynb/plan.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/ansi.ts",
+            "imports": [
+              "stripAnsi"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/image.ts",
+            "imports": [
+              "checkImage",
+              "MAX_IMAGE_BYTES",
+              "CheckedImage",
+              "ImageMime"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "Notebook",
+              "NotebookOutput"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "MAX_NOTEBOOK_IMAGES",
+          "MAX_NOTEBOOK_IMAGE_BYTES",
+          "NotebookOptions",
+          "TextRole",
+          "Part",
+          "NotebookPlan",
+          "WarningList",
+          "warningList",
+          "NOT_SHOWN",
+          "IMAGE_NOT_SHOWN",
+          "formulaOf",
+          "planNotebook",
+          "readNotebookOptions"
+        ]
+      },
+      "src/ipynb/reader.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "count"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_NOTEBOOK_CELLS",
+          "MAX_CELL_OUTPUTS",
+          "MAX_NOTEBOOK_TEXT",
+          "USED_MIME_TYPES",
+          "UsedMime",
+          "NotebookOutput",
+          "NotebookCell",
+          "Notebook",
+          "jsonPosition",
+          "readNotebook"
+        ]
+      },
       "src/markdown/backend-html.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -5385,10 +5805,13 @@
         "exports": [
           "MAX_DIAGRAM_BLOCKS",
           "MAX_DOCUMENT_BYTES",
+          "BLOCK_ERROR_CODES",
           "DocumentBody",
           "DocumentPage",
           "bodyHtml",
           "pageHtml",
+          "diagramBlocks",
+          "sourceAttributes",
           "buildDocument",
           "readStrict"
         ]
@@ -14573,6 +14996,68 @@
         ],
         "exports": []
       },
+      "test/integration/ipynb-pdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/notebook-corpus.ts",
+            "imports": [
+              "NOTEBOOKS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/notebook-images.ts",
+            "imports": [
+              "tinyPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "decodePng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/pdf-inspect.ts",
+            "imports": [
+              "inspectPdf",
+              "pathOperatorCount",
+              "textOperatorCount"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/integration/markdown-pdf.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -16826,6 +17311,38 @@
         ],
         "internalDependencies": [],
         "exports": []
+      },
+      "test/support/notebook-corpus.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/notebook-images.ts",
+            "imports": [
+              "tinyPng"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "NOTEBOOKS",
+          "BAD_NOTEBOOKS"
+        ]
+      },
+      "test/support/notebook-images.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:zlib"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "pngHeader",
+          "tinyPng",
+          "jpegHeader"
+        ]
       },
       "test/support/own-temp-child.mjs": {
         "externalDependencies": [],
@@ -20906,6 +21423,271 @@
             "imports": [
               "BINARY_INPUT_TYPES",
               "INPUT_TYPES"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/ipynb-ansi.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/ipynb/ansi.ts",
+            "imports": [
+              "stripAnsi"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scan-work.ts",
+            "imports": [
+              "scanWork"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/ipynb-document.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "capabilities",
+              "check",
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/backend-md.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/document.ts",
+            "imports": [
+              "buildNotebook"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/image.ts",
+            "imports": [
+              "MAX_IMAGE_BYTES",
+              "MAX_IMAGE_SIDE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/markdown.ts",
+            "imports": [
+              "fenced",
+              "notebookMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/plan.ts",
+            "imports": [
+              "formulaOf",
+              "MAX_NOTEBOOK_IMAGE_BYTES",
+              "MAX_NOTEBOOK_IMAGES",
+              "planNotebook",
+              "readNotebookOptions",
+              "warningList",
+              "NotebookOptions",
+              "Part"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "readNotebook"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/blocks.ts",
+            "imports": [
+              "DrawBlock"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/markdown/document.ts",
+            "imports": [
+              "MAX_DIAGRAM_BLOCKS",
+              "MAX_DOCUMENT_BYTES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/notebook-corpus.ts",
+            "imports": [
+              "BAD_NOTEBOOKS",
+              "NOTEBOOKS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/notebook-images.ts",
+            "imports": [
+              "jpegHeader",
+              "pngHeader",
+              "tinyPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection",
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/ipynb-image.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/ipynb/image.ts",
+            "imports": [
+              "checkImage",
+              "jpegSize",
+              "MAX_IMAGE_BYTES",
+              "MAX_IMAGE_PIXELS",
+              "MAX_IMAGE_SIDE",
+              "pngSize",
+              "readBase64"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/notebook-images.ts",
+            "imports": [
+              "jpegHeader",
+              "pngHeader",
+              "tinyPng"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/ipynb-reader.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "jsonPosition",
+              "MAX_CELL_OUTPUTS",
+              "MAX_NOTEBOOK_CELLS",
+              "MAX_NOTEBOOK_TEXT",
+              "readNotebook",
+              "NotebookCell",
+              "NotebookOutput"
             ],
             "typeOnly": false
           }
@@ -28936,32 +29718,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 755,
-    "totalSourceFiles": 755,
+    "totalTypeScriptFiles": 771,
+    "totalSourceFiles": 771,
     "totalModules": 3,
-    "totalLinesOfCode": 104135,
-    "totalExports": 2177,
-    "entryRoots": 274,
-    "reachableFiles": 275,
+    "totalLinesOfCode": 106792,
+    "totalExports": 2227,
+    "entryRoots": 283,
+    "reachableFiles": 284,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 2,
-    "totalTypeOnlyImports": 280,
+    "totalTypeOnlyImports": 287,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 104,
+    "unusedExportsCount": 110,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 1,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 3,
     "totalClasses": 13,
-    "totalInterfaces": 358,
-    "totalFunctions": 821,
+    "totalInterfaces": 366,
+    "totalFunctions": 843,
     "totalTypeGuards": 15,
     "totalEnums": 0,
-    "totalConstants": 302,
+    "totalConstants": 316,
     "totalReExports": 589
   },
   "reachability": {
@@ -29064,6 +29846,15 @@
       "src/html/fetch-image.ts",
       "src/html/images.ts",
       "src/html/md.ts",
+      "src/ipynb/ansi.ts",
+      "src/ipynb/backend-html.ts",
+      "src/ipynb/backend-md.ts",
+      "src/ipynb/backend-pdf.ts",
+      "src/ipynb/document.ts",
+      "src/ipynb/image.ts",
+      "src/ipynb/markdown.ts",
+      "src/ipynb/plan.ts",
+      "src/ipynb/reader.ts",
       "src/markdown/backend-html.ts",
       "src/markdown/backend-pdf.ts",
       "src/markdown/blocks.ts",
@@ -29241,7 +30032,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 275,
+    "reachableCount": 284,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
