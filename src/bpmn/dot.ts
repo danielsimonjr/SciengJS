@@ -3,7 +3,7 @@
  * goes into a quoted DOT string through `escapeDot`, so no name can end its string or add an attribute.
  */
 import { escapeDot } from "../graph/text.ts";
-import type { BpmnModel, BpmnNode } from "./model.ts";
+import type { BpmnFrame, BpmnModel, BpmnNode } from "./model.ts";
 
 /**
  * A quoted DOT string of a name of the file. A line end of the name is a line end of the label, and a tab is a space.
@@ -65,7 +65,34 @@ export function bpmnToDot(model: BpmnModel): string {
     }
     return ends.get(nodes[0]!.key)!.node;
   };
-  write(model.nodes, "  ");
+  if (model.frames === undefined) write(model.nodes, "  ");
+  else {
+    const byKey = new Map(model.nodes.map((node) => [node.key, node]));
+    /** The elements that no frame holds. */
+    const top = new Map(byKey);
+    /** Writes one pool or one lane, and gives a node in it. The XML reader bounds the depth of this walk. */
+    const frame = (item: BpmnFrame, indent: string): string => {
+      if (item.kind === "pool" && item.nodes.length === 0 && item.frames.length === 0) {
+        out.push(`${indent}n${item.key} [shape=box, width=2, label=${quoted(item.name)}];`);
+        ends.set(item.key, { node: `n${item.key}` });
+        return `n${item.key}`;
+      }
+      out.push(`${indent}subgraph cluster_${item.key} {`, `${indent}  fontsize=${item.kind === "pool" ? 12 : 11};`, `${indent}  labeljust=l;`, `${indent}  label=${quoted(item.name)};`);
+      const inside = item.frames.map((inner) => frame(inner, `${indent}  `));
+      for (const key of item.nodes) top.delete(key);
+      if (item.nodes.length > 0) inside.push(write(item.nodes.map((key) => byKey.get(key)!), `${indent}  `));
+      if (inside.length === 0) {
+        // Graphviz draws no cluster that holds no node.
+        inside.push(`n${item.key}`);
+        out.push(`${indent}  n${item.key} [shape=point, style=invis];`);
+      }
+      out.push(`${indent}}`);
+      ends.set(item.key, { node: inside[0]!, cluster: `cluster_${item.key}` });
+      return inside[0]!;
+    };
+    for (const item of model.frames) frame(item, "  ");
+    if (top.size > 0) write([...top.values()], "  ");
+  }
 
   const edge = (from: number, to: number, attributes: string[]): void => {
     const tail = ends.get(from)!;
@@ -76,6 +103,9 @@ export function bpmnToDot(model: BpmnModel): string {
   };
   for (const flow of model.flows) edge(flow.source, flow.target, flow.name === "" ? [] : [`label=${quoted(flow.name)}`]);
   for (const attachment of model.attachments) edge(attachment.host, attachment.event, ["style=dotted", "arrowhead=none"]);
+  for (const flow of model.messages ?? []) {
+    edge(flow.source, flow.target, ["style=dashed", "dir=both", "arrowhead=empty", "arrowtail=odot", "constraint=false", ...(flow.name === "" ? [] : [`label=${quoted(flow.name)}`])]);
+  }
   out.push("}");
   return `${out.join("\n")}\n`;
 }

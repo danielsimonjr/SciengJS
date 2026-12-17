@@ -862,6 +862,62 @@
           "render"
         ]
       },
+      "src/bpmn/di.ts": {
+        "description": "The reader of the diagram positions of a BPMN file (BPMN diagram interchange). It reads the shapes and the edges of",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "shownName",
+              "xmlAttribute",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "BpmnFrame",
+              "BpmnModel",
+              "BpmnNode"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "BPMNDI_NAMESPACE",
+          "DC_NAMESPACE",
+          "DI_NAMESPACE",
+          "MAX_BPMN_NUMBER",
+          "MAX_BPMN_COORDINATE",
+          "MAX_BPMN_PAGE",
+          "readDecimal",
+          "readDiagram"
+        ],
+        "interfaces": [
+          "BpmnBounds",
+          "BpmnPoint",
+          "BpmnShape",
+          "BpmnEdge",
+          "BpmnDiagram",
+          "DiagramTarget",
+          "DiagramInput"
+        ],
+        "functions": [
+          "readDecimal",
+          "readDiagram"
+        ],
+        "constants": [
+          "BPMNDI_NAMESPACE",
+          "DC_NAMESPACE",
+          "DI_NAMESPACE",
+          "MAX_BPMN_NUMBER",
+          "MAX_BPMN_COORDINATE",
+          "MAX_BPMN_PAGE"
+        ]
+      },
       "src/bpmn/dot.ts": {
         "description": "The DOT writer of the BPMN stage. Each identifier of the DOT text is a number of the engine. Each name of the file",
         "externalDependencies": [],
@@ -876,6 +932,7 @@
           {
             "file": "./model.ts",
             "imports": [
+              "BpmnFrame",
               "BpmnModel",
               "BpmnNode"
             ],
@@ -919,9 +976,32 @@
               "BPMN_NAMESPACE",
               "BpmnAttachment",
               "BpmnFlow",
+              "BpmnFrame",
               "BpmnModel",
               "BpmnNode",
               "BpmnNodeKind"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./di.ts",
+            "imports": [
+              "MAX_BPMN_COORDINATE",
+              "MAX_BPMN_NUMBER",
+              "MAX_BPMN_PAGE",
+              "BpmnBounds",
+              "BpmnDiagram",
+              "BpmnEdge",
+              "BpmnPoint",
+              "BpmnShape"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./svg.ts",
+            "imports": [
+              "drawBpmn",
+              "BpmnDrawing"
             ],
             "reExport": true
           },
@@ -958,9 +1038,20 @@
           "BPMN_NAMESPACE",
           "BpmnAttachment",
           "BpmnFlow",
+          "BpmnFrame",
           "BpmnModel",
           "BpmnNode",
           "BpmnNodeKind",
+          "MAX_BPMN_COORDINATE",
+          "MAX_BPMN_NUMBER",
+          "MAX_BPMN_PAGE",
+          "BpmnBounds",
+          "BpmnDiagram",
+          "BpmnEdge",
+          "BpmnPoint",
+          "BpmnShape",
+          "drawBpmn",
+          "BpmnDrawing",
           "bpmnToDot",
           "renderBpmnSvg",
           "BpmnSvg"
@@ -981,23 +1072,44 @@
           "BPMN_NAMESPACE",
           "BpmnAttachment",
           "BpmnFlow",
+          "BpmnFrame",
           "BpmnModel",
           "BpmnNode",
           "BpmnNodeKind",
+          "MAX_BPMN_COORDINATE",
+          "MAX_BPMN_NUMBER",
+          "MAX_BPMN_PAGE",
+          "BpmnBounds",
+          "BpmnDiagram",
+          "BpmnEdge",
+          "BpmnPoint",
+          "BpmnShape",
+          "drawBpmn",
+          "BpmnDrawing",
           "bpmnToDot",
           "renderBpmnSvg",
           "BpmnSvg"
         ]
       },
       "src/bpmn/model.ts": {
-        "description": "The BPMN mapper. It reads the tree of the XML reader and gives the model of the first process: the tasks, the",
+        "description": "The BPMN mapper. It reads the tree of the XML reader and gives the model of the drawing: the tasks, the events, the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "../errors.ts",
             "imports": [
-              "inputError"
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./di.ts",
+            "imports": [
+              "BPMNDI_NAMESPACE",
+              "readDiagram",
+              "BpmnDiagram",
+              "DiagramTarget"
             ]
           },
           {
@@ -1021,6 +1133,7 @@
           "BpmnNode",
           "BpmnFlow",
           "BpmnAttachment",
+          "BpmnFrame",
           "BpmnModel"
         ],
         "functions": [
@@ -1031,7 +1144,7 @@
         ]
       },
       "src/bpmn/render.ts": {
-        "description": "render module",
+        "description": "Renders one BPMN 2.0 source to SVG: the XML reader and the mapper, then one of two drawings. A file with complete",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -1039,6 +1152,12 @@
             "file": "../graph/dot.ts",
             "imports": [
               "dotToSvg"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
             ]
           },
           {
@@ -1052,6 +1171,12 @@
             "imports": [
               "readBpmn"
             ]
+          },
+          {
+            "file": "./svg.ts",
+            "imports": [
+              "drawBpmn"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -1063,6 +1188,60 @@
         ],
         "functions": [
           "renderBpmnSvg"
+        ]
+      },
+      "src/bpmn/svg.ts": {
+        "description": "The SVG writer of the BPMN stage. It draws a model at the positions of its file, so the graph stage does not run.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dmn/table.ts",
+            "imports": [
+              "textUnits",
+              "wrapCell"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./di.ts",
+            "imports": [
+              "BpmnBounds",
+              "BpmnDiagram",
+              "BpmnEdge",
+              "BpmnPoint"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "BpmnFlow",
+              "BpmnFrame",
+              "BpmnModel",
+              "BpmnNode"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "arrowHead",
+          "labelAnchor",
+          "drawBpmn"
+        ],
+        "interfaces": [
+          "BpmnDrawing"
+        ],
+        "functions": [
+          "arrowHead",
+          "labelAnchor",
+          "drawBpmn"
         ]
       }
     },
@@ -18507,6 +18686,17 @@
     "typeOnly": [
       {
         "members": [
+          "src/bpmn/di.ts",
+          "src/bpmn/model.ts"
+        ],
+        "cycle": [
+          "src/bpmn/di.ts",
+          "src/bpmn/model.ts",
+          "src/bpmn/di.ts"
+        ]
+      },
+      {
+        "members": [
           "src/geojson/project.ts",
           "src/options.ts",
           "src/types.ts"
@@ -18547,10 +18737,12 @@
         "src/bpmn/backend-pdf.ts",
         "src/bpmn/backend-png.ts",
         "src/bpmn/backend-svg.ts",
+        "src/bpmn/di.ts",
         "src/bpmn/dot.ts",
         "src/bpmn/index.ts",
         "src/bpmn/model.ts",
-        "src/bpmn/render.ts"
+        "src/bpmn/render.ts",
+        "src/bpmn/svg.ts"
       ]
     },
     {

@@ -1,6 +1,6 @@
 /**
  * Writes the expected SVG of each BPMN corpus source. Run it with bun after a change to the XML reader, to the mapper,
- * to the DOT writer or to a corpus source. Then look at each image and commit the files.
+ * to the DOT writer, to the reader of the positions, to the SVG writer or to a corpus source. Then look at each image and commit the files.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

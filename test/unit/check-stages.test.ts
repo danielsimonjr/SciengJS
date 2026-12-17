@@ -274,6 +274,30 @@ describe("bpmn: the XML reader and the mapper stop at the first fault", () => {
   });
 });
 
+describe("bpmn: the check reads the diagram positions of the file", () => {
+  const NS = `xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"`;
+  const file = (plane: string): string => `<definitions ${NS}>\n<process><task id="a"/><task id="b"/></process>\n<bpmndi:BPMNDiagram><bpmndi:BPMNPlane>${plane}</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></definitions>`;
+  const shape = (id: string, x: string): string => `<bpmndi:BPMNShape bpmnElement="${id}"><dc:Bounds x="${x}" y="0" width="10" height="10"/></bpmndi:BPMNShape>`;
+
+  test("a bad number is one E_INPUT, and a number over the limit is one E_LIMIT, with the position of the element", async () => {
+    const bad = await run("bpmn", file(shape("a", "1.2.3")));
+    expect(bad.map((d) => [d.code, d.severity, d.line, d.column])).toEqual([["E_INPUT", "error", 3, 73]]);
+    const large = await run("bpmn", file(shape("a", "0") + shape("b", "30000")));
+    expect(large.map((d) => [d.code, d.severity, d.line, d.column])).toEqual([["E_LIMIT", "error", 3, 21]]);
+  });
+
+  test("a bad reference is one E_INPUT", async () => {
+    const out = await run("bpmn", file(shape("zz", "0")));
+    expect(out.map((d) => [d.code, d.line, d.column])).toEqual([["E_INPUT", 3, 39]]);
+  });
+
+  test("complete positions give no diagnostic, and positions that are not complete give one warning", async () => {
+    expect(await run("bpmn", file(shape("a", "0") + shape("b", "50")))).toEqual([]);
+    const out = await run("bpmn", file(shape("a", "0")));
+    expect(out.map((d) => [d.severity, d.message])).toEqual([["warning", "the diagram of the file gives a position to 1 of 2 drawn elements; the graph stage sets the layout"]]);
+  });
+});
+
 describe("sysml: the parser stops at the first fault", () => {
   test("a source with two faults gives the first one, with its line and column", async () => {
     const out = await run("sysml", "part def A {\n  attribute x : ;\n}\npart def B {\n  port ;\n}\n");

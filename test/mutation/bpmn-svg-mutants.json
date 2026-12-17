@@ -1,0 +1,652 @@
+{
+  "mutants": [
+    {
+      "id": "bs-1",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const MARGIN = 20;",
+      "replacement": "const MARGIN = 21;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-2",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const FONT = 11;",
+      "replacement": "const FONT = 12;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-3",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const UNIT = 6;",
+      "replacement": "const UNIT = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-4",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const LINE = 14;",
+      "replacement": "const LINE = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-5",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const PAD = 6;",
+      "replacement": "const PAD = 8;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-6",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const TITLE_FONT = 14;",
+      "replacement": "const TITLE_FONT = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-7",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const TITLE_UNIT = 8;",
+      "replacement": "const TITLE_UNIT = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-8",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const TITLE_HEIGHT = 24;",
+      "replacement": "const TITLE_HEIGHT = 25;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-9",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const TITLE_CAP = 120;",
+      "replacement": "const TITLE_CAP = 121;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-10",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const LABEL_CAP = 24;",
+      "replacement": "const LABEL_CAP = 22;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-11",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const LABEL_LINES = 3;",
+      "replacement": "const LABEL_LINES = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-12",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const BASELINE = 4;",
+      "replacement": "const BASELINE = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-13",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const CORNER = 10;",
+      "replacement": "const CORNER = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-14",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const ARROW_LENGTH = 10;",
+      "replacement": "const ARROW_LENGTH = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-15",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const ARROW_HALF = 4;",
+      "replacement": "const ARROW_HALF = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-16",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const FRAME_LABEL = 14;",
+      "replacement": "const FRAME_LABEL = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-17",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const DOUBLE_GAP = 3;",
+      "replacement": "const DOUBLE_GAP = 4;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-18",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const MESSAGE_START = 3.5;",
+      "replacement": "const MESSAGE_START = 4.5;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-19",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "const FLOW_GAP = 4;",
+      "replacement": "const FLOW_GAP = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-20",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(Math.round(value * 10) / 10);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-21",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  return String(Math.round(value * 100) / 100);",
+      "replacement": "  return String(value);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-22",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    if (length === 0) continue;",
+      "replacement": "    if (length === 0) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-23",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    if (length === 0) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-24",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    const baseX = tip.x - ux * ARROW_LENGTH;",
+      "replacement": "    const baseX = tip.x + ux * ARROW_LENGTH;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-25",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    const baseY = tip.y - uy * ARROW_LENGTH;",
+      "replacement": "    const baseY = tip.y + uy * ARROW_LENGTH;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-26",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "{ x: baseX - uy * ARROW_HALF, y: baseY + ux * ARROW_HALF }, { x: baseX + uy",
+      "replacement": "{ x: baseX + uy * ARROW_HALF, y: baseY + ux * ARROW_HALF }, { x: baseX + uy",
+      "equivalent": null
+    },
+    {
+      "id": "bs-27",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "y: baseY + ux * ARROW_HALF }, { x: baseX + uy * ARROW_HALF, y: baseY - ux * ARROW_HALF }];",
+      "replacement": "y: baseY + ux * ARROW_HALF }, { x: baseX + uy * ARROW_HALF, y: baseY + ux * ARROW_HALF }];",
+      "equivalent": null
+    },
+    {
+      "id": "bs-28",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    const ux = (tip.x - from.x) / length;",
+      "replacement": "    const ux = tip.x - from.x;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-29",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  const index = Math.floor((points.length - 1) / 2);",
+      "replacement": "  const index = Math.floor((points.length - 2) / 2);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-30",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  const index = Math.floor((points.length - 1) / 2);",
+      "replacement": "  const index = Math.ceil((points.length - 1) / 2) - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-31",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  return { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };",
+      "replacement": "  return { x: from.x, y: (from.y + to.y) / 2 };",
+      "equivalent": null
+    },
+    {
+      "id": "bs-32",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  return { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };",
+      "replacement": "  return { x: (from.x + to.x) / 2, y: to.y };",
+      "equivalent": null
+    },
+    {
+      "id": "bs-33",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "wrapCell(name, Math.max(1, cap), Math.max(1, maxLines));",
+      "replacement": "wrapCell(name, cap, Math.max(1, maxLines));",
+      "equivalent": "wrapCell puts one character on each line for a cap of 1 and for each smaller cap, and its cut gives the same last line. The clamp keeps the argument in the range that the function names."
+    },
+    {
+      "id": "bs-34",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "wrapCell(name, Math.max(1, cap), Math.max(1, maxLines));",
+      "replacement": "wrapCell(name, Math.max(1, cap), maxLines);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-35",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    if (wrapped.cut) cut += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-36",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "}\"${attributes}>${escapeXml(value)}</text>`);",
+      "replacement": "}\"${attributes}>${value}</text>`);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-37",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "fill=\"${INK}\">${escapeXml(line)}</text>`);",
+      "replacement": "fill=\"${INK}\">${line}</text>`);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-38",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      left = Math.min(left, x - half);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-39",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      right = Math.max(right, x + half);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-40",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      top = Math.min(top, y - FONT);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-41",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      bottom = Math.max(bottom, y + LINE - FONT);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-42",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      const y = baseline + index * LINE;",
+      "replacement": "      const y = baseline;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-43",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    if (label !== undefined) outside(name, label.x + label.width / 2, label.y + FONT);",
+      "replacement": "    if (label !== undefined) outside(name, label.x, label.y + FONT);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-44",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "    else outside(name, box.x + box.width / 2, box.y + box.height + 2 + FONT);",
+      "replacement": "    else outside(name, box.x + box.width / 2, box.y + box.height + FONT);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-45",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "fill=\"${frame.kind === \"pool\" ? PAPER : \"none\"}\"",
+      "replacement": "fill=\"${frame.kind === \"lane\" ? PAPER : \"none\"}\"",
+      "equivalent": null
+    },
+    {
+      "id": "bs-46",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      if (shape.horizontal) {",
+      "replacement": "      if (!shape.horizontal) {",
+      "equivalent": null
+    },
+    {
+      "id": "bs-47",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      drawFrames(frame.frames);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-48",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "stroke(node.kind === \"call\" ? 3 : 1)",
+      "replacement": "stroke(node.kind === \"task\" ? 3 : 1)",
+      "equivalent": null
+    },
+    {
+      "id": "bs-49",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "        if (node.kind === \"subprocess\" && shape.expanded) {",
+      "replacement": "        if (node.kind === \"subprocess\") {",
+      "equivalent": null
+    },
+    {
+      "id": "bs-50",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "          drawNodes(node.nodes ?? []);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-51",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "        const closed = node.kind === \"subprocess\";",
+      "replacement": "        const closed = false;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-52",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "cy - ((lines.length - 1) * LINE) / 2 + BASELINE + index * LINE",
+      "replacement": "cy + BASELINE + index * LINE",
+      "equivalent": null
+    },
+    {
+      "id": "bs-53",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "Math.floor((box.height - 2 * PAD) / LINE) - (closed ? 1 : 0));",
+      "replacement": "Math.floor((box.height - 2 * PAD) / LINE));",
+      "equivalent": null
+    },
+    {
+      "id": "bs-54",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "        const radius = Math.min(box.width, box.height) / 2;",
+      "replacement": "        const radius = Math.max(box.width, box.height) / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-55",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "stroke(node.kind === \"end\" ? 3 : 1)",
+      "replacement": "stroke(node.kind === \"start\" ? 3 : 1)",
+      "equivalent": null
+    },
+    {
+      "id": "bs-56",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "        if (node.kind === \"intermediate\" && radius > DOUBLE_GAP) shapes",
+      "replacement": "        if (node.kind === \"intermediate\") shapes",
+      "equivalent": null
+    },
+    {
+      "id": "bs-57",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "        if (node.kind === \"intermediate\" && radius > DOUBLE_GAP) shapes",
+      "replacement": "        if (radius > DOUBLE_GAP) shapes",
+      "equivalent": null
+    },
+    {
+      "id": "bs-58",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      if (edge === undefined) return;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-59",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "`${at === 0 ? \"M\" : \"L\"}${fmt(point.x)} ${fmt(point.y)}`",
+      "replacement": "`${at === 0 ? \"M\" : \"L\"}${fmt(point.y)} ${fmt(point.x)}`",
+      "equivalent": null
+    },
+    {
+      "id": "bs-60",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "${message ? ' stroke-dasharray=\"6 4\"' : \"\"}/>`);",
+      "replacement": "${message ? \"\" : ' stroke-dasharray=\"6 4\"'}/>`);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-61",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      if (message) edges.push(`<circle",
+      "replacement": "      edges.push(`<circle",
+      "equivalent": null
+    },
+    {
+      "id": "bs-62",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "fill=\"${message ? PAPER : INK}\"",
+      "replacement": "fill=\"${message ? INK : PAPER}\"",
+      "equivalent": null
+    },
+    {
+      "id": "bs-63",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      if (head !== undefined) edges.push(",
+      "replacement": "      edges.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bs-64",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "      if (edge.label !== undefined) outside(flow.name, edge.label.x + edge.label.width / 2, edge.label.y + FONT);",
+      "replacement": "      if (edge.label !== undefined) outside(flow.name, edge.label.x, edge.label.y + FONT);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-65",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "        outside(flow.name, anchor.x, anchor.y - FLOW_GAP);",
+      "replacement": "        outside(flow.name, anchor.x, anchor.y);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-66",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  drawFlows(model.messages ?? [], diagram.messages, true);",
+      "replacement": "  drawFlows(model.messages ?? [], diagram.messages, false);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-67",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  drawFlows(model.flows, diagram.flows, false);",
+      "replacement": "  drawFlows(model.flows, diagram.flows, true);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-68",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  if (title.cut) cut += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bs-69",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  const titleHeight = title.lines.length === 0 ? 0 : TITLE_HEIGHT;",
+      "replacement": "  const titleHeight = TITLE_HEIGHT;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-70",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  const width = Math.max(right - left, titleWidth) + 2 * MARGIN;",
+      "replacement": "  const width = right - left + 2 * MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-71",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  const height = bottom - top + 2 * MARGIN + titleHeight;",
+      "replacement": "  const height = bottom - top + 2 * MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-72",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "translate(${fmt(MARGIN - left)} ${fmt(MARGIN + titleHeight - top)})",
+      "replacement": "translate(${fmt(MARGIN)} ${fmt(MARGIN + titleHeight - top)})",
+      "equivalent": null
+    },
+    {
+      "id": "bs-73",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "translate(${fmt(MARGIN - left)} ${fmt(MARGIN + titleHeight - top)})",
+      "replacement": "translate(${fmt(MARGIN - left)} ${fmt(MARGIN + titleHeight)})",
+      "equivalent": null
+    },
+    {
+      "id": "bs-74",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  out.push(...shapes, ...edges, ...labels);",
+      "replacement": "  out.push(...labels, ...edges, ...shapes);",
+      "equivalent": null
+    },
+    {
+      "id": "bs-75",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  let right = diagram.page.x + diagram.page.width;",
+      "replacement": "  let right = diagram.page.width;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-76",
+      "file": "src/bpmn/svg.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  let bottom = diagram.page.y + diagram.page.height;",
+      "replacement": "  let bottom = diagram.page.height;",
+      "equivalent": null
+    },
+    {
+      "id": "bs-77",
+      "file": "src/bpmn/render.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  if (model.diagram === undefined) {",
+      "replacement": "  if (model.diagram !== undefined || model.nodes.length > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "bs-78",
+      "file": "src/bpmn/render.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  if (drawing.cut > 0) warnings.push(",
+      "replacement": "  if (drawing.cut >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bs-79",
+      "file": "src/bpmn/render.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "${drawing.cut === 1 ? \"element\" : \"elements\"}",
+      "replacement": "${drawing.cut === 2 ? \"element\" : \"elements\"}",
+      "equivalent": null
+    },
+    {
+      "id": "bs-80",
+      "file": "src/bpmn/render.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  const warnings = [...model.warnings];",
+      "replacement": "  const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "bs-81",
+      "file": "src/bpmn/render.ts",
+      "test": "test/unit/bpmn-svg.test.ts",
+      "original": "  return { svg: clean.svg, warnings: [...warnings, ...clean.warnings] };",
+      "replacement": "  return { svg: drawing.svg, warnings: [...warnings, ...clean.warnings] };",
+      "equivalent": "The writer gives a clean SVG, so the sanitiser gives the same bytes and no test can see a difference. The sanitiser is the second barrier of the stage, and the test of the escape holds that it changes nothing."
+    }
+  ]
+}

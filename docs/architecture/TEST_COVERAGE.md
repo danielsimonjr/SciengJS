@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 331 |
-| Total Test Files | 356 |
-| Source Files with Tests | 263 |
+| Total Source Files | 333 |
+| Total Test Files | 359 |
+| Source Files with Tests | 265 |
 | Source Files without Tests | 68 |
-| Coverage (raw, direct-import) | **79.5%** |
+| Coverage (raw, direct-import) | **79.6%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -176,9 +176,11 @@ The following 68 source files are not directly imported by any test file:
 |-------------|------------|
 | `src/assets.ts` | `assets.test.ts` |
 | `src/batch.ts` | `render-all.test.ts` |
-| `bpmn/dot.ts` | `bpmn-dot.test.ts` |
-| `bpmn/model.ts` | `bpmn-corpus.test.ts`, `bpmn-dot.test.ts`, `bpmn-linear-scan.test.ts`, `bpmn-model.test.ts` |
-| `bpmn/render.ts` | `bpmn-corpus.test.ts`, `bpmn-dot.test.ts` |
+| `bpmn/di.ts` | `bpmn-di.test.ts` |
+| `bpmn/dot.ts` | `bpmn-dot.test.ts`, `bpmn-pools.test.ts` |
+| `bpmn/model.ts` | `bpmn-corpus.test.ts`, `bpmn-di.test.ts`, `bpmn-dot.test.ts`, `bpmn-linear-scan.test.ts`, `bpmn-model.test.ts`, `bpmn-pools.test.ts`, `bpmn-svg.test.ts` |
+| `bpmn/render.ts` | `bpmn-corpus.test.ts`, `bpmn-dot.test.ts`, `bpmn-pools.test.ts`, `bpmn-svg.test.ts` |
+| `bpmn/svg.ts` | `bpmn-svg.test.ts` |
 | `browser/backend-pdf.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
 | `browser/backend-png.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
 | `browser/backend-svg-image.ts` | `chem-sdf-render.test.ts` |
@@ -395,7 +397,7 @@ The following 68 source files are not directly imported by any test file:
 | `structure/schemas.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `chem-pdf.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `chem-sdf-render.test.ts`, `dmn-corpus.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `gallery-page.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `render-all.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `structure/types.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `chem-pdf.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `dmn-structure.test.ts`, `gallery-page.test.ts`, `html-md-render.test.ts`, `index-exports.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `render-all.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `structure-write.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `structure/write.ts` | `dmn-structure.test.ts`, `structure-write.test.ts` |
-| `svg/safe.ts` | `chem-draw.test.ts`, `dmn-table.test.ts`, `dxf-draw.test.ts`, `fits-backends.test.ts`, `geojson-draw.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mermaid-xml.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `newick-draw.test.ts`, `structure-json.test.ts`, `structure-write.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
+| `svg/safe.ts` | `bpmn-svg.test.ts`, `chem-draw.test.ts`, `dmn-table.test.ts`, `dxf-draw.test.ts`, `fits-backends.test.ts`, `geojson-draw.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mermaid-xml.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `newick-draw.test.ts`, `structure-json.test.ts`, `structure-write.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/backend-json.ts` | `structure-json.test.ts` |
 | `sysml/backend-png.ts` | `svg-stage-png.test.ts` |
 | `sysml/parse.ts` | `nesting.test.ts`, `sysml-parse.test.ts`, `sysml-views.test.ts` |
@@ -510,9 +512,12 @@ The following 68 source files are not directly imported by any test file:
 | `unit/assets.test.ts` | 2 files |
 | `unit/bpmn-backends.test.ts` | 0 files |
 | `unit/bpmn-corpus.test.ts` | 2 files |
+| `unit/bpmn-di.test.ts` | 2 files |
 | `unit/bpmn-dot.test.ts` | 3 files |
 | `unit/bpmn-linear-scan.test.ts` | 3 files |
 | `unit/bpmn-model.test.ts` | 1 files |
+| `unit/bpmn-pools.test.ts` | 3 files |
+| `unit/bpmn-svg.test.ts` | 4 files |
 | `unit/bpmn-xml.test.ts` | 2 files |
 | `unit/browser-capture.test.ts` | 3 files |
 | `unit/browser-cdp.test.ts` | 1 files |

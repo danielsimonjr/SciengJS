@@ -69,6 +69,8 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
     options: { view: "requirements" },
   }),
   bpmn: (p) => ({ type: "bpmn", source: bpmnSource(p) }),
+  "bpmn pools": (p) => ({ type: "bpmn", source: bpmnPoolSource(p, false) }),
+  "bpmn positions": (p) => ({ type: "bpmn", source: bpmnPoolSource(p, true) }),
   "dmn diagram": (p) => ({ type: "dmn", source: dmnSource(p), options: { view: "diagram" } }),
   "dmn table": (p) => ({ type: "dmn", source: dmnSource(p), options: { decision: "d" } }),
   graphml: (p) => ({ type: "graphml", source: graphmlSource(p) }),
@@ -160,7 +162,7 @@ function dmnSource(p: string): string {
  * The count of the payloads that each stage with the strict XML reader rejects. The reader rejects the three payloads
  * with a character that XML forbids, and the payload that is longer than an attribute value can be.
  */
-const XML_REJECTED: Record<string, number> = { bpmn: 4, "dmn diagram": 4, "dmn table": 4, graphml: 4, "graphml neato": 4, gexf: 4 };
+const XML_REJECTED: Record<string, number> = { bpmn: 4, "bpmn pools": 4, "bpmn positions": 4, "dmn diagram": 4, "dmn table": 4, graphml: 4, "graphml neato": 4, gexf: 4 };
 
 /** A GraphML source that puts the payload into each text that the stage draws: an id, a label, a name and an edge label. */
 function graphmlSource(p: string): string {
@@ -193,6 +195,30 @@ function bpmnSource(p: string): string {
     `<boundaryEvent id="b" name="${v}" attachedToRef="t"/><endEvent id="x" name="${v}"/>` +
     `<sequenceFlow name="${v}" sourceRef="s" targetRef="t"/><sequenceFlow name="${v}" sourceRef="t" targetRef="u"/>` +
     `<sequenceFlow name="${v}" sourceRef="g" targetRef="x"/></process></definitions>`
+  );
+}
+
+/**
+ * A BPMN source with pools, lanes and a message flow, which puts the payload into each name that the stage draws. With
+ * `positions`, the source has complete diagram positions, so the SVG writer of the stage draws it. Without them, the
+ * graph stage draws it.
+ */
+function bpmnPoolSource(p: string, positions: boolean): string {
+  const v = xmlValue(p);
+  const shape = (id: string, x: number, y: number, width: number, height: number, more = ""): string =>
+    `<bpmndi:BPMNShape bpmnElement="${id}"${more}><dc:Bounds x="${x}" y="${y}" width="${width}" height="${height}"/></bpmndi:BPMNShape>`;
+  const edge = (id: string, points: string): string => `<bpmndi:BPMNEdge bpmnElement="${id}">${points}</bpmndi:BPMNEdge>`;
+  const diagram =
+    `<bpmndi:BPMNDiagram><bpmndi:BPMNPlane>${shape("a", 0, 0, 800, 300)}${shape("l", 30, 0, 770, 300)}${shape("b", 0, 400, 800, 100, ` isHorizontal="false"`)}` +
+    `${shape("s", 60, 60, 36, 36)}${shape("t", 150, 40, 120, 80)}${shape("g", 320, 55, 50, 50)}${shape("u", 420, 30, 300, 200, ` isExpanded="true"`)}${shape("i", 450, 80, 100, 80)}` +
+    `${shape("c", 150, 180, 120, 80)}${edge("f", `<di:waypoint x="96" y="78"/><di:waypoint x="150" y="78"/>`)}${edge("m", `<di:waypoint x="210" y="260"/><di:waypoint x="210" y="400"/>`)}` +
+    `</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>`;
+  return (
+    `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI">` +
+    `<collaboration name="${v}"><participant id="a" name="${v}" processRef="p"/><participant id="b" name="${v}"/><messageFlow id="m" name="${v}" sourceRef="c" targetRef="b"/></collaboration>` +
+    `<process id="p" name="${v}"><laneSet><lane id="l" name="${v}"><flowNodeRef>t</flowNodeRef></lane></laneSet>` +
+    `<startEvent id="s" name="${v}"/><task id="t" name="${v}"/><exclusiveGateway id="g" name="${v}"/><subProcess id="u" name="${v}"><task id="i" name="${v}"/></subProcess>` +
+    `<subProcess id="c" name="${v}"><task name="${v}"/></subProcess><sequenceFlow id="f" name="${v}" sourceRef="s" targetRef="t"/></process>${positions ? diagram : ""}</definitions>`
   );
 }
 

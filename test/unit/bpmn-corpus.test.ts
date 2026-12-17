@@ -34,6 +34,21 @@ describe("bpmn corpus", () => {
     expect([...new Set(roots)].sort()).toEqual(["", "bpmn2:", "bpmn:", "semantic:"]);
   });
 
+  test("a source with no pool, no lane and no positions gives the bytes of its expected file", async () => {
+    // These four expected files are older than the pools, the lanes and the positions. They did not change.
+    for (const name of ["gateways", "order", "plain", "subprocess"]) {
+      const source = readFileSync(join(CORPUS, `${name}.bpmn`), "utf8");
+      expect(/collaboration|laneSet|BPMNDiagram/.test(source)).toBe(false);
+      expect((await renderBpmnSvg(source)).svg).toBe(readFileSync(join(CORPUS, `${name}.expected.svg`), "utf8"));
+    }
+  });
+
+  test("the corpus holds files that the SVG writer of the stage draws, and files that the graph stage draws", () => {
+    const drawn = sources.filter((file) => readBpmn(readFileSync(join(CORPUS, file), "utf8")).diagram !== undefined);
+    expect(drawn).toEqual(["positions-plain.bpmn", "positions.bpmn"]);
+    for (const file of drawn) expect(readFileSync(join(CORPUS, file.replace(/\.bpmn$/, ".expected.svg")), "utf8")).not.toContain("<title>");
+  });
+
   for (const [file, want] of Object.entries(expected)) {
     test(`${file}: the model has the hand-written counts and warnings`, () => {
       const model = readBpmn(readFileSync(join(CORPUS, file), "utf8"));

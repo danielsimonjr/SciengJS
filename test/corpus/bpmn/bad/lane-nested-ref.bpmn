@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A lane names an element of a sub-process. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI">
+  <bpmn:process id="p">
+    <bpmn:task id="a" name="A"/>
+    <bpmn:subProcess id="s"><bpmn:task id="in"/></bpmn:subProcess>
+    <bpmn:laneSet>
+      <bpmn:lane>
+        <bpmn:flowNodeRef>in</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+  </bpmn:process>
+</bpmn:definitions>

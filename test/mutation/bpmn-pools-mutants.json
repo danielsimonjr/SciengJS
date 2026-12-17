@@ -1,0 +1,420 @@
+{
+  "mutants": [
+    {
+      "id": "bp-1",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "if (collaborations.length > 1) warnings.push(",
+      "replacement": "if (collaborations.length > 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bp-2",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "  const collaboration = collaborations[0];",
+      "replacement": "  const collaboration = collaborations[collaborations.length - 1];",
+      "equivalent": null
+    },
+    {
+      "id": "bp-3",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "collaboration.children.filter((child) => isBpmn(child, \"participant\"))",
+      "replacement": "collaboration.children.filter((child) => child.local === \"participant\")",
+      "equivalent": null
+    },
+    {
+      "id": "bp-4",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "  if (collaboration !== undefined && !pooled) warnings.push(",
+      "replacement": "  if (!pooled) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bp-5",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "          if (scope === undefined) lanes = true;",
+      "replacement": "          if (scope !== undefined) lanes = true;",
+      "equivalent": null
+    },
+    {
+      "id": "bp-6",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "node.nodes = readContainer(child, undefined, owner);",
+      "replacement": "node.nodes = readContainer(child, scope, owner);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-7",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      if (owner !== undefined) owners.set(key, owner);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-8",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "node.nodes = readContainer(child, undefined, owner);",
+      "replacement": "node.nodes = readContainer(child, undefined, undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-9",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      if (!isBpmn(lane, \"lane\")) continue;",
+      "replacement": "      if (lane.local !== \"lane\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "bp-10",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "inner.push(...readLanes(child, scope, claimed, inside));",
+      "replacement": "inner.push(...readLanes(child, scope, claimed, new Set()));",
+      "equivalent": null
+    },
+    {
+      "id": "bp-11",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        const name = ref.text.trim();",
+      "replacement": "        const name = ref.text;",
+      "equivalent": null
+    },
+    {
+      "id": "bp-12",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        if (inside.has(node)) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-13",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        if (claimed.has(node)) fail(ref, `two lanes hold the element \"${shownName(name)}\"`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-14",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        claimed.add(node);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-15",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      for (const node of inside) held.add(node);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-16",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        if (node === undefined) return fail(ref, `the flowNodeRef \"${shownName(name)}\" names",
+      "replacement": "        if (node === undefined) return fail(ref, `the flowNodeRef \"${name}\" names",
+      "equivalent": null
+    },
+    {
+      "id": "bp-17",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "loose: nodes.map((node) => node.key).filter((key) => !claimed.has(key)) };",
+      "replacement": "loose: nodes.map((node) => node.key) };",
+      "equivalent": null
+    },
+    {
+      "id": "bp-18",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    name = xmlAttribute(collaboration!, \"name\") ?? \"\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-19",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        if (!isBpmn(child, \"messageFlow\") && (child.namespace",
+      "replacement": "        if ((child.namespace",
+      "equivalent": null
+    },
+    {
+      "id": "bp-20",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "(child.namespace !== BPMN_NAMESPACE || !NO_SHAPE.has(child.local))) skip(child, \"collaboration\");",
+      "replacement": "(!NO_SHAPE.has(child.local))) skip(child, \"collaboration\");",
+      "equivalent": null
+    },
+    {
+      "id": "bp-21",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "skip(child, \"collaboration\");",
+      "replacement": "skip(child, \"process\");",
+      "equivalent": null
+    },
+    {
+      "id": "bp-22",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "        if (pools.has(id)) fail(child, `the id \"${shownName(id)}\" is on two participants`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-23",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      if (ref === undefined) continue;",
+      "replacement": "      if (ref === undefined) return fail(child, \"no processRef\");",
+      "equivalent": null
+    },
+    {
+      "id": "bp-24",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      if (used.has(target)) fail(child, `two participants name the process \"${shownName(ref)}\"`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-25",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      const drawn = readProcess(target, key);",
+      "replacement": "      const drawn = readProcess(target);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-26",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      frame.nodes = drawn.loose;",
+      "replacement": "      frame.nodes = drawn.nodes.map((node) => node.key);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-27",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      frame.frames = drawn.frames;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-28",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    if (rest > 0) warnings.push(",
+      "replacement": "    if (rest >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bp-29",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "${rest === 1 ? \"process of the file",
+      "replacement": "${rest === 2 ? \"process of the file",
+      "equivalent": null
+    },
+    {
+      "id": "bp-30",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    if (owners.get(flow.source) !== owners.get(flow.target)) fail(element, \"the two ends of the sequenceFlow are in two processes\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-31",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    const key = keys.get(id) ?? pools.get(id);",
+      "replacement": "    const key = keys.get(id);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-32",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    const key = keys.get(id) ?? pools.get(id);",
+      "replacement": "    const key = pools.get(id);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-33",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "collaboration!.children.filter((child) => isBpmn(child, \"messageFlow\")) : [];",
+      "replacement": "collaboration!.children.filter((child) => child.local === \"messageFlow\") : [];",
+      "equivalent": null
+    },
+    {
+      "id": "bp-34",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    if ((owners.get(flow.source) ?? flow.source) === (owners.get(flow.target) ?? flow.target)) fail(",
+      "replacement": "    if (owners.get(flow.source) === (owners.get(flow.target) ?? flow.target)) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bp-35",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "=== (owners.get(flow.target) ?? flow.target)) fail(",
+      "replacement": "=== owners.get(flow.target)) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bp-36",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "  if (lanes) warnings.push(\"the engine draws no lane of a sub-process\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-37",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": ".sort((a, b) => a.element.offset - b.element.offset);",
+      "replacement": ";",
+      "equivalent": null
+    },
+    {
+      "id": "bp-38",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "(${count} in the ${place})`",
+      "replacement": "(${count} in the process)`",
+      "equivalent": null
+    },
+    {
+      "id": "bp-39",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "  if (frames.length > 0) model.frames = frames;",
+      "replacement": "  model.frames = frames;",
+      "equivalent": null
+    },
+    {
+      "id": "bp-40",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "  if (pooled) model.messages = messages;",
+      "replacement": "  model.messages = messages;",
+      "equivalent": null
+    },
+    {
+      "id": "bp-41",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "if (item.kind === \"pool\" && item.nodes.length === 0 && item.frames.length === 0) {",
+      "replacement": "if (item.nodes.length === 0 && item.frames.length === 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "bp-42",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "if (item.kind === \"pool\" && item.nodes.length === 0 && item.frames.length === 0) {",
+      "replacement": "if (item.kind === \"pool\" && item.nodes.length === 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "bp-43",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "[shape=box, width=2, label=${quoted(item.name)}];`);",
+      "replacement": "[shape=box, width=2, label=\"${item.name}\"];`);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-44",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "fontsize=${item.kind === \"pool\" ? 12 : 11};",
+      "replacement": "fontsize=${item.kind === \"pool\" ? 11 : 12};",
+      "equivalent": null
+    },
+    {
+      "id": "bp-45",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "`${indent}  label=${quoted(item.name)};`);\n      const inside",
+      "replacement": "`${indent}  label=\"${item.name}\";`);\n      const inside",
+      "equivalent": null
+    },
+    {
+      "id": "bp-46",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      for (const key of item.nodes) top.delete(key);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bp-47",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "      if (inside.length === 0) {",
+      "replacement": "      if (inside.length < 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "bp-48",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "ends.set(item.key, { node: inside[0]!, cluster: `cluster_${item.key}` });",
+      "replacement": "ends.set(item.key, { node: inside[0]! });",
+      "equivalent": null
+    },
+    {
+      "id": "bp-49",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "    if (top.size > 0) write([...top.values()], \"  \");",
+      "replacement": "    if (top.size > 1) write([...top.values()], \"  \");",
+      "equivalent": null
+    },
+    {
+      "id": "bp-50",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "\"arrowtail=odot\", \"constraint=false\", ",
+      "replacement": "\"arrowtail=odot\", ",
+      "equivalent": null
+    },
+    {
+      "id": "bp-51",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "...(flow.name === \"\" ? [] : [`label=${quoted(flow.name)}`])]);",
+      "replacement": "...[`label=${quoted(flow.name)}`]]);",
+      "equivalent": null
+    },
+    {
+      "id": "bp-52",
+      "file": "src/bpmn/dot.ts",
+      "test": "test/unit/bpmn-pools.test.ts",
+      "original": "  if (model.frames === undefined) write(model.nodes, \"  \");\n  else {",
+      "replacement": "  if (model.frames === undefined || model.frames.length > 0) write(model.nodes, \"  \");\n  else {",
+      "equivalent": null
+    }
+  ]
+}

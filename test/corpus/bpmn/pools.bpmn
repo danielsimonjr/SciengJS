@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two pools with lanes, one pool with no process, and message flows. The file has no diagram positions. -->
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="urn:sciengjs:corpus">
+  <semantic:collaboration id="trade" name="Order &amp; delivery">
+    <semantic:documentation>A shop, its client and a bank.</semantic:documentation>
+    <semantic:participant id="shop" name="Shop" processRef="sell"/>
+    <semantic:participant id="client" name="Client" processRef="buy"/>
+    <semantic:participant id="bank" name="Bank"/>
+    <semantic:messageFlow id="m1" name="Order" sourceRef="send" targetRef="received"/>
+    <semantic:messageFlow id="m2" name="Goods" sourceRef="ship" targetRef="client"/>
+    <semantic:messageFlow id="m3" sourceRef="bank" targetRef="bill"/>
+    <semantic:textAnnotation id="note"><semantic:text>The bank is a closed pool.</semantic:text></semantic:textAnnotation>
+  </semantic:collaboration>
+  <semantic:process id="sell" name="Sell">
+    <semantic:laneSet id="shopLanes">
+      <semantic:lane id="desk" name="Desk">
+        <semantic:flowNodeRef>received</semantic:flowNodeRef>
+        <semantic:flowNodeRef>check</semantic:flowNodeRef>
+        <semantic:flowNodeRef>bill</semantic:flowNodeRef>
+      </semantic:lane>
+      <semantic:lane id="store" name="Store">
+        <semantic:flowNodeRef>pack</semantic:flowNodeRef>
+        <semantic:flowNodeRef>ship</semantic:flowNodeRef>
+        <semantic:childLaneSet id="storeLanes">
+          <semantic:lane id="dock" name="Dock">
+            <semantic:flowNodeRef>ship</semantic:flowNodeRef>
+          </semantic:lane>
+          <semantic:lane id="spare" name="Spare"/>
+        </semantic:childLaneSet>
+      </semantic:lane>
+    </semantic:laneSet>
+    <semantic:startEvent id="received" name="Order received"/>
+    <semantic:userTask id="check" name="Check the order"/>
+    <semantic:subProcess id="pack" name="Pack">
+      <semantic:task id="pick" name="Pick the goods"/>
+      <semantic:task id="wrap" name="Wrap the goods"/>
+      <semantic:sequenceFlow id="p1" sourceRef="pick" targetRef="wrap"/>
+    </semantic:subProcess>
+    <semantic:sendTask id="ship" name="Ship the goods"/>
+    <semantic:task id="bill" name="Write the bill"/>
+    <semantic:endEvent id="closed" name="Order closed"/>
+    <semantic:sequenceFlow id="s1" sourceRef="received" targetRef="check"/>
+    <semantic:sequenceFlow id="s2" sourceRef="check" targetRef="pack"/>
+    <semantic:sequenceFlow id="s3" sourceRef="pack" targetRef="ship"/>
+    <semantic:sequenceFlow id="s4" sourceRef="ship" targetRef="bill"/>
+    <semantic:sequenceFlow id="s5" sourceRef="bill" targetRef="closed"/>
+  </semantic:process>
+  <semantic:process id="buy" name="Buy">
+    <semantic:task id="send" name="Send an order"/>
+  </semantic:process>
+  <semantic:process id="audit" name="Audit">
+    <semantic:task id="count" name="Count the stock"/>
+  </semantic:process>
+</semantic:definitions>

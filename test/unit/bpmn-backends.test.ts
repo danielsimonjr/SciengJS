@@ -1,5 +1,6 @@
 import { afterAll, describe, expect, test } from "bun:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { makeAssetsFolder, makeScratch, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { renderIsolated } from "../support/test-registry.ts";
@@ -62,9 +63,40 @@ describe("bpmn through render", () => {
     expect(option.message).toContain("takes no option scale");
   });
 
+  test("a file with complete positions gives the SVG of the stage, and png draws that SVG", async () => {
+    const source = readFileSync(fileURLToPath(new URL("../corpus/bpmn/positions.bpmn", import.meta.url)), "utf8");
+    const svg = await renderIsolated({ type: "bpmn", source, format: "svg" }, NONE);
+    expect(svg.backend).toBe("bpmn/graph");
+    const text = new TextDecoder().decode(svg.bytes);
+    expect(text).toContain(`<g transform="translate(20 44)"`);
+    expect(text).toContain(">Invoice</text>");
+    expect(svg.warnings).toContain("the diagram shows a sub-process closed; the engine does not draw the 1 element in it");
+    const png = await renderIsolated({ type: "bpmn", source, format: "png" }, { ...NONE, assetsUrl: ASSETS });
+    expect([...png.bytes.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    // The width of the image is the width of the page and its two margins: 700 + 2 * 20.
+    expect(new DataView(png.bytes.buffer, png.bytes.byteOffset).getUint32(16)).toBe(740);
+    expect(png.warnings).toEqual(svg.warnings);
+  });
+
+  test("a position over the limit is E_LIMIT through the worker, with the position of its element", async () => {
+    const source = SOURCE.replace("</bpmn:definitions>", `<d:BPMNDiagram xmlns:d="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:c="http://www.omg.org/spec/DD/20100524/DC"><d:BPMNPlane>\n<d:BPMNShape bpmnElement="t"><c:Bounds x="1e7" y="0" width="1" height="1"/></d:BPMNShape></d:BPMNPlane></d:BPMNDiagram></bpmn:definitions>`);
+    const err = await rejectionOf(renderIsolated({ type: "bpmn", source, format: "svg" }, NONE));
+    expect([err.code, err.line, err.column]).toEqual(["E_LIMIT", 4, 30]);
+    expect(err.message).toBe("line 4: the x of the Bounds is outside the range from -1000000 to 1000000");
+  });
+
   test.skipIf(!haveBrowser)("pdf has the pdf signature", async () => {
     const result = await renderIsolated({ type: "bpmn", source: SOURCE, format: "pdf" }, { ...NONE, browser: BROWSER });
     expect(new TextDecoder().decode(result.bytes.slice(0, 5))).toBe("%PDF-");
     expect(result.backend).toBe("bpmn/graph+browser/chromium");
+  }, 60000);
+
+  test.skipIf(!haveBrowser)("pdf and webp of a file with complete positions draw the SVG of the stage", async () => {
+    const source = readFileSync(fileURLToPath(new URL("../corpus/bpmn/positions-plain.bpmn", import.meta.url)), "utf8");
+    const pdf = await renderIsolated({ type: "bpmn", source, format: "pdf" }, { ...NONE, browser: BROWSER });
+    expect(new TextDecoder().decode(pdf.bytes.slice(0, 5))).toBe("%PDF-");
+    expect(pdf.warnings).toEqual([]);
+    const webp = await renderIsolated({ type: "bpmn", source, format: "webp" }, { ...NONE, browser: BROWSER, assetsUrl: ASSETS });
+    expect(new TextDecoder().decode(webp.bytes.slice(8, 12))).toBe("WEBP");
   }, 60000);
 });

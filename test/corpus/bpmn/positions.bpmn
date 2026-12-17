@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A collaboration with complete diagram positions: two pools, two lanes, a closed sub-process and a message flow. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="urn:sciengjs:corpus">
+  <bpmn:collaboration id="trade" name="Order handling">
+    <bpmn:participant id="shop" name="Shop" processRef="sell"/>
+    <bpmn:participant id="client" name="Client"/>
+    <bpmn:messageFlow id="m1" name="Invoice" sourceRef="bill" targetRef="client"/>
+  </bpmn:collaboration>
+  <bpmn:process id="sell">
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="desk" name="Desk">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>late</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>bill</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>done</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="store" name="Store">
+        <bpmn:flowNodeRef>pack</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Order"/>
+    <bpmn:userTask id="check" name="Check the order"/>
+    <bpmn:boundaryEvent id="late" name="Late" attachedToRef="check"/>
+    <bpmn:exclusiveGateway id="stock" name="In stock?"/>
+    <bpmn:task id="pack" name="Pack the goods"/>
+    <bpmn:subProcess id="bill" name="Write the bill">
+      <bpmn:task id="sum" name="Add the prices"/>
+    </bpmn:subProcess>
+    <bpmn:endEvent id="done" name="Done"/>
+    <bpmn:dataObjectReference id="paper" name="Bill" dataObjectRef="paperObject"/>
+    <bpmn:dataObject id="paperObject"/>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="check"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="check" targetRef="stock"/>
+    <bpmn:sequenceFlow id="f3" name="yes" sourceRef="stock" targetRef="pack"/>
+    <bpmn:sequenceFlow id="f4" name="no" sourceRef="stock" targetRef="bill"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="pack" targetRef="done"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="bill" targetRef="done"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="trade">
+      <bpmndi:BPMNShape id="shop_di" bpmnElement="shop" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="700" height="260"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="desk_di" bpmnElement="desk" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="670" height="130"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="store_di" bpmnElement="store" isHorizontal="true">
+        <dc:Bounds x="30" y="130" width="670" height="130"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="client_di" bpmnElement="client" isHorizontal="false">
+        <dc:Bounds x="0" y="330" width="700" height="60"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="80" y="47" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="83" y="88" width="30" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="check_di" bpmnElement="check">
+        <dc:Bounds x="160" y="25" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="late_di" bpmnElement="late">
+        <dc:Bounds x="172" y="87" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="210" y="108" width="24" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="stock_di" bpmnElement="stock" isMarkerVisible="true">
+        <dc:Bounds x="310" y="40" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="312" y="18" width="46" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pack_di" bpmnElement="pack">
+        <dc:Bounds x="380" y="155" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bill_di" bpmnElement="bill" isExpanded="false">
+        <dc:Bounds x="430" y="25" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="done_di" bpmnElement="done">
+        <dc:Bounds x="600" y="47" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="640" y="36" width="30" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="paper_di" bpmnElement="paper">
+        <dc:Bounds x="550" y="150" width="36" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="116" y="65"/>
+        <di:waypoint x="160" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="260" y="65"/>
+        <di:waypoint x="310" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="335" y="90"/>
+        <di:waypoint x="335" y="195"/>
+        <di:waypoint x="380" y="195"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="340" y="140" width="18" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="360" y="65"/>
+        <di:waypoint x="430" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="480" y="195"/>
+        <di:waypoint x="618" y="195"/>
+        <di:waypoint x="618" y="83"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="530" y="65"/>
+        <di:waypoint x="600" y="65"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m1_di" bpmnElement="m1">
+        <di:waypoint x="510" y="105"/>
+        <di:waypoint x="510" y="330"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="516" y="285" width="40" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

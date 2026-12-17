@@ -229,6 +229,20 @@ try {
   bpmnCode = err.code + " line " + err.line;
 }
 if (bpmnCode !== "E_INPUT line 1") throw new Error("a bpmn source with a DOCTYPE must reject with E_INPUT on line 1, got " + bpmnCode);
+const bpmnPlaced = bpmnSource
+  .replace("<definitions ", '<definitions xmlns:d="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:c="http://www.omg.org/spec/DD/20100524/DC" xmlns:w="http://www.omg.org/spec/DD/20100524/DI" ')
+  .replace("<process>", '<collaboration><participant id="pool" name="Desk" processRef="p"/></collaboration><process id="p">')
+  .replace("<sequenceFlow ", '<sequenceFlow id="f" ')
+  .replace(
+    "</definitions>",
+    '<d:BPMNDiagram><d:BPMNPlane><d:BPMNShape bpmnElement="pool"><c:Bounds x="0" y="0" width="400" height="120"/></d:BPMNShape>' +
+      '<d:BPMNShape bpmnElement="a"><c:Bounds x="60" y="20" width="100" height="80"/></d:BPMNShape><d:BPMNShape bpmnElement="e"><c:Bounds x="300" y="42" width="36" height="36"/></d:BPMNShape>' +
+      '<d:BPMNEdge bpmnElement="f"><w:waypoint x="160" y="60"/><w:waypoint x="300" y="60"/></d:BPMNEdge></d:BPMNPlane></d:BPMNDiagram></definitions>',
+  );
+const bpmnPlacedSvg = new TextDecoder().decode((await render({ type: "bpmn", source: bpmnPlaced, format: "svg" }, {})).bytes);
+if (!bpmnPlacedSvg.includes('<rect x="60" y="20" width="100" height="80"') || !bpmnPlacedSvg.includes(">Desk</text>")) {
+  throw new Error("bpmn with complete positions did not draw the task at its position in a pool");
+}
 const scxml = await import("@danielsimonjr/sciengjs/scxml");
 if (typeof scxml.readScxml !== "function" || typeof scxml.renderScxmlSvg !== "function") throw new Error("the scxml subpath did not load");
 const scxmlSource = '<scxml xmlns="http://www.w3.org/2005/07/scxml" initial="off">\\n<state id="off"><transition event="switch" cond="power" target="on"/></state>\\n<state id="on"><state id="dim"/></state></scxml>';

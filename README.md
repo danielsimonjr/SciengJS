@@ -575,9 +575,9 @@ Use it when you read a SysML source into a model for your own tool, or when you 
 import { readBpmn, readXml, renderBpmnSvg } from "@danielsimonjr/sciengjs/bpmn";
 ```
 
-Main exports: `renderBpmnSvg`, `readBpmn`, `bpmnToDot`, `readXml`, `xmlAttribute` and `xmlPosition`.
+Main exports: `renderBpmnSvg`, `readBpmn`, `bpmnToDot`, `drawBpmn`, `readXml`, `xmlAttribute` and `xmlPosition`.
 
-Use it when you read a BPMN 2.0 file into a model for your own tool, or when you draw a process without the worker. `readBpmn` gives a `BpmnModel`. `readXml` is the strict XML reader of the stage. It gives a tree of elements with a namespace URI on each element.
+Use it when you read a BPMN 2.0 file into a model for your own tool, or when you draw a process without the worker. `readBpmn` gives a `BpmnModel`, with the pools and lanes in `frames` and the complete positions of the file in `diagram`. `drawBpmn` draws a model that has a `diagram`. `readXml` is the strict XML reader of the stage. It gives a tree of elements with a namespace URI on each element.
 
 ### `@danielsimonjr/sciengjs/dmn`
 
@@ -1272,7 +1272,7 @@ const { bytes } = await render({ type: "sysml", source, format: "svg" }, {});
 
 ## BPMN
 
-The `bpmn` input draws the first process of a BPMN 2.0 file. The output formats are `svg`, `png`, `webp`, `jpeg` and `pdf`. The graph stage sets the layout, from left to right.
+The `bpmn` input draws a BPMN 2.0 file: the first process, or the pools of a collaboration. The output formats are `svg`, `png`, `webp`, `jpeg` and `pdf`. A file with complete diagram positions keeps its layout. For each other file, the graph stage sets the layout, from left to right.
 
 ```js
 import { render } from "@danielsimonjr/sciengjs";
@@ -1296,7 +1296,20 @@ const { bytes, warnings } = await render({ type: "bpmn", source, format: "svg" }
 - A sub-process is a frame around its elements. A sub-process with no element is a box with the marker `[+]`.
 - A sequence flow is an arrow, with its name as the label. A boundary event has a dotted line to its element.
 - The engine reads an element by its namespace, so each prefix is permitted: `bpmn:`, `bpmn2:`, `semantic:` or none.
-- This release does not draw pools, lanes, message flows, data objects and text annotations. Each gives a warning. The engine does not use the diagram positions of the file.
+- A participant of a collaboration is a pool: a frame around the elements of its process. A participant with no process is one box.
+- A lane is a frame in its pool or in the drawing. A `childLaneSet` gives lanes in a lane.
+- A message flow is a dashed arrow with an open arrowhead and a small circle at its start. Its two ends must be in two pools.
+- This release does not draw data objects and text annotations. Each kind gives one warning.
+
+The engine uses the diagram positions of the file (`BPMNDiagram`) when each drawn element has a position:
+
+- Each element, each pool and each lane needs a `BPMNShape` with `Bounds`. Each flow needs a `BPMNEdge` with two or more `waypoint` elements.
+- The engine then writes its own SVG at those positions. One unit of the file is one pixel. A `BPMNLabel` with `Bounds` sets the place of a name.
+- A sub-process is open only when its shape has `isExpanded="true"`. A closed sub-process is one box, and the elements in it need no position.
+- When some positions are missing, the graph stage sets the layout and one warning gives the counts.
+- A number that is not a decimal number rejects with `E_INPUT`. So does a `bpmnElement` that names no element of the file.
+- A number outside the range from -1000000 to 1000000 rejects with `E_LIMIT`. So does a page that is wider or higher than 20000.
+- To get the layout of the graph stage for such a file, remove its `BPMNDiagram` element.
 - A sequence flow that names no drawn element rejects with `E_INPUT`, the line and the column.
 - A `png` takes the option `scale`. A `pdf`, a `webp` and a `jpeg` need the browser stage.
 
@@ -1935,7 +1948,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
-| BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the positions of the file: not released yet |
+| BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the diagram positions of the file: not released yet |
 | DMN decision models | dmn, graph | the requirements diagram and the decision table to svg, png, webp, jpeg, pdf, json and md: not released yet; pdf, webp and jpeg need the browser stage. DMN 1.4 and 1.5: not released yet |
 | GraphML and GEXF network graphs | network, graph | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage |
 | SCXML state charts | scxml, graph | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The run of a chart and the data model: not planned |
