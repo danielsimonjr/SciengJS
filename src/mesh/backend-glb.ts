@@ -6,6 +6,7 @@ import { parseCadDocument, type CadDocument } from "./cad-document.ts";
 import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit } from "./read.ts";
 import { readGlb } from "./read-glb.ts";
 import { readStl } from "./read-stl.ts";
+import { isMoleculeType, moleculeMeshes } from "../molecule/render.ts";
 
 /** The default linear unit of the STEP and IGES readers. */
 const DEFAULT_LINEAR_UNIT: LinearUnit = "millimeter";
@@ -87,9 +88,10 @@ export function readCadRequest(request: WorkerJob["request"]): CadDocument {
  * Reads the meshes of a mesh render. A CAD document is JSON text, checked against the node and facet limits and
  * built through manifold-3d. A CAD render takes no option. STEP, IGES and BREP are bytes, read through occt-import-js.
  * An STL file and a glTF binary file are bytes, read by the readers of the engine against the facet limit. They take no
- * option. A source with no triangles rejects with E_INPUT.
+ * option. A source with no triangles rejects with E_INPUT. An XYZ, PDB or CIF source is text, read and built by the
+ * molecule code, and its warnings go into `warnings`.
  */
-export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<CadMesh[]> {
+export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}, warnings: string[] = []): Promise<CadMesh[]> {
   const d = { ...DEFAULT_DEPS, ...deps };
   let meshes: CadMesh[];
   if (request.type === "cad") {
@@ -101,6 +103,10 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
     }
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `${request.type} takes no option ${key}`);
     meshes = FILE_READERS[request.type]!(request.source, request.settings.maxCadFacets);
+  } else if (isMoleculeType(request.type)) {
+    const built = moleculeMeshes(request);
+    warnings.push(...built.warnings);
+    meshes = built.meshes;
   } else {
     const format = request.type as CadFormat;
     if (!FORMATS.includes(format)) {
@@ -125,7 +131,8 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
  * E_INPUT, and the message names the requested output format: the html and png pages embed the glb.
  */
 export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
-  const meshes = await readMeshes(request, deps);
+  const warnings: string[] = [];
+  const meshes = await readMeshes(request, deps, warnings);
   checkGlbLimit(meshes, request.settings.maxMemoryMb);
-  return { bytes: writeGlb(meshes, request.format) };
+  return { bytes: writeGlb(meshes, request.format), ...(warnings.length === 0 ? {} : { warnings }) };
 }

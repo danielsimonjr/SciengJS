@@ -219,7 +219,7 @@ describe("the architecture documents", () => {
   });
 
   test("OVERVIEW.md names each folder of src and each top-level file of src", () => {
-    const folders = ["bpmn", "browser", "dmn", "geojson", "graph", "html", "math", "mermaid", "mesh", "network", "newick", "plot", "raster", "scxml", "svg", "sysml", "tex", "vcd", "wavedrom", "worker", "xml"];
+    const folders = ["bpmn", "browser", "dmn", "geojson", "graph", "html", "math", "mermaid", "mesh", "molecule", "network", "newick", "plot", "raster", "scxml", "svg", "sysml", "tex", "vcd", "wavedrom", "worker", "xml"];
     for (const f of folders) expect([f, overview.includes(`\`src/${f}/\``)]).toEqual([f, true]);
     for (const f of ["assets.ts", "config.ts", "core.ts", "errors.ts", "index.ts", "pairs.ts", "registry.ts", "types.ts", "version.ts"]) {
       expect([f, overview.includes(`\`src/${f}\``)]).toEqual([f, true]);

@@ -20,3 +20,4 @@ export { chooseScale, writeCadDrawingSvg } from "./drawing.ts";
 export type { DrawingOptions } from "./drawing.ts";
 export * as cad from "./cad-builder.ts";
 export { solidNodes } from "./structure.ts";
+export * as molecule from "../molecule/index.ts";

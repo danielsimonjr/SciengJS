@@ -132,6 +132,11 @@ try {
   stlText = err.code;
 }
 if (stlText !== "E_INPUT") throw new Error("a text source of an stl render must reject with E_INPUT, got " + stlText);
+if (typeof mesh.molecule?.readXyz !== "function" || typeof mesh.molecule?.findBonds !== "function") throw new Error("the mesh subpath has no molecule readers");
+const waterXyz = "3\\nwater\\nO 0 0 0.1173\\nH 0 0.7572 -0.4692\\nH 0 -0.7572 -0.4692\\n";
+const xyzGlb = await render({ type: "xyz", source: waterXyz, format: "glb", options: { style: "ball-stick" } }, {});
+if (xyzGlb.mime !== "model/gltf-binary" || xyzGlb.backend !== "mesh/molecule+glb" || mesh.readGlb(xyzGlb.bytes, 2000)[0].name !== "water") throw new Error("xyz to glb returned no molecule");
+if (mesh.molecule.findBonds(mesh.molecule.readXyz(waterXyz).atoms).bonds.length !== 2) throw new Error("the bond search of water did not find 2 bonds");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
@@ -435,7 +440,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 62) throw new Error("capabilities must report 62 webp and jpeg pairs, got " + images.length);
+if (images.length !== 64) throw new Error("capabilities must report 64 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

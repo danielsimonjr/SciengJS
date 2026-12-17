@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 788
+  totalFiles: 802
   totalModules: 3
-  totalExports: 2312
+  totalExports: 2402
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -5509,6 +5509,11 @@ modules:
           imports:
             - readStl
           typeOnly: false
+        - file: src/molecule/render.ts
+          imports:
+            - isMoleculeType
+            - moleculeMeshes
+          typeOnly: false
       exports:
         - GLB_COPIES
         - estimateGlbBytes
@@ -6194,6 +6199,10 @@ modules:
           imports:
             - solidNodes
           typeOnly: false
+        - file: src/molecule/index.ts
+          imports:
+            - '*'
+          typeOnly: false
       exports:
         - readCad
         - readStl
@@ -6237,6 +6246,7 @@ modules:
         - DrawingOptions
         - cad
         - solidNodes
+        - molecule
     src/mesh/occt-import-js.d.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6514,6 +6524,305 @@ modules:
         - crc32
         - ZipEntry
         - writeStoredZip
+    src/molecule/bonds.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - elementData
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - Molecule
+            - MoleculeAtom
+          typeOnly: true
+      exports:
+        - BOND_FACTOR
+        - MIN_BOND
+        - MIN_CELL
+        - MAX_COMPARISONS_PER_ATOM
+        - MAX_BONDS_PER_ATOM
+        - BondSearch
+        - findBonds
+        - MoleculeBonds
+        - moleculeBonds
+    src/molecule/build.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadFace
+            - CadMesh
+          typeOnly: true
+        - file: src/molecule/elements.ts
+          imports:
+            - elementData
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - Molecule
+            - MoleculeType
+          typeOnly: true
+        - file: src/molecule/shapes.ts
+          imports:
+            - DETAIL_LEVELS
+            - unitCylinder
+            - unitSphere
+            - UnitShape
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - MOLECULE_STYLES
+          typeOnly: false
+      exports:
+        - MOLECULE_STYLES
+        - MoleculeStyle
+        - MoleculeOptions
+        - DETAIL_BUDGET
+        - AUTO_STICK_ATOMS
+        - BALL_FACTOR
+        - BALL_BOND_RADIUS
+        - STICK_RADIUS
+        - CELL_EDGE_RADIUS
+        - CELL_COLOR
+        - readMoleculeOptions
+        - chooseDetail
+        - MoleculeMesh
+        - buildMoleculeMesh
+    src/molecule/elements.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - ElementData
+        - DEFAULT_COVALENT
+        - DEFAULT_DISPLAY
+        - DEFAULT_COLOR
+        - ELEMENT_COUNT
+        - normalizeSymbol
+        - isKnownElement
+        - symbolOfNumber
+        - elementData
+    src/molecule/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/molecule/model.ts
+          imports:
+            - Molecule
+            - MoleculeType
+          typeOnly: true
+        - file: src/molecule/read-xyz.ts
+          imports:
+            - readXyz
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - ELEMENT_COUNT
+            - elementData
+            - isKnownElement
+            - normalizeSymbol
+            - symbolOfNumber
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - ElementData
+          typeOnly: true
+        - file: src/molecule/model.ts
+          imports:
+            - MAX_ATOMS
+            - MAX_COORDINATE
+            - MAX_LINE_CHARS
+            - MAX_TEXT_CHARS
+            - MOLECULE_TYPES
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - Molecule
+            - MoleculeAtom
+            - MoleculeCell
+            - MoleculeType
+          typeOnly: true
+        - file: src/molecule/read-xyz.ts
+          imports:
+            - readXyz
+          typeOnly: false
+        - file: src/molecule/bonds.ts
+          imports:
+            - findBonds
+            - moleculeBonds
+          typeOnly: false
+        - file: src/molecule/bonds.ts
+          imports:
+            - BondSearch
+            - MoleculeBonds
+          typeOnly: true
+        - file: src/molecule/shapes.ts
+          imports:
+            - unitCylinder
+            - unitSphere
+            - DETAIL_LEVELS
+          typeOnly: false
+        - file: src/molecule/build.ts
+          imports:
+            - buildMoleculeMesh
+            - chooseDetail
+            - readMoleculeOptions
+            - MOLECULE_STYLES
+          typeOnly: false
+        - file: src/molecule/build.ts
+          imports:
+            - MoleculeMesh
+            - MoleculeOptions
+            - MoleculeStyle
+          typeOnly: true
+      exports:
+        - ELEMENT_COUNT
+        - elementData
+        - isKnownElement
+        - normalizeSymbol
+        - symbolOfNumber
+        - ElementData
+        - MAX_ATOMS
+        - MAX_COORDINATE
+        - MAX_LINE_CHARS
+        - MAX_TEXT_CHARS
+        - MOLECULE_TYPES
+        - Molecule
+        - MoleculeAtom
+        - MoleculeCell
+        - MoleculeType
+        - readXyz
+        - findBonds
+        - moleculeBonds
+        - BondSearch
+        - MoleculeBonds
+        - unitCylinder
+        - unitSphere
+        - DETAIL_LEVELS
+        - buildMoleculeMesh
+        - chooseDetail
+        - readMoleculeOptions
+        - MOLECULE_STYLES
+        - MoleculeMesh
+        - MoleculeOptions
+        - MoleculeStyle
+        - readMolecule
+    src/molecule/model.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - isKnownElement
+            - normalizeSymbol
+          typeOnly: false
+      exports:
+        - MOLECULE_TYPES
+        - MoleculeType
+        - MAX_ATOMS
+        - MAX_LINE_CHARS
+        - MAX_TEXT_CHARS
+        - MAX_COORDINATE
+        - MoleculeAtom
+        - MoleculeCell
+        - Molecule
+        - LineReader
+        - lineReader
+        - parseDecimal
+        - readCoordinate
+        - cutText
+        - checkAtomCount
+        - unknownElementWarnings
+        - symbolOf
+    src/molecule/read-xyz.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - symbolOfNumber
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - checkAtomCount
+            - cutText
+            - lineReader
+            - readCoordinate
+            - symbolOf
+            - unknownElementWarnings
+            - Molecule
+            - MoleculeAtom
+          typeOnly: false
+      exports:
+        - readXyz
+    src/molecule/render.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: src/molecule/bonds.ts
+          imports:
+            - moleculeBonds
+          typeOnly: false
+        - file: src/molecule/build.ts
+          imports:
+            - buildMoleculeMesh
+            - readMoleculeOptions
+          typeOnly: false
+        - file: src/molecule/index.ts
+          imports:
+            - readMolecule
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - MOLECULE_TYPES
+            - Molecule
+            - MoleculeType
+          typeOnly: false
+      exports:
+        - isMoleculeType
+        - readMoleculeRequest
+        - moleculeMeshes
+    src/molecule/shapes.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - UnitShape
+        - DETAIL_LEVELS
+        - unitSphere
+        - unitCylinder
     src/nesting.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7253,6 +7562,7 @@ modules:
         - NEWICK_LAYOUTS
         - GEOJSON_PROJECTIONS
         - TITLE_MAX
+        - MOLECULE_STYLES
         - DMN_VIEWS
         - DECISION_MAX
         - TABLE_TITLE_MAX
@@ -10213,6 +10523,30 @@ modules:
             - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
+    test/corpus/regenerate-molecule.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/molecule/index.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: test/support/mesh-summary.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
     test/corpus/regenerate-network.ts:
       externalDependencies: []
       nodeDependencies:
@@ -10938,6 +11272,57 @@ modules:
         - file: test/support/limits.ts
           imports:
             - LIMITS
+          typeOnly: false
+      exports: []
+    test/integration/molecule-viewer.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/pinned-three.ts
+          imports:
+            - pinnedThree
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+          typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeScratch
+            - makeThreeAssetsFolder
+            - removeScratch
+          typeOnly: false
+        - file: test/support/glb-reader.ts
+          imports:
+            - readGlb
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/page-checker.ts
+          imports:
+            - checkPage
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
           typeOnly: false
       exports: []
     test/integration/page-checker.test.ts:
@@ -17478,6 +17863,159 @@ modules:
             - writeStoredZip
           typeOnly: false
       exports: []
+    test/unit/molecule-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/backend-html.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mesh/read-glb.ts
+          imports:
+            - readGlb
+          typeOnly: false
+        - file: src/molecule/render.ts
+          imports:
+            - isMoleculeType
+            - moleculeMeshes
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+            - OutputFormat
+          typeOnly: true
+        - file: test/support/mesh-summary.ts
+          imports:
+            - glbSummary
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/molecule-bonds.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/molecule/bonds.ts
+          imports:
+            - BOND_FACTOR
+            - MAX_BONDS_PER_ATOM
+            - MAX_COMPARISONS_PER_ATOM
+            - MIN_BOND
+            - findBonds
+            - moleculeBonds
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - MoleculeAtom
+          typeOnly: true
+        - file: src/molecule/read-xyz.ts
+          imports:
+            - readXyz
+          typeOnly: false
+      exports: []
+    test/unit/molecule-mesh.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/molecule/bonds.ts
+          imports:
+            - moleculeBonds
+          typeOnly: false
+        - file: src/molecule/build.ts
+          imports:
+            - AUTO_STICK_ATOMS
+            - DETAIL_BUDGET
+            - buildMoleculeMesh
+            - chooseDetail
+            - readMoleculeOptions
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - Molecule
+            - MoleculeAtom
+          typeOnly: true
+        - file: src/molecule/read-xyz.ts
+          imports:
+            - readXyz
+          typeOnly: false
+        - file: src/molecule/shapes.ts
+          imports:
+            - DETAIL_LEVELS
+            - unitCylinder
+            - unitSphere
+            - UnitShape
+          typeOnly: false
+      exports: []
+    test/unit/molecule-xyz.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/molecule/elements.ts
+          imports:
+            - ELEMENT_COUNT
+            - elementData
+            - isKnownElement
+            - normalizeSymbol
+            - symbolOfNumber
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - MAX_ATOMS
+            - MAX_COORDINATE
+            - MAX_LINE_CHARS
+            - MAX_TEXT_CHARS
+            - lineReader
+            - parseDecimal
+          typeOnly: false
+        - file: src/molecule/read-xyz.ts
+          imports:
+            - readXyz
+          typeOnly: false
+      exports: []
     test/unit/nesting-scan.test.ts:
       externalDependencies:
         - bun:test
@@ -20531,33 +21069,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 788
-  totalSourceFiles: 788
+  totalTypeScriptFiles: 802
+  totalSourceFiles: 802
   totalModules: 3
-  totalLinesOfCode: 109691
-  totalExports: 2312
-  entryRoots: 291
-  reachableFiles: 292
+  totalLinesOfCode: 111666
+  totalExports: 2402
+  entryRoots: 299
+  reachableFiles: 300
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 299
+  totalTypeOnlyImports: 313
   noImporterFileCount: 8
-  unusedExportsCount: 107
+  unusedExportsCount: 118
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 381
-  totalFunctions: 872
-  totalTypeGuards: 18
+  totalInterfaces: 391
+  totalFunctions: 895
+  totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 325
-  totalReExports: 620
+  totalConstants: 348
+  totalReExports: 651
 reachability:
   roots:
     - src/index.ts
@@ -20747,6 +21285,14 @@ reachability:
     - src/mesh/viewer.ts
     - src/mesh/wall-clearance.ts
     - src/mesh/zip.ts
+    - src/molecule/bonds.ts
+    - src/molecule/build.ts
+    - src/molecule/elements.ts
+    - src/molecule/index.ts
+    - src/molecule/model.ts
+    - src/molecule/read-xyz.ts
+    - src/molecule/render.ts
+    - src/molecule/shapes.ts
     - src/nesting.ts
     - src/network/backend-json.ts
     - src/network/backend-pdf.ts
@@ -20851,7 +21397,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 292
+  reachableCount: 300
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

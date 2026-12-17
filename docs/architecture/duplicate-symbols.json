@@ -2,12 +2,12 @@
   "note": "`duplicates` groups the names OWN-exported by >=2 'src' files, by name only, with no classification. `runtime` and `types` hold depgraph's classified lists of the same kind of names (see classificationNote); only TRUE_DUPLICATE entries there are merge targets.",
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
-    "duplicateCount": 6,
-    "totalSymbols": 1225,
-    "runtimeDuplicates": 5,
+    "duplicateCount": 8,
+    "totalSymbols": 1282,
+    "runtimeDuplicates": 6,
     "typeDuplicates": 1,
     "runtimeByTag": {
-      "TRUE_DUPLICATE": 5,
+      "TRUE_DUPLICATE": 6,
       "DISPATCH_VARIANT": 0,
       "ALIAS_DELEGATION": 0,
       "ALLOWLISTED": 0
@@ -20,9 +20,17 @@
     }
   },
   "duplicates": {
+    "LineReader": [
+      "src/mermaid/line-reader.ts",
+      "src/molecule/model.ts"
+    ],
     "MAX_SIDE": [
       "src/browser/input.ts",
       "src/fits/image.ts"
+    ],
+    "MAX_TEXT_CHARS": [
+      "src/molecule/model.ts",
+      "src/wavedrom/reader.ts"
     ],
     "SolidNode": [
       "src/mesh/cad-document.ts",
@@ -680,6 +688,26 @@
         },
         {
           "file": "src/fits/image.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "MAX_TEXT_CHARS",
+      "category": "constant",
+      "definers": [
+        {
+          "file": "src/molecule/model.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/wavedrom/reader.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"

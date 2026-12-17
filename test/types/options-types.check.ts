@@ -185,6 +185,14 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error an unknown name: glb to stl takes no option
   void render({ type: "glb", source: bytes, format: "stl", options: { z: 1 } });
 
+  // xyz
+  void render({ type: "xyz", source: "", format: "glb", options: { style: "spacefill", hydrogens: false } });
+  void render({ type: "xyz", source: "", format: "png", options: { style: "stick", width: 100, scale: 1 } });
+  // @ts-expect-error a value outside the list: xyz has no style ribbon
+  void render({ type: "xyz", source: "", format: "html", options: { style: "ribbon" } });
+  // @ts-expect-error an unknown name: only pdb takes water
+  void render({ type: "xyz", source: "", format: "glb", options: { water: true } });
+
   // cad
   void render({ type: "cad", source: "", format: "md", options: { overhang: 40, minWall: 1, minGap: undefined } });
   // @ts-expect-error an unknown name

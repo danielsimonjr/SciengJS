@@ -101,6 +101,12 @@ const SYSML = {
 const NEWICK = {
   layout: oneOf(NEWICK_LAYOUTS, "The layout of the tree. `rectangular` draws each branch at the scale of its length. `cladogram` puts each leaf at the same position. The default is `rectangular`."),
 } as const;
+/** The styles of a molecule drawing. */
+export const MOLECULE_STYLES = ["ball-stick", "spacefill", "stick"] as const;
+const MOLECULE = {
+  style: oneOf(MOLECULE_STYLES, "The style of the drawing. `ball-stick` draws small spheres and thin bonds. `spacefill` draws spheres of the display radius and no bond. `stick` draws thick bonds. The default is `ball-stick`, or `stick` for more than 2000 atoms."),
+  hydrogens: bool("Shows the hydrogen atoms and their bonds. The default is `true`."),
+} as const;
 /** The views of a DMN render. */
 export const DMN_VIEWS = ["auto", "diagram", "table"] as const;
 /** The longest value of the option `decision` of a DMN render, in characters. */
@@ -415,6 +421,11 @@ export const OPTION_TABLE = freezeDeep({
   "cad:json": NONE,
   "cad:svg": DRAWING,
   "cad:pdf": DRAWING,
+  "xyz:html": MOLECULE,
+  "xyz:png": { ...MODEL_PNG, ...MOLECULE },
+  "xyz:webp": { ...MODEL_PNG, quality: QUALITY, ...MOLECULE },
+  "xyz:jpeg": { ...MODEL_PNG, quality: QUALITY, ...MOLECULE },
+  "xyz:glb": MOLECULE,
   "html:png": HTML_PNG,
   "html:webp": { ...HTML_PNG, quality: QUALITY },
   "html:jpeg": { ...HTML_PNG, quality: QUALITY },

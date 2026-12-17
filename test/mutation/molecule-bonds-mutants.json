@@ -1,0 +1,388 @@
+{
+  "mutants": [
+    {
+      "id": "mb-1",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "export const BOND_FACTOR = 1.2;",
+      "replacement": "export const BOND_FACTOR = 1.25;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-2",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "export const MIN_BOND = 0.4;",
+      "replacement": "export const MIN_BOND = 0.3;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-3",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "export const MIN_CELL = 2;",
+      "replacement": "export const MIN_CELL = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-4",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "export const MIN_CELL = 2;",
+      "replacement": "export const MIN_CELL = 4;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-5",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "export const MAX_COMPARISONS_PER_ATOM = 1500;",
+      "replacement": "export const MAX_COMPARISONS_PER_ATOM = 1499;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-6",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "export const MAX_BONDS_PER_ATOM = 16;",
+      "replacement": "export const MAX_BONDS_PER_ATOM = 60;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-7",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "reach[i] = BOND_FACTOR * elementData(atom.element).covalent;",
+      "replacement": "reach[i] = elementData(atom.element).covalent;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-8",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "longest = Math.max(longest, reach[i]!);",
+      "replacement": "longest = Math.min(longest, reach[i]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-9",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "low[0] = Math.min(low[0]!, atom.x);",
+      "replacement": "low[0] = Math.max(low[0]!, atom.x);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-10",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "low[1] = Math.min(low[1]!, atom.y);",
+      "replacement": "low[1] = Math.min(low[1]!, atom.x);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-11",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "low[2] = Math.min(low[2]!, atom.z);",
+      "replacement": "low[2] = Math.min(low[2]!, atom.y);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-12",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const edge = Math.max(MIN_CELL, 2 * longest);",
+      "replacement": "const edge = Math.max(MIN_CELL, longest);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-13",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const edge = Math.max(MIN_CELL, 2 * longest);",
+      "replacement": "const edge = MIN_CELL;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-14",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const edge = Math.max(MIN_CELL, 2 * longest);",
+      "replacement": "const edge = Math.max(MIN_CELL, 2 * longest) * 3;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-15",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "cellOf[3 * i] = Math.floor((atom.x - low[0]!) / edge);",
+      "replacement": "cellOf[3 * i] = Math.floor(atom.x / edge);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-16",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "cellOf[3 * i + 1] = Math.floor((atom.y - low[1]!) / edge);",
+      "replacement": "cellOf[3 * i + 1] = Math.floor((atom.x - low[0]!) / edge);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-17",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "cellOf[3 * i + 2] = Math.floor((atom.z - low[2]!) / edge);",
+      "replacement": "cellOf[3 * i + 2] = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-18",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "size[k] = Math.max(size[k]!, cellOf[3 * i + k]! + 1);",
+      "replacement": "size[k] = Math.max(size[k]!, cellOf[3 * i + k]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-19",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let z = Math.max(0, cz - 1); z <= cz + 1 && z < size[2]!; z++) {",
+      "replacement": "for (let z = Math.max(0, cz); z <= cz + 1 && z < size[2]!; z++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-20",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let z = Math.max(0, cz - 1); z <= cz + 1 && z < size[2]!; z++) {",
+      "replacement": "for (let z = Math.max(0, cz - 1); z <= cz && z < size[2]!; z++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-21",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let y = Math.max(0, cy - 1); y <= cy + 1 && y < size[1]!; y++) {",
+      "replacement": "for (let y = Math.max(0, cy); y <= cy + 1 && y < size[1]!; y++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-22",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let y = Math.max(0, cy - 1); y <= cy + 1 && y < size[1]!; y++) {",
+      "replacement": "for (let y = Math.max(0, cy - 1); y <= cy && y < size[1]!; y++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-23",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let x = Math.max(0, cx - 1); x <= cx + 1 && x < size[0]!; x++) {",
+      "replacement": "for (let x = Math.max(0, cx); x <= cx + 1 && x < size[0]!; x++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-24",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let x = Math.max(0, cx - 1); x <= cx + 1 && x < size[0]!; x++) {",
+      "replacement": "for (let x = Math.max(0, cx - 1); x <= cx && x < size[0]!; x++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-25",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let x = Math.max(0, cx - 1); x <= cx + 1 && x < size[0]!; x++) {",
+      "replacement": "for (let x = Math.max(0, cx - 1); x <= cx + 1; x++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-26",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let x = Math.max(0, cx - 1); x <= cx + 1 && x < size[0]!; x++) {",
+      "replacement": "for (let x = cx - 1; x <= cx + 1 && x < size[0]!; x++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-27",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let x = Math.max(0, cx - 1); x <= cx + 1 && x < size[0]!; x++) {",
+      "replacement": "for (let x = Math.max(0, cx - 2); x <= cx + 2 && x < size[0]!; x++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-28",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "for (let j = head.get(x + size[0]! * (y + size[1]! * z)) ?? -1;",
+      "replacement": "for (let j = head.get(x + size[0]! * (y + size[0]! * z)) ?? -1;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-29",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const limit = reach[i]! + reach[j]!;",
+      "replacement": "const limit = reach[i]! + reach[i]!;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-30",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const square = dx * dx + dy * dy + dz * dz;",
+      "replacement": "const square = dx * dx + dy * dy;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-31",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const square = dx * dx + dy * dy + dz * dz;",
+      "replacement": "const square = dx * dx + dz * dz + dz * dz;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-32",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (square < limit * limit && square > MIN_BOND * MIN_BOND) bonds.push([j, i]);",
+      "replacement": "if (square <= limit * limit && square > MIN_BOND * MIN_BOND) bonds.push([j, i]);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-33",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (square < limit * limit && square > MIN_BOND * MIN_BOND) bonds.push([j, i]);",
+      "replacement": "if (square < limit * limit && square >= MIN_BOND * MIN_BOND) bonds.push([j, i]);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-34",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (square < limit * limit && square > MIN_BOND * MIN_BOND) bonds.push([j, i]);",
+      "replacement": "if (square < limit * limit) bonds.push([j, i]);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-35",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (square < limit * limit && square > MIN_BOND * MIN_BOND) bonds.push([j, i]);",
+      "replacement": "if (square < limit * limit && square > MIN_BOND * MIN_BOND) bonds.push([i, j]);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-36",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (comparisons > MAX_COMPARISONS_PER_ATOM * count) {",
+      "replacement": "if (comparisons >= MAX_COMPARISONS_PER_ATOM * count) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-37",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (comparisons > MAX_COMPARISONS_PER_ATOM * count) {",
+      "replacement": "if (comparisons > MAX_COMPARISONS_PER_ATOM * count * count) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-38",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (bonds.length > MAX_BONDS_PER_ATOM * count) {",
+      "replacement": "if (bonds.length > MAX_BONDS_PER_ATOM * count * count) {",
+      "equivalent": null
+    },
+    {
+      "id": "mb-39",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const key = cx + size[0]! * (cy + size[1]! * cz);",
+      "replacement": "const key = cx + size[0]! * (cy + size[1]! * cz) + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-40",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "before[i] = head.get(key) ?? -1;",
+      "replacement": "before[i] = -1;",
+      "equivalent": null
+    },
+    {
+      "id": "mb-41",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "bonds.sort((a, b) => a[0] - b[0] || a[1] - b[1]);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mb-42",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "bonds.sort((a, b) => a[0] - b[0] || a[1] - b[1]);",
+      "replacement": "bonds.sort((a, b) => a[0] - b[0]);",
+      "equivalent": "The search adds the bonds of one first atom in the order of their second atom, because the second atom is the atom of the outer loop. The sort is stable, so a sort by the first atom only gives the same list."
+    },
+    {
+      "id": "mb-43",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (molecule.explicitBonds.length === 0) return { bonds: computed, explicit: 0 };",
+      "replacement": "if (molecule.explicitBonds.length === 0) return { bonds: computed, explicit: 1 };",
+      "equivalent": null
+    },
+    {
+      "id": "mb-44",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "    bound[a] = 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mb-45",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "    bound[b] = 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mb-46",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "if (bound[bond[0]] === 0 && bound[bond[1]] === 0) bonds.push(bond);",
+      "replacement": "if (bound[bond[0]] === 0 || bound[bond[1]] === 0) bonds.push(bond);",
+      "equivalent": null
+    },
+    {
+      "id": "mb-47",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "const bonds = [...molecule.explicitBonds];",
+      "replacement": "const bonds: [number, number][] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "mb-48",
+      "file": "src/molecule/bonds.ts",
+      "test": "test/unit/molecule-bonds.test.ts",
+      "original": "return { bonds, explicit: molecule.explicitBonds.length };",
+      "replacement": "return { bonds, explicit: bonds.length };",
+      "equivalent": null
+    }
+  ]
+}

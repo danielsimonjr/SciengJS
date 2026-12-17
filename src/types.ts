@@ -34,6 +34,7 @@ export const INPUT_TYPES = [
   "glb",
   "fits",
   "cad",
+  "xyz",
   "html",
   "markdown",
   "ipynb",

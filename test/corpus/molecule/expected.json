@@ -1,0 +1,76 @@
+{
+  "benzene.xyz": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 4608,
+      "min": [
+        -2.756,
+        -2.424,
+        -0.425
+      ],
+      "max": [
+        2.756,
+        2.424,
+        0.425
+      ]
+    },
+    "warnings": []
+  },
+  "frames.xyz": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 704,
+      "min": [
+        -0.275,
+        -0.437,
+        -0.437
+      ],
+      "max": [
+        1.712,
+        0.438,
+        0.438
+      ]
+    },
+    "warnings": [
+      "line 6: the source has text after the first frame; the engine reads the first frame only"
+    ]
+  },
+  "methane.xyz": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 1856,
+      "min": [
+        -0.904,
+        -0.904,
+        -0.904
+      ],
+      "max": [
+        0.904,
+        0.904,
+        0.904
+      ]
+    },
+    "warnings": []
+  },
+  "water.xyz": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 1088,
+      "min": [
+        -0.38,
+        -1.032,
+        -0.744
+      ],
+      "max": [
+        0.38,
+        1.032,
+        0.497
+      ]
+    },
+    "warnings": []
+  }
+}
