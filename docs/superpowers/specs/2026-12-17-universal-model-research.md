@@ -110,3 +110,4 @@ The owner decided these points:
 - People, model hosts and tools write the model. The model thus needs a readable text form, and a binary form for arrays.
 - A separate specification of the model, for other tools, does not come before phase P6.
 - The owner accepted the decision record on 2026-12-17. A fit check against the 13 current schemas comes before phase P1.
+- The fit check passed. The owner accepted its 13 changes of the core on 2026-12-17.
