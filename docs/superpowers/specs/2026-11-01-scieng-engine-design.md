@@ -1506,7 +1506,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 |---|---|
 | `state` with no child state | one box with round corners and the `id` |
 | `state` with a child state (a compound state) | a cluster with round corners and the `id`, around its child states |
-| `parallel` | a cluster with a dashed border and the `id`. Its child states are regions, and the regions are side by side. |
+| `parallel` | a cluster with a dashed border and the `id`. Its child states are regions. The graph stage puts regions with no arrow between them side by side. A `parallel` with no child state is a box with a dashed border. |
 | `final` | a filled double circle, with the `id` next to it |
 | `history` | a circle with the text `H`. A history state with the type `deep` has the text `H*`. |
 | the initial of the chart or of a compound state | a filled dot, with an arrow to each initial state |
@@ -1529,6 +1529,8 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The mapper ignores these elements and their content with no warning: `onentry`, `onexit`, `datamodel`, `invoke`, `script` and `donedata`.
   - Thus the mapper reads no `script`, `assign`, `send`, `raise`, `log`, `if` and `foreach` element. Their text reaches no output.
 - Each other kind of element in the root or in a state gives one warning. The warning names the kind, the count and the first line.
+  - Examples are an element of a tool in another namespace, a `final` in a `parallel` and a `transition` in a `final`.
+  - The mapper reads only the `transition` of an `initial` child, and ignores its other content.
 - The `name` of the root is the title of the drawing. The drawing goes from the top to the bottom.
 - An arrow that starts or ends at a compound state or at a `parallel` stops at the border of the cluster.
   - Graphviz cannot stop an arrow at the border of a cluster that holds the other end of the arrow.
@@ -1544,10 +1546,10 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - a `target` or an `initial` attribute with no id in it;
   - a `target` or an initial that names no state of the chart. The position is that of the `transition`, or of the element with the `initial` attribute;
   - an initial of a state that names a state outside that state, and an `initial` attribute on a state with no child state;
-  - a state with an `initial` attribute and an `initial` child together;
+  - a state with an `initial` attribute and an `initial` child together, and a state with two `initial` children;
   - an `initial` child that does not hold one `transition` with a `target`;
   - a `type` of a `transition` that is not `internal` or `external`, and a `type` of a `history` that is not `shallow` or `deep`.
-- The limits are constants of the mapper. Each limit rejects with `E_LIMIT`, the line and the column, before the graph stage runs:
+- The limits are constants of the mapper (`MAX_SCXML_STATES`, `MAX_SCXML_ARROWS`, `MAX_SCXML_ID` and `MAX_SCXML_LABEL`). Each limit rejects with `E_LIMIT`, the line and the column, before the graph stage runs:
   - 500 states in one chart, where each `state`, `parallel`, `final` and `history` counts;
   - 1000 arrows in one chart, where each target of a transition and each initial state counts one arrow;
   - 256 characters in an `id`;
@@ -1562,8 +1564,8 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The `json` output is the `graph` schema with the source `scxml`, the diagram `state` and the direction `TB`:
   - Each state is a node with its `id`, its kind (`state`, `parallel`, `final` or `history`) and its line. A state with no `id` has the id `[state N]`, where N is its number in document order.
   - The attributes of a node hold `type` for a history state, and `entry` or `exit` with the value `true` for a state with such content.
-  - Each initial dot is a node of the kind `initial`. Its id is `[initial]` for the chart and `[initial] ` plus the id of its state for a state.
-  - Each compound state and each `parallel` is also a group with the same id. The group holds each node inside it.
+  - Each initial dot is a node of the kind `initial`. Its id is `[chart initial]` for the chart. For a state, the id is `[initial]`, a space and the id of the state.
+  - Each compound state and each `parallel` is also a group with the same id. The group holds each node inside it. The attribute `kind` of the group is `state` or `parallel`.
   - Each arrow is an edge with the kind `transition` or `initial`, its label and its line. The attributes hold `event`, `cond` and `type` when the file gives them.
   - A transition with no target is an edge from its state to the same state, with the attribute `targetless` of the value `true`.
   - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
@@ -2642,6 +2644,9 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - A map gives the variables of an identifier code, so a value change costs one lookup.
   - The sampling reads each kept change one time and each cell one time.
   - A test counts the steps of a header and of a list of changes at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
+- SCXML: the mapper (`src/scxml/model.ts`) reads each element of the tree one time. A map gives the state of an id in one step.
+  - A state has the range of the keys inside it, so the check of an initial state costs one step.
+  - The group lists of the `json` output hold a node one time for each state around it. The state limit and the nesting limit bound that count.
 - BPMN and DMN: the XML reader (`src/xml/strict.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
 - GraphML and GEXF: the same XML reader. Each reader then visits each element one time, and finds a node of an edge in a map.
   - The reader reads a character a fixed number of times at most. The reads are the character check, the search for an end, and the copy.
