@@ -1816,7 +1816,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - The stage of the pair is `dmn`. The pair loads no graph engine, starts no browser and runs no layout.
 - The output uses the mapper of the drawing. Thus a file that rejects for `svg` rejects for `json` with the same error and the same position.
 - The limits of a table apply as for the drawing: the rules, the columns and the length of a text.
-- The field `name` holds the name of the `definitions`. The field is absent when the file gives no name.
+- The field `name` holds the name of the `definitions`. The field is absent when the file gives no name or an empty name.
 - The field `nodes` holds each node of the requirements diagram, in the order of the file:
 
 | Field | Content |
@@ -1868,7 +1868,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
   - One section for each decision that has a decision table, in the order of the file.
   - A section has a heading of level 2, the line of the hit policy and one pipe table.
   - A heading of level 2 with the text `Requirements`, and one bullet line for each requirement.
-- The heading of a decision holds its name. A decision with no name and no `id` gives the text `(no name)`.
+- The heading of a decision holds its name. A node whose name is the empty text gives the text `(no name)`.
 - The line of the hit policy is `Hit policy: ` and the name of the policy. An aggregation follows in parentheses, for example `Hit policy: COLLECT (SUM)`.
 - The pipe table has one header row, one divider row and one row for each rule:
   - The first header cell is `#`. The first cell of a rule row is the number of the rule, from 1.
@@ -1890,7 +1890,8 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
   - A `decision` that names no decision, or a decision with no decision table, rejects with `E_INPUT`, as for the drawing.
 - Each text of the file goes through the escape routine `escapeDmnMarkdown` of `src/dmn/md.ts`:
   - Each line end and each tab becomes one space. Thus a text never ends a table row and never starts a block.
-  - The routine removes the spaces at the start and at the end of the text.
+  - The line ends are CR LF, LF, CR, U+000B, U+000C, U+0085, U+2028 and U+2029.
+  - The routine removes each space (U+0020) at the start and at the end of the text.
   - A backslash goes before each of these characters: `\`, `` ` ``, `*`, `_`, `[`, `]`, `<`, `|`, `&`, `~` and `#`.
   - Thus a `|` does not divide a cell, a backtick does not open code, and a `<` does not open an HTML element.
   - Thus a `[` does not open a link, and a `&` does not start a character reference.
@@ -1898,6 +1899,8 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - The engine never evaluates a FEEL expression, also for this output. A test holds that the entry `1 + 1` shows as `1 + 1`.
 - The document does not cut a text. The limit of a cell applies to each text before the writer starts.
 - The whole document goes through the forbidden-character rule, and the render then gives the warning of that rule.
+  - The XML reader rejects each character that XML 1.0 forbids. Thus the rule is a second control, here and for `json`.
+  - The function `dmnMarkdownOutput` of `src/dmn/md.ts` applies the rule and the limit of the size.
 - An output over `maxMemoryMb`, in UTF-8 bytes, rejects with `E_LIMIT`.
 - A text that has the form of a web address stays as text. Some Markdown viewers show such a text as a link to that same address.
 - Decisions of this output. The owner can change each decision:
