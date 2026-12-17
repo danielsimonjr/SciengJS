@@ -1632,7 +1632,8 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - Decisions of this increment. The owner can change each decision:
   - The owner asked for the feature. That request is the record of the demand.
   - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
-  - The option `layout` has six values, and each value has its own node limit and edge limit. The measure below gives the reason.
+  - The option `layout` has five values, and each value has its own node limit and edge limit. The measure below gives the reason.
+  - `sfdp` is not a value of the option. The measure below gives the reason.
   - The weight of an edge sets the width of its line. The weight does not change the layout.
   - A node that holds a graph is one node and one group in the `json` output, with the same `id`.
 - No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
@@ -1640,10 +1641,17 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 #### The layout engines
 
 - Measured with `@viz-js/viz` 3.x, which holds Graphviz 16.1.0: the build has the engines `dot`, `neato`, `fdp`, `sfdp`, `circo`, `twopi`, `osage` and `patchwork`. Each engine drew a test graph.
-- The option `layout` takes `dot`, `neato`, `fdp`, `sfdp`, `circo` and `twopi`. The default is `dot`.
+- The option `layout` takes `dot`, `neato`, `fdp`, `circo` and `twopi`. The default is `dot`.
 - `osage` and `patchwork` are not values of the option. `osage` packs the nodes and `patchwork` draws no edge, so they do not draw a network.
+- `sfdp` is not a value of the option. The build has no triangulation library, and `sfdp` needs it to move nodes apart.
+  - Each `sfdp` layout gives the message `remove_overlap: Graphviz not built with triangulation library`.
+  - Measured: a random graph of 300 nodes and 600 edges had 17938 pairs of nodes that overlap, in a drawing of 485 by 464 points.
+- `neato` and `twopi` put nodes on top of each other by default. Measured with `neato`: 1781 such pairs for the same graph.
+  - So the DOT text of these two engines holds `overlap=scale`. Graphviz then makes the drawing larger until no node overlaps.
+  - The DOT text of `fdp` holds `overlap="9:scale"`: nine passes of the `fdp` method, then the scale method. The default of `fdp` names the method that the build does not have.
+  - A drawing of many nodes is thus large. Measured: 89332 by 89177 points for 1000 nodes and 2000 edges with `neato`.
 - The function `dotToSvg` of the graph stage has a parameter for the engine. Its default is `dot`. The `dot` input type always uses `dot`.
-- The time of a layout depends on the engine. The table shows the time of one layout of a random graph on the development machine.
+- The time of a layout depends on the engine. The table shows the time of one layout of a random graph on the development machine. The `neato`, `fdp` and `twopi` rows have the `overlap` value below.
 
 | Engine | Nodes | Edges | Time |
 |---|---|---|---|
@@ -1656,13 +1664,12 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 | `circo` | 150 | 300 | 4.9 s |
 | `circo` | 120 | 300 | 8.1 s |
 | `circo` | 300 | 600 | more than 100 s |
-| `fdp` | 250 | 1000 | 7.3 s |
-| `fdp` | 300 | 600 | 9.7 s |
+| `fdp` | 250 | 1000 | 7.5 s |
+| `fdp` | 300 | 600 | 9.9 s |
 | `fdp` | 500 | 1000 | 31 s |
-| `neato` | 1000 | 2000 | 7.4 s |
+| `neato` | 1000 | 2000 | 7.0 s |
 | `neato` | 2000 | 4000 | 28 s |
-| `sfdp` | 2000 | 5000 | 0.7 s |
-| `twopi` | 2000 | 5000 | 0.6 s |
+| `twopi` | 2000 | 5000 | 0.8 s |
 
 - So each engine has a node limit and an edge limit. A graph above a limit of its engine rejects with `E_LIMIT` before the graph stage starts.
 
@@ -1672,13 +1679,14 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 | `circo` | 150 | 300 |
 | `fdp` | 250 | 1000 |
 | `neato` | 1000 | 2000 |
-| `sfdp` | 2000 | 5000 |
 | `twopi` | 2000 | 5000 |
 
 - The message of the rejection names the engines that take the graph, when one does.
 - The limits are not a full bound of the time. A machine that is slower takes longer, and `timeoutMs` stops a layout that takes too long.
-- Only `dot` and `fdp` draw a cluster. Each other engine draws the nodes of a nested graph with no border, and the render gives one warning.
-- With `dot`, an edge that starts or ends at a node with a nested graph stops at the border of the cluster. With `fdp`, that edge goes to the first node of the nested graph.
+- Only `dot` and `fdp` draw each cluster. Measured: `neato` drew one of two clusters, and `circo` and `twopi` drew none.
+- With each other engine, the DOT text holds no cluster. The nodes of a nested graph have no border, and the render gives one warning.
+- Measured: `fdp` stops with an assertion when an edge names a cluster and a node inside that cluster. So no edge of the DOT text names a cluster.
+- With `dot`, an edge that starts or ends at a node with a nested graph stops at the border of the cluster. With each other engine, that edge goes to the first node of the nested graph.
 
 #### The limits of the model
 
@@ -1703,11 +1711,11 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 | `graph` with `edgedefault` | `directed` or `undirected`: the direction of each edge that sets none |
 | `node` with `id` | one node |
 | `edge` with `source`, `target` and an optional `directed` | one edge between two nodes of the file. `directed` is `true` or `false`. |
-| `data` with `key` | the value of one attribute of its node or its edge, as text |
+| `data` with `key` | the value of one attribute of its node or its edge: its text, without the white space at the two ends |
 | `graph` in a `node` | a nested graph. The node is a cluster around the nodes of that graph. |
 
 - A key with another `for` value (`graph`, `port`, `hyperedge`, `endpoint`, `graphml`) is not an attribute of the model. A `data` element of such a key is ignored.
-- A node with no `data` element for a key gets the `default` of the key, when the key has one.
+- A node with no `data` element for a key gets the `default` of the key, when the key has one. A `data` element with no text gives no value.
 - An edge can name a node of each nesting level, before or after the edge in the file.
 - A nested graph with no `edgedefault` takes the direction of the graph around it.
 - Each rejection below gives `E_INPUT` with the line and the column of the element:
@@ -1718,6 +1726,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
   - a `key` with no `id`, and an `id` that two keys share;
   - an attribute name that two keys of the nodes share, or two keys of the edges;
   - a `data` element with no `key`, with a `key` that no `key` element declares, or a second `data` element with the same key;
+  - a `data` element of a node whose key is for the edges, and a `data` element of an edge whose key is for the nodes;
   - a `node` with two `graph` children.
 - Each kind below is ignored with one warning. The warning gives the count and the first line:
   - a `hyperedge`;
@@ -1758,7 +1767,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 
 #### The drawing and the options
 
-- The option `label` is the name of the node attribute that the drawing shows in each node.
+- The option `label` is the name of the node attribute that the drawing shows in each node. The name has 1 to 256 characters.
   - Without the option, the label is the attribute `label` when the file declares it.
   - Else the label is the attribute `name` when the file declares it, else the `id`.
   - A node with no value or an empty value of the attribute shows its `id`.
