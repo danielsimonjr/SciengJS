@@ -1,11 +1,11 @@
 {
-  "totalFiles": 901,
+  "totalFiles": 915,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 345,
+    "build-entry": 349,
     "test-only": 0,
     "orphan": 7,
-    "test": 501,
+    "test": 511,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 352,
-    "tests": 501
+    "src": 356,
+    "tests": 511
   },
   "byPackage": {
-    "(root)": 556,
-    "@danielsimonjr/sciengjs": 345
+    "(root)": 566,
+    "@danielsimonjr/sciengjs": 349
   },
   "files": [
     {
@@ -355,7 +355,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 305
+      "loc": 311
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -1342,7 +1342,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 157
+      "loc": 161
     },
     {
       "file": "src/mesh/backend-html.ts",
@@ -1363,7 +1363,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 78
+      "loc": 79
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -1489,7 +1489,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 26
+      "loc": 28
     },
     {
       "file": "src/mesh/occt-import-js.d.ts",
@@ -1539,6 +1539,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 201
+    },
+    {
+      "file": "src/mesh/read-usd.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 24
     },
     {
       "file": "src/mesh/read.ts",
@@ -1595,6 +1602,27 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 313
+    },
+    {
+      "file": "src/mesh/usda-mesh.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 309
+    },
+    {
+      "file": "src/mesh/usda-parse.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 544
+    },
+    {
+      "file": "src/mesh/usda-tokens.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 283
     },
     {
       "file": "src/mesh/viewer-script.ts",
@@ -1874,14 +1902,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 602
+      "loc": 612
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 355
+      "loc": 365
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -2007,7 +2035,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 346
+      "loc": 356
     },
     {
       "file": "src/sarif.ts",
@@ -2322,7 +2350,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 158
+      "loc": 159
     },
     {
       "file": "src/vcd/backend-json.ts",
@@ -2696,6 +2724,13 @@
       "loc": 19
     },
     {
+      "file": "test/corpus/regenerate-usd-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 26
+    },
+    {
       "file": "test/corpus/regenerate-vcd.ts",
       "package": "(root)",
       "area": "tests",
@@ -2840,7 +2875,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 167
+      "loc": 168
     },
     {
       "file": "test/integration/molecule-viewer.test.ts",
@@ -2939,6 +2974,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 75
+    },
+    {
+      "file": "test/integration/usd-browser.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
     },
     {
       "file": "test/integration/viewer-watch.test.ts",
@@ -3323,7 +3365,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 674
+      "loc": 687
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3442,7 +3484,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 256
+      "loc": 258
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -3781,6 +3823,27 @@
       "loc": 51
     },
     {
+      "file": "test/support/usd-corpus.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 252
+    },
+    {
+      "file": "test/support/usd-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 37
+    },
+    {
+      "file": "test/support/usd-summary.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 22
+    },
+    {
       "file": "test/support/wasm-growth-child.mjs",
       "package": "(root)",
       "area": "tests",
@@ -3855,7 +3918,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 288
+      "loc": 293
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -4247,7 +4310,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 121
+      "loc": 122
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -5304,7 +5367,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 469
+      "loc": 479
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -5535,7 +5598,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 130
+      "loc": 131
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -5612,7 +5675,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 202
+      "loc": 203
     },
     {
       "file": "test/unit/structure-json.test.ts",
@@ -5893,6 +5956,41 @@
       "area": "tests",
       "disposition": "test",
       "loc": 64
+    },
+    {
+      "file": "test/unit/usd-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 55
+    },
+    {
+      "file": "test/unit/usd-source-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 199
+    },
+    {
+      "file": "test/unit/usda-mesh.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 454
+    },
+    {
+      "file": "test/unit/usda-parse.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 401
+    },
+    {
+      "file": "test/unit/usda-tokens.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 256
     },
     {
       "file": "test/unit/vcd-backends.test.ts",

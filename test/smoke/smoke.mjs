@@ -170,6 +170,19 @@ const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, c
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
 if (cadUsdz.mime !== "model/vnd.usdz+zip" || usdzStart.getUint32(0, true) !== 0x04034b50 || usdzStart.getUint16(8, true) !== 0 || usdzData % 64 !== 0) throw new Error("cad to usdz returned no USD package with stored data at a multiple of 64 bytes");
 if (new TextDecoder().decode(cadUsdz.bytes.subarray(usdzData, usdzData + cadUsda.bytes.length)) !== cadUsdaText) throw new Error("the usdz package does not hold the usda text");
+if (typeof mesh.readUsda !== "function") throw new Error("the mesh subpath has no reader of a USD text file");
+const usdaStl = await render({ type: "usda", source: cadUsdaText, format: "stl" }, {});
+if (usdaStl.backend !== "mesh/usda+stl" || new DataView(usdaStl.bytes.buffer, usdaStl.bytes.byteOffset, usdaStl.bytes.byteLength).getUint32(80, true) !== stlFacets) throw new Error("usda to stl did not keep the facets of the model");
+let usdaArc = "none";
+try {
+  await render({ type: "usda", source: '#usda 1.0\\ndef "a" (\\n    references = @./other.usda@\\n)\\n{\\n}\\n', format: "glb" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  usdaArc = err.code + " " + err.line + " " + err.column;
+}
+if (usdaArc !== "E_UNSUPPORTED 3 5") throw new Error("a usda source with a reference must reject with E_UNSUPPORTED at line 3, column 5, got " + usdaArc);
+const usdaCheck = await check({ type: "usda", source: cadUsdaText });
+if (usdaCheck.diagnostics.length !== 0) throw new Error("the check of a usda output of the engine must give no diagnostic");
 const cadDxf = await render({ type: "cad", source: cadSource, format: "dxf" }, {});
 if (cadDxf.mime !== "image/vnd.dxf" || !new TextDecoder().decode(cadDxf.bytes).includes("POLYLINE")) throw new Error("cad to dxf returned no DXF drawing");
 const cadSvg = await render({ type: "cad", source: cadSource, format: "svg", options: { title: "smoke" } }, {});
@@ -552,7 +565,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 82) throw new Error("capabilities must report 82 webp and jpeg pairs, got " + images.length);
+if (images.length !== 84) throw new Error("capabilities must report 84 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

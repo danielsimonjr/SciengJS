@@ -38,6 +38,7 @@ export const INPUT_TYPES = [
   "glb",
   "obj",
   "3mf",
+  "usda",
   "fits",
   "cdf",
   "cad",

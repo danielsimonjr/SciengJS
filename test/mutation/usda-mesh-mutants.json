@@ -1,0 +1,980 @@
+{
+  "mutants": [
+    {
+      "id": "um-1",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const Y_UP_TO_Z_UP: Matrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1];",
+      "replacement": "const Y_UP_TO_Z_UP: Matrix = [1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1];",
+      "equivalent": null
+    },
+    {
+      "id": "um-2",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const Y_UP_TO_Z_UP: Matrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1];",
+      "replacement": "const Y_UP_TO_Z_UP: Matrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1];",
+      "equivalent": null
+    },
+    {
+      "id": "um-3",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const MM_PER_METER = 1000;",
+      "replacement": "const MM_PER_METER = 100;",
+      "equivalent": null
+    },
+    {
+      "id": "um-4",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const CONVEX_TOLERANCE = 1e-9;",
+      "replacement": "const CONVEX_TOLERANCE = 1e-6;",
+      "equivalent": null
+    },
+    {
+      "id": "um-5",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const CONVEX_TOLERANCE = 1e-9;",
+      "replacement": "const CONVEX_TOLERANCE = 1e-12;",
+      "equivalent": null
+    },
+    {
+      "id": "um-6",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const DEFAULT_NAME = \"model\";",
+      "replacement": "const DEFAULT_NAME = \"mesh\";",
+      "equivalent": null
+    },
+    {
+      "id": "um-7",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const QUARTER_SIN = [0, 1, 0, -1];",
+      "replacement": "const QUARTER_SIN = [0, -1, 0, 1];",
+      "equivalent": null
+    },
+    {
+      "id": "um-8",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const QUARTER_COS = [1, 0, -1, 0];",
+      "replacement": "const QUARTER_COS = [1, 0, 1, 0];",
+      "equivalent": null
+    },
+    {
+      "id": "um-9",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const INVERT = \"!invert!\";",
+      "replacement": "const INVERT = \"!inverse!\";",
+      "equivalent": null
+    },
+    {
+      "id": "um-10",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "const RESET = \"!resetXformStack!\";",
+      "replacement": "const RESET = \"!resetXformStack\";",
+      "equivalent": null
+    },
+    {
+      "id": "um-11",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "sum += a[row * 4 + k]! * b[k * 4 + column]!;",
+      "replacement": "sum += b[row * 4 + k]! * a[k * 4 + column]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-12",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const quarters = degrees / 90;",
+      "replacement": "  const quarters = degrees / 180;",
+      "equivalent": null
+    },
+    {
+      "id": "um-13",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const exact = Number.isInteger(quarters);",
+      "replacement": "  const exact = false;",
+      "equivalent": null
+    },
+    {
+      "id": "um-14",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const quarter = ((quarters % 4) + 4) % 4;",
+      "replacement": "  const quarter = quarters % 4;",
+      "equivalent": null
+    },
+    {
+      "id": "um-15",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const sin = exact ? QUARTER_SIN[quarter]! : Math.sin((degrees * Math.PI) / 180);",
+      "replacement": "  const sin = exact ? QUARTER_SIN[quarter]! : Math.cos((degrees * Math.PI) / 180);",
+      "equivalent": null
+    },
+    {
+      "id": "um-16",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const cos = exact ? QUARTER_COS[quarter]! : Math.cos((degrees * Math.PI) / 180);",
+      "replacement": "  const cos = exact ? QUARTER_COS[quarter]! : Math.sin((degrees * Math.PI) / 180);",
+      "equivalent": null
+    },
+    {
+      "id": "um-17",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": ": Math.sin((degrees * Math.PI) / 180);",
+      "replacement": ": Math.sin(degrees);",
+      "equivalent": null
+    },
+    {
+      "id": "um-18",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const a = (axis + 1) % 3;\n  const b = (axis + 2) % 3;\n  out[a * 4 + a] = cos;",
+      "replacement": "  const a = (axis + 2) % 3;\n  const b = (axis + 1) % 3;\n  out[a * 4 + a] = cos;",
+      "equivalent": null
+    },
+    {
+      "id": "um-19",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  out[a * 4 + b] = sin;\n  out[b * 4 + a] = -sin;",
+      "replacement": "  out[a * 4 + b] = -sin;\n  out[b * 4 + a] = sin;",
+      "equivalent": null
+    },
+    {
+      "id": "um-20",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  out[a * 4 + a] = cos;",
+      "replacement": "  out[a * 4 + a] = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "um-21",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  out[b * 4 + b] = cos;",
+      "replacement": "  out[b * 4 + b] = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "um-22",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (type === \"transform\") return values;",
+      "replacement": "  if (type === \"transform\") return IDENTITY;",
+      "equivalent": null
+    },
+    {
+      "id": "um-23",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    out[12] = values[0]!;\n    out[13] = values[1]!;\n    out[14] = values[2]!;",
+      "replacement": "    out[12] = values[1]!;\n    out[13] = values[0]!;\n    out[14] = values[2]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-24",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    out[14] = values[2]!;",
+      "replacement": "    out[14] = values[1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-25",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    out[0] = values[0]!;\n    out[5] = values[1]!;\n    out[10] = values[2]!;",
+      "replacement": "    out[0] = values[1]!;\n    out[5] = values[0]!;\n    out[10] = values[2]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-26",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    out[10] = values[2]!;",
+      "replacement": "    out[10] = values[1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-27",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    turn = multiply(turn, rotation(axis, letters.length === 1 ? values[0]! : values[axis]!));",
+      "replacement": "    turn = multiply(rotation(axis, letters.length === 1 ? values[0]! : values[axis]!), turn);",
+      "equivalent": null
+    },
+    {
+      "id": "um-28",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "rotation(axis, letters.length === 1 ? values[0]! : values[axis]!)",
+      "replacement": "rotation(axis, values[axis]!)",
+      "equivalent": null
+    },
+    {
+      "id": "um-29",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "rotation(axis, letters.length === 1 ? values[0]! : values[axis]!)",
+      "replacement": "rotation(axis, values[0]!)",
+      "equivalent": null
+    },
+    {
+      "id": "um-30",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (order === undefined) return undefined;",
+      "replacement": "  if (order === undefined) return IDENTITY;",
+      "equivalent": "With no xformOpOrder the transform is the identity. The product of the identity and the transform of the parent is the transform of the parent."
+    },
+    {
+      "id": "um-31",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  for (let i = order.names.length - 1; i >= 0; i--) {",
+      "replacement": "  for (let i = order.names.length - 1; i > 0; i--) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-32",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  for (let i = order.names.length - 1; i >= 0; i--) {",
+      "replacement": "  for (let i = order.names.length - 2; i >= 0; i--) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-33",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (name === RESET) throw fault(\"E_UNSUPPORTED\", order,",
+      "replacement": "    if (false) throw fault(\"E_UNSUPPORTED\", order,",
+      "equivalent": null
+    },
+    {
+      "id": "um-34",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (name.startsWith(INVERT)) throw fault(\"E_UNSUPPORTED\", order,",
+      "replacement": "    if (false) throw fault(\"E_UNSUPPORTED\", order,",
+      "equivalent": null
+    },
+    {
+      "id": "um-35",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (op === undefined) throw fault(\"E_INPUT\", order,",
+      "replacement": "    if (op === undefined) throw fault(\"E_UNSUPPORTED\", order,",
+      "equivalent": null
+    },
+    {
+      "id": "um-36",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (op.values === undefined) throw fault(\"E_UNSUPPORTED\", op,",
+      "replacement": "    if (op.values === undefined) throw fault(\"E_UNSUPPORTED\", order,",
+      "equivalent": null
+    },
+    {
+      "id": "um-37",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    local = multiply(local, opMatrix(name.split(\":\")[1]!, op.values));",
+      "replacement": "    local = multiply(opMatrix(name.split(\":\")[1]!, op.values), local);",
+      "equivalent": null
+    },
+    {
+      "id": "um-38",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "return m[0]! * (m[5]! * m[10]! - m[6]! * m[9]!) - m[1]!",
+      "replacement": "return m[0]! * (m[5]! * m[10]! + m[6]! * m[9]!) - m[1]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-39",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "- m[1]! * (m[4]! * m[10]! - m[6]! * m[8]!) + m[2]!",
+      "replacement": "+ m[1]! * (m[4]! * m[10]! - m[6]! * m[8]!) + m[2]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-40",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "- m[1]! * (m[4]! * m[10]! - m[6]! * m[8]!) + m[2]!",
+      "replacement": "- m[1]! * (m[4]! * m[10]! + m[6]! * m[8]!) + m[2]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-41",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "+ m[2]! * (m[4]! * m[9]! - m[5]! * m[8]!);",
+      "replacement": "- m[2]! * (m[4]! * m[9]! - m[5]! * m[8]!);",
+      "equivalent": null
+    },
+    {
+      "id": "um-42",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "+ m[2]! * (m[4]! * m[9]! - m[5]! * m[8]!);",
+      "replacement": "+ m[2]! * (m[4]! * m[9]! + m[5]! * m[8]!);",
+      "equivalent": null
+    },
+    {
+      "id": "um-43",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "return m[0]! * (m[5]! * m[10]!",
+      "replacement": "return -m[0]! * (m[5]! * m[10]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-44",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "points[indices[first + (k % count)]! * 3 + axis]!;",
+      "replacement": "points[indices[first + k]! * 3 + axis]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-45",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      normal[axis]! += (at(k, b) - at(k + 1, b)) * (at(k, c) + at(k + 1, c));",
+      "replacement": "      normal[axis]! += (at(k, b) - at(k + 1, b)) * (at(k, c) - at(k + 1, c));",
+      "equivalent": null
+    },
+    {
+      "id": "um-46",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      normal[axis]! += (at(k, b) - at(k + 1, b)) * (at(k, c) + at(k + 1, c));",
+      "replacement": "      normal[axis]! += (at(k, b) + at(k + 1, b)) * (at(k, c) + at(k + 1, c));",
+      "equivalent": null
+    },
+    {
+      "id": "um-47",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const limit = -CONVEX_TOLERANCE * (normal[0]!",
+      "replacement": "  const limit = CONVEX_TOLERANCE * (normal[0]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-48",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const limit = -CONVEX_TOLERANCE * (normal[0]! * normal[0]! + normal[1]! * normal[1]! + normal[2]! * normal[2]!);",
+      "replacement": "  const limit = -CONVEX_TOLERANCE * (normal[0]! * normal[0]! + normal[1]! * normal[1]!);",
+      "equivalent": null
+    },
+    {
+      "id": "um-49",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const limit = -CONVEX_TOLERANCE * (normal[0]! * normal[0]! + normal[1]! * normal[1]! + normal[2]! * normal[2]!);",
+      "replacement": "  const limit = -CONVEX_TOLERANCE * (normal[1]! * normal[1]! + normal[2]! * normal[2]!);",
+      "equivalent": null
+    },
+    {
+      "id": "um-50",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const limit = -CONVEX_TOLERANCE * (normal[0]! * normal[0]! + normal[1]! * normal[1]! + normal[2]! * normal[2]!);",
+      "replacement": "  const limit = -CONVEX_TOLERANCE * (normal[0]! * normal[0]! + normal[2]! * normal[2]!);",
+      "equivalent": null
+    },
+    {
+      "id": "um-51",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "* (at(k + 2, c) - at(k + 1, c)) - (at(k + 1, c) - at(k, c)) *",
+      "replacement": "* (at(k + 2, c) - at(k + 1, c)) + (at(k + 1, c) - at(k, c)) *",
+      "equivalent": null
+    },
+    {
+      "id": "um-52",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      turn += cross * normal[axis]!;",
+      "replacement": "      turn -= cross * normal[axis]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-53",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (turn < limit) return true;",
+      "replacement": "    if (turn <= limit) return true;",
+      "equivalent": null
+    },
+    {
+      "id": "um-54",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  return Math.min(1, Math.max(0, value));",
+      "replacement": "  return Math.min(1, value);",
+      "equivalent": null
+    },
+    {
+      "id": "um-55",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  return Math.min(1, Math.max(0, value));",
+      "replacement": "  return Math.max(0, value);",
+      "equivalent": null
+    },
+    {
+      "id": "um-56",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (mesh.colourIndexed) {\n    totals.colourIndexed++;",
+      "replacement": "  if (mesh.colourIndexed) {\n    totals.colourIndexed += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "um-57",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (mesh.colourIndexed) {",
+      "replacement": "  if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-58",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    totals.colourOther++;",
+      "replacement": "    totals.colourOther += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "um-59",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const uniform = mesh.interpolation === \"uniform\";",
+      "replacement": "  const uniform = mesh.interpolation !== \"constant\";",
+      "equivalent": null
+    },
+    {
+      "id": "um-60",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (!uniform && mesh.interpolation !== \"constant\") {",
+      "replacement": "  if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-61",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (given !== 1) throw fault(\"E_INPUT\", colours,",
+      "replacement": "    if (given < 1) throw fault(\"E_INPUT\", colours,",
+      "equivalent": null
+    },
+    {
+      "id": "um-62",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (given !== 1) throw fault(\"E_INPUT\", colours,",
+      "replacement": "    if (given > 1) throw fault(\"E_INPUT\", colours,",
+      "equivalent": null
+    },
+    {
+      "id": "um-63",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    return [{ first: 0, last: triangles - 1, color: colourOf(0) }];",
+      "replacement": "    return [{ first: 0, last: triangles, color: colourOf(0) }];",
+      "equivalent": null
+    },
+    {
+      "id": "um-64",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const none: CadFace[] = [{ first: 0, last: triangles - 1, color: null }];",
+      "replacement": "  const none: CadFace[] = [{ first: 0, last: triangles, color: null }];",
+      "equivalent": null
+    },
+    {
+      "id": "um-65",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (given !== faceCounts.length) {",
+      "replacement": "  if (given < faceCounts.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-66",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (given !== faceCounts.length) {",
+      "replacement": "  if (given > faceCounts.length) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-67",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    triangle += count - 2;",
+      "replacement": "    triangle += count - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "um-68",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "lastColor[0] === color[0] && lastColor[1] === color[1] && lastColor[2] === color[2]) last.last",
+      "replacement": "lastColor[1] === color[1] && lastColor[2] === color[2]) last.last",
+      "equivalent": null
+    },
+    {
+      "id": "um-69",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "lastColor[0] === color[0] && lastColor[1] === color[1] && lastColor[2] === color[2]) last.last",
+      "replacement": "lastColor[0] === color[0] && lastColor[2] === color[2]) last.last",
+      "equivalent": null
+    },
+    {
+      "id": "um-70",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "lastColor[0] === color[0] && lastColor[1] === color[1] && lastColor[2] === color[2]) last.last",
+      "replacement": "lastColor[0] === color[0] && lastColor[1] === color[1]) last.last",
+      "equivalent": null
+    },
+    {
+      "id": "um-71",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "last.last = triangle - 1;",
+      "replacement": "last.last = triangle;",
+      "equivalent": null
+    },
+    {
+      "id": "um-72",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    else groups.push({ first: triangle - (count - 2), last: triangle - 1, color });",
+      "replacement": "    else groups.push({ first: triangle - (count - 2), last: triangle, color });",
+      "equivalent": null
+    },
+    {
+      "id": "um-73",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    else groups.push({ first: triangle - (count - 2), last: triangle - 1, color });",
+      "replacement": "    else groups.push({ first: triangle - (count - 3), last: triangle - 1, color });",
+      "equivalent": null
+    },
+    {
+      "id": "um-74",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (counts === undefined || counts.values.length === 0) return undefined;",
+      "replacement": "  if (counts === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "um-75",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (mesh.points === undefined) throw fault(\"E_INPUT\", prim, `the mesh \"${prim.name}\" has faces and no points`);",
+      "replacement": "  if (mesh.points === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "um-76",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (mesh.indices === undefined) throw fault(\"E_INPUT\", prim, `the mesh \"${prim.name}\" has faces and no faceVertexIndices`);",
+      "replacement": "  if (mesh.indices === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "um-77",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (indices.length !== sum) {",
+      "replacement": "  if (indices.length < sum) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-78",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (indices.length !== sum) {",
+      "replacement": "  if (indices.length > sum) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-79",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (indices[i]! >= pointCount) throw",
+      "replacement": "    if (indices[i]! > pointCount) throw",
+      "equivalent": null
+    },
+    {
+      "id": "um-80",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const pointCount = points.length / 3;",
+      "replacement": "  const pointCount = points.length;",
+      "equivalent": null
+    },
+    {
+      "id": "um-81",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const triangles = sum - 2 * counts.values.length;",
+      "replacement": "  const triangles = sum - counts.values.length;",
+      "equivalent": null
+    },
+    {
+      "id": "um-82",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  totals.triangles += triangles;",
+      "replacement": "  totals.triangles = triangles;",
+      "equivalent": null
+    },
+    {
+      "id": "um-83",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (totals.triangles > totals.maxFacets) throw",
+      "replacement": "  if (totals.triangles >= totals.maxFacets) throw",
+      "equivalent": null
+    },
+    {
+      "id": "um-84",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "x * world[axis]! + y * world[4 + axis]! + z * world[8 + axis]! + world[12 + axis]!",
+      "replacement": "x * world[axis]! + y * world[4 + axis]! + z * world[8 + axis]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-85",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      const value = Math.fround(x * world[axis]!",
+      "replacement": "      const value = (x * world[axis]!",
+      "equivalent": null
+    },
+    {
+      "id": "um-86",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      if (!Number.isFinite(value)) {",
+      "replacement": "      if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-87",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "point ${i / 3} of the mesh",
+      "replacement": "point ${i} of the mesh",
+      "equivalent": null
+    },
+    {
+      "id": "um-88",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const turned = determinant(world) < 0 !== mesh.leftHanded;",
+      "replacement": "  const turned = determinant(world) < 0 || mesh.leftHanded;",
+      "equivalent": null
+    },
+    {
+      "id": "um-89",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const turned = determinant(world) < 0 !== mesh.leftHanded;",
+      "replacement": "  const turned = determinant(world) <= 0 !== mesh.leftHanded;",
+      "equivalent": null
+    },
+    {
+      "id": "um-90",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const turned = determinant(world) < 0 !== mesh.leftHanded;",
+      "replacement": "  const turned = mesh.leftHanded;",
+      "equivalent": null
+    },
+    {
+      "id": "um-91",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const turned = determinant(world) < 0 !== mesh.leftHanded;",
+      "replacement": "  const turned = determinant(world) < 0;",
+      "equivalent": null
+    },
+    {
+      "id": "um-92",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (count > 3 && notConvex(points, indices, first, count)) totals.notConvex++;",
+      "replacement": "    if (count > 4 && notConvex(points, indices, first, count)) totals.notConvex++;",
+      "equivalent": null
+    },
+    {
+      "id": "um-93",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    if (count > 3 && notConvex(points, indices, first, count)) totals.notConvex++;",
+      "replacement": "    if (count > 2 && notConvex(points, indices, first, count)) totals.notConvex++;",
+      "equivalent": "A face of three points is always convex: each corner turns with the normal of the face. So the test of a triangle gives no warning."
+    },
+    {
+      "id": "um-94",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    for (let k = 1; k + 1 < count; k++) {",
+      "replacement": "    for (let k = 1; k + 1 <= count; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-95",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    for (let k = 1; k + 1 < count; k++) {",
+      "replacement": "    for (let k = 2; k + 1 < count; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-96",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      triangleIndices[out + 1] = indices[first + (turned ? k + 1 : k)]!;",
+      "replacement": "      triangleIndices[out + 1] = indices[first + k]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-97",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      triangleIndices[out + 2] = indices[first + (turned ? k : k + 1)]!;",
+      "replacement": "      triangleIndices[out + 2] = indices[first + k + 1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-98",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "      triangleIndices[out] = indices[first]!;",
+      "replacement": "      triangleIndices[out] = indices[first + k - 1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "um-99",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "    first += count;\n  }\n  if (mesh.subdivided)",
+      "replacement": "    first += 3;\n  }\n  if (mesh.subdivided)",
+      "equivalent": null
+    },
+    {
+      "id": "um-100",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (mesh.subdivided) totals.subdivided++;",
+      "replacement": "  if (!mesh.subdivided) totals.subdivided++;",
+      "equivalent": null
+    },
+    {
+      "id": "um-101",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const name = (prim.displayName ?? parentName ?? prim.name).slice(0, MESH_NAME_MAX);",
+      "replacement": "  const name = (parentName ?? prim.displayName ?? prim.name).slice(0, MESH_NAME_MAX);",
+      "equivalent": null
+    },
+    {
+      "id": "um-102",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const name = (prim.displayName ?? parentName ?? prim.name).slice(0, MESH_NAME_MAX);",
+      "replacement": "  const name = (prim.displayName ?? prim.name).slice(0, MESH_NAME_MAX);",
+      "equivalent": null
+    },
+    {
+      "id": "um-103",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const name = (prim.displayName ?? parentName ?? prim.name).slice(0, MESH_NAME_MAX);",
+      "replacement": "  const name = (prim.displayName ?? parentName ?? prim.name);",
+      "equivalent": null
+    },
+    {
+      "id": "um-104",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  return { name: name === \"\" ? DEFAULT_NAME : name, positions,",
+      "replacement": "  return { name, positions,",
+      "equivalent": null
+    },
+    {
+      "id": "um-105",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (prim.invisible) return;",
+      "replacement": "  if (false) return;",
+      "equivalent": null
+    },
+    {
+      "id": "um-106",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const world = local === undefined ? parent : multiply(local, parent);",
+      "replacement": "  const world = local === undefined ? parent : multiply(parent, local);",
+      "equivalent": null
+    },
+    {
+      "id": "um-107",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const world = local === undefined ? parent : multiply(local, parent);",
+      "replacement": "  const world = local === undefined ? parent : local;",
+      "equivalent": null
+    },
+    {
+      "id": "um-108",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  for (const child of prim.children) walk(child, world, prim.displayName, totals, out);",
+      "replacement": "  for (const child of prim.children) walk(child, parent, prim.displayName, totals, out);",
+      "equivalent": null
+    },
+    {
+      "id": "um-109",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  for (const child of prim.children) walk(child, world, prim.displayName, totals, out);",
+      "replacement": "  for (const child of prim.children) walk(child, world, prim.displayName ?? parentName, totals, out);",
+      "equivalent": null
+    },
+    {
+      "id": "um-110",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  return count === 1 ? `1 ${singular}` : `${count} ${plural}`;",
+      "replacement": "  return count <= 1 ? `1 ${singular}` : `${count} ${plural}`;",
+      "equivalent": "The function gets a count of 1 or more only: each caller checks that the count is larger than 0."
+    },
+    {
+      "id": "um-111",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  return count === 1 ? `1 ${singular}` : `${count} ${plural}`;",
+      "replacement": "  return `${count} ${plural}`;",
+      "equivalent": null
+    },
+    {
+      "id": "um-112",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const unit = layer.metersPerUnit * MM_PER_METER;",
+      "replacement": "  const unit = layer.metersPerUnit;",
+      "equivalent": null
+    },
+    {
+      "id": "um-113",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  const stage = layer.upAxis === \"Y\" ? multiply(scale, Y_UP_TO_Z_UP) : scale;",
+      "replacement": "  const stage = layer.upAxis === \"Z\" ? multiply(scale, Y_UP_TO_Z_UP) : scale;",
+      "equivalent": null
+    },
+    {
+      "id": "um-114",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  for (const prim of layer.prims) walk(prim, stage, undefined, totals, meshes);",
+      "replacement": "  for (const prim of layer.prims) walk(prim, scale, undefined, totals, meshes);",
+      "equivalent": null
+    },
+    {
+      "id": "um-115",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (layer.assets > 0) warnings.push(",
+      "replacement": "  if (layer.assets >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "um-116",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (totals.subdivided > 0) warnings.push(",
+      "replacement": "  if (totals.subdivided >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "um-117",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (totals.notConvex > 0) {",
+      "replacement": "  if (totals.notConvex >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-118",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (totals.colourOther > 0) {",
+      "replacement": "  if (totals.colourOther >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-119",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "  if (totals.colourIndexed > 0) {",
+      "replacement": "  if (totals.colourIndexed >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "um-120",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "can draw ${totals.notConvex === 1 ? \"it\" : \"them\"} wrong",
+      "replacement": "can draw ${totals.notConvex !== 1 ? \"it\" : \"them\"} wrong",
+      "equivalent": null
+    },
+    {
+      "id": "um-121",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "the reader gives ${totals.colourOther === 1 ? \"it\" : \"them\"} no colour",
+      "replacement": "the reader gives ${totals.colourOther !== 1 ? \"it\" : \"them\"} no colour",
+      "equivalent": null
+    },
+    {
+      "id": "um-122",
+      "file": "src/mesh/usda-mesh.ts",
+      "test": "test/unit/usda-mesh.test.ts",
+      "original": "the reader gives ${totals.colourIndexed === 1 ? \"it\" : \"them\"} no colour",
+      "replacement": "the reader gives ${totals.colourIndexed !== 1 ? \"it\" : \"them\"} no colour",
+      "equivalent": null
+    }
+  ]
+}

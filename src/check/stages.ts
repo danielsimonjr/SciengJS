@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits" | "cdf";
@@ -223,6 +223,11 @@ const checkFitsSource: ByteCheck = async (source, _limits, findings) => {
   (await import("../fits/table.ts")).checkTables(file);
 };
 
+/** The USD text reader reads the source and builds each mesh. The reader stops at the first fault. The check draws nothing. */
+const checkUsdaSource: StageCheck = async (source, limits, findings) => {
+  const { readUsda } = await import("../mesh/usda-mesh.ts");
+  findings.warnings.push(...readUsda(source, limits.maxCadFacets).warnings);
+};
 /** The reader of the CDF stage reads the records and the index of each variable. It reads no value of a variable and stops at the first fault. */
 const checkCdfSource: ByteCheck = async (source, _limits, findings) => {
   const { readCdf } = await import("../cdf/records.ts");
@@ -265,6 +270,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   xyz: checkMoleculeSource("xyz"),
   pdb: checkMoleculeSource("pdb"),
   cif: checkMoleculeSource("cif"),
+  usda: checkUsdaSource,
 };
 
 /** The diagnostic of an input type whose stage has no check. */

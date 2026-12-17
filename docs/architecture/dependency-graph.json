@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 901,
+    "totalFiles": 915,
     "totalModules": 3,
-    "totalExports": 2847
+    "totalExports": 2882
   },
   "modules": {
     "tools": {
@@ -2856,6 +2856,13 @@
           },
           {
             "file": "src/fits/table.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-mesh.ts",
             "imports": [
               "*"
             ],
@@ -9797,6 +9804,14 @@
               "moleculeMeshes"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-usd.ts",
+            "imports": [
+              "readUsdRequest",
+              "USD_SOURCE_TYPES"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": [
@@ -10697,6 +10712,20 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/usda-mesh.ts",
+            "imports": [
+              "readUsda"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-mesh.ts",
+            "imports": [
+              "UsdaResult"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "src/mesh/read-3mf.ts",
             "imports": [
               "ThreeMfLimits"
@@ -10864,6 +10893,8 @@
           "readGlb",
           "readObj",
           "read3mf",
+          "readUsda",
+          "UsdaResult",
           "ThreeMfLimits",
           "CadFormat",
           "CadFace",
@@ -11120,6 +11151,44 @@
           "binaryFacetCount",
           "startsWithSolid",
           "readStl"
+        ]
+      },
+      "src/mesh/read-usd.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/usda-mesh.ts",
+            "imports": [
+              "readUsda"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "USD_SOURCE_TYPES",
+          "readUsdRequest"
         ]
       },
       "src/mesh/read.ts": {
@@ -11427,6 +11496,112 @@
           "usdzByteLength",
           "writeUsda",
           "writeUsdz"
+        ]
+      },
+      "src/mesh/usda-mesh.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "MESH_NAME_MAX",
+              "CadFace",
+              "CadMesh"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-parse.ts",
+            "imports": [
+              "parseUsda",
+              "UsdaMesh",
+              "UsdaPosition",
+              "UsdaPrim"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "UsdaResult",
+          "readUsda"
+        ]
+      },
+      "src/mesh/usda-parse.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError",
+              "RenderErrorCode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-tokens.ts",
+            "imports": [
+              "decodeUsdaString",
+              "nextToken",
+              "usdaScanner",
+              "UsdaScanner",
+              "UsdaToken"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_USDA_OPS",
+          "UsdaPosition",
+          "UsdaArray",
+          "UsdaOp",
+          "UsdaOpOrder",
+          "UsdaMesh",
+          "UsdaPrimType",
+          "UsdaPrim",
+          "UsdaLayer",
+          "parseUsda"
+        ]
+      },
+      "src/mesh/usda-tokens.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_USDA_TOKENS",
+          "UsdaTokenKind",
+          "UsdaToken",
+          "UsdaScanner",
+          "usdaScanner",
+          "nextToken",
+          "decodeUsdaString"
         ]
       },
       "src/mesh/viewer-script.ts": {
@@ -18034,6 +18209,31 @@
         ],
         "exports": []
       },
+      "test/corpus/regenerate-usd-files.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/usd-corpus.ts",
+            "imports": [
+              "BAD_USDA",
+              "GOOD_USDA"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-summary.ts",
+            "imports": [
+              "usdSummary"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/corpus/regenerate-vcd.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -19637,6 +19837,74 @@
             "imports": [
               "render",
               "SciengConfig"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/usd-browser.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "RenderRequest"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "makeThreeAssetsFolder",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/image-size.ts",
+            "imports": [
+              "isJpeg",
+              "isWebp",
+              "jpegSize",
+              "webpSize"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "decodePng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-files.ts",
+            "imports": [
+              "boxPrim",
+              "usdaFile"
             ],
             "typeOnly": false
           }
@@ -22024,6 +22292,104 @@
           "svgCounts",
           "texConfig",
           "renderTikzSvg"
+        ]
+      },
+      "test/support/usd-corpus.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/mesh-files.ts",
+            "imports": [
+              "BOX_INDICES",
+              "boxVertices"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-files.ts",
+            "imports": [
+              "boxPrim",
+              "meshPrim",
+              "tuples",
+              "usdaFile",
+              "xformPrim"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "BadUsda",
+          "GOOD_USDA",
+          "BAD_USDA"
+        ]
+      },
+      "test/support/usd-files.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/mesh-files.ts",
+            "imports": [
+              "boxVertices"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "BOX_QUADS",
+          "MM_Z",
+          "usdaFile",
+          "tuples",
+          "meshPrim",
+          "xformPrim",
+          "boxPrim"
+        ]
+      },
+      "test/support/usd-summary.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-file-corpus.ts",
+            "imports": [
+              "stlSummary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-summary.ts",
+            "imports": [
+              "dxfPolylines",
+              "glbSummary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "renderUsd",
+          "usdSummary"
         ]
       },
       "test/support/wasm-growth-child.mjs": {
@@ -36010,6 +36376,285 @@
         ],
         "exports": []
       },
+      "test/unit/usd-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/usd-corpus.ts",
+            "imports": [
+              "BAD_USDA",
+              "GOOD_USDA"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-summary.ts",
+            "imports": [
+              "renderUsd",
+              "usdSummary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/usd-source-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "check"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "registryKey"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "BINARY_INPUT_TYPES",
+              "InputType",
+              "OutputFormat"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-file-corpus.ts",
+            "imports": [
+              "stlSummary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-summary.ts",
+            "imports": [
+              "dxfPolylines",
+              "glbSummary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-corpus.ts",
+            "imports": [
+              "GOOD_USDA"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-files.ts",
+            "imports": [
+              "boxPrim",
+              "usdaFile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-usd.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/usda-mesh.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/usda-mesh.ts",
+            "imports": [
+              "readUsda"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usd.ts",
+            "imports": [
+              "writeUsda"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/mesh-files.ts",
+            "imports": [
+              "BOX_INDICES",
+              "bounds",
+              "boxVertices",
+              "volume6"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/usd-files.ts",
+            "imports": [
+              "boxPrim",
+              "meshPrim",
+              "usdaFile",
+              "xformPrim"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/usda-parse.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-parse.ts",
+            "imports": [
+              "parseUsda",
+              "UsdaPrim"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/usda-tokens.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-tokens.ts",
+            "imports": [
+              "MAX_USDA_TOKENS",
+              "decodeUsdaString",
+              "nextToken",
+              "usdaScanner",
+              "UsdaToken"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/vcd-backends.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -36767,33 +37412,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 901,
-    "totalSourceFiles": 901,
+    "totalTypeScriptFiles": 915,
+    "totalSourceFiles": 915,
     "totalModules": 3,
-    "totalLinesOfCode": 130103,
-    "totalExports": 2847,
-    "entryRoots": 344,
-    "reachableFiles": 345,
+    "totalLinesOfCode": 133052,
+    "totalExports": 2882,
+    "entryRoots": 348,
+    "reachableFiles": 349,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
-    "totalTypeOnlyImports": 351,
+    "totalTypeOnlyImports": 357,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 129,
+    "unusedExportsCount": 136,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
-    "totalInterfaces": 462,
-    "totalFunctions": 999,
+    "totalInterfaces": 473,
+    "totalFunctions": 1012,
     "totalTypeGuards": 20,
     "totalEnums": 0,
-    "totalConstants": 447,
-    "totalReExports": 809
+    "totalConstants": 454,
+    "totalReExports": 811
   },
   "reachability": {
     "roots": [
@@ -37012,6 +37657,7 @@
       "src/mesh/read-glb.ts",
       "src/mesh/read-obj.ts",
       "src/mesh/read-stl.ts",
+      "src/mesh/read-usd.ts",
       "src/mesh/read.ts",
       "src/mesh/section-index.ts",
       "src/mesh/stl.ts",
@@ -37020,6 +37666,9 @@
       "src/mesh/threemf.ts",
       "src/mesh/unzip.ts",
       "src/mesh/usd.ts",
+      "src/mesh/usda-mesh.ts",
+      "src/mesh/usda-parse.ts",
+      "src/mesh/usda-tokens.ts",
       "src/mesh/viewer-script.ts",
       "src/mesh/viewer.ts",
       "src/mesh/wall-clearance.ts",
@@ -37142,7 +37791,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 345,
+    "reachableCount": 349,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
