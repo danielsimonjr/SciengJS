@@ -69,6 +69,18 @@ The third table holds nine binary formats for later work. Each one needs an own 
 
 Ranks 30, 32, 33 and 37 extend a reader of an earlier rank. Rank 36 uses the point clouds of rank 31. Ranks 35, 37 and 38 each start with a record of the demand. Rank 38 also starts with a decision of the owner, because a WASM build of the HDF5 library is a new runtime dependency.
 
+### 3D documents
+
+The fourth table holds three outputs that put a 3D model into a document. A PDF can hold an interactive 3D model in a 3D annotation, with U3D or PRC data. The browser stage cannot write such a PDF, so each rank needs an own writer. The ranks continue from the third table, and the order inside this table is by feasibility. Ranks 39 to 41 have no code.
+
+| Rank | Feature | Formats | Feasibility | Issue |
+|---|---|---|---|---|
+| 39 | U3D output: Universal 3D files from the mesh stage | each mesh input type to `u3d` (ECMA-363) | Medium. A public standard; the mesh data needs the bit encoder of the standard. | [#266](https://github.com/danielsimonjr/sciengjs/issues/266) |
+| 40 | PRC output: Product Representation Compact files from the mesh stage | each mesh input type to `prc` (ISO 14739-1), with tessellated geometry | Low to medium. A large standard; exact B-rep geometry is out of scope. | [#267](https://github.com/danielsimonjr/sciengjs/issues/267) |
+| 41 | 3D PDF and PDF/E-1: a PDF page with an interactive 3D model | each mesh input type to a 3D PDF, with an option for the PDF/E-1 profile (ISO 24517-1) | Medium, after rank 39 or 40. An own PDF writer with a 3D annotation and a poster image. | [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
+
+Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank starts with a record of the demand. Adobe Acrobat and Acrobat Reader show the 3D model of a 3D PDF. Most other viewers, the browsers too, show only the poster image. No viewer in the CI shows a 3D annotation, so a person must check the files of each rank in a second tool.
+
 ## Implemented
 
 - Viewer reload for CAD, STEP, IGES and BREP. See the [viewer reload tool](../tools/viewer/README.md).

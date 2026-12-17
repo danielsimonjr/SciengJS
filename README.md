@@ -2256,6 +2256,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
 | Binary formats: binary DXF, PLY, FITS tile compression, CDF version 2, netCDF classic, DICOM, LAS, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 30 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#246](https://github.com/danielsimonjr/sciengjs/issues/246) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
+| 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | planned: ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 
