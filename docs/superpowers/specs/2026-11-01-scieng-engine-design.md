@@ -237,7 +237,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `mermaid` (class, state, sequence) | The native line readers. | Each fault. A reader continues after a line outside the grammar. | A fault of the DOT text that the class and state layouts write. |
 | `mermaid` (other types) | None. The Mermaid library reads these types in the browser. | One `I_NO_CHECK`. | All faults. |
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
-| `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
+| `bpmn` | The XML reader, the BPMN mapper and the reader of the positions, with no layout. | One. The reader stops at the first fault. | A warning that only the layout or the SVG writer gives. |
 | `scxml` | The XML reader and the SCXML mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
@@ -1429,13 +1429,16 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 ### BPMN
 
 - The input type `bpmn` takes a BPMN 2.0 file as XML text. The outputs are `svg`, `png` and `pdf`.
-- This increment holds part 1 of the feature: tasks, events, gateways, sequence flows and sub-processes. The graph stage sets the layout.
+- Part 1 of the feature holds tasks, events, gateways, sequence flows and sub-processes. The graph stage sets the layout.
+- Part 2 holds pools, lanes and message flows. Section "Pools, lanes and message flows" gives the rules.
+- Part 3 holds the positions of the file. Section "The positions of the file" gives the rules.
 - Decisions of this increment. The owner can change each decision:
   - The owner asked for the feature. That request is the record of the demand.
   - The XML reader is a reader of the engine (`src/xml/strict.ts`), with no dependency. `parse5` reads HTML and is not an XML reader, so the engine does not use it for XML.
   - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
   - A gateway marker is an ASCII letter or sign, because the raster stage has one font with no symbol glyphs.
 - The mapper (`src/bpmn/model.ts`) reads the element tree. The DOT writer (`src/bpmn/dot.ts`) writes DOT. The graph stage draws the DOT, so the SVG goes through `sanitizeSvg`.
+- A file with complete positions does not go through the graph stage. The SVG writer of the stage (`src/bpmn/svg.ts`) draws it, and that SVG goes through `sanitizeSvg` also.
 - No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
 
 #### The XML reader
@@ -1486,7 +1489,8 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 #### The BPMN subset
 
 - The root element must be `definitions` in the namespace `http://www.omg.org/spec/BPMN/20100524/MODEL`. Any other root rejects with `E_INPUT`.
-- The engine draws the first `process` child of `definitions`, in the order of the file. A file with no `process` rejects with `E_INPUT`.
+- A file with no collaboration gives the first `process` child of `definitions`, in the order of the file. A file with no `process` rejects with `E_INPUT`.
+- A file with a collaboration gives the process of each participant. Section "Pools, lanes and message flows" gives the rules.
 - The mapper reads these elements of the process and of each sub-process in it:
 
 | Element | Drawing |
@@ -1516,10 +1520,8 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - a process with no element that the engine draws;
   - an `id` that two drawn elements of the process share.
 - Each case below gives one warning, and the render continues:
-  - a `collaboration`: the engine draws no pool, no lane and no message flow, and it draws the first process;
-  - a second `process`: the engine draws the first process only;
-  - a `BPMNDiagram`: the engine does not use the positions of the file;
-  - a `laneSet`: the engine draws no lane;
+  - a second `process` in a file with no collaboration: the engine draws the first process only;
+  - a `laneSet` in a sub-process: the engine draws no lane of a sub-process;
   - each kind of element in a process or a sub-process that the table does not list. The warning names the kind, the count and the first line.
 - The mapper ignores some elements with no warning, because they have no shape:
   - `documentation`, `extensionElements`, `incoming`, `outgoing`, `ioSpecification` and `property`;
@@ -1530,7 +1532,87 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - Each name of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string. A line end in a name is a line end of the label. Graphviz reads an entity reference in a label, so each `&` of a name goes into the DOT text as `&amp;`. The DOT identifiers are numbers of the engine, never text of the file.
 - The `bpmn` pairs take no option, except `scale` for the `png` output, as for the `sysml` input.
 - The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
-- Parts 2 and 3 of the feature are not in this increment: pools, lanes, message flows and the positions of the file.
+
+#### Pools, lanes and message flows
+
+- Decisions of this part. The owner can change each decision:
+  - A pool and a lane are frames (clusters) of the graph stage. The graph stage sets the position of each frame, so a pool is not a band across the full drawing.
+  - The mapper reads `processRef`, `sourceRef` and `targetRef` as plain ids. A value with a prefix names no element.
+  - The engine has no option for this part.
+- The mapper reads the first `collaboration` child of `definitions`. A second `collaboration` gives one warning.
+- A collaboration with no `participant` draws nothing of its own. The engine draws the first process, and one warning tells the user.
+- Each `participant` of the collaboration is one pool, in the order of the file. The name of the participant is the label of the pool.
+  - A participant with a `processRef` is a frame around the elements of that process.
+  - A participant with no `processRef` is one box with its name. A participant whose process holds no drawn element and no lane is the same box.
+  - The name of the collaboration is the title of the drawing.
+  - A process that no participant names is not drawn. One warning gives the number of these processes.
+  - A process of a pool can be empty. The rejection of a process with no drawn element applies only to a file with no pool.
+- Each `lane` of a `laneSet` of a drawn process is one frame in its pool, or in the drawing when the file has no pool.
+  - A `flowNodeRef` of a lane names one element by its `id`. The element goes into the frame of the lane.
+  - A `childLaneSet` of a lane holds lanes that are frames in the frame of that lane.
+  - An element that a lane and a lane in it name goes into the inner lane.
+  - An element that no lane names stays in the pool, out of each lane.
+  - A lane with no drawn element is an empty frame with its name.
+- Each `messageFlow` of the collaboration is a dashed arrow with an open arrowhead and a small circle at its start. Its name is its label.
+  - Each end of a message flow is a drawn element of a pool, or a participant. An end at a participant stops at the border of the pool.
+  - A message flow does not change the rank of an element in the layout.
+- The mapper gives one warning for each kind of other element in the collaboration, with its count and its first line. The mapper ignores `documentation` and `extensionElements` there.
+- Each rejection below gives `E_INPUT` with the line and the column of the element:
+  - a `participant` with a `processRef` that names no process of the file;
+  - two participants that name one process, and an `id` that two participants share;
+  - a `flowNodeRef` that names no drawn element at the top level of its process;
+  - an element that two lanes name, when neither lane holds the other;
+  - a `messageFlow` with no `sourceRef` or no `targetRef`, or with a reference that names no drawn element of a pool and no participant;
+  - a `messageFlow` whose two ends are in one pool;
+  - a `sequenceFlow` whose two ends are in two processes.
+- The engine makes the identifier of each frame in the DOT text from a counter, as for each element.
+
+#### The positions of the file
+
+- Decisions of this part. The owner can change each decision:
+  - The engine uses the positions only when they are complete. A drawing with some positions of the file and some of the graph stage is not possible.
+  - The engine reads the first `BPMNDiagram` and its first `BPMNPlane`. A second `BPMNDiagram` gives one warning.
+  - A bad number or a bad reference in the plane rejects the file. The engine does not go to the layout of the graph stage then, because the file has a fault.
+  - The engine has no option for this part. A user who wants the layout of the graph stage removes the `BPMNDiagram` from the file.
+- The reader (`src/bpmn/di.ts`) reads each `BPMNShape` and each `BPMNEdge` of the plane, by namespace URI and local name:
+  - A `BPMNShape` holds one `Bounds` element of the namespace `http://www.omg.org/spec/DD/20100524/DC` with `x`, `y`, `width` and `height`.
+  - A `BPMNEdge` holds two or more `waypoint` elements of the namespace `http://www.omg.org/spec/DD/20100524/DI`, each with `x` and `y`.
+  - A `BPMNLabel` in a shape or an edge can hold one `Bounds` element. The engine puts the name of an event, a gateway or a flow there.
+  - `isExpanded` of the shape of a sub-process and `isHorizontal` of the shape of a pool or a lane are `true` or `false`.
+- Each number is a decimal number: an optional sign, digits, an optional fraction and an optional exponent. The text is 32 characters at most.
+  - `INF`, `NaN`, a hexadecimal number, an empty text and a number with a space reject with `E_INPUT`.
+  - A number that is larger than 1000000 or smaller than -1000000 rejects with `E_LIMIT`.
+  - A `width` or a `height` that is not larger than 0 rejects with `E_INPUT`.
+- The attribute `bpmnElement` of a shape or an edge names one element of the file by its `id`:
+  - A shape or an edge with no `bpmnElement` rejects with `E_INPUT`. A `bpmnElement` that is the `id` of no element of the file rejects also.
+  - A shape that names a flow, and an edge that names an element with a shape, reject with `E_INPUT`.
+  - Two shapes or two edges of the plane that name one drawn element reject with `E_INPUT`.
+  - A shape or an edge of an element that the engine does not draw has no effect. Its numbers and its reference get the same checks.
+  - The `bpmnElement` of the `BPMNPlane` gets the same check when the plane has one.
+- The positions are complete when each drawn element has a position:
+  - each element of the table of section "The BPMN subset", each pool and each lane has one shape;
+  - each sequence flow and each message flow has one edge.
+- The shape of a sub-process shows the sub-process open only when `isExpanded` is `true`. In each other case, the sub-process is one box with its name and the marker `[+]`.
+  - The elements in a closed sub-process need no position, and the engine does not draw them. One warning tells the user.
+  - A flow with an end in a closed sub-process needs no position, and the engine does not draw it.
+- When the positions are not complete, the graph stage sets the layout. One warning gives the number of drawn elements with a position and the number of drawn elements.
+- A file with no `BPMNDiagram` goes to the graph stage with no warning. Its SVG is the same as before this part, byte for byte.
+- The page is the smallest rectangle around each used shape, each used label and each waypoint. A page that is wider or higher than 20000 units rejects with `E_LIMIT`.
+- The SVG writer (`src/bpmn/svg.ts`) draws at the positions of the file. One unit of the file is one CSS pixel:
+  - The origin of the SVG is the top left of the page, less a margin. So a file with negative positions gives a correct drawing.
+  - A task, a call activity and a closed sub-process are boxes with round corners. The name is in the middle of the box, in lines that the width of the box sets. A name that is too long for its box is cut, and one warning gives the count.
+  - An open sub-process is a box with round corners, with its name at the top left.
+  - An event is a circle and a gateway is a diamond, with the borders and the markers of the table.
+  - The name of an event or a gateway is in the bounds of its `BPMNLabel`. With no such bounds, the name is below the shape.
+  - A pool and a lane are rectangles. The name is on the left side and reads from bottom to top. With `isHorizontal="false"`, the name is at the top.
+  - A flow is a line through its waypoints with an arrowhead at the last waypoint. A message flow is dashed, with an open arrowhead and a small circle at the first waypoint.
+  - The name of a flow is in the bounds of its `BPMNLabel`. With no such bounds, the name is at the middle waypoint segment.
+  - A `boundaryEvent` is at its position, which is on the border of its host. The dotted line of the graph layout is not drawn.
+  - The name of the process or the collaboration is the title, above the page.
+- The writer writes each name through `escapeXml`. Each number of the SVG is a finite number with two decimals at most.
+- The writer does not measure text. It estimates the width of a character, as the table writer of the DMN stage does.
+- The check mode reads the positions also. So a bad number, a bad reference and the warning of positions that are not complete are findings of `check`.
+- The `png`, `webp`, `jpeg` and `pdf` outputs draw the same SVG.
 
 ### SCXML
 
