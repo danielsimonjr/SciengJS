@@ -1,0 +1,192 @@
+{
+  "bracket-kind.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 22
+  },
+  "bracket-no-open.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 13
+  },
+  "bracket-open.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 13
+  },
+  "character.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 10
+  },
+  "class-extends.mo": {
+    "code": "E_UNSUPPORTED",
+    "line": 2,
+    "column": 19
+  },
+  "connect-number.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 17
+  },
+  "connect-one-end.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 15
+  },
+  "connect-unknown.mo": {
+    "code": "E_INPUT",
+    "line": 5,
+    "column": 17
+  },
+  "deep-brackets.mo": {
+    "code": "E_LIMIT",
+    "line": 2,
+    "column": 268
+  },
+  "deep-classes.mo": {
+    "code": "E_LIMIT",
+    "line": 257,
+    "column": 1
+  },
+  "duplicate-class.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 10
+  },
+  "duplicate-component.mo": {
+    "code": "E_INPUT",
+    "line": 3,
+    "column": 13
+  },
+  "element.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 5
+  },
+  "else-no-if.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 3
+  },
+  "empty-quoted.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 8
+  },
+  "end-name.mo": {
+    "code": "E_INPUT",
+    "line": 3,
+    "column": 5
+  },
+  "exponent.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 22
+  },
+  "expression.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 12
+  },
+  "for-no-loop.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 3
+  },
+  "frame-end.mo": {
+    "code": "E_INPUT",
+    "line": 6,
+    "column": 3
+  },
+  "frame-open.mo": {
+    "code": "E_INPUT",
+    "line": 6,
+    "column": 1
+  },
+  "if-no-then.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 3
+  },
+  "initial.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 3
+  },
+  "keyword-name.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 8
+  },
+  "long-name.mo": {
+    "code": "E_LIMIT",
+    "line": 2,
+    "column": 8
+  },
+  "no-class.mo": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1
+  },
+  "non-ascii.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 10
+  },
+  "not-closed.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 8
+  },
+  "operator.mo": {
+    "code": "E_UNSUPPORTED",
+    "line": 1,
+    "column": 1
+  },
+  "quoted-escape.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 8
+  },
+  "quoted-tab.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 8
+  },
+  "semicolon.mo": {
+    "code": "E_INPUT",
+    "line": 3,
+    "column": 3
+  },
+  "statement.mo": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 3
+  },
+  "string-escape.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 24
+  },
+  "unclosed-comment.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 11
+  },
+  "unclosed-quoted.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 8
+  },
+  "unclosed-string.mo": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 9
+  },
+  "within.mo": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 1
+  }
+}

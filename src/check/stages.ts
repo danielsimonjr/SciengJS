@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits" | "cdf" | "usdz";
@@ -129,6 +129,12 @@ const checkBpmnSource: StageCheck = async (source, _limits, findings) => {
 const checkCmmnSource: StageCheck = async (source, _limits, findings) => {
   const { readCmmn } = await import("../cmmn/model.ts");
   findings.warnings.push(...readCmmn(source).warnings);
+};
+
+/** The Modelica tokenizer and the parser read the source and check each class. The parser stops at the first fault. The check draws nothing and reads no option. */
+const checkModelicaSource: StageCheck = async (source, _limits, findings) => {
+  const { parseModelica } = await import("../modelica/parse.ts");
+  findings.warnings.push(...parseModelica(source).warnings);
 };
 
 /** The XML reader and the SCXML mapper read the source and check each reference. The reader stops at the first fault. The check draws nothing. */
@@ -260,6 +266,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   bpmn: checkBpmnSource,
   scxml: checkScxmlSource,
   cmmn: checkCmmnSource,
+  modelica: checkModelicaSource,
   touchstone: checkTouchstoneSource,
   newick: checkNewickSource,
   wavedrom: checkWavedromSource,

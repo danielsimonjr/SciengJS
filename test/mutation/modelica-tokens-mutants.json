@@ -1,0 +1,644 @@
+{
+  "mutants": [
+    {
+      "id": "mt-1",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "MAX_MODELICA_TOKENS = 200_000;",
+      "replacement": "MAX_MODELICA_TOKENS = 200_001;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-2",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "MAX_MODELICA_NAME = 256;",
+      "replacement": "MAX_MODELICA_NAME = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-3",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "\"pure record redeclare replaceable return stream then true type when while within\"",
+      "replacement": "\"pure record redeclare replaceable return stream then true type when while\"",
+      "equivalent": null
+    },
+    {
+      "id": "mt-4",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "\"algorithm and annotation block break",
+      "replacement": "\"algorithm annotation block break",
+      "equivalent": null
+    },
+    {
+      "id": "mt-5",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "\">=\", \".+\", \".-\", \".*\", \"./\", \".^\"] as const;",
+      "replacement": "\">=\", \".+\", \".-\", \".*\", \"./\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-6",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const LONG_SYMBOLS = [\":=\", \"==\",",
+      "replacement": "const LONG_SYMBOLS = [\"==\",",
+      "equivalent": null
+    },
+    {
+      "id": "mt-7",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "\"<>\", \"<=\", \">=\",",
+      "replacement": "\"<=\", \">=\",",
+      "equivalent": null
+    },
+    {
+      "id": "mt-8",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const SHORT_SYMBOLS = \"(){}[];:,.=+-*/^<>\";",
+      "replacement": "const SHORT_SYMBOLS = \"(){}[];:,.=+-*/^<\";",
+      "equivalent": null
+    },
+    {
+      "id": "mt-9",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "{ \"(\": \")\", \"[\": \"]\", \"{\": \"}\" }",
+      "replacement": "{ \"(\": \")\", \"[\": \"]\", \"{\": \")\" }",
+      "equivalent": null
+    },
+    {
+      "id": "mt-10",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "{ \"(\": \")\", \"[\": \"]\",",
+      "replacement": "{ \"(\": \")\", \"[\": \")\",",
+      "equivalent": null
+    },
+    {
+      "id": "mt-11",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "  a: \"\\u0007\",",
+      "replacement": "  a: \"a\",",
+      "equivalent": null
+    },
+    {
+      "id": "mt-12",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "  v: \"\\v\",",
+      "replacement": "  v: \"v\",",
+      "equivalent": null
+    },
+    {
+      "id": "mt-13",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "  \"?\": \"?\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mt-14",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "  f: \"\\f\",",
+      "replacement": "  f: \"f\",",
+      "equivalent": null
+    },
+    {
+      "id": "mt-15",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const NAME = /[A-Za-z_][A-Za-z0-9_]*/y;",
+      "replacement": "const NAME = /[A-Za-z][A-Za-z0-9_]*/y;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-16",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const NAME = /[A-Za-z_][A-Za-z0-9_]*/y;",
+      "replacement": "const NAME = /[A-Za-z_][A-Za-z_]*/y;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-17",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)",
+      "replacement": "(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-18",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "(?:\\.[0-9]*)?|\\.[0-9]+)/y;",
+      "replacement": "(?:\\.[0-9]*)?)/y;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-19",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const EXPONENT = /[eE][+-]?[0-9]+/y;",
+      "replacement": "const EXPONENT = /[eE][+]?[0-9]+/y;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-20",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const EXPONENT = /[eE][+-]?[0-9]+/y;",
+      "replacement": "const EXPONENT = /[eE][-]?[0-9]+/y;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-21",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "token.text.slice(1, -1)",
+      "replacement": "token.text.slice(1)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-22",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "(_all, c: string) => STRING_ESCAPES[c]!)",
+      "replacement": "(_all, c: string) => c)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-23",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      line += 1;\n      lineStart = k + 1;",
+      "replacement": "      line += 1;\n      lineStart = k;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-24",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "k >= 0 && k < to; k = source.indexOf(\"\\n\", k + 1)",
+      "replacement": "k >= 0 && k <= to; k = source.indexOf(\"\\n\", k + 1)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-25",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      line += 1;\n      lineStart = at;",
+      "replacement": "      line += 1;\n      lineStart = at + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-26",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      at += 1;\n      line += 1;\n      lineStart = at;",
+      "replacement": "      at += 1;\n      lineStart = at;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-27",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (ch === \" \" || ch === \"\\t\" || ch === \"\\r\") {",
+      "replacement": "if (ch === \" \" || ch === \"\\t\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mt-28",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (ch === \" \" || ch === \"\\t\" || ch === \"\\r\") {",
+      "replacement": "if (ch === \" \" || ch === \"\\r\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mt-29",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "at = end < 0 ? source.length : end;",
+      "replacement": "at = end < 0 ? source.length : end + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-30",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "at = end < 0 ? source.length : end;",
+      "replacement": "at = end < 0 ? at + 2 : end;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-31",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const end = source.indexOf(\"*/\", at + 2);",
+      "replacement": "const end = source.indexOf(\"*/\", at + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-32",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      countLines(at, end);\n      at = end + 2;",
+      "replacement": "      at = end + 2;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-33",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      countLines(at, end);\n      at = end + 2;",
+      "replacement": "      countLines(at, end);\n      at = end + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-34",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (end < 0) throw inputError(line, \"the comment is not closed by */\", column);",
+      "replacement": "if (end < 0) throw inputError(line, \"the comment is not closed by */\");",
+      "equivalent": null
+    },
+    {
+      "id": "mt-35",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (tokens.length >= maxTokens)",
+      "replacement": "if (tokens.length > maxTokens)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-36",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "tokens`, { line, column });",
+      "replacement": "tokens`, { line });",
+      "equivalent": null
+    },
+    {
+      "id": "mt-37",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "kind = KEYWORDS.has(word) ? \"keyword\" : \"name\";",
+      "replacement": "kind = \"name\";",
+      "equivalent": null
+    },
+    {
+      "id": "mt-38",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      kind = \"quoted\";",
+      "replacement": "      kind = \"name\";",
+      "equivalent": null
+    },
+    {
+      "id": "mt-39",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (source[end] === \"e\" || source[end] === \"E\") {",
+      "replacement": "if (source[end] === \"e\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mt-40",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (source[end] === \"e\" || source[end] === \"E\") {",
+      "replacement": "if (source[end] === \"E\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mt-41",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "          const exponent = match(EXPONENT, source, end);\n          if (exponent === undefined) throw inputError(line, \"the exponent of the number has no digit\", column);",
+      "replacement": "          const exponent = match(EXPONENT, source, end) ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mt-42",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "LONG_SYMBOLS.find((s) => source.startsWith(s, at)) ?? (SHORT_SYMBOLS.includes(ch) ? ch : undefined)",
+      "replacement": "(SHORT_SYMBOLS.includes(ch) ? ch : undefined) ?? LONG_SYMBOLS.find((s) => source.startsWith(s, at))",
+      "equivalent": null
+    },
+    {
+      "id": "mt-43",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "String.fromCodePoint(source.codePointAt(at)!)",
+      "replacement": "source[at]",
+      "equivalent": null
+    },
+    {
+      "id": "mt-44",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "is outside the subset`, column);",
+      "replacement": "is outside the subset`);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-45",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "(kind === \"name\" || kind === \"quoted\") && end - at > MAX_MODELICA_NAME",
+      "replacement": "(kind === \"name\" || kind === \"quoted\") && end - at >= MAX_MODELICA_NAME",
+      "equivalent": null
+    },
+    {
+      "id": "mt-46",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "(kind === \"name\" || kind === \"quoted\") && end - at > MAX_MODELICA_NAME",
+      "replacement": "kind === \"name\" && end - at > MAX_MODELICA_NAME",
+      "equivalent": null
+    },
+    {
+      "id": "mt-47",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "(kind === \"name\" || kind === \"quoted\") && end - at > MAX_MODELICA_NAME",
+      "replacement": "kind === \"quoted\" && end - at > MAX_MODELICA_NAME",
+      "equivalent": null
+    },
+    {
+      "id": "mt-48",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "characters`, { line, column });",
+      "replacement": "characters`, { line });",
+      "equivalent": null
+    },
+    {
+      "id": "mt-49",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "line, column, offset: at };",
+      "replacement": "line, column, offset: end };",
+      "equivalent": null
+    },
+    {
+      "id": "mt-50",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (kind === \"symbol\") checkBracket(token, open);",
+      "replacement": "if (kind === \"name\") checkBracket(token, open);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-51",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "    if (kind === \"string\") countLines(at, end);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mt-52",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "const last = open[open.length - 1];",
+      "replacement": "const last = open[0];",
+      "equivalent": null
+    },
+    {
+      "id": "mt-53",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "is not closed`, last.column);",
+      "replacement": "is not closed`);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-54",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (open.length >= MAX_NESTING) throw",
+      "replacement": "if (open.length > MAX_NESTING) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-55",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "nestingError(\"Modelica brackets\", token.line, token.column)",
+      "replacement": "nestingError(\"Modelica brackets\", token.line)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-56",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "token.text !== \")\" && token.text !== \"]\" && token.text !== \"}\"",
+      "replacement": "token.text !== \")\" && token.text !== \"]\" && token.text !== \"{\"",
+      "equivalent": null
+    },
+    {
+      "id": "mt-57",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "token.text !== \")\" && token.text !== \"]\" &&",
+      "replacement": "token.text !== \")\" && token.text !== \"[\" &&",
+      "equivalent": null
+    },
+    {
+      "id": "mt-58",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (token.text !== \")\" &&",
+      "replacement": "if (token.text !== \"(\" &&",
+      "equivalent": null
+    },
+    {
+      "id": "mt-59",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "has no opening bracket`, token.column);",
+      "replacement": "has no opening bracket`);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-60",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (CLOSER[opener.text] !== token.text) {",
+      "replacement": "if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "mt-61",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "of line ${opener.line}`, token.column);",
+      "replacement": "of line ${opener.line}`);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-62",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "of line ${opener.line}`",
+      "replacement": "of line ${token.line}`",
+      "equivalent": null
+    },
+    {
+      "id": "mt-63",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "    if (c === '\"') return k + 1;",
+      "replacement": "    if (c === '\"') return k;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-64",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "    if (escaped === undefined) break;\n    if (STRING_ESCAPES[escaped] === undefined)",
+      "replacement": "    if (STRING_ESCAPES[escaped!] === undefined)",
+      "equivalent": null
+    },
+    {
+      "id": "mt-65",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "is not permitted in a string`, column);\n    k += 1;",
+      "replacement": "is not permitted in a string`, column);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-66",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (STRING_ESCAPES[escaped] === undefined) throw",
+      "replacement": "if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-67",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "throw inputError(line, \"the string is not closed by a double quote\", column);",
+      "replacement": "throw inputError(line, \"the string is not closed by a double quote\");",
+      "equivalent": null
+    },
+    {
+      "id": "mt-68",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (k === at + 1) throw inputError(line, \"the quoted identifier is empty\", column);",
+      "replacement": "if (false) throw inputError(line, \"the quoted identifier is empty\", column);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-69",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "      return k + 1;\n    }\n    if (c === \"\\n\") break;",
+      "replacement": "      return k;\n    }\n    if (c === \"\\n\") break;",
+      "equivalent": null
+    },
+    {
+      "id": "mt-70",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "    if (c === \"\\n\") break;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mt-71",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (c < \" \" || c > \"~\") throw",
+      "replacement": "if (c <= \" \" || c > \"~\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-72",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (c < \" \" || c > \"~\") throw",
+      "replacement": "if (c < \" \" || c >= \"~\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-73",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (c < \" \" || c > \"~\") throw",
+      "replacement": "if (c < \" \") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-74",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (c < \" \" || c > \"~\") throw",
+      "replacement": "if (c > \"~\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-75",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "    if (escaped === undefined) break;\n    if (escaped !== \"'\"",
+      "replacement": "    if (escaped !== \"'\"",
+      "equivalent": null
+    },
+    {
+      "id": "mt-76",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (escaped !== \"'\" && escaped !== \"\\\\\") throw",
+      "replacement": "if (escaped !== \"'\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-77",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (escaped !== \"'\" && escaped !== \"\\\\\") throw",
+      "replacement": "if (escaped !== \"\\\\\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mt-78",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "is not permitted in a quoted identifier`, column);\n    k += 1;",
+      "replacement": "is not permitted in a quoted identifier`, column);",
+      "equivalent": null
+    },
+    {
+      "id": "mt-79",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "throw inputError(line, \"the quoted identifier is not closed\", column);",
+      "replacement": "throw inputError(line, \"the quoted identifier is not closed\");",
+      "equivalent": null
+    },
+    {
+      "id": "mt-80",
+      "file": "src/modelica/tokens.ts",
+      "test": "test/unit/modelica-tokens.test.ts",
+      "original": "if (source.startsWith(\"//\", at)) {",
+      "replacement": "if (source.startsWith(\"/\", at)) {",
+      "equivalent": null
+    }
+  ]
+}

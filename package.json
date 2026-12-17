@@ -81,6 +81,10 @@
       "types": "./dist/cmmn/index.d.ts",
       "default": "./dist/cmmn/index.js"
     },
+    "./modelica": {
+      "types": "./dist/modelica/index.d.ts",
+      "default": "./dist/modelica/index.js"
+    },
     "./newick": {
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"

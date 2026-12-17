@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 918,
+    "totalFiles": 936,
     "totalModules": 3,
-    "totalExports": 2897
+    "totalExports": 2980
   },
   "modules": {
     "tools": {
@@ -1644,6 +1644,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/modelica/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/newick/backend-svg.ts",
             "imports": [
               "*"
@@ -2737,6 +2744,13 @@
           },
           {
             "file": "src/cmmn/model.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
             "imports": [
               "*"
             ],
@@ -11751,6 +11765,549 @@
           "writeStoredZip"
         ]
       },
+      "src/modelica/annotation.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/modelica/tokens.ts",
+            "imports": [
+              "Token"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "Placement",
+          "MAX_PLACEMENT_VALUE",
+          "UNREADABLE",
+          "readPlacement"
+        ]
+      },
+      "src/modelica/backend-json.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "parseModelica"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/structure.ts",
+            "imports": [
+              "modelicaToGraph",
+              "readModelicaOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/modelica/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/modelica/backend-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/modelica/backend-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/modelica/dot.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "escapeDot",
+              "escapeRecord"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "GraphNode",
+              "GraphStructure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/modelica/layout.ts",
+            "imports": [
+              "placementFactor",
+              "PlacedBox"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ModelicaDot",
+          "OVERLAP_WARNING",
+          "modelicaToDot"
+        ]
+      },
+      "src/modelica/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/modelica/tokens.ts",
+            "imports": [
+              "tokenize",
+              "stringValue",
+              "KEYWORDS",
+              "MAX_MODELICA_NAME",
+              "MAX_MODELICA_TOKENS",
+              "Token",
+              "TokenKind"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "parseModelica",
+              "CLASS_KINDS",
+              "MAX_MODELICA_PATH",
+              "MAX_MODELICA_TEXT",
+              "ModelicaModel",
+              "ModelicaClass",
+              "ModelicaKind",
+              "ModelicaComponent",
+              "ModelicaConnect",
+              "ModelicaReference",
+              "ModelicaExtends"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/annotation.ts",
+            "imports": [
+              "readPlacement",
+              "MAX_PLACEMENT_VALUE",
+              "UNREADABLE",
+              "Placement"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/structure.ts",
+            "imports": [
+              "readModelicaOptions",
+              "modelicaToGraph",
+              "MAX_MODELICA_NODES",
+              "MAX_MODELICA_EDGES",
+              "ModelicaOptions",
+              "ModelicaView",
+              "ModelicaLayout",
+              "ModelicaGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/dot.ts",
+            "imports": [
+              "modelicaToDot",
+              "OVERLAP_WARNING",
+              "ModelicaDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/layout.ts",
+            "imports": [
+              "placementFactor",
+              "MAX_DRAWING_SIDE",
+              "PlacedBox"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg",
+              "ModelicaSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "tokenize",
+          "stringValue",
+          "KEYWORDS",
+          "MAX_MODELICA_NAME",
+          "MAX_MODELICA_TOKENS",
+          "Token",
+          "TokenKind",
+          "parseModelica",
+          "CLASS_KINDS",
+          "MAX_MODELICA_PATH",
+          "MAX_MODELICA_TEXT",
+          "ModelicaModel",
+          "ModelicaClass",
+          "ModelicaKind",
+          "ModelicaComponent",
+          "ModelicaConnect",
+          "ModelicaReference",
+          "ModelicaExtends",
+          "readPlacement",
+          "MAX_PLACEMENT_VALUE",
+          "UNREADABLE",
+          "Placement",
+          "readModelicaOptions",
+          "modelicaToGraph",
+          "MAX_MODELICA_NODES",
+          "MAX_MODELICA_EDGES",
+          "ModelicaOptions",
+          "ModelicaView",
+          "ModelicaLayout",
+          "ModelicaGraph",
+          "modelicaToDot",
+          "OVERLAP_WARNING",
+          "ModelicaDot",
+          "placementFactor",
+          "MAX_DRAWING_SIDE",
+          "PlacedBox",
+          "renderModelicaSvg",
+          "ModelicaSvg"
+        ]
+      },
+      "src/modelica/layout.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "PlacedBox",
+          "MAX_DRAWING_SIDE",
+          "placementFactor"
+        ]
+      },
+      "src/modelica/parse.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "MODELICA_CLASS_MAX"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/annotation.ts",
+            "imports": [
+              "readPlacement",
+              "UNREADABLE",
+              "Placement"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/tokens.ts",
+            "imports": [
+              "MAX_MODELICA_TOKENS",
+              "stringValue",
+              "tokenize",
+              "Token"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAX_MODELICA_TEXT",
+          "MAX_MODELICA_PATH",
+          "CLASS_KINDS",
+          "ModelicaKind",
+          "ModelicaComponent",
+          "ModelicaReference",
+          "ModelicaConnect",
+          "ModelicaExtends",
+          "ModelicaClass",
+          "ModelicaModel",
+          "parseModelica"
+        ]
+      },
+      "src/modelica/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/dot.ts",
+            "imports": [
+              "modelicaToDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "parseModelica"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/structure.ts",
+            "imports": [
+              "modelicaToGraph",
+              "readModelicaOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ModelicaSvg",
+          "renderModelicaSvg"
+        ]
+      },
+      "src/modelica/structure.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "MODELICA_CLASS_MAX",
+              "MODELICA_LAYOUTS",
+              "MODELICA_VIEWS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphNode",
+              "GraphStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "ModelicaClass",
+              "ModelicaComponent",
+              "ModelicaModel",
+              "ModelicaReference"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "ModelicaView",
+          "ModelicaLayout",
+          "ModelicaOptions",
+          "MAX_MODELICA_NODES",
+          "MAX_MODELICA_EDGES",
+          "ModelicaGraph",
+          "readModelicaOptions",
+          "modelicaToGraph"
+        ]
+      },
+      "src/modelica/tokens.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "TokenKind",
+          "Token",
+          "MAX_MODELICA_TOKENS",
+          "MAX_MODELICA_NAME",
+          "KEYWORDS",
+          "stringValue",
+          "tokenize"
+        ]
+      },
       "src/molecule/backend-json.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -13538,6 +14095,9 @@
           "OptionSpec",
           "LINEAR_UNITS",
           "SYSML_VIEWS",
+          "MODELICA_VIEWS",
+          "MODELICA_LAYOUTS",
+          "MODELICA_CLASS_MAX",
           "NEWICK_LAYOUTS",
           "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
@@ -18001,6 +18561,24 @@
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/corpus/regenerate-modelica.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg"
             ],
             "typeOnly": false
           }
@@ -31677,6 +32255,223 @@
         ],
         "exports": []
       },
+      "test/unit/modelica-backends.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "check"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/index.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/modelica-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "parseModelica"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/structure.ts",
+            "imports": [
+              "modelicaToGraph",
+              "readModelicaOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-compare.ts",
+            "imports": [
+              "compareSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/modelica-parse.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "MAX_MODELICA_PATH",
+              "MAX_MODELICA_TEXT",
+              "parseModelica",
+              "ModelicaClass",
+              "ModelicaModel"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/modelica-tokens.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/tokens.ts",
+            "imports": [
+              "MAX_MODELICA_NAME",
+              "MAX_MODELICA_TOKENS",
+              "stringValue",
+              "tokenize",
+              "Token"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/modelica-views.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejection"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "parseModelica"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/structure.ts",
+            "imports": [
+              "MAX_MODELICA_EDGES",
+              "MAX_MODELICA_NODES",
+              "modelicaToGraph",
+              "readModelicaOptions",
+              "ModelicaOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/dot.ts",
+            "imports": [
+              "modelicaToDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/layout.ts",
+            "imports": [
+              "MAX_DRAWING_SIDE",
+              "placementFactor"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/molecule-backends.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -37613,33 +38408,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 918,
-    "totalSourceFiles": 918,
+    "totalTypeScriptFiles": 936,
+    "totalSourceFiles": 936,
     "totalModules": 3,
-    "totalLinesOfCode": 134125,
-    "totalExports": 2897,
-    "entryRoots": 349,
-    "reachableFiles": 350,
+    "totalLinesOfCode": 137242,
+    "totalExports": 2980,
+    "entryRoots": 361,
+    "reachableFiles": 362,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
-    "totalTypeOnlyImports": 358,
+    "totalTypeOnlyImports": 366,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 136,
+    "unusedExportsCount": 139,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
-    "totalInterfaces": 478,
-    "totalFunctions": 1018,
+    "totalInterfaces": 491,
+    "totalFunctions": 1031,
     "totalTypeGuards": 20,
     "totalEnums": 0,
-    "totalConstants": 457,
-    "totalReExports": 812
+    "totalConstants": 472,
+    "totalReExports": 850
   },
   "reachability": {
     "roots": [
@@ -37661,6 +38456,7 @@
       "src/scxml/index.ts",
       "src/dxf/index.ts",
       "src/cmmn/index.ts",
+      "src/modelica/index.ts",
       "src/newick/index.ts",
       "src/geojson/index.ts",
       "src/vcd/index.ts",
@@ -37875,6 +38671,17 @@
       "src/mesh/viewer.ts",
       "src/mesh/wall-clearance.ts",
       "src/mesh/zip.ts",
+      "src/modelica/annotation.ts",
+      "src/modelica/backend-json.ts",
+      "src/modelica/backend-pdf.ts",
+      "src/modelica/backend-png.ts",
+      "src/modelica/backend-svg.ts",
+      "src/modelica/dot.ts",
+      "src/modelica/layout.ts",
+      "src/modelica/parse.ts",
+      "src/modelica/render.ts",
+      "src/modelica/structure.ts",
+      "src/modelica/tokens.ts",
       "src/molecule/backend-json.ts",
       "src/molecule/bonds.ts",
       "src/molecule/build.ts",
@@ -37993,7 +38800,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 350,
+    "reachableCount": 362,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

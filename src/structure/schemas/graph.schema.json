@@ -27,7 +27,8 @@
         "graphml",
         "gexf",
         "scxml",
-        "cmmn"
+        "cmmn",
+        "modelica"
       ]
     },
     "name": {

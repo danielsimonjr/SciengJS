@@ -32,28 +32,29 @@ This document provides a comprehensive dependency graph of all files, components
 18. [Math Dependencies](#math-dependencies)
 19. [Mermaid Dependencies](#mermaid-dependencies)
 20. [Mesh Dependencies](#mesh-dependencies)
-21. [Molecule Dependencies](#molecule-dependencies)
-22. [Network Dependencies](#network-dependencies)
-23. [Newick Dependencies](#newick-dependencies)
-24. [Plot Dependencies](#plot-dependencies)
-25. [Raster Dependencies](#raster-dependencies)
-26. [Scxml Dependencies](#scxml-dependencies)
-27. [Structure Dependencies](#structure-dependencies)
-28. [Svg Dependencies](#svg-dependencies)
-29. [Sysml Dependencies](#sysml-dependencies)
-30. [Tex Dependencies](#tex-dependencies)
-31. [Vcd Dependencies](#vcd-dependencies)
-32. [Wavedrom Dependencies](#wavedrom-dependencies)
-33. [Worker Dependencies](#worker-dependencies)
-34. [Xml Dependencies](#xml-dependencies)
-35. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-36. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-37. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-38. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-39. [Dependency Matrix](#dependency-matrix)
-40. [Circular Dependency Analysis](#circular-dependency-analysis)
-41. [Visual Dependency Graph](#visual-dependency-graph)
-42. [Summary Statistics](#summary-statistics)
+21. [Modelica Dependencies](#modelica-dependencies)
+22. [Molecule Dependencies](#molecule-dependencies)
+23. [Network Dependencies](#network-dependencies)
+24. [Newick Dependencies](#newick-dependencies)
+25. [Plot Dependencies](#plot-dependencies)
+26. [Raster Dependencies](#raster-dependencies)
+27. [Scxml Dependencies](#scxml-dependencies)
+28. [Structure Dependencies](#structure-dependencies)
+29. [Svg Dependencies](#svg-dependencies)
+30. [Sysml Dependencies](#sysml-dependencies)
+31. [Tex Dependencies](#tex-dependencies)
+32. [Vcd Dependencies](#vcd-dependencies)
+33. [Wavedrom Dependencies](#wavedrom-dependencies)
+34. [Worker Dependencies](#worker-dependencies)
+35. [Xml Dependencies](#xml-dependencies)
+36. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+37. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+38. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+39. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+40. [Dependency Matrix](#dependency-matrix)
+41. [Circular Dependency Analysis](#circular-dependency-analysis)
+42. [Visual Dependency Graph](#visual-dependency-graph)
+43. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -81,6 +82,7 @@ The codebase is organized into the following modules:
 - **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 49 files
+- **modelica**: 12 files
 - **molecule**: 13 files
 - **network**: 13 files
 - **newick**: 8 files
@@ -245,8 +247,9 @@ The codebase is organized into the following modules:
 - Constants:
 
   ```text
-  LINEAR_UNITS, SYSML_VIEWS, NEWICK_LAYOUTS, GEOJSON_PROJECTIONS, TITLE_MAX, MOLECULE_STYLES,
-  DMN_VIEWS, DECISION_MAX, DXF_LAYERS_MAX, TABLE_TITLE_MAX, OPTION_TABLE
+  LINEAR_UNITS, SYSML_VIEWS, MODELICA_VIEWS, MODELICA_LAYOUTS, MODELICA_CLASS_MAX, NEWICK_LAYOUTS,
+  GEOJSON_PROJECTIONS, TITLE_MAX, MOLECULE_STYLES, DMN_VIEWS, DECISION_MAX, DXF_LAYERS_MAX,
+  TABLE_TITLE_MAX, OPTION_TABLE
   ```
 
 
@@ -564,6 +567,7 @@ The codebase is organized into the following modules:
 | `../bpmn/backend-svg.ts` | `*` | Import |
 | `../scxml/backend-svg.ts` | `*` | Import |
 | `../cmmn/backend-svg.ts` | `*` | Import |
+| `../modelica/backend-svg.ts` | `*` | Import |
 | `../newick/backend-svg.ts` | `*` | Import |
 | `../dmn/backend-svg.ts` | `*` | Import |
 | `../math/backend-mathml-svg.ts` | `*` | Import |
@@ -1024,6 +1028,7 @@ The codebase is organized into the following modules:
 | `../sysml/parse.ts` | `*` | Import |
 | `../bpmn/model.ts` | `*` | Import |
 | `../cmmn/model.ts` | `*` | Import |
+| `../modelica/parse.ts` | `*` | Import |
 | `../scxml/model.ts` | `*` | Import |
 | `../plot/touchstone.ts` | `*` | Import |
 | `../geojson/reader.ts` | `*` | Import |
@@ -4228,6 +4233,209 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="modelica-dependencies"></a>
+
+## Modelica Dependencies
+
+### `src/modelica/annotation.ts` - The bounded reader of the placement of a component. It reads the tokens of one annotation and takes number literals
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./tokens.ts` | `Token` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `Placement`
+- Functions: `readPlacement`
+- Constants: `MAX_PLACEMENT_VALUE`, `UNREADABLE`
+
+---
+
+### `src/modelica/backend-json.ts` - Renders one Modelica source to json: the graph schema, with the graph of the selected view. The options are those
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./parse.ts` | `parseModelica` | Import |
+| `./structure.ts` | `modelicaToGraph, readModelicaOptions` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/modelica/backend-pdf.ts` - backend-pdf module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderModelicaSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/modelica/backend-png.ts` - Renders one Modelica source to PNG: the SVG of the view, then the raster stage. The option scale multiplies the pixel
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderModelicaSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/modelica/backend-svg.ts` - backend-svg module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `../graph/text.ts` | `sourceText` | Import |
+| `./render.ts` | `renderModelicaSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/modelica/dot.ts` - The DOT writer of the Modelica stage. Each identifier of the DOT text is a number that the engine makes. Each text
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `escapeDot, escapeRecord` | Import |
+| `../graph/dot.ts` | `LayoutEngine` | Import (type-only) |
+| `../structure/types.ts` | `GraphNode, GraphStructure` | Import (type-only) |
+| `./layout.ts` | `placementFactor, PlacedBox` | Import |
+
+**Exports:**
+- Interfaces: `ModelicaDot`
+- Functions: `modelicaToDot`
+- Constants: `OVERLAP_WARNING`
+
+---
+
+### `src/modelica/index.ts` - The public surface of the Modelica stage. The surface holds the tokenizer, the parser of the design subset, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./tokens.ts` | `tokenize, stringValue, KEYWORDS, MAX_MODELICA_NAME, MAX_MODELICA_TOKENS, Token, TokenKind` | Re-export |
+| `./parse.ts` | `parseModelica, CLASS_KINDS, MAX_MODELICA_PATH, MAX_MODELICA_TEXT, ModelicaModel, ModelicaClass, ModelicaKind, ModelicaComponent, ModelicaConnect, ModelicaReference, ModelicaExtends` | Re-export |
+| `./annotation.ts` | `readPlacement, MAX_PLACEMENT_VALUE, UNREADABLE, Placement` | Re-export |
+| `./structure.ts` | `readModelicaOptions, modelicaToGraph, MAX_MODELICA_NODES, MAX_MODELICA_EDGES, ModelicaOptions, ModelicaView, ModelicaLayout, ModelicaGraph` | Re-export |
+| `./dot.ts` | `modelicaToDot, OVERLAP_WARNING, ModelicaDot` | Re-export |
+| `./layout.ts` | `placementFactor, MAX_DRAWING_SIDE, PlacedBox` | Re-export |
+| `./render.ts` | `renderModelicaSvg, ModelicaSvg` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  tokenize, stringValue, KEYWORDS, MAX_MODELICA_NAME, MAX_MODELICA_TOKENS, Token, TokenKind,
+  parseModelica, CLASS_KINDS, MAX_MODELICA_PATH, MAX_MODELICA_TEXT, ModelicaModel, ModelicaClass,
+  ModelicaKind, ModelicaComponent, ModelicaConnect, ModelicaReference, ModelicaExtends, readPlacement,
+  MAX_PLACEMENT_VALUE, UNREADABLE, Placement, readModelicaOptions, modelicaToGraph,
+  MAX_MODELICA_NODES, MAX_MODELICA_EDGES, ModelicaOptions, ModelicaView, ModelicaLayout,
+  ModelicaGraph, modelicaToDot, OVERLAP_WARNING, ModelicaDot, placementFactor, MAX_DRAWING_SIDE,
+  PlacedBox, renderModelicaSvg, ModelicaSvg
+  ```
+
+
+---
+
+### `src/modelica/layout.ts` - The scale of the placement layout. The layout multiplies each centre of the source by one factor, so the positions
+
+**Exports:**
+- Interfaces: `PlacedBox`
+- Functions: `placementFactor`
+- Constants: `MAX_DRAWING_SIDE`
+
+---
+
+### `src/modelica/parse.ts` - The parser of the Modelica stage. It reads the subset of the design: the classes, the component clauses, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, RenderError` | Import |
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `../options.ts` | `MODELICA_CLASS_MAX` | Import |
+| `./annotation.ts` | `readPlacement, UNREADABLE, Placement` | Import |
+| `./tokens.ts` | `MAX_MODELICA_TOKENS, stringValue, tokenize, Token` | Import |
+
+**Exports:**
+- Interfaces: `ModelicaComponent`, `ModelicaReference`, `ModelicaConnect`, `ModelicaExtends`, `ModelicaClass`, `ModelicaModel`
+- Types: `ModelicaKind`
+- Functions: `parseModelica`
+- Constants: `MAX_MODELICA_TEXT`, `MAX_MODELICA_PATH`, `CLASS_KINDS`
+
+---
+
+### `src/modelica/render.ts` - Renders one Modelica source to SVG: the options, the parser, the graph of the view, the DOT writer, then the graph
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
+| `./dot.ts` | `modelicaToDot` | Import |
+| `./parse.ts` | `parseModelica` | Import |
+| `./structure.ts` | `modelicaToGraph, readModelicaOptions` | Import |
+
+**Exports:**
+- Interfaces: `ModelicaSvg`
+- Functions: `renderModelicaSvg`
+
+---
+
+### `src/modelica/structure.ts` - The views of the Modelica stage. Each view is a graph of the `graph` schema. The DOT writer draws that graph, and the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, inputError` | Import |
+| `../options.ts` | `MODELICA_CLASS_MAX, MODELICA_LAYOUTS, MODELICA_VIEWS` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphNode, GraphStructure` | Import |
+| `./parse.ts` | `ModelicaClass, ModelicaComponent, ModelicaModel, ModelicaReference` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `ModelicaOptions`, `ModelicaGraph`
+- Types: `ModelicaView`, `ModelicaLayout`
+- Functions: `readModelicaOptions`, `modelicaToGraph`
+- Constants: `MAX_MODELICA_NODES`, `MAX_MODELICA_EDGES`
+
+---
+
+### `src/modelica/tokens.ts` - The tokenizer of the Modelica stage. It reads the source one time. It checks that the brackets are balanced, so the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, RenderError` | Import |
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+
+**Exports:**
+- Interfaces: `Token`
+- Types: `TokenKind`
+- Functions: `stringValue`, `tokenize`
+- Constants: `MAX_MODELICA_TOKENS`, `MAX_MODELICA_NAME`, `KEYWORDS`
+
+---
+
 <a id="molecule-dependencies"></a>
 
 ## Molecule Dependencies
@@ -6280,23 +6488,23 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 163 files |
-| `src/worker/protocol` | 4 files | 111 files |
-| `src/graph/text` | 1 file | 71 files |
-| `src/check/stages` | 39 files | 2 files |
-| `src/svg/safe` | 1 file | 39 files |
-| `src/mermaid/browser` | 6 files | 22 files |
-| `src/browser/backend-svg-image` | 26 files | 1 file |
-| `src/options` | 13 files | 14 files |
-| `src/graph/backend-png` | 8 files | 18 files |
+| `src/errors` | 0 files | 166 files |
+| `src/worker/protocol` | 4 files | 115 files |
+| `src/graph/text` | 1 file | 76 files |
+| `src/check/stages` | 40 files | 2 files |
+| `src/svg/safe` | 1 file | 40 files |
+| `src/mermaid/browser` | 6 files | 23 files |
+| `src/options` | 13 files | 16 files |
+| `src/browser/backend-svg-image` | 27 files | 1 file |
+| `src/graph/backend-png` | 8 files | 19 files |
 | `src/mesh/backend-glb` | 12 files | 12 files |
+| `src/structure/types` | 0 files | 23 files |
+| `src/nesting` | 1 file | 21 files |
 | `src/browser/render` | 12 files | 9 files |
-| `src/structure/types` | 0 files | 21 files |
+| `src/graph/dot` | 5 files | 16 files |
+| `src/structure/write` | 3 files | 18 files |
 | `src/mesh/index` | 20 files | 0 files |
 | `src/mesh/read` | 3 files | 17 files |
-| `src/nesting` | 1 file | 19 files |
-| `src/structure/write` | 3 files | 17 files |
-| `src/graph/dot` | 5 files | 14 files |
 | `src/xml/strict` | 3 files | 16 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
@@ -6574,186 +6782,200 @@ graph TD
         N169[...39 more]
     end
 
-    subgraph Molecule
-        N170[backend-json]
-        N171[bonds]
-        N172[build]
-        N173[cell]
-        N174[elements]
-        N175[index]
-        N176[model]
-        N177[read-cif]
-        N178[read-pdb]
-        N179[read-xyz]
-        N180[...3 more]
+    subgraph Modelica
+        N170[annotation]
+        N171[backend-json]
+        N172[backend-pdf]
+        N173[backend-png]
+        N174[backend-svg]
+        N175[dot]
+        N176[index]
+        N177[layout]
+        N178[parse]
+        N179[render]
+        N180[...2 more]
     end
 
-    subgraph Network
+    subgraph Molecule
         N181[backend-json]
-        N182[backend-pdf]
-        N183[backend-png]
-        N184[backend-svg]
-        N185[dot]
-        N186[gexf]
-        N187[graphml]
-        N188[index]
-        N189[labels]
-        N190[model]
+        N182[bonds]
+        N183[build]
+        N184[cell]
+        N185[elements]
+        N186[index]
+        N187[model]
+        N188[read-cif]
+        N189[read-pdb]
+        N190[read-xyz]
         N191[...3 more]
     end
 
-    subgraph Newick
+    subgraph Network
         N192[backend-json]
         N193[backend-pdf]
         N194[backend-png]
         N195[backend-svg]
-        N196[draw]
-        N197[index]
-        N198[reader]
-        N199[render]
+        N196[dot]
+        N197[gexf]
+        N198[graphml]
+        N199[index]
+        N200[labels]
+        N201[model]
+        N202[...3 more]
+    end
+
+    subgraph Newick
+        N203[backend-json]
+        N204[backend-pdf]
+        N205[backend-png]
+        N206[backend-svg]
+        N207[draw]
+        N208[index]
+        N209[reader]
+        N210[render]
     end
 
     subgraph Plot
-        N200[backend-html]
-        N201[backend-json]
-        N202[backend-pdf]
-        N203[backend-png]
-        N204[backend-svg]
-        N205[control]
-        N206[index]
-        N207[jcamp]
-        N208[plotter]
-        N209[reader]
-        N210[...4 more]
+        N211[backend-html]
+        N212[backend-json]
+        N213[backend-pdf]
+        N214[backend-png]
+        N215[backend-svg]
+        N216[control]
+        N217[index]
+        N218[jcamp]
+        N219[plotter]
+        N220[reader]
+        N221[...4 more]
     end
 
     subgraph Raster
-        N211[index]
-        N212[warnings]
+        N222[index]
+        N223[warnings]
     end
 
     subgraph Scxml
-        N213[backend-json]
-        N214[backend-pdf]
-        N215[backend-png]
-        N216[backend-svg]
-        N217[dot]
-        N218[index]
-        N219[model]
-        N220[render]
-        N221[structure]
+        N224[backend-json]
+        N225[backend-pdf]
+        N226[backend-png]
+        N227[backend-svg]
+        N228[dot]
+        N229[index]
+        N230[model]
+        N231[render]
+        N232[structure]
     end
 
     subgraph Structure
-        N222[schemas]
-        N223[types]
-        N224[write]
+        N233[schemas]
+        N234[types]
+        N235[write]
     end
 
     subgraph Svg
-        N225[safe]
+        N236[safe]
     end
 
     subgraph Sysml
-        N226[backend-json]
-        N227[backend-pdf]
-        N228[backend-png]
-        N229[backend-svg]
-        N230[index]
-        N231[parse]
-        N232[render]
-        N233[structure]
-        N234[tokens]
-        N235[views]
+        N237[backend-json]
+        N238[backend-pdf]
+        N239[backend-png]
+        N240[backend-svg]
+        N241[index]
+        N242[parse]
+        N243[render]
+        N244[structure]
+        N245[tokens]
+        N246[views]
     end
 
     subgraph Tex
-        N236[backend-pdf]
-        N237[backend-png]
-        N238[backend-svg]
-        N239[bundles]
-        N240[detect]
-        N241[dvi]
-        N242[fontmap]
-        N243[host]
-        N244[index]
-        N245[preamble]
-        N246[...8 more]
+        N247[backend-pdf]
+        N248[backend-png]
+        N249[backend-svg]
+        N250[bundles]
+        N251[detect]
+        N252[dvi]
+        N253[fontmap]
+        N254[host]
+        N255[index]
+        N256[preamble]
+        N257[...8 more]
     end
 
     subgraph Vcd
-        N247[backend-json]
-        N248[backend-pdf]
-        N249[backend-png]
-        N250[backend-svg]
-        N251[index]
-        N252[reader]
-        N253[render]
-        N254[sample]
-        N255[structure]
+        N258[backend-json]
+        N259[backend-pdf]
+        N260[backend-png]
+        N261[backend-svg]
+        N262[index]
+        N263[reader]
+        N264[render]
+        N265[sample]
+        N266[structure]
     end
 
     subgraph Wavedrom
-        N256[annotations]
-        N257[backend-pdf]
-        N258[backend-png]
-        N259[backend-svg]
-        N260[draw]
-        N261[index]
-        N262[overlay]
-        N263[reader]
-        N264[render]
+        N267[annotations]
+        N268[backend-pdf]
+        N269[backend-png]
+        N270[backend-svg]
+        N271[draw]
+        N272[index]
+        N273[overlay]
+        N274[reader]
+        N275[render]
     end
 
     subgraph Worker
-        N265[entry]
-        N266[heap-flags]
-        N267[protocol]
-        N268[run]
-        N269[thrown]
-        N270[wasm-limit]
+        N276[entry]
+        N277[heap-flags]
+        N278[protocol]
+        N279[run]
+        N280[thrown]
+        N281[wasm-limit]
     end
 
     subgraph Xml
-        N271[strict]
+        N282[strict]
     end
 
     subgraph Trials/t1-graph
-        N272[compare-layout.mjs]
-        N273[make-sources.mjs]
-        N274[measure.mjs]
+        N283[compare-layout.mjs]
+        N284[make-sources.mjs]
+        N285[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N275[measure.mjs]
+        N286[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N276[index.cjs]
+        N287[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N277[pinned.js]
-        N278[measure.mjs]
+        N288[pinned.js]
+        N289[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N152
     N11 --> N112
-    N11 --> N267
+    N11 --> N278
     N11 --> N18
     N12 --> N106
     N12 --> N112
-    N12 --> N267
+    N12 --> N278
     N12 --> N18
-    N13 --> N267
+    N13 --> N278
     N13 --> N112
     N13 --> N18
-    N14 --> N271
+    N14 --> N282
     N14 --> N17
     N15 --> N112
     N15 --> N17
-    N16 --> N271
+    N16 --> N282
     N16 --> N17
     N16 --> N14
     N16 --> N19
@@ -6761,42 +6983,43 @@ graph TD
     N16 --> N18
     N17 --> N5
     N17 --> N14
-    N17 --> N271
+    N17 --> N282
     N18 --> N108
-    N18 --> N225
+    N18 --> N236
     N18 --> N15
     N18 --> N17
     N18 --> N19
-    N19 --> N225
+    N19 --> N236
     N19 --> N14
     N19 --> N17
-    N20 --> N267
+    N20 --> N278
     N20 --> N27
-    N21 --> N267
+    N21 --> N278
     N21 --> N27
     N22 --> N106
     N22 --> N112
     N22 --> N5
     N22 --> N152
     N22 --> N154
-    N22 --> N267
+    N22 --> N278
     N22 --> N27
     N22 --> N107
     N22 --> N151
     N22 --> N143
-    N22 --> N238
-    N22 --> N204
+    N22 --> N249
+    N22 --> N215
     N22 --> N45
-    N22 --> N229
-    N22 --> N259
-    N22 --> N250
+    N22 --> N240
+    N22 --> N270
+    N22 --> N261
     N22 --> N13
-    N22 --> N216
+    N22 --> N227
     N22 --> N54
-    N22 --> N195
+    N22 --> N174
+    N22 --> N206
     N22 --> N64
     N22 --> N139
-    N22 --> N184
+    N22 --> N195
     N22 --> N96
     N22 --> N74
     N23 --> N5
@@ -6806,12 +7029,11 @@ graph TD
     N26 --> N25
     N27 --> N5
     N31 --> N5
-    N31 --> N224
-    N31 --> N267
+    N31 --> N235
+    N31 --> N278
     N31 --> N35
     N31 --> N36
     N31 --> N37
-    N32 --> N5
 ```
 
 ---
@@ -6821,17 +7043,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 918 |
-| Subsystems | 37 |
-| Total Lines of Code | 134125 |
-| Total Exports | 2897 |
-| Total Re-exports | 812 |
+| Total Source Files | 936 |
+| Subsystems | 38 |
+| Total Lines of Code | 137242 |
+| Total Exports | 2980 |
+| Total Re-exports | 850 |
 | Total Classes | 13 |
-| Total Interfaces | 478 |
-| Total Functions | 1018 |
+| Total Interfaces | 491 |
+| Total Functions | 1031 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 358 |
+| Type-only Imports | 366 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

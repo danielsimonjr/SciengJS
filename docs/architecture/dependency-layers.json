@@ -459,6 +459,9 @@
         "exports": [
           "LINEAR_UNITS",
           "SYSML_VIEWS",
+          "MODELICA_VIEWS",
+          "MODELICA_LAYOUTS",
+          "MODELICA_CLASS_MAX",
           "NEWICK_LAYOUTS",
           "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
@@ -484,6 +487,9 @@
         "constants": [
           "LINEAR_UNITS",
           "SYSML_VIEWS",
+          "MODELICA_VIEWS",
+          "MODELICA_LAYOUTS",
+          "MODELICA_CLASS_MAX",
           "NEWICK_LAYOUTS",
           "GEOJSON_PROJECTIONS",
           "TITLE_MAX",
@@ -1458,6 +1464,12 @@
           },
           {
             "file": "../cmmn/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../modelica/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2917,6 +2929,12 @@
           },
           {
             "file": "../cmmn/model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../modelica/parse.ts",
             "imports": [
               "*"
             ]
@@ -13450,6 +13468,655 @@
         ]
       }
     },
+    "modelica": {
+      "src/modelica/annotation.ts": {
+        "description": "The bounded reader of the placement of a component. It reads the tokens of one annotation and takes number literals",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./tokens.ts",
+            "imports": [
+              "Token"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_PLACEMENT_VALUE",
+          "UNREADABLE",
+          "readPlacement"
+        ],
+        "interfaces": [
+          "Placement"
+        ],
+        "functions": [
+          "readPlacement"
+        ],
+        "constants": [
+          "MAX_PLACEMENT_VALUE",
+          "UNREADABLE"
+        ]
+      },
+      "src/modelica/backend-json.ts": {
+        "description": "Renders one Modelica source to json: the graph schema, with the graph of the selected view. The options are those",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./parse.ts",
+            "imports": [
+              "parseModelica"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "modelicaToGraph",
+              "readModelicaOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/modelica/backend-pdf.ts": {
+        "description": "backend-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/modelica/backend-png.ts": {
+        "description": "Renders one Modelica source to PNG: the SVG of the view, then the raster stage. The option scale multiplies the pixel",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/modelica/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderModelicaSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/modelica/dot.ts": {
+        "description": "The DOT writer of the Modelica stage. Each identifier of the DOT text is a number that the engine makes. Each text",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "escapeDot",
+              "escapeRecord"
+            ]
+          },
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "GraphNode",
+              "GraphStructure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./layout.ts",
+            "imports": [
+              "placementFactor",
+              "PlacedBox"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "OVERLAP_WARNING",
+          "modelicaToDot"
+        ],
+        "interfaces": [
+          "ModelicaDot"
+        ],
+        "functions": [
+          "modelicaToDot"
+        ],
+        "constants": [
+          "OVERLAP_WARNING"
+        ]
+      },
+      "src/modelica/index.ts": {
+        "description": "The public surface of the Modelica stage. The surface holds the tokenizer, the parser of the design subset, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./tokens.ts",
+            "imports": [
+              "tokenize",
+              "stringValue",
+              "KEYWORDS",
+              "MAX_MODELICA_NAME",
+              "MAX_MODELICA_TOKENS",
+              "Token",
+              "TokenKind"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./parse.ts",
+            "imports": [
+              "parseModelica",
+              "CLASS_KINDS",
+              "MAX_MODELICA_PATH",
+              "MAX_MODELICA_TEXT",
+              "ModelicaModel",
+              "ModelicaClass",
+              "ModelicaKind",
+              "ModelicaComponent",
+              "ModelicaConnect",
+              "ModelicaReference",
+              "ModelicaExtends"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./annotation.ts",
+            "imports": [
+              "readPlacement",
+              "MAX_PLACEMENT_VALUE",
+              "UNREADABLE",
+              "Placement"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "readModelicaOptions",
+              "modelicaToGraph",
+              "MAX_MODELICA_NODES",
+              "MAX_MODELICA_EDGES",
+              "ModelicaOptions",
+              "ModelicaView",
+              "ModelicaLayout",
+              "ModelicaGraph"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "modelicaToDot",
+              "OVERLAP_WARNING",
+              "ModelicaDot"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./layout.ts",
+            "imports": [
+              "placementFactor",
+              "MAX_DRAWING_SIDE",
+              "PlacedBox"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderModelicaSvg",
+              "ModelicaSvg"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "tokenize",
+          "stringValue",
+          "KEYWORDS",
+          "MAX_MODELICA_NAME",
+          "MAX_MODELICA_TOKENS",
+          "Token",
+          "TokenKind",
+          "parseModelica",
+          "CLASS_KINDS",
+          "MAX_MODELICA_PATH",
+          "MAX_MODELICA_TEXT",
+          "ModelicaModel",
+          "ModelicaClass",
+          "ModelicaKind",
+          "ModelicaComponent",
+          "ModelicaConnect",
+          "ModelicaReference",
+          "ModelicaExtends",
+          "readPlacement",
+          "MAX_PLACEMENT_VALUE",
+          "UNREADABLE",
+          "Placement",
+          "readModelicaOptions",
+          "modelicaToGraph",
+          "MAX_MODELICA_NODES",
+          "MAX_MODELICA_EDGES",
+          "ModelicaOptions",
+          "ModelicaView",
+          "ModelicaLayout",
+          "ModelicaGraph",
+          "modelicaToDot",
+          "OVERLAP_WARNING",
+          "ModelicaDot",
+          "placementFactor",
+          "MAX_DRAWING_SIDE",
+          "PlacedBox",
+          "renderModelicaSvg",
+          "ModelicaSvg"
+        ],
+        "reExported": [
+          "tokenize",
+          "stringValue",
+          "KEYWORDS",
+          "MAX_MODELICA_NAME",
+          "MAX_MODELICA_TOKENS",
+          "Token",
+          "TokenKind",
+          "parseModelica",
+          "CLASS_KINDS",
+          "MAX_MODELICA_PATH",
+          "MAX_MODELICA_TEXT",
+          "ModelicaModel",
+          "ModelicaClass",
+          "ModelicaKind",
+          "ModelicaComponent",
+          "ModelicaConnect",
+          "ModelicaReference",
+          "ModelicaExtends",
+          "readPlacement",
+          "MAX_PLACEMENT_VALUE",
+          "UNREADABLE",
+          "Placement",
+          "readModelicaOptions",
+          "modelicaToGraph",
+          "MAX_MODELICA_NODES",
+          "MAX_MODELICA_EDGES",
+          "ModelicaOptions",
+          "ModelicaView",
+          "ModelicaLayout",
+          "ModelicaGraph",
+          "modelicaToDot",
+          "OVERLAP_WARNING",
+          "ModelicaDot",
+          "placementFactor",
+          "MAX_DRAWING_SIDE",
+          "PlacedBox",
+          "renderModelicaSvg",
+          "ModelicaSvg"
+        ]
+      },
+      "src/modelica/layout.ts": {
+        "description": "The scale of the placement layout. The layout multiplies each centre of the source by one factor, so the positions",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_DRAWING_SIDE",
+          "placementFactor"
+        ],
+        "interfaces": [
+          "PlacedBox"
+        ],
+        "functions": [
+          "placementFactor"
+        ],
+        "constants": [
+          "MAX_DRAWING_SIDE"
+        ]
+      },
+      "src/modelica/parse.ts": {
+        "description": "The parser of the Modelica stage. It reads the subset of the design: the classes, the component clauses, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "MODELICA_CLASS_MAX"
+            ]
+          },
+          {
+            "file": "./annotation.ts",
+            "imports": [
+              "readPlacement",
+              "UNREADABLE",
+              "Placement"
+            ]
+          },
+          {
+            "file": "./tokens.ts",
+            "imports": [
+              "MAX_MODELICA_TOKENS",
+              "stringValue",
+              "tokenize",
+              "Token"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_MODELICA_TEXT",
+          "MAX_MODELICA_PATH",
+          "CLASS_KINDS",
+          "parseModelica"
+        ],
+        "interfaces": [
+          "ModelicaComponent",
+          "ModelicaReference",
+          "ModelicaConnect",
+          "ModelicaExtends",
+          "ModelicaClass",
+          "ModelicaModel"
+        ],
+        "functions": [
+          "parseModelica"
+        ],
+        "constants": [
+          "MAX_MODELICA_TEXT",
+          "MAX_MODELICA_PATH",
+          "CLASS_KINDS"
+        ]
+      },
+      "src/modelica/render.ts": {
+        "description": "Renders one Modelica source to SVG: the options, the parser, the graph of the view, the DOT writer, then the graph",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "modelicaToDot"
+            ]
+          },
+          {
+            "file": "./parse.ts",
+            "imports": [
+              "parseModelica"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "modelicaToGraph",
+              "readModelicaOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderModelicaSvg"
+        ],
+        "interfaces": [
+          "ModelicaSvg"
+        ],
+        "functions": [
+          "renderModelicaSvg"
+        ]
+      },
+      "src/modelica/structure.ts": {
+        "description": "The views of the Modelica stage. Each view is a graph of the `graph` schema. The DOT writer draws that graph, and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "MODELICA_CLASS_MAX",
+              "MODELICA_LAYOUTS",
+              "MODELICA_VIEWS"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphNode",
+              "GraphStructure"
+            ]
+          },
+          {
+            "file": "./parse.ts",
+            "imports": [
+              "ModelicaClass",
+              "ModelicaComponent",
+              "ModelicaModel",
+              "ModelicaReference"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_MODELICA_NODES",
+          "MAX_MODELICA_EDGES",
+          "readModelicaOptions",
+          "modelicaToGraph"
+        ],
+        "interfaces": [
+          "ModelicaOptions",
+          "ModelicaGraph"
+        ],
+        "functions": [
+          "readModelicaOptions",
+          "modelicaToGraph"
+        ],
+        "constants": [
+          "MAX_MODELICA_NODES",
+          "MAX_MODELICA_EDGES"
+        ]
+      },
+      "src/modelica/tokens.ts": {
+        "description": "The tokenizer of the Modelica stage. It reads the source one time. It checks that the brackets are balanced, so the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_MODELICA_TOKENS",
+          "MAX_MODELICA_NAME",
+          "KEYWORDS",
+          "stringValue",
+          "tokenize"
+        ],
+        "interfaces": [
+          "Token"
+        ],
+        "functions": [
+          "stringValue",
+          "tokenize"
+        ],
+        "constants": [
+          "MAX_MODELICA_TOKENS",
+          "MAX_MODELICA_NAME",
+          "KEYWORDS"
+        ]
+      }
+    },
     "molecule": {
       "src/molecule/backend-json.ts": {
         "description": "The molecule schema of one molecule: each atom of the source, the bonds and the counts. The explicit bonds of the",
@@ -20285,6 +20952,23 @@
         "src/mesh/viewer.ts",
         "src/mesh/wall-clearance.ts",
         "src/mesh/zip.ts"
+      ]
+    },
+    {
+      "name": "Modelica",
+      "files": [
+        "src/modelica/annotation.ts",
+        "src/modelica/backend-json.ts",
+        "src/modelica/backend-pdf.ts",
+        "src/modelica/backend-png.ts",
+        "src/modelica/backend-svg.ts",
+        "src/modelica/dot.ts",
+        "src/modelica/index.ts",
+        "src/modelica/layout.ts",
+        "src/modelica/parse.ts",
+        "src/modelica/render.ts",
+        "src/modelica/structure.ts",
+        "src/modelica/tokens.ts"
       ]
     },
     {

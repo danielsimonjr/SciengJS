@@ -77,6 +77,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   bpmn: () => text("bpmn/order.bpmn"),
   scxml: () => text("scxml/nested.scxml"),
   cmmn: () => text("cmmn/claim.cmmn"),
+  modelica: () => text("modelica/skipped.mo"),
   touchstone: () => text("touchstone/filter-ma.snp"),
   newick: () => text("newick/lengths.nwk"),
   dmn: () => text("dmn/loan.dmn"),

@@ -48,6 +48,13 @@ export const LINEAR_UNITS = ["millimeter", "centimeter", "meter", "inch", "foot"
 /** The views of a SysML render. */
 export const SYSML_VIEWS = ["bdd", "ibd", "requirements"] as const;
 
+/** The views of a Modelica render. */
+export const MODELICA_VIEWS = ["connections", "inheritance", "package"] as const;
+/** The layouts of the connection view of a Modelica render. */
+export const MODELICA_LAYOUTS = ["auto", "placement"] as const;
+/** The longest value of the option `class` of a Modelica render, in characters. A full class name has the same limit. */
+export const MODELICA_CLASS_MAX = 1024;
+
 /** The layouts of a Newick tree. */
 export const NEWICK_LAYOUTS = ["rectangular", "cladogram"] as const;
 
@@ -98,6 +105,11 @@ const SYSML = {
   view: oneOf(SYSML_VIEWS, "The view to draw."),
   root: str(1, undefined, "The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it."),
   lenient: LENIENT,
+} as const;
+const MODELICA = {
+  class: str(1, MODELICA_CLASS_MAX, "The full name of the class that the view `connections` draws, for example `Plant.Tank`. The default is the first class with a `connect`."),
+  view: oneOf(MODELICA_VIEWS, "The view to draw. The default is `connections`."),
+  layout: oneOf(MODELICA_LAYOUTS, "The layout of the view `connections`. `placement` puts each component at the position of its annotation. The default is `auto`."),
 } as const;
 const NEWICK = {
   layout: oneOf(NEWICK_LAYOUTS, "The layout of the tree. `rectangular` draws each branch at the scale of its length. `cladogram` puts each leaf at the same position. The default is `rectangular`."),
@@ -328,6 +340,12 @@ export const OPTION_TABLE = freezeDeep({
   "cmmn:jpeg": IMAGE,
   "cmmn:pdf": NONE,
   "cmmn:json": NONE,
+  "modelica:svg": MODELICA,
+  "modelica:png": { ...MODELICA, scale: SCALE_CAPPED },
+  "modelica:webp": { ...MODELICA, ...IMAGE },
+  "modelica:jpeg": { ...MODELICA, ...IMAGE },
+  "modelica:pdf": MODELICA,
+  "modelica:json": MODELICA,
   "touchstone:svg": TOUCHSTONE,
   "touchstone:png": { ...TOUCHSTONE, scale: SCALE },
   "touchstone:webp": { ...TOUCHSTONE, ...IMAGE },

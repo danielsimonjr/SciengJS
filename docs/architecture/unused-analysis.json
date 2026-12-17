@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 136,
-    "unreferencedAnywhereCount": 5,
-    "referencedInModuleCount": 131,
+    "unusedExportCount": 139,
+    "unreferencedAnywhereCount": 6,
+    "referencedInModuleCount": 133,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -24,6 +24,9 @@
       "render"
     ],
     "src/markdown/backend-html.ts": [
+      "render"
+    ],
+    "src/modelica/backend-json.ts": [
       "render"
     ],
     "src/tex/backend-pdf.ts": [
@@ -42,6 +45,9 @@
     },
     "src/markdown/backend-html.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/markdown/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
+    },
+    "src/modelica/backend-json.ts": {
+      "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modelica/backend-json.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
     "src/tex/backend-pdf.ts": {
       "render": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tex/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
@@ -237,6 +243,12 @@
     ],
     "src/mesh/zip.ts": [
       "ZipEntry"
+    ],
+    "src/modelica/backend-pdf.ts": [
+      "render"
+    ],
+    "src/modelica/backend-png.ts": [
+      "render"
     ],
     "src/molecule/bonds.ts": [
       "MIN_CELL"

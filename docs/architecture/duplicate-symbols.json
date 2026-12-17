@@ -2,18 +2,18 @@
   "note": "`duplicates` groups the names OWN-exported by >=2 'src' files, by name only, with no classification. `runtime` and `types` hold depgraph's classified lists of the same kind of names (see classificationNote); only TRUE_DUPLICATE entries there are merge targets.",
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
-    "duplicateCount": 9,
-    "totalSymbols": 1512,
-    "runtimeDuplicates": 6,
-    "typeDuplicates": 2,
+    "duplicateCount": 12,
+    "totalSymbols": 1550,
+    "runtimeDuplicates": 7,
+    "typeDuplicates": 4,
     "runtimeByTag": {
-      "TRUE_DUPLICATE": 6,
+      "TRUE_DUPLICATE": 7,
       "DISPATCH_VARIANT": 0,
       "ALIAS_DELEGATION": 0,
       "ALLOWLISTED": 0
     },
     "typeByTag": {
-      "TRUE_DUPLICATE": 2,
+      "TRUE_DUPLICATE": 4,
       "DISPATCH_VARIANT": 0,
       "ALIAS_DELEGATION": 0,
       "ALLOWLISTED": 0
@@ -39,6 +39,14 @@
     "SolidNode": [
       "src/mesh/cad-document.ts",
       "src/structure/types.ts"
+    ],
+    "Token": [
+      "src/modelica/tokens.ts",
+      "src/sysml/tokens.ts"
+    ],
+    "TokenKind": [
+      "src/modelica/tokens.ts",
+      "src/sysml/tokens.ts"
     ],
     "check": [
       "src/check/backend.ts",
@@ -119,6 +127,10 @@
       "src/mesh/backend-svg.ts",
       "src/mesh/backend-usda.ts",
       "src/mesh/backend-usdz.ts",
+      "src/modelica/backend-json.ts",
+      "src/modelica/backend-pdf.ts",
+      "src/modelica/backend-png.ts",
+      "src/modelica/backend-svg.ts",
       "src/molecule/backend-json.ts",
       "src/network/backend-json.ts",
       "src/network/backend-pdf.ts",
@@ -151,6 +163,10 @@
       "src/wavedrom/backend-pdf.ts",
       "src/wavedrom/backend-png.ts",
       "src/wavedrom/backend-svg.ts"
+    ],
+    "tokenize": [
+      "src/modelica/tokens.ts",
+      "src/sysml/tokens.ts"
     ]
   },
   "runtime": [
@@ -555,6 +571,30 @@
           "tag": "PLAIN"
         },
         {
+          "file": "src/modelica/backend-json.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/modelica/backend-pdf.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/modelica/backend-png.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/modelica/backend-svg.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
           "file": "src/molecule/backend-json.ts",
           "package": "unknown",
           "public": true,
@@ -849,6 +889,26 @@
       ],
       "canonicalHint": "AMBIGUOUS",
       "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "tokenize",
+      "category": "function",
+      "definers": [
+        {
+          "file": "src/modelica/tokens.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/sysml/tokens.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
     }
   ],
   "types": [
@@ -884,6 +944,46 @@
         },
         {
           "file": "src/structure/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "Token",
+      "category": "interface",
+      "definers": [
+        {
+          "file": "src/modelica/tokens.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/sysml/tokens.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "TokenKind",
+      "category": "type",
+      "definers": [
+        {
+          "file": "src/modelica/tokens.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/sysml/tokens.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"

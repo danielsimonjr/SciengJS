@@ -1,11 +1,11 @@
 {
-  "totalFiles": 918,
+  "totalFiles": 936,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 350,
+    "build-entry": 362,
     "test-only": 0,
     "orphan": 7,
-    "test": 513,
+    "test": 519,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 357,
-    "tests": 513
+    "src": 369,
+    "tests": 519
   },
   "byPackage": {
-    "(root)": 568,
-    "@danielsimonjr/sciengjs": 350
+    "(root)": 574,
+    "@danielsimonjr/sciengjs": 362
   },
   "files": [
     {
@@ -187,7 +187,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 74
+      "loc": 75
     },
     {
       "file": "src/browser/cdp.ts",
@@ -355,7 +355,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 317
+      "loc": 324
     },
     {
       "file": "src/chem/backend-json.ts",
@@ -1660,6 +1660,90 @@
       "loc": 110
     },
     {
+      "file": "src/modelica/annotation.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 105
+    },
+    {
+      "file": "src/modelica/backend-json.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 18
+    },
+    {
+      "file": "src/modelica/backend-pdf.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 11
+    },
+    {
+      "file": "src/modelica/backend-png.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 12
+    },
+    {
+      "file": "src/modelica/backend-svg.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 9
+    },
+    {
+      "file": "src/modelica/dot.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 107
+    },
+    {
+      "file": "src/modelica/index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 33
+    },
+    {
+      "file": "src/modelica/layout.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 43
+    },
+    {
+      "file": "src/modelica/parse.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 589
+    },
+    {
+      "file": "src/modelica/render.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 26
+    },
+    {
+      "file": "src/modelica/structure.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 221
+    },
+    {
+      "file": "src/modelica/tokens.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 213
+    },
+    {
       "file": "src/molecule/backend-json.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1909,14 +1993,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 622
+      "loc": 640
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 375
+      "loc": 381
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -2042,7 +2126,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 366
+      "loc": 372
     },
     {
       "file": "src/sarif.ts",
@@ -2357,7 +2441,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 160
+      "loc": 161
     },
     {
       "file": "src/vcd/backend-json.ts",
@@ -2668,6 +2752,13 @@
       "loc": 23
     },
     {
+      "file": "test/corpus/regenerate-modelica.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 18
+    },
+    {
       "file": "test/corpus/regenerate-molecule.ts",
       "package": "(root)",
       "area": "tests",
@@ -2833,7 +2924,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 224
+      "loc": 225
     },
     {
       "file": "test/integration/ipynb-pdf.test.ts",
@@ -2910,7 +3001,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 98
+      "loc": 99
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -3372,7 +3463,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 702
+      "loc": 713
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3491,7 +3582,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 260
+      "loc": 262
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -3932,7 +4023,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 298
+      "loc": 306
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -4324,7 +4415,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 123
+      "loc": 124
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -5188,6 +5279,41 @@
       "loc": 166
     },
     {
+      "file": "test/unit/modelica-backends.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 303
+    },
+    {
+      "file": "test/unit/modelica-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 86
+    },
+    {
+      "file": "test/unit/modelica-parse.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 568
+    },
+    {
+      "file": "test/unit/modelica-tokens.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 249
+    },
+    {
+      "file": "test/unit/modelica-views.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 413
+    },
+    {
       "file": "test/unit/molecule-backends.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -5255,7 +5381,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 202
+      "loc": 203
     },
     {
       "file": "test/unit/network-backends.test.ts",
@@ -5381,7 +5507,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 489
+      "loc": 496
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -5612,7 +5738,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 132
+      "loc": 133
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -5689,7 +5815,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 204
+      "loc": 205
     },
     {
       "file": "test/unit/structure-json.test.ts",
@@ -5731,7 +5857,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 391
+      "loc": 411
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",

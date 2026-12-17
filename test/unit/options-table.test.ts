@@ -10,6 +10,7 @@ const SIZE = ["height", "scale", "width"];
 const MESH = ["linearUnit"];
 const SYSML = ["lenient", "root", "view"];
 const NETWORK = ["label", "layout", "rankdir"];
+const MODELICA = ["class", "layout", "view"];
 const TABLE = ["header", "title", "type", "x", "y"];
 const TOUCHSTONE = ["params", "ports", "title", "view"];
 const CDF = ["time", "title", "x", "y"];
@@ -124,6 +125,12 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "cmmn:jpeg": ["scale", "quality"],
   "cmmn:pdf": [],
   "cmmn:json": [],
+  "modelica:svg": MODELICA,
+  "modelica:png": [...MODELICA, "scale"],
+  "modelica:webp": [...MODELICA, "scale", "quality"],
+  "modelica:jpeg": [...MODELICA, "scale", "quality"],
+  "modelica:pdf": MODELICA,
+  "modelica:json": MODELICA,
   "touchstone:svg": TOUCHSTONE,
   "touchstone:png": [...TOUCHSTONE, "scale"],
   "touchstone:webp": [...TOUCHSTONE, "scale", "quality"],

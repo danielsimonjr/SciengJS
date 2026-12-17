@@ -48,6 +48,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   bpmn: { folders: ["bpmn"], extension: ".bpmn", expect: SVG },
   scxml: { folders: ["scxml"], extension: ".scxml", expect: SVG },
   cmmn: { folders: ["cmmn"], extension: ".cmmn", expect: SVG },
+  modelica: { folders: ["modelica"], extension: ".mo", expect: SVG },
   touchstone: { folders: ["touchstone"], extension: ".snp", expect: SVG },
   newick: { folders: ["newick"], extension: ".nwk", expect: SVG },
   dmn: { folders: ["dmn"], extension: ".dmn", expect: SVG },
