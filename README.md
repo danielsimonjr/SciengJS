@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 33 input types, 15 output formats and 214 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 33 input types, 15 output formats and 216 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -68,7 +68,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `scxml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `newick` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `dmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `dmn` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `md` |
 | `mathml` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `graphml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `gexf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
@@ -192,6 +192,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `html:md` | `browser` | true or false | Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run. |
 | `ipynb:html`, `ipynb:pdf`, `ipynb:md` | `code` | true or false | Shows the code cells. The default is true. With false, the result holds the text and the outputs only. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `columns` | a whole number from 1 to 8 | The number of columns of a grid. With it, the image is a grid of the first 64 records. |
+| `dmn:json`, `dmn:md` | `decision` | a string of 1 to 256 characters | The `id` of the one decision whose table the output holds. The default is each decision table of the file. |
 | `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `decision` | a string of 1 to 256 characters | The `id` of the decision whose table the engine draws. |
 | `html:md` | `downloadImages` | true or false | Saves each image as an asset. The download follows the network rules of the configuration. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `from` | a whole number from 0 to 9007199254740991 | The first time of the window, in the time units of the dump. The default is the first time of the dump. |
@@ -366,6 +367,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 | `waveform` | `vcd` | `timescale`, `scopes` (a flat list with parents), `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`: for each unit of the file its `kind`, `bitpix`, `axes`, `dataBytes` and header `cards` |
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` (the count of each geometry type) |
+| `decision` | `dmn` | `nodes` and `edges` (the requirements graph), and `tables`: each decision table with its hit policy, columns and rules |
 
 - A field that the source does not give is absent. A field named `line` is the source line of the item.
 - A DOT subgraph is one group. The engine reads the graph through Graphviz with no layout, and maps the result to the schema.
@@ -373,13 +375,14 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - A Mermaid type of the browser stage, for example `flowchart`, rejects with `E_UNSUPPORTED`.
 - An SCXML source gives each state as a node and each transition as an edge. A compound state is also a group. The section "SCXML" gives the fields.
 - The `tree` output gives the root first and a parent before its children. `children` holds the positions of the children in the list.
+- The `decision` output gives each expression of a decision table as text. The section "DMN" shows the fields.
 - The `fits` output reads the headers only. A card has a `keyword`, and a `value` and a `comment` when the file gives them.
 - The `solid` output builds the solid, and gives its bounding box in millimeters, its volume and its surface area.
 - The `records` output gives each record of an SD file. A data field has a `name`, a `value` and a `line`. The toolkit does not load.
 - The `waveform` output gives the scope tree of a VCD dump and the sample of the selected window. The options are those of the drawing.
 - Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The files are the subpaths `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json`, `schemas/solid.schema.json`, `schemas/tree.schema.json` and `schemas/records.schema.json` of the package. The seventh file is `schemas/waveform.schema.json`. The file `schemas/fits.schema.json` is also a subpath of the package. The package also ships `schemas/map.schema.json`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`, and the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure` and `MapStructure`.
+The package ships each schema as a JSON Schema file (draft 2020-12). The files are the subpaths `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json`, `schemas/solid.schema.json`, `schemas/tree.schema.json` and `schemas/records.schema.json` of the package. The seventh file is `schemas/waveform.schema.json`. The file `schemas/fits.schema.json` is also a subpath of the package. The package also ships `schemas/map.schema.json` and `schemas/decision.schema.json`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`, and the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `MapStructure` and `DecisionStructure`.
 
 The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 
@@ -551,7 +554,7 @@ Use it when you read a BPMN 2.0 file into a model for your own tool, or when you
 import { drawDmnTable, readDmn, renderDmnSvg } from "@danielsimonjr/sciengjs/dmn";
 ```
 
-Main exports: `renderDmnSvg`, `readDmn`, `dmnToDot`, `drawDmnTable`, `readDmnOptions` and `wrapCell`.
+Main exports: `renderDmnSvg`, `readDmn`, `dmnToDot`, `drawDmnTable`, `readDmnOptions`, `wrapCell`, `dmnToStructure`, `writeDmnMarkdown` and `escapeDmnMarkdown`.
 
 Use it when you read a DMN file into a model for your own tool, or when you draw a decision table without the worker. `readDmn` gives a `DmnModel` with the nodes, the requirements and each decision table. `renderDmnSvg` takes the options `decision` and `view`.
 
@@ -1266,7 +1269,7 @@ const { bytes, warnings } = await render({ type: "scxml", source, format: "svg" 
 
 ## DMN
 
-The `dmn` input draws a DMN decision model. The output formats are `svg`, `png`, `webp`, `jpeg` and `pdf`. A DMN file has two views: the decision requirements diagram, and the decision table of a decision.
+The `dmn` input draws a DMN decision model. The picture formats are `svg`, `png`, `webp`, `jpeg` and `pdf`. The data formats are `json` and `md`. A DMN file has two views: the decision requirements diagram, and the decision table of a decision.
 
 ```js
 import { render } from "@danielsimonjr/sciengjs";
@@ -1286,6 +1289,28 @@ const source = `<?xml version="1.0" encoding="UTF-8"?>
 </definitions>`;
 const table = await render({ type: "dmn", source, format: "svg" }, {});
 const diagram = await render({ type: "dmn", source, format: "svg", options: { view: "diagram" } }, {});
+const data = await render({ type: "dmn", source, format: "json" }, {});
+const document = await render({ type: "dmn", source, format: "md" }, {});
+console.log(new TextDecoder().decode(document.bytes));
+```
+
+The `md` output of this source is:
+
+```md
+# Discount
+
+## Discount rate
+
+Hit policy: FIRST
+
+| # | in: Total (order.total) | out: Rate (rate) |
+|---|---|---|
+| 1 | > 1000 | 0.1 |
+| 2 | - | 0 |
+
+## Requirements
+
+- decision Discount rate requires input data Order (information)
 ```
 
 - The engine reads DMN 1.1, DMN 1.2 and DMN 1.3. It reads an element by its namespace, so each prefix is permitted.
@@ -1305,6 +1330,22 @@ const diagram = await render({ type: "dmn", source, format: "svg", options: { vi
 - This release does not draw decision services, text annotations and the logic of a decision that is not a decision table. Each gives a warning. The engine does not use the diagram positions of the file.
 - The XML reader is the reader of the `bpmn` input. A DOCTYPE and an entity declaration reject with `E_INPUT`.
 - A `png` takes the option `scale`. A `pdf`, a `webp` and a `jpeg` need the browser stage.
+
+The data outputs `json` and `md` use the same reader, the same limits of a table and the same rejections. They load no graph engine.
+
+- The `json` output is the `decision` schema. `nodes` holds each node with its `name`, its `kind` and its `id` when the file gives one.
+- The `kind` of a node is `decision`, `inputData`, `businessKnowledgeModel` or `knowledgeSource`.
+- `edges` holds each requirement with `source`, `target` and `kind`. The kind is `information`, `knowledge` or `authority`.
+- `source` and `target` are positions in `nodes`, from 0. The source is the node that is necessary.
+- `tables` holds each decision table: `node`, `hitPolicy`, `aggregation`, `inputs`, `outputs`, `annotations` and `rules`.
+- An input has `label`, `expression` and `typeRef`. An output has `label`, `name` and `typeRef`. An empty text is absent.
+- A rule has `inputs`, `outputs` and `annotations`. Each entry is the text of the file, and the engine never evaluates it.
+- The `md` output is a Markdown document: a heading with the name of the file, then one pipe table for each decision table.
+- A header cell starts with `in`, `out` or `note`, because Markdown has one header row. The last section lists the requirements.
+- A text of the file cannot write markup into the document. A backslash goes before each of ``\ ` * _ [ ] < | & ~ #``.
+- A line end of a cell becomes a space. The document holds no raw HTML.
+- The two outputs take the option `decision` only. With it, the output holds the table of that one decision.
+- With the option, the `json` output still holds the whole graph. The `md` output lists the requirements of that decision only.
 
 ## GraphML and GEXF
 
@@ -1654,7 +1695,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |
 | BPMN 2.0 process diagrams | bpmn, graph | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Pools, lanes, message flows and the positions of the file: not released yet |
-| DMN decision models | dmn, graph | the requirements diagram and the decision table to svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. The outputs json and md, and DMN 1.4 and 1.5: not released yet |
+| DMN decision models | dmn, graph | the requirements diagram and the decision table to svg, png, webp, jpeg, pdf, json and md: not released yet; pdf, webp and jpeg need the browser stage. DMN 1.4 and 1.5: not released yet |
 | GraphML and GEXF network graphs | network, graph | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage |
 | SCXML state charts | scxml, graph | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The run of a chart and the data model: not planned |
 | Chemical structures (SMILES, Molfile) | chem (`openchemlib`) | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage |

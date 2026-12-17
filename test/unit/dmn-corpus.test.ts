@@ -4,7 +4,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DMN_NAMESPACES, readDmn } from "../../src/dmn/model.ts";
+import { render as renderJson } from "../../src/dmn/backend-json.ts";
+import { render as renderMd } from "../../src/dmn/backend-md.ts";
 import { renderDmnSvg } from "../../src/dmn/render.ts";
+import { STRUCTURE_SCHEMAS } from "../../src/structure/schemas.ts";
+import type { WorkerJob } from "../../src/worker/protocol.ts";
+import { undeclaredFields, validate, type Schema } from "../support/json-schema.ts";
+import { testSettings } from "../support/settings.ts";
 import { compareSvg } from "../support/svg-compare.ts";
 
 const CORPUS = fileURLToPath(new URL("../corpus/dmn", import.meta.url));
@@ -69,6 +75,54 @@ describe("dmn corpus", () => {
       });
     }
   }
+
+  /** The data outputs of the corpus: the default output of each source, and each extra view with the option decision. */
+  const data = Object.entries(expected).flatMap(([file, entry]): [string, string, Record<string, unknown>][] => [
+    [file, file.replace(/\.dmn$/, ".expected"), {}],
+    ...Object.entries(entry.extra ?? {})
+      .filter(([, options]) => typeof options.decision === "string")
+      .map(([image, options]): [string, string, Record<string, unknown>] => [file, image.replace(/\.svg$/, ""), options]),
+  ]);
+  const job = (format: "json" | "md", file: string, options: Record<string, unknown>): WorkerJob["request"] => ({ type: "dmn", format, source: read(file), options, settings: testSettings() });
+
+  test("each expected json file and each expected md file has a source", () => {
+    const files = readdirSync(CORPUS).filter((file) => file.endsWith(".expected.json") || file.endsWith(".expected.md")).sort();
+    expect(files).toEqual(data.flatMap(([, stem]) => [`${stem}.json`, `${stem}.md`]).sort());
+    expect(data.length).toBe(7);
+  });
+
+  for (const [file, stem, options] of data) {
+    test(`${stem}.json: the json output with ${JSON.stringify(options)} is the expected file, and it agrees with the schema`, async () => {
+      const out = await renderJson(job("json", file, options));
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(out.bytes);
+      expect(text).toBe(read(`${stem}.json`));
+      const value = JSON.parse(text) as { nodes: unknown[]; edges: unknown[]; tables: unknown[] };
+      expect(validate(STRUCTURE_SCHEMAS.decision as Schema, value)).toEqual([]);
+      expect(undeclaredFields(STRUCTURE_SCHEMAS.decision as Schema, value)).toEqual([]);
+      const want = expected[file]!;
+      expect([value.nodes.length, value.edges.length, value.tables.length]).toEqual([want.nodes, want.requirements, options.decision === undefined ? want.tables : 1]);
+      expect(out.warnings).toEqual(want.warnings.filter((warning) => !warning.startsWith("the table cuts")));
+    });
+
+    test(`${stem}.md: the md output with ${JSON.stringify(options)} is the expected file`, async () => {
+      const out = await renderMd(job("md", file, options));
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(out.bytes);
+      expect(text).toBe(read(`${stem}.md`));
+      expect(text.split("\n").filter((line) => line.startsWith("## ") && line !== "## Requirements").length).toBe(options.decision === undefined ? expected[file]!.tables : 1);
+      expect(out.warnings).toEqual(expected[file]!.warnings.filter((warning) => !warning.startsWith("the table cuts")));
+    });
+  }
+
+  test("the data outputs of the corpus hold each expression as the file has it, and no markup of a cell", () => {
+    expect(read("discount.expected.json")).toContain('"1 + 1"');
+    expect(read("discount.expected.md")).toContain("| 1 + 1 |");
+    expect(read("discount.expected.md")).toContain("Hit policy: COLLECT (SUM)");
+    expect(read("routing.expected.json")).toContain('"\\"<script>alert(1)</script>\\""');
+    expect(read("routing.expected.md")).toContain('"\\<script>alert(1)\\</script>"');
+    expect(read("routing.expected.md")).not.toMatch(/(^|[^\\])<[a-z/]/m);
+    expect(read("routing.expected.md")).toContain("| first line second line |");
+    expect(read("loan.expected.json")).toContain('"typeRef": "number"');
+  });
 
   test("the tables of the corpus show each expression as the file has it", async () => {
     const discount = (await renderDmnSvg(read("discount.dmn"))).svg;

@@ -51,6 +51,17 @@ export function readDmnOptions(options: Record<string, unknown>): DmnOptions {
 }
 
 /**
+ * Reads the options of a data output of a DMN source: the pair `json` or `md`. The one option is `decision`. A bad
+ * option rejects with E_INPUT.
+ */
+export function readDmnDataOptions(options: Record<string, unknown>, format: "json" | "md"): DmnOptions {
+  for (const [key, value] of Object.entries(options)) {
+    if (key !== "decision" && value !== undefined) throw new RenderError("E_INPUT", `dmn to ${format} takes no option ${key}`);
+  }
+  return readDmnOptions({ decision: options.decision });
+}
+
+/**
  * Selects the decision whose table the engine draws, or undefined for the requirements diagram. The option decision
  * selects a decision by its id. Without it, the view `auto` selects the table of a file that holds one table.
  */

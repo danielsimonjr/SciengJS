@@ -1,0 +1,80 @@
+{
+  "schema": "decision",
+  "version": 1,
+  "source": "dmn",
+  "name": "Discount",
+  "nodes": [
+    {
+      "id": "order",
+      "name": "Order",
+      "kind": "inputData"
+    },
+    {
+      "id": "rate",
+      "name": "Discount rate",
+      "kind": "decision"
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 1,
+      "kind": "information"
+    }
+  ],
+  "tables": [
+    {
+      "node": 1,
+      "hitPolicy": "COLLECT",
+      "aggregation": "SUM",
+      "inputs": [
+        {
+          "label": "Customer",
+          "expression": "order.customer.kind"
+        },
+        {
+          "expression": "order.total"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Rate in percent",
+          "name": "rate"
+        }
+      ],
+      "annotations": [],
+      "rules": [
+        {
+          "inputs": [
+            "\"business\"",
+            "-"
+          ],
+          "outputs": [
+            "5"
+          ],
+          "annotations": []
+        },
+        {
+          "inputs": [
+            "-",
+            "> 1000"
+          ],
+          "outputs": [
+            "1 + 1"
+          ],
+          "annotations": []
+        },
+        {
+          "inputs": [
+            "not(\"private\")",
+            "[500..1000]"
+          ],
+          "outputs": [
+            "1"
+          ],
+          "annotations": []
+        }
+      ]
+    }
+  ]
+}

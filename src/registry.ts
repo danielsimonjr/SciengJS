@@ -234,6 +234,8 @@ export const DEFAULT_REGISTRY: Registry = {
   "dmn:pdf": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("dmn/backend-pdf") },
   "dmn:webp": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "dmn:jpeg": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "dmn:json": { backend: "dmn/structure", moduleUrl: backendUrl("dmn/backend-json") },
+  "dmn:md": { backend: "dmn/md", moduleUrl: backendUrl("dmn/backend-md") },
   "math:mathml": { backend: "math/mathjax", moduleUrl: backendUrl("math/backend-mathml") },
   "mathml:svg": { backend: "math/mathjax", moduleUrl: backendUrl("math/backend-mathml-svg") },
   "mathml:png": { backend: "math/mathjax+raster/resvg", moduleUrl: backendUrl("math/backend-mathml-png") },

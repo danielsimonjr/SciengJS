@@ -1,0 +1,780 @@
+{
+  "mutants": [
+    {
+      "id": "dmd-1",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-2",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-3",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-4",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-5",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000c\\u0085\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-6",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u0085\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-7",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u2028\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-8",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2029]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-9",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-10",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-11",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const LINE_ENDS = /\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029]/g;",
+      "replacement": "const LINE_ENDS = /(?:\\r\\n|[\\n\\r\\t\\u000b\\u000c\\u0085\\u2028\\u2029])+/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-12",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[`*_[\\]<|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-13",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\*_[\\]<|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-14",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`_[\\]<|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-15",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*[\\]<|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-16",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_\\]<|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-17",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[<|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-18",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-19",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]<&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-20",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]<|~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-21",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]<|&#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-22",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]<|&~]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-23",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]<|&~#]/;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-24",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const MARKUP = /[\\\\`*_[\\]<|&~#]/g;",
+      "replacement": "const MARKUP = /[\\\\`*_[\\]<>|&~#]/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-25",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const END_SPACES = /^ +| +$/g;",
+      "replacement": "const END_SPACES = /^ +/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-26",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const END_SPACES = /^ +| +$/g;",
+      "replacement": "const END_SPACES = / +$/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-27",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const END_SPACES = /^ +| +$/g;",
+      "replacement": "const END_SPACES = /^ +| +$/;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-28",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const END_SPACES = /^ +| +$/g;",
+      "replacement": "const END_SPACES = / +/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-29",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const END_SPACES = /^ +| +$/g;",
+      "replacement": "const END_SPACES = /^ | $/g;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-30",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(END_SPACES, \"\").replace(LINE_ENDS, \" \").replace(MARKUP, \"\\\\$&\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-31",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \" \").replace(MARKUP, \"\\\\$&\").replace(END_SPACES, \"\");",
+      "equivalent": "The escape adds a backslash and removes no space. A space of the text has no backslash before it after the escape, so the spaces at the two ends are the same before and after the escape."
+    },
+    {
+      "id": "dmd-32",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \"\").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-33",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \"<br>\").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-34",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\\\\\$&\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-35",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"$&\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-36",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-37",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return text.replace(LINE_ENDS, \" \").replace(END_SPACES, \"\").replace(MARKUP, \"\\\\$&\");",
+      "replacement": "return text.replace(LINE_ENDS, \" \").trim().replace(MARKUP, \"\\\\$&\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-38",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "input: \"input data\",",
+      "replacement": "input: \"input\",",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-39",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "knowledge: \"business knowledge model\",",
+      "replacement": "knowledge: \"knowledge model\",",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-40",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "source: \"knowledge source\",",
+      "replacement": "source: \"source\",",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-41",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return escaped === \"\" ? \"(no name)\" : escaped;",
+      "replacement": "return escaped !== \"\" ? \"(no name)\" : escaped;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-42",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return escaped === \"\" ? \"(no name)\" : escaped;",
+      "replacement": "return escaped;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-43",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const escaped = escapeDmnMarkdown(name);",
+      "replacement": "const escaped = name;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-44",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const main = escapeDmnMarkdown(first);",
+      "replacement": "const main = first;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-45",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const other = escapeDmnMarkdown(second);",
+      "replacement": "const other = second;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-46",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "if (main === \"\") return other === \"\" ? prefix : `${prefix}: ${other}`;",
+      "replacement": "if (main === \"\") return prefix;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-47",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "if (main === \"\") return other === \"\" ? prefix : `${prefix}: ${other}`;",
+      "replacement": "if (main === \"\") return `${prefix}: ${other}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-48",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "if (main === \"\") return other === \"\" ? prefix : `${prefix}: ${other}`;",
+      "replacement": "if (main !== \"\") return other === \"\" ? prefix : `${prefix}: ${other}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-49",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return other === \"\" || other === main ? `${prefix}: ${main}` : `${prefix}: ${main} (${other})`;",
+      "replacement": "return other === \"\" ? `${prefix}: ${main}` : `${prefix}: ${main} (${other})`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-50",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return other === \"\" || other === main ? `${prefix}: ${main}` : `${prefix}: ${main} (${other})`;",
+      "replacement": "return other === main ? `${prefix}: ${main}` : `${prefix}: ${main} (${other})`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-51",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return other === \"\" || other === main ? `${prefix}: ${main}` : `${prefix}: ${main} (${other})`;",
+      "replacement": "return `${prefix}: ${main}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-52",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return `| ${cells.join(\" | \")} |`;",
+      "replacement": "return `| ${cells.join(\"|\")} |`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-53",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return `| ${cells.join(\" | \")} |`;",
+      "replacement": "return `${cells.join(\" | \")}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-54",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "headerCell(\"in\", input.label, input.expression)",
+      "replacement": "headerCell(\"in\", input.expression, input.label)",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-55",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "headerCell(\"in\", input.label, input.expression)",
+      "replacement": "headerCell(\"out\", input.label, input.expression)",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-56",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "headerCell(\"out\", output.label, output.name)",
+      "replacement": "headerCell(\"out\", output.name, output.label)",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-57",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "headerCell(\"note\", annotation, \"\")",
+      "replacement": "headerCell(\"out\", annotation, \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-58",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "String(index + 1),",
+      "replacement": "String(index),",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-59",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "...rule.inputs.map((entry) => escapeDmnMarkdown(entry) || \"-\"),",
+      "replacement": "...rule.inputs.map((entry) => escapeDmnMarkdown(entry)),",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-60",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "...rule.inputs.map((entry) => escapeDmnMarkdown(entry) || \"-\"),",
+      "replacement": "...rule.inputs.map((entry) => entry || \"-\"),",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-61",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "...rule.outputs.map(escapeDmnMarkdown),",
+      "replacement": "...rule.outputs,",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-62",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "...rule.outputs.map(escapeDmnMarkdown),",
+      "replacement": "...rule.outputs.map((entry) => escapeDmnMarkdown(entry) || \"-\"),",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-63",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "...table.annotations.map((_, column) => escapeDmnMarkdown(rule.annotations[column] ?? \"\")),",
+      "replacement": "...rule.annotations.map(escapeDmnMarkdown),",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-64",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "...table.annotations.map((_, column) => escapeDmnMarkdown(rule.annotations[column] ?? \"\")),",
+      "replacement": "...table.annotations.map((_, column) => rule.annotations[column] ?? \"\"),",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-65",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const policy = table.aggregation === undefined ? table.hitPolicy : `${table.hitPolicy} (${table.aggregation})`;",
+      "replacement": "const policy = table.hitPolicy;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-66",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const policy = table.aggregation === undefined ? table.hitPolicy : `${table.hitPolicy} (${table.aggregation})`;",
+      "replacement": "const policy = table.aggregation !== undefined ? table.hitPolicy : `${table.hitPolicy} (${table.aggregation})`;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-67",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const policy = table.aggregation === undefined ? table.hitPolicy : `${table.hitPolicy} (${table.aggregation})`;",
+      "replacement": "const policy = table.policy;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-68",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "`|${\"---|\".repeat(header.length)}`",
+      "replacement": "`|${\"---|\".repeat(header.length - 1)}`",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-69",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "`|${\"---|\".repeat(header.length)}`",
+      "replacement": "`|${\"---|\".repeat(table.rules.length)}`",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-70",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return [`## ${shown(name)}`, \"\", `Hit policy: ${policy}`,",
+      "replacement": "return [`## ${name}`, \"\", `Hit policy: ${policy}`,",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-71",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const title = escapeDmnMarkdown(model.name);",
+      "replacement": "const title = model.name;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-72",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "[`# ${title === \"\" ? \"Decision model\" : title}`]",
+      "replacement": "[`# ${title}`]",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-73",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "[`# ${title === \"\" ? \"Decision model\" : title}`]",
+      "replacement": "[`# ${title !== \"\" ? \"Decision model\" : title}`]",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-74",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const holders = decision === undefined ? model.nodes.filter((node) => node.table !== undefined) : [decision];",
+      "replacement": "const holders = model.nodes.filter((node) => node.table !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-75",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const requirements = decision === undefined ? model.requirements : model.requirements.filter((requirement) => requirement.to === decision.key);",
+      "replacement": "const requirements = model.requirements;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-76",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "model.requirements.filter((requirement) => requirement.to === decision.key);",
+      "replacement": "model.requirements.filter((requirement) => requirement.from === decision.key);",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-77",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "model.requirements.filter((requirement) => requirement.to === decision.key);",
+      "replacement": "model.requirements.filter((requirement) => requirement.to !== decision.key);",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-78",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "if (requirements.length > 0) {",
+      "replacement": "if (requirements.length >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-79",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "if (requirements.length > 0) {",
+      "replacement": "if (requirements.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-80",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const holder = model.nodes[requirement.to]!;",
+      "replacement": "const holder = model.nodes[requirement.from]!;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-81",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const needed = model.nodes[requirement.from]!;",
+      "replacement": "const needed = model.nodes[requirement.to]!;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-82",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "${KIND_WORDS[holder.kind]} ${shown(holder.name)} requires",
+      "replacement": "${KIND_WORDS[needed.kind]} ${shown(holder.name)} requires",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-83",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "requires ${KIND_WORDS[needed.kind]} ${shown(needed.name)} (${requirement.kind})",
+      "replacement": "requires ${KIND_WORDS[holder.kind]} ${shown(needed.name)} (${requirement.kind})",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-84",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "requires ${KIND_WORDS[needed.kind]} ${shown(needed.name)} (${requirement.kind})",
+      "replacement": "requires ${KIND_WORDS[needed.kind]} ${needed.name} (${requirement.kind})",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-85",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "${KIND_WORDS[holder.kind]} ${shown(holder.name)} requires",
+      "replacement": "${KIND_WORDS[holder.kind]} ${holder.name} requires",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-86",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return parts.map((part) => part.join(\"\\n\")).join(\"\\n\\n\") + \"\\n\";",
+      "replacement": "return parts.map((part) => part.join(\"\\n\")).join(\"\\n\\n\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-87",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return parts.map((part) => part.join(\"\\n\")).join(\"\\n\\n\") + \"\\n\";",
+      "replacement": "return parts.map((part) => part.join(\"\\n\")).join(\"\\n\") + \"\\n\";",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-88",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const text = xmlSafe(document);",
+      "replacement": "const text = document;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-89",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const limitBytes = Math.floor(maxMemoryMb * 1048576);",
+      "replacement": "const limitBytes = Math.ceil(maxMemoryMb * 1048576);",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-90",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const limitBytes = Math.floor(maxMemoryMb * 1048576);",
+      "replacement": "const limitBytes = Math.floor(maxMemoryMb * 1000000);",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-91",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const size = Buffer.byteLength(text, \"utf8\");",
+      "replacement": "const size = text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-92",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const size = Buffer.byteLength(text, \"utf8\");",
+      "replacement": "const size = Buffer.byteLength(document, \"utf8\");",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-93",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "if (size > limitBytes) {\n    throw new RenderError(\"E_LIMIT\", `the md output",
+      "replacement": "if (size >= limitBytes) {\n    throw new RenderError(\"E_LIMIT\", `the md output",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-94",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "throw new RenderError(\"E_LIMIT\", `the md output",
+      "replacement": "throw new RenderError(\"E_INPUT\", `the md output",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-95",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "warnings: text === document ? [...warnings] : [...warnings, FORBIDDEN_CHAR_WARNING] };",
+      "replacement": "warnings: text !== document ? [...warnings] : [...warnings, FORBIDDEN_CHAR_WARNING] };",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-96",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "warnings: text === document ? [...warnings] : [...warnings, FORBIDDEN_CHAR_WARNING] };",
+      "replacement": "warnings: [...warnings] };",
+      "equivalent": null
+    },
+    {
+      "id": "dmd-97",
+      "file": "src/dmn/md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "warnings: text === document ? [...warnings] : [...warnings, FORBIDDEN_CHAR_WARNING] };",
+      "replacement": "warnings: text === document ? [] : [FORBIDDEN_CHAR_WARNING] };",
+      "equivalent": null
+    }
+  ]
+}

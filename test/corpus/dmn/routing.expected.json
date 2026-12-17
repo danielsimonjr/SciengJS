@@ -1,0 +1,77 @@
+{
+  "schema": "decision",
+  "version": 1,
+  "source": "dmn",
+  "name": "Routing",
+  "nodes": [
+    {
+      "id": "queue",
+      "name": "Support queue <v2>",
+      "kind": "decision"
+    }
+  ],
+  "edges": [],
+  "tables": [
+    {
+      "node": 0,
+      "hitPolicy": "PRIORITY",
+      "inputs": [
+        {
+          "label": "Topic",
+          "expression": "ticket.topic"
+        },
+        {
+          "label": "Age in hours",
+          "expression": "(now() - ticket.created) / duration(\"PT1H\")"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Queue",
+          "name": "queue"
+        }
+      ],
+      "annotations": [
+        "Reason",
+        ""
+      ],
+      "rules": [
+        {
+          "inputs": [
+            "\"billing\", \"refund\"",
+            "> 24"
+          ],
+          "outputs": [
+            "\"finance-urgent\""
+          ],
+          "annotations": [
+            "An old ticket about money goes to the urgent queue of the finance team, because the service agreement gives a reply time of two days for such a ticket and each later reply costs a credit.",
+            "2026"
+          ]
+        },
+        {
+          "inputs": [
+            "\"billing\", \"refund\"",
+            "-"
+          ],
+          "outputs": [
+            "\"finance\""
+          ],
+          "annotations": [
+            "first line\nsecond line"
+          ]
+        },
+        {
+          "inputs": [
+            "matches(ticket.topic,\"^a_very_long_pattern_with_no_space_in_it_at_all$\")",
+            "-"
+          ],
+          "outputs": [
+            "\"<script>alert(1)</script>\""
+          ],
+          "annotations": []
+        }
+      ]
+    }
+  ]
+}

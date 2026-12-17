@@ -1,0 +1,64 @@
+{
+  "schema": "decision",
+  "version": 1,
+  "source": "dmn",
+  "name": "Dish",
+  "nodes": [
+    {
+      "id": "dish",
+      "name": "Dish of the day",
+      "kind": "decision"
+    }
+  ],
+  "edges": [],
+  "tables": [
+    {
+      "node": 0,
+      "hitPolicy": "UNIQUE",
+      "inputs": [
+        {
+          "label": "Season",
+          "expression": "season"
+        },
+        {
+          "label": "Guests",
+          "expression": "guest count"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dish",
+          "name": "dish"
+        },
+        {
+          "name": "drink"
+        }
+      ],
+      "annotations": [],
+      "rules": [
+        {
+          "inputs": [
+            "\"winter\"",
+            "<= 8"
+          ],
+          "outputs": [
+            "\"roast\"",
+            "\"tea\""
+          ],
+          "annotations": []
+        },
+        {
+          "inputs": [
+            "\"summer\"",
+            ""
+          ],
+          "outputs": [
+            "\"salad\"",
+            "\"water\" + \" & ice\""
+          ],
+          "annotations": []
+        }
+      ]
+    }
+  ]
+}

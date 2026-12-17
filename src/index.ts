@@ -19,6 +19,13 @@ export {
 } from "./options.ts";
 export {
   STRUCTURE_VERSION,
+  type DecisionEdge,
+  type DecisionInput,
+  type DecisionNode,
+  type DecisionOutput,
+  type DecisionRule,
+  type DecisionStructure,
+  type DecisionTable,
   type GraphEdge,
   type GraphGroup,
   type GraphNode,

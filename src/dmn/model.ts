@@ -36,6 +36,8 @@ export interface DmnInput {
   label: string;
   /** The text of the input expression, or the empty text. The engine never evaluates it. */
   expression: string;
+  /** The type reference of the input expression, when the file gives one. */
+  typeRef?: string;
 }
 
 /** One output column of a decision table. */
@@ -44,6 +46,8 @@ export interface DmnOutput {
   label: string;
   /** The name of the file, or the empty text. */
   name: string;
+  /** The type reference of the output, when the file gives one. */
+  typeRef?: string;
 }
 
 /** One rule of a decision table. Each text is the text of the file with no white space at its ends. */
@@ -57,6 +61,10 @@ export interface DmnRule {
 export interface DmnTable {
   /** The letter of the hit policy, with the sign of the aggregation of a COLLECT table. */
   policy: string;
+  /** The name of the hit policy, for example `UNIQUE` or `RULE ORDER`. */
+  hitPolicy: string;
+  /** The aggregation of a COLLECT table: `SUM`, `COUNT`, `MIN` or `MAX`. */
+  aggregation?: string;
   inputs: DmnInput[];
   outputs: DmnOutput[];
   /** The name of each annotation column. A column with no name has the empty text. */
@@ -221,11 +229,15 @@ export function readDmn(source: string): DmnModel {
     const letter = HIT_POLICIES.get(policyName);
     if (letter === undefined) return fail(table, `the hitPolicy "${shownName(policyName)}" is not one of ${[...HIT_POLICIES.keys()].join(", ")}`);
     let policy = letter;
+    let collected: string | undefined;
     const aggregation = xmlAttribute(table, "aggregation");
     if (aggregation !== undefined) {
       const sign = AGGREGATIONS.get(aggregation);
       if (sign === undefined) fail(table, `the aggregation "${shownName(aggregation)}" is not one of ${[...AGGREGATIONS.keys()].join(", ")}`);
-      else if (policyName === "COLLECT") policy += sign;
+      else if (policyName === "COLLECT") {
+        policy += sign;
+        collected = aggregation;
+      }
       else warnings.push(`line ${xmlPosition(source, table.offset).line}: the engine ignores the aggregation of a table with the hit policy ${policyName}`);
     }
     const orientation = xmlAttribute(table, "preferredOrientation");
@@ -241,8 +253,16 @@ export function readDmn(source: string): DmnModel {
       overLimit(ruleElements[MAX_DMN_RULES]!, `the decision table has ${ruleElements.length} rules; the limit is ${MAX_DMN_RULES}`);
     }
 
-    const inputs = inputElements.map((input) => ({ label: header(input, "label"), expression: textOf(children(input, "inputExpression")[0], "an input expression") }));
-    const outputs = outputElements.map((output) => ({ label: header(output, "label"), name: header(output, "name") }));
+    /** The type reference of a column as a field, or no field when the file gives none. */
+    const typeOf = (element: XmlElement | undefined): { typeRef?: string } => {
+      const typeRef = element === undefined ? "" : header(element, "typeRef");
+      return typeRef === "" ? {} : { typeRef };
+    };
+    const inputs = inputElements.map((input): DmnInput => {
+      const expression = children(input, "inputExpression")[0];
+      return { label: header(input, "label"), expression: textOf(expression, "an input expression"), ...typeOf(expression) };
+    });
+    const outputs = outputElements.map((output): DmnOutput => ({ label: header(output, "label"), name: header(output, "name"), ...typeOf(output) }));
     const annotations = annotationElements.map((annotation) => header(annotation, "name"));
     const checkColumns = (element: XmlElement): void => {
       const count = inputs.length + outputs.length + annotations.length;
@@ -265,7 +285,7 @@ export function readDmn(source: string): DmnModel {
         annotations: annotationEntries.map((entry) => textOf(entry, "an annotation entry")),
       };
     });
-    return { policy, inputs, outputs, annotations, rules };
+    return { policy, hitPolicy: policyName, ...(collected === undefined ? {} : { aggregation: collected }), inputs, outputs, annotations, rules };
   };
 
   const nodes: DmnNode[] = [];

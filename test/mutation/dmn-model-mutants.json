@@ -524,8 +524,8 @@
       "id": "dm-66",
       "file": "src/dmn/model.ts",
       "test": "test/unit/dmn-model.test.ts",
-      "original": "else if (policyName === \"COLLECT\") policy += sign;",
-      "replacement": "else if (policyName !== \"COLLECT\") policy += sign;",
+      "original": "else if (policyName === \"COLLECT\") {",
+      "replacement": "else if (policyName !== \"COLLECT\") {",
       "equivalent": null
     },
     {
@@ -668,8 +668,8 @@
       "id": "dm-84",
       "file": "src/dmn/model.ts",
       "test": "test/unit/dmn-model.test.ts",
-      "original": "expression: textOf(children(input, \"inputExpression\")[0], \"an input expression\")",
-      "replacement": "expression: textOf(input, \"an input expression\")",
+      "original": "const expression = children(input, \"inputExpression\")[0];",
+      "replacement": "const expression = input;",
       "equivalent": null
     },
     {
@@ -1206,6 +1206,102 @@
       "test": "test/unit/dmn-render.test.ts",
       "original": "view: \"table\", width: drawing.width, height: drawing.height };",
       "replacement": "view: \"table\", width: drawing.height, height: drawing.width };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-152",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "collected = aggregation;",
+      "replacement": "collected = sign;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-153",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "collected = aggregation;",
+      "replacement": "collected = undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-154",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "hitPolicy: policyName, ...(collected === undefined ? {} : { aggregation: collected })",
+      "replacement": "hitPolicy: letter, ...(collected === undefined ? {} : { aggregation: collected })",
+      "equivalent": null
+    },
+    {
+      "id": "dm-155",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "...(collected === undefined ? {} : { aggregation: collected })",
+      "replacement": "...(collected !== undefined ? {} : { aggregation: collected })",
+      "equivalent": null
+    },
+    {
+      "id": "dm-156",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "...(collected === undefined ? {} : { aggregation: collected })",
+      "replacement": "...{ aggregation: collected }",
+      "equivalent": null
+    },
+    {
+      "id": "dm-157",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const typeRef = element === undefined ? \"\" : header(element, \"typeRef\");",
+      "replacement": "const typeRef = element === undefined ? \"\" : header(element, \"label\");",
+      "equivalent": null
+    },
+    {
+      "id": "dm-158",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const typeRef = element === undefined ? \"\" : header(element, \"typeRef\");",
+      "replacement": "const typeRef = element === undefined ? \"\" : (xmlAttribute(element, \"typeRef\") ?? \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "dm-159",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "return typeRef === \"\" ? {} : { typeRef };",
+      "replacement": "return typeRef !== \"\" ? {} : { typeRef };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-160",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "return typeRef === \"\" ? {} : { typeRef };",
+      "replacement": "return { typeRef };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-161",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "textOf(expression, \"an input expression\"), ...typeOf(expression) }",
+      "replacement": "textOf(expression, \"an input expression\"), ...typeOf(input) }",
+      "equivalent": null
+    },
+    {
+      "id": "dm-162",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "textOf(expression, \"an input expression\"), ...typeOf(expression) }",
+      "replacement": "textOf(expression, \"an input expression\") }",
+      "equivalent": null
+    },
+    {
+      "id": "dm-163",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "name: header(output, \"name\"), ...typeOf(output) })",
+      "replacement": "name: header(output, \"name\") })",
       "equivalent": null
     }
   ]

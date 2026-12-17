@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/decision.schema.json",
+  "title": "The decision structure output of sciengjs: the requirements graph of a DMN file and each decision table, with each expression as text.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "nodes",
+    "edges",
+    "tables"
+  ],
+  "properties": {
+    "schema": {
+      "const": "decision"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "dmn"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "decision",
+            "inputData",
+            "businessKnowledgeModel",
+            "knowledgeSource"
+          ]
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "source",
+        "target",
+        "kind"
+      ],
+      "properties": {
+        "source": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "information",
+            "knowledge",
+            "authority"
+          ]
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": [
+        "node",
+        "hitPolicy",
+        "inputs",
+        "outputs",
+        "annotations",
+        "rules"
+      ],
+      "properties": {
+        "node": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hitPolicy": {
+          "enum": [
+            "UNIQUE",
+            "ANY",
+            "PRIORITY",
+            "FIRST",
+            "RULE ORDER",
+            "OUTPUT ORDER",
+            "COLLECT"
+          ]
+        },
+        "aggregation": {
+          "enum": [
+            "SUM",
+            "COUNT",
+            "MIN",
+            "MAX"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/input"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/output"
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "expression": {
+          "type": "string"
+        },
+        "typeRef": {
+          "type": "string"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "typeRef": {
+          "type": "string"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "outputs",
+        "annotations"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

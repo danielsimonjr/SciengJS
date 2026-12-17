@@ -239,6 +239,12 @@ try {
   dmnCode = err.code + " line " + err.line;
 }
 if (dmnCode !== "E_INPUT line 1") throw new Error("a dmn href that names no element must reject with E_INPUT on line 1, got " + dmnCode);
+const dmnJson = JSON.parse(new TextDecoder().decode((await render({ type: "dmn", source: dmnSource, format: "json" }, {})).bytes));
+if (dmnJson.schema !== "decision" || dmnJson.nodes.length !== 2 || dmnJson.edges[0].source !== 0 || dmnJson.tables[0].rules[0].outputs[0] !== "1 + 1") throw new Error("dmn to json returned " + JSON.stringify(dmnJson));
+const dmnMd = await render({ type: "dmn", source: dmnSource, format: "md" }, {});
+const dmnMdText = new TextDecoder().decode(dmnMd.bytes);
+if (!dmnMd.mime.startsWith("text/markdown") || !dmnMdText.includes("| 1 | 1 + 1 |") || !dmnMdText.includes("- decision Rate requires input data Order (information)")) throw new Error("dmn to md returned " + dmnMdText);
+if (STRUCTURE_SCHEMAS.decision.properties.schema.const !== "decision") throw new Error("the package did not ship the decision schema");
 
 const network = await import("@danielsimonjr/sciengjs/network");
 if (typeof network.readGraphml !== "function" || typeof network.readGexf !== "function") throw new Error("the network subpath did not load");

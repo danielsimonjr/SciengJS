@@ -162,6 +162,8 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "dmn", format: "webp", stage: "browser" },
   { type: "dmn", format: "jpeg", stage: "browser" },
   { type: "dmn", format: "pdf", stage: "browser" },
+  { type: "dmn", format: "json", stage: "dmn" },
+  { type: "dmn", format: "md", stage: "dmn" },
   { type: "mathml", format: "svg", stage: "math" },
   { type: "mathml", format: "png", stage: "math" },
   { type: "mathml", format: "webp", stage: "browser" },

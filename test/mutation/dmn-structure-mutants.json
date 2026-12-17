@@ -1,0 +1,292 @@
+{
+  "mutants": [
+    {
+      "id": "dst-1",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "input: \"inputData\",",
+      "replacement": "input: \"input\",",
+      "equivalent": null
+    },
+    {
+      "id": "dst-2",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "knowledge: \"businessKnowledgeModel\",",
+      "replacement": "knowledge: \"knowledgeSource\",",
+      "equivalent": null
+    },
+    {
+      "id": "dst-3",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "source: \"knowledgeSource\",",
+      "replacement": "source: \"businessKnowledgeModel\",",
+      "equivalent": null
+    },
+    {
+      "id": "dst-4",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "return (text === undefined || text === \"\" ? {} : { [key]: text })",
+      "replacement": "return (text === undefined ? {} : { [key]: text })",
+      "equivalent": null
+    },
+    {
+      "id": "dst-5",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "return (text === undefined || text === \"\" ? {} : { [key]: text })",
+      "replacement": "return (text === \"\" ? {} : { [key]: text })",
+      "equivalent": "A key with the value undefined is absent from the JSON text, and toEqual of the test does not see it. The mutant changes only the keys of the object in memory; the test of Object.keys kills the mutant of the other half."
+    },
+    {
+      "id": "dst-6",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "node: node.key,",
+      "replacement": "node: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "dst-7",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...(table.aggregation === undefined ? {} : { aggregation:",
+      "replacement": "...(table.aggregation !== undefined ? {} : { aggregation:",
+      "equivalent": null
+    },
+    {
+      "id": "dst-8",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"label\", input.label), ...given(\"expression\", input.expression), ...given(\"typeRef\", input.typeRef) }",
+      "replacement": "...given(\"label\", input.label), ...given(\"expression\", input.expression) }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-9",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"label\", input.label), ...given(\"expression\", input.expression), ...given(\"typeRef\", input.typeRef) }",
+      "replacement": "...given(\"expression\", input.label), ...given(\"label\", input.expression), ...given(\"typeRef\", input.typeRef) }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-10",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"label\", output.label), ...given(\"name\", output.name), ...given(\"typeRef\", output.typeRef) }",
+      "replacement": "...given(\"label\", output.label), ...given(\"name\", output.name) }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-11",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"label\", output.label), ...given(\"name\", output.name), ...given(\"typeRef\", output.typeRef) }",
+      "replacement": "...given(\"name\", output.label), ...given(\"label\", output.name), ...given(\"typeRef\", output.typeRef) }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-12",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "annotations: [...table.annotations],",
+      "replacement": "annotations: [],",
+      "equivalent": null
+    },
+    {
+      "id": "dst-13",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "{ inputs: [...rule.inputs], outputs: [...rule.outputs], annotations: [...rule.annotations] }",
+      "replacement": "{ inputs: [...rule.outputs], outputs: [...rule.inputs], annotations: [...rule.annotations] }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-14",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "{ inputs: [...rule.inputs], outputs: [...rule.outputs], annotations: [...rule.annotations] }",
+      "replacement": "{ inputs: [...rule.inputs], outputs: [...rule.outputs], annotations: [] }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-15",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "{ inputs: [...rule.inputs], outputs: [...rule.outputs], annotations: [...rule.annotations] }",
+      "replacement": "{ inputs: rule.inputs.map((entry) => entry || \"-\"), outputs: [...rule.outputs], annotations: [...rule.annotations] }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-16",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "{ ...given(\"id\", node.id), name: node.name, kind: KIND_NAMES[node.kind] }",
+      "replacement": "{ id: node.id ?? \"\", name: node.name, kind: KIND_NAMES[node.kind] }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-17",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "{ ...given(\"id\", node.id), name: node.name, kind: KIND_NAMES[node.kind] }",
+      "replacement": "{ ...given(\"id\", node.id), name: node.name, kind: node.kind as never }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-18",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "{ source: requirement.from, target: requirement.to, kind: requirement.kind }",
+      "replacement": "{ source: requirement.to, target: requirement.from, kind: requirement.kind }",
+      "equivalent": null
+    },
+    {
+      "id": "dst-19",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "const holders = decision === undefined ? model.nodes.filter((node) => node.table !== undefined) : [decision];",
+      "replacement": "const holders = model.nodes.filter((node) => node.table !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "dst-20",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "const holders = decision === undefined ? model.nodes.filter((node) => node.table !== undefined) : [decision];",
+      "replacement": "const holders = decision !== undefined ? model.nodes.filter((node) => node.table !== undefined) : [decision!];",
+      "equivalent": null
+    },
+    {
+      "id": "dst-21",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"name\", model.name), nodes, edges,",
+      "replacement": "name: model.name, nodes, edges,",
+      "equivalent": null
+    },
+    {
+      "id": "dst-22",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"name\", model.name), nodes, edges,",
+      "replacement": "nodes, edges,",
+      "equivalent": null
+    },
+    {
+      "id": "dst-23",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "if (key !== \"decision\" && value !== undefined) throw",
+      "replacement": "if (key !== \"decision\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "dst-24",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "if (key !== \"decision\" && value !== undefined) throw",
+      "replacement": "if (key === \"decision\" && value !== undefined) throw",
+      "equivalent": null
+    },
+    {
+      "id": "dst-25",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "`dmn to ${format} takes no option ${key}`",
+      "replacement": "`dmn takes no option ${key}`",
+      "equivalent": null
+    },
+    {
+      "id": "dst-26",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "return readDmnOptions({ decision: options.decision });",
+      "replacement": "return readDmnOptions({});",
+      "equivalent": null
+    },
+    {
+      "id": "dst-27",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "return readDmnOptions({ decision: options.decision });",
+      "replacement": "return readDmnOptions(options);",
+      "equivalent": "The loop before this line rejects each key that is not `decision` and has a value. Thus the two calls read the same options."
+    },
+    {
+      "id": "dst-28",
+      "file": "src/dmn/backend-json.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "const decision = options.decision === undefined ? undefined : selectDmnDecision(model, options);",
+      "replacement": "const decision = undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dst-29",
+      "file": "src/dmn/backend-json.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "const out = writeStructure(dmnToStructure(model, decision), request.settings.maxMemoryMb);",
+      "replacement": "const out = writeStructure(dmnToStructure(model, decision), 2048);",
+      "equivalent": null
+    },
+    {
+      "id": "dst-30",
+      "file": "src/dmn/backend-json.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "warnings: joinWarnings(model.warnings, out.warnings) };",
+      "replacement": "warnings: out.warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "dst-31",
+      "file": "src/dmn/backend-json.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "const options = readDmnDataOptions(request.options, \"json\");\n  const model = readDmn(sourceText(request.source));",
+      "replacement": "const model = readDmn(sourceText(request.source));\n  const options = readDmnDataOptions(request.options, \"json\");",
+      "equivalent": null
+    },
+    {
+      "id": "dst-32",
+      "file": "src/dmn/backend-md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const decision = options.decision === undefined ? undefined : selectDmnDecision(model, options);",
+      "replacement": "const decision = undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "dst-33",
+      "file": "src/dmn/backend-md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return dmnMarkdownOutput(writeDmnMarkdown(model, decision), model.warnings, request.settings.maxMemoryMb);",
+      "replacement": "return dmnMarkdownOutput(writeDmnMarkdown(model, decision), [], request.settings.maxMemoryMb);",
+      "equivalent": null
+    },
+    {
+      "id": "dst-34",
+      "file": "src/dmn/backend-md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "return dmnMarkdownOutput(writeDmnMarkdown(model, decision), model.warnings, request.settings.maxMemoryMb);",
+      "replacement": "return dmnMarkdownOutput(writeDmnMarkdown(model, decision), model.warnings, 2048);",
+      "equivalent": null
+    },
+    {
+      "id": "dst-35",
+      "file": "src/dmn/backend-md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "const options = readDmnDataOptions(request.options, \"md\");\n  const model = readDmn(sourceText(request.source));",
+      "replacement": "const model = readDmn(sourceText(request.source));\n  const options = readDmnDataOptions(request.options, \"md\");",
+      "equivalent": null
+    },
+    {
+      "id": "dst-36",
+      "file": "src/dmn/backend-md.ts",
+      "test": "test/unit/dmn-md.test.ts",
+      "original": "readDmnDataOptions(request.options, \"md\");",
+      "replacement": "readDmnDataOptions(request.options, \"json\");",
+      "equivalent": null
+    }
+  ]
+}
