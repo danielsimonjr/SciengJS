@@ -1,0 +1,1332 @@
+{
+  "mutants": [
+    {
+      "id": "de-1",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "export const MAX_DXF_DEPTH = 16;",
+      "replacement": "export const MAX_DXF_DEPTH = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "de-2",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const LINE_STEP = 5 / 3;",
+      "replacement": "const LINE_STEP = 5 * 3;",
+      "equivalent": null
+    },
+    {
+      "id": "de-3",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const LINE_STEP = 5 / 3;",
+      "replacement": "const LINE_STEP = 6 / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "de-4",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const LINE_STEP = 5 / 3;",
+      "replacement": "const LINE_STEP = 5 / 4;",
+      "equivalent": null
+    },
+    {
+      "id": "de-5",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const TURN = 2 * Math.PI;",
+      "replacement": "const TURN = 2 / Math.PI;",
+      "equivalent": null
+    },
+    {
+      "id": "de-6",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const TURN = 2 * Math.PI;",
+      "replacement": "const TURN = 3 * Math.PI;",
+      "equivalent": null
+    },
+    {
+      "id": "de-7",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const RADIANS = Math.PI / 180;",
+      "replacement": "const RADIANS = Math.PI * 180;",
+      "equivalent": null
+    },
+    {
+      "id": "de-8",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "const RADIANS = Math.PI / 180;",
+      "replacement": "const RADIANS = Math.PI / 181;",
+      "equivalent": null
+    },
+    {
+      "id": "de-9",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const stack = [{ block: root, at: 0 }];",
+      "replacement": "    const stack = [{ block: root, at: 1 }];",
+      "equivalent": null
+    },
+    {
+      "id": "de-10",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    while (stack.length > 0) {",
+      "replacement": "    while (stack.length >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-11",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    while (stack.length > 0) {",
+      "replacement": "    while (stack.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-12",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const top = stack[stack.length - 1] as { block: DxfBlock; at: number };",
+      "replacement": "      const top = stack[stack.length + 1] as { block: DxfBlock; at: number };",
+      "equivalent": null
+    },
+    {
+      "id": "de-13",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const top = stack[stack.length - 1] as { block: DxfBlock; at: number };",
+      "replacement": "      const top = stack[stack.length - 2] as { block: DxfBlock; at: number };",
+      "equivalent": null
+    },
+    {
+      "id": "de-14",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      top.at += 1;",
+      "replacement": "      top.at -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-15",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      top.at += 1;",
+      "replacement": "      top.at += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "de-16",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      if (entity === undefined) {",
+      "replacement": "      if (entity !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-17",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const target = entity.kind === \"INSERT\" ? blocks.get(entity.block) : undefined;",
+      "replacement": "      const target = entity.kind !== \"INSERT\" ? blocks.get(entity.block) : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "de-18",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      if (target === undefined) continue;",
+      "replacement": "      if (target !== undefined) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "de-19",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      if (seen === \"open\") throw inputError(entity.line, `the block ${target.name} inserts itself`);",
+      "replacement": "      if (seen !== \"open\") throw inputError(entity.line, `the block ${target.name} inserts itself`);",
+      "equivalent": null
+    },
+    {
+      "id": "de-20",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      if (seen === undefined) {",
+      "replacement": "      if (seen !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-21",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        stack.push({ block: target, at: 0 });",
+      "replacement": "        stack.unshift({ block: target, at: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "de-22",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        stack.push({ block: target, at: 0 });",
+      "replacement": "        stack.push({ block: target, at: 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "de-23",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  const parts = closed ? vertices.length : vertices.length - 1;",
+      "replacement": "  const parts = closed ? vertices.length : vertices.length + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-24",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  const parts = closed ? vertices.length : vertices.length - 1;",
+      "replacement": "  const parts = closed ? vertices.length : vertices.length - 2;",
+      "equivalent": null
+    },
+    {
+      "id": "de-25",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  for (let index = 0; index < parts; index += 1) {",
+      "replacement": "  for (let index = 0; index <= parts; index += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-26",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  for (let index = 0; index < parts; index += 1) {",
+      "replacement": "  for (let index = 0; index < parts; index -= 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-27",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  for (let index = 0; index < parts; index += 1) {",
+      "replacement": "  for (let index = 1; index < parts; index += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-28",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  for (let index = 0; index < parts; index += 1) {",
+      "replacement": "  for (let index = 0; index < parts; index += 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-29",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const to = vertices[(index + 1) % vertices.length] as DxfVertex;",
+      "replacement": "    const to = vertices[(index - 1) % vertices.length] as DxfVertex;",
+      "equivalent": null
+    },
+    {
+      "id": "de-30",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const to = vertices[(index + 1) % vertices.length] as DxfVertex;",
+      "replacement": "    const to = vertices[(index + 2) % vertices.length] as DxfVertex;",
+      "equivalent": null
+    },
+    {
+      "id": "de-31",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges && from.bulge === 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-32",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges && from.bulge !== 0 && (from.x === to.x || from.y !== to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-33",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y === to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-34",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges || from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-35",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges && from.bulge !== 0 || (from.x !== to.x || from.y !== to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-36",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges && from.bulge !== 0 && (from.x !== to.x && from.y !== to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-37",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (bulges && from.bulge !== 0 && (from.x !== to.x || from.y !== to.y)) {",
+      "replacement": "    if (bulges && from.bulge !== 1 && (from.x !== to.x || from.y !== to.y)) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-38",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      curves.push(...ellipseCubics(arc.cx, arc.cy, arc.r, 0, 0, arc.r, arc.start, arc.sweep));",
+      "replacement": "      curves.unshift(...ellipseCubics(arc.cx, arc.cy, arc.r, 0, 0, arc.r, arc.start, arc.sweep));",
+      "equivalent": null
+    },
+    {
+      "id": "de-39",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      curves.push(...ellipseCubics(arc.cx, arc.cy, arc.r, 0, 0, arc.r, arc.start, arc.sweep));",
+      "replacement": "      curves.push(...ellipseCubics(arc.cx, arc.cy, arc.r, 1, 0, arc.r, arc.start, arc.sweep));",
+      "equivalent": null
+    },
+    {
+      "id": "de-40",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      curves.push(...ellipseCubics(arc.cx, arc.cy, arc.r, 0, 0, arc.r, arc.start, arc.sweep));",
+      "replacement": "      curves.push(...ellipseCubics(arc.cx, arc.cy, arc.r, 0, 1, arc.r, arc.start, arc.sweep));",
+      "equivalent": null
+    },
+    {
+      "id": "de-41",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      curves.push([to.x, to.y]);",
+      "replacement": "      curves.unshift([to.x, to.y]);",
+      "equivalent": null
+    },
+    {
+      "id": "de-42",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.x1, entity.y1], curves: [[entity.x2, entity.y2]], closed: false };",
+      "replacement": "      return { start: [entity.x1, entity.y1], curves: [[entity.x2, entity.y2]], closed: true };",
+      "equivalent": null
+    },
+    {
+      "id": "de-43",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: true };",
+      "replacement": "      return { start: [entity.cx - entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: true };",
+      "equivalent": null
+    },
+    {
+      "id": "de-44",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: true };",
+      "replacement": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-45",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: true };",
+      "replacement": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 1, 0, entity.r, 0, TURN), closed: true };",
+      "equivalent": null
+    },
+    {
+      "id": "de-46",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: true };",
+      "replacement": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 1, entity.r, 0, TURN), closed: true };",
+      "equivalent": null
+    },
+    {
+      "id": "de-47",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 0, TURN), closed: true };",
+      "replacement": "      return { start: [entity.cx + entity.r, entity.cy], curves: ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, 1, TURN), closed: true };",
+      "equivalent": null
+    },
+    {
+      "id": "de-48",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const start = entity.start * RADIANS;",
+      "replacement": "      const start = entity.start / RADIANS;",
+      "equivalent": null
+    },
+    {
+      "id": "de-49",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, start, sweepBetween(entity.start, entity.end, 360) * RADIANS);",
+      "replacement": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, start, sweepBetween(entity.start, entity.end, 360) / RADIANS);",
+      "equivalent": null
+    },
+    {
+      "id": "de-50",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, start, sweepBetween(entity.start, entity.end, 360) * RADIANS);",
+      "replacement": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 1, 0, entity.r, start, sweepBetween(entity.start, entity.end, 360) * RADIANS);",
+      "equivalent": null
+    },
+    {
+      "id": "de-51",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, start, sweepBetween(entity.start, entity.end, 360) * RADIANS);",
+      "replacement": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 1, entity.r, start, sweepBetween(entity.start, entity.end, 360) * RADIANS);",
+      "equivalent": null
+    },
+    {
+      "id": "de-52",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, start, sweepBetween(entity.start, entity.end, 360) * RADIANS);",
+      "replacement": "      const curves = ellipseCubics(entity.cx, entity.cy, entity.r, 0, 0, entity.r, start, sweepBetween(entity.start, entity.end, 361) * RADIANS);",
+      "equivalent": null
+    },
+    {
+      "id": "de-53",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx - entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-54",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy - entity.r * Math.sin(start)], curves, closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-55",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx + entity.r / Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-56",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r / Math.sin(start)], curves, closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-57",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx + entity.r * Math.sin(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-58",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.cos(start)], curves, closed: false };",
+      "equivalent": null
+    },
+    {
+      "id": "de-59",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: false };",
+      "replacement": "      return { start: [entity.cx + entity.r * Math.cos(start), entity.cy + entity.r * Math.sin(start)], curves, closed: true };",
+      "equivalent": null
+    },
+    {
+      "id": "de-60",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const vx = -entity.my * entity.ratio;",
+      "replacement": "      const vx = -entity.my / entity.ratio;",
+      "equivalent": null
+    },
+    {
+      "id": "de-61",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const vy = entity.mx * entity.ratio;",
+      "replacement": "      const vy = entity.mx / entity.ratio;",
+      "equivalent": null
+    },
+    {
+      "id": "de-62",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const cos = Math.cos(entity.start);",
+      "replacement": "      const cos = Math.sin(entity.start);",
+      "equivalent": null
+    },
+    {
+      "id": "de-63",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const sin = Math.sin(entity.start);",
+      "replacement": "      const sin = Math.cos(entity.start);",
+      "equivalent": null
+    },
+    {
+      "id": "de-64",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx - entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-65",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx * cos - vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-66",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy - entity.my * cos + vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-67",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos - vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-68",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx / cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-69",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx * cos + vx / sin, entity.cy + entity.my * cos + vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-70",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my / cos + vy * sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-71",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy * sin],",
+      "replacement": "        start: [entity.cx + entity.mx * cos + vx * sin, entity.cy + entity.my * cos + vy / sin],",
+      "equivalent": null
+    },
+    {
+      "id": "de-72",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        closed: sweep === TURN,",
+      "replacement": "        closed: sweep !== TURN,",
+      "equivalent": null
+    },
+    {
+      "id": "de-73",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const first = entity.vertices[0] as DxfVertex;",
+      "replacement": "      const first = entity.vertices[1] as DxfVertex;",
+      "equivalent": null
+    },
+    {
+      "id": "de-74",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      return { start: [first.x, first.y], curves: polylineCurves(entity.vertices, entity.closed, entity.kind !== \"SPLINE\"), closed: entity.closed };",
+      "replacement": "      return { start: [first.x, first.y], curves: polylineCurves(entity.vertices, entity.closed, entity.kind === \"SPLINE\"), closed: entity.closed };",
+      "equivalent": null
+    },
+    {
+      "id": "de-75",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  let work = 0;",
+      "replacement": "  let work = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-76",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  let otherColours = 0;",
+      "replacement": "  let otherColours = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-77",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (work > MAX_DXF_EXPANSION) throw new RenderError(\"E_LIMIT\", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { line });",
+      "replacement": "    if (work >= MAX_DXF_EXPANSION) throw new RenderError(\"E_LIMIT\", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { line });",
+      "equivalent": null
+    },
+    {
+      "id": "de-78",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (layers !== undefined) return layers.has(name);",
+      "replacement": "    if (layers === undefined) return layers.has(name);",
+      "equivalent": null
+    },
+    {
+      "id": "de-79",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    return layer === undefined || (layer.on && !layer.frozen);",
+      "replacement": "    return layer !== undefined || (layer.on && !layer.frozen);",
+      "equivalent": null
+    },
+    {
+      "id": "de-80",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    return layer === undefined || (layer.on && !layer.frozen);",
+      "replacement": "    return layer === undefined || (layer.on || !layer.frozen);",
+      "equivalent": null
+    },
+    {
+      "id": "de-81",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    return layer === undefined || (layer.on && !layer.frozen);",
+      "replacement": "    return layer === undefined && (layer.on && !layer.frozen);",
+      "equivalent": null
+    },
+    {
+      "id": "de-82",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (colour === undefined) otherColours += 1;",
+      "replacement": "    if (colour !== undefined) otherColours += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-83",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (colour === undefined) otherColours += 1;",
+      "replacement": "    if (colour === undefined) otherColours -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-84",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (colour === undefined) otherColours += 1;",
+      "replacement": "    if (colour === undefined) otherColours += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "de-85",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    return colour ?? BLACK;",
+      "replacement": "    return colour && BLACK;",
+      "equivalent": null
+    },
+    {
+      "id": "de-86",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const px = (x: number, y: number): number => a * x + c * y + e;",
+      "replacement": "    const px = (x: number, y: number): number => a * x - c * y + e;",
+      "equivalent": null
+    },
+    {
+      "id": "de-87",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const px = (x: number, y: number): number => a * x + c * y + e;",
+      "replacement": "    const px = (x: number, y: number): number => a * x + c * y - e;",
+      "equivalent": null
+    },
+    {
+      "id": "de-88",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const px = (x: number, y: number): number => a * x + c * y + e;",
+      "replacement": "    const px = (x: number, y: number): number => a / x + c * y + e;",
+      "equivalent": null
+    },
+    {
+      "id": "de-89",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const px = (x: number, y: number): number => a * x + c * y + e;",
+      "replacement": "    const px = (x: number, y: number): number => a * x + c / y + e;",
+      "equivalent": null
+    },
+    {
+      "id": "de-90",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const py = (x: number, y: number): number => b * x + d * y + f;",
+      "replacement": "    const py = (x: number, y: number): number => b * x - d * y + f;",
+      "equivalent": null
+    },
+    {
+      "id": "de-91",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const py = (x: number, y: number): number => b * x + d * y + f;",
+      "replacement": "    const py = (x: number, y: number): number => b * x + d * y - f;",
+      "equivalent": null
+    },
+    {
+      "id": "de-92",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const py = (x: number, y: number): number => b * x + d * y + f;",
+      "replacement": "    const py = (x: number, y: number): number => b / x + d * y + f;",
+      "equivalent": null
+    },
+    {
+      "id": "de-93",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    const py = (x: number, y: number): number => b * x + d * y + f;",
+      "replacement": "    const py = (x: number, y: number): number => b * x + d / y + f;",
+      "equivalent": null
+    },
+    {
+      "id": "de-94",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const layer = entity.layer === \"0\" && insertLayer !== undefined ? insertLayer : entity.layer;",
+      "replacement": "      const layer = entity.layer !== \"0\" && insertLayer !== undefined ? insertLayer : entity.layer;",
+      "equivalent": null
+    },
+    {
+      "id": "de-95",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const layer = entity.layer === \"0\" && insertLayer !== undefined ? insertLayer : entity.layer;",
+      "replacement": "      const layer = entity.layer === \"0\" && insertLayer === undefined ? insertLayer : entity.layer;",
+      "equivalent": null
+    },
+    {
+      "id": "de-96",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const layer = entity.layer === \"0\" && insertLayer !== undefined ? insertLayer : entity.layer;",
+      "replacement": "      const layer = entity.layer === \"0\" || insertLayer !== undefined ? insertLayer : entity.layer;",
+      "equivalent": null
+    },
+    {
+      "id": "de-97",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "replacement": "      const colour = entity.colour !== 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "equivalent": null
+    },
+    {
+      "id": "de-98",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "replacement": "      const colour = entity.colour === 0 ? insertColour : entity.colour !== BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "equivalent": null
+    },
+    {
+      "id": "de-99",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "replacement": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour && 7) : entity.colour;",
+      "equivalent": null
+    },
+    {
+      "id": "de-100",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "replacement": "      const colour = entity.colour === 1 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "equivalent": null
+    },
+    {
+      "id": "de-101",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;",
+      "replacement": "      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 8) : entity.colour;",
+      "equivalent": "The reader adds each layer that an entity names to the layer list, so the default value is not read for a drawing of the reader."
+    },
+    {
+      "id": "de-102",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      if (entity.kind === \"INSERT\") {",
+      "replacement": "      if (entity.kind !== \"INSERT\") {",
+      "equivalent": null
+    },
+    {
+      "id": "de-103",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        if (block === undefined) continue;",
+      "replacement": "        if (block !== undefined) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "de-104",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        if (depth >= MAX_DXF_DEPTH) throw new RenderError(\"E_LIMIT\", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { line: entity.line });",
+      "replacement": "        if (depth > MAX_DXF_DEPTH) throw new RenderError(\"E_LIMIT\", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { line: entity.line });",
+      "equivalent": null
+    },
+    {
+      "id": "de-105",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        for (let row = 0; row < entity.rows; row += 1) {",
+      "replacement": "        for (let row = 0; row <= entity.rows; row += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-106",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        for (let row = 0; row < entity.rows; row += 1) {",
+      "replacement": "        for (let row = 0; row < entity.rows; row -= 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-107",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        for (let row = 0; row < entity.rows; row += 1) {",
+      "replacement": "        for (let row = 1; row < entity.rows; row += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-108",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        for (let row = 0; row < entity.rows; row += 1) {",
+      "replacement": "        for (let row = 0; row < entity.rows; row += 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-109",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let column = 0; column < entity.columns; column += 1) {",
+      "replacement": "          for (let column = 0; column <= entity.columns; column += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-110",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let column = 0; column < entity.columns; column += 1) {",
+      "replacement": "          for (let column = 0; column < entity.columns; column -= 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-111",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let column = 0; column < entity.columns; column += 1) {",
+      "replacement": "          for (let column = 1; column < entity.columns; column += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-112",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let column = 0; column < entity.columns; column += 1) {",
+      "replacement": "          for (let column = 0; column < entity.columns; column += 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-113",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "            spend(1, entity.line);",
+      "replacement": "            spend(2, entity.line);",
+      "equivalent": null
+    },
+    {
+      "id": "de-114",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "            const copy = insertMatrix(entity.x, entity.y, entity.sx, entity.sy, entity.rotation, block.x, block.y, column * entity.columnSpacing, row * entity.rowSpacing);",
+      "replacement": "            const copy = insertMatrix(entity.x, entity.y, entity.sx, entity.sy, entity.rotation, block.x, block.y, column / entity.columnSpacing, row * entity.rowSpacing);",
+      "equivalent": null
+    },
+    {
+      "id": "de-115",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "            const copy = insertMatrix(entity.x, entity.y, entity.sx, entity.sy, entity.rotation, block.x, block.y, column * entity.columnSpacing, row * entity.rowSpacing);",
+      "replacement": "            const copy = insertMatrix(entity.x, entity.y, entity.sx, entity.sy, entity.rotation, block.x, block.y, column * entity.columnSpacing, row / entity.rowSpacing);",
+      "equivalent": null
+    },
+    {
+      "id": "de-116",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "            walk(block.entities, multiply(matrix, copy), depth + 1, layer, colour);",
+      "replacement": "            walk(block.entities, multiply(matrix, copy), depth - 1, layer, colour);",
+      "equivalent": null
+    },
+    {
+      "id": "de-117",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "            walk(block.entities, multiply(matrix, copy), depth + 1, layer, colour);",
+      "replacement": "            walk(block.entities, multiply(matrix, copy), depth + 2, layer, colour);",
+      "equivalent": null
+    },
+    {
+      "id": "de-118",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      } else if (entity.kind === \"TEXT\" || entity.kind === \"MTEXT\") {",
+      "replacement": "      } else if (entity.kind !== \"TEXT\" || entity.kind === \"MTEXT\") {",
+      "equivalent": null
+    },
+    {
+      "id": "de-119",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      } else if (entity.kind === \"TEXT\" || entity.kind === \"MTEXT\") {",
+      "replacement": "      } else if (entity.kind === \"TEXT\" || entity.kind !== \"MTEXT\") {",
+      "equivalent": null
+    },
+    {
+      "id": "de-120",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      } else if (entity.kind === \"TEXT\" || entity.kind === \"MTEXT\") {",
+      "replacement": "      } else if (entity.kind === \"TEXT\" && entity.kind === \"MTEXT\") {",
+      "equivalent": null
+    },
+    {
+      "id": "de-121",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        spend(1 + lines.length, entity.line);",
+      "replacement": "        spend(1 - lines.length, entity.line);",
+      "equivalent": null
+    },
+    {
+      "id": "de-122",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        spend(1 + lines.length, entity.line);",
+      "replacement": "        spend(2 + lines.length, entity.line);",
+      "equivalent": null
+    },
+    {
+      "id": "de-123",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const angle = entity.rotation * RADIANS;",
+      "replacement": "        const angle = entity.rotation / RADIANS;",
+      "equivalent": null
+    },
+    {
+      "id": "de-124",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const cos = Math.cos(angle);",
+      "replacement": "        const cos = Math.sin(angle);",
+      "equivalent": null
+    },
+    {
+      "id": "de-125",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const sin = Math.sin(angle);",
+      "replacement": "        const sin = Math.cos(angle);",
+      "equivalent": null
+    },
+    {
+      "id": "de-126",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height * Math.hypot(-a * sin - c * cos, -b * sin + d * cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-127",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin - d * cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-128",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height / Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-129",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height * Math.hypot(-a / sin + c * cos, -b * sin + d * cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-130",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height * Math.hypot(-a * sin + c / cos, -b * sin + d * cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-131",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b / sin + d * cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-132",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);",
+      "replacement": "        const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d / cos);",
+      "equivalent": null
+    },
+    {
+      "id": "de-133",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);",
+      "replacement": "        const turned = Math.atan2(b * cos - d * sin, a * cos + c * sin);",
+      "equivalent": null
+    },
+    {
+      "id": "de-134",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);",
+      "replacement": "        const turned = Math.atan2(b * cos + d * sin, a * cos - c * sin);",
+      "equivalent": null
+    },
+    {
+      "id": "de-135",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);",
+      "replacement": "        const turned = Math.atan2(b / cos + d * sin, a * cos + c * sin);",
+      "equivalent": null
+    },
+    {
+      "id": "de-136",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);",
+      "replacement": "        const turned = Math.atan2(b * cos + d / sin, a * cos + c * sin);",
+      "equivalent": null
+    },
+    {
+      "id": "de-137",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);",
+      "replacement": "        const turned = Math.atan2(b * cos + d * sin, a / cos + c * sin);",
+      "equivalent": null
+    },
+    {
+      "id": "de-138",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);",
+      "replacement": "        const turned = Math.atan2(b * cos + d * sin, a * cos + c / sin);",
+      "equivalent": null
+    },
+    {
+      "id": "de-139",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const drop = entity.kind === \"MTEXT\" ? 1 : 0;",
+      "replacement": "        const drop = entity.kind !== \"MTEXT\" ? 1 : 0;",
+      "equivalent": null
+    },
+    {
+      "id": "de-140",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const drop = entity.kind === \"MTEXT\" ? 1 : 0;",
+      "replacement": "        const drop = entity.kind === \"MTEXT\" ? 2 : 0;",
+      "equivalent": null
+    },
+    {
+      "id": "de-141",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        const drop = entity.kind === \"MTEXT\" ? 1 : 0;",
+      "replacement": "        const drop = entity.kind === \"MTEXT\" ? 1 : 1;",
+      "equivalent": null
+    },
+    {
+      "id": "de-142",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          if (text === \"\") return;",
+      "replacement": "          if (text !== \"\") return;",
+      "equivalent": null
+    },
+    {
+      "id": "de-143",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const down = (drop + index * LINE_STEP) * entity.height;",
+      "replacement": "          const down = (drop - index * LINE_STEP) * entity.height;",
+      "equivalent": null
+    },
+    {
+      "id": "de-144",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const down = (drop + index * LINE_STEP) * entity.height;",
+      "replacement": "          const down = (drop + index / LINE_STEP) * entity.height;",
+      "equivalent": null
+    },
+    {
+      "id": "de-145",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const down = (drop + index * LINE_STEP) * entity.height;",
+      "replacement": "          const down = (drop + index * LINE_STEP) / entity.height;",
+      "equivalent": null
+    },
+    {
+      "id": "de-146",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const x = entity.x + sin * down;",
+      "replacement": "          const x = entity.x - sin * down;",
+      "equivalent": null
+    },
+    {
+      "id": "de-147",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const x = entity.x + sin * down;",
+      "replacement": "          const x = entity.x + sin / down;",
+      "equivalent": null
+    },
+    {
+      "id": "de-148",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const y = entity.y - cos * down;",
+      "replacement": "          const y = entity.y + cos * down;",
+      "equivalent": null
+    },
+    {
+      "id": "de-149",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          const y = entity.y - cos * down;",
+      "replacement": "          const y = entity.y - cos / down;",
+      "equivalent": null
+    },
+    {
+      "id": "de-150",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          shapes.push({ kind: \"text\", colour: colourText(colour), x: px(x, y), y: py(x, y), height, angle: turned, text });",
+      "replacement": "          shapes.unshift({ kind: \"text\", colour: colourText(colour), x: px(x, y), y: py(x, y), height, angle: turned, text });",
+      "equivalent": null
+    },
+    {
+      "id": "de-151",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        spend(1 + (\"vertices\" in entity ? entity.vertices.length : 0), entity.line);",
+      "replacement": "        spend(1 - (\"vertices\" in entity ? entity.vertices.length : 0), entity.line);",
+      "equivalent": null
+    },
+    {
+      "id": "de-152",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        spend(1 + (\"vertices\" in entity ? entity.vertices.length : 0), entity.line);",
+      "replacement": "        spend(2 + (\"vertices\" in entity ? entity.vertices.length : 0), entity.line);",
+      "equivalent": null
+    },
+    {
+      "id": "de-153",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        spend(1 + (\"vertices\" in entity ? entity.vertices.length : 0), entity.line);",
+      "replacement": "        spend(1 + (\"vertices\" in entity ? entity.vertices.length : 1), entity.line);",
+      "equivalent": null
+    },
+    {
+      "id": "de-154",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at <= curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-155",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at - 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-156",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at - 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-157",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at < curve.length; at += 2) out.unshift(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-158",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 1; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-159",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at < curve.length; at += 3) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-160",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 2] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-161",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));",
+      "replacement": "          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 2] as number));",
+      "equivalent": null
+    },
+    {
+      "id": "de-162",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        shapes.push({ kind: \"path\", colour: colourText(colour), start: [px(...path.start), py(...path.start)], curves, closed: path.closed });",
+      "replacement": "        shapes.unshift({ kind: \"path\", colour: colourText(colour), start: [px(...path.start), py(...path.start)], curves, closed: path.closed });",
+      "equivalent": null
+    },
+    {
+      "id": "de-163",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  walk(drawing.entities, IDENTITY, 0, undefined, 7);",
+      "replacement": "  walk(drawing.entities, IDENTITY, 1, undefined, 7);",
+      "equivalent": null
+    },
+    {
+      "id": "de-164",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  walk(drawing.entities, IDENTITY, 0, undefined, 7);",
+      "replacement": "  walk(drawing.entities, IDENTITY, 0, undefined, 8);",
+      "equivalent": null
+    },
+    {
+      "id": "de-165",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  return { shapes, warnings: otherColours > 0 ? [`a colour index outside 1 to 9 draws black: ${otherColours} entities`] : [] };",
+      "replacement": "  return { shapes, warnings: otherColours >= 0 ? [`a colour index outside 1 to 9 draws black: ${otherColours} entities`] : [] };",
+      "equivalent": null
+    },
+    {
+      "id": "de-166",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "  return { shapes, warnings: otherColours > 0 ? [`a colour index outside 1 to 9 draws black: ${otherColours} entities`] : [] };",
+      "replacement": "  return { shapes, warnings: otherColours > 1 ? [`a colour index outside 1 to 9 draws black: ${otherColours} entities`] : [] };",
+      "equivalent": null
+    }
+  ]
+}

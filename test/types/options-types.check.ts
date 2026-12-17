@@ -118,6 +118,19 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "bpmn", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error an unknown name
   void render({ type: "bpmn", source: "", format: "pdf", options: { view: "bdd" } });
+  // dxf
+  void render({ type: "dxf", source: "", format: "svg", options: { width: 400, height: 300, layers: "0,walls" } });
+  void render({ type: "dxf", source: "", format: "png", options: { width: 400, scale: 2 } });
+  void render({ type: "dxf", source: "", format: "webp", options: { layers: "0", scale: 2, quality: 80 } });
+  void render({ type: "dxf", source: "", format: "json", options: {} });
+  // @ts-expect-error dxf:svg takes the layers as one text
+  void render({ type: "dxf", source: "", format: "svg", options: { layers: ["0"] } });
+  // @ts-expect-error dxf:json takes no option
+  void render({ type: "dxf", source: "", format: "json", options: { layers: "0" } });
+  // @ts-expect-error dxf:svg takes no scale
+  void render({ type: "dxf", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error the pair dxf to dxf is not in the table, so its options are open, but the option z is of the mesh pairs
+  void render({ type: "cad", source: "", format: "dxf", options: { layers: "0" } });
   // dmn
   void render({ type: "dmn", source: "", format: "svg", options: { decision: "d", view: "table" } });
   void render({ type: "dmn", source: "", format: "png", options: { view: "diagram", scale: 2 } });

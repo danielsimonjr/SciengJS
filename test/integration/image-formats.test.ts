@@ -49,6 +49,7 @@ const SVG_SOURCES: [InputType, string][] = [
   ["bpmn", '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="A"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>'],
   ["touchstone", "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40"],
   ["newick", "((A:1,B:2):1,C:4);"],
+  ["dxf", "0\nSECTION\n2\nENTITIES\n0\nCIRCLE\n10\n0\n20\n0\n40\n5\n0\nLINE\n10\n-5\n20\n0\n11\n5\n21\n0\n0\nENDSEC\n0\nEOF\n"],
   ["dmn", '<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><decision id="d" name="D"><decisionTable><output name="o"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule></decisionTable></decision></definitions>'],
   ["mathml", '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mi>a</mi><mn>2</mn></mfrac><mo>+</mo><msqrt><mi>x</mi></msqrt></math>'],
   ["graphml", '<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph></graphml>'],

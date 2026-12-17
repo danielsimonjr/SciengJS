@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 118
+- **Potentially unused exports**: 120
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 113
+  - **Referenced in their own module**: 115
   - **Not classified**: 0
 
 ## Caveats
@@ -91,6 +91,7 @@ No other file imports these names, but their own module uses them.
 - `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/dmn/backend-pdf.ts`: `render`
 - `src/dmn/backend-png.ts`: `render`
+- `src/dxf/backend-png.ts`: `render`
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/fits/content.ts`: `FitsContent`
 - `src/geojson/backend-png.ts`: `render`
@@ -127,7 +128,7 @@ No other file imports these names, but their own module uses them.
 - `src/network/backend-png.ts`: `render`
 - `src/network/model.ts`: `AttributeDeclaration`, `NetworkBuilder`
 - `src/newick/backend-png.ts`: `render`
-- `src/options.ts`: `TABLE_TITLE_MAX`
+- `src/options.ts`: `DXF_LAYERS_MAX`, `TABLE_TITLE_MAX`
 - `src/pairs.ts`: `RouteSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
 - `src/plot/ticks.ts`: `LogTick`

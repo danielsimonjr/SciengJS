@@ -27,6 +27,7 @@ export const INPUT_TYPES = [
   "graphml",
   "gexf",
   "geojson",
+  "dxf",
   "step",
   "iges",
   "brep",

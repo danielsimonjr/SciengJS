@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 36 input types, 15 output formats and 237 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 37 input types, 15 output formats and 243 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. An **SCXML** file gives the drawing of a state chart. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -73,6 +73,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `graphml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `gexf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `geojson` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
+| `dxf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
@@ -203,12 +204,14 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `fits:png`, `fits:webp`, `fits:jpeg` | `hdu` | a whole number from 0 to 999 | The index of the unit to draw: an image or a table. The primary unit is 0. The default is the first image of two or three axes, or the first table of a file with no such image. |
 | `fits:svg`, `fits:pdf`, `fits:html` | `hdu` | a whole number from 0 to 999 | The index of the table unit. The primary unit is 0. The default is the first table of the file. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `header` | true or false | The first record holds the column names. The default is true. Without a header, the name of column N is `column N`. |
+| `dxf:svg`, `dxf:png`, `dxf:webp`, `dxf:jpeg`, `dxf:pdf` | `height` | a whole number from 64 to 8192 | The height of the page in CSS pixels. Without it, the height follows the shape of the drawing. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `height` | a whole number from 200 to 4096 | The height of the map page in CSS pixels. The default is 600. |
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `xyz:png`, `xyz:webp`, `xyz:jpeg`, `pdb:png`, `pdb:webp`, `pdb:jpeg`, `cif:png`, `cif:webp`, `cif:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `height` | a whole number from 1 to 16384 | The height of the page in CSS pixels. |
 | `xyz:html`, `xyz:png`, `xyz:webp`, `xyz:jpeg`, `xyz:glb`, `pdb:html`, `pdb:png`, `pdb:webp`, `pdb:jpeg`, `pdb:glb`, `cif:html`, `cif:png`, `cif:webp`, `cif:jpeg`, `cif:glb` | `hydrogens` | true or false | Shows the hydrogen atoms and their bonds. The default is `true`. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `label` | a string of 1 to 256 characters | The name of a property of the features. Its value, a string or a number, is the label of each feature. |
 | `graphml:svg`, `graphml:png`, `graphml:webp`, `graphml:jpeg`, `graphml:pdf`, `graphml:json`, `gexf:svg`, `gexf:png`, `gexf:webp`, `gexf:jpeg`, `gexf:pdf`, `gexf:json` | `label` | a string of 1 to 256 characters | The name of the node attribute that each node shows. The default is `label` or `name` when the file declares it, else the id of the node. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `label` | a string of 1 to 80 characters | The name of a data field. The grid shows the value of that field under each structure. It needs `columns`. |
+| `dxf:svg`, `dxf:png`, `dxf:webp`, `dxf:jpeg`, `dxf:pdf` | `layers` | a string of 1 to 4096 characters | The names of the layers to draw, with a comma between the names. Without it, each layer draws that is on and not frozen. |
 | `graphml:svg`, `graphml:png`, `graphml:webp`, `graphml:jpeg`, `graphml:pdf`, `gexf:svg`, `gexf:png`, `gexf:webp`, `gexf:jpeg`, `gexf:pdf` | `layout` | dot, neato, fdp, circo or twopi | The layout engine of Graphviz. The default is `dot`. Each engine has its own node limit and edge limit. |
 | `newick:svg`, `newick:png`, `newick:webp`, `newick:jpeg`, `newick:pdf` | `layout` | rectangular or cladogram | The layout of the tree. `rectangular` draws each branch at the scale of its length. `cladogram` puts each leaf at the same position. The default is `rectangular`. |
 | `mermaid:svg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `mermaid:pdf`, `mermaid:json`, `plot:svg`, `plot:png`, `plot:webp`, `plot:jpeg`, `plot:pdf`, `plot:html`, `plot:json`, `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `lenient` | true or false | Skips a construct outside the supported grammar and reports a warning. Without it, the construct rejects the render. |
@@ -225,12 +228,12 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `fits:png`, `fits:webp`, `fits:jpeg` | `plane` | a whole number of at least 1 | The plane of a cube, from 1. The default is 1. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `ports` | a whole number from 1 to 4 | The port count of the file. Without it, the count comes from the first data line. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf`, `geojson:json` | `projection` | equirectangular or mercator | The projection of the map. `equirectangular` scales the longitude by the cosine of the middle latitude of the data. `mercator` cuts a latitude beyond 85.05113 degrees. The default is `equirectangular`. |
-| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `scxml:webp`, `scxml:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `graphml:webp`, `graphml:jpeg`, `gexf:webp`, `gexf:jpeg`, `geojson:webp`, `geojson:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `fits:webp`, `fits:jpeg`, `cad:webp`, `cad:jpeg`, `xyz:webp`, `xyz:jpeg`, `pdb:webp`, `pdb:jpeg`, `cif:webp`, `cif:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `scxml:webp`, `scxml:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `graphml:webp`, `graphml:jpeg`, `gexf:webp`, `gexf:jpeg`, `geojson:webp`, `geojson:jpeg`, `dxf:webp`, `dxf:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `fits:webp`, `fits:jpeg`, `cad:webp`, `cad:jpeg`, `xyz:webp`, `xyz:jpeg`, `pdb:webp`, `pdb:jpeg`, `cif:webp`, `cif:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
 | `graphml:svg`, `graphml:png`, `graphml:webp`, `graphml:jpeg`, `graphml:pdf`, `gexf:svg`, `gexf:png`, `gexf:webp`, `gexf:jpeg`, `gexf:pdf` | `rankdir` | TB, LR, BT or RL | The direction of the ranks. The option is permitted only with the layout `dot`. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `record` | a whole number from 1 to 1000 | The number of the record to draw. The default is 1. It cannot be used with `columns`. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
-| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `jcamp:png`, `smiles:png`, `mol:png`, `sdf:png`, `wavedrom:png`, `vcd:png`, `touchstone:png`, `newick:png`, `mathml:png`, `geojson:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `scxml:png`, `scxml:webp`, `scxml:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `graphml:png`, `graphml:webp`, `graphml:jpeg`, `gexf:png`, `gexf:webp`, `gexf:jpeg`, `geojson:webp`, `geojson:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `xyz:png`, `xyz:webp`, `xyz:jpeg`, `pdb:png`, `pdb:webp`, `pdb:jpeg`, `cif:png`, `cif:webp`, `cif:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `jcamp:png`, `smiles:png`, `mol:png`, `sdf:png`, `wavedrom:png`, `vcd:png`, `touchstone:png`, `newick:png`, `mathml:png`, `geojson:png`, `dxf:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
+| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `scxml:png`, `scxml:webp`, `scxml:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `graphml:png`, `graphml:webp`, `graphml:jpeg`, `gexf:png`, `gexf:webp`, `gexf:jpeg`, `geojson:webp`, `geojson:jpeg`, `dxf:webp`, `dxf:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `xyz:png`, `xyz:webp`, `xyz:jpeg`, `pdb:png`, `pdb:webp`, `pdb:jpeg`, `cif:png`, `cif:webp`, `cif:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `scaleBar` | true or false | Draws a scale bar of a round length in km. Only the projection `equirectangular` has a scale bar. The default is false. |
 | `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `signals` | a string of 1 to 16384 characters | The signals to show, as a comma list of names or of paths such as `top.cpu.clk`: 64 at most. The default is the first 8 signals of the dump. |
@@ -249,6 +252,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `view` | db, phase or vswr | The value of the vertical axis: the magnitude in dB, the phase in degrees or the VSWR. The default is `db`. |
 | `pdb:html`, `pdb:png`, `pdb:webp`, `pdb:jpeg`, `pdb:glb` | `water` | true or false | Shows the atoms of the water molecules (the residue `HOH`) and their bonds. The default is `false`. |
+| `dxf:svg`, `dxf:png`, `dxf:webp`, `dxf:jpeg`, `dxf:pdf` | `width` | a whole number from 64 to 8192 | The width of the page in CSS pixels. The default is 800. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf` | `width` | a whole number from 200 to 4096 | The width of the map page in CSS pixels. The default is 800. |
 | `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `xyz:png`, `xyz:webp`, `xyz:jpeg`, `pdb:png`, `pdb:webp`, `pdb:jpeg`, `cif:png`, `cif:webp`, `cif:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `width` | a whole number from 1 to 16384 | The width of the page in CSS pixels. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
@@ -270,6 +274,7 @@ These pairs take no option:
 - `scxml:svg`, `scxml:pdf`, `scxml:json`
 - `newick:json`
 - `mathml:svg`, `mathml:pdf`
+- `dxf:json`
 - `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`
 - `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`
 - `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`
@@ -336,7 +341,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `jcamp`, `sysml`, `bpmn`, `scxml`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `geojson`, `cad`, `math`, `mathml`, `fits`, `xyz`, `pdb`, `cif` | the first fault: the reader stops there |
+| `dot`, `jcamp`, `sysml`, `bpmn`, `scxml`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `geojson`, `dxf`, `cad`, `math`, `mathml`, `fits`, `xyz`, `pdb`, `cif` | the first fault: the reader stops there |
 | `sdf` | the first fault of the record reader, or one fault for each record with a bad Molfile |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
@@ -383,6 +388,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` (the count of each geometry type) |
 | `decision` | `dmn` | `nodes` and `edges` (the requirements graph), and `tables`: each decision table with its hit policy, columns and rules |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms` with the element and the position of each atom, `bonds` as pairs of atom positions, `counts`, and the `cell` of a crystal |
+| `drawing` | `dxf` | `units`, `layers`, `blocks`, `entities` and `skipped` (the counts by kind) and `bounds` |
 
 - A field that the source does not give is absent. A field named `line` is the source line of the item.
 - A DOT subgraph is one group. The engine reads the graph through Graphviz with no layout, and maps the result to the schema.
@@ -399,7 +405,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - The `molecule` output gives each atom of an XYZ, PDB or CIF source. A bond is a pair of positions in `atoms`, counted from 0. The explicit bonds of a PDB file are first, and `counts.explicitBonds` gives their number. Each other bond is computed from a distance. The output takes no option.
 - Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The files are the subpaths `schemas/graph.schema.json`, `schemas/sequence.schema.json`, `schemas/plot.schema.json`, `schemas/solid.schema.json`, `schemas/tree.schema.json` and `schemas/records.schema.json` of the package. The seventh file is `schemas/waveform.schema.json`. The file `schemas/fits.schema.json` is also a subpath of the package. The package also ships `schemas/map.schema.json` and `schemas/decision.schema.json`. The file of the molecule schema is `schemas/molecule.schema.json`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`, and the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `MapStructure`, `DecisionStructure` and `MoleculeStructure`.
+The package ships each schema as a JSON Schema file (draft 2020-12). Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
 
 The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 
@@ -634,6 +640,16 @@ import { readGeoJson, renderGeoJsonSvg } from "@danielsimonjr/sciengjs/geojson";
 Main exports: `renderGeoJsonSvg`, `readMapOptions`, `readGeoJson`, `drawMap`, `fitMap`, `projectX`, `projectY`, `mercatorY`, `ringCentroid`, `scaleBar` and `geoJsonToMap`.
 
 Use it when you draw a map without the worker, or when you read a GeoJSON source for your own tool. `readGeoJson` gives the features, the bounds and the counts. `renderGeoJsonSvg(source, readMapOptions(options))` gives the SVG, its size and the warnings.
+
+### `@danielsimonjr/sciengjs/dxf`
+
+```js
+import { readDxf, renderDxfSvg } from "@danielsimonjr/sciengjs/dxf";
+```
+
+Main exports: `renderDxfSvg`, `readDxf`, `expandDrawing`, `drawDxf`, `bulgeArc`, `decodeMtext` and `dxfToDrawing`.
+
+Use it when you draw a DXF drawing without the worker, or when you read a DXF file for your own tool. `readDxf` gives the layers, the blocks and the entities. `renderDxfSvg(source, options)` gives the SVG, its size and the warnings.
 
 ### `@danielsimonjr/sciengjs/vcd`
 
@@ -1667,6 +1683,42 @@ The style of a feature comes from its `properties`, with the names of the simple
 - The limits are 5000 features, 100000 positions, 20000 positions in one ring or line, and 8 levels of `GeometryCollection`. A source over a limit rejects with `E_LIMIT`.
 - Not supported: each other projection, a reprojection from another reference system, background tiles, TopoJSON, and the inputs `wkt` and `gpx`.
 
+## DXF
+
+The `dxf` input draws one 2D drawing from an ASCII DXF text. The output formats are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`. The engine has its own reader and its own SVG writer. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) has the full rules in the section "DXF".
+
+```js
+import { render } from "@danielsimonjr/sciengjs";
+
+const source = ["0", "SECTION", "2", "ENTITIES", "0", "CIRCLE", "8", "holes", "10", "50", "20", "25", "40", "10", "0", "ENDSEC", "0", "EOF", ""].join("\n");
+const { bytes, warnings } = await render({ type: "dxf", source, format: "svg", options: { width: 600, layers: "holes" } }, {});
+```
+
+- The name `dxf` is also an output format of the CAD inputs. The engine writes a drawing there, and it reads a drawing here.
+- The reader reads the sections `HEADER`, `TABLES` (the layers), `BLOCKS` and `ENTITIES`.
+- The engine draws `LINE`, `CIRCLE`, `ARC`, `LWPOLYLINE`, `POLYLINE`, `ELLIPSE`, `INSERT`, `TEXT`, `MTEXT` and `SPLINE`.
+- A bulge of a polyline vertex is an arc. An insert draws its block with the scale, the rotation and the grid of the insert.
+- A `SPLINE` draws as straight lines between its points. The result has one warning that the curve is approximate.
+- A text shows as plain text in the font of the engine. The engine removes the format codes of an `MTEXT`.
+- Each other kind, for example `DIMENSION` and `HATCH`, is not drawn. The result has one warning for each kind, with the number.
+- The colour comes from the entity, or from its layer. The engine has the colours 1 to 9 of the index. Each other index draws black, with one warning.
+- A layer that is off or frozen is not drawn. The option `layers` names the layers to draw. The option can name a layer that is off or frozen.
+- An error has the line of the fault. The call `check` gives the same fault with no render.
+
+| Option | Value |
+|---|---|
+| `width` | The width of the page in CSS pixels, from 64 to 8192. The default is 800. |
+| `height` | The height of the page, from 64 to 8192. Without it, the height follows the shape of the drawing. |
+| `layers` | The names of the layers to draw, with a comma between the names. |
+
+- The drawing fits the page with a margin of 16 pixels. The Y axis of the file goes up.
+- The `png` output takes the option `scale`. The `webp` and `jpeg` outputs take `scale` and `quality`. The `json` output takes no option.
+- The `json` output gives the units, the layers, the blocks, the entity counts by kind and the box of the geometry.
+- The limits are 2 000 000 groups, 100 000 entities, 10 000 vertices in one polyline, 1000 layers and 1000 blocks.
+- The inserts nest 16 blocks deep at most. The expansion of the inserts stops at a size of 500 000. A source over a limit rejects with `E_LIMIT`.
+- A block that inserts itself rejects with `E_INPUT`. A binary DXF file rejects with `E_UNSUPPORTED`.
+- Not supported: binary DXF, DWG, dimensions, hatches, 3D entities, line types, attributes and the fonts of the file.
+
 ## VCD
 
 The `vcd` input draws a window of a value change dump as a timing diagram. A simulator of digital hardware writes such a dump (IEEE 1364, the four-state format). The WaveDrom stage draws the window, so you do not write the signals again by hand. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) gives the subset and the limits.
@@ -1793,6 +1845,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | JCAMP-DX spectra | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Compound files and NTUPLES data: not supported |
 | Newick trees | newick | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The Nexus container and a radial layout: not planned |
 | GeoJSON maps | geojson | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The inputs `wkt` and `gpx`, each other projection and background tiles: not released yet |
+| DXF drawings | dxf | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. Dimensions, hatches, line types and binary DXF: not released yet |
 | Touchstone files | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Version 2, noise data and a Smith chart: not released yet |
 | SD files (`sdf`) | chem (`openchemlib`) | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage |
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Nodes, edge arrows, `head`, `foot` and `config.hscale`: not released yet. JsonML markup in a title and the skins: not supported |
@@ -1800,7 +1853,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Molecules and crystals (XYZ, PDB, CIF) | mesh | html, png, webp, jpeg, glb and json: not released yet; png, webp and jpeg need the browser stage. The symmetry operations of a space group, mmCIF, ribbons and surfaces: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
-| Structure output (`json`) | graph, plot, mesh, newick, fits | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, cad, newick and fits: not released yet |
+| Structure output (`json`) | graph, plot, mesh, newick, fits, dxf | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, cad, newick, fits and dxf: not released yet |
 | FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to svg, png, pdf, html, webp and jpeg through the plot stage: not released yet |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |

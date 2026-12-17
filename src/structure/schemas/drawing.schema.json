@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/drawing.schema.json",
+  "title": "The drawing structure output of sciengjs: the units, the layers, the blocks, the entity counts by kind and the box of a DXF drawing.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "units",
+    "layers",
+    "blocks",
+    "entities",
+    "skipped"
+  ],
+  "properties": {
+    "schema": {
+      "const": "drawing"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "dxf"
+      ]
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "code",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "extents": {
+      "$ref": "#/$defs/box"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/count"
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/count"
+      }
+    },
+    "bounds": {
+      "$ref": "#/$defs/box"
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "box": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/point"
+        },
+        "max": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "name",
+        "colour",
+        "on",
+        "frozen",
+        "entities"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "colour": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "on": {
+          "type": "boolean"
+        },
+        "frozen": {
+          "type": "boolean"
+        },
+        "entities": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "name",
+        "entities"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "entities": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "count": {
+      "type": "object",
+      "required": [
+        "kind",
+        "count"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

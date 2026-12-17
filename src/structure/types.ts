@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of eleven schemas.
- * The package ships the same eleven schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of twelve schemas.
+ * The package ships the same twelve schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the eleven schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the twelve schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -332,7 +332,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure | DecisionStructure | MoleculeStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -440,4 +440,46 @@ export interface MoleculeStructure {
   cell?: MoleculeCellEntry;
   /** The counts: the atoms, the bonds, the explicit bonds at the start of `bonds`, and the atoms of each element. */
   counts: { atoms: number; bonds: number; explicitBonds: number; elements: Record<string, number> };
+}
+
+/** One layer of a drawing. `entities` is the number of the entities of the section ENTITIES on the layer. */
+export interface DrawingLayer {
+  name: string;
+  /** The colour index of the layer. */
+  colour: number;
+  on: boolean;
+  frozen: boolean;
+  entities: number;
+}
+
+/** A box: its least corner and its greatest corner, each as x and y. */
+export interface DrawingBox {
+  min: [number, number];
+  max: [number, number];
+}
+
+/** The number of the entities of one kind. */
+export interface DrawingKindCount {
+  kind: string;
+  count: number;
+}
+
+/** The `drawing` schema: the output of dxf. It describes the file and holds no geometry of an entity. */
+export interface DrawingStructure {
+  schema: "drawing";
+  version: typeof STRUCTURE_VERSION;
+  source: "dxf";
+  /** The value of $INSUNITS of the header, with the name of the unit. */
+  units: { code: number; name: string };
+  /** The box that the header gives in $EXTMIN and $EXTMAX. */
+  extents?: DrawingBox;
+  layers: DrawingLayer[];
+  /** The blocks, each with the number of its entities that the engine draws. */
+  blocks: { name: string; entities: number }[];
+  /** The entities of the section ENTITIES that the engine draws, by kind. */
+  entities: DrawingKindCount[];
+  /** The entities of the file that the engine does not draw, by kind. */
+  skipped: DrawingKindCount[];
+  /** The box of the geometry of each layer, after the block expansion. A drawing with no geometry has none. */
+  bounds?: DrawingBox;
 }

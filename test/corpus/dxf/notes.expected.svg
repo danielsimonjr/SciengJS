@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330">
+<rect width="800" height="330" fill="#fff"/>
+<text x="26.82" y="43.31" font-family="sans-serif" font-size="27.04" fill="#0000ff">Ø12 ±0.05 at 45°</text>
+<text x="26.82" y="259.65" font-family="sans-serif" font-size="21.63" fill="#ff0000" transform="rotate(-30 26.82 259.65)">turned é</text>
+<text x="351.32" y="37.9" font-family="sans-serif" font-size="21.63" fill="#0000ff">Bold and under</text>
+<text x="351.32" y="73.96" font-family="sans-serif" font-size="21.63" fill="#0000ff">second line 1/2</text>
+<text x="351.32" y="110.01" font-family="sans-serif" font-size="21.63" fill="#0000ff">a &lt; b &amp; c</text>
+<path d="M351.32 259.65L432.45 194.75L513.58 286.69L621.75 216.38" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675.83 259.65L784 259.65L784 151.48L675.83 151.48L675.83 259.65Z" fill="none" stroke="#00ff00" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.82 313.73L784 313.73" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -457,6 +457,7 @@
           "MOLECULE_STYLES",
           "DMN_VIEWS",
           "DECISION_MAX",
+          "DXF_LAYERS_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE",
           "describeSpec",
@@ -481,6 +482,7 @@
           "MOLECULE_STYLES",
           "DMN_VIEWS",
           "DECISION_MAX",
+          "DXF_LAYERS_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE"
         ]
@@ -1293,6 +1295,12 @@
           },
           {
             "file": "../geojson/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../dxf/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2270,6 +2278,18 @@
           },
           {
             "file": "../network/labels.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../dxf/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../dxf/expand.ts",
             "imports": [
               "*"
             ]
@@ -3541,6 +3561,691 @@
         "constants": [
           "CELL_CAP",
           "CELL_LINES"
+        ]
+      }
+    },
+    "dxf": {
+      "src/dxf/backend-json.ts": {
+        "description": "The drawing schema of one drawing: the units, the header box, the layers, the blocks, the entity counts by kind and",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "DrawingBox",
+              "DrawingStructure"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "finiteBox"
+            ]
+          },
+          {
+            "file": "./expand.ts",
+            "imports": [
+              "expandDrawing"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readDxf",
+              "unitName",
+              "DxfDrawing"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "dxfToDrawing",
+          "render"
+        ],
+        "functions": [
+          "dxfToDrawing",
+          "render"
+        ]
+      },
+      "src/dxf/backend-pdf.ts": {
+        "description": "Renders one DXF source to pdf: the SVG of the drawing, then the pdf of that SVG in the browser stage. The page has",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readDxfPage",
+              "renderDxfSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dxf/backend-png.ts": {
+        "description": "Renders one DXF source to PNG: the SVG of the drawing, then the raster stage at the option scale. The raster stage",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "readScale",
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readDxfPage",
+              "renderDxfSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dxf/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readDxfPage",
+              "renderDxfSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dxf/draw.ts": {
+        "description": "The page and the SVG writer of the DXF stage. The writer puts each coordinate on the page itself, so the stroke",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./expand.ts",
+            "imports": [
+              "DxfShape"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./geometry.ts",
+            "imports": [
+              "cubicRange"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DXF_MARGIN",
+          "DXF_DEFAULT_WIDTH",
+          "DXF_MIN_SIDE",
+          "DXF_MAX_SIDE",
+          "shapesBox",
+          "finiteBox",
+          "drawDxf"
+        ],
+        "interfaces": [
+          "Box",
+          "DxfPage",
+          "DxfSvgDrawing"
+        ],
+        "functions": [
+          "shapesBox",
+          "finiteBox",
+          "drawDxf"
+        ],
+        "constants": [
+          "DXF_MARGIN",
+          "DXF_DEFAULT_WIDTH",
+          "DXF_MIN_SIDE",
+          "DXF_MAX_SIDE"
+        ]
+      },
+      "src/dxf/expand.ts": {
+        "description": "The block expansion of the DXF stage: the entities of a drawing become shapes in the coordinates of the drawing.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./geometry.ts",
+            "imports": [
+              "bulgeArc",
+              "ellipseCubics",
+              "IDENTITY",
+              "insertMatrix",
+              "multiply",
+              "sweepBetween",
+              "Matrix"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "BY_LAYER",
+              "DxfBlock",
+              "DxfDrawing",
+              "DxfEntity",
+              "DxfVertex"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_DXF_DEPTH",
+          "MAX_DXF_EXPANSION",
+          "colourOf",
+          "checkBlocks",
+          "expandDrawing"
+        ],
+        "interfaces": [
+          "PathShape",
+          "TextShape",
+          "Expansion"
+        ],
+        "functions": [
+          "colourOf",
+          "checkBlocks",
+          "expandDrawing"
+        ],
+        "constants": [
+          "MAX_DXF_DEPTH",
+          "MAX_DXF_EXPANSION"
+        ]
+      },
+      "src/dxf/geometry.ts": {
+        "description": "The geometry of the DXF stage: the arc of a bulge, the cubic curves of an arc of an ellipse, the box of a cubic",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "bulgeArc",
+          "sweepBetween",
+          "ellipseCubics",
+          "cubicRange",
+          "IDENTITY",
+          "multiply",
+          "insertMatrix"
+        ],
+        "interfaces": [
+          "Arc"
+        ],
+        "functions": [
+          "bulgeArc",
+          "sweepBetween",
+          "ellipseCubics",
+          "cubicRange",
+          "multiply",
+          "insertMatrix"
+        ],
+        "constants": [
+          "IDENTITY"
+        ]
+      },
+      "src/dxf/index.ts": {
+        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII DXF, the block expansion, the arc",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readDxf",
+              "recordReader",
+              "unitName",
+              "DXF_KINDS",
+              "DXF_UNITS",
+              "MAX_DXF_BLOCKS",
+              "MAX_DXF_ENTITIES",
+              "MAX_DXF_GROUPS",
+              "MAX_DXF_KINDS",
+              "MAX_DXF_LAYERS",
+              "MAX_DXF_NAME_CHARS",
+              "MAX_DXF_TEXT_CHARS",
+              "MAX_DXF_VERTICES",
+              "DxfBlock",
+              "DxfDrawing",
+              "DxfEntity",
+              "DxfGroup",
+              "DxfLayer",
+              "DxfRecord",
+              "DxfVertex",
+              "KindCount"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./text.ts",
+            "imports": [
+              "decodeMtext",
+              "decodeText"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./geometry.ts",
+            "imports": [
+              "bulgeArc",
+              "cubicRange",
+              "ellipseCubics",
+              "insertMatrix",
+              "multiply",
+              "sweepBetween",
+              "Arc",
+              "Matrix"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./expand.ts",
+            "imports": [
+              "checkBlocks",
+              "colourOf",
+              "expandDrawing",
+              "MAX_DXF_DEPTH",
+              "MAX_DXF_EXPANSION",
+              "DxfShape",
+              "Expansion",
+              "PathShape",
+              "TextShape"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "drawDxf",
+              "finiteBox",
+              "shapesBox",
+              "DXF_DEFAULT_WIDTH",
+              "DXF_MARGIN",
+              "DXF_MAX_SIDE",
+              "DXF_MIN_SIDE",
+              "Box",
+              "DxfPage",
+              "DxfSvgDrawing"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readDxfPage",
+              "renderDxfSvg",
+              "DxfRenderOptions",
+              "DxfSvg"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./backend-json.ts",
+            "imports": [
+              "dxfToDrawing"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readDxf",
+          "recordReader",
+          "unitName",
+          "DXF_KINDS",
+          "DXF_UNITS",
+          "MAX_DXF_BLOCKS",
+          "MAX_DXF_ENTITIES",
+          "MAX_DXF_GROUPS",
+          "MAX_DXF_KINDS",
+          "MAX_DXF_LAYERS",
+          "MAX_DXF_NAME_CHARS",
+          "MAX_DXF_TEXT_CHARS",
+          "MAX_DXF_VERTICES",
+          "DxfBlock",
+          "DxfDrawing",
+          "DxfEntity",
+          "DxfGroup",
+          "DxfLayer",
+          "DxfRecord",
+          "DxfVertex",
+          "KindCount",
+          "decodeMtext",
+          "decodeText",
+          "bulgeArc",
+          "cubicRange",
+          "ellipseCubics",
+          "insertMatrix",
+          "multiply",
+          "sweepBetween",
+          "Arc",
+          "Matrix",
+          "checkBlocks",
+          "colourOf",
+          "expandDrawing",
+          "MAX_DXF_DEPTH",
+          "MAX_DXF_EXPANSION",
+          "DxfShape",
+          "Expansion",
+          "PathShape",
+          "TextShape",
+          "drawDxf",
+          "finiteBox",
+          "shapesBox",
+          "DXF_DEFAULT_WIDTH",
+          "DXF_MARGIN",
+          "DXF_MAX_SIDE",
+          "DXF_MIN_SIDE",
+          "Box",
+          "DxfPage",
+          "DxfSvgDrawing",
+          "readDxfPage",
+          "renderDxfSvg",
+          "DxfRenderOptions",
+          "DxfSvg",
+          "dxfToDrawing"
+        ],
+        "reExported": [
+          "readDxf",
+          "recordReader",
+          "unitName",
+          "DXF_KINDS",
+          "DXF_UNITS",
+          "MAX_DXF_BLOCKS",
+          "MAX_DXF_ENTITIES",
+          "MAX_DXF_GROUPS",
+          "MAX_DXF_KINDS",
+          "MAX_DXF_LAYERS",
+          "MAX_DXF_NAME_CHARS",
+          "MAX_DXF_TEXT_CHARS",
+          "MAX_DXF_VERTICES",
+          "DxfBlock",
+          "DxfDrawing",
+          "DxfEntity",
+          "DxfGroup",
+          "DxfLayer",
+          "DxfRecord",
+          "DxfVertex",
+          "KindCount",
+          "decodeMtext",
+          "decodeText",
+          "bulgeArc",
+          "cubicRange",
+          "ellipseCubics",
+          "insertMatrix",
+          "multiply",
+          "sweepBetween",
+          "Arc",
+          "Matrix",
+          "checkBlocks",
+          "colourOf",
+          "expandDrawing",
+          "MAX_DXF_DEPTH",
+          "MAX_DXF_EXPANSION",
+          "DxfShape",
+          "Expansion",
+          "PathShape",
+          "TextShape",
+          "drawDxf",
+          "finiteBox",
+          "shapesBox",
+          "DXF_DEFAULT_WIDTH",
+          "DXF_MARGIN",
+          "DXF_MAX_SIDE",
+          "DXF_MIN_SIDE",
+          "Box",
+          "DxfPage",
+          "DxfSvgDrawing",
+          "readDxfPage",
+          "renderDxfSvg",
+          "DxfRenderOptions",
+          "DxfSvg",
+          "dxfToDrawing"
+        ]
+      },
+      "src/dxf/reader.ts": {
+        "description": "The reader of ASCII DXF of the design section \"DXF\". The reader is one loop across the lines of the source, with no",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./text.ts",
+            "imports": [
+              "decodeMtext",
+              "decodeText"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_DXF_GROUPS",
+          "MAX_DXF_ENTITIES",
+          "MAX_DXF_VERTICES",
+          "MAX_DXF_LAYERS",
+          "MAX_DXF_BLOCKS",
+          "MAX_DXF_KINDS",
+          "MAX_DXF_NAME_CHARS",
+          "MAX_DXF_TEXT_CHARS",
+          "BY_LAYER",
+          "DXF_KINDS",
+          "recordReader",
+          "DXF_UNITS",
+          "unitName",
+          "readDxf"
+        ],
+        "interfaces": [
+          "DxfGroup",
+          "DxfRecord",
+          "DxfLayer",
+          "DxfVertex",
+          "DxfBlock",
+          "KindCount",
+          "DxfDrawing"
+        ],
+        "functions": [
+          "recordReader",
+          "unitName",
+          "readDxf"
+        ],
+        "constants": [
+          "MAX_DXF_GROUPS",
+          "MAX_DXF_ENTITIES",
+          "MAX_DXF_VERTICES",
+          "MAX_DXF_LAYERS",
+          "MAX_DXF_BLOCKS",
+          "MAX_DXF_KINDS",
+          "MAX_DXF_NAME_CHARS",
+          "MAX_DXF_TEXT_CHARS",
+          "BY_LAYER",
+          "DXF_KINDS",
+          "DXF_UNITS"
+        ]
+      },
+      "src/dxf/render.ts": {
+        "description": "Renders one DXF source to SVG: the reader, the block expansion, the drawing, then the sanitiser of the SVG output.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./draw.ts",
+            "imports": [
+              "DXF_MAX_SIDE",
+              "DXF_MIN_SIDE",
+              "drawDxf",
+              "DxfPage"
+            ]
+          },
+          {
+            "file": "./expand.ts",
+            "imports": [
+              "expandDrawing"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readDxf"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readDxfPage",
+          "renderDxfSvg"
+        ],
+        "interfaces": [
+          "DxfRenderOptions",
+          "DxfSvg"
+        ],
+        "functions": [
+          "readDxfPage",
+          "renderDxfSvg"
+        ]
+      },
+      "src/dxf/text.ts": {
+        "description": "The text routines of the DXF stage: the special codes of a TEXT and the format codes of an MTEXT. Each routine is one",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "decodeText",
+          "decodeMtext"
+        ],
+        "functions": [
+          "decodeText",
+          "decodeMtext"
         ]
       }
     },
@@ -5935,6 +6640,10 @@
               "DecisionRule",
               "DecisionStructure",
               "DecisionTable",
+              "DrawingBox",
+              "DrawingKindCount",
+              "DrawingLayer",
+              "DrawingStructure",
               "GraphEdge",
               "GraphGroup",
               "GraphNode",
@@ -6038,6 +6747,10 @@
           "DecisionRule",
           "DecisionStructure",
           "DecisionTable",
+          "DrawingBox",
+          "DrawingKindCount",
+          "DrawingLayer",
+          "DrawingStructure",
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
@@ -6123,6 +6836,10 @@
           "DecisionRule",
           "DecisionStructure",
           "DecisionTable",
+          "DrawingBox",
+          "DrawingKindCount",
+          "DrawingLayer",
+          "DrawingStructure",
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
@@ -14076,7 +14793,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of eleven schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of twelve schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -14121,7 +14838,11 @@
           "DecisionStructure",
           "MoleculeAtomEntry",
           "MoleculeCellEntry",
-          "MoleculeStructure"
+          "MoleculeStructure",
+          "DrawingLayer",
+          "DrawingBox",
+          "DrawingKindCount",
+          "DrawingStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -17369,6 +18090,22 @@
         "src/dmn/render.ts",
         "src/dmn/structure.ts",
         "src/dmn/table.ts"
+      ]
+    },
+    {
+      "name": "Dxf",
+      "files": [
+        "src/dxf/backend-json.ts",
+        "src/dxf/backend-pdf.ts",
+        "src/dxf/backend-png.ts",
+        "src/dxf/backend-svg.ts",
+        "src/dxf/draw.ts",
+        "src/dxf/expand.ts",
+        "src/dxf/geometry.ts",
+        "src/dxf/index.ts",
+        "src/dxf/reader.ts",
+        "src/dxf/render.ts",
+        "src/dxf/text.ts"
       ]
     },
     {

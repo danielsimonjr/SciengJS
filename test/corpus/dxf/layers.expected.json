@@ -1,0 +1,64 @@
+{
+  "schema": "drawing",
+  "version": 1,
+  "source": "dxf",
+  "units": {
+    "code": 0,
+    "name": "unitless"
+  },
+  "layers": [
+    {
+      "name": "0",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 10
+    },
+    {
+      "name": "visible",
+      "colour": 4,
+      "on": true,
+      "frozen": false,
+      "entities": 1
+    },
+    {
+      "name": "off",
+      "colour": 1,
+      "on": false,
+      "frozen": false,
+      "entities": 1
+    },
+    {
+      "name": "frozen",
+      "colour": 2,
+      "on": true,
+      "frozen": true,
+      "entities": 1
+    },
+    {
+      "name": "new",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 1
+    }
+  ],
+  "blocks": [],
+  "entities": [
+    {
+      "kind": "LINE",
+      "count": 14
+    }
+  ],
+  "skipped": [],
+  "bounds": {
+    "min": [
+      0,
+      0
+    ],
+    "max": [
+      90,
+      70
+    ]
+  }
+}

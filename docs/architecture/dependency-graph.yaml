@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 811
+  totalFiles: 831
   totalModules: 3
-  totalExports: 2432
+  totalExports: 2561
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1050,6 +1050,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/dxf/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
       exports:
         - SVG_BACKENDS
         - render
@@ -1552,6 +1556,14 @@ modules:
             - '*'
           typeOnly: false
         - file: src/network/labels.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/dxf/expand.ts
           imports:
             - '*'
           typeOnly: false
@@ -2424,6 +2436,412 @@ modules:
         - textUnits
         - wrapCell
         - drawDmnTable
+    src/dxf/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - DrawingBox
+            - DrawingStructure
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/dxf/draw.ts
+          imports:
+            - finiteBox
+          typeOnly: false
+        - file: src/dxf/expand.ts
+          imports:
+            - expandDrawing
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+            - unitName
+            - DxfDrawing
+          typeOnly: false
+      exports:
+        - dxfToDrawing
+        - render
+    src/dxf/backend-pdf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/dxf/render.ts
+          imports:
+            - readDxfPage
+            - renderDxfSvg
+          typeOnly: false
+      exports:
+        - render
+    src/dxf/backend-png.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/backend-png.ts
+          imports:
+            - readScale
+            - svgDocumentToPng
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/dxf/render.ts
+          imports:
+            - readDxfPage
+            - renderDxfSvg
+          typeOnly: false
+      exports:
+        - render
+    src/dxf/backend-svg.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/dxf/render.ts
+          imports:
+            - readDxfPage
+            - renderDxfSvg
+          typeOnly: false
+      exports:
+        - render
+    src/dxf/draw.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+          typeOnly: false
+        - file: src/dxf/expand.ts
+          imports:
+            - DxfShape
+          typeOnly: true
+        - file: src/dxf/geometry.ts
+          imports:
+            - cubicRange
+          typeOnly: false
+      exports:
+        - DXF_MARGIN
+        - DXF_DEFAULT_WIDTH
+        - DXF_MIN_SIDE
+        - DXF_MAX_SIDE
+        - Box
+        - DxfPage
+        - DxfSvgDrawing
+        - shapesBox
+        - finiteBox
+        - drawDxf
+    src/dxf/expand.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/dxf/geometry.ts
+          imports:
+            - bulgeArc
+            - ellipseCubics
+            - IDENTITY
+            - insertMatrix
+            - multiply
+            - sweepBetween
+            - Matrix
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - BY_LAYER
+            - DxfBlock
+            - DxfDrawing
+            - DxfEntity
+            - DxfVertex
+          typeOnly: false
+      exports:
+        - MAX_DXF_DEPTH
+        - MAX_DXF_EXPANSION
+        - colourOf
+        - PathShape
+        - TextShape
+        - DxfShape
+        - Expansion
+        - checkBlocks
+        - expandDrawing
+    src/dxf/geometry.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - Arc
+        - bulgeArc
+        - sweepBetween
+        - ellipseCubics
+        - cubicRange
+        - Matrix
+        - IDENTITY
+        - multiply
+        - insertMatrix
+    src/dxf/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+            - recordReader
+            - unitName
+            - DXF_KINDS
+            - DXF_UNITS
+            - MAX_DXF_BLOCKS
+            - MAX_DXF_ENTITIES
+            - MAX_DXF_GROUPS
+            - MAX_DXF_KINDS
+            - MAX_DXF_LAYERS
+            - MAX_DXF_NAME_CHARS
+            - MAX_DXF_TEXT_CHARS
+            - MAX_DXF_VERTICES
+            - DxfBlock
+            - DxfDrawing
+            - DxfEntity
+            - DxfGroup
+            - DxfLayer
+            - DxfRecord
+            - DxfVertex
+            - KindCount
+          typeOnly: false
+        - file: src/dxf/text.ts
+          imports:
+            - decodeMtext
+            - decodeText
+          typeOnly: false
+        - file: src/dxf/geometry.ts
+          imports:
+            - bulgeArc
+            - cubicRange
+            - ellipseCubics
+            - insertMatrix
+            - multiply
+            - sweepBetween
+            - Arc
+            - Matrix
+          typeOnly: false
+        - file: src/dxf/expand.ts
+          imports:
+            - checkBlocks
+            - colourOf
+            - expandDrawing
+            - MAX_DXF_DEPTH
+            - MAX_DXF_EXPANSION
+            - DxfShape
+            - Expansion
+            - PathShape
+            - TextShape
+          typeOnly: false
+        - file: src/dxf/draw.ts
+          imports:
+            - drawDxf
+            - finiteBox
+            - shapesBox
+            - DXF_DEFAULT_WIDTH
+            - DXF_MARGIN
+            - DXF_MAX_SIDE
+            - DXF_MIN_SIDE
+            - Box
+            - DxfPage
+            - DxfSvgDrawing
+          typeOnly: false
+        - file: src/dxf/render.ts
+          imports:
+            - readDxfPage
+            - renderDxfSvg
+            - DxfRenderOptions
+            - DxfSvg
+          typeOnly: false
+        - file: src/dxf/backend-json.ts
+          imports:
+            - dxfToDrawing
+          typeOnly: false
+      exports:
+        - readDxf
+        - recordReader
+        - unitName
+        - DXF_KINDS
+        - DXF_UNITS
+        - MAX_DXF_BLOCKS
+        - MAX_DXF_ENTITIES
+        - MAX_DXF_GROUPS
+        - MAX_DXF_KINDS
+        - MAX_DXF_LAYERS
+        - MAX_DXF_NAME_CHARS
+        - MAX_DXF_TEXT_CHARS
+        - MAX_DXF_VERTICES
+        - DxfBlock
+        - DxfDrawing
+        - DxfEntity
+        - DxfGroup
+        - DxfLayer
+        - DxfRecord
+        - DxfVertex
+        - KindCount
+        - decodeMtext
+        - decodeText
+        - bulgeArc
+        - cubicRange
+        - ellipseCubics
+        - insertMatrix
+        - multiply
+        - sweepBetween
+        - Arc
+        - Matrix
+        - checkBlocks
+        - colourOf
+        - expandDrawing
+        - MAX_DXF_DEPTH
+        - MAX_DXF_EXPANSION
+        - DxfShape
+        - Expansion
+        - PathShape
+        - TextShape
+        - drawDxf
+        - finiteBox
+        - shapesBox
+        - DXF_DEFAULT_WIDTH
+        - DXF_MARGIN
+        - DXF_MAX_SIDE
+        - DXF_MIN_SIDE
+        - Box
+        - DxfPage
+        - DxfSvgDrawing
+        - readDxfPage
+        - renderDxfSvg
+        - DxfRenderOptions
+        - DxfSvg
+        - dxfToDrawing
+    src/dxf/reader.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/dxf/text.ts
+          imports:
+            - decodeMtext
+            - decodeText
+          typeOnly: false
+      exports:
+        - MAX_DXF_GROUPS
+        - MAX_DXF_ENTITIES
+        - MAX_DXF_VERTICES
+        - MAX_DXF_LAYERS
+        - MAX_DXF_BLOCKS
+        - MAX_DXF_KINDS
+        - MAX_DXF_NAME_CHARS
+        - MAX_DXF_TEXT_CHARS
+        - BY_LAYER
+        - DxfGroup
+        - DxfRecord
+        - DxfLayer
+        - DxfVertex
+        - DxfEntity
+        - DxfBlock
+        - KindCount
+        - DxfDrawing
+        - DXF_KINDS
+        - recordReader
+        - DXF_UNITS
+        - unitName
+        - readDxf
+    src/dxf/render.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - holdsForbiddenChar
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/dxf/draw.ts
+          imports:
+            - DXF_MAX_SIDE
+            - DXF_MIN_SIDE
+            - drawDxf
+            - DxfPage
+          typeOnly: false
+        - file: src/dxf/expand.ts
+          imports:
+            - expandDrawing
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+          typeOnly: false
+      exports:
+        - DxfRenderOptions
+        - DxfSvg
+        - readDxfPage
+        - renderDxfSvg
+    src/dxf/text.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - decodeText
+        - decodeMtext
     src/errors.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3807,6 +4225,10 @@ modules:
             - DecisionRule
             - DecisionStructure
             - DecisionTable
+            - DrawingBox
+            - DrawingKindCount
+            - DrawingLayer
+            - DrawingStructure
             - GraphEdge
             - GraphGroup
             - GraphNode
@@ -3897,6 +4319,10 @@ modules:
         - DecisionRule
         - DecisionStructure
         - DecisionTable
+        - DrawingBox
+        - DrawingKindCount
+        - DrawingLayer
+        - DrawingStructure
         - GraphEdge
         - GraphGroup
         - GraphNode
@@ -7747,6 +8173,7 @@ modules:
         - MOLECULE_STYLES
         - DMN_VIEWS
         - DECISION_MAX
+        - DXF_LAYERS_MAX
         - TABLE_TITLE_MAX
         - OPTION_TABLE
         - PairKey
@@ -8627,6 +9054,10 @@ modules:
         - MoleculeAtomEntry
         - MoleculeCellEntry
         - MoleculeStructure
+        - DrawingLayer
+        - DrawingBox
+        - DrawingKindCount
+        - DrawingStructure
     src/structure/write.ts:
       externalDependencies: []
       nodeDependencies:
@@ -10391,6 +10822,36 @@ modules:
       internalDependencies: []
       exports: []
   tests:
+    test/corpus/dxf/make.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/dxf/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/dxf/render.ts
+          imports:
+            - renderDxfSvg
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/dxf.ts
+          imports:
+            - dxfFile
+            - groups
+            - section
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/corpus/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -12551,6 +13012,15 @@ modules:
         - jobBlock
         - findUncovered
         - staleReferences
+    test/support/dxf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - groups
+        - section
+        - dxfFile
+        - entities
     test/support/edge-parts.ts:
       externalDependencies: []
       nodeDependencies:
@@ -14843,6 +15313,264 @@ modules:
         - file: src/svg/safe.ts
           imports:
             - sanitizeSvg
+          typeOnly: false
+      exports: []
+    test/unit/dxf-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/dxf/backend-json.ts
+          imports:
+            - dxfToDrawing
+            - render
+          typeOnly: false
+        - file: src/dxf/backend-pdf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/dxf/backend-svg.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+          typeOnly: false
+        - file: src/dxf/render.ts
+          imports:
+            - renderDxfSvg
+          typeOnly: false
+        - file: src/mesh/dxf.ts
+          imports:
+            - writeDxf
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - findPair
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - INPUT_TYPES
+            - OUTPUT_FORMATS
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/dxf.ts
+          imports:
+            - dxfFile
+            - entities
+            - section
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/dxf-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/dxf/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+          typeOnly: false
+        - file: src/dxf/render.ts
+          imports:
+            - renderDxfSvg
+            - DxfRenderOptions
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
+    test/unit/dxf-draw.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/draw.ts
+          imports:
+            - DXF_DEFAULT_WIDTH
+            - DXF_MARGIN
+            - DXF_MAX_SIDE
+            - DXF_MIN_SIDE
+            - drawDxf
+            - shapesBox
+          typeOnly: false
+        - file: src/dxf/expand.ts
+          imports:
+            - DxfShape
+            - PathShape
+            - TextShape
+          typeOnly: true
+        - file: src/dxf/render.ts
+          imports:
+            - readDxfPage
+            - renderDxfSvg
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+          typeOnly: false
+        - file: test/support/dxf.ts
+          imports:
+            - dxfFile
+            - entities
+            - section
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/dxf-expand.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/expand.ts
+          imports:
+            - colourOf
+            - expandDrawing
+            - MAX_DXF_DEPTH
+            - MAX_DXF_EXPANSION
+            - DxfShape
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+          typeOnly: false
+        - file: test/support/dxf.ts
+          imports:
+            - dxfFile
+            - entities
+            - groups
+            - section
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/dxf-geometry.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/geometry.ts
+          imports:
+            - bulgeArc
+            - cubicRange
+            - ellipseCubics
+            - IDENTITY
+            - insertMatrix
+            - multiply
+            - sweepBetween
+            - Matrix
+          typeOnly: false
+      exports: []
+    test/unit/dxf-reader.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/reader.ts
+          imports:
+            - BY_LAYER
+            - DXF_KINDS
+            - DXF_UNITS
+            - MAX_DXF_BLOCKS
+            - MAX_DXF_ENTITIES
+            - MAX_DXF_GROUPS
+            - MAX_DXF_KINDS
+            - MAX_DXF_LAYERS
+            - MAX_DXF_NAME_CHARS
+            - MAX_DXF_TEXT_CHARS
+            - MAX_DXF_VERTICES
+            - readDxf
+            - recordReader
+            - unitName
+            - DxfEntity
+            - DxfRecord
+          typeOnly: false
+        - file: test/support/dxf.ts
+          imports:
+            - dxfFile
+            - entities
+            - groups
+            - section
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/dxf-text.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/text.ts
+          imports:
+            - decodeMtext
+            - decodeText
           typeOnly: false
       exports: []
     test/unit/error-column.test.ts:
@@ -21387,33 +22115,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 811
-  totalSourceFiles: 811
+  totalTypeScriptFiles: 831
+  totalSourceFiles: 831
   totalModules: 3
-  totalLinesOfCode: 113505
-  totalExports: 2432
-  entryRoots: 304
-  reachableFiles: 305
+  totalLinesOfCode: 117120
+  totalExports: 2561
+  entryRoots: 315
+  reachableFiles: 316
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 320
+  totalTypeOnlyImports: 327
   noImporterFileCount: 8
-  unusedExportsCount: 118
+  unusedExportsCount: 120
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 395
-  totalFunctions: 902
+  totalInterfaces: 415
+  totalFunctions: 930
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 352
-  totalReExports: 664
+  totalConstants: 371
+  totalReExports: 723
 reachability:
   roots:
     - src/index.ts
@@ -21431,6 +22159,7 @@ reachability:
     - src/fits/index.ts
     - src/bpmn/index.ts
     - src/scxml/index.ts
+    - src/dxf/index.ts
     - src/newick/index.ts
     - src/geojson/index.ts
     - src/vcd/index.ts
@@ -21484,6 +22213,16 @@ reachability:
     - src/dmn/render.ts
     - src/dmn/structure.ts
     - src/dmn/table.ts
+    - src/dxf/backend-json.ts
+    - src/dxf/backend-pdf.ts
+    - src/dxf/backend-png.ts
+    - src/dxf/backend-svg.ts
+    - src/dxf/draw.ts
+    - src/dxf/expand.ts
+    - src/dxf/geometry.ts
+    - src/dxf/reader.ts
+    - src/dxf/render.ts
+    - src/dxf/text.ts
     - src/errors.ts
     - src/fits/backend-image.ts
     - src/fits/backend-json.ts
@@ -21720,7 +22459,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 305
+  reachableCount: 316
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

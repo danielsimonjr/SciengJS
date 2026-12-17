@@ -1,0 +1,68 @@
+{
+  "schema": "drawing",
+  "version": 1,
+  "source": "dxf",
+  "units": {
+    "code": 0,
+    "name": "unitless"
+  },
+  "layers": [
+    {
+      "name": "text",
+      "colour": 5,
+      "on": true,
+      "frozen": false,
+      "entities": 3
+    },
+    {
+      "name": "shape",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 3
+    }
+  ],
+  "blocks": [],
+  "entities": [
+    {
+      "kind": "TEXT",
+      "count": 2
+    },
+    {
+      "kind": "MTEXT",
+      "count": 1
+    },
+    {
+      "kind": "SPLINE",
+      "count": 2
+    },
+    {
+      "kind": "LINE",
+      "count": 1
+    }
+  ],
+  "skipped": [
+    {
+      "kind": "DIMENSION",
+      "count": 1
+    },
+    {
+      "kind": "HATCH",
+      "count": 2
+    },
+    {
+      "kind": "3DFACE",
+      "count": 1
+    }
+  ],
+  "bounds": {
+    "min": [
+      -1.9999999999999998,
+      -10
+    ],
+    "max": [
+      140,
+      45
+    ]
+  }
+}

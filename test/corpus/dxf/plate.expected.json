@@ -1,0 +1,68 @@
+{
+  "schema": "drawing",
+  "version": 1,
+  "source": "dxf",
+  "units": {
+    "code": 4,
+    "name": "millimeters"
+  },
+  "extents": {
+    "min": [
+      0,
+      0
+    ],
+    "max": [
+      120,
+      80
+    ]
+  },
+  "layers": [
+    {
+      "name": "outline",
+      "colour": 7,
+      "on": true,
+      "frozen": false,
+      "entities": 1
+    },
+    {
+      "name": "holes",
+      "colour": 1,
+      "on": true,
+      "frozen": false,
+      "entities": 5
+    },
+    {
+      "name": "centre",
+      "colour": 3,
+      "on": true,
+      "frozen": false,
+      "entities": 2
+    }
+  ],
+  "blocks": [],
+  "entities": [
+    {
+      "kind": "LWPOLYLINE",
+      "count": 1
+    },
+    {
+      "kind": "CIRCLE",
+      "count": 5
+    },
+    {
+      "kind": "LINE",
+      "count": 2
+    }
+  ],
+  "skipped": [],
+  "bounds": {
+    "min": [
+      0,
+      0
+    ],
+    "max": [
+      120,
+      80
+    ]
+  }
+}

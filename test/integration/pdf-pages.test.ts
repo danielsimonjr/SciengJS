@@ -35,6 +35,7 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "mermaid", request: { type: "mermaid", format: "pdf", source: "graph TD; A-->B" } },
   { name: "sysml", request: { type: "sysml", format: "pdf", source: "part def A { part b : B; } part def B;" } },
   { name: "geojson", request: { type: "geojson", format: "pdf", source: '{"type":"Polygon","coordinates":[[[0,0],[10,0],[10,5],[0,0]]]}', options: { graticule: true } } },
+  { name: "dxf", request: { type: "dxf", format: "pdf", source: "0\nSECTION\n2\nENTITIES\n0\nCIRCLE\n10\n0\n20\n0\n40\n5\n0\nENDSEC\n0\nEOF\n" } },
   { name: "newick", request: { type: "newick", format: "pdf", source: "((A:1,B:2)95:1,C:4)root;" } },
   { name: "wavedrom", request: { type: "wavedrom", format: "pdf", source: JSON.stringify({ signal: [{ name: "clk", wave: "p.." }, { name: "d", wave: "x=x", data: ["a"] }] }) } },
   { name: "vcd", request: { type: "vcd", format: "pdf", source: "$var wire 1 ! clk $end $var wire 4 # d $end $enddefinitions $end #0 0! b0 # #5 1! b1010 # #10 0!" } },
