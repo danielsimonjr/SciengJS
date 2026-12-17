@@ -1,5 +1,7 @@
 # TODO
 
+- [ ] Release 1.3.0. The release has 36 added entries since 1.2.2. The input types go from 11 to 46. The output formats go from 9 to 15, and the pairs from 42 to 316. The `json` output with 13 schemas ships as experimental. The release also has 9 fixes and one security entry. The SVG sanitiser output now reads the same in XML and HTML (#290). No package entry loses an export, and 27 entries are new, so the release is a minor release. The row closes when `bun run check:published` shows the version on the registry and the `latest` tag names it.
+
 - [x] Experimental label (#283). The README and the design file mark the `json` output and the `./schemas/*` exports as experimental. A field can change in a minor release, and each such change has an entry in the changelog. A new test keeps the label in both files. The owner is the maintainer of `scieng-mcp` and gets the note in the pull request.
 - five-axis (Experimental label). Speed: no change. Stability: no code changes. Reliability: the test fails when a file loses the label. Security: no change. Maintainability: one label in two files and one test, which the owner removes with the label.
 
