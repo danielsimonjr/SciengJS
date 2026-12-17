@@ -1,0 +1,2 @@
+<!DOCTYPE math [<!ENTITY x SYSTEM "file:///etc/passwd">]>
+<math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>&x;</mtext></math>

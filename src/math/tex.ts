@@ -194,7 +194,7 @@ export function checkTexNesting(source: string, maxChemChars = Number.POSITIVE_I
 }
 
 /** The TeX input of MathJax with the packages of this build. It keeps the first input error of a conversion. */
-function texReader(): { input: InstanceType<typeof TeX>; rejectInputError: () => void } {
+export function texReader(): { input: InstanceType<typeof TeX>; rejectInputError: () => void } {
   let inputError: string | undefined;
   const input = new TeX({
     packages: [...MATH_PACKAGES],

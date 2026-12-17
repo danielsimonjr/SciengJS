@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 26 input types, 14 output formats and 177 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees and **HTML** are input types too. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 27 input types, 15 output formats and 183 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, presentation **MathML** and **HTML** are input types too. LaTeX math also gives MathML text. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII) and **glTF binary** (`glb`). The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -49,7 +49,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 |---|---|
 | `dot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `mermaid` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `math` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `math` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `mathml` |
 | `tikz` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `plot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `csv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
@@ -65,6 +65,7 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `newick` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
 | `dmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
+| `mathml` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
 | `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
@@ -195,11 +196,11 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `params` | a string of 1 to 200 characters | The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `ports` | a whole number from 1 to 4 | The port count of the file. Without it, the count comes from the first data line. |
-| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `cad:webp`, `cad:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `record` | a whole number from 1 to 1000 | The number of the record to draw. The default is 1. It cannot be used with `columns`. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
-| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `jcamp:png`, `smiles:png`, `mol:png`, `sdf:png`, `wavedrom:png`, `vcd:png`, `touchstone:png`, `newick:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
-| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
+| `dot:png`, `math:png`, `plot:png`, `csv:png`, `tsv:png`, `jcamp:png`, `smiles:png`, `mol:png`, `sdf:png`, `wavedrom:png`, `vcd:png`, `touchstone:png`, `newick:png`, `mathml:png` | `scale` | a finite number greater than 0 | The size of the image as a factor of the diagram size. |
+| `dot:webp`, `dot:jpeg`, `mermaid:png`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:png`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:png`, `bpmn:webp`, `bpmn:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `step:png`, `step:webp`, `step:jpeg`, `iges:png`, `iges:webp`, `iges:jpeg`, `brep:png`, `brep:webp`, `brep:jpeg`, `stl:png`, `stl:webp`, `stl:jpeg`, `glb:png`, `glb:webp`, `glb:jpeg`, `cad:png`, `cad:webp`, `cad:jpeg`, `html:png`, `html:webp`, `html:jpeg` | `scale` | a finite number greater than 0 and not more than 8 | The size of the image as a factor of the diagram size. |
 | `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `signals` | a string of 1 to 16384 characters | The signals to show, as a comma list of names or of paths such as `top.cpu.clk`: 64 at most. The default is the first 8 signals of the dump. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `step` | a whole number from 1 to 9007199254740991 | The time of one cell. The default is the smallest time between two changes of the signals in the window. |
@@ -219,7 +220,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 These pairs take no option:
 
 - `dot:svg`, `dot:pdf`, `dot:json`
-- `math:svg`, `math:pdf`
+- `math:svg`, `math:pdf`, `math:mathml`
 - `jcamp:svg`, `jcamp:pdf`, `jcamp:html`, `jcamp:json`
 - `smiles:svg`, `smiles:pdf`
 - `mol:svg`, `mol:pdf`
@@ -227,6 +228,7 @@ These pairs take no option:
 - `wavedrom:svg`, `wavedrom:pdf`
 - `bpmn:svg`, `bpmn:pdf`
 - `newick:json`
+- `mathml:svg`, `mathml:pdf`
 - `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`
 - `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`
 - `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`
@@ -289,7 +291,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `jcamp`, `sysml`, `bpmn`, `dmn`, `touchstone`, `newick`, `vcd`, `cad`, `math` | the first fault: the reader stops there |
+| `dot`, `jcamp`, `sysml`, `bpmn`, `dmn`, `touchstone`, `newick`, `vcd`, `cad`, `math`, `mathml` | the first fault: the reader stops there |
 | `sdf` | the first fault of the record reader, or one fault for each record with a bad Molfile |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
@@ -452,12 +454,12 @@ Use it when you draw a class, state or sequence diagram without a browser, or wh
 ### `@danielsimonjr/sciengjs/math`
 
 ```js
-import { mathToSvg } from "@danielsimonjr/sciengjs/math";
+import { mathToMathml, mathToSvg, mathmlToSvg, readMathml } from "@danielsimonjr/sciengjs/math";
 ```
 
-Main exports: `mathToSvg` and the type `MathOptions`.
+Main exports: `mathToSvg`, `mathToMathml`, `mathmlToSvg`, `readMathml` and the type `MathOptions`.
 
-Use it when you need the SVG of one formula in inline style. `render` always draws display style. `mathToSvg(source, { display: false })` draws inline style and returns the SVG text.
+Use it when you need the SVG of one formula in inline style. `render` always draws display style. `mathToSvg(source, { display: false })` draws inline style and returns the SVG text. `mathToMathml` gives the MathML text of LaTeX math. `mathmlToSvg` draws a MathML source. `readMathml` checks a MathML source and loads no MathJax module.
 
 ### `@danielsimonjr/sciengjs/plot`
 
@@ -596,6 +598,43 @@ import { render } from "@danielsimonjr/sciengjs";
 const svg = await render({ type: "math", source: "\\frac{a}{b}", format: "svg" });
 const png = await render({ type: "math", source: "\\ce{H2O + CO2 -> H2CO3}", format: "png", options: { scale: 2 } });
 ```
+
+### MathML
+
+The format `mathml` gives a formula as data. The output is presentation MathML as text, from the TeX parser that the SVG uses. A browser shows MathML, and a screen reader speaks it.
+
+```js
+const result = await render({ type: "math", source: "\\frac{a}{b}", format: "mathml" });
+const text = new TextDecoder().decode(result.bytes);
+// <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"> ... </math>
+```
+
+- The root has the MathML namespace and `display="block"`. The MIME type is `application/mathml+xml`.
+- The text is ASCII. Each character outside ASCII is a numeric reference, for example `&#x3B1;`.
+- The output holds no link, no `id`, no `class`, no `maction` element and no `data-` attribute.
+- An arrow of `\ce{}` is the standard Unicode arrow. A chemical bond that has no Unicode character rejects with `E_UNSUPPORTED`.
+- The output does not find a character that the math font does not hold. Only the SVG finds it.
+
+The `mathml` input draws presentation MathML with the font of the `math` input. The output formats are `svg`, `png`, `webp`, `jpeg` and `pdf`.
+
+```js
+const source = `<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mfrac><mi>a</mi><mn>2</mn></mfrac><mo>+</mo><msqrt><mi>x</mi></msqrt>
+</math>`;
+const svg = await render({ type: "mathml", source, format: "svg" });
+```
+
+- The root must be `math` with `xmlns="http://www.w3.org/1998/Math/MathML"`. Each prefix is permitted: `m:`, `mml:` or none.
+- A source with `display="block"` gets the display style. Each other source gets the inline style.
+- A strict XML reader reads the source first. A DOCTYPE, an entity declaration and a processing instruction reject with `E_INPUT`.
+- A named entity such as `&InvisibleTimes;` rejects with `E_INPUT`. Write the character, or a numeric reference such as `&#x2062;`.
+- The engine reads 29 presentation elements. Each other element rejects with `E_INPUT` and the line. Some examples are `maction`, `annotation`, `annotation-xml`, `mglyph`, `mlabeledtr` and each content element.
+- A `semantics` element has one child. Remove each `annotation` before the render.
+- The engine reads 53 attributes, each with a rule for its value. Each other attribute rejects, for example `href`, `id`, `class`, `style`, `alttext` and `onclick`.
+- A source has not more than `maxMathChars` elements, and its token text has not more than `maxMathChars` characters. The default is 8000.
+- A character that the math font does not hold rejects with `E_UNSUPPORTED`, as for the `math` input.
+- The design file lists the elements, the attributes and the value rules.
+- `check` on a `mathml` source runs the reader and the checker. It draws nothing.
 
 ## TikZ
 
@@ -1282,7 +1321,8 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 |---|---|---|
 | DOT | graph, raster | released in 0.1.0 |
 | Mermaid | graph, mermaid, browser | class, state and sequence: released in 0.2.0; other types: released in 0.3.0 |
-| LaTeX math | math (MathJax) | svg, png and pdf: released in 0.4.0; pdf needs the browser stage |
+| LaTeX math | math (MathJax) | svg, png and pdf: released in 0.4.0; pdf needs the browser stage. mathml: not released yet |
+| MathML | math (MathJax) | svg, png, webp, jpeg and pdf: not released yet; pdf, webp and jpeg need the browser stage. Content MathML and MathML in a Markdown document: not released yet |
 | TikZ, circuitikz, LaTeX | tex (an own WASM build of `tex.web`) | svg, png and pdf: released in 0.10.0; the bundles come from `texBundleUrl`. The TikZ and pgf libraries, the xcolor name tables and the preamble lines of a bare source: not released yet |
 | Plots | plot | svg, png and html: released in 0.5.0; pdf: released in 1.1.0, needs the browser stage |
 | SysML v2 | sysml, graph | svg, png and pdf: released in 0.9.0 |

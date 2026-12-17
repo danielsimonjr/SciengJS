@@ -26,6 +26,7 @@ const MIME: Record<OutputFormat, string> = {
   usdz: "model/vnd.usdz+zip",
   dxf: "image/vnd.dxf",
   json: "application/json",
+  mathml: "application/mathml+xml",
 };
 
 const encoder = new TextEncoder();

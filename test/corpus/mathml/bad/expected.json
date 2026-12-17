@@ -1,0 +1,151 @@
+{
+  "annotation-xml.mml": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 5,
+    "message": "line 4: a semantics element has one child; remove the element annotation-xml"
+  },
+  "annotation.mml": {
+    "code": "E_INPUT",
+    "line": 4,
+    "column": 5,
+    "message": "line 4: a semantics element has one child; remove the element annotation"
+  },
+  "bad-value.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the value \"url(#a)\" of the attribute mathcolor of mstyle is not permitted"
+  },
+  "cell-outside-row.mml": {
+    "code": "E_INPUT",
+    "line": 3,
+    "column": 5,
+    "message": "line 3: the element mtd must be a child of mtr"
+  },
+  "child-count.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the element mfrac must have 2 children; got 1"
+  },
+  "content-mathml.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the element apply is not permitted; the stage reads presentation MathML only"
+  },
+  "doctype.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1,
+    "message": "line 1: a DOCTYPE declaration is not permitted; the reader reads no DTD and expands no entity"
+  },
+  "element-count.mml": {
+    "code": "E_LIMIT",
+    "line": 8001,
+    "column": 1,
+    "message": "line 8001: the MathML source holds more than 8000 elements (maxMathChars)"
+  },
+  "empty.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "message": "line 1: the source holds no element"
+  },
+  "entity-declaration.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1,
+    "message": "line 1: a DOCTYPE declaration is not permitted; the reader reads no DTD and expands no entity"
+  },
+  "event-attribute.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the attribute onclick of mi is not permitted"
+  },
+  "external-entity.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1,
+    "message": "line 1: a DOCTYPE declaration is not permitted; the reader reads no DTD and expands no entity"
+  },
+  "foreign-element.mml": {
+    "code": "E_INPUT",
+    "line": 3,
+    "column": 5,
+    "message": "line 3: the element script is not in the MathML namespace"
+  },
+  "href.mml": {
+    "code": "E_INPUT",
+    "line": 3,
+    "column": 5,
+    "message": "line 3: the attribute href of mi is not permitted"
+  },
+  "maction.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the element maction is not permitted; the stage reads presentation MathML only"
+  },
+  "mglyph.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 9,
+    "message": "line 2: the element mglyph is not permitted; the stage reads presentation MathML only"
+  },
+  "mismatched-tag.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 8,
+    "message": "line 2: the end tag mn does not agree with the start tag mi of line 2"
+  },
+  "named-entity.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 17,
+    "message": "line 2: the entity reference &InvisibleTimes; is not predefined; the reader expands no entity; write the character or a numeric reference such as &#x2062;"
+  },
+  "nesting.mml": {
+    "code": "E_LIMIT",
+    "line": 257,
+    "column": 1,
+    "message": "the XML source nests deeper than 256 levels"
+  },
+  "no-namespace.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1,
+    "message": "line 1: the element math is not in the MathML namespace; write xmlns=\"http://www.w3.org/1998/Math/MathML\" on the root"
+  },
+  "processing-instruction.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1,
+    "message": "line 1: a processing instruction is not permitted"
+  },
+  "root-not-math.mml": {
+    "code": "E_INPUT",
+    "line": 1,
+    "column": 1,
+    "message": "line 1: the root element of a MathML source must be math; got mrow"
+  },
+  "style-attribute.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the attribute style of mi is not permitted"
+  },
+  "text-in-row.mml": {
+    "code": "E_INPUT",
+    "line": 2,
+    "column": 3,
+    "message": "line 2: the element mrow holds text outside a token element; put the text in mi, mn, mo, mtext or ms"
+  },
+  "text-length.mml": {
+    "code": "E_LIMIT",
+    "line": 10,
+    "column": 1,
+    "message": "line 10: the token elements of the MathML source hold more than 8000 characters (maxMathChars)"
+  }
+}
