@@ -56,6 +56,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `step`, `iges`, `brep` | ISO 10303-21, IGES, OpenCascade BREP | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `stl` | STL, binary or ASCII | html, png, glb, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
+| `obj` | Wavefront OBJ text, with no material file | html, png, glb, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
+| `3mf` | 3MF Core package | html, png, glb, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, usda, usdz, dxf, md, svg, pdf | mesh, browser |
 | `xyz`, `pdb`, `cif` | atom positions, see section "Molecules and crystals: XYZ, PDB and CIF" | html, png, glb, json | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
@@ -97,13 +99,13 @@ export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "fits" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb and fits
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf and fits
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -143,7 +145,7 @@ export function renderAll(requests: readonly RenderRequest[], config?: Partial<S
 ```
 
 - `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers the resource limits, for example the source size (`maxSourceBytes`) and the memory of the render worker (`maxMemoryMb`: the heap and the WebAssembly memory).
-- A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges`, `brep`, `stl` and `glb` are bytes, and `render` does not change them.
+- A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges`, `brep`, `stl`, `glb` and `3mf` are bytes, and `render` does not change them. The source of `obj` is text.
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
 
@@ -253,7 +255,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
-| `stl`, `glb` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
+| `stl`, `glb`, `obj`, `3mf` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
 
 #### Diagnostics of a render
@@ -426,7 +428,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./fits` | the FITS header reader, the image reader, the stretch routines, the PNG writer of a grey image, the table reader and the figure of a table |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
 | `./geojson` | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
-| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The name `molecule` holds the XYZ, PDB and CIF readers, the bond search and the mesh builder. The Three.js page comes from `render` only. |
+| `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL, glTF, OBJ and 3MF readers (`readStl`, `readGlb`, `readObj`, `read3mf`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The name `molecule` holds the XYZ, PDB and CIF readers, the bond search and the mesh builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
@@ -722,13 +724,14 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - A CAD document goes through `manifold-3d` for the solid operations.
 - An STL file and a glTF binary file go through the readers of the engine, with no other package. The section "STL and glTF binary" gives the rules.
 - An XYZ, PDB or CIF file goes through the readers and the mesh builder of `src/molecule`, with no other package. The section "Molecules and crystals: XYZ, PDB and CIF" gives the rules.
+- An OBJ file and a 3MF file go through the readers of the engine, with no other package. The section "OBJ and 3MF" gives the rules.
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
-- CAD documents and glTF binary files: an STL file (`stl`).
+- CAD documents, glTF binary files, OBJ files and 3MF files: an STL file (`stl`).
 - CAD documents only: a 3MF file (`3mf`).
-- CAD documents, STEP, IGES, BREP, STL and glTF binary files: a USD text file (`usda`) and a USD package (`usdz`). The section "USD output" gives the rules.
+- CAD documents, STEP, IGES, BREP, STL, glTF binary, OBJ and 3MF files: a USD text file (`usda`) and a USD package (`usdz`). The section "USD output" gives the rules.
 - CAD documents only: a Markdown report of the design for manufacture (`md`).
-- CAD documents, STEP, IGES, BREP, STL and glTF binary files: a DXF drawing (`dxf`).
-- CAD documents, STEP, IGES, BREP, STL and glTF binary files: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
+- CAD documents, STEP, IGES, BREP, STL, glTF binary, OBJ and 3MF files: a DXF drawing (`dxf`).
+- CAD documents, STEP, IGES, BREP, STL, glTF binary, OBJ and 3MF files: a one-page third-angle drawing, as an SVG (`svg`) or as a PDF (`pdf`). The `svg` output needs no browser.
 - Each writer of the mesh stage writes finite numbers only. The writers are `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg` and `pdf`. The `html` and `png` pages embed the `glb`. A coordinate, a normal or a measure that is not finite rejects with `E_INPUT`. A value that a single-precision number cannot hold also rejects. The message names the output format and the value. The writer rejects before it writes a byte. Thus no output holds `null`, `NaN` or `Infinity`.
 - A `glb` render estimates its peak memory after the read: the bytes of the positions, the normals and the indices, times four copies. An estimate over `maxMemoryMb` megabytes rejects with `E_LIMIT`. Geometry over 4 GiB also rejects with `E_LIMIT`, because the `glb` header holds the file length in 32 bits.
 - The viewer page loads Three.js and its orbit controls add-on. The page has section planes and an exploded view. The page embeds the `glb`. In a normal browser, the page requests only the pinned Three.js modules. Under the browser stage, the client fulfils those modules from the engine package.
@@ -1433,6 +1436,11 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 #### The XML reader
 
 - The reader is in `src/xml/strict.ts`. The BPMN stage and the DMN stage share it. The subpath `./bpmn` exports it.
+- The 3MF reader of the mesh stage uses it for the XML parts of a package.
+- A caller can give the function `take`. The reader calls `take` with each element that closes and with the parent of the element.
+  - When `take` gives `true`, the element leaves the tree, and the element count decreases by one.
+  - Thus a caller reads a long list of small elements with a small tree. The 3MF reader takes each vertex and each triangle in this way.
+  - The caller sets its own limit on the elements that it takes.
 - The reader is strict. It reads the XML declaration, elements, attributes, text, CDATA sections and comments. It gives a tree of elements.
 - The reader resolves the `xmlns` declarations. Each element and each attribute with a prefix has a namespace URI and a local name.
   - The mapper compares the namespace URI and the local name, and never the prefix. So `bpmn:task`, `bpmn2:task`, `semantic:task` and `task` are the same element when the URI agrees.
@@ -2919,6 +2927,86 @@ The limits `maxSourceBytes`, `maxCadFacets`, `maxMemoryMb` and the time limit of
 - The `json` output builds no mesh. Its bond list is that of all atoms.
 - The call `check` runs the reader only. It builds no mesh and computes no bond. It gives the fault of the reader with its line, and the warnings of the reader.
 
+### OBJ and 3MF
+
+The input types `obj` and `3mf` read a mesh file, as `stl` and `glb` do. Each reader gives the mesh form of the STEP reader.
+
+- The source of `obj` is text. The source of `3mf` is the file bytes. A source of the other kind rejects with `E_INPUT`.
+- Pairs: each of the two types goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `dxf`, `svg` and `pdf`. A `3mf` file does not go to `3mf`.
+- The options and the rules of each output are those of an `stl` source. A check of either type gives the diagnostic `I_NO_CHECK`.
+- Limits: the file size (`maxSourceBytes`), the triangle count (`maxCadFacets`), the time of the render (`timeoutMs`) and the limits below.
+- A triangle count over `maxCadFacets` rejects with `E_LIMIT`. A vertex count over three times `maxCadFacets` rejects with `E_LIMIT`. Each check comes before the arrays grow.
+- A coordinate that a single-precision number cannot hold rejects with `E_INPUT`. A file with no triangle rejects with `E_INPUT`.
+- A warning of a reader is a warning of each output of the file.
+- The readers do not repair a mesh. They read no normal, no texture and no curve.
+
+OBJ:
+
+- The reader reads the text line by line. A backslash at the end of a line joins the line with the next line. One statement has 65536 characters or fewer, or the reader rejects with `E_LIMIT`.
+- A `#` starts a comment line. An empty line is permitted. The key words are read with regard to the case of the letters.
+- `v x y z` is one vertex. The reader ignores each value after `z`: the weight and a vertex colour. A number follows the rule of an ASCII STL file.
+- `f` is one face with three or more vertex references. A reference has the form `i`, `i/t`, `i//n` or `i/t/n`. The reader uses `i` only.
+- An index starts at 1. A negative index counts from the last vertex that the reader has read: `-1` is that vertex.
+- An index of 0 rejects with `E_INPUT` and the line. An index to a vertex that the reader has not read rejects in the same way.
+- A face with more than three vertices becomes a fan of triangles from its first vertex. The fan is correct for a convex face only. The file gets one warning for all such faces.
+- `o` and `g` start a new solid with the rest of the line as its name. Each solid with a face is one mesh. A name keeps its first 256 characters. A solid with no name has the name `model`.
+- A mesh holds only the vertices that its faces use.
+- `vt`, `vn`, `vp` and `s` are skipped with no warning.
+- `mtllib` and `usemtl` are skipped. The reader reads no material file, so the model has no colour. The file gets one warning.
+- `l` and `p` are skipped: the reader reads no line and no point. The file gets one warning.
+- The statements of free-form geometry and of display are skipped, and the file gets one warning. Examples are `curv`, `surf`, `cstype`, `mg` and `lod`.
+- Any other first word rejects with `E_INPUT` and the line.
+
+The ZIP reader:
+
+- A 3MF file is a ZIP archive. The ZIP reader is a module of the mesh stage (`src/mesh/unzip.ts`). The ZIP writer does not change.
+- The reader searches the end record from the end of the file, in the last 65557 bytes only. The comment of the record must end at the end of the file.
+- The reader reads the central directory. It checks each offset and each size against the byte length before it reads the bytes.
+- The reader inflates a part only when the 3MF reader asks for the part. A part that no one asks for costs no memory.
+- An entry is stored (method 0) or deflated (method 8). Any other method rejects with `E_UNSUPPORTED`.
+- A ZIP64 record, a ZIP64 field or a ZIP64 marker value rejects with `E_UNSUPPORTED`. An encrypted entry and an archive of more than one disk reject with `E_UNSUPPORTED`.
+- The local header of a part must agree with its central header: the name, the method, the CRC-32 and the two sizes.
+- An entry can have a data descriptor. Then the descriptor must agree with the central header, or the entry rejects with `E_INPUT`.
+- The reader inflates with `inflateRawSync` of `node:zlib`. The option `maxOutputLength` is the declared size, so the output cannot be larger.
+- After a part is inflated, its size and its CRC-32 must agree with the central header. A difference rejects with `E_INPUT`.
+- An entry name is UTF-8 text of 1 to 512 bytes. A name with a `..` segment, a leading `/`, a backslash, a drive letter or a control character rejects with `E_INPUT`.
+- Two entries with one name reject with `E_INPUT`.
+- An archive has 1024 entries or fewer. The sum of the declared sizes of all entries is 1 GiB or less. Each of these limits rejects with `E_LIMIT`.
+- The reader writes no file. An entry name is only a key in a table.
+
+3MF:
+
+- The reader reads `[Content_Types].xml`, `_rels/.rels` and one 3D model part. It reads no other part, so a texture or a thumbnail is never inflated.
+- `[Content_Types].xml` and `_rels/.rels` have 1 MiB or less each. The model part has 256 MiB or less. A larger declared size rejects with `E_LIMIT` before the reader inflates the part.
+- A package with no `[Content_Types].xml` rejects with `E_INPUT`.
+- The model part is the target of the first relationship of the type `http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel`. A relationship with `TargetMode="External"` rejects with `E_INPUT`.
+- A package with no `_rels/.rels`, or with no such relationship, has the model part `3D/3dmodel.model`. The file gets one warning for this fallback.
+- The content type of the model part must be `application/vnd.ms-package.3dmanufacturing-3dmodel+xml`, or the reader rejects with `E_INPUT`.
+- Each XML part is UTF-8 text and goes through the strict XML reader. Thus a DOCTYPE or an entity rejects. An error in the model part gives the line in that part.
+- The root is `model` in the core namespace `http://schemas.microsoft.com/3dmanufacturing/core/2015/02`. Any other root rejects with `E_INPUT`.
+- The attribute `unit` is `micron`, `millimeter` (the default), `centimeter`, `inch`, `foot` or `meter`. The reader converts each length to millimetres.
+- A model with a `requiredextensions` value rejects with `E_UNSUPPORTED`, because the reader reads the core specification only.
+- An element or an attribute of another namespace is ignored. The file gets one warning for each such namespace. Examples are the production, slice, beam lattice and materials extensions.
+- A `path` attribute of the production extension on an `item` or a `component` rejects with `E_UNSUPPORTED`. Such an object is in a part that the reader does not read.
+- `resources` holds each `object` with an `id`, a `type` and a `name`. The reader reads each type of object in the same way. Two objects with one `id` reject.
+- An object holds one `mesh` or one `components` element. A `mesh` holds `vertices` with each `vertex` (`x`, `y`, `z`), then `triangles` with each `triangle` (`v1`, `v2`, `v3`).
+- A triangle index that is not less than the vertex count of its mesh rejects with `E_INPUT` and the line.
+- The reader takes each vertex and each triangle from the XML reader when the element closes. Thus the tree of the model stays small.
+- `components` holds each `component` with an `objectid` and an optional `transform`. `build` holds each `item` with an `objectid` and an optional `transform`.
+- A `transform` is 12 numbers: a 3 by 4 matrix in the row order of the 3MF specification. The reader applies the transforms of an item and of each component to the positions.
+- A transform that mirrors a mesh also turns the order of each triangle.
+- The reader walks the components with an explicit stack and a set of the open objects. A component that names an open object is a cycle and rejects with `E_INPUT`.
+- A component tree deeper than `MAX_NESTING` rejects with `E_LIMIT`. A build that gives more than 65536 copies of objects rejects with `E_LIMIT`.
+- The reader adds the triangles of all copies before it allocates a mesh. A sum over `maxCadFacets` rejects with `E_LIMIT`.
+- Each copy of a mesh object in the build is one mesh, with the name of the object, or `model`.
+- Colours: `basematerials` holds each `base` with a `name` and a `displaycolor` (`#RRGGBB` or `#RRGGBBAA`). The reader ignores the alpha value.
+- A triangle takes its colour from its `pid` and `p1`. A triangle with no `pid` takes the `pid` and `pindex` of its object. The name of the `base` is the name of the face group.
+- A property that is not a `base` is ignored, and so is a triangle with different `p1`, `p2` and `p3`. The file gets one warning. Such a triangle keeps the colour of `p1` when `p1` is a `base`.
+- A `p1` or a `pindex` that is not less than the count of its `basematerials` rejects with `E_INPUT` and the line.
+- Not read: metadata, thumbnails, textures, slices, beams and each other model part.
+
+The owner can change these decisions. An OBJ statement that the reader does not know rejects. A 3MF model part with a wrong content type rejects. A forward reference of a component is permitted. The size limits of the ZIP reader are constants and not settings.
+
 ### HTML
 
 - HTML to PNG and HTML to PDF use the browser stage, with the network block of that stage.
@@ -3145,7 +3233,7 @@ One loader reads the configuration. Each key has one default, in the loader. An 
 | `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 | the time limit of one remote image download, for all its redirects |
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 | the size limit of the body of one remote image |
 | `maxCadNodes` | `SCIENG_MAX_CAD_NODES` | 10000 | the node limit of one CAD document |
-| `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 | the facet (triangle) limit of one CAD model, estimated before and checked after the solid operations. Also the triangle limit of one STL or glTF binary file |
+| `maxCadFacets` | `SCIENG_MAX_CAD_FACETS` | 2000000 | the facet (triangle) limit of one CAD model, estimated before and checked after the solid operations. Also the triangle limit of one STL, glTF binary, OBJ or 3MF file |
 | `profileRemoveMs` | `SCIENG_PROFILE_REMOVE_MS` | 15000 | the longest wait to remove the profile folder of one browser after the browser was killed. The wait starts when the removal starts. The time that the page work used does not shorten it. |
 | `maxChemChars` | `SCIENG_MAX_CHEM_CHARS` | 1000 | the limit of the sum of the `\ce` and `\pu` argument lengths of one math source, in characters, braces included |
 | `maxMathChars` | `SCIENG_MAX_MATH_CHARS` | 8000 | the limit of the length of one math source, in characters (UTF-16 code units) |
@@ -3303,7 +3391,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | Markdown that holds raw HTML, a script URL or a remote image | the builder escapes all source text; a link keeps only an `http`, `https`, `mailto` or fragment URL; no image loads; the page has a Content-Security-Policy with no script source |
 | A Markdown document that starts many renders | one worker for the whole document, so one time limit and one heap limit; a limit of the diagram blocks and of the page size |
 | A tampered TeX bundle | a pinned sha256 per bundle; the download stops at the pinned size; no file is written before the check |
-| An XML source that declares an entity, names an external file or expands without limit | the XML reader of the BPMN, DMN, GraphML and GEXF inputs is a reader of the engine with no dependency. It rejects a DOCTYPE, each entity declaration, each entity reference that is not predefined and each processing instruction. It opens no file and makes no request. Each limit applies before the reader copies text. |
+| A 3MF package that expands to a very large size, or that names a path outside the package | the ZIP reader of the engine checks each offset and each size against the byte length. It inflates a part only up to the declared size, and the declared sizes have hard limits. It checks the CRC-32 of each part that it reads. It writes no file, so an entry name is never a path on the disk. A name with `..`, a leading `/`, a backslash or a drive letter rejects. |
+| An XML source that declares an entity, names an external file or expands without limit | the XML reader of the BPMN, DMN, GraphML, GEXF and 3MF inputs is a reader of the engine with no dependency. It rejects a DOCTYPE, each entity declaration, each entity reference that is not predefined and each processing instruction. It opens no file and makes no request. Each limit applies before the reader copies text. |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
 
@@ -3326,7 +3415,7 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 - **Corpus.** Each input type has a folder of example sources. Each example has an expected output.
 - **SVG comparison.** The test normalizes each SVG (ids, number precision, attribute order) and compares it with the expected file. A change to an expected file needs a review of its image.
 - **Visual check.** A page checker loads each HTML output in the browser stage and fails on a script error, a renderer error or an empty drawing. A test page with a deliberate defect proves that the checker can fail.
-- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader, the BPMN mapper, the DMN mapper and the SCXML mapper have the same tests.
+- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader, the BPMN mapper, the DMN mapper and the SCXML mapper have the same tests. The OBJ reader, the ZIP reader and the 3MF model reader have the same tests.
 - **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover. The conversions of the Touchstone views compare their results with constants from a hand calculation.
 - **Network.** A test of each stage runs with `allowNetwork: none` and asserts that no request leaves the process.
 - **Runtimes and platforms.** CI runs the tests under Bun on Windows, Linux and macOS. CI also runs a smoke test of the built package under Node 22 on the same three systems.
