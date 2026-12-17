@@ -1,0 +1,1020 @@
+{
+  "mutants": [
+    {
+      "id": "uz-1",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "maxEntries: 1024,",
+      "replacement": "maxEntries: 1025,",
+      "equivalent": null
+    },
+    {
+      "id": "uz-2",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "maxNameBytes: 512,",
+      "replacement": "maxNameBytes: 511,",
+      "equivalent": null
+    },
+    {
+      "id": "uz-3",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "maxTotalBytes: 1073741824 }",
+      "replacement": "maxTotalBytes: 1073741825 }",
+      "equivalent": null
+    },
+    {
+      "id": "uz-4",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const LOCAL_SIGNATURE = 0x04034b50;",
+      "replacement": "const LOCAL_SIGNATURE = 0x04034b51;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-5",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const CENTRAL_SIGNATURE = 0x02014b50;",
+      "replacement": "const CENTRAL_SIGNATURE = 0x02014b51;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-6",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const END_SIGNATURE = 0x06054b50;",
+      "replacement": "const END_SIGNATURE = 0x06054b51;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-7",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ZIP64_LOCATOR_SIGNATURE = 0x07064b50;",
+      "replacement": "const ZIP64_LOCATOR_SIGNATURE = 0x06064b50;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-8",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const DESCRIPTOR_SIGNATURE = 0x08074b50;",
+      "replacement": "const DESCRIPTOR_SIGNATURE = 0x08074b51;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-9",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const LOCAL_BYTES = 30;",
+      "replacement": "const LOCAL_BYTES = 31;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-10",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const LOCAL_BYTES = 30;",
+      "replacement": "const LOCAL_BYTES = 29;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-11",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const CENTRAL_BYTES = 46;",
+      "replacement": "const CENTRAL_BYTES = 47;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-12",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const CENTRAL_BYTES = 46;",
+      "replacement": "const CENTRAL_BYTES = 45;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-13",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const END_BYTES = 22;",
+      "replacement": "const END_BYTES = 23;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-14",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const END_BYTES = 22;",
+      "replacement": "const END_BYTES = 21;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-15",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ZIP64_LOCATOR_BYTES = 20;",
+      "replacement": "const ZIP64_LOCATOR_BYTES = 19;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-16",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const MAX_COMMENT_BYTES = 0xffff;",
+      "replacement": "const MAX_COMMENT_BYTES = 0xfffe;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-17",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const MAX_COMMENT_BYTES = 0xffff;",
+      "replacement": "const MAX_COMMENT_BYTES = 0x1ffff;",
+      "equivalent": "A record that starts earlier than 65557 bytes before the end cannot have a comment that ends at the end of the file, because the comment length is a 16-bit number. So a longer search finds no other record. The constant is only the bound of the search."
+    },
+    {
+      "id": "uz-18",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const DESCRIPTOR_BYTES = 12;",
+      "replacement": "const DESCRIPTOR_BYTES = 13;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-19",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const MARK16 = 0xffff;",
+      "replacement": "const MARK16 = 0xfffe;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-20",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const MARK32 = 0xffffffff;",
+      "replacement": "const MARK32 = 0xfffffffe;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-21",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ENCRYPTED_FLAGS = 0x2041;",
+      "replacement": "const ENCRYPTED_FLAGS = 0x2040;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-22",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ENCRYPTED_FLAGS = 0x2041;",
+      "replacement": "const ENCRYPTED_FLAGS = 0x2001;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-23",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ENCRYPTED_FLAGS = 0x2041;",
+      "replacement": "const ENCRYPTED_FLAGS = 0x0041;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-24",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ENCRYPTED_FLAGS = 0x2041;",
+      "replacement": "const ENCRYPTED_FLAGS = 0x2049;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-25",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ENCRYPTED_FLAGS = 0x2041;",
+      "replacement": "const ENCRYPTED_FLAGS = 0x2841;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-26",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const DESCRIPTOR_FLAG = 0x0008;",
+      "replacement": "const DESCRIPTOR_FLAG = 0x0004;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-27",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const ZIP64_EXTRA_ID = 0x0001;",
+      "replacement": "const ZIP64_EXTRA_ID = 0x0002;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-28",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const EXTRA_HEADER_BYTES = 4;",
+      "replacement": "const EXTRA_HEADER_BYTES = 3;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-29",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const MAX_SHOWN = 64;",
+      "replacement": "const MAX_SHOWN = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-30",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const MAX_SHOWN = 64;",
+      "replacement": "const MAX_SHOWN = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-31",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "name.length > MAX_SHOWN ?",
+      "replacement": "name.length >= MAX_SHOWN ?",
+      "equivalent": null
+    },
+    {
+      "id": "uz-32",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (/[\\u0000-\\u001f\\u007f]/.test(name))",
+      "replacement": "if (/[\\u0000-\\u001f]/.test(name))",
+      "equivalent": null
+    },
+    {
+      "id": "uz-33",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (/[\\u0000-\\u001f\\u007f]/.test(name))",
+      "replacement": "if (/[\\u0000-\\u001e\\u007f]/.test(name))",
+      "equivalent": null
+    },
+    {
+      "id": "uz-34",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (name.includes(\"\\\\\")) return \"has a backslash\";\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-35",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (name.startsWith(\"/\")) return \"starts with a slash\";\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-36",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (/^[A-Za-z]:/.test(name))",
+      "replacement": "if (/^[A-Z]:/.test(name))",
+      "equivalent": null
+    },
+    {
+      "id": "uz-37",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (/^[A-Za-z]:/.test(name))",
+      "replacement": "if (/^[a-z]:/.test(name))",
+      "equivalent": null
+    },
+    {
+      "id": "uz-38",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (/^[A-Za-z]:/.test(name))",
+      "replacement": "if (/[A-Za-z]:/.test(name))",
+      "equivalent": null
+    },
+    {
+      "id": "uz-39",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (name.split(\"/\").includes(\"..\")) return",
+      "replacement": "if (name.includes(\"..\")) return",
+      "equivalent": null
+    },
+    {
+      "id": "uz-40",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (name.split(\"/\").includes(\"..\")) return",
+      "replacement": "if (name.startsWith(\"..\")) return",
+      "equivalent": null
+    },
+    {
+      "id": "uz-41",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "for (let at = length - END_BYTES; at >= lowest; at--) {",
+      "replacement": "for (let at = length - END_BYTES; at > lowest; at--) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-42",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (view.getUint32(at, true) === END_SIGNATURE && at + END_BYTES + view.getUint16(at + 20, true) === length) return at;",
+      "replacement": "if (view.getUint32(at, true) === END_SIGNATURE) return at;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-43",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "at + END_BYTES + view.getUint16(at + 20, true) === length",
+      "replacement": "at + END_BYTES + view.getUint16(at + 20, true) <= length",
+      "equivalent": null
+    },
+    {
+      "id": "uz-44",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "while (at + EXTRA_HEADER_BYTES <= to) {",
+      "replacement": "while (at + EXTRA_HEADER_BYTES < to) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-45",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "at += EXTRA_HEADER_BYTES + view.getUint16(at + 2, true);",
+      "replacement": "at += EXTRA_HEADER_BYTES;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-46",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (length < END_BYTES) throw",
+      "replacement": "if (length <= END_BYTES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-47",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (end >= ZIP64_LOCATOR_BYTES && view.getUint32(",
+      "replacement": "if (view.getUint32(",
+      "equivalent": null
+    },
+    {
+      "id": "uz-48",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const here = view.getUint16(end + 8, true);",
+      "replacement": "const here = view.getUint16(end + 10, true);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-49",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const count = view.getUint16(end + 10, true);",
+      "replacement": "const count = view.getUint16(end + 8, true);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-50",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const directorySize = view.getUint32(end + 12, true);",
+      "replacement": "const directorySize = view.getUint32(end + 16, true);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-51",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (disk === MARK16 || directoryDisk === MARK16",
+      "replacement": "if (directoryDisk === MARK16",
+      "equivalent": null
+    },
+    {
+      "id": "uz-52",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "directoryDisk === MARK16 || here === MARK16",
+      "replacement": "here === MARK16",
+      "equivalent": null
+    },
+    {
+      "id": "uz-53",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "here === MARK16 || count === MARK16",
+      "replacement": "count === MARK16",
+      "equivalent": null
+    },
+    {
+      "id": "uz-54",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "count === MARK16 || directorySize === MARK32",
+      "replacement": "directorySize === MARK32",
+      "equivalent": null
+    },
+    {
+      "id": "uz-55",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "directorySize === MARK32 || directoryOffset === MARK32) throw",
+      "replacement": "directoryOffset === MARK32) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-56",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "count === MARK16 || directorySize === MARK32 || directoryOffset === MARK32) throw",
+      "replacement": "count === MARK16 || directorySize === MARK32) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-57",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (disk !== 0 || directoryDisk !== 0 || here !== count) throw",
+      "replacement": "if (directoryDisk !== 0 || here !== count) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-58",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (disk !== 0 || directoryDisk !== 0 || here !== count) throw",
+      "replacement": "if (disk !== 0 || here !== count) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-59",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (disk !== 0 || directoryDisk !== 0 || here !== count) throw",
+      "replacement": "if (disk !== 0 || directoryDisk !== 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-60",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (count > limits.maxEntries) throw",
+      "replacement": "if (count >= limits.maxEntries) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-61",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (directoryEnd > end) {",
+      "replacement": "  if (directoryEnd >= end) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-62",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (directoryEnd > end) {",
+      "replacement": "  if (directoryOffset > end) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-63",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "for (let n = 1; n <= count; n++) {",
+      "replacement": "for (let n = 1; n < count; n++) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-64",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (at + CENTRAL_BYTES > directoryEnd) throw",
+      "replacement": "if (at + CENTRAL_BYTES >= directoryEnd) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-65",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (view.getUint32(at, true) !== CENTRAL_SIGNATURE) throw input(`the entry ${n} of the central directory of the ZIP archive has no central header`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-66",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    if (nameLength === 0) throw input(`the entry ${n} of the ZIP archive has no name`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-67",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (nameLength > limits.maxNameBytes) {",
+      "replacement": "if (nameLength >= limits.maxNameBytes) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-68",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const next = nameStart + nameLength + extraLength + commentLength;",
+      "replacement": "const next = nameStart + nameLength + extraLength;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-69",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const next = nameStart + nameLength + extraLength + commentLength;",
+      "replacement": "const next = nameStart + nameLength + commentLength;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-70",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (next > directoryEnd) throw",
+      "replacement": "if (next >= directoryEnd) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-71",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "new TextDecoder(\"utf-8\", { fatal: true });\n  const entries",
+      "replacement": "new TextDecoder(\"utf-8\", { fatal: false });\n  const entries",
+      "equivalent": null
+    },
+    {
+      "id": "uz-72",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    if (fault !== undefined) throw input(`the entry name ${shown(name)} of the ZIP archive ${fault}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-73",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    if ((flags & ENCRYPTED_FLAGS) !== 0) throw encrypted(name);\n    if (compressedSize === MARK32",
+      "replacement": "    if (compressedSize === MARK32",
+      "equivalent": null
+    },
+    {
+      "id": "uz-74",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (compressedSize === MARK32 || size === MARK32 || offset === MARK32 || entryDisk === MARK16) throw zip64();",
+      "replacement": "if (size === MARK32 || offset === MARK32 || entryDisk === MARK16) throw zip64();",
+      "equivalent": null
+    },
+    {
+      "id": "uz-75",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (compressedSize === MARK32 || size === MARK32 || offset === MARK32 || entryDisk === MARK16) throw zip64();",
+      "replacement": "if (compressedSize === MARK32 || offset === MARK32 || entryDisk === MARK16) throw zip64();",
+      "equivalent": null
+    },
+    {
+      "id": "uz-76",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (compressedSize === MARK32 || size === MARK32 || offset === MARK32 || entryDisk === MARK16) throw zip64();",
+      "replacement": "if (compressedSize === MARK32 || size === MARK32 || entryDisk === MARK16) throw zip64();",
+      "equivalent": null
+    },
+    {
+      "id": "uz-77",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (compressedSize === MARK32 || size === MARK32 || offset === MARK32 || entryDisk === MARK16) throw zip64();",
+      "replacement": "if (compressedSize === MARK32 || size === MARK32 || offset === MARK32) throw zip64();",
+      "equivalent": null
+    },
+    {
+      "id": "uz-78",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    if (hasZip64Field(view, nameStart + nameLength, nameStart + nameLength + extraLength)) throw zip64();\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-79",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "hasZip64Field(view, nameStart + nameLength, nameStart + nameLength + extraLength)",
+      "replacement": "hasZip64Field(view, nameStart, nameStart + nameLength + extraLength)",
+      "equivalent": null
+    },
+    {
+      "id": "uz-80",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    if (entryDisk !== 0) throw disks();\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-81",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (method !== 0 && method !== 8) {",
+      "replacement": "if (method !== 0 && method !== 8 && method !== 9) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-82",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (method !== 0 && method !== 8) {",
+      "replacement": "if (method !== 0 && method !== 8 && method !== 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-83",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (method === 0 && compressedSize !== size) {",
+      "replacement": "if (compressedSize !== size) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-84",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (method === 0 && compressedSize !== size) {",
+      "replacement": "if (method === 8 && compressedSize !== size) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-85",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (offset + LOCAL_BYTES + nameLength + compressedSize > directoryOffset) throw",
+      "replacement": "if (offset + LOCAL_BYTES + nameLength + compressedSize >= directoryOffset) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-86",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (offset + LOCAL_BYTES + nameLength + compressedSize > directoryOffset) throw",
+      "replacement": "if (offset + LOCAL_BYTES + nameLength > directoryOffset) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-87",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (offset + LOCAL_BYTES + nameLength + compressedSize > directoryOffset) throw",
+      "replacement": "if (offset + LOCAL_BYTES + compressedSize > directoryOffset) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-88",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    if (entries.has(name)) throw input(`the ZIP archive has two entries with the name ${shown(name)}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-89",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    total += size;\n",
+      "replacement": "    total = size;\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-90",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "    total += size;\n",
+      "replacement": "    total += compressedSize;\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-91",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (total > limits.maxTotalBytes) {",
+      "replacement": "if (total >= limits.maxTotalBytes) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-92",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (at !== directoryEnd) throw input(`the central directory of the ZIP archive has ${directoryEnd - at} bytes after its last entry`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-93",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "for (let k = 0; k < name.length; k++) if (bytes[at + k] !== name[k]) return false;",
+      "replacement": "for (let k = 1; k < name.length; k++) if (bytes[at + k] !== name[k]) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-94",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "for (let k = 0; k < name.length; k++) if (bytes[at + k] !== name[k]) return false;",
+      "replacement": "for (let k = 0; k < name.length - 1; k++) if (bytes[at + k] !== name[k]) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-95",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (entry.size > maxBytes) throw",
+      "replacement": "if (entry.size >= maxBytes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-96",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (view.getUint32(at, true) !== LOCAL_SIGNATURE) throw input(`${label} has no local header at the offset ${at}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-97",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if ((flags & ENCRYPTED_FLAGS) !== 0) throw encrypted(name);\n  const nameBytes",
+      "replacement": "  const nameBytes",
+      "equivalent": null
+    },
+    {
+      "id": "uz-98",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (nameLength !== nameBytes.length || !sameBytes(bytes, at + LOCAL_BYTES, nameBytes)) throw",
+      "replacement": "if (!sameBytes(bytes, at + LOCAL_BYTES, nameBytes)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-99",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (nameLength !== nameBytes.length || !sameBytes(bytes, at + LOCAL_BYTES, nameBytes)) throw",
+      "replacement": "if (nameLength !== nameBytes.length) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-100",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (compressedSize === MARK32 || size === MARK32) throw zip64();\n  const differs",
+      "replacement": "  if (size === MARK32) throw zip64();\n  const differs",
+      "equivalent": null
+    },
+    {
+      "id": "uz-101",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (compressedSize === MARK32 || size === MARK32) throw zip64();\n  const differs",
+      "replacement": "  if (compressedSize === MARK32) throw zip64();\n  const differs",
+      "equivalent": null
+    },
+    {
+      "id": "uz-102",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "local === central || (descriptor && local === 0);",
+      "replacement": "local === central || descriptor;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-103",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "local === central || (descriptor && local === 0);",
+      "replacement": "local === central || local === 0;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-104",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "local === central || (descriptor && local === 0);",
+      "replacement": "local === central;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-105",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (method !== entry.method || !agrees(crc, entry.crc)",
+      "replacement": "if (!agrees(crc, entry.crc)",
+      "equivalent": null
+    },
+    {
+      "id": "uz-106",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "!agrees(crc, entry.crc) || !agrees(compressedSize, entry.compressedSize)",
+      "replacement": "!agrees(compressedSize, entry.compressedSize)",
+      "equivalent": null
+    },
+    {
+      "id": "uz-107",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "|| !agrees(compressedSize, entry.compressedSize) || !agrees(size, entry.size)) throw differs();",
+      "replacement": "|| !agrees(size, entry.size)) throw differs();",
+      "equivalent": null
+    },
+    {
+      "id": "uz-108",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "|| !agrees(compressedSize, entry.compressedSize) || !agrees(size, entry.size)) throw differs();",
+      "replacement": "|| !agrees(compressedSize, entry.compressedSize)) throw differs();",
+      "equivalent": null
+    },
+    {
+      "id": "uz-109",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "const start = at + LOCAL_BYTES + nameLength + extraLength;",
+      "replacement": "const start = at + LOCAL_BYTES + nameLength;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-110",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (stop > directory.directoryOffset) throw",
+      "replacement": "if (stop >= directory.directoryOffset) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-111",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (stop > directory.directoryOffset) throw",
+      "replacement": "if (start > directory.directoryOffset) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-112",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (stop + DESCRIPTOR_BYTES > directory.directoryOffset) throw",
+      "replacement": "if (stop + DESCRIPTOR_BYTES >= directory.directoryOffset) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-113",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "      view.getUint32(from, true) === entry.crc &&\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-114",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "      view.getUint32(from + 4, true) === entry.compressedSize &&\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-115",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "      view.getUint32(from + 8, true) === entry.size;",
+      "replacement": "      true;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-116",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "view.getUint32(stop, true) === DESCRIPTOR_SIGNATURE && holds(stop + 4);",
+      "replacement": "view.getUint32(stop, true) === DESCRIPTOR_SIGNATURE && holds(stop);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-117",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "view.getUint32(stop, true) === DESCRIPTOR_SIGNATURE && holds(stop + 4);",
+      "replacement": "holds(stop + 4);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-118",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (!signed && !holds(stop)) throw",
+      "replacement": "if (!signed) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-119",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if (!signed && !holds(stop)) throw",
+      "replacement": "if (!holds(stop)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-120",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (entry.method === 8) {",
+      "replacement": "  if (entry.method !== 0 && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-121",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "out = inflateRawSync(data, { maxOutputLength: Math.max(1, entry.size) });",
+      "replacement": "out = inflateRawSync(data);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-122",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "out = inflateRawSync(data, { maxOutputLength: Math.max(1, entry.size) });",
+      "replacement": "out = inflateRawSync(data, { maxOutputLength: entry.size });",
+      "equivalent": null
+    },
+    {
+      "id": "uz-123",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "out = inflateRawSync(data, { maxOutputLength: Math.max(1, entry.size) });",
+      "replacement": "out = inflateRawSync(data, { maxOutputLength: Math.max(1, entry.size) + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "uz-124",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "if ((error as { code?: unknown }).code === \"ERR_BUFFER_TOO_LARGE\") {",
+      "replacement": "if ((error as { code?: unknown }).code !== \"ERR_BUFFER_TOO_LARGE\") {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-125",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (out.length !== entry.size) throw input(`${label} has ${out.length} bytes; the central directory gives ${entry.size}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "uz-126",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "  if (found !== entry.crc) {",
+      "replacement": "  if (found !== entry.crc && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-127",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mesh-unzip.test.ts",
+      "original": "value.toString(16).padStart(8, \"0\");",
+      "replacement": "value.toString(16);",
+      "equivalent": null
+    }
+  ]
+}

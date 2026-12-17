@@ -76,7 +76,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 15 files
 - **mermaid**: 15 files
-- **mesh**: 39 files
+- **mesh**: 44 files
 - **molecule**: 13 files
 - **network**: 13 files
 - **newick**: 8 files
@@ -3083,8 +3083,10 @@ The codebase is organized into the following modules:
 | `./glb.ts` | `writeGlb` | Import |
 | `./cad-build.ts` | `buildCad` | Import |
 | `./cad-document.ts` | `parseCadDocument, CadDocument` | Import |
-| `./read.ts` | `LINEAR_UNITS, readCad, CadFormat, CadMesh, LinearUnit` | Import |
+| `./read.ts` | `LINEAR_UNITS, readCad, CadFormat, CadMesh, LinearUnit, MeshFile` | Import |
+| `./read-3mf.ts` | `read3mf` | Import |
 | `./read-glb.ts` | `readGlb` | Import |
+| `./read-obj.ts` | `readObj` | Import |
 | `./read-stl.ts` | `readStl` | Import |
 | `../molecule/render.ts` | `isMoleculeType, moleculeMeshes` | Import |
 
@@ -3389,6 +3391,13 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/grow.ts` - A typed array with room for `extra` values after its first `used` values. The function gives the same array when it
+
+**Exports:**
+- Functions: `withRoom`
+
+---
+
 ### `src/mesh/holes.ts` - The round holes of a triangle mesh whose axis is the X, the Y or the Z axis. A hole is a closed ring of wall
 
 **Internal Dependencies:**
@@ -3402,7 +3411,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 44 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 48 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3410,7 +3419,10 @@ The codebase is organized into the following modules:
 | `./read.ts` | `readCad` | Re-export |
 | `./read-stl.ts` | `readStl` | Re-export |
 | `./read-glb.ts` | `readGlb` | Re-export |
-| `./read.ts` | `CadFormat, CadFace, CadMesh, LinearUnit` | Re-export (type-only) |
+| `./read-obj.ts` | `readObj` | Re-export |
+| `./read-3mf.ts` | `read3mf` | Re-export |
+| `./read-3mf.ts` | `ThreeMfLimits` | Re-export (type-only) |
+| `./read.ts` | `CadFormat, CadFace, CadMesh, LinearUnit, MeshFile` | Re-export (type-only) |
 | `./glb.ts` | `writeGlb` | Re-export |
 | `./backend-glb.ts` | `readMeshOptions` | Re-export |
 | `./stl.ts` | `writeStl` | Re-export |
@@ -3434,12 +3446,13 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  readCad, readStl, readGlb, CadFormat, CadFace, CadMesh, LinearUnit, writeGlb, readMeshOptions,
-  writeStl, write3mf, writeUsda, writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea,
-  writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS,
-  MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes,
-  measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews,
-  ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad, solidNodes, molecule
+  readCad, readStl, readGlb, readObj, read3mf, ThreeMfLimits, CadFormat, CadFace, CadMesh, LinearUnit,
+  MeshFile, writeGlb, readMeshOptions, writeStl, write3mf, writeUsda, writeUsdz, UsdOptions, writeDxf,
+  DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument,
+  DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad,
+  drawCadViews, drawMeshes, measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing,
+  CadMeasures, CadSize, CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad,
+  solidNodes, molecule
   ```
 
 
@@ -3486,6 +3499,24 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/read-3mf.ts` - The 3MF reader of the mesh stage (design section "OBJ and 3MF"). A 3MF file is a ZIP archive. The reader reads the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../xml/strict.ts` | `readXml, xmlAttribute, XmlElement` | Import |
+| `./read.ts` | `MeshFile` | Import (type-only) |
+| `./threemf-model.ts` | `MAX_3MF_COPIES, read3mfModel` | Import |
+| `./unzip.ts` | `ZIP_LIMITS, readZipDirectory, readZipEntry, ZipDirectory, ZipLimits` | Import |
+
+**Exports:**
+- Interfaces: `ThreeMfLimits`
+- Functions: `read3mf`
+- Constants: `THREEMF_LIMITS`, `THREEMF_FALLBACK_WARNING`
+
+---
+
 ### `src/mesh/read-glb.ts` - Rejects JSON text that nests deeper than MAX_NESTING with E_LIMIT, in one pass over the bytes, before the JSON parser
 
 **Internal Dependencies:**
@@ -3497,6 +3528,21 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `readGlb`
+
+---
+
+### `src/mesh/read-obj.ts` - The OBJ reader of the mesh stage (design section "OBJ and 3MF"). The source is text. The reader reads the vertices
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, inputError` | Import |
+| `./grow.ts` | `withRoom` | Import |
+| `./read.ts` | `MESH_NAME_MAX, CadMesh, MeshFile` | Import |
+
+**Exports:**
+- Functions: `readObj`
+- Constants: `MAX_OBJ_STATEMENT`, `OBJ_FAN_WARNING`, `OBJ_MATERIAL_WARNING`, `OBJ_LINES_WARNING`
 
 ---
 
@@ -3523,7 +3569,7 @@ The codebase is organized into the following modules:
 | `./file-unit.ts` | `checkFileUnit` | Import |
 
 **Exports:**
-- Interfaces: `CadFace`, `CadMesh`
+- Interfaces: `CadFace`, `CadMesh`, `MeshFile`
 - Types: `CadFormat`, `LinearUnit`
 - Functions: `readCad`
 - Constants: `MESH_NAME_MAX`
@@ -3571,6 +3617,23 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/threemf-model.ts` - The reader of the 3D model part of a 3MF package (design section "OBJ and 3MF"). The part goes through the strict
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `../xml/strict.ts` | `readXml, xmlAttribute, xmlPosition, XmlElement` | Import |
+| `./grow.ts` | `withRoom` | Import |
+| `./read.ts` | `MESH_NAME_MAX, CadFace, CadMesh, MeshFile` | Import |
+
+**Exports:**
+- Functions: `read3mfModel`
+- Constants: `THREEMF_CORE_NAMESPACE`, `MAX_3MF_COPIES`, `THREEMF_PROPERTY_WARNING`
+
+---
+
 ### `src/mesh/threemf.ts` - The 3MF writer of the mesh stage (design section "CAD"). The output is a 3MF Core package: a ZIP archive with
 
 **Internal Dependencies:**
@@ -3585,6 +3648,26 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `escapeAttribute`, `threemfByteLength`, `write3mf`
+
+---
+
+### `src/mesh/unzip.ts` - The ZIP reader of the mesh stage (design section "OBJ and 3MF"). The 3MF reader uses it. The reader checks each
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `zlib` | `inflateRawSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./zip.ts` | `crc32` | Import |
+
+**Exports:**
+- Interfaces: `ZipLimits`, `ZipDirectoryEntry`, `ZipDirectory`
+- Functions: `readZipDirectory`, `readZipEntry`
+- Constants: `ZIP_LIMITS`
 
 ---
 
@@ -5604,7 +5687,7 @@ The codebase is organized into the following modules:
 | `../scan-work.ts` | `count, indexFrom` | Import |
 
 **Exports:**
-- Interfaces: `XmlAttribute`, `XmlElement`, `XmlDocument`
+- Interfaces: `XmlAttribute`, `XmlElement`, `XmlDocument`, `XmlReadOptions`
 - Functions: `xmlPosition`, `xmlLines`, `xmlAttribute`, `shownName`, `readXml`
 - Constants: `MAX_XML_ELEMENTS`, `MAX_XML_ATTRIBUTES`, `MAX_XML_NAME`, `MAX_XML_VALUE`, `MAX_XML_TEXT`
 
@@ -5700,7 +5783,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 145 files |
+| `src/errors` | 0 files | 149 files |
 | `src/worker/protocol` | 4 files | 104 files |
 | `src/graph/text` | 1 file | 66 files |
 | `src/svg/safe` | 1 file | 37 files |
@@ -5709,18 +5792,19 @@ The codebase is organized into the following modules:
 | `src/browser/backend-svg-image` | 25 files | 1 file |
 | `src/options` | 12 files | 14 files |
 | `src/graph/backend-png` | 8 files | 17 files |
+| `src/mesh/backend-glb` | 11 files | 12 files |
 | `src/browser/render` | 12 files | 9 files |
-| `src/mesh/backend-glb` | 9 files | 12 files |
 | `src/structure/types` | 0 files | 19 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/graph/dot` | 5 files | 13 files |
+| `src/mesh/index` | 18 files | 0 files |
+| `src/mesh/read` | 3 files | 15 files |
+| `src/nesting` | 1 file | 17 files |
 | `src/structure/write` | 3 files | 15 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
-| `src/nesting` | 1 file | 16 files |
 | `src/fits/content` | 13 files | 3 files |
-| `src/mesh/index` | 16 files | 0 files |
 | `src/mermaid/common` | 3 files | 12 files |
-| `src/mesh/read` | 3 files | 12 files |
+| `src/xml/strict` | 3 files | 12 files |
 | `src/dmn/render` | 8 files | 6 files |
 | `src/math/source` | 6 files | 8 files |
 | `src/markdown/blocks` | 11 files | 2 files |
@@ -5728,7 +5812,6 @@ The codebase is organized into the following modules:
 | `src/plot/backend-svg` | 6 files | 7 files |
 | `src/scan-work` | 0 files | 13 files |
 | `src/types` | 3 files | 10 files |
-| `src/xml/strict` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/fits/reader` | 2 files | 10 files |
@@ -5961,7 +6044,7 @@ graph TD
         N144[backend-png]
         N145[backend-stl]
         N146[backend-svg]
-        N147[...29 more]
+        N147[...34 more]
     end
 
     subgraph Molecule
@@ -6211,17 +6294,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 831 |
+| Total Source Files | 852 |
 | Subsystems | 35 |
-| Total Lines of Code | 117120 |
-| Total Exports | 2561 |
-| Total Re-exports | 723 |
+| Total Lines of Code | 121145 |
+| Total Exports | 2619 |
+| Total Re-exports | 727 |
 | Total Classes | 13 |
-| Total Interfaces | 415 |
-| Total Functions | 930 |
+| Total Interfaces | 426 |
+| Total Functions | 953 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 327 |
+| Type-only Imports | 333 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

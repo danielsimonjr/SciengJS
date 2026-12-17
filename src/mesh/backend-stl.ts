@@ -9,12 +9,14 @@ import { stlByteLength, writeStl } from "./stl.ts";
  * writer starts.
  */
 export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
-  const meshes = await readMeshes(request, deps);
+  const fromReader: string[] = [];
+  const meshes = await readMeshes(request, deps, fromReader);
   const needed = stlByteLength(meshes);
   const limitBytes = request.settings.maxMemoryMb * 1048576;
   if (needed > limitBytes) {
     throw new RenderError("E_LIMIT", "the stl output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
   }
   const colored = meshes.some((m) => m.faces.some((f) => f.color !== null));
-  return { bytes: writeStl(meshes), warnings: colored ? ["stl holds no colour; the colours of the model are dropped"] : undefined };
+  const warnings = [...fromReader, ...(colored ? ["stl holds no colour; the colours of the model are dropped"] : [])];
+  return { bytes: writeStl(meshes), warnings: warnings.length > 0 ? warnings : undefined };
 }

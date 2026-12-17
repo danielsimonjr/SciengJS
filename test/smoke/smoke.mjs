@@ -149,6 +149,19 @@ const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\
 if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
+if (typeof mesh.readObj !== "function" || typeof mesh.read3mf !== "function") throw new Error("the mesh subpath has no reader of an obj or a 3mf file");
+const mfStl = await render({ type: "3mf", source: cad3mf.bytes, format: "stl" }, {});
+if (mfStl.backend !== "mesh/3mf+stl" || new DataView(mfStl.bytes.buffer, mfStl.bytes.byteOffset, mfStl.bytes.byteLength).getUint32(80, true) !== stlFacets) throw new Error("3mf to stl did not keep the facets of the model");
+const objGlb = await render({ type: "obj", source: ["v 0 0 0", "v 1 0 0", "v 0 1 0", "v 0 0 1", "f 1 3 2", "f 1 2 4", "f 1 4 3", "f 2 3 4 1"].join(String.fromCharCode(10)), format: "glb" }, {});
+if (objGlb.mime !== "model/gltf-binary" || objGlb.backend !== "mesh/obj+glb" || objGlb.warnings.length !== 1) throw new Error("obj to glb returned no glTF binary with the warning of a face of four corners");
+let mfText = "none";
+try {
+  await render({ type: "3mf", source: "PK", format: "glb" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  mfText = err.code;
+}
+if (mfText !== "E_INPUT") throw new Error("a text source of a 3mf render must reject with E_INPUT, got " + mfText);
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
 const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
 if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
@@ -465,7 +478,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 70) throw new Error("capabilities must report 70 webp and jpeg pairs, got " + images.length);
+if (images.length !== 74) throw new Error("capabilities must report 74 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

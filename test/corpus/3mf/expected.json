@@ -1,0 +1,134 @@
+{
+  "box-engine.3mf": {
+    "glb": {
+      "materials": 2,
+      "primitives": 4,
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": []
+  },
+  "box-deflated.3mf": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": []
+  },
+  "assembly-inch.3mf": {
+    "glb": {
+      "materials": 2,
+      "primitives": 6,
+      "triangles": 36,
+      "min": [
+        -50.8,
+        0,
+        0
+      ],
+      "max": [
+        279.4,
+        279.4,
+        76.2
+      ]
+    },
+    "stl": {
+      "triangles": 36,
+      "min": [
+        -50.8,
+        0,
+        0
+      ],
+      "max": [
+        279.4,
+        279.4,
+        76.2
+      ]
+    },
+    "dxfPolylines": 3,
+    "warnings": [
+      "the 3mf model has elements or attributes of the namespace \"http://schemas.microsoft.com/3dmanufacturing/material/2015/02\"; the reader reads the core specification only and ignores them"
+    ]
+  },
+  "box-descriptor.3mf": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": [
+      "the 3mf file names no 3D model part in _rels/.rels; the reader takes the part 3D/3dmodel.model"
+    ]
+  }
+}

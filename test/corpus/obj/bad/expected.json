@@ -1,0 +1,30 @@
+{
+  "index-zero.obj": {
+    "code": "E_INPUT",
+    "message": "line 4: the face names the vertex \"0\""
+  },
+  "index-past-vertices.obj": {
+    "code": "E_INPUT",
+    "message": "line 4: the face names the vertex \"4\"; the file has 3 vertices before this line"
+  },
+  "nan-coordinate.obj": {
+    "code": "E_INPUT",
+    "message": "line 2: the obj file has \"nan\" where a finite number must be"
+  },
+  "two-vertex-face.obj": {
+    "code": "E_INPUT",
+    "message": "line 4: the face has 2 vertices; a face has 3 or more"
+  },
+  "unknown-statement.obj": {
+    "code": "E_INPUT",
+    "message": "line 1: the obj file has the statement \"solid\", which the reader does not know"
+  },
+  "long-statement.obj": {
+    "code": "E_LIMIT",
+    "message": "line 4: a statement of the obj file is longer than 65536 characters"
+  },
+  "no-face.obj": {
+    "code": "E_INPUT",
+    "message": "the obj source holds no triangles"
+  }
+}

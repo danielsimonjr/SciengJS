@@ -3,8 +3,10 @@ import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { writeGlb } from "./glb.ts";
 import { buildCad } from "./cad-build.ts";
 import { parseCadDocument, type CadDocument } from "./cad-document.ts";
-import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit } from "./read.ts";
+import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit, type MeshFile } from "./read.ts";
+import { read3mf } from "./read-3mf.ts";
 import { readGlb } from "./read-glb.ts";
+import { readObj } from "./read-obj.ts";
 import { readStl } from "./read-stl.ts";
 import { isMoleculeType, moleculeMeshes } from "../molecule/render.ts";
 
@@ -49,6 +51,16 @@ const FORMATS: readonly CadFormat[] = ["step", "iges", "brep"];
 /** The readers of the mesh file inputs. Each reader takes the bytes and the triangle limit. */
 const FILE_READERS: Readonly<Record<string, (bytes: Uint8Array, maxFacets: number) => CadMesh[]>> = { stl: readStl, glb: readGlb };
 
+/** Reads an OBJ file, which is text, or a 3MF file, which is bytes. A source of the other kind rejects with E_INPUT. */
+function readWarningFile(type: "obj" | "3mf", source: string | Uint8Array, maxFacets: number): MeshFile {
+  if (type === "obj") {
+    if (typeof source !== "string") throw new RenderError("E_INPUT", "obj takes text, not bytes");
+    return readObj(source, maxFacets);
+  }
+  if (!(source instanceof Uint8Array)) throw new RenderError("E_INPUT", "3mf takes bytes, not text");
+  return read3mf(source, maxFacets);
+}
+
 /**
  * Checks the options of a glb render. STEP and IGES take linearUnit. BREP takes no option.
  * An unknown key or an unknown unit rejects with E_INPUT.
@@ -88,8 +100,9 @@ export function readCadRequest(request: WorkerJob["request"]): CadDocument {
  * Reads the meshes of a mesh render. A CAD document is JSON text, checked against the node and facet limits and
  * built through manifold-3d. A CAD render takes no option. STEP, IGES and BREP are bytes, read through occt-import-js.
  * An STL file and a glTF binary file are bytes, read by the readers of the engine against the facet limit. They take no
- * option. A source with no triangles rejects with E_INPUT. An XYZ, PDB or CIF source is text, read and built by the
- * molecule code, and its warnings go into `warnings`.
+ * option. An OBJ file is text and a 3MF file is bytes. They take no option. A source with no triangles rejects with
+ * E_INPUT. An XYZ, PDB or CIF source is text, read and built by the molecule code. The warnings of the reader of an
+ * OBJ, 3MF, XYZ, PDB or CIF source go into `warnings`, in the order of the reader. Each output of the source gives them.
  */
 export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}, warnings: string[] = []): Promise<CadMesh[]> {
   const d = { ...DEFAULT_DEPS, ...deps };
@@ -107,6 +120,12 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
     const built = moleculeMeshes(request);
     warnings.push(...built.warnings);
     meshes = built.meshes;
+  } else if (request.type === "obj" || request.type === "3mf") {
+    const option = Object.keys(request.options)[0];
+    if (option !== undefined) throw new RenderError("E_INPUT", `${request.type} takes no option ${option}`);
+    const file = readWarningFile(request.type, request.source, request.settings.maxCadFacets);
+    warnings.push(...file.warnings);
+    meshes = file.meshes;
   } else {
     const format = request.type as CadFormat;
     if (!FORMATS.includes(format)) {

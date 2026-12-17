@@ -42,6 +42,8 @@ const FORMAT: Record<InputType, OutputFormat> = {
   brep: "glb",
   stl: "glb",
   glb: "stl",
+  obj: "glb",
+  "3mf": "glb",
   fits: "json",
   cad: "glb",
   xyz: "glb",
@@ -64,7 +66,7 @@ const echo = async (type: InputType, source: string | Uint8Array, config = {}): 
 
 describe("the byte order mark of a text source", () => {
   test("the table covers every text input type", () => {
-    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "jcamp", "smiles", "mol", "sdf", "sysml", "wavedrom", "vcd", "bpmn", "scxml", "touchstone", "newick", "dmn", "mathml", "graphml", "gexf", "geojson", "dxf", "cad", "xyz", "pdb", "cif", "html", "markdown", "ipynb"]);
+    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "jcamp", "smiles", "mol", "sdf", "sysml", "wavedrom", "vcd", "bpmn", "scxml", "touchstone", "newick", "dmn", "mathml", "graphml", "gexf", "geojson", "dxf", "obj", "cad", "xyz", "pdb", "cif", "html", "markdown", "ipynb"]);
   });
 
   for (const type of TEXT_TYPES) {
