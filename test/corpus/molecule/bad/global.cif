@@ -1,0 +1,9 @@
+global_
+_a 1
+data_x
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+C1 0 0 0

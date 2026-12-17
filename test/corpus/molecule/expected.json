@@ -17,6 +17,45 @@
     },
     "warnings": []
   },
+  "cartesian.cif": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 1088,
+      "min": [
+        -0.38,
+        -1.032,
+        -0.744
+      ],
+      "max": [
+        0.38,
+        1.032,
+        0.497
+      ]
+    },
+    "warnings": []
+  },
+  "diamond.cif": {
+    "glb": {
+      "materials": 2,
+      "primitives": 2,
+      "triangles": 1088,
+      "min": [
+        -0.425,
+        -0.425,
+        -0.425
+      ],
+      "max": [
+        3.607,
+        3.607,
+        3.607
+      ]
+    },
+    "warnings": [
+      "line 29: the file has a second data block; the engine reads the first block only",
+      "the file has a space group other than P 1 or a list of symmetry operations; the engine applies no symmetry operation and draws only the atoms that the file lists"
+    ]
+  },
   "frames.xyz": {
     "glb": {
       "materials": 2,
@@ -54,6 +93,62 @@
       ]
     },
     "warnings": []
+  },
+  "monoclinic.cif": {
+    "glb": {
+      "materials": 4,
+      "primitives": 4,
+      "triangles": 2176,
+      "min": [
+        -2.111,
+        -0.04,
+        -0.04
+      ],
+      "max": [
+        6.04,
+        7.04,
+        7.767
+      ]
+    },
+    "warnings": []
+  },
+  "nacl-p1.cif": {
+    "glb": {
+      "materials": 3,
+      "primitives": 3,
+      "triangles": 3712,
+      "min": [
+        -0.567,
+        -0.567,
+        -0.567
+      ],
+      "max": [
+        5.68,
+        5.68,
+        5.68
+      ]
+    },
+    "warnings": []
+  },
+  "nacl.cif": {
+    "glb": {
+      "materials": 3,
+      "primitives": 3,
+      "triangles": 1024,
+      "min": [
+        -0.567,
+        -0.567,
+        -0.567
+      ],
+      "max": [
+        5.68,
+        5.68,
+        5.68
+      ]
+    },
+    "warnings": [
+      "the file has a space group other than P 1 or a list of symmetry operations; the engine applies no symmetry operation and draws only the atoms that the file lists"
+    ]
   },
   "peptide.pdb": {
     "glb": {

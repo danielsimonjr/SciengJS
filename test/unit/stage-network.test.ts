@@ -92,6 +92,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   cad: () => text("cad/plate-bore.json"),
   xyz: () => text("molecule/water.xyz"),
   pdb: () => text("molecule/peptide.pdb"),
+  cif: () => text("molecule/nacl.cif"),
   html: () => REMOTE_PAGE,
   markdown: () => REMOTE_DOCUMENT,
   ipynb: () => REMOTE_NOTEBOOK,

@@ -1,0 +1,884 @@
+{
+  "mutants": [
+    {
+      "id": "mf-1",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "export const MAX_CIF_LOOP_COLUMNS = 64;",
+      "replacement": "export const MAX_CIF_LOOP_COLUMNS = 63;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-2",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "export const MAX_CIF_TEXT_CHARS = 65536;",
+      "replacement": "export const MAX_CIF_TEXT_CHARS = 65535;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-3",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const isBlank = (char: string): boolean => char === \" \" || char === \"\\t\";",
+      "replacement": "const isBlank = (char: string): boolean => char === \" \";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-4",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      if (!text.startsWith(\";\")) {\n        fieldChars += text.length + 1;",
+      "replacement": "      if (!text.startsWith(\";\")) {\n        fieldChars += text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-5",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "        if (fieldChars > MAX_CIF_TEXT_CHARS) {\n          throw new RenderError(\"E_LIMIT\", `line ${fieldLine}:",
+      "replacement": "        if (fieldChars >= MAX_CIF_TEXT_CHARS) {\n          throw new RenderError(\"E_LIMIT\", `line ${fieldLine}:",
+      "equivalent": null
+    },
+    {
+      "id": "mf-6",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "yield { kind: \"string\", text: field.join(\"\\n\"), line: fieldLine };",
+      "replacement": "yield { kind: \"string\", text: field.join(\"\\n\"), line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-7",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "yield { kind: \"string\", text: field.join(\"\\n\"), line: fieldLine };",
+      "replacement": "yield { kind: \"string\", text: field.join(\" \"), line: fieldLine };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-8",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      field = undefined;\n      at = 1;",
+      "replacement": "      field = undefined;\n      at = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-9",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      field = undefined;\n      at = 1;",
+      "replacement": "      at = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-10",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    } else if (text.startsWith(\";\")) {",
+      "replacement": "    } else if (text.trimStart().startsWith(\";\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-11",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      fieldChars = text.length - 1;",
+      "replacement": "      fieldChars = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-12",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      field = [text.slice(1)];",
+      "replacement": "      field = [text];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-13",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      fieldLine = line;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-14",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      if (char === \"#\") break;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-15",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      if (char === \"'\" || char === '\"') {",
+      "replacement": "      if (char === \"'\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-16",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "while (close !== -1 && close + 1 < text.length && !isBlank(text.charAt(close + 1))) close = text.indexOf(char, close + 1);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-17",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "while (close !== -1 && close + 1 < text.length && !isBlank(text.charAt(close + 1))) close = text.indexOf(char, close + 1);",
+      "replacement": "while (close !== -1 && !isBlank(text.charAt(close + 1))) close = text.indexOf(char, close + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-18",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (close === -1) throw inputError(line, \"a string in quotes has no end on its line\");",
+      "replacement": "if (close === -1) close = text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-19",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "yield { kind: \"string\", text: text.slice(at + 1, close), line };",
+      "replacement": "yield { kind: \"value\", text: text.slice(at + 1, close), line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-20",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "yield { kind: \"string\", text: text.slice(at + 1, close), line };",
+      "replacement": "yield { kind: \"string\", text: text.slice(at, close + 1), line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-21",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "        at = close + 1;\n        continue;",
+      "replacement": "        at = close + 2;\n        continue;",
+      "equivalent": "The character after the closing quote is whitespace or the end of the line. A start at the character after it skips one blank only, and the loop skips each blank."
+    },
+    {
+      "id": "mf-22",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const lower = word.toLowerCase();",
+      "replacement": "const lower = word;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-23",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (word.startsWith(\"_\")) yield { kind: \"tag\", text: lower, line };",
+      "replacement": "if (word.startsWith(\"_\")) yield { kind: \"tag\", text: word, line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-24",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower.startsWith(\"data_\")) yield { kind: \"data\", text: word.slice(5), line };",
+      "replacement": "else if (lower.startsWith(\"data_\")) yield { kind: \"data\", text: lower.slice(5), line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-25",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower.startsWith(\"data_\")) yield { kind: \"data\", text: word.slice(5), line };",
+      "replacement": "else if (lower === \"data_\") yield { kind: \"data\", text: word.slice(5), line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-26",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower === \"loop_\") yield { kind: \"loop\", text: \"\", line };",
+      "replacement": "else if (lower.startsWith(\"loop_\")) yield { kind: \"loop\", text: \"\", line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-27",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower.startsWith(\"save_\")) throw",
+      "replacement": "else if (lower === \"save_\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-28",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower === \"global_\" || lower === \"stop_\") throw",
+      "replacement": "else if (lower === \"global_\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-29",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower === \"global_\" || lower === \"stop_\") throw",
+      "replacement": "else if (lower === \"stop_\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-30",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "else if (lower === \"global_\" || lower === \"stop_\") throw",
+      "replacement": "else if (lower.startsWith(\"global_\") || lower.startsWith(\"stop_\")) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-31",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  if (field !== undefined) throw inputError(fieldLine, \"a text field has no end\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-32",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d+\\))?$/;",
+      "replacement": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d+\\))?/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-33",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d+\\))?$/;",
+      "replacement": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d*\\))?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-34",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d+\\))?$/;",
+      "replacement": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d+\\))*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-35",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)(?:\\(\\d+\\))?$/;",
+      "replacement": "const CIF_NUMBER = /^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?)$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-36",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  const value = Number(match[1]);\n  return Number.isFinite(value) ? value : undefined;",
+      "replacement": "  const value = Number(match[1]);\n  return value;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-37",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return value === undefined || (value.bare && (value.text === \"?\" || value.text === \".\"));",
+      "replacement": "return value === undefined || (value.text === \"?\" || value.text === \".\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-38",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return value === undefined || (value.bare && (value.text === \"?\" || value.text === \".\"));",
+      "replacement": "return value === undefined || (value.bare && value.text === \"?\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-39",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return value === undefined || (value.bare && (value.text === \"?\" || value.text === \".\"));",
+      "replacement": "return value === undefined || (value.bare && value.text === \".\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-40",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const match = /^[A-Za-z]{1,2}/.exec(text);",
+      "replacement": "const match = /^[A-Za-z]{1,3}/.exec(text);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-41",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const match = /^[A-Za-z]{1,2}/.exec(text);",
+      "replacement": "const match = /[A-Za-z]{1,2}/.exec(text);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-42",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const match = /^[A-Za-z]{1,2}/.exec(text);",
+      "replacement": "const match = /^[A-Za-z]/.exec(text);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-43",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return isKnownElement(two) || !isKnownElement(first) ? two : first;",
+      "replacement": "return isKnownElement(two) ? two : first;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-44",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return isKnownElement(two) || !isKnownElement(first) ? two : first;",
+      "replacement": "return two;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-45",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (tag.startsWith(MMCIF)) throw",
+      "replacement": "if (tag === MMCIF) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-46",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (seen.has(tag)) throw inputError(line, `the tag ${tag} is in the block two times`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-47",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (value.text.replace(/\\s+/g, \"\").toLowerCase() !== \"x,y,z\") otherOperation = true;",
+      "replacement": "if (value.text.toLowerCase() !== \"x,y,z\") otherOperation = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-48",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (value.text.replace(/\\s+/g, \"\").toLowerCase() !== \"x,y,z\") otherOperation = true;",
+      "replacement": "if (value.text.replace(/\\s+/g, \"\") !== \"x,y,z\") otherOperation = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-49",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (value.text.replace(/\\s+/g, \"\").toLowerCase() !== \"x,y,z\") otherOperation = true;",
+      "replacement": "otherOperation = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-50",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    if (loop.tags.length === 0) throw inputError(loop.line, \"a loop has no tag\");\n    if (loop.values === 0)",
+      "replacement": "    if (loop.values === 0)",
+      "equivalent": null
+    },
+    {
+      "id": "mf-51",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    if (loop.values === 0) throw inputError(loop.line, \"a loop has no value\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-52",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    if (loop.values % loop.tags.length !== 0) {",
+      "replacement": "    if (loop.values % loop.tags.length === 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-53",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "throw inputError(loop.lastLine, `a loop with",
+      "replacement": "throw inputError(loop.line, `a loop with",
+      "equivalent": null
+    },
+    {
+      "id": "mf-54",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    if (loop.rowLines !== undefined) sites = loop;\n    loop = undefined;",
+      "replacement": "    if (loop.rowLines !== undefined) sites = loop;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-55",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "        warnings.push(`line ${token.line}: the file has a second data block; the engine reads the first block only`);\n        break;",
+      "replacement": "        warnings.push(`line ${token.line}: the file has a second data block; the engine reads the first block only`);\n        continue;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-56",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    if (name === undefined) throw inputError(token.line, \"a CIF file starts with a data_ block header\");\n    if (token.kind === \"tag\") {",
+      "replacement": "    if (token.kind === \"tag\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-57",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    if (token.kind === \"tag\") {\n      if (pending !== undefined) throw inputError(pending.line, `the tag ${pending.tag} has no value`);",
+      "replacement": "    if (token.kind === \"tag\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-58",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      if (loop !== undefined && loop.values === 0) {",
+      "replacement": "      if (loop !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-59",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "        if (loop.tags.length === MAX_CIF_LOOP_COLUMNS) {",
+      "replacement": "        if (loop.tags.length > MAX_CIF_LOOP_COLUMNS) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-60",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "loop.columns.push(KEPT_TAGS.has(token.text) ? [] : undefined);",
+      "replacement": "loop.columns.push([]);",
+      "equivalent": "A column that the reader does not read keeps its values in memory, and no result changes. The mutant costs memory only."
+    },
+    {
+      "id": "mf-61",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "          if (sites !== undefined) throw inputError(token.line, \"the block has two loops of atom sites\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-62",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "    } else if (token.kind === \"loop\") {\n      if (pending !== undefined) throw inputError(pending.line, `the tag ${pending.tag} has no value`);",
+      "replacement": "    } else if (token.kind === \"loop\") {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-63",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      closeLoop();\n      loop = { tags: [], columns: [], rowLines: undefined, values: 0, line: token.line, lastLine: token.line };",
+      "replacement": "      loop = { tags: [], columns: [], rowLines: undefined, values: 0, line: token.line, lastLine: token.line };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-64",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const kept: Kept = { text: token.text, line: token.line, bare: token.kind === \"value\" };",
+      "replacement": "const kept: Kept = { text: token.text, line: token.line, bare: true };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-65",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (KEPT_TAGS.has(pending.tag)) items.set(pending.tag, kept);",
+      "replacement": "if (!KEPT_TAGS.has(pending.tag)) items.set(pending.tag, kept);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-66",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if ((OPERATION_TAGS as readonly string[]).includes(pending.tag)) noteOperation(kept);\n        pending = undefined;",
+      "replacement": "        pending = undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-67",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "        pending = undefined;\n      } else if (loop !== undefined) {",
+      "replacement": "      } else if (loop !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-68",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (loop.values / loop.tags.length === MAX_CIF_LOOP_ROWS) {",
+      "replacement": "if (loop.values / loop.tags.length > MAX_CIF_LOOP_ROWS) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-69",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if ((OPERATION_TAGS as readonly string[]).includes(loop.tags[column]!)) noteOperation(kept);\n        else loop.columns[column]?.push(kept);",
+      "replacement": "loop.columns[column]?.push(kept);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-70",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "        loop.lastLine = token.line;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-71",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  if (name === undefined) throw inputError(lastLine, \"a CIF file starts with a data_ block header\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-72",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  if (pending !== undefined) throw inputError(pending.line, `the tag ${pending.tag} has no value`);\n  closeLoop();",
+      "replacement": "  closeLoop();",
+      "equivalent": null
+    },
+    {
+      "id": "mf-73",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  if (pending !== undefined) throw inputError(pending.line, `the tag ${pending.tag} has no value`);\n  closeLoop();",
+      "replacement": "  if (pending !== undefined) throw inputError(pending.line, `the tag ${pending.tag} has no value`);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-74",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (lengths.every((value) => !isAbsent(value))) {",
+      "replacement": "if (lengths.some((value) => !isAbsent(value))) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-75",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (!(value > 0)) throw inputError(lengths[i]!.line, `the cell length ${tag.slice(-1)} must be above 0`);",
+      "replacement": "if (!(value >= 0)) throw inputError(lengths[i]!.line, `the cell length ${tag.slice(-1)} must be above 0`);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-76",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      if (isAbsent(item)) return 90;",
+      "replacement": "      if (isAbsent(item)) return 91;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-77",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      angleLine = item.line;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-78",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (!(value > 0 && value < 180)) throw",
+      "replacement": "if (!(value >= 0 && value < 180)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-79",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (!(value > 0 && value < 180)) throw",
+      "replacement": "if (!(value > 0 && value <= 180)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-80",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (vectors === undefined) throw inputError(angleLine, `the cell angles ${alpha}, ${beta} and ${gamma} make no cell`);",
+      "replacement": "if (vectors === undefined) return undefined as never;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-81",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "cell = { a, b, c, alpha, beta, gamma, vectors };",
+      "replacement": "cell = { a, b, c, alpha: beta, beta: alpha, gamma, vectors };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-82",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  if (found === undefined) throw inputError(lastLine, \"the block has no loop of atom sites\");",
+      "replacement": "  if (found === undefined) throw inputError(1, \"the block has no loop of atom sites\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-83",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const useFract = fract.every((column) => column !== undefined);",
+      "replacement": "const useFract = fract.some((column) => column !== undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-84",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (!useFract && !cartn.every((column) => column !== undefined)) {",
+      "replacement": "if (!useFract && !cartn.some((column) => column !== undefined)) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-85",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (useFract && cell === undefined) throw inputError(rowLines[0]!, \"fractional positions need the three cell lengths\");",
+      "replacement": "if (useFract && cell === undefined) throw inputError(found.line, \"fractional positions need the three cell lengths\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-86",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const tags = useFract ? FRACT_TAGS : CARTN_TAGS;",
+      "replacement": "const tags = FRACT_TAGS;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-87",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const element = (isAbsent(symbol) ? undefined : elementOfText(symbol.text)) ?? (isAbsent(label) ? undefined : elementOfText(label.text));",
+      "replacement": "const element = (isAbsent(label) ? undefined : elementOfText(label.text)) ?? (isAbsent(symbol) ? undefined : elementOfText(symbol.text));",
+      "equivalent": null
+    },
+    {
+      "id": "mf-88",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const element = (isAbsent(symbol) ? undefined : elementOfText(symbol.text)) ?? (isAbsent(label) ? undefined : elementOfText(label.text));",
+      "replacement": "const element = isAbsent(symbol) ? (isAbsent(label) ? undefined : elementOfText(label.text)) : elementOfText(symbol.text);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-89",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (isAbsent(symbol) && isAbsent(label)) throw inputError(line, \"the atom site has no type symbol and no label\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-90",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const [x, y, z] = useFract ? fractionalToCartesian(cell!.vectors, u, v, w) : [u, v, w];",
+      "replacement": "const [x, y, z] = useFract ? fractionalToCartesian(cell!.vectors, u, w, v) : [u, v, w];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-91",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const [x, y, z] = useFract ? fractionalToCartesian(cell!.vectors, u, v, w) : [u, v, w];",
+      "replacement": "const [x, y, z] = useFract ? fractionalToCartesian(cell!.vectors, u, v, w) : [u, w, v];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-92",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "      if (!(Math.abs(value) <= MAX_COORDINATE)) {",
+      "replacement": "      if (!(value <= MAX_COORDINATE)) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-93",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "...(isAbsent(label) || label.text === \"\" ? {} : { label: cutText(label.text) }) });",
+      "replacement": "...(isAbsent(label) || label.text === \"\" ? {} : { label: label.text }) });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-94",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "...(isAbsent(label) || label.text === \"\" ? {} : { label: cutText(label.text) }) });",
+      "replacement": "...(isAbsent(label) ? {} : { label: cutText(label.text) }) });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-95",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return !isAbsent(item) && item.text.replace(/\\s+/g, \"\").toLowerCase() !== \"p1\";",
+      "replacement": "return !isAbsent(item) && item.text.toLowerCase() !== \"p1\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-96",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return !isAbsent(item) && item.text.replace(/\\s+/g, \"\").toLowerCase() !== \"p1\";",
+      "replacement": "return !isAbsent(item) && item.text.replace(/\\s+/g, \"\") !== \"p1\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-97",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return !isAbsent(item) && item.text.replace(/\\s+/g, \"\").toLowerCase() !== \"p1\";",
+      "replacement": "return item !== undefined && item.text.replace(/\\s+/g, \"\").toLowerCase() !== \"p1\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-98",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return !isAbsent(item) && item.text.trim() !== \"1\";",
+      "replacement": "return item !== undefined && item.text.trim() !== \"1\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-99",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "return !isAbsent(item) && item.text.trim() !== \"1\";",
+      "replacement": "return false;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-100",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (groupName || groupNumber || otherOperation) {",
+      "replacement": "if (groupName || otherOperation) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-101",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (groupName || groupNumber || otherOperation) {",
+      "replacement": "if (groupNumber || otherOperation) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-102",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "if (groupName || groupNumber || otherOperation) {",
+      "replacement": "if (groupName || groupNumber) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-103",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  warnings.push(...unknownElementWarnings(atoms));\n  const title = cutText(name);",
+      "replacement": "  const title = cutText(name);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-104",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  const title = cutText(name);",
+      "replacement": "  const title = name;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-105",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "...(title === \"\" ? {} : { title }), atoms, explicitBonds: [], ...(cell === undefined ? {} : { cell }), warnings };",
+      "replacement": "...{ title }, atoms, explicitBonds: [], ...(cell === undefined ? {} : { cell }), warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-106",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "...(title === \"\" ? {} : { title }), atoms, explicitBonds: [], ...(cell === undefined ? {} : { cell }), warnings };",
+      "replacement": "...(title === \"\" ? {} : { title }), atoms, explicitBonds: [], ...{ cell }, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-107",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "  _atom_site_cartn_x: \"_atom_site_Cartn_x\",",
+      "replacement": "  _atom_site_cartn_x: \"_atom_site_cartn_x\",",
+      "equivalent": null
+    },
+    {
+      "id": "mf-108",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const GROUP_NAME_TAGS = [\"_symmetry_space_group_name_h-m\", \"_space_group_name_h-m_alt\"] as const;",
+      "replacement": "const GROUP_NAME_TAGS = [\"_symmetry_space_group_name_h-m\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-109",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const GROUP_NUMBER_TAGS = [\"_symmetry_int_tables_number\", \"_space_group_it_number\"] as const;",
+      "replacement": "const GROUP_NUMBER_TAGS = [\"_symmetry_int_tables_number\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-110",
+      "file": "src/molecule/read-cif.ts",
+      "test": "test/unit/molecule-cif.test.ts",
+      "original": "const OPERATION_TAGS = [\"_symmetry_equiv_pos_as_xyz\", \"_space_group_symop_operation_xyz\"] as const;",
+      "replacement": "const OPERATION_TAGS = [\"_symmetry_equiv_pos_as_xyz\"] as const;",
+      "equivalent": null
+    }
+  ]
+}

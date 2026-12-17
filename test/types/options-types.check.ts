@@ -199,6 +199,11 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a value of the wrong kind: water is a boolean
   void render({ type: "pdb", source: "", format: "html", options: { water: "yes" } });
 
+  // cif
+  void render({ type: "cif", source: "", format: "glb", options: { style: "ball-stick" } });
+  // @ts-expect-error an unknown name: only pdb takes water
+  void render({ type: "cif", source: "", format: "png", options: { water: false } });
+
   // cad
   void render({ type: "cad", source: "", format: "md", options: { overhang: 40, minWall: 1, minGap: undefined } });
   // @ts-expect-error an unknown name

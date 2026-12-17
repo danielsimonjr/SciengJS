@@ -1,0 +1,300 @@
+{
+  "mutants": [
+    {
+      "id": "mc-1",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "return degrees === 90 ? 0 : Math.cos((degrees * Math.PI) / 180);",
+      "replacement": "return Math.cos((degrees * Math.PI) / 180);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-2",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "return degrees === 90 ? 0 : Math.cos((degrees * Math.PI) / 180);",
+      "replacement": "return degrees === 90 ? 0 : Math.sin((degrees * Math.PI) / 180);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-3",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "return degrees === 90 ? 0 : Math.cos((degrees * Math.PI) / 180);",
+      "replacement": "return degrees === 90 ? 0 : Math.cos((degrees * Math.PI) / 200);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-4",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "return degrees === 90 ? 0 : Math.cos((degrees * Math.PI) / 180);",
+      "replacement": "return degrees === 90 ? 0 : -Math.cos((degrees * Math.PI) / 180);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-5",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "return degrees === 90 ? 1 : Math.sin((degrees * Math.PI) / 180);",
+      "replacement": "return degrees === 90 ? 1 : Math.cos((degrees * Math.PI) / 180);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-6",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "return degrees === 90 ? 1 : Math.sin((degrees * Math.PI) / 180);",
+      "replacement": "return Math.sin((degrees * Math.PI) / 180);",
+      "equivalent": "The sine of the double nearest to pi / 2 is exactly 1 in each JavaScript engine, so the result for 90 degrees does not change."
+    },
+    {
+      "id": "mc-7",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const cosAlpha = cosine(alpha);",
+      "replacement": "const cosAlpha = cosine(beta);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-8",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const cosBeta = cosine(beta);",
+      "replacement": "const cosBeta = cosine(gamma);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-9",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const cosGamma = cosine(gamma);",
+      "replacement": "const cosGamma = cosine(alpha);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-10",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const sinGamma = sine(gamma);",
+      "replacement": "const sinGamma = sine(beta);",
+      "equivalent": null
+    },
+    {
+      "id": "mc-11",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "replacement": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma - 2 * cosAlpha * cosBeta * cosGamma;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-12",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "replacement": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + cosAlpha * cosBeta * cosGamma;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-13",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "replacement": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta + cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-14",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "replacement": "const square = 1 - cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-15",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "replacement": "const square = 1 - cosAlpha * cosAlpha - cosBeta * cosBeta * 0 - cosGamma * cosGamma + 2 * cosAlpha * cosBeta * cosGamma;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-16",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "if (!(square > 1e-12) || !(sinGamma > 0)) return undefined;",
+      "replacement": "if (!(sinGamma > 0)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-17",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "if (!(square > 1e-12) || !(sinGamma > 0)) return undefined;",
+      "replacement": "if (!(square > 0.01) || !(sinGamma > 0)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-18",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "if (!(square > 1e-12) || !(sinGamma > 0)) return undefined;",
+      "replacement": "if (!(square > 1e-12)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "mc-19",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    [a, 0, 0],",
+      "replacement": "    [b, 0, 0],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-20",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    [b * cosGamma, b * sinGamma, 0],",
+      "replacement": "    [b * sinGamma, b * cosGamma, 0],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-21",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    [b * cosGamma, b * sinGamma, 0],",
+      "replacement": "    [a * cosGamma, b * sinGamma, 0],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-22",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    [b * cosGamma, b * sinGamma, 0],",
+      "replacement": "    [b * cosGamma, b, 0],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-23",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosAlpha, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-24",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosBeta, (c * (cosAlpha + cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-25",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) * sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-26",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square))],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-27",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * square) / sinGamma],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-28",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosBeta, (c * (cosAlpha - cosBeta)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-29",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "[c * cosBeta, (c * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "replacement": "[c * cosBeta, (b * (cosAlpha - cosBeta * cosGamma)) / sinGamma, (c * Math.sqrt(square)) / sinGamma],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-30",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][0] + v * vectors[1][0] + w * vectors[2][0],",
+      "replacement": "    u * vectors[0][0] + v * vectors[1][0],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-31",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][0] + v * vectors[1][0] + w * vectors[2][0],",
+      "replacement": "    u * vectors[0][0] + w * vectors[1][0] + v * vectors[2][0],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-32",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][0] + v * vectors[1][0] + w * vectors[2][0],",
+      "replacement": "    u * vectors[0][0] + v * vectors[0][1] + w * vectors[0][2],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-33",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][1] + v * vectors[1][1] + w * vectors[2][1],",
+      "replacement": "    v * vectors[1][1] + w * vectors[2][1],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-34",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][1] + v * vectors[1][1] + w * vectors[2][1],",
+      "replacement": "    u * vectors[0][1] + v * vectors[1][1] - w * vectors[2][1],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-35",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][1] + v * vectors[1][1] + w * vectors[2][1],",
+      "replacement": "    u * vectors[0][1] + u * vectors[1][1] + w * vectors[2][1],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-36",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][2] + v * vectors[1][2] + w * vectors[2][2],",
+      "replacement": "    u * vectors[0][2] + v * vectors[1][2] + v * vectors[2][2],",
+      "equivalent": null
+    },
+    {
+      "id": "mc-37",
+      "file": "src/molecule/cell.ts",
+      "test": "test/unit/molecule-cell.test.ts",
+      "original": "    u * vectors[0][2] + v * vectors[1][2] + w * vectors[2][2],",
+      "replacement": "    u * vectors[0][2] + v * vectors[1][2] + w * vectors[2][1],",
+      "equivalent": null
+    }
+  ]
+}

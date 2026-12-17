@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 307,
-    "totalTestFiles": 334,
-    "testedCount": 243,
+    "totalSourceFiles": 309,
+    "totalTestFiles": 336,
+    "testedCount": 245,
     "untestedCount": 64,
-    "coveragePercent": "79.2",
+    "coveragePercent": "79.3",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 307,
-      "testedActive": 243,
+      "activeFiles": 309,
+      "testedActive": 245,
       "activeUntested": 64,
       "excludedTotal": 0,
-      "percent": "79.2",
+      "percent": "79.3",
       "breakdown": {
         "active_untested": 64
       }
@@ -236,9 +236,11 @@
     "src/mesh/zip.ts",
     "src/molecule/bonds.ts",
     "src/molecule/build.ts",
+    "src/molecule/cell.ts",
     "src/molecule/elements.ts",
     "src/molecule/index.ts",
     "src/molecule/model.ts",
+    "src/molecule/read-cif.ts",
     "src/molecule/read-pdb.ts",
     "src/molecule/read-xyz.ts",
     "src/molecule/render.ts",
@@ -1389,6 +1391,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/molecule-bonds.test.ts",
+      "test/unit/molecule-cif.test.ts",
       "test/unit/molecule-mesh.test.ts",
       "test/unit/molecule-pdb.test.ts"
     ],
@@ -1397,6 +1400,12 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/molecule-mesh.test.ts"
+    ],
+    "src/molecule/cell.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-cell.test.ts"
     ],
     "src/molecule/elements.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -1414,9 +1423,16 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/molecule-bonds.test.ts",
+      "test/unit/molecule-cif.test.ts",
       "test/unit/molecule-mesh.test.ts",
       "test/unit/molecule-pdb.test.ts",
       "test/unit/molecule-xyz.test.ts"
+    ],
+    "src/molecule/read-cif.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/molecule-cif.test.ts"
     ],
     "src/molecule/read-pdb.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -2470,6 +2486,8 @@
       "src/molecule/model.ts",
       "src/molecule/read-xyz.ts",
       "src/molecule/read-pdb.ts",
+      "src/molecule/read-cif.ts",
+      "src/molecule/cell.ts",
       "src/molecule/bonds.ts",
       "src/molecule/shapes.ts",
       "src/molecule/build.ts",
@@ -3464,6 +3482,8 @@
       "src/molecule/model.ts",
       "src/molecule/read-xyz.ts",
       "src/molecule/read-pdb.ts",
+      "src/molecule/read-cif.ts",
+      "src/molecule/cell.ts",
       "src/molecule/bonds.ts",
       "src/molecule/shapes.ts",
       "src/molecule/build.ts",
@@ -3565,6 +3585,8 @@
       "src/molecule/model.ts",
       "src/molecule/read-xyz.ts",
       "src/molecule/read-pdb.ts",
+      "src/molecule/read-cif.ts",
+      "src/molecule/cell.ts",
       "src/molecule/bonds.ts",
       "src/molecule/shapes.ts",
       "src/molecule/build.ts",
@@ -3604,6 +3626,14 @@
       "src/molecule/bonds.ts",
       "src/molecule/model.ts",
       "src/molecule/read-xyz.ts"
+    ],
+    "test/unit/molecule-cell.test.ts": [
+      "src/molecule/cell.ts"
+    ],
+    "test/unit/molecule-cif.test.ts": [
+      "src/molecule/bonds.ts",
+      "src/molecule/model.ts",
+      "src/molecule/read-cif.ts"
     ],
     "test/unit/molecule-mesh.test.ts": [
       "src/molecule/bonds.ts",

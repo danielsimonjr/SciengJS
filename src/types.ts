@@ -36,6 +36,7 @@ export const INPUT_TYPES = [
   "cad",
   "xyz",
   "pdb",
+  "cif",
   "html",
   "markdown",
   "ipynb",

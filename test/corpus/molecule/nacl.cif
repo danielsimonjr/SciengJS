@@ -1,0 +1,21 @@
+# Sodium chloride (rock salt). The project wrote this file by hand.
+# The file lists the two atoms of the asymmetric unit, as a real CIF does.
+data_NaCl
+_chemical_name_mineral            Halite
+_chemical_formula_sum             'Cl Na'
+_cell_length_a                    5.6402(2)
+_cell_length_b                    5.6402(2)
+_cell_length_c                    5.6402(2)
+_cell_angle_alpha                 90
+_cell_angle_beta                  90
+_cell_angle_gamma                 90
+_symmetry_space_group_name_H-M    'F m -3 m'
+_symmetry_Int_Tables_number       225
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Na1 Na1+ 0.0 0.0 0.0
+Cl1 Cl1- 0.5 0.5 0.5

@@ -1,0 +1,18 @@
+data_urea_like
+# A cell with one angle of 105 degrees. The atoms are a carbon monoxide molecule and a water molecule.
+_cell_length_a    6.000
+_cell_length_b    7.000(1)
+_cell_length_c    8.000
+_cell_angle_alpha 90
+_cell_angle_beta  105.00(5)
+_cell_angle_gamma 90
+_symmetry_space_group_name_H-M 'P 1'
+loop_
+_atom_site_type_symbol
+_atom_site_label
+_atom_site_fract_x _atom_site_fract_y _atom_site_fract_z
+C   'C1'   0.2500 0.2500 0.2500
+O2- "O1"   0.4380 0.2500 0.2500
+O   OW     0.7500(2) 0.7500 0.5000
+H   H1     0.8700 0.7500 0.4500
+?   H2     0.6800 0.7500 0.3900

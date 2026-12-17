@@ -1,0 +1,6 @@
+data_x
+_cell_length_a 4
+_cell_length_b 5
+_cell_length_c 6
+loop_
+C1 0 0 0
