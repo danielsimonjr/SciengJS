@@ -1,23 +1,23 @@
 {
-  "totalFiles": 950,
+  "totalFiles": 953,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 362,
     "test-only": 0,
     "orphan": 18,
-    "test": 522,
-    "tool": 48,
+    "test": 524,
+    "tool": 49,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 48,
+    "tools": 49,
     "src": 380,
-    "tests": 522
+    "tests": 524
   },
   "byPackage": {
-    "(root)": 588,
+    "(root)": 591,
     "@danielsimonjr/sciengjs": 362
   },
   "files": [
@@ -41,6 +41,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 150
+    },
+    {
+      "file": "scripts/check-installed.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 154
     },
     {
       "file": "scripts/check-temp-leaks.mjs",
@@ -3326,6 +3333,13 @@
       "loc": 423
     },
     {
+      "file": "test/scripts/check-installed.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 126
+    },
+    {
       "file": "test/scripts/ci-coverage.test.mjs",
       "package": "(root)",
       "area": "tests",
@@ -3415,6 +3429,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 125
+    },
+    {
+      "file": "test/scripts/release-workflow.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 156
     },
     {
       "file": "test/scripts/repo-tools-pin.test.mjs",

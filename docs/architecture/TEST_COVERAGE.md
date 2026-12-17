@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 379 |
-| Total Test Files | 387 |
+| Total Test Files | 389 |
 | Source Files with Tests | 291 |
 | Source Files without Tests | 88 |
 | Coverage (raw, direct-import) | **76.8%** |
@@ -544,6 +544,7 @@ The following 88 source files are not directly imported by any test file:
 | `scripts/audit-gate.test.mjs` | 0 files |
 | `scripts/browser-soak.test.mjs` | 0 files |
 | `scripts/build-changelog.test.mjs` | 0 files |
+| `scripts/check-installed.test.mjs` | 0 files |
 | `scripts/ci-coverage.test.mjs` | 0 files |
 | `scripts/docs-truth.test.mjs` | 2 files |
 | `scripts/embedded-version-lib.test.mjs` | 0 files |
@@ -557,6 +558,7 @@ The following 88 source files are not directly imported by any test file:
 | `scripts/release-guard.test.mjs` | 0 files |
 | `scripts/release-procedure.test.mjs` | 0 files |
 | `scripts/release-requirements.test.mjs` | 1 files |
+| `scripts/release-workflow.test.mjs` | 0 files |
 | `scripts/repo-tools-pin.test.mjs` | 0 files |
 | `scripts/runtime-closure.test.mjs` | 0 files |
 | `scripts/sync-pins.test.mjs` | 0 files |
