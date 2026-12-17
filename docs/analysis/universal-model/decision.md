@@ -192,7 +192,9 @@ No current schema holds some parts of the core, so the check did not test them:
 
 - levels and lowering;
 - the container form and its chunk checks;
-- loss records, embedded sources, and definition with use. Phase P1 must test each one with the prototype on the varied set.
+- loss records, embedded sources, and definition with use.
+
+Phase P1 must test each one with the prototype on the varied set.
 
 ## Next step
 
