@@ -151,8 +151,8 @@
       "id": "rd-2",
       "file": "src/svg/safe.ts",
       "test": "test/integration/tex-font-rdf.test.ts",
-      "original": "warnings.add(`an attribute ${attr.name} of ${name[0]} was removed`);",
-      "replacement": "warnings.add(`an attribute ${attr.name} was removed`);",
+      "original": "warn(`an attribute ${shown(attr.name)} of ${name[0]} was removed`);",
+      "replacement": "warn(`an attribute ${shown(attr.name)} was removed`);",
       "equivalent": null
     },
     {
@@ -167,7 +167,7 @@
       "id": "rd-4",
       "file": "src/svg/safe.ts",
       "test": "test/integration/tex-font-rdf.test.ts",
-      "original": "warnings.add(`an attribute ${attr.name} of ${name[0]} was removed`);",
+      "original": "warn(`an attribute ${shown(attr.name)} of ${name[0]} was removed`);",
       "replacement": "",
       "equivalent": null
     }

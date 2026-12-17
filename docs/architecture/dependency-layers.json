@@ -208,6 +208,7 @@
             "imports": [
               "errorDiagnostic",
               "isSourceFault",
+              "returnedWarning",
               "warningDiagnostic",
               "Diagnostic"
             ]
@@ -288,7 +289,9 @@
           "DIAGNOSTIC_CODES",
           "isSourceFault",
           "errorDiagnostic",
-          "warningDiagnostic"
+          "warningDiagnostic",
+          "MAX_WARNING_CODE_POINTS",
+          "returnedWarning"
         ],
         "interfaces": [
           "Diagnostic"
@@ -296,10 +299,12 @@
         "functions": [
           "isSourceFault",
           "errorDiagnostic",
-          "warningDiagnostic"
+          "warningDiagnostic",
+          "returnedWarning"
         ],
         "constants": [
-          "DIAGNOSTIC_CODES"
+          "DIAGNOSTIC_CODES",
+          "MAX_WARNING_CODE_POINTS"
         ]
       },
       "src/errors.ts": {
@@ -7727,7 +7732,7 @@
         ]
       },
       "src/html/convert.ts": {
-        "description": "The element descendants of a node, in document order. One walk with an explicit stack pushes into one array, so the",
+        "description": "A character of a destination that a Markdown reader decodes: a backslash, which starts an escape, or an ampersand,",
         "externalDependencies": [
           {
             "package": "parse5",
@@ -7762,6 +7767,8 @@
             "file": "../svg/safe.ts",
             "imports": [
               "escapeXml",
+              "imageUrlAllowed",
+              "linkUrlAllowed",
               "sanitizeSvg"
             ]
           }
@@ -17541,6 +17548,8 @@
           "escapeXml",
           "ANIMATED_ATTRIBUTES",
           "SVG_ATTRIBUTES",
+          "linkUrlAllowed",
+          "imageUrlAllowed",
           "cssSafe",
           "sanitizeSvg"
         ],
@@ -17551,6 +17560,8 @@
           "xmlSafe",
           "holdsForbiddenChar",
           "escapeXml",
+          "linkUrlAllowed",
+          "imageUrlAllowed",
           "cssSafe",
           "sanitizeSvg"
         ],

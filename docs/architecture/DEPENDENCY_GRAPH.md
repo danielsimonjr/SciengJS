@@ -173,7 +173,7 @@ The codebase is organized into the following modules:
 | `./options.ts` | `checkOptions` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
 | `./registry.ts` | `CHECK_MODULE_URL, registryKey, Registry` | Import |
-| `./diagnostics.ts` | `errorDiagnostic, isSourceFault, warningDiagnostic, Diagnostic` | Import |
+| `./diagnostics.ts` | `errorDiagnostic, isSourceFault, returnedWarning, warningDiagnostic, Diagnostic` | Import |
 | `./check/stages.ts` | `CHECKED_TYPES, noCheck` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
 | `./worker/protocol.ts` | `BackendSettings` | Import (type-only) |
@@ -194,8 +194,8 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `Diagnostic`
 - Types: `DiagnosticCode`, `DiagnosticSeverity`
-- Functions: `isSourceFault`, `errorDiagnostic`, `warningDiagnostic`
-- Constants: `DIAGNOSTIC_CODES`
+- Functions: `isSourceFault`, `errorDiagnostic`, `warningDiagnostic`, `returnedWarning`
+- Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`
 
 ---
 
@@ -2461,7 +2461,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/html/convert.ts` - The element descendants of a node, in document order. One walk with an explicit stack pushes into one array, so the
+### `src/html/convert.ts` - A character of a destination that a Markdown reader decodes: a backslash, which starts an escape, or an ampersand,
 
 **External Dependencies:**
 | Package | Import |
@@ -2474,7 +2474,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `indexFrom` | Import |
-| `../svg/safe.ts` | `escapeXml, sanitizeSvg` | Import |
+| `../svg/safe.ts` | `escapeXml, imageUrlAllowed, linkUrlAllowed, sanitizeSvg` | Import |
 
 **Exports:**
 - Interfaces: `Asset`, `ConvertOptions`, `AssetCounter`, `ConvertResult`
@@ -5505,7 +5505,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `SanitizeResult`
-- Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `cssSafe`, `sanitizeSvg`
+- Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `linkUrlAllowed`, `imageUrlAllowed`, `cssSafe`, `sanitizeSvg`
 - Constants: `FORBIDDEN_CHAR_WARNING`, `ANIMATED_ATTRIBUTES`, `SVG_ATTRIBUTES`
 
 ---
@@ -7232,14 +7232,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 953 |
+| Total Source Files | 954 |
 | Subsystems | 39 |
-| Total Lines of Code | 139595 |
-| Total Exports | 3012 |
+| Total Lines of Code | 140407 |
+| Total Exports | 3016 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1041 |
+| Total Functions | 1044 |
 | Total Type Guards | 23 |
 | Total Enums | 0 |
 | Type-only Imports | 368 |

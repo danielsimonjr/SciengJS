@@ -4,8 +4,8 @@
  * Every stage that writes SVG from a source uses `escapeXml` for each text node and each attribute value that it
  * writes. Every stage then gives its SVG to `sanitizeSvg` before the SVG leaves the stage. The sanitiser reads the SVG
  * as strict XML 1.0 and keeps only the elements, the attributes, the URLs and the CSS of the allow-lists below.
- * A page can hold the SVG inline, so the output gives the same elements to an XML reader and to an HTML parser.
- * A clean SVG with no CDATA section comes out with the same bytes.
+ * A page can hold the SVG inline, so the output gives the same elements to an XML reader and to an HTML parser, in each
+ * host element of the page. A clean SVG with no CDATA section comes out with the same bytes.
  */
 import { RenderError } from "../errors.ts";
 
@@ -118,6 +118,40 @@ const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|gif|webp)[;,]/;
 /** The XHTML elements that an HTML parser closes with no end tag. Each other empty XHTML element gets an end tag. */
 const HTML_VOID: ReadonlySet<string> = new Set(["br", "hr"]);
 
+/** The XHTML elements that a p element may hold at any depth. An HTML parser closes the p at each other element. */
+const PHRASING: ReadonlySet<string> = new Set([
+  "span", "br", "b", "i", "em", "strong", "u", "s", "sub", "sup", "small", "code", "a",
+]);
+
+/**
+ * The children that each table element may hold. An HTML parser adds an element, closes the table or moves the element
+ * out of the table for each other child.
+ */
+const TABLE_CHILDREN: ReadonlyMap<string, ReadonlySet<string>> = new Map([
+  ["table", new Set(["thead", "tbody"])],
+  ["thead", new Set(["tr"])],
+  ["tbody", new Set(["tr"])],
+  ["tr", new Set(["td", "th"])],
+]);
+
+/** The parents that each table part needs. An HTML parser reads a table part in another place by other rules. */
+const TABLE_PARENTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
+  ["thead", new Set(["table"])],
+  ["tbody", new Set(["table"])],
+  ["tr", new Set(["thead", "tbody"])],
+  ["td", new Set(["tr"])],
+  ["th", new Set(["tr"])],
+]);
+
+/** The longest element or attribute name that a warning or an error message holds. A longer name is cut. */
+const MAX_NAME_SHOWN = 64;
+
+/** The most distinct warnings of one pass. One last warning then replaces the rest. */
+const MAX_WARNINGS = 100;
+
+/** The last warning of a pass that has more than MAX_WARNINGS distinct warnings. */
+const MORE_WARNINGS = "further warnings of the sanitiser were not listed";
+
 /**
  * The SVG elements that hold text only. An HTML parser reads the content of `title` and `desc` as HTML, and an HTML
  * `style` element ends at the first `</style` of its text. So each element in them is removed with its content.
@@ -156,6 +190,10 @@ interface Open {
   html: boolean;
   /** The element is removed: its start tag, its content and its end tag. */
   removed: boolean;
+  /** The element is an XHTML p, or is in one. It may hold only the phrasing elements. */
+  phrasing: boolean;
+  /** The element is an XHTML a, or is in one. */
+  link: boolean;
   start: number;
   /** The text of a style element, for the CSS check at its end tag. */
   css?: string;
@@ -166,6 +204,11 @@ interface Open {
 const NAME = /[A-Za-z_][A-Za-z0-9._:-]*/y;
 const REFERENCE = /&(?:(amp|lt|gt|quot|apos)|#([0-9]+)|#x([0-9A-Fa-f]+));/y;
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
+/** A name as a warning or an error message shows it: at most MAX_NAME_SHOWN characters. A longer name ends with "…". */
+function shown(name: string): string {
+  return name.length > MAX_NAME_SHOWN ? `${name.slice(0, MAX_NAME_SHOWN - 1)}\u2026` : name;
+}
 
 function fail(message: string, at: number): never {
   throw new RenderError("E_INPUT", `the SVG output is not well-formed XML at offset ${at}: ${message}; the source holds text that the stage cannot write safely`);
@@ -202,10 +245,19 @@ function normalUrl(value: string): string {
 }
 
 /** True when a hyperlink URL is a fragment, a relative path, or names an allowed scheme. */
-function linkAllowed(value: string): boolean {
+export function linkUrlAllowed(value: string): boolean {
   const url = normalUrl(value);
   const scheme = /^([a-z][a-z0-9+.-]*):/.exec(url);
   return scheme === null ? !url.startsWith("//") && !url.startsWith("\\") : LINK_SCHEMES.has(scheme[1]!);
+}
+
+/**
+ * True when an image URL is a fragment, a relative path, an `http` or `https` URL, or a PNG, JPEG, GIF or WebP data
+ * URL. The check uses the link rule, with no `mailto` URL.
+ */
+export function imageUrlAllowed(value: string): boolean {
+  const url = normalUrl(value);
+  return IMAGE_DATA_URL.test(url) || (linkUrlAllowed(value) && !url.startsWith("mailto:"));
 }
 
 /** True when a resource URL is a fragment of this document, or an image data URL on an image element. */
@@ -305,16 +357,16 @@ function readAttributes(svg: string, i: number): { attrs: Attr[]; end: number; s
     if (name === null) fail("a character that starts no attribute name", i);
     let j = i + name[0].length;
     while (isSpace(svg[j])) j++;
-    if (svg[j] !== "=") fail(`the attribute ${name[0]} has no value`, j);
+    if (svg[j] !== "=") fail(`the attribute ${shown(name[0])} has no value`, j);
     j++;
     while (isSpace(svg[j])) j++;
     const quote = svg[j];
-    if (quote !== '"' && quote !== "'") fail(`the value of ${name[0]} has no quote`, j);
+    if (quote !== '"' && quote !== "'") fail(`the value of ${shown(name[0])} has no quote`, j);
     const close = svg.indexOf(quote, j + 1);
-    if (close === -1) fail(`the value of ${name[0]} has no end quote`, j);
+    if (close === -1) fail(`the value of ${shown(name[0])} has no end quote`, j);
     const raw = svg.slice(j + 1, close);
-    if (raw.includes("<")) fail(`the value of ${name[0]} holds a <`, j);
-    if (seen.has(name[0])) fail(`the attribute ${name[0]} is given twice`, i);
+    if (raw.includes("<")) fail(`the value of ${shown(name[0])} holds a <`, j);
+    if (seen.has(name[0])) fail(`the attribute ${shown(name[0])} is given twice`, i);
     seen.add(name[0]);
     attrs.push({ name: name[0], value: decode(raw, j + 1), start: before, end: close + 1 });
     i = close + 1;
@@ -330,7 +382,7 @@ function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | 
   const allowed = (html ? XHTML_ATTRIBUTES : SVG_ATTRIBUTES).has(name) || /^(?:data|aria)-[a-z0-9._-]+$/.test(name);
   if (!allowed) return "drop";
   if (name === "href" || name === "xlink:href") {
-    if (element === "a") return linkAllowed(value) ? "keep" : "drop";
+    if (element === "a") return linkUrlAllowed(value) ? "keep" : "drop";
     return resourceAllowed(element, value) ? "keep" : "element";
   }
   if (name === "style") return cssSafe(value) ? "keep" : "drop";
@@ -341,21 +393,48 @@ function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | 
 }
 
 /**
+ * The warning of an XHTML element in a foreignObject that an HTML parser puts in another place than an XML reader does,
+ * or undefined when both readers put the element in the same place. The HTML parser reads the content of a foreignObject
+ * in the insertion mode of the host element of the page. It closes a p, an li, an a or a table part at some start tags,
+ * and it adds, moves or ignores a table part outside its place.
+ */
+function placeWarning(name: string, parent: Open, attrs: Attr[], selfClose: boolean): string | undefined {
+  if (!parent.html && !attrs.some((attr) => attr.name === "xmlns")) return `an element ${name} with no XHTML namespace was removed`;
+  if (HTML_VOID.has(name) && !selfClose) return `an element ${name} with an end tag was removed`;
+  if (TABLE_CHILDREN.get(parent.name)?.has(name) === false) return `an element ${name} in ${parent.name} was removed`;
+  if (TABLE_PARENTS.get(name)?.has(parent.name) === false) return `an element ${name} outside its table was removed`;
+  if (parent.phrasing && !PHRASING.has(name)) return `an element ${name} in p was removed`;
+  if (name === "li" && parent.name !== "ul" && parent.name !== "ol") return "an element li outside a list was removed";
+  if (name === "a" && parent.link) return "an element a in a was removed";
+  return undefined;
+}
+
+/**
  * Reads an SVG as strict XML 1.0 and removes each item that the allow-lists do not hold: an element with its content,
  * an attribute, a processing instruction other than the XML declaration, and a style element with unsafe CSS. It also
  * removes each comment that an HTML parser can read as markup, and each element in a title, a desc or a style element.
+ * In a foreignObject, it removes each XHTML element that an HTML parser puts in another place (see `placeWarning`).
  * Each CDATA section becomes escaped text, and an empty XHTML element other than br and hr gets an end tag. Thus an HTML
  * parser finds the same elements as an XML reader. Each character that XML forbids becomes U+FFFD. A clean SVG with no
  * CDATA section comes out with the same bytes. A text that is not well-formed XML rejects with E_INPUT: the sanitiser
- * never repairs markup. An XML declaration must follow the XML 1.0 grammar.
+ * never repairs markup. An XML declaration must follow the XML 1.0 grammar. A warning shows at most MAX_NAME_SHOWN
+ * characters of a name, and at most MAX_WARNINGS distinct warnings come out.
  */
 export function sanitizeSvg(input: string): SanitizeResult {
   const warnings = new Set<string>();
+  let moreWarnings = false;
+  const warn = (warning: string): void => {
+    if (warnings.has(warning)) return;
+    if (warnings.size < MAX_WARNINGS) warnings.add(warning);
+    else moreWarnings = true;
+  };
+  const listed = (): string[] => (moreWarnings ? [...warnings, MORE_WARNINGS] : [...warnings]);
   const svg = xmlSafe(input);
-  if (svg !== input) warnings.add(FORBIDDEN_CHAR_WARNING);
+  if (svg !== input) warn(FORBIDDEN_CHAR_WARNING);
   const edits: Edit[] = [];
   const stack: Open[] = [];
-  const removedDepth = (): boolean => stack.some((open) => open.removed);
+  /** The count of the open elements that are removed. Each element in one of them goes with it, with no edit of its own. */
+  let removedOpen = 0;
   let rootSeen = false;
   let i = 0;
   const len = svg.length;
@@ -387,8 +466,8 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (!isDeclaration) {
         if (svg[stop] === "\r") stop++;
         if (svg[stop] === "\n") stop++;
-        if (!removedDepth()) edits.push({ start: lt, end: stop });
-        warnings.add(
+        if (removedOpen === 0) edits.push({ start: lt, end: stop });
+        warn(
           svg.startsWith("<?xml-stylesheet", lt)
             ? "a style sheet instruction that referenced a file was removed"
             : "a processing instruction was removed",
@@ -401,12 +480,13 @@ export function sanitizeSvg(input: string): SanitizeResult {
       const end = svg.indexOf("-->", lt + 4);
       if (end === -1) fail("a comment with no end", lt);
       const content = svg.slice(lt + 4, end);
-      if (content.includes("--")) fail("a comment that holds --", lt);
+      // XML 1.0 forbids "--" in a comment, and a comment that ends with "-", as in "<!--a--->".
+      if (content.includes("--") || content.endsWith("-")) fail("a comment that holds --", lt);
       // An HTML parser ends a comment that starts with ">" or "->" at once, and reads a comment in an HTML style element
       // as CSS. A comment with no < and no > outside a style element ends at the same place for both readers.
-      if ((/[<>]/.test(content) || stack[stack.length - 1]?.css !== undefined) && !removedDepth()) {
+      if ((/[<>]/.test(content) || stack[stack.length - 1]?.css !== undefined) && removedOpen === 0) {
         edits.push({ start: lt, end: end + 3 });
-        warnings.add(MARKUP_COMMENT_WARNING);
+        warn(MARKUP_COMMENT_WARNING);
       }
       i = end + 3;
       continue;
@@ -423,7 +503,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
         top.css += content;
         top.raw += escapeText(content);
       }
-      if (!removedDepth()) edits.push({ start: lt, end: end + 3, text: escapeText(content) });
+      if (removedOpen === 0) edits.push({ start: lt, end: end + 3, text: escapeText(content) });
       i = end + 3;
       continue;
     }
@@ -441,14 +521,15 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (name === null) fail("an end tag with no name", lt);
       let j = lt + 2 + name[0].length;
       while (isSpace(svg[j])) j++;
-      if (svg[j] !== ">") fail(`the end tag of ${name[0]} has no >`, j);
+      if (svg[j] !== ">") fail(`the end tag of ${shown(name[0])} has no >`, j);
       const open = stack.pop();
-      if (open === undefined || open.name !== name[0]) fail(`the end tag of ${name[0]} closes no open element`, lt);
+      if (open === undefined || open.name !== name[0]) fail(`the end tag of ${shown(name[0])} closes no open element`, lt);
+      if (open.removed) removedOpen -= 1;
       if (open.css !== undefined && !open.removed && !(cssSafe(open.css) && cssSafe(open.raw!))) {
         open.removed = true;
-        warnings.add("a style element that loads or runs content was removed");
+        warn("a style element that loads or runs content was removed");
       }
-      if (open.removed && !removedDepth()) edits.push({ start: open.start, end: j + 1 });
+      if (open.removed && removedOpen === 0) edits.push({ start: open.start, end: j + 1 });
       i = j + 1;
       continue;
     }
@@ -461,39 +542,48 @@ export function sanitizeSvg(input: string): SanitizeResult {
     const { attrs, end, selfClose } = readAttributes(svg, lt + 1 + name[0].length);
     if (stack.length === 0) {
       rootSeen = true;
-      if (name[0] !== "svg") fail(`the root element is ${name[0]}, not svg`, lt);
+      if (name[0] !== "svg") fail(`the root element is ${shown(name[0])}, not svg`, lt);
     }
-    const inRemoved = removedDepth();
+    const inRemoved = removedOpen > 0;
     let removed = false;
     if (!inRemoved) {
       if (parent !== undefined && !parent.html && TEXT_ONLY.has(parent.name)) {
         removed = true;
-        warnings.add(`an element ${name[0]} in ${parent.name} was removed`);
+        warn(`an element ${shown(name[0])} in ${parent.name} was removed`);
       } else if (!(html ? XHTML_ELEMENTS : SVG_ELEMENTS).has(name[0])) {
         removed = true;
-        warnings.add(
-          name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} was removed`,
-        );
+        warn(name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${shown(name[0])} was removed`);
+      } else if (html) {
+        const warning = placeWarning(name[0], parent!, attrs, selfClose);
+        if (warning !== undefined) {
+          removed = true;
+          warn(warning);
+        }
       }
       const drops: Attr[] = [];
       for (const attr of removed ? [] : attrs) {
         const verdict = attributeVerdict(name[0], html, attr);
         if (verdict === "element") {
           removed = true;
-          warnings.add(
-            name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} that referenced a resource was removed`,
-          );
+          warn(name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} that referenced a resource was removed`);
           break;
         }
         if (verdict === "drop") {
           drops.push(attr);
-          warnings.add(`an attribute ${attr.name} of ${name[0]} was removed`);
+          warn(`an attribute ${shown(attr.name)} of ${name[0]} was removed`);
         }
       }
       if (removed && stack.length === 0) fail("the root element is not allowed", lt);
       if (!removed) for (const attr of drops) edits.push({ start: attr.start, end: attr.end });
     }
-    const open: Open = { name: name[0], html, removed, start: lt };
+    const open: Open = {
+      name: name[0],
+      html,
+      removed,
+      phrasing: html && (name[0] === "p" || parent!.phrasing),
+      link: html && (name[0] === "a" || parent!.link),
+      start: lt,
+    };
     if (name[0] === "style" && !html) {
       open.css = "";
       open.raw = "";
@@ -503,14 +593,15 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (stack.length === 0) rootSeen = true;
     } else {
       stack.push(open);
+      if (removed) removedOpen += 1;
     }
     // An HTML parser keeps an empty XHTML element open until a later end tag, so the element gets its own end tag.
     if (selfClose && html && !removed && !inRemoved && !HTML_VOID.has(name[0])) edits.push({ start: end - 2, end, text: `></${name[0]}>` });
     i = end;
   }
-  if (stack.length > 0) fail(`the element ${stack[stack.length - 1]!.name} has no end tag`, len);
+  if (stack.length > 0) fail(`the element ${shown(stack[stack.length - 1]!.name)} has no end tag`, len);
   if (!rootSeen) fail("no root element", 0);
-  if (edits.length === 0) return { svg, warnings: [...warnings] };
+  if (edits.length === 0) return { svg, warnings: listed() };
   edits.sort((a, b) => a.start - b.start);
   let out = "";
   let copied = 0;
@@ -519,5 +610,5 @@ export function sanitizeSvg(input: string): SanitizeResult {
     out += svg.slice(copied, edit.start) + (edit.text ?? "");
     copied = edit.end;
   }
-  return { svg: out + svg.slice(copied), warnings: [...warnings] };
+  return { svg: out + svg.slice(copied), warnings: listed() };
 }

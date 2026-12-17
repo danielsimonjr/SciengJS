@@ -4,7 +4,7 @@ import { isRenderError, RenderError } from "./errors.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
 import { CHECK_MODULE_URL, registryKey, type Registry } from "./registry.ts";
-import { errorDiagnostic, isSourceFault, warningDiagnostic, type Diagnostic } from "./diagnostics.ts";
+import { errorDiagnostic, isSourceFault, returnedWarning, warningDiagnostic, type Diagnostic } from "./diagnostics.ts";
 import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
 import { runInWorker } from "./worker/run.ts";
 import type { BackendSettings } from "./worker/protocol.ts";
@@ -271,7 +271,8 @@ async function checkRead(
       },
       { timeoutMs: cfg.timeoutMs, maxMemoryMb: cfg.maxMemoryMb },
     );
-    return { diagnostics: out.diagnostics ?? [] };
+    const found = out.diagnostics ?? [];
+    return { diagnostics: found.map((d) => (d.severity === "warning" ? { ...d, message: returnedWarning(d.message) } : d)) };
   } catch (err) {
     if (!isRenderError(err) || !isSourceFault(err)) throw err;
     const message = err.code === "E_TIMEOUT" ? `check did not finish within ${cfg.timeoutMs} ms` : err.message;
@@ -348,12 +349,13 @@ async function renderChecked(
     service?.close();
   }
 
+  const warnings = (out.warnings ?? []).map(returnedWarning);
   return {
     bytes: out.bytes,
     mime: MIME[req.format],
     backend: out.backend ?? entry.backend,
-    warnings: out.warnings ?? [],
-    diagnostics: warningDiagnostics(out.warnings ?? []),
+    warnings,
+    diagnostics: warningDiagnostics(warnings),
     ...(out.assets !== undefined && out.assets.length > 0 ? { assets: out.assets } : {}),
   };
 }

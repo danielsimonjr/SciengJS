@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { htmlToMarkdown } from "../../src/html/convert.ts";
+import { convertHtml, htmlToMarkdown } from "../../src/html/convert.ts";
 import { convertPage } from "../../src/html/md.ts";
 import type { FetchImage } from "../../src/html/images.ts";
 
@@ -110,6 +110,20 @@ describe("links, images and emphasis", () => {
   test("a data-scieng-type of letters, digits, _, + and - is kept", () => {
     expect(htmlToMarkdown('<div data-scieng-type="c_x+1-y" data-scieng-source="s"></div>')).toBe("```c_x+1-y\ns\n```\n");
   });
+  test("a code language with a character that is not a letter, a digit, _, +, ., # or - gives a fence with no language", () => {
+    expect(htmlToMarkdown('<pre><code class="language-a`b">&lt;b&gt;bold&lt;/b&gt;</code></pre>')).toBe("```\n<b>bold</b>\n```\n");
+    expect(htmlToMarkdown('<pre><code class="language-a~b">x</code></pre>')).toBe("```\nx\n```\n");
+    expect(htmlToMarkdown('<pre><code class="language-a&quot;b x">x</code></pre>')).toBe("```\nx\n```\n");
+    expect(htmlToMarkdown('<pre><code class="language-a&lt;b">x</code></pre>')).toBe("```\nx\n```\n");
+  });
+  test("a code language of letters, digits, _, +, ., # and - is kept", () => {
+    expect(htmlToMarkdown('<pre><code class="language-c++">x</code></pre>')).toBe("```c++\nx\n```\n");
+    expect(htmlToMarkdown('<pre><code class="language-c#">x</code></pre>')).toBe("```c#\nx\n```\n");
+    expect(htmlToMarkdown('<pre><code class="x language-A_b.9-z y">x</code></pre>')).toBe("```A_b.9-z\nx\n```\n");
+  });
+  test("a code language gives no warning", () => {
+    expect(convertHtml('<pre><code class="language-a`b">x</code></pre>').warnings).toEqual([]);
+  });
 });
 
 describe("page assets and images", () => {
@@ -144,13 +158,15 @@ describe("page assets and images", () => {
       calls.push(url);
       return { bytes: new Uint8Array([1]), mime: "image/png" };
     };
-    const urls = ["//host.test/a.png", "file:///etc/passwd", "ftp://host.test/a.png"];
+    const urls = ["//host.test/a.png", "file:///etc/passwd", "ftp://host.test/a.png", "b.png"];
     const html = urls.map((u) => `<p><img alt="a" src="${u}"></p>`).join("");
     const page = await convertPage(html, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage });
     expect(calls).toEqual([]);
-    expect(page.warnings).toHaveLength(3);
+    expect(page.warnings).toHaveLength(5);
     urls.forEach((u, i) => expect(page.warnings[i]).toContain(u));
-    for (const u of urls) expect(page.markdown).toContain(u);
+    // The image rule of the Markdown keeps a relative path only: each other image becomes its alt text.
+    expect(page.warnings[4]).toBe("an image with a URL that is not allowed is shown as its alt text");
+    expect(page.markdown).toBe("a\n\na\n\na\n\n![a](b.png)\n");
   });
   test("an upper-case HTTP scheme is fetched", async () => {
     const calls: string[] = [];

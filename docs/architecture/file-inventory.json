@@ -1,11 +1,11 @@
 {
-  "totalFiles": 953,
+  "totalFiles": 954,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 362,
     "test-only": 0,
     "orphan": 18,
-    "test": 524,
+    "test": 525,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 380,
-    "tests": 524
+    "tests": 525
   },
   "byPackage": {
-    "(root)": 591,
+    "(root)": 592,
     "@danielsimonjr/sciengjs": 362
   },
   "files": [
@@ -502,14 +502,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 392
+      "loc": 394
     },
     {
       "file": "src/diagnostics.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 54
+      "loc": 94
     },
     {
       "file": "src/dmn/backend-json.ts",
@@ -964,7 +964,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 684
+      "loc": 746
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -2238,7 +2238,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 523
+      "loc": 614
     },
     {
       "file": "src/sysml/backend-json.ts",
@@ -4800,14 +4800,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 189
+      "loc": 205
     },
     {
       "file": "test/unit/html-convert.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 287
+      "loc": 491
     },
     {
       "file": "test/unit/html-fetch-image.test.ts",
@@ -4821,7 +4821,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 131
+      "loc": 151
     },
     {
       "file": "test/unit/image-formats.test.ts",
@@ -5899,14 +5899,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 90
+      "loc": 175
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 308
+      "loc": 463
     },
     {
       "file": "test/unit/svg-stage-png.test.ts",
@@ -6215,6 +6215,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 23
+    },
+    {
+      "file": "test/unit/warning-text.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 137
     },
     {
       "file": "test/unit/wavedrom-annotations.test.ts",

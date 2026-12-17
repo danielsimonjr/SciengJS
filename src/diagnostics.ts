@@ -52,3 +52,43 @@ export function warningDiagnostic(text: string): Diagnostic {
   if (match !== null) out.line = Number(match[1]);
   return out;
 }
+
+/** The most code points of a warning that the engine returns. A longer warning is cut. */
+export const MAX_WARNING_CODE_POINTS = 512;
+
+/**
+ * The characters of a warning that the engine writes as an escape: each control character (U+0000 to U+001F and U+007F
+ * to U+009F), each bidirectional control character and each tag character (U+E0000 to U+E007F).
+ */
+const ESCAPED = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]|[\u{e0000}-\u{e007f}]/u;
+
+/** The escape of one code point: `\uXXXX` in the Basic Multilingual Plane, `\u{XXXXX}` outside it. */
+function escapeOf(codePoint: number): string {
+  const hex = codePoint.toString(16).toUpperCase();
+  return codePoint > 0xffff ? `\\u{${hex}}` : `\\u${hex.padStart(4, "0")}`;
+}
+
+/**
+ * The text of a warning as the engine returns it. Each warning of a render, of `renderAll` and of `check` goes through
+ * this function at the API boundary. Each character of ESCAPED becomes an escape. Then a text of more than
+ * MAX_WARNING_CODE_POINTS code points keeps its start and gets ` [N more]`, where N is the count of the code points
+ * that were cut. The cut does not divide an escape. A text with no such character and no more code points is returned as it is.
+ */
+export function returnedWarning(text: string): string {
+  if (text.length <= MAX_WARNING_CODE_POINTS && !ESCAPED.test(text)) return text;
+  let kept = "";
+  let keptCount = 0;
+  let total = 0;
+  for (const char of text) {
+    const piece = ESCAPED.test(char) ? escapeOf(char.codePointAt(0)!) : char;
+    // An escape is ASCII, so its length is its count of code points. Any other piece is one code point.
+    const size = piece === char ? 1 : piece.length;
+    // Once a piece does not fit, the total is over the limit, so no later piece fits.
+    if (total + size <= MAX_WARNING_CODE_POINTS) {
+      kept += piece;
+      keptCount += size;
+    }
+    total += size;
+  }
+  return total <= MAX_WARNING_CODE_POINTS ? kept : `${kept} [${total - keptCount} more]`;
+}

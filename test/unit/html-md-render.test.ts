@@ -64,6 +64,15 @@ describe("html to md through render()", () => {
     expect(out.warnings).toEqual(["image-1.svg: an attribute onclick of g was removed"]);
   });
 
+  test("a link and an image with a URL that is not allowed become text, with one warning each", async () => {
+    const out = await md('<p><a href="javascript:x">t</a> <img alt="a" src="data:text/html,x"> <a href="vbscript:y">u</a></p>');
+    expect(out.text).toBe("t a u\n");
+    expect(out.warnings).toEqual([
+      "a link with a URL that is not allowed is shown as its text",
+      "an image with a URL that is not allowed is shown as its alt text",
+    ]);
+  });
+
   test("a remote image is not downloaded without downloadImages", async () => {
     const out = await md(`<p><img alt="x" src="${REMOTE}"></p>`, undefined, { allowNetwork: "tex-bundles,images" });
     expect(out.text).toBe(`![x](${REMOTE})\n`);
@@ -122,6 +131,17 @@ describe("convertPage image download rules", () => {
     const out = await convertPage(`<img src="${REMOTE}">`, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage });
     expect(out.markdown).toBe(`![](${REMOTE})\n`);
     expect(out.warnings).toHaveLength(1);
+  });
+
+  test("a downloaded http image links its asset, and an image with a URL that is not allowed becomes its alt text", async () => {
+    const page = '<p><img alt="a" src="http://img.sciengjs.invalid/a.png"><img alt="b" src="javascript:x"></p>';
+    const out = await convertPage(page, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage: ok("image/png") });
+    expect(out.markdown).toBe("![a](image-1.png)b\n");
+    expect(out.assets.map((a) => a.name)).toEqual(["image-1.png"]);
+    expect(out.warnings).toEqual([
+      "the image javascript:x is not downloaded: only http and https images are fetched",
+      "an image with a URL that is not allowed is shown as its alt text",
+    ]);
   });
 
   test("a downloaded image of an unknown media type is named .bin", async () => {

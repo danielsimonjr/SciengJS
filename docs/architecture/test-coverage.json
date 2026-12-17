@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 379,
-    "totalTestFiles": 389,
+    "totalTestFiles": 390,
     "testedCount": 291,
     "untestedCount": 88,
     "coveragePercent": "76.8",
@@ -763,6 +763,7 @@
       "test/unit/tex-core-preload.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/diagnostics.ts": [
@@ -824,6 +825,7 @@
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/dmn/backend-json.ts": [
@@ -2164,6 +2166,7 @@
       "test/unit/tex-wiring.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/sarif.ts": [
@@ -5091,6 +5094,11 @@
     ],
     "test/unit/version.test.ts": [
       "src/version.ts"
+    ],
+    "test/unit/warning-text.test.ts": [
+      "src/core.ts",
+      "src/diagnostics.ts",
+      "src/registry.ts"
     ],
     "test/unit/wavedrom-annotations.test.ts": [
       "src/wavedrom/annotations.ts",
