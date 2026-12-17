@@ -1145,6 +1145,9 @@ The input type `wavedrom` draws a timing diagram of digital signals from a WaveJ
 - The same level, unknown or clock character again continues its run. A bus character again starts a new bus value.
 - `data` gives the labels of the bus values, in sequence. `data` is a list of texts and numbers, or one text with a space between the labels.
 - Each label is at the center of its bus value. A label that has no bus value gives a warning.
+- A label that is wider than its bus value is shortened. The layout estimates 6.5 pixels for each character and keeps the slopes of the band free.
+- A shortened label keeps its first characters and ends with the character `…`. A bus value with room for less than 2 characters shows no label.
+- A clock arrow on the left border of the waves is outside the clip of the waves. Thus the arrow shows in full.
 - `period` is a number above 0 and not more than 64. The default is 1. A cell of the row is `period` columns wide.
 - `phase` is a number from -1024 to 1024, in columns. The default is 0. A phase above 0 moves the wave to the left, and the part before the first column is cut off.
 - The diagram is as wide as the longest row, in full columns. A light vertical line shows the start of each column.
