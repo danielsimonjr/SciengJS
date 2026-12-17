@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nested graphs: a node that holds a graph is a cluster. An edge names a node of each level, and a cluster. -->
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <graph id="plant" edgedefault="directed">
+    <node id="supply"><data key="label">Supply</data></node>
+    <node id="line1">
+      <data key="label">Line 1</data>
+      <graph id="line1:" edgedefault="directed">
+        <node id="cut"><data key="label">Cut</data></node>
+        <node id="weld"><data key="label">Weld</data></node>
+        <node id="cell">
+          <data key="label">Paint cell</data>
+          <graph id="cell:">
+            <node id="prime"><data key="label">Prime</data></node>
+            <node id="coat"><data key="label">Coat</data></node>
+            <edge source="prime" target="coat"/>
+          </graph>
+        </node>
+        <edge source="cut" target="weld"/>
+        <edge source="weld" target="prime"/>
+      </graph>
+    </node>
+    <node id="empty"><data key="label">Store</data><graph id="empty:" edgedefault="directed"/></node>
+    <edge source="supply" target="line1"/>
+    <edge source="coat" target="empty"/>
+  </graph>
+</graphml>

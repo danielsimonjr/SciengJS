@@ -71,6 +71,9 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   bpmn: (p) => ({ type: "bpmn", source: bpmnSource(p) }),
   "dmn diagram": (p) => ({ type: "dmn", source: dmnSource(p), options: { view: "diagram" } }),
   "dmn table": (p) => ({ type: "dmn", source: dmnSource(p), options: { decision: "d" } }),
+  graphml: (p) => ({ type: "graphml", source: graphmlSource(p) }),
+  "graphml neato": (p) => ({ type: "graphml", source: graphmlSource(p), options: { layout: "neato", label: "name" } }),
+  gexf: (p) => ({ type: "gexf", source: gexfSource(p) }),
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
@@ -115,6 +118,33 @@ function dmnSource(p: string): string {
     `<decisionTable><input label="${v}"><inputExpression><text>${v}</text></inputExpression></input><output label="${v}" name="${v}"/>` +
     `<annotation name="${v}"/><rule><inputEntry><text>${v}</text></inputEntry><outputEntry><text>${v}</text></outputEntry>` +
     `<annotationEntry><text>${v}</text></annotationEntry></rule></decisionTable></decision></definitions>`
+  );
+}
+
+/**
+ * The count of the payloads that each stage with the strict XML reader rejects. The reader rejects the three payloads
+ * with a character that XML forbids, and the payload that is longer than an attribute value can be.
+ */
+const XML_REJECTED: Record<string, number> = { bpmn: 4, "dmn diagram": 4, "dmn table": 4, graphml: 4, "graphml neato": 4, gexf: 4 };
+
+/** A GraphML source that puts the payload into each text that the stage draws: an id, a label, a name and an edge label. */
+function graphmlSource(p: string): string {
+  const v = xmlValue(p);
+  return (
+    `<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="l" for="all" attr.name="label"/><key id="n" for="node" attr.name="name"/>` +
+    `<graph edgedefault="directed"><node id="a"><data key="l">${v}</data><data key="n">${v}</data></node><node id="${v}"/>` +
+    `<node id="g"><data key="l">${v}</data><graph><node id="i"><data key="n">${v}</data></node></graph></node>` +
+    `<edge source="a" target="g"><data key="l">${v}</data></edge><edge source="${v}" target="i"/></graph></graphml>`
+  );
+}
+
+/** A GEXF source that puts the payload into each text that the stage draws: an id, a node label and an edge label. */
+function gexfSource(p: string): string {
+  const v = xmlValue(p);
+  return (
+    `<gexf xmlns="http://gexf.net/1.3"><graph defaultedgetype="mutual"><nodes><node id="a" label="${v}"/><node id="${v}"/>` +
+    `<node id="g" label="${v}"><nodes><node id="i" label="${v}"/></nodes></node></nodes>` +
+    `<edges><edge source="a" target="g" label="${v}" weight="${v}"/><edge source="${v}" target="i"/></edges></graph></gexf>`
   );
 }
 
@@ -261,7 +291,7 @@ describe("the payload matrix", () => {
       expect(faults).toEqual([]);
       // The strict XML reader of the BPMN stage rejects the three payloads with a character that XML forbids, and the
       // payload that is longer than an attribute value can be.
-      expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - (stage === "bpmn" || stage.startsWith("dmn") ? 4 : 3));
+      expect(rendered).toBeGreaterThanOrEqual(PAYLOADS.length - (XML_REJECTED[stage] ?? 3));
     }, LIMITS.payloadMatrixTestMs);
   }
 });

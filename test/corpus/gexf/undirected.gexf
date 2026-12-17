@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An undirected graph in the namespace of the GEXF 1.2 draft, with a prefix. The default edge type is undirected. -->
+<x:gexf xmlns:x="http://www.gexf.net/1.2draft" version="1.2">
+  <x:graph mode="static">
+    <x:nodes>
+      <x:node id="a" label="Ada"/>
+      <x:node id="b" label="Ben"/>
+      <x:node id="c" label="Cy"/>
+    </x:nodes>
+    <x:edges>
+      <x:edge id="0" source="a" target="b"/>
+      <x:edge id="1" source="b" target="c"/>
+      <x:edge id="2" source="c" target="a"/>
+    </x:edges>
+  </x:graph>
+</x:gexf>

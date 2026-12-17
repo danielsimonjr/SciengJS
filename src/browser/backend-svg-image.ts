@@ -33,6 +33,8 @@ export const SVG_BACKENDS: Partial<Record<InputType, () => Promise<SvgBackend>>>
   newick: () => import("../newick/backend-svg.ts"),
   dmn: () => import("../dmn/backend-svg.ts"),
   mathml: () => import("../math/backend-mathml-svg.ts"),
+  graphml: () => import("../network/backend-svg.ts"),
+  gexf: () => import("../network/backend-svg.ts"),
 };
 
 /**

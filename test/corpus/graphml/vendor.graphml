@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file in the form of a graph editor: shapes in a vendor namespace, ports, a hyperedge, a locator and a second graph. -->
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml">
+  <key id="d0" for="node" yfiles.type="nodegraphics"/>
+  <key id="d1" for="node" attr.name="name" attr.type="string"/>
+  <key id="d2" for="port" attr.name="side" attr.type="string"/>
+  <graph id="G" edgedefault="directed">
+    <desc>The first graph</desc>
+    <node id="n0">
+      <data key="d0">
+        <y:ShapeNode><y:Geometry height="30" width="80" x="10" y="20"/><y:NodeLabel>ignored</y:NodeLabel></y:ShapeNode>
+      </data>
+      <data key="d1">Pump</data>
+      <port name="out"><data key="d2">east</data></port>
+    </node>
+    <node id="n1">
+      <data key="d0"><y:ShapeNode/></data>
+      <data key="d1">Tank</data>
+      <port name="in"/>
+    </node>
+    <node id="n2"><data key="d1">Drain</data></node>
+    <edge source="n0" target="n1" sourceport="out" targetport="in"/>
+    <edge source="n1" target="n2"/>
+    <hyperedge><endpoint node="n0"/><endpoint node="n1"/><endpoint node="n2"/></hyperedge>
+    <locator xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://example.com/other.graphml"/>
+  </graph>
+  <graph id="H" edgedefault="undirected"><node id="x"/></graph>
+</graphml>

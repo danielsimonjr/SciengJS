@@ -1,6 +1,7 @@
 import { MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE } from "./browser/input.ts";
 import { RenderError } from "./errors.ts";
 import { describeNumber, inRange, type NumberRange } from "./range.ts";
+import { LABEL_OPTION_MAX, NETWORK_LAYOUTS, RANK_DIRECTIONS } from "./network/options.ts";
 import { TABLE_TYPES } from "./plot/table.ts";
 import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "./plot/touchstone.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
@@ -102,6 +103,12 @@ export const DECISION_MAX = 256;
 const DMN = {
   decision: str(1, DECISION_MAX, "The `id` of the decision whose table the engine draws."),
   view: oneOf(DMN_VIEWS, "The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram."),
+} as const;
+const NETWORK_LABEL = str(1, LABEL_OPTION_MAX, "The name of the node attribute that each node shows. The default is `label` or `name` when the file declares it, else the id of the node.");
+const NETWORK = {
+  layout: oneOf(NETWORK_LAYOUTS, "The layout engine of Graphviz. The default is `dot`. Each engine has its own node limit and edge limit."),
+  label: NETWORK_LABEL,
+  rankdir: oneOf(RANK_DIRECTIONS, "The direction of the ranks. The option is permitted only with the layout `dot`."),
 } as const;
 /** The longest title of a table figure, in characters. */
 export const TABLE_TITLE_MAX = 200;
@@ -272,6 +279,18 @@ export const OPTION_TABLE = freezeDeep({
   "mathml:webp": IMAGE,
   "mathml:jpeg": IMAGE,
   "mathml:pdf": NONE,
+  "graphml:svg": NETWORK,
+  "graphml:png": { ...NETWORK, scale: SCALE_CAPPED },
+  "graphml:webp": { ...NETWORK, ...IMAGE },
+  "graphml:jpeg": { ...NETWORK, ...IMAGE },
+  "graphml:pdf": NETWORK,
+  "graphml:json": { label: NETWORK_LABEL },
+  "gexf:svg": NETWORK,
+  "gexf:png": { ...NETWORK, scale: SCALE_CAPPED },
+  "gexf:webp": { ...NETWORK, ...IMAGE },
+  "gexf:jpeg": { ...NETWORK, ...IMAGE },
+  "gexf:pdf": NETWORK,
+  "gexf:json": { label: NETWORK_LABEL },
   "step:html": { linearUnit: LINEAR_UNIT },
   "step:png": { ...MODEL_PNG, linearUnit: LINEAR_UNIT },
   "step:webp": { ...MODEL_PNG, quality: QUALITY, linearUnit: LINEAR_UNIT },

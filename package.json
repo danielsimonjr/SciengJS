@@ -77,6 +77,10 @@
       "types": "./dist/dmn/index.d.ts",
       "default": "./dist/dmn/index.js"
     },
+    "./network": {
+      "types": "./dist/network/index.d.ts",
+      "default": "./dist/network/index.js"
+    },
     "./tex": {
       "types": "./dist/tex/index.d.ts",
       "default": "./dist/tex/index.js"

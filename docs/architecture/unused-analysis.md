@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 96
+- **Potentially unused exports**: 100
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 90
+  - **Referenced in their own module**: 94
   - **Not classified**: 0
 
 ## Caveats
@@ -117,6 +117,9 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`
+- `src/network/backend-pdf.ts`: `render`
+- `src/network/backend-png.ts`: `render`
+- `src/network/model.ts`: `AttributeDeclaration`, `NetworkBuilder`
 - `src/newick/backend-png.ts`: `render`
 - `src/options.ts`: `TABLE_TITLE_MAX`
 - `src/pairs.ts`: `RouteSpec`

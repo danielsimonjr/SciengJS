@@ -23,7 +23,9 @@
       "enum": [
         "dot",
         "mermaid",
-        "sysml"
+        "sysml",
+        "graphml",
+        "gexf"
       ]
     },
     "name": {

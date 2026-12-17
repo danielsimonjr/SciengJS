@@ -384,6 +384,14 @@
             ]
           },
           {
+            "file": "./network/options.ts",
+            "imports": [
+              "LABEL_OPTION_MAX",
+              "NETWORK_LAYOUTS",
+              "RANK_DIRECTIONS"
+            ]
+          },
+          {
             "file": "./plot/table.ts",
             "imports": [
               "TABLE_TYPES"
@@ -1250,6 +1258,12 @@
           },
           {
             "file": "../math/backend-mathml-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../network/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2197,6 +2211,18 @@
           },
           {
             "file": "../dmn/model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../network/render.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../network/labels.ts",
             "imports": [
               "*"
             ]
@@ -4160,7 +4186,7 @@
         ]
       },
       "src/graph/index.ts": {
-        "description": "Package entry point for graph (re-exports 6 symbols)",
+        "description": "Package entry point for graph (re-exports 7 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -4177,7 +4203,8 @@
             "file": "./dot.ts",
             "imports": [
               "DotGraphResult",
-              "DotSvgResult"
+              "DotSvgResult",
+              "LayoutEngine"
             ],
             "reExport": true,
             "typeOnly": true
@@ -4197,6 +4224,7 @@
           "dotToSvg",
           "DotGraphResult",
           "DotSvgResult",
+          "LayoutEngine",
           "graphOfDotJson"
         ],
         "reExported": [
@@ -4205,6 +4233,7 @@
           "dotToSvg",
           "DotGraphResult",
           "DotSvgResult",
+          "LayoutEngine",
           "graphOfDotJson"
         ]
       },
@@ -9003,6 +9032,702 @@
         ]
       }
     },
+    "network": {
+      "src/network/backend-json.ts": {
+        "description": "Renders one GraphML or GEXF source to json: the graph schema. The output takes the option label only, and no limit",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./labels.ts",
+            "imports": [
+              "selectLabel"
+            ]
+          },
+          {
+            "file": "./options.ts",
+            "imports": [
+              "readNetworkOptions"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "networkFormat",
+              "readNetwork"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "networkToGraph"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/network/backend-pdf.ts": {
+        "description": "backend-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "networkFormat",
+              "renderNetworkSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/network/backend-png.ts": {
+        "description": "Renders one GraphML or GEXF source to PNG: the SVG of the graph, then the raster stage. The option scale multiplies",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "networkFormat",
+              "renderNetworkSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/network/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "networkFormat",
+              "renderNetworkSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/network/dot.ts": {
+        "description": "The DOT writer of the network stage. Each identifier of the DOT text is a number of the engine. Each label of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ]
+          },
+          {
+            "file": "./labels.ts",
+            "imports": [
+              "edgeLabel",
+              "nodeLabel"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "NetworkGraph",
+              "NetworkNode"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./options.ts",
+            "imports": [
+              "NetworkLayout",
+              "RankDirection"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "weightOf",
+          "lineWidths",
+          "networkToDot"
+        ],
+        "interfaces": [
+          "NetworkDotOptions",
+          "NetworkDot"
+        ],
+        "functions": [
+          "weightOf",
+          "lineWidths",
+          "networkToDot"
+        ]
+      },
+      "src/network/gexf.ts": {
+        "description": "The GEXF reader. It reads the tree of the XML reader and gives the model of the first graph: the nodes, the edges,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./graphml.ts",
+            "imports": [
+              "VENDOR_KIND"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "attributeClass",
+              "EDGE_DIRECTIONS",
+              "networkBuilder",
+              "AttributeClass",
+              "EdgeDirection",
+              "NetworkGraph",
+              "NetworkNode"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "GEXF_NAMESPACES",
+          "readGexf"
+        ],
+        "functions": [
+          "readGexf"
+        ],
+        "constants": [
+          "GEXF_NAMESPACES"
+        ]
+      },
+      "src/network/graphml.ts": {
+        "description": "The GraphML reader. It reads the tree of the XML reader and gives the model of the first graph: the nodes, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "attributeClass",
+              "networkBuilder",
+              "AttributeClass",
+              "EdgeDirection",
+              "NetworkGraph",
+              "NetworkNode"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "GRAPHML_NAMESPACE",
+          "VENDOR_KIND",
+          "readGraphml"
+        ],
+        "functions": [
+          "readGraphml"
+        ],
+        "constants": [
+          "GRAPHML_NAMESPACE",
+          "VENDOR_KIND"
+        ]
+      },
+      "src/network/index.ts": {
+        "description": "The public surface of the network stage. The surface holds the GraphML reader, the GEXF reader, the graph model, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./graphml.ts",
+            "imports": [
+              "readGraphml",
+              "GRAPHML_NAMESPACE"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./gexf.ts",
+            "imports": [
+              "readGexf",
+              "GEXF_NAMESPACES"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "MAX_NETWORK_ATTRIBUTES",
+              "MAX_NETWORK_EDGES",
+              "MAX_NETWORK_LABEL",
+              "MAX_NETWORK_NODES",
+              "EdgeDirection",
+              "NetworkEdge",
+              "NetworkFormat",
+              "NetworkGraph",
+              "NetworkNode"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./labels.ts",
+            "imports": [
+              "selectLabel"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./options.ts",
+            "imports": [
+              "checkLayoutLimits",
+              "LAYOUT_LIMITS",
+              "NETWORK_LAYOUTS",
+              "RANK_DIRECTIONS",
+              "NetworkLayout",
+              "NetworkOptions",
+              "RankDirection"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "networkToDot",
+              "NetworkDot",
+              "NetworkDotOptions"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "networkToGraph"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readNetwork",
+              "renderNetworkSvg",
+              "NetworkSvg"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readGraphml",
+          "GRAPHML_NAMESPACE",
+          "readGexf",
+          "GEXF_NAMESPACES",
+          "MAX_NETWORK_ATTRIBUTES",
+          "MAX_NETWORK_EDGES",
+          "MAX_NETWORK_LABEL",
+          "MAX_NETWORK_NODES",
+          "EdgeDirection",
+          "NetworkEdge",
+          "NetworkFormat",
+          "NetworkGraph",
+          "NetworkNode",
+          "selectLabel",
+          "checkLayoutLimits",
+          "LAYOUT_LIMITS",
+          "NETWORK_LAYOUTS",
+          "RANK_DIRECTIONS",
+          "NetworkLayout",
+          "NetworkOptions",
+          "RankDirection",
+          "networkToDot",
+          "NetworkDot",
+          "NetworkDotOptions",
+          "networkToGraph",
+          "readNetwork",
+          "renderNetworkSvg",
+          "NetworkSvg"
+        ],
+        "reExported": [
+          "readGraphml",
+          "GRAPHML_NAMESPACE",
+          "readGexf",
+          "GEXF_NAMESPACES",
+          "MAX_NETWORK_ATTRIBUTES",
+          "MAX_NETWORK_EDGES",
+          "MAX_NETWORK_LABEL",
+          "MAX_NETWORK_NODES",
+          "EdgeDirection",
+          "NetworkEdge",
+          "NetworkFormat",
+          "NetworkGraph",
+          "NetworkNode",
+          "selectLabel",
+          "checkLayoutLimits",
+          "LAYOUT_LIMITS",
+          "NETWORK_LAYOUTS",
+          "RANK_DIRECTIONS",
+          "NetworkLayout",
+          "NetworkOptions",
+          "RankDirection",
+          "networkToDot",
+          "NetworkDot",
+          "NetworkDotOptions",
+          "networkToGraph",
+          "readNetwork",
+          "renderNetworkSvg",
+          "NetworkSvg"
+        ]
+      },
+      "src/network/labels.ts": {
+        "description": "Selects the node attribute that the drawing shows, and checks the length of each label. The result is the name of",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "shownName"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "MAX_NETWORK_LABEL",
+              "NetworkEdge",
+              "NetworkGraph",
+              "NetworkNode"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "nodeLabel",
+          "edgeLabel",
+          "selectLabel"
+        ],
+        "functions": [
+          "nodeLabel",
+          "edgeLabel",
+          "selectLabel"
+        ]
+      },
+      "src/network/model.ts": {
+        "description": "The graph model of the network stage: the nodes, the edges and the declared attributes of one GraphML or GEXF file.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "shownName",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_NETWORK_NODES",
+          "MAX_NETWORK_EDGES",
+          "MAX_NETWORK_ATTRIBUTES",
+          "MAX_NETWORK_LABEL",
+          "EDGE_DIRECTIONS",
+          "attributeClass",
+          "networkBuilder"
+        ],
+        "interfaces": [
+          "NetworkNode",
+          "NetworkEdge",
+          "NetworkGraph",
+          "AttributeDeclaration",
+          "AttributeClass",
+          "NetworkBuilder"
+        ],
+        "functions": [
+          "attributeClass",
+          "networkBuilder"
+        ],
+        "constants": [
+          "MAX_NETWORK_NODES",
+          "MAX_NETWORK_EDGES",
+          "MAX_NETWORK_ATTRIBUTES",
+          "MAX_NETWORK_LABEL",
+          "EDGE_DIRECTIONS"
+        ]
+      },
+      "src/network/options.ts": {
+        "description": "The most nodes and edges that each engine draws. The time of a layout grows fast with the size, and each engine",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "LayoutEngine"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "NETWORK_LAYOUTS",
+          "RANK_DIRECTIONS",
+          "LABEL_OPTION_MAX",
+          "LAYOUT_LIMITS",
+          "readNetworkOptions",
+          "checkLayoutLimits"
+        ],
+        "interfaces": [
+          "NetworkOptions"
+        ],
+        "functions": [
+          "readNetworkOptions",
+          "checkLayoutLimits"
+        ],
+        "constants": [
+          "NETWORK_LAYOUTS",
+          "RANK_DIRECTIONS",
+          "LABEL_OPTION_MAX",
+          "LAYOUT_LIMITS"
+        ]
+      },
+      "src/network/render.ts": {
+        "description": "Renders one GraphML or GEXF source to SVG: the options, the reader, the label selection and the limits of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "networkToDot"
+            ]
+          },
+          {
+            "file": "./gexf.ts",
+            "imports": [
+              "readGexf"
+            ]
+          },
+          {
+            "file": "./graphml.ts",
+            "imports": [
+              "readGraphml"
+            ]
+          },
+          {
+            "file": "./labels.ts",
+            "imports": [
+              "selectLabel"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "NetworkFormat",
+              "NetworkGraph"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./options.ts",
+            "imports": [
+              "checkLayoutLimits",
+              "readNetworkOptions"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readNetwork",
+          "networkFormat",
+          "renderNetworkSvg"
+        ],
+        "interfaces": [
+          "NetworkSvg"
+        ],
+        "functions": [
+          "readNetwork",
+          "networkFormat",
+          "renderNetworkSvg"
+        ]
+      },
+      "src/network/structure.ts": {
+        "description": "Maps a network model to the graph schema. `labelAttribute` is the result of `selectLabel`. A node with a nested",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure"
+            ]
+          },
+          {
+            "file": "./labels.ts",
+            "imports": [
+              "edgeLabel",
+              "nodeLabel"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "NetworkGraph",
+              "NetworkNode"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "networkToGraph"
+        ],
+        "functions": [
+          "networkToGraph"
+        ]
+      }
+    },
     "newick": {
       "src/newick/backend-json.ts": {
         "description": "Renders one Newick source to json: the tree schema of the structure output. The output runs no layout, so it gives",
@@ -13606,6 +14331,24 @@
         "src/mesh/viewer.ts",
         "src/mesh/wall-clearance.ts",
         "src/mesh/zip.ts"
+      ]
+    },
+    {
+      "name": "Network",
+      "files": [
+        "src/network/backend-json.ts",
+        "src/network/backend-pdf.ts",
+        "src/network/backend-png.ts",
+        "src/network/backend-svg.ts",
+        "src/network/dot.ts",
+        "src/network/gexf.ts",
+        "src/network/graphml.ts",
+        "src/network/index.ts",
+        "src/network/labels.ts",
+        "src/network/model.ts",
+        "src/network/options.ts",
+        "src/network/render.ts",
+        "src/network/structure.ts"
       ]
     },
     {

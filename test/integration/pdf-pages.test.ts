@@ -51,6 +51,8 @@ const CASES: { name: string; request: RenderRequest }[] = [
     name: "mathml",
     request: { type: "mathml", format: "pdf", source: '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mfrac><mi>a</mi><mn>2</mn></mfrac></math>' },
   },
+  { name: "graphml", request: { type: "graphml", format: "pdf", source: '<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph edgedefault="directed"><node id="a"/><node id="b"/><edge source="a" target="b"/></graph></graphml>', options: { layout: "neato" } } },
+  { name: "gexf", request: { type: "gexf", format: "pdf", source: '<gexf xmlns="http://gexf.net/1.3"><graph><nodes><node id="a" label="A"/><node id="b" label="B"/></nodes><edges><edge source="a" target="b"/></edges></graph></gexf>' } },
   { name: "math", request: { type: "math", format: "pdf", source: String.raw`\frac{a+b}{c-d}` } },
   { name: "plot", request: { type: "plot", format: "pdf", source: JSON.stringify({ data: [{ type: "scatter", x: [0, 1, 2], y: [0, 1, 4] }], layout: {} }) } },
   { name: "touchstone", request: { type: "touchstone", format: "pdf", source: "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40\n", options: { view: "vswr" } } },

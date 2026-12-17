@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="k" for="node" attr.name="x"/>
+  <graph edgedefault="directed">
+    <node id="a"/>
+    <edge source="a" target="a">
+      <data key="k">x</data></edge>
+  </graph>
+</graphml>

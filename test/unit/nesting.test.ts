@@ -21,6 +21,26 @@ const limitMessage = (what: string): string => `the ${what} nests deeper than ${
 const cases: { name: string; what: string; source: (n: number) => { type: string; format: string; source: string }; perLevel?: number }[] = [
   { name: "SysML packages", what: "SysML source", source: (n) => ({ type: "sysml", format: "svg", source: "package a { ".repeat(n) + "part def X; " + "}".repeat(n) }) },
   {
+    name: "GraphML nested graphs",
+    what: "XML source",
+    perLevel: 2,
+    source: (n) => ({
+      type: "graphml",
+      format: "svg",
+      source: `<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph edgedefault="directed">${'<node id="a"><graph>'.repeat(n - 1)}${"</graph></node>".repeat(n - 1)}</graph></graphml>`,
+    }),
+  },
+  {
+    name: "GEXF nested nodes",
+    what: "XML source",
+    perLevel: 2,
+    source: (n) => ({
+      type: "gexf",
+      format: "svg",
+      source: `<gexf xmlns="http://gexf.net/1.3"><graph><nodes>${'<node id="a"><nodes>'.repeat(n - 2)}${"</nodes></node>".repeat(n - 2)}</nodes></graph></gexf>`,
+    }),
+  },
+  {
     name: "BPMN sub-processes",
     what: "XML source",
     source: (n) => ({

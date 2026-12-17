@@ -61,6 +61,8 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   newick: () => text("newick/lengths.nwk"),
   dmn: () => text("dmn/loan.dmn"),
   mathml: () => text("mathml/scripts.mml"),
+  graphml: () => text("graphml/directed.graphml"),
+  gexf: () => text("gexf/directed.gexf"),
   step: () => bytes("mesh/red_cube_blue_cylinder.step"),
   iges: () => bytes("mesh/cube-10x10mm.igs"),
   brep: () => bytes("mesh/cylinder1.brep"),

@@ -1,0 +1,996 @@
+{
+  "mutants": [
+    {
+      "id": "ng-1",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "export const GRAPHML_NAMESPACE = \"http://graphml.graphdrawing.org/xmlns\";",
+      "replacement": "export const GRAPHML_NAMESPACE = \"http://graphml.graphdrawing.org/xmlns/\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-2",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\", \"default\"]);",
+      "replacement": "const QUIET: ReadonlySet<string> = new Set([\"data\", \"default\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-3",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\", \"default\"]);",
+      "replacement": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"default\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-4",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\", \"default\"]);",
+      "replacement": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-5",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "element.namespace === GRAPHML_NAMESPACE && element.local === local;",
+      "replacement": "element.namespace === GRAPHML_NAMESPACE || element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-6",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "element.namespace === GRAPHML_NAMESPACE && element.local === local;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-7",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "element.namespace === GRAPHML_NAMESPACE && element.local === local;",
+      "replacement": "element.namespace === GRAPHML_NAMESPACE;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-8",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const builder = networkBuilder(\"graphml\", source, [...document.warnings]);",
+      "replacement": "const builder = networkBuilder(\"gexf\", source, [...document.warnings]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-9",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const builder = networkBuilder(\"graphml\", source, [...document.warnings]);",
+      "replacement": "const builder = networkBuilder(\"graphml\", source, []);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-10",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  if (!isGraphml(root, \"graphml\")) fail(",
+      "replacement": "  if (isGraphml(root, \"graphml\")) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "ng-11",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  if (!isGraphml(root, \"graphml\")) fail(root, `the root",
+      "replacement": "  if (false) fail(root, `the root",
+      "equivalent": null
+    },
+    {
+      "id": "ng-12",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (child.namespace !== GRAPHML_NAMESPACE) builder.ignore(VENDOR_KIND, child);",
+      "replacement": "    if (child.namespace === GRAPHML_NAMESPACE) builder.ignore(VENDOR_KIND, child);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-13",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (child.namespace !== GRAPHML_NAMESPACE) builder.ignore(VENDOR_KIND, child);",
+      "replacement": "    if (false) builder.ignore(VENDOR_KIND, child);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-14",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    else if (read.has(child.local)) return false;",
+      "replacement": "    else if (!read.has(child.local)) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-15",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    else if (child.local === \"hyperedge\") builder.ignore(\"each hyperedge\", child);",
+      "replacement": "    else if (child.local === \"hyperedge\") builder.ignore(\"each port\", child);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-16",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    else if (child.local === \"hyperedge\") builder.ignore(\"each hyperedge\", child);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-17",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    else if (child.local === \"port\") builder.ignore(\"each port\", child);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-18",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    else if (!QUIET.has(child.local)) builder.ignore(`the element",
+      "replacement": "    else if (QUIET.has(child.local)) builder.ignore(`the element",
+      "equivalent": null
+    },
+    {
+      "id": "ng-19",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    else if (!QUIET.has(child.local)) builder.ignore(`the element",
+      "replacement": "    else builder.ignore(`the element",
+      "equivalent": null
+    },
+    {
+      "id": "ng-20",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.ignore(`the element ${shownName(child.local)}`, child);",
+      "replacement": "builder.ignore(`the element ${child.local}`, child);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-21",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.ignore(`the element ${shownName(child.local)}`, child);\n    return true;",
+      "replacement": "builder.ignore(`the element ${shownName(child.local)}`, child);\n    return false;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-22",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (id === undefined) return fail(key, \"the key has no id\");",
+      "replacement": "    if (id === undefined) return;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-23",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (keys.has(id)) fail(key, `the id \"${shownName(id)}\" is on two keys`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-24",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (keys.has(id)) fail(key,",
+      "replacement": "    if (!keys.has(id)) fail(key,",
+      "equivalent": null
+    },
+    {
+      "id": "ng-25",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    for (const child of key.children) skip(child, NONE);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-26",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    const target = xmlAttribute(key, \"for\") ?? \"all\";",
+      "replacement": "    const target = xmlAttribute(key, \"for\") ?? \"node\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-27",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    const target = xmlAttribute(key, \"for\") ?? \"all\";",
+      "replacement": "    const target = xmlAttribute(key, \"for\") ?? \"edge\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-28",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "target === \"all\" ? [nodeClass, edgeClass] : target === \"node\"",
+      "replacement": "target === \"all\" ? [nodeClass] : target === \"node\"",
+      "equivalent": null
+    },
+    {
+      "id": "ng-29",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "target === \"all\" ? [nodeClass, edgeClass] : target === \"node\"",
+      "replacement": "target === \"all\" ? [edgeClass] : target === \"node\"",
+      "equivalent": null
+    },
+    {
+      "id": "ng-30",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "target === \"node\" ? [nodeClass] : target === \"edge\" ? [edgeClass] : [];",
+      "replacement": "target === \"node\" ? [edgeClass] : target === \"edge\" ? [edgeClass] : [];",
+      "equivalent": null
+    },
+    {
+      "id": "ng-31",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "target === \"node\" ? [nodeClass] : target === \"edge\" ? [edgeClass] : [];",
+      "replacement": "target === \"node\" ? [nodeClass] : target === \"edge\" ? [nodeClass] : [];",
+      "equivalent": null
+    },
+    {
+      "id": "ng-32",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "target === \"node\" ? [nodeClass] : target === \"edge\" ? [edgeClass] : [];",
+      "replacement": "target === \"node\" ? [nodeClass] : target === \"edge\" ? [edgeClass] : [nodeClass];",
+      "equivalent": null
+    },
+    {
+      "id": "ng-33",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "key.children.find((child) => isGraphml(child, \"default\"))?.text.trim();",
+      "replacement": "key.children.find((child) => isGraphml(child, \"default\"))?.text;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-34",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "key.children.find((child) => isGraphml(child, \"default\"))?.text.trim();",
+      "replacement": "key.children.find((child) => isGraphml(child, \"desc\"))?.text.trim();",
+      "equivalent": null
+    },
+    {
+      "id": "ng-35",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.declare(one, key, id, xmlAttribute(key, \"attr.name\"), fallback);",
+      "replacement": "builder.declare(one, key, id, xmlAttribute(key, \"attr.name\"), undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-36",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.declare(one, key, id, xmlAttribute(key, \"attr.name\"), fallback);",
+      "replacement": "builder.declare(one, key, id, undefined, fallback);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-37",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.declare(one, key, id, xmlAttribute(key, \"attr.name\"), fallback);",
+      "replacement": "builder.declare(one, key, id, xmlAttribute(key, \"attr.type\"), fallback);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-38",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    keys.set(id, classes);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-39",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (!isGraphml(data, \"data\")) continue;",
+      "replacement": "      if (data.local !== \"data\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-40",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (key === undefined) return fail(data, \"the data element has no key\");",
+      "replacement": "      if (key === undefined) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-41",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (classes === undefined) return fail(data, `the key",
+      "replacement": "      if (classes === undefined) continue; else if (false) return fail(data, `the key",
+      "equivalent": null
+    },
+    {
+      "id": "ng-42",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (classes.length === 0) continue;",
+      "replacement": "      if (classes.length === 1) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-43",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (!classes.includes(target)) fail(data,",
+      "replacement": "      if (classes.includes(target)) fail(data,",
+      "equivalent": null
+    },
+    {
+      "id": "ng-44",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "is not for ${target.what === \"node\" ? \"a node\" : \"an edge\"}`",
+      "replacement": "is not for ${target.what !== \"node\" ? \"a node\" : \"an edge\"}`",
+      "equivalent": null
+    },
+    {
+      "id": "ng-45",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (given.has(name)) fail(data, `the ${target.what} has two data elements",
+      "replacement": "      if (!given.has(name)) fail(data, `the ${target.what} has two data elements",
+      "equivalent": null
+    },
+    {
+      "id": "ng-46",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (given.has(name)) fail(data, `the ${target.what} has two data elements",
+      "replacement": "      if (false) fail(data, `the ${target.what} has two data elements",
+      "equivalent": null
+    },
+    {
+      "id": "ng-47",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (data.children.length > 0) {",
+      "replacement": "      if (data.children.length > 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "ng-48",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (data.children.length > 0) {",
+      "replacement": "      if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "ng-49",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        for (const child of data.children) skip(child, NONE);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-50",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        given.set(name, \"\");\n        continue;",
+      "replacement": "        continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-51",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      given.set(name, data.text.trim());",
+      "replacement": "      given.set(name, data.text);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-52",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    for (const [name, value] of given) if (value === \"\") values.delete(name);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-53",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    for (const [name, value] of given) if (value === \"\") values.delete(name);",
+      "replacement": "    for (const [name, value] of given) if (value !== \"\") values.delete(name);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-54",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  const GRAPH_CHILDREN: ReadonlySet<string> = new Set([\"node\", \"edge\"]);",
+      "replacement": "  const GRAPH_CHILDREN: ReadonlySet<string> = new Set([\"node\", \"edge\", \"graph\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-55",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  const NODE_CHILDREN: ReadonlySet<string> = new Set([\"graph\"]);",
+      "replacement": "  const NODE_CHILDREN: ReadonlySet<string> = new Set([\"graph\", \"node\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-56",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (value === \"directed\" || value === \"undirected\") return value;",
+      "replacement": "    if (value === \"directed\" || value === \"undirected\") return \"directed\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-57",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (value === \"directed\" || value === \"undirected\") return value;",
+      "replacement": "    if (value === \"directed\") return value;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-58",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (value !== undefined) return fail(graph, `the edgedefault",
+      "replacement": "    if (value === undefined) return fail(graph, `the edgedefault",
+      "equivalent": null
+    },
+    {
+      "id": "ng-59",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    return around ?? fail(graph, \"the graph has no edgedefault\");",
+      "replacement": "    return around ?? \"directed\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-60",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    return around ?? fail(graph, \"the graph has no edgedefault\");",
+      "replacement": "    return fail(graph, \"the graph has no edgedefault\");",
+      "equivalent": null
+    },
+    {
+      "id": "ng-61",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (skip(child, GRAPH_CHILDREN)) continue;",
+      "replacement": "      if (!skip(child, GRAPH_CHILDREN)) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-62",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        node.attributes = readData(child, nodeClass);",
+      "replacement": "        node.attributes = readData(child, edgeClass);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-63",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        node.attributes = readData(child, nodeClass);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-64",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        nodes.push(node);\n        let nested = false;",
+      "replacement": "        let nested = false;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-65",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "          if (nested) fail(inner, \"the node holds two graphs\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-66",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "          nested = true;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-67",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "          node.nodes = readGraph(inner, directionOf(inner, direction));",
+      "replacement": "          node.nodes = readGraph(inner, direction);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-68",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "          node.nodes = readGraph(inner, directionOf(inner, direction));",
+      "replacement": "          node.nodes = readGraph(inner, directionOf(inner, undefined));",
+      "equivalent": null
+    },
+    {
+      "id": "ng-69",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "          node.nodes = readGraph(inner, directionOf(inner, direction));",
+      "replacement": "          readGraph(inner, directionOf(inner, direction));",
+      "equivalent": null
+    },
+    {
+      "id": "ng-70",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "directed !== undefined && directed !== \"true\" && directed !== \"false\") {",
+      "replacement": "directed !== undefined && directed !== \"true\" && directed !== \"false\" && directed !== \"1\") {",
+      "equivalent": null
+    },
+    {
+      "id": "ng-71",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "xmlAttribute(child, \"sourceport\") !== undefined || xmlAttribute(child, \"targetport\") !== undefined) builder",
+      "replacement": "xmlAttribute(child, \"sourceport\") !== undefined && xmlAttribute(child, \"targetport\") !== undefined) builder",
+      "equivalent": null
+    },
+    {
+      "id": "ng-72",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "xmlAttribute(child, \"sourceport\") !== undefined || xmlAttribute(child, \"targetport\") !== undefined) builder",
+      "replacement": "xmlAttribute(child, \"sourceport\") !== undefined) builder",
+      "equivalent": null
+    },
+    {
+      "id": "ng-73",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "xmlAttribute(child, \"sourceport\") !== undefined || xmlAttribute(child, \"targetport\") !== undefined) builder",
+      "replacement": "xmlAttribute(child, \"targetport\") !== undefined) builder",
+      "equivalent": null
+    },
+    {
+      "id": "ng-74",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      for (const inner of child.children) skip(inner, NONE);\n      const own",
+      "replacement": " const own",
+      "equivalent": null
+    },
+    {
+      "id": "ng-75",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "directed === undefined ? direction : directed === \"true\" ? \"directed\" : \"undirected\";",
+      "replacement": "directed === undefined ? direction : directed === \"true\" ? \"undirected\" : \"directed\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-76",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "directed === undefined ? direction : directed === \"true\" ? \"directed\" : \"undirected\";",
+      "replacement": "directed === undefined ? \"directed\" : directed === \"true\" ? \"directed\" : \"undirected\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-77",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.edge(child, xmlAttribute(child, \"source\"), xmlAttribute(child, \"target\"), own, readData(child, edgeClass));",
+      "replacement": "builder.edge(child, xmlAttribute(child, \"target\"), xmlAttribute(child, \"source\"), own, readData(child, edgeClass));",
+      "equivalent": null
+    },
+    {
+      "id": "ng-78",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.edge(child, xmlAttribute(child, \"source\"), xmlAttribute(child, \"target\"), own, readData(child, edgeClass));",
+      "replacement": "builder.edge(child, xmlAttribute(child, \"source\"), xmlAttribute(child, \"target\"), own, readData(child, nodeClass));",
+      "equivalent": null
+    },
+    {
+      "id": "ng-79",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "builder.edge(child, xmlAttribute(child, \"source\"), xmlAttribute(child, \"target\"), own, readData(child, edgeClass));",
+      "replacement": "builder.edge(child, xmlAttribute(child, \"source\"), xmlAttribute(child, \"target\"), direction, readData(child, edgeClass));",
+      "equivalent": null
+    },
+    {
+      "id": "ng-80",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  const TOP: ReadonlySet<string> = new Set([\"key\", \"graph\"]);",
+      "replacement": "  const TOP: ReadonlySet<string> = new Set([\"key\", \"graph\", \"node\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-81",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    if (child.local === \"key\") readKey(child);\n    else graphs.push(child);",
+      "replacement": "    if (child.local === \"key\") readKey(child);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-82",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  const first = graphs[0];",
+      "replacement": "  const first = graphs[graphs.length - 1];",
+      "equivalent": null
+    },
+    {
+      "id": "ng-83",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  if (first === undefined) return fail(root, \"the file holds no graph\");",
+      "replacement": "  if (first === undefined) return fail(root.children[0] ?? root, \"the file holds no graph\");",
+      "equivalent": null
+    },
+    {
+      "id": "ng-84",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  const model = builder.finish(direction, nodes, [...nodeClass.names], [...edgeClass.names]);",
+      "replacement": "  const model = builder.finish(direction, nodes, [...edgeClass.names], [...nodeClass.names]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-85",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  const model = builder.finish(direction, nodes, [...nodeClass.names], [...edgeClass.names]);",
+      "replacement": "  const model = builder.finish(\"directed\", nodes, [...nodeClass.names], [...edgeClass.names]);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-86",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  if (graphs.length > 1) model.warnings.push(",
+      "replacement": "  if (graphs.length > 2) model.warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "ng-87",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "  if (graphs.length > 1) model.warnings.push(",
+      "replacement": "  if (graphs.length > 0) model.warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "ng-88",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "export const MAX_NETWORK_NODES = 2000;",
+      "replacement": "export const MAX_NETWORK_NODES = 2001;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-89",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "export const MAX_NETWORK_EDGES = 5000;",
+      "replacement": "export const MAX_NETWORK_EDGES = 5001;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-90",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "export const MAX_NETWORK_ATTRIBUTES = 64;",
+      "replacement": "export const MAX_NETWORK_ATTRIBUTES = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-91",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    throw new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "    throw new RenderError(code, `line ${position.line}: ${message}`, { line: position.line });",
+      "equivalent": null
+    },
+    {
+      "id": "ng-92",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    throw new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "    throw new RenderError(\"E_INPUT\", `line ${position.line}: ${message}`, position);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-93",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "    throw new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "    throw new RenderError(code, message, position);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-94",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "reject(\"E_INPUT\", element, message);",
+      "replacement": "reject(\"E_LIMIT\", element, message);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-95",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-gexf.test.ts",
+      "original": "      if (target.byId.has(id)) fail(element, `the id",
+      "replacement": "      if (false) fail(element, `the id",
+      "equivalent": null
+    },
+    {
+      "id": "ng-96",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      const title = name ?? id;",
+      "replacement": "      const title = id;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-97",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (target.names.has(title)) fail(element,",
+      "replacement": "      if (false) fail(element,",
+      "equivalent": null
+    },
+    {
+      "id": "ng-98",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (target.byId.size >= MAX_NETWORK_ATTRIBUTES) {",
+      "replacement": "      if (target.byId.size > MAX_NETWORK_ATTRIBUTES) {",
+      "equivalent": null
+    },
+    {
+      "id": "ng-99",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      target.names.add(title);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-100",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "fallback === undefined ? { name: title } : { name: title, default: fallback });",
+      "replacement": "{ name: title });",
+      "equivalent": null
+    },
+    {
+      "id": "ng-101",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (id === undefined) return fail(element, \"the node has no id\");",
+      "replacement": "      if (id === undefined) id = \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "ng-102",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (keys.has(id)) fail(element, `the id \"${shownName(id)}\" is on two nodes`);",
+      "replacement": "      if (keys.has(id)) fail(element, `the id \"${id}\" is on two nodes`);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-103",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (keys.has(id)) fail(element, `the id \"${shownName(id)}\" is on two nodes`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-104",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (keys.size >= MAX_NETWORK_NODES) reject(",
+      "replacement": "      if (keys.size > MAX_NETWORK_NODES) reject(",
+      "equivalent": null
+    },
+    {
+      "id": "ng-105",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "{ key: keys.size, id, attributes: new Map(), line: 0 };",
+      "replacement": "{ key: keys.size + 1, id, attributes: new Map(), line: 0 };",
+      "equivalent": null
+    },
+    {
+      "id": "ng-106",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      placed.push({ element, item: node });\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-107",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (source === undefined) return fail(element, \"the edge has no source\");",
+      "replacement": "      if (source === undefined) return fail(element, \"the edge has no target\");",
+      "equivalent": null
+    },
+    {
+      "id": "ng-108",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (target === undefined) return fail(element, \"the edge has no target\");",
+      "replacement": "      if (target === undefined) return;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-109",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (pending.length >= MAX_NETWORK_EDGES) reject(",
+      "replacement": "      if (pending.length > MAX_NETWORK_EDGES) reject(",
+      "equivalent": null
+    },
+    {
+      "id": "ng-110",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      placed.push({ element, item: edge });\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "ng-111",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      if (entry === undefined) ignored.set(kind, { element, count: 1 });",
+      "replacement": "      if (entry === undefined) ignored.set(kind, { element, count: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "ng-112",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "      else entry.count += 1;",
+      "replacement": "      else entry.count += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-113",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "given.get(declaration.name) ?? declaration.default;",
+      "replacement": "given.get(declaration.name);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-114",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "given.get(declaration.name) ?? declaration.default;",
+      "replacement": "declaration.default ?? given.get(declaration.name);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-115",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        if (value !== undefined) out.set(declaration.name, value);",
+      "replacement": "        out.set(declaration.name, value ?? \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "ng-116",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        if (tail === undefined) return fail(element, `the source",
+      "replacement": "        if (tail === undefined) return fail(element, `the target",
+      "equivalent": null
+    },
+    {
+      "id": "ng-117",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        const head = keys.get(to);",
+      "replacement": "        const head = keys.get(from);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-118",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        edge.source = tail;\n        edge.target = head;",
+      "replacement": "        edge.source = head;\n        edge.target = tail;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-119",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        entry.item.line = lines[index]!;",
+      "replacement": "        entry.item.line = lines[0]!;",
+      "equivalent": null
+    },
+    {
+      "id": "ng-120",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
+      "replacement": "const kinds = [...ignored.entries()];",
+      "equivalent": null
+    },
+    {
+      "id": "ng-121",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
+      "replacement": "const kinds = [...ignored.entries()].sort((a, b) => b[1].element.offset - a[1].element.offset);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-122",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "        warnings.push(`line ${kindLines[index]}: the engine ignores ${kind} (${entry.count} in the file)`);",
+      "replacement": "        warnings.push(`line ${kindLines[0]}: the engine ignores ${kind} (${entry.count} in the file)`);",
+      "equivalent": null
+    },
+    {
+      "id": "ng-123",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "nodeCount: keys.size, edges: pending.map((entry) => entry.edge), nodeAttributes, edgeAttributes, warnings };",
+      "replacement": "nodeCount: nodes.length, edges: pending.map((entry) => entry.edge), nodeAttributes, edgeAttributes, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "ng-124",
+      "file": "src/network/model.ts",
+      "test": "test/unit/network-graphml.test.ts",
+      "original": "nodeCount: keys.size, edges: pending.map((entry) => entry.edge), nodeAttributes, edgeAttributes, warnings };",
+      "replacement": "nodeCount: keys.size, edges: pending.map((entry) => entry.edge), nodeAttributes: edgeAttributes, edgeAttributes: nodeAttributes, warnings };",
+      "equivalent": null
+    }
+  ]
+}

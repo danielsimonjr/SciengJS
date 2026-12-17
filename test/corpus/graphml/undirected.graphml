@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An undirected graph with a prefix on each element and no declared attribute: each node shows its id. -->
+<g:graphml xmlns:g="http://graphml.graphdrawing.org/xmlns">
+  <g:graph id="G" edgedefault="undirected">
+    <g:node id="alpha"/>
+    <g:node id="beta"/>
+    <g:node id="gamma"/>
+    <g:node id="delta"/>
+    <g:edge id="e0" source="alpha" target="beta"/>
+    <g:edge id="e1" source="beta" target="gamma"/>
+    <g:edge id="e2" source="gamma" target="alpha"/>
+    <g:edge id="e3" source="gamma" target="delta" directed="true"/>
+  </g:graph>
+</g:graphml>

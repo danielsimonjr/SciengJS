@@ -27,7 +27,7 @@ describe("the public call check", () => {
   });
 
   test("the types with a check are a part of the input types", () => {
-    expect([...CHECKED_TYPES]).toEqual(["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "touchstone", "newick", "vcd", "cad", "fits"]);
+    expect([...CHECKED_TYPES]).toEqual(["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "vcd", "cad", "fits"]);
     for (const type of CHECKED_TYPES) expect(INPUT_TYPES).toContain(type);
   });
 

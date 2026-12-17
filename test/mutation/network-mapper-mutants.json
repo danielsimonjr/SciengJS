@@ -1,0 +1,1244 @@
+{
+  "mutants": [
+    {
+      "id": "nm-1",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DEFAULT_LABELS = [\"label\", \"name\"];",
+      "replacement": "const DEFAULT_LABELS = [\"name\", \"label\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nm-2",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DEFAULT_LABELS = [\"label\", \"name\"];",
+      "replacement": "const DEFAULT_LABELS = [\"label\"];",
+      "equivalent": null
+    },
+    {
+      "id": "nm-3",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const ID = \"id\";",
+      "replacement": "const ID = \"ID\";",
+      "equivalent": null
+    },
+    {
+      "id": "nm-4",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const value = attribute === undefined ? undefined : node.attributes.get(attribute);\n  return value === undefined || value === \"\" ? undefined : value;",
+      "replacement": "  const value = attribute === undefined ? undefined : node.attributes.get(attribute);\n  return value === undefined ? undefined : value;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-5",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const value = attribute === undefined ? undefined : node.attributes.get(attribute);",
+      "replacement": "  const value = attribute === undefined ? node.id : node.attributes.get(attribute);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-6",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const value = edge.attributes.get(\"label\");\n  return value === undefined || value === \"\" ? undefined : value;",
+      "replacement": "  const value = edge.attributes.get(\"label\");\n  return value === undefined ? undefined : value;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-7",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const value = edge.attributes.get(\"label\");",
+      "replacement": "  const value = edge.attributes.get(\"weight\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-8",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (text.length > MAX_NETWORK_LABEL) {",
+      "replacement": "  if (text.length >= MAX_NETWORK_LABEL) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-9",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (text.length > MAX_NETWORK_LABEL) {",
+      "replacement": "  if (text.length > MAX_NETWORK_LABEL + 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-10",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "longer than ${MAX_NETWORK_LABEL} characters`, { line });",
+      "replacement": "longer than ${MAX_NETWORK_LABEL} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-11",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "throw new RenderError(\"E_LIMIT\", `line ${line}: the label of the ${what}",
+      "replacement": "throw new RenderError(\"E_INPUT\", `line ${line}: the label of the ${what}",
+      "equivalent": null
+    },
+    {
+      "id": "nm-12",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "attribute = DEFAULT_LABELS.find((name) => declared.includes(name));",
+      "replacement": "attribute = DEFAULT_LABELS.find((name) => !declared.includes(name));",
+      "equivalent": null
+    },
+    {
+      "id": "nm-13",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  else if (declared.includes(option)) attribute = option;",
+      "replacement": "  else if (option !== ID && declared.includes(option)) attribute = option;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-14",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  else if (option !== ID) {",
+      "replacement": "  else {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-15",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const names = declared.slice(0, 8).map(",
+      "replacement": "const names = declared.slice(0, 9).map(",
+      "equivalent": null
+    },
+    {
+      "id": "nm-16",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const names = declared.slice(0, 8).map(",
+      "replacement": "const names = declared.slice(0, 7).map(",
+      "equivalent": null
+    },
+    {
+      "id": "nm-17",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": ".map((name) => `\"${shownName(name)}\"`);",
+      "replacement": ".map((name) => `\"${name}\"`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-18",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "declared.length === 0 ? \"the file declares no node attribute\"",
+      "replacement": "declared.length === 1 ? \"the file declares no node attribute\"",
+      "equivalent": null
+    },
+    {
+      "id": "nm-19",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "${declared.length > names.length ? \" and more\" : \"\"}",
+      "replacement": "${declared.length >= names.length ? \" and more\" : \"\"}",
+      "equivalent": null
+    },
+    {
+      "id": "nm-20",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "the option label names no node attribute of the file: \"${shownName(option)}\"; ${list}`",
+      "replacement": "the option label names no node attribute of the file: \"${option}\"; ${list}`",
+      "equivalent": null
+    },
+    {
+      "id": "nm-21",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "throw new RenderError(\"E_INPUT\", `the option label names no node",
+      "replacement": "throw new RenderError(\"E_LIMIT\", `the option label names no node",
+      "equivalent": null
+    },
+    {
+      "id": "nm-22",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "checkLength(\"node\", nodeLabel(node, attribute) ?? node.id, node.line);",
+      "replacement": "checkLength(\"node\", nodeLabel(node, attribute) ?? \"\", node.line);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-23",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "checkLength(\"node\", nodeLabel(node, attribute) ?? node.id, node.line);",
+      "replacement": "checkLength(\"node\", node.id, node.line);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-24",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "checkLength(\"node\", nodeLabel(node, attribute) ?? node.id, node.line);",
+      "replacement": "checkLength(\"edge\", nodeLabel(node, attribute) ?? node.id, node.line);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-25",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      if (node.nodes !== undefined) stack.push(node.nodes);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-26",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  for (const edge of graph.edges) checkLength(\"edge\", edgeLabel(edge) ?? \"\", edge.line);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-27",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  for (const edge of graph.edges) checkLength(\"edge\", edgeLabel(edge) ?? \"\", edge.line);",
+      "replacement": "  for (const edge of graph.edges) checkLength(\"edge\", edgeLabel(edge) ?? \"\", 0);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-28",
+      "file": "src/network/labels.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  return attribute;\n}",
+      "replacement": "  return option ?? attribute;\n}",
+      "equivalent": null
+    },
+    {
+      "id": "nm-29",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "[\"dot\", \"neato\", \"fdp\", \"circo\", \"twopi\"] as const satisfies",
+      "replacement": "[\"dot\", \"neato\", \"fdp\", \"twopi\", \"circo\"] as const satisfies",
+      "equivalent": null
+    },
+    {
+      "id": "nm-30",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "export const RANK_DIRECTIONS = [\"TB\", \"LR\", \"BT\", \"RL\"] as const;",
+      "replacement": "export const RANK_DIRECTIONS = [\"TB\", \"LR\", \"BT\"] as const;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-31",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "export const LABEL_OPTION_MAX = 256;",
+      "replacement": "export const LABEL_OPTION_MAX = 255;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-32",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  dot: { nodes: 300, edges: 400 },",
+      "replacement": "  dot: { nodes: 400, edges: 300 },",
+      "equivalent": null
+    },
+    {
+      "id": "nm-33",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  neato: { nodes: 1000, edges: 2000 },",
+      "replacement": "  neato: { nodes: 1000, edges: 2001 },",
+      "equivalent": null
+    },
+    {
+      "id": "nm-34",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  fdp: { nodes: 250, edges: 1000 },",
+      "replacement": "  fdp: { nodes: 251, edges: 1000 },",
+      "equivalent": null
+    },
+    {
+      "id": "nm-35",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  circo: { nodes: 150, edges: 300 },",
+      "replacement": "  circo: { nodes: 150, edges: 301 },",
+      "equivalent": null
+    },
+    {
+      "id": "nm-36",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  twopi: { nodes: 2000, edges: 5000 },",
+      "replacement": "  twopi: { nodes: 2001, edges: 5000 },",
+      "equivalent": null
+    },
+    {
+      "id": "nm-37",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const out: NetworkOptions = { layout: \"dot\" };",
+      "replacement": "  const out: NetworkOptions = { layout: \"neato\" };",
+      "equivalent": null
+    },
+    {
+      "id": "nm-38",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (value === undefined) continue;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-39",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 || value.length > LABEL_OPTION_MAX) {",
+      "replacement": "typeof value !== \"string\" || value.length < 1 || value.length >= LABEL_OPTION_MAX) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-40",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 || value.length > LABEL_OPTION_MAX) {",
+      "replacement": "typeof value !== \"string\" || value.length > LABEL_OPTION_MAX) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-41",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 || value.length > LABEL_OPTION_MAX) {",
+      "replacement": "typeof value !== \"string\" || value.length < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-42",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "typeof value !== \"string\" || value.length < 1 || value.length > LABEL_OPTION_MAX) {",
+      "replacement": "value.length < 1 || value.length > LABEL_OPTION_MAX) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-43",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      out.label = value;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-44",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    } else if (drawing && key === \"layout\") {",
+      "replacement": "    } else if (key === \"layout\") {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-45",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    } else if (drawing && key === \"rankdir\") {",
+      "replacement": "    } else if (key === \"rankdir\") {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-46",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      if (layout === undefined) throw new RenderError(\"E_INPUT\", `option layout",
+      "replacement": "      if (layout === undefined) throw new RenderError(\"E_LIMIT\", `option layout",
+      "equivalent": null
+    },
+    {
+      "id": "nm-47",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      out.layout = layout;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-48",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      if (rankdir === undefined) throw new RenderError(\"E_INPUT\", `option rankdir must",
+      "replacement": "      if (rankdir === undefined) continue; else if (false) throw new RenderError(\"E_INPUT\", `option rankdir must",
+      "equivalent": null
+    },
+    {
+      "id": "nm-49",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      out.rankdir = rankdir;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-50",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      throw new RenderError(\"E_INPUT\", `this output takes no option ${key}`);",
+      "replacement": "      continue;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-51",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (out.rankdir !== undefined && out.layout !== \"dot\") throw",
+      "replacement": "  if (out.rankdir !== undefined && out.layout === \"dot\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "nm-52",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (out.rankdir !== undefined && out.layout !== \"dot\") throw",
+      "replacement": "  if (out.layout !== \"dot\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "nm-53",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (nodes <= limit.nodes && edges <= limit.edges) return;",
+      "replacement": "  if (nodes <= limit.nodes || edges <= limit.edges) return;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-54",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (nodes <= limit.nodes && edges <= limit.edges) return;",
+      "replacement": "  if (nodes < limit.nodes && edges <= limit.edges) return;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-55",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (nodes <= limit.nodes && edges <= limit.edges) return;",
+      "replacement": "  if (nodes <= limit.nodes && edges < limit.edges) return;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-56",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "nodes <= LAYOUT_LIMITS[one].nodes && edges <= LAYOUT_LIMITS[one].edges);",
+      "replacement": "nodes <= LAYOUT_LIMITS[one].nodes || edges <= LAYOUT_LIMITS[one].edges);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-57",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "nodes <= LAYOUT_LIMITS[one].nodes && edges <= LAYOUT_LIMITS[one].edges);",
+      "replacement": "nodes < LAYOUT_LIMITS[one].nodes && edges <= LAYOUT_LIMITS[one].edges);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-58",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "nodes <= LAYOUT_LIMITS[one].nodes && edges <= LAYOUT_LIMITS[one].edges);",
+      "replacement": "nodes <= LAYOUT_LIMITS[one].nodes && edges < LAYOUT_LIMITS[one].edges);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-59",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "others.length === 0 ? \"no layout takes",
+      "replacement": "others.length === 1 ? \"no layout takes",
+      "equivalent": null
+    },
+    {
+      "id": "nm-60",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    \"E_LIMIT\",\n    `the graph has",
+      "replacement": "    \"E_INPUT\",\n    `the graph has",
+      "equivalent": null
+    },
+    {
+      "id": "nm-61",
+      "file": "src/network/options.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "the layout ${layout} takes ${limit.nodes} nodes and ${limit.edges} edges; ${hint}`",
+      "replacement": "the layout ${layout} takes ${limit.edges} nodes and ${limit.nodes} edges; ${hint}`",
+      "equivalent": null
+    },
+    {
+      "id": "nm-62",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const CLUSTER_LAYOUTS: ReadonlySet<NetworkLayout> = new Set([\"dot\", \"fdp\"]);",
+      "replacement": "const CLUSTER_LAYOUTS: ReadonlySet<NetworkLayout> = new Set([\"dot\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-63",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const CLUSTER_LAYOUTS: ReadonlySet<NetworkLayout> = new Set([\"dot\", \"fdp\"]);",
+      "replacement": "const CLUSTER_LAYOUTS: ReadonlySet<NetworkLayout> = new Set([\"dot\", \"fdp\", \"neato\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-64",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "{ neato: \"scale\", twopi: \"scale\", fdp: '\"9:scale\"' };",
+      "replacement": "{ neato: \"scale\", twopi: \"scale\", fdp: \"scale\" };",
+      "equivalent": null
+    },
+    {
+      "id": "nm-65",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "{ neato: \"scale\", twopi: \"scale\", fdp: '\"9:scale\"' };",
+      "replacement": "{ neato: \"scale\", fdp: '\"9:scale\"' };",
+      "equivalent": null
+    },
+    {
+      "id": "nm-66",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "{ neato: \"scale\", twopi: \"scale\", fdp: '\"9:scale\"' };",
+      "replacement": "{ neato: \"scale\", twopi: \"scale\", circo: \"scale\", fdp: '\"9:scale\"' };",
+      "equivalent": null
+    },
+    {
+      "id": "nm-67",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const MIN_WIDTH = 1;",
+      "replacement": "const MIN_WIDTH = 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-68",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const MAX_WIDTH = 4;",
+      "replacement": "const MAX_WIDTH = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-69",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-70",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-71",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*)([eE][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-72",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)(e[+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-73",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /^-?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-74",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d*)([eE][+-]?\\d+)?$/;",
+      "equivalent": "A text that only this pattern accepts is not a number for Number, so weightOf gives undefined for it with the two patterns."
+    },
+    {
+      "id": "nm-75",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "replacement": "const DECIMAL = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d*)?$/;",
+      "equivalent": "A text that only this pattern accepts is not a number for Number, so weightOf gives undefined for it with the two patterns."
+    },
+    {
+      "id": "nm-76",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "escapeDot(text).replace(/&/g, \"&amp;\")",
+      "replacement": "text.replace(/&/g, \"&amp;\")",
+      "equivalent": null
+    },
+    {
+      "id": "nm-77",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": ".replace(/&/g, \"&amp;\").replace(/\\r\\n?|\\n/g, \"\\\\n\")",
+      "replacement": ".replace(/\\r\\n?|\\n/g, \"\\\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "nm-78",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\").replace(/\\t/g, \" \")}\"`;",
+      "replacement": ".replace(/\\t/g, \" \")}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-79",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\").replace(/\\t/g, \" \")}\"`;",
+      "replacement": ".replace(/\\r|\\n/g, \"\\\\n\").replace(/\\t/g, \" \")}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-80",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\").replace(/\\t/g, \" \")}\"`;",
+      "replacement": ".replace(/\\r\\n?|\\n/g, \"\\\\n\")}\"`;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-81",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const value = DECIMAL.test(text) ? Number(text) : Number.NaN;",
+      "replacement": "  const value = Number(text);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-82",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  return Number.isFinite(value) ? value : undefined;",
+      "replacement": "  return Number.isNaN(value) ? undefined : value;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-83",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (weight < low) low = weight;",
+      "replacement": "    if (weight <= low) low = weight;",
+      "equivalent": "The value of low is the same when a weight that is equal to it replaces it."
+    },
+    {
+      "id": "nm-84",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (weight < low) low = weight;",
+      "replacement": "    if (weight > low) low = weight;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-85",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (weight > high) high = weight;",
+      "replacement": "    if (weight < high) high = weight;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-86",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (weight === undefined) continue;\n    if (weight < low)",
+      "replacement": "    if (weight === undefined) {\n      low = Math.min(low, 0);\n      continue;\n    }\n    if (weight < low)",
+      "equivalent": null
+    },
+    {
+      "id": "nm-87",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const span = high / 2 - low / 2;",
+      "replacement": "  const span = high - low;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-88",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const span = high / 2 - low / 2;",
+      "replacement": "  const span = high / 2 + low / 2;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-89",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (!(span > 0)) return weights.map(() => undefined);",
+      "replacement": "  if (!(span >= 0)) return weights.map(() => undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-90",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (!(span > 0)) return weights.map(() => undefined);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-91",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "(MIN_WIDTH + (MAX_WIDTH - MIN_WIDTH) * ((weight / 2 - low / 2) / span)) * 100) / 100",
+      "replacement": "(MIN_WIDTH + (MAX_WIDTH - MIN_WIDTH) * ((weight / 2 - low / 2) / span)) * 10) / 10",
+      "equivalent": null
+    },
+    {
+      "id": "nm-92",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "(MIN_WIDTH + (MAX_WIDTH - MIN_WIDTH) * ((weight / 2 - low / 2) / span)) * 100) / 100",
+      "replacement": "(MIN_WIDTH + ((MAX_WIDTH - MIN_WIDTH) * (weight / 2 - low / 2)) / span) * 100) / 100",
+      "equivalent": null
+    },
+    {
+      "id": "nm-93",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "(MIN_WIDTH + (MAX_WIDTH - MIN_WIDTH) * ((weight / 2 - low / 2) / span)) * 100) / 100",
+      "replacement": "(MIN_WIDTH + (MAX_WIDTH - MIN_WIDTH) * ((weight / 2 + low / 2) / span)) * 100) / 100",
+      "equivalent": null
+    },
+    {
+      "id": "nm-94",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "(MIN_WIDTH + (MAX_WIDTH - MIN_WIDTH) * ((weight / 2 - low / 2) / span)) * 100) / 100",
+      "replacement": "(MIN_WIDTH + (MAX_WIDTH + MIN_WIDTH) * ((weight / 2 - low / 2) / span)) * 100) / 100",
+      "equivalent": null
+    },
+    {
+      "id": "nm-95",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "weight === undefined ? undefined : Math.round(",
+      "replacement": "weight === undefined ? undefined : Math.floor(",
+      "equivalent": null
+    },
+    {
+      "id": "nm-96",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "graph.edges.length === 0 ? graph.direction !== \"undirected\" : graph.edges.some(",
+      "replacement": "graph.edges.length === 0 ? graph.direction === \"directed\" : graph.edges.some(",
+      "equivalent": null
+    },
+    {
+      "id": "nm-97",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "graph.edges.length === 0 ? graph.direction !== \"undirected\" : graph.edges.some((edge) => edge.direction !== \"undirected\");",
+      "replacement": "graph.edges.some((edge) => edge.direction !== \"undirected\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-98",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "graph.edges.some((edge) => edge.direction !== \"undirected\");",
+      "replacement": "graph.edges.some((edge) => edge.direction === \"directed\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-99",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "graph.edges.some((edge) => edge.direction !== \"undirected\");",
+      "replacement": "graph.edges.every((edge) => edge.direction !== \"undirected\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-100",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "graph.edges.some((edge) => edge.direction !== \"undirected\");",
+      "replacement": "graph.direction !== \"undirected\";",
+      "equivalent": null
+    },
+    {
+      "id": "nm-101",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (layout === \"dot\") out.push(\"  compound=true;\");",
+      "replacement": "  out.push(\"  compound=true;\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-102",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (options.rankdir !== undefined) out.push(`  rankdir=${options.rankdir};`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-103",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (overlap !== undefined) out.push(`  overlap=${overlap};`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-104",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "quoted(nodeLabel(node, options.labelAttribute) ?? node.id);",
+      "replacement": "quoted(nodeLabel(node, options.labelAttribute) ?? \"\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-105",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "quoted(nodeLabel(node, options.labelAttribute) ?? node.id);",
+      "replacement": "quoted(node.id);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-106",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      if (inner === undefined || inner.length === 0) {",
+      "replacement": "      if (inner === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-107",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "      } else if (clusters) {",
+      "replacement": "      } else if (!clusters) {",
+      "equivalent": null
+    },
+    {
+      "id": "nm-108",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "`${indent}  fontsize=12;`, `${indent}  label=${label(node)};`);",
+      "replacement": "`${indent}  fontsize=12;`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-109",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "        const first = write(inner, `${indent}  `);",
+      "replacement": "        const first = write(inner, indent);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-110",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "layout === \"dot\" ? { node: first, cluster: `cluster_${node.key}` } : { node: first });",
+      "replacement": "{ node: first, cluster: `cluster_${node.key}` });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-111",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "layout === \"dot\" ? { node: first, cluster: `cluster_${node.key}` } : { node: first });",
+      "replacement": "{ node: first });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-112",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "        out.push(`${indent}}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-113",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "        flat += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-114",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "        ends.set(node.key, { node: write(inner, indent) });",
+      "replacement": "        ends.set(node.key, { node: write(inner, `${indent}  `) });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-115",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    return ends.get(nodes[0]!.key)!.node;",
+      "replacement": "    return ends.get(nodes[nodes.length - 1]!.key)!.node;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-116",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (graph.nodes.length > 0) write(graph.nodes, \"  \");",
+      "replacement": "  if (graph.nodes.length > 1) write(graph.nodes, \"  \");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-117",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (flat > 0) warnings.push(",
+      "replacement": "  if (flat > 1) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "nm-118",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "nested graph${flat === 1 ? \" has\" : \"s have\"} no border`",
+      "replacement": "nested graph${flat !== 1 ? \" has\" : \"s have\"} no border`",
+      "equivalent": null
+    },
+    {
+      "id": "nm-119",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const texts = graph.edges.map((edge) => edge.attributes.get(\"weight\"));",
+      "replacement": "  const texts = graph.edges.map((edge) => edge.attributes.get(\"label\"));",
+      "equivalent": null
+    },
+    {
+      "id": "nm-120",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "(text !== undefined && weights[index] === undefined ? [graph.edges[index]!.line] : []));",
+      "replacement": "(weights[index] === undefined ? [graph.edges[index]!.line] : []));",
+      "equivalent": null
+    },
+    {
+      "id": "nm-121",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (bad.length > 0) warnings.push(`line ${bad[0]}: the weight",
+      "replacement": "  if (bad.length > 1) warnings.push(`line ${bad[0]}: the weight",
+      "equivalent": null
+    },
+    {
+      "id": "nm-122",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  if (bad.length > 0) warnings.push(`line ${bad[0]}: the weight",
+      "replacement": "  if (bad.length > 0) warnings.push(`line ${bad[bad.length - 1]}: the weight",
+      "equivalent": null
+    },
+    {
+      "id": "nm-123",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "  const operator = directed ? \"->\" : \"--\";",
+      "replacement": "  const operator = directed ? \"--\" : \"->\";",
+      "equivalent": null
+    },
+    {
+      "id": "nm-124",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    const tail = ends.get(edge.source)!;\n    const head = ends.get(edge.target)!;",
+      "replacement": "    const tail = ends.get(edge.target)!;\n    const head = ends.get(edge.source)!;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-125",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (text !== undefined) attributes.push(`label=${quoted(text)}`);",
+      "replacement": "    if (text !== undefined) attributes.push(`label=\"${text}\"`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-126",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (width !== undefined) attributes.push(`penwidth=${width}`);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-127",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (directed && edge.direction === \"undirected\") attributes.push(\"dir=none\");",
+      "replacement": "    if (edge.direction === \"undirected\") attributes.push(\"dir=none\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-128",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (directed && edge.direction === \"undirected\") attributes.push(\"dir=none\");",
+      "replacement": "    if (directed && edge.direction !== \"directed\") attributes.push(\"dir=none\");",
+      "equivalent": null
+    },
+    {
+      "id": "nm-129",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (edge.direction === \"mutual\") attributes.push(\"dir=both\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nm-130",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (tail.cluster !== undefined) attributes.push(`ltail=${tail.cluster}`);",
+      "replacement": "    if (tail.cluster !== undefined) attributes.push(`lhead=${tail.cluster}`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-131",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "    if (head.cluster !== undefined) attributes.push(`lhead=${head.cluster}`);",
+      "replacement": "    if (head.cluster !== undefined) attributes.push(`lhead=${tail.cluster}`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-132",
+      "file": "src/network/dot.ts",
+      "test": "test/unit/network-dot.test.ts",
+      "original": "${attributes.length === 0 ? \"\" : ` [${attributes.join(\", \")}]`};`);",
+      "replacement": "${attributes.length === 0 ? \"\" : ` [${attributes.join(\" \")}]`};`);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-133",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "return attributes.size === 0 ? {} : { attributes:",
+      "replacement": "return attributes.size === 1 ? {} : { attributes:",
+      "equivalent": null
+    },
+    {
+      "id": "nm-134",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      ids[node.key] = node.id;",
+      "replacement": "      ids[node.key] = node.id + \"x\";",
+      "equivalent": null
+    },
+    {
+      "id": "nm-135",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      const group = inner !== undefined && inner.length > 0;",
+      "replacement": "      const group = inner !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-136",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      const group = inner !== undefined && inner.length > 0;",
+      "replacement": "      const group = inner !== undefined && inner.length > 1;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-137",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(label === undefined ? {} : { label }), ...(group ? { kind: \"group\" } : {}), ...attributesOf(node.attributes), line: node.line });",
+      "replacement": "...(group ? { kind: \"group\" } : {}), ...attributesOf(node.attributes), line: node.line });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-138",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(group ? { kind: \"group\" } : {}), ...attributesOf(node.attributes), line: node.line });",
+      "replacement": "...attributesOf(node.attributes), line: node.line });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-139",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(group ? { kind: \"group\" } : {}), ...attributesOf(node.attributes), line: node.line });",
+      "replacement": "...(group ? { kind: \"group\" } : {}), line: node.line });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-140",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(group ? { kind: \"group\" } : {}), ...attributesOf(node.attributes), line: node.line });",
+      "replacement": "...attributesOf(node.attributes), ...(group ? { kind: \"group\" } : {}), line: node.line });",
+      "equivalent": null
+    },
+    {
+      "id": "nm-141",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      for (const around of open) around.nodes.push(node.id);",
+      "replacement": "      open[open.length - 1]?.nodes.push(node.id);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-142",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      if (!group) continue;",
+      "replacement": "      if (inner === undefined) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "nm-143",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      const parent = open[open.length - 1];",
+      "replacement": "      const parent = open[0];",
+      "equivalent": null
+    },
+    {
+      "id": "nm-144",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "{ id: node.id, ...(label === undefined ? {} : { label }), ...(parent === undefined ? {} : { parent: parent.id }), nodes: [] };",
+      "replacement": "{ id: node.id, ...(parent === undefined ? {} : { parent: parent.id }), nodes: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "nm-145",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(parent === undefined ? {} : { parent: parent.id }), nodes: [] };",
+      "replacement": "nodes: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "nm-146",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      write(inner!, [...open, entry]);",
+      "replacement": "      write(inner!, [entry]);",
+      "equivalent": null
+    },
+    {
+      "id": "nm-147",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      from: ids[edge.source]!,\n      to: ids[edge.target]!,",
+      "replacement": "      from: ids[edge.target]!,\n      to: ids[edge.source]!,",
+      "equivalent": null
+    },
+    {
+      "id": "nm-148",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      ...(label === undefined ? {} : { label }),\n      ...(edge.direction === graph.direction",
+      "replacement": "      ...(edge.direction === graph.direction",
+      "equivalent": null
+    },
+    {
+      "id": "nm-149",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(edge.direction === graph.direction ? {} : { kind: edge.direction }),",
+      "replacement": "...(edge.direction === graph.direction ? {} : { kind: graph.direction }),",
+      "equivalent": null
+    },
+    {
+      "id": "nm-150",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "...(edge.direction === graph.direction ? {} : { kind: edge.direction }),",
+      "replacement": "...(edge.direction !== \"undirected\" ? { kind: edge.direction } : {}),",
+      "equivalent": null
+    },
+    {
+      "id": "nm-151",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      ...attributesOf(edge.attributes),\n      line: edge.line,",
+      "replacement": "      line: edge.line,",
+      "equivalent": null
+    },
+    {
+      "id": "nm-152",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "      line: edge.line,\n",
+      "replacement": "      line: 0,\n",
+      "equivalent": null
+    },
+    {
+      "id": "nm-153",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "source: graph.format, directed: graph.direction !== \"undirected\", nodes,",
+      "replacement": "source: \"graphml\", directed: graph.direction !== \"undirected\", nodes,",
+      "equivalent": null
+    },
+    {
+      "id": "nm-154",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "source: graph.format, directed: graph.direction !== \"undirected\", nodes,",
+      "replacement": "source: graph.format, directed: graph.direction === \"directed\", nodes,",
+      "equivalent": null
+    },
+    {
+      "id": "nm-155",
+      "file": "src/network/structure.ts",
+      "test": "test/unit/network-structure.test.ts",
+      "original": "export function networkToGraph(graph: NetworkGraph, labelAttribute: string | undefined): GraphStructure {\n  const nodes",
+      "replacement": "export function networkToGraph(graph: NetworkGraph, _l: string | undefined, labelAttribute?: string): GraphStructure {\n  const nodes",
+      "equivalent": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nested nodes: a node that holds nodes is a cluster. A nested edges element holds edges as the top one does. -->
+<gexf xmlns="http://gexf.net/1.3" version="1.3">
+  <graph defaultedgetype="directed">
+    <nodes>
+      <node id="lab" label="Laboratory">
+        <nodes>
+          <node id="prep" label="Preparation"/>
+          <node id="bench" label="Bench">
+            <nodes>
+              <node id="mix" label="Mix"/>
+              <node id="heat" label="Heat"/>
+            </nodes>
+            <edges>
+              <edge source="mix" target="heat"/>
+            </edges>
+          </node>
+        </nodes>
+        <edges>
+          <edge source="prep" target="mix"/>
+        </edges>
+      </node>
+      <node id="store" label="Store"/>
+      <node id="office" label="Office"><nodes/></node>
+    </nodes>
+    <edges>
+      <edge source="store" target="lab"/>
+      <edge source="heat" target="office"/>
+    </edges>
+  </graph>
+</gexf>
