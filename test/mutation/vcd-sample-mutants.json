@@ -484,7 +484,7 @@
       "id": "vs-61",
       "file": "src/vcd/backend-json.ts",
       "test": "test/unit/vcd-backends.test.ts",
-      "original": "readVcd(sourceText(request.source), readVcdOptions(request.options));",
+      "original": "readVcd(sourceText(request.source), options);",
       "replacement": "readVcd(sourceText(request.source), {});",
       "equivalent": null
     },
@@ -542,6 +542,38 @@
       "test": "test/unit/vcd-backends.test.ts",
       "original": "  if (result.width > MAX_SIDE || result.height > MAX_SIDE) {",
       "replacement": "  if (result.height > MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "vs-69",
+      "file": "src/vcd/backend-json.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "vcdToStructure(dump, sample, options.signals)",
+      "replacement": "vcdToStructure(dump, sample)",
+      "equivalent": null
+    },
+    {
+      "id": "vs-70",
+      "file": "src/vcd/structure.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "...(signals === undefined ? {} : { selection: signals.split(\",\").map((item) => item.trim()) }),",
+      "replacement": "...(signals === undefined ? {} : { selection: signals.split(\",\") }),",
+      "equivalent": null
+    },
+    {
+      "id": "vs-71",
+      "file": "src/vcd/structure.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "...(signals === undefined ? {} : { selection:",
+      "replacement": "...(false ? {} : { selection:",
+      "equivalent": null
+    },
+    {
+      "id": "vs-72",
+      "file": "src/vcd/structure.ts",
+      "test": "test/unit/vcd-backends.test.ts",
+      "original": "...(signals === undefined ? {} : { selection:",
+      "replacement": "...(signals !== undefined ? {} : { selection:",
       "equivalent": null
     }
   ]

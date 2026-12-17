@@ -7,6 +7,7 @@ const NO_COUNTS = { Point: 0, MultiPoint: 0, LineString: 0, MultiLineString: 0, 
 const EMPTY_MAP = "the source has no position; the map is empty";
 const SHORT = (count: number): string => `routes and track segments with fewer than two points: ${count}; such a line draws nothing`;
 const NS = "http://www.topografix.com/GPX/1/1";
+const DROPPED = (count: number): string => `points with an elevation or a time: ${count}; the reader drops each elevation and each time`;
 
 /** A GPX 1.1 document with a body. */
 const gpx = (body: string): string => `<?xml version="1.0"?>\n<gpx version="1.1" creator="test" xmlns="${NS}">\n${body}\n</gpx>`;
@@ -95,9 +96,22 @@ describe("the GPX mapper: the elements", () => {
     const data = readGpx(gpx(body));
     expect(shapes(data)).toEqual([[{ kind: "point", rings: [[20, 10]] }], [{ kind: "line", rings: [[2, 1, 4, 3]] }], [{ kind: "line", rings: [[6, 5, 8, 7]] }]]);
     expect(data.positions).toBe(5);
-    expect(data.warnings).toEqual([]);
+    // The waypoint has an elevation and a time, and one track point has an elevation. The time of the metadata is not
+    // the time of a point.
+    expect(data.warnings).toEqual([DROPPED(2)]);
     expect(JSON.stringify(data)).not.toContain("1234.5");
     expect(JSON.stringify(data)).not.toContain("example.invalid");
+  });
+
+  test("the elevation and the time of a point give one warning with the number of such points", () => {
+    const body =
+      `${pt("wpt", 1, 1, "<ele>5</ele>")}${pt("wpt", 2, 2, "<time>2026-01-01T00:00:00Z</time>")}${pt("wpt", 3, 3)}` +
+      `<rte>${pt("rtept", 1, 1, "<ele>1</ele><time>2026-01-01T00:00:00Z</time>")}${pt("rtept", 2, 2)}</rte>` +
+      `<trk><trkseg>${pt("trkpt", 1, 1, "<ele>1</ele>")}${pt("trkpt", 2, 2, "<extensions><ele>9</ele></extensions>")}</trkseg></trk>`;
+    expect(readGpx(gpx(body)).warnings).toEqual([DROPPED(4)]);
+    // An elevation of another namespace does not count, a point of a short line counts, and with no such point there is no warning.
+    expect(readGpx(`<gpx xmlns="${NS}" xmlns:x="urn:other">${pt("wpt", 1, 1, "<x:ele>5</x:ele>")}<rte>${pt("rtept", 1, 1, "<ele>2</ele>")}</rte></gpx>`).warnings).toEqual([SHORT(1), DROPPED(1)]);
+    expect(readGpx(gpx(`${pt("wpt", 1, 1, "<name>A</name>")}`)).warnings).toEqual([]);
   });
 
   test("an element of another namespace with a GPX name is not read", () => {

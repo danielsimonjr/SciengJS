@@ -7,6 +7,9 @@ import { render as mermaidJson } from "../../src/mermaid/backend-json.ts";
 import { render as cadJson } from "../../src/mesh/backend-json.ts";
 import { render as plotJson } from "../../src/plot/backend-json.ts";
 import { render as sysmlJson } from "../../src/sysml/backend-json.ts";
+import { parseSysml } from "../../src/sysml/parse.ts";
+import { sysmlToGraph } from "../../src/sysml/structure.ts";
+import { readSysmlOptions } from "../../src/sysml/views.ts";
 import { FORBIDDEN_CHAR_WARNING } from "../../src/svg/safe.ts";
 import type { InputType } from "../../src/types.ts";
 import type { BackendOutput, WorkerJob } from "../../src/worker/protocol.ts";
@@ -299,13 +302,14 @@ part def Taxi :> Car { attribute fare = 3; }`;
     });
   });
 
-  test("the ibd view gives the root as a group, and each connection with its ports", async () => {
+  test("the ibd view gives the option root, the root as a group, and each connection with its ports", async () => {
     const { value } = await structure(sysmlJson, job("sysml", sysmlSource("ibd-inherited.sysml"), { view: "ibd", root: "RemoteStation" }));
     expect(value).toEqual({
       schema: "graph",
       version: 1,
       source: "sysml",
       diagram: "ibd",
+      root: "RemoteStation",
       directed: false,
       nodes: [
         { id: "part:sensor", label: "sensor : Sensor", kind: "part", members: ["port signal : SignalPort"], line: 6 },
@@ -336,6 +340,10 @@ part def Rig {
   test("the requirements view gives the contains, defined by, specializes and satisfy edges", async () => {
     const { value } = await structure(sysmlJson, job("sysml", sysmlSource("requirements-nested.sysml"), { view: "requirements" }));
     expect(value.diagram).toBe("requirements");
+    // Only the ibd view takes the option root, so only its output has the field, also before the JSON text drops an absent value.
+    expect(Object.hasOwn(value, "root")).toBe(false);
+    const model = parseSysml("part def A;", false);
+    expect(["bdd", "requirements"].map((view) => Object.hasOwn(sysmlToGraph(model, readSysmlOptions({ view })), "root"))).toEqual([false, false]);
     expect(value.nodes).toEqual([
       { id: "req:Safety", label: "Safety", kind: "requirement def", members: ['level = "ASIL B"'], line: 2 },
       { id: "req:BrakeSafety", label: "BrakeSafety", kind: "requirement def", line: 3 },

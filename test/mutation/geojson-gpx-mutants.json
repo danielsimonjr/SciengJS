@@ -487,6 +487,54 @@
       "original": "data.warnings.unshift(...document.warnings);",
       "replacement": "data.warnings.push(...document.warnings);",
       "equivalent": null
+    },
+    {
+      "id": "gpx-62",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (element.children.some((child) => isGpx(child, \"ele\") || isGpx(child, \"time\"))) dropped += 1;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-63",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "isGpx(child, \"ele\") || isGpx(child, \"time\")",
+      "replacement": "isGpx(child, \"ele\")",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-64",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "isGpx(child, \"ele\") || isGpx(child, \"time\")",
+      "replacement": "isGpx(child, \"time\")",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-65",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "isGpx(child, \"ele\") || isGpx(child, \"time\")",
+      "replacement": "child.local === \"ele\" || child.local === \"time\"",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-66",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "  if (dropped > 0) more.push",
+      "replacement": "  if (dropped >= 0) more.push",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-67",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (element.children.some(",
+      "replacement": "if (element.children.every(",
+      "equivalent": null
     }
   ]
 }

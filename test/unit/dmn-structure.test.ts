@@ -132,11 +132,14 @@ describe("dmn to json", () => {
     expect(out.warnings).toEqual(["line 1: the engine draws no table for the logic literalExpression (1 in the file)"]);
   });
 
-  test("the option decision gives the table of that decision and the whole graph", async () => {
+  test("the option decision gives the option, the table of that decision and the whole graph", async () => {
     const value = parse((await renderJson(job(SOURCE, { decision: "approval" }))).bytes);
-    expect(value).toEqual({ schema: "decision", version: 1, source: "dmn", name: "Loan", ...GRAPH, tables: [APPROVAL] });
-    expect(parse((await renderJson(job(SOURCE, { decision: "risk" }))).bytes).tables).toEqual([RISK]);
-    expect(parse((await renderJson(job(SOURCE, { decision: undefined }))).bytes).tables.length).toBe(2);
+    expect(value).toEqual({ schema: "decision", version: 1, source: "dmn", name: "Loan", decision: "approval", ...GRAPH, tables: [APPROVAL] });
+    expect(validate(schema, value)).toEqual([]);
+    const risk = parse((await renderJson(job(SOURCE, { decision: "risk" }))).bytes);
+    expect([risk.decision, risk.tables]).toEqual(["risk", [RISK]]);
+    const all = parse((await renderJson(job(SOURCE, { decision: undefined }))).bytes);
+    expect([Object.hasOwn(all, "decision"), all.tables.length]).toEqual([false, 2]);
     // A key with the value undefined is an absent option.
     expect(parse((await renderJson(job(SOURCE, { view: undefined, decision: "risk" }))).bytes).tables).toEqual([RISK]);
   });

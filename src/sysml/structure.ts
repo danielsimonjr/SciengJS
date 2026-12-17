@@ -113,12 +113,14 @@ function requirements(model: SysmlModel, out: Parts): void {
 
 /**
  * The graph of one view of a parsed model, with the nodes and the edges that the drawing of that view shows. The ibd
- * view has no direction. The option `root` of the ibd view must name a part def, or the function rejects with E_INPUT.
+ * view has no direction. The option `root` of the ibd view must name a part def, or the function rejects with E_INPUT. The
+ * output of the ibd view keeps the option as the field `root`.
  */
 export function sysmlToGraph(model: SysmlModel, options: SysmlOptions): GraphStructure {
   const parts: Parts = { nodes: [], edges: [], groups: [] };
   if (options.view === "bdd") bdd(model, parts);
   else if (options.view === "ibd") ibd(model, options.root!, parts);
   else requirements(model, parts);
-  return { schema: "graph", version: STRUCTURE_VERSION, source: "sysml", diagram: options.view, directed: options.view !== "ibd", ...parts };
+  const root = options.view === "ibd" ? { root: options.root! } : {};
+  return { schema: "graph", version: STRUCTURE_VERSION, source: "sysml", diagram: options.view, ...root, directed: options.view !== "ibd", ...parts };
 }

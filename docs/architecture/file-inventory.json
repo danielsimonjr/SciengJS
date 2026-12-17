@@ -579,7 +579,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 46
+      "loc": 47
     },
     {
       "file": "src/dmn/table.ts",
@@ -831,7 +831,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 105
+      "loc": 110
     },
     {
       "file": "src/geojson/index.ts",
@@ -2217,7 +2217,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 529
+      "loc": 535
     },
     {
       "file": "src/structure/write.ts",
@@ -2287,7 +2287,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 124
+      "loc": 126
     },
     {
       "file": "src/sysml/tokens.ts",
@@ -2448,7 +2448,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 19
+      "loc": 20
     },
     {
       "file": "src/vcd/backend-pdf.ts",
@@ -2504,7 +2504,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 22
+      "loc": 24
     },
     {
       "file": "src/version.ts",
@@ -4471,7 +4471,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 247
+      "loc": 250
     },
     {
       "file": "test/unit/dmn-table.test.ts",
@@ -4653,14 +4653,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 259
+      "loc": 273
     },
     {
       "file": "test/unit/geojson-map-types.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 332
+      "loc": 347
     },
     {
       "file": "test/unit/geojson-project.test.ts",
@@ -5829,7 +5829,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 518
+      "loc": 526
     },
     {
       "file": "test/unit/structure-write.test.ts",
@@ -6151,7 +6151,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 327
+      "loc": 336
     },
     {
       "file": "test/unit/vcd-corpus.test.ts",

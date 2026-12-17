@@ -5449,7 +5449,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of twelve schemas.
+### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
 
 **Exports:**
 - Interfaces:
@@ -7232,7 +7232,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 948 |
 | Subsystems | 39 |
-| Total Lines of Code | 138609 |
+| Total Lines of Code | 138675 |
 | Total Exports | 3007 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |

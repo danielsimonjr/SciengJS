@@ -10,14 +10,14 @@
 |--------|-------|
 | Total Source Files | 379 |
 | Total Test Files | 385 |
-| Source Files with Tests | 290 |
-| Source Files without Tests | 89 |
-| Coverage (raw, direct-import) | **76.5%** |
+| Source Files with Tests | 291 |
+| Source Files without Tests | 88 |
+| Coverage (raw, direct-import) | **76.8%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 89 source files are not directly imported by any test file:
+The following 88 source files are not directly imported by any test file:
 
 ### bpmn/
 
@@ -143,7 +143,6 @@ The following 89 source files are not directly imported by any test file:
 - `src/sysml/backend-pdf.ts`
 - `src/sysml/backend-svg.ts`
 - `src/sysml/index.ts`
-- `src/sysml/structure.ts`
 
 ### tex/
 
@@ -458,10 +457,11 @@ The following 89 source files are not directly imported by any test file:
 | `svg/safe.ts` | `bpmn-svg.test.ts`, `cdf-backends.test.ts`, `chem-draw.test.ts`, `dmn-table.test.ts`, `dxf-draw.test.ts`, `fits-backends.test.ts`, `geojson-draw.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mermaid-xml.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `newick-draw.test.ts`, `structure-json.test.ts`, `structure-write.test.ts`, `svg-animation.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/backend-json.ts` | `structure-json.test.ts` |
 | `sysml/backend-png.ts` | `svg-stage-png.test.ts` |
-| `sysml/parse.ts` | `nesting.test.ts`, `sysml-parse.test.ts`, `sysml-views.test.ts` |
+| `sysml/parse.ts` | `nesting.test.ts`, `structure-json.test.ts`, `sysml-parse.test.ts`, `sysml-views.test.ts` |
 | `sysml/render.ts` | `sysml-bdd-inherited.test.ts`, `sysml-corpus.test.ts`, `sysml-views.test.ts` |
+| `sysml/structure.ts` | `structure-json.test.ts` |
 | `sysml/tokens.ts` | `sysml-parse.test.ts` |
-| `sysml/views.ts` | `sysml-views.test.ts` |
+| `sysml/views.ts` | `structure-json.test.ts`, `sysml-views.test.ts` |
 | `tex/backend-png.ts` | `svg-stage-png.test.ts` |
 | `tex/backend-svg.ts` | `tex-wiring.test.ts` |
 | `tex/bundles.ts` | `tex-fontenc.test.ts`, `tex-latin-modern.test.ts`, `tex-libraries.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-service.test.ts`, `tex-bundle-wiring.test.ts`, `tex-bundles.test.ts`, `tex-core-preload.test.ts`, `tex-libraries.test.ts` |
@@ -826,7 +826,7 @@ The following 89 source files are not directly imported by any test file:
 | `unit/scxml-model.test.ts` | 1 files |
 | `unit/scxml-structure.test.ts` | 4 files |
 | `unit/stage-network.test.ts` | 3 files |
-| `unit/structure-json.test.ts` | 9 files |
+| `unit/structure-json.test.ts` | 12 files |
 | `unit/structure-write.test.ts` | 9 files |
 | `unit/svg-animation.test.ts` | 1 files |
 | `unit/svg-compare.test.ts` | 0 files |

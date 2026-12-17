@@ -12,8 +12,9 @@ import { vcdToStructure } from "./structure.ts";
  * vcd:json pair.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const dump = readVcd(sourceText(request.source), readVcdOptions(request.options));
+  const options = readVcdOptions(request.options);
+  const dump = readVcd(sourceText(request.source), options);
   const sample = sampleVcd(dump);
-  const out = writeStructure(vcdToStructure(dump, sample), request.settings.maxMemoryMb);
+  const out = writeStructure(vcdToStructure(dump, sample, options.signals), request.settings.maxMemoryMb);
   return { bytes: out.bytes, warnings: joinWarnings(sample.warnings, out.warnings) };
 }

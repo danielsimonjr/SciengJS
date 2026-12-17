@@ -17402,7 +17402,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of twelve schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],

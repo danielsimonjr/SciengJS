@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of twelve schemas.
- * The package ships the same twelve schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
+ * The package ships the same thirteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the twelve schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the thirteen schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -59,6 +59,8 @@ export interface GraphStructure {
   name?: string;
   /** `class` or `state` for a Mermaid source, and the view for a SysML source and for a Modelica source. */
   diagram?: string;
+  /** The part def of a SysML ibd view: the value of the option `root`. Each other output has no `root`. */
+  root?: string;
   /** The rank direction of a Mermaid source. */
   direction?: "TB" | "BT" | "LR" | "RL";
   directed: boolean;
@@ -279,6 +281,8 @@ export interface WaveformStructure {
   variables: WaveformVariable[];
   /** The window of the sample: the times from `from` up to, but not including, `to`, with one cell for each `step`. */
   window: { from: number; to: number; step: number };
+  /** The items of the option `signals`, in the order of the option, with no white space at their ends. Absent with no option. */
+  selection?: string[];
   signals: WaveformSignal[];
 }
 
@@ -440,6 +444,8 @@ export interface DecisionStructure {
   source: "dmn";
   /** The name of the definitions, when the file gives one. */
   name?: string;
+  /** The value of the option `decision`: the `id` of the one decision whose table the output holds. Absent with no option. */
+  decision?: string;
   nodes: DecisionNode[];
   edges: DecisionEdge[];
   /** One entry for each decision that has a decision table. */

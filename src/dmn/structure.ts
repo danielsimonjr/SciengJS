@@ -36,11 +36,12 @@ function tableOf(node: DmnNode): DecisionTable {
 
 /**
  * The `decision` schema of one model. The graph is always the whole graph of the file, so the position of a node is
- * the same for each call. With a decision, the table list holds only the table of that decision.
+ * the same for each call. With a decision, the table list holds only the table of that decision, and the
+ * field `decision` holds its `id`.
  */
 export function dmnToStructure(model: DmnModel, decision?: DmnNode): DecisionStructure {
   const nodes = model.nodes.map((node): DecisionNode => ({ ...given("id", node.id), name: node.name, kind: KIND_NAMES[node.kind] }));
   const edges = model.requirements.map((requirement) => ({ source: requirement.from, target: requirement.to, kind: requirement.kind }));
   const holders = decision === undefined ? model.nodes.filter((node) => node.table !== undefined) : [decision];
-  return { schema: "decision", version: STRUCTURE_VERSION, source: "dmn", ...given("name", model.name), nodes, edges, tables: holders.map(tableOf) };
+  return { schema: "decision", version: STRUCTURE_VERSION, source: "dmn", ...given("name", model.name), ...given("decision", decision?.id), nodes, edges, tables: holders.map(tableOf) };
 }
