@@ -1719,6 +1719,7 @@ The owner of the project asked for the feature, so the demand is on record. The 
 - A group with the code 999 is a comment. The reader skips it.
 - `TABLES`: the reader reads the table `LAYER`. A layer has a name (2), a colour number (62) and flags (70). A negative colour number means that the layer is off. Bit 1 of the flags means that the layer is frozen.
 - A layer that an entity names, and that the table does not hold, is a layer with the colour 7.
+- A second entry of a layer in the table replaces the first entry.
 - `BLOCKS`: a block starts with `0 BLOCK`, with its name (2) and its base point (10, 20). The block ends with `0 ENDBLK`. The entities between the two belong to the block.
 - `ENTITIES`: each record is one entity.
 - Each entity can have a layer (8) and a colour (62). The colour 256, and no colour, mean the colour of the layer.
@@ -1738,7 +1739,7 @@ The entities that the engine draws:
 | `INSERT` | 2 block; 10, 20 point; 41, 42 scale; 50 rotation; 70, 71 columns and rows; 44, 45 spacings | the entities of the block |
 | `TEXT` | 1 text; 10, 20 point; 40 height; 50 rotation | one line of text |
 | `MTEXT` | 3 and 1 text parts; 10, 20 point; 40 height; 50 rotation | the lines of the text, below the point |
-| `SPLINE` | 70 flags; 11, 21 fit points; 10, 20 control points | straight lines between the fit points, or between the control points when the entity has no fit point |
+| `SPLINE` | 70 flags; 11, 21 fit points; 10, 20 control points | straight lines between the fit points, or between the control points when the entity has fewer than two fit points |
 
 - A bulge `b` at a vertex makes an arc from that vertex to the next vertex. The included angle of the arc is 4 atan(b). A positive bulge goes counter-clockwise. A bulge of 1 is a half circle.
 - An `ARC` with the same start angle and end angle is a full circle. An `ELLIPSE` with no parameters is a full ellipse.
@@ -1761,6 +1762,9 @@ The entities that the engine draws:
 - The box of the drawing is the box of each drawn curve and of each drawn text. The box of a text is an estimate from its height and its length.
 - The page is white. Each stroke has a width of 1 pixel. The height of a text follows the scale.
 - The colours of the index: 1 red, 2 yellow, 3 green, 4 cyan, 5 blue, 6 magenta, 7 black, 8 grey `#808080`, 9 grey `#c0c0c0`. Index 7 is black because the page is white.
+- An entity of the top level with the colour 0 draws black.
+- The lines of an `MTEXT` are 5/3 of the text height apart. The first line is one text height below the point.
+- The text of an insert takes the scale and the rotation of the insert.
 - The option `layers` is a list of layer names with a comma between the names. The engine then draws only those layers. A name that the drawing does not have rejects with `E_INPUT`.
 
 #### DXF limits and rejections
@@ -1774,7 +1778,7 @@ The reader checks each limit before the layout runs. A source over a limit rejec
 - the entity kinds that the engine does not draw: 64;
 - the characters of one name: 255, and the characters of one text: 4096;
 - the depth of the inserts: 16 blocks;
-- the size of the expansion: 500 000. Each copy of an insert counts 1, each drawn entity counts 1, and each vertex counts 1. The expansion checks the limit while it runs. Thus a small file with nested inserts cannot make a very large drawing.
+- the size of the expansion: 500 000. Each copy of an insert counts 1, each drawn entity counts 1, each vertex counts 1 and each line of a text counts 1. The expansion checks the limit while it runs. Thus a small file with nested inserts cannot make a very large drawing.
 
 The limit `maxSourceBytes` and the time limit of the render apply as for each input. The work of the reader is linear in the length of the source.
 
@@ -1800,6 +1804,8 @@ A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPOR
 - The `svg`, `png`, `webp`, `jpeg` and `pdf` outputs take the options `width`, `height` and `layers`.
 - The `json` output gives the `drawing` schema of section "Structure output". The output takes no option, and it covers each layer.
 - The `drawing` schema holds the units, the header box, the layers, the blocks, the entity counts by kind and the box of the geometry.
+- The entity counts are two lists. The list `entities` has the kinds of the section `ENTITIES` that the engine draws. The list `skipped` has the kinds of the file that the engine does not draw.
+- The box of the geometry is the box after the block expansion. A coordinate that is not finite after the expansion rejects with `E_INPUT`.
 - The call `check` runs the reader and the block expansion. The check gives the line of the first fault.
 
 ### DMN
