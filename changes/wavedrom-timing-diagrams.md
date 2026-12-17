@@ -1,3 +1,0 @@
-kind: Added
-
-The input type `wavedrom` draws a timing diagram of digital signals from a WaveJSON source, to `svg`, `png` and `pdf`. The engine has its own renderer and adds no dependency. The source is strict JSON, and a source with a key that has no quotes rejects with `E_INPUT`. A signal has the keys `name`, `wave`, `data`, `period` and `phase`, and a group holds signals. The wave characters are `0`, `1`, `x`, `z`, `.`, `=`, `2` to `9`, `p`, `n`, `P`, `N`, `h`, `l`, `u`, `d` and the gap. A source over a limit rejects with `E_LIMIT`. A top-level key other than `signal` gives a warning. The subpath `@danielsimonjr/sciengjs/wavedrom` exports the reader and the drawing.

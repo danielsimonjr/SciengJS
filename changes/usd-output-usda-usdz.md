@@ -1,3 +1,0 @@
-kind: Added
-
-The output formats `usda` and `usdz`: a Universal Scene Description file from the mesh stage, as text or as a package. The input types are `cad`, `step`, `iges`, `brep`, `stl` and `glb`. The file is in millimeters with the Z axis up (`metersPerUnit = 0.001`, `upAxis = "Z"`), and a STEP or IGES render follows the option `linearUnit`. The file keeps the colours and the names. The `usdz` package is a ZIP archive with one stored entry, with its data at byte 64. The subpath `@danielsimonjr/sciengjs/mesh` exports `writeUsda` and `writeUsdz`. The engine has 14 output formats and 140 pairs. No one opened a `usdz` output with AR Quick Look on a device.
