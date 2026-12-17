@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "sdf", "sysml", "bpmn", "touchstone", "newick", "vcd", "cad"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "plot", "jcamp", "sdf", "sysml", "bpmn", "touchstone", "newick", "vcd", "cad"] as const satisfies readonly InputType[];
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -96,6 +96,14 @@ const checkSdfSource: StageCheck = async (source, _limits, findings) => {
   }
 };
 
+/** The JCAMP-DX reader reads the source and stops at the first fault. Then the plotter runs, and the check drops its SVG. */
+const checkJcampSource: StageCheck = async (source, _limits, findings) => {
+  const { jcampToFigure } = await import("../plot/jcamp.ts");
+  const { figure } = jcampToFigure(source);
+  const { plotToSvg } = await import("../plot/plotter.ts");
+  findings.warnings.push(...plotToSvg(figure).warnings);
+};
+
 /** The tokenizer, the parser and the name resolver read the source. The parser stops at the first fault. */
 const checkSysmlSource: StageCheck = async (source, _limits, findings) => {
   const { parseSysml } = await import("../sysml/parse.ts");
@@ -139,6 +147,7 @@ const STAGE_CHECKS: Record<(typeof CHECKED_TYPES)[number], StageCheck> = {
   math: checkMathSource,
   plot: checkPlotSource,
   sdf: checkSdfSource,
+  jcamp: checkJcampSource,
   sysml: checkSysmlSource,
   bpmn: checkBpmnSource,
   touchstone: checkTouchstoneSource,

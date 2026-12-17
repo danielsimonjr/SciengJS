@@ -43,6 +43,7 @@ const SVG_SOURCES: [InputType, string][] = [
   ["plot", '{"data":[{"x":[1,2,3],"y":[2,1,3]}]}'],
   ["csv", "t,v\n1,2\n2,1\n3,3"],
   ["tsv", "t\tv\n1\t2\n2\t1\n3\t3"],
+  ["jcamp", "##TITLE=T\n##JCAMP-DX=4.24\n##DATA TYPE=INFRARED SPECTRUM\n##XUNITS=1/CM\n##YUNITS=A\n##FIRSTX=3\n##LASTX=1\n##XFACTOR=1\n##YFACTOR=1\n##NPOINTS=3\n##XYDATA=(X++(Y..Y))\n3 2 1 3\n##END="],
   ["sysml", "part def Vehicle; part def Engine;"],
   ["bpmn", '<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process><task id="a" name="A"/><endEvent id="e"/><sequenceFlow sourceRef="a" targetRef="e"/></process></definitions>'],
   ["touchstone", "# GHz S MA R 50\n1 0.5 10\n2 0.4 20\n3 0.2 40"],

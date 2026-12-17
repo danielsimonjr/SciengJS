@@ -128,15 +128,24 @@ export interface PlotAxis {
   range?: [number, number];
 }
 
-/** The `plot` schema: the output of plot, csv, tsv and touchstone. */
+/** One labelled data record of a JCAMP-DX file: the label as the file writes it, the value and the line. */
+export interface PlotRecord {
+  label: string;
+  value: string;
+  line: number;
+}
+
+/** The `plot` schema: the output of plot, csv, tsv, touchstone and jcamp. */
 export interface PlotStructure {
   schema: "plot";
   version: typeof STRUCTURE_VERSION;
-  source: "plot" | "csv" | "tsv" | "touchstone";
+  source: "plot" | "csv" | "tsv" | "touchstone" | "jcamp";
   title?: string;
   traces: PlotTrace[];
   /** Each axis that a trace uses, then each other axis of the layout. */
   axes: PlotAxis[];
+  /** The labelled data records of a `jcamp` source, in the file order. Absent for each other source. */
+  records?: PlotRecord[];
 }
 
 /**

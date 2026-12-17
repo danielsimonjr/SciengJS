@@ -1,0 +1,13 @@
+##TITLE=Test ketone, electron ionization
+##JCAMP-DX=4.24
+##DATA TYPE=MASS SPECTRUM
+##ORIGIN=the test corpus of the engine $$ no instrument made this file
+##OWNER=public domain
+##XUNITS=M/Z
+##YUNITS=RELATIVE ABUNDANCE
+##NPOINTS=12
+##PEAK TABLE=(XY..XY)
+15,180 27,90 29,45 39,60
+41,120; 42,75; 43,1000; 44,24
+57,15 58,270 59,9 71
+##END=

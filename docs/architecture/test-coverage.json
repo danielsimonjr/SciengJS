@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 219,
-    "totalTestFiles": 277,
-    "testedCount": 173,
+    "totalSourceFiles": 220,
+    "totalTestFiles": 280,
+    "testedCount": 174,
     "untestedCount": 46,
-    "coveragePercent": "79.0",
+    "coveragePercent": "79.1",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 219,
-      "testedActive": 173,
+      "activeFiles": 220,
+      "testedActive": 174,
       "activeUntested": 46,
       "excludedTotal": 0,
-      "percent": "79.0",
+      "percent": "79.1",
       "breakdown": {
         "active_untested": 46
       }
@@ -184,6 +184,7 @@
     "src/plot/backend-json.ts",
     "src/plot/backend-pdf.ts",
     "src/plot/control.ts",
+    "src/plot/jcamp.ts",
     "src/plot/plotter.ts",
     "src/plot/reader.ts",
     "src/plot/structure.ts",
@@ -376,6 +377,7 @@
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/newick-backends.test.ts",
+      "test/unit/plot-jcamp-render.test.ts",
       "test/unit/plot-touchstone-render.test.ts"
     ],
     "src/chem/backend-json.ts": [
@@ -496,6 +498,7 @@
       "test/unit/newick-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/plot-html.test.ts",
+      "test/unit/plot-jcamp-render.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/plot-table-render.test.ts",
@@ -1136,6 +1139,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-table.test.ts",
+      "test/unit/plot-jcamp-render.test.ts",
       "test/unit/plot-table-render.test.ts",
       "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
@@ -1162,6 +1166,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
       "test/unit/options-table.test.ts",
+      "test/unit/plot-jcamp-render.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-table-render.test.ts",
       "test/unit/plot-touchstone-render.test.ts",
@@ -1181,9 +1186,15 @@
       "test/unit/plot-control.test.ts"
     ],
     "src/plot/index.ts": [],
+    "src/plot/jcamp.ts": [
+      "test/unit/plot-jcamp-corpus.test.ts",
+      "test/unit/plot-jcamp.test.ts"
+    ],
     "src/plot/plotter.ts": [
       "test/unit/plot-control.test.ts",
       "test/unit/plot-corpus.test.ts",
+      "test/unit/plot-jcamp-corpus.test.ts",
+      "test/unit/plot-jcamp.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-svg.test.ts",
       "test/unit/plot-table-corpus.test.ts",
@@ -1246,6 +1257,7 @@
       "test/unit/mesh-viewer.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-html.test.ts",
+      "test/unit/plot-jcamp-render.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/plot-registry.test.ts",
       "test/unit/plot-table-render.test.ts",
@@ -2865,6 +2877,21 @@
       "src/core.ts",
       "src/registry.ts",
       "src/browser/pinned.ts"
+    ],
+    "test/unit/plot-jcamp-corpus.test.ts": [
+      "src/plot/jcamp.ts",
+      "src/plot/plotter.ts"
+    ],
+    "test/unit/plot-jcamp-render.test.ts": [
+      "src/check/stages.ts",
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/plot-jcamp.test.ts": [
+      "src/plot/jcamp.ts",
+      "src/plot/plotter.ts"
     ],
     "test/unit/plot-pdf.test.ts": [
       "src/browser/input.ts",

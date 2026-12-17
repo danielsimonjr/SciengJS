@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 92
+- **Potentially unused exports**: 93
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 86
+  - **Referenced in their own module**: 87
   - **Not classified**: 0
 
 ## Caveats
@@ -122,6 +122,7 @@ No other file imports these names, but their own module uses them.
 - `src/raster/index.ts`: `SvgToPngOptions`
 - `src/raster/warnings.ts`: `CoverageTest`
 - `src/registry.ts`: `BackendEntry`
+- `src/structure/types.ts`: `PlotRecord`
 - `src/structure/write.ts`: `StructureOutput`
 - `src/svg/safe.ts`: `SanitizeResult`
 - `src/sysml/backend-pdf.ts`: `render`

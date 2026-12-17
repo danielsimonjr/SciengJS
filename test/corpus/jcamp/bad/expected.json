@@ -1,0 +1,49 @@
+{
+  "y-check.jdx": {
+    "code": "E_INPUT",
+    "line": 13
+  },
+  "dif-step.jdx": {
+    "code": "E_INPUT",
+    "line": 13
+  },
+  "x-check.jdx": {
+    "code": "E_INPUT",
+    "line": 13
+  },
+  "count.jdx": {
+    "code": "E_INPUT",
+    "line": 19
+  },
+  "no-npoints.jdx": {
+    "code": "E_INPUT",
+    "line": 10
+  },
+  "no-end.jdx": {
+    "code": "E_INPUT"
+  },
+  "character.jdx": {
+    "code": "E_INPUT",
+    "line": 12
+  },
+  "link.jdx": {
+    "code": "E_UNSUPPORTED",
+    "line": 3
+  },
+  "blocks.jdx": {
+    "code": "E_UNSUPPORTED",
+    "line": 4
+  },
+  "ntuples.jdx": {
+    "code": "E_UNSUPPORTED",
+    "line": 11
+  },
+  "xypoints.jdx": {
+    "code": "E_UNSUPPORTED",
+    "line": 11
+  },
+  "peak-odd.jdx": {
+    "code": "E_INPUT",
+    "line": 12
+  }
+}

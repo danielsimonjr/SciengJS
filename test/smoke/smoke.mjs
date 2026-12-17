@@ -340,7 +340,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 46) throw new Error("capabilities must report 46 webp and jpeg pairs, got " + images.length);
+if (images.length !== 48) throw new Error("capabilities must report 48 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});
@@ -369,6 +369,16 @@ const csvSvg = await render({ type: "csv", source: "t,v\\n0,1\\n1,3\\n", format:
 if (!new TextDecoder().decode(csvSvg.bytes).includes("<rect")) throw new Error("csv to svg returned no bar");
 const tsvHtml = await render({ type: "tsv", source: "t\\tv\\n0\\t1\\n1\\t3\\n", format: "html", options: { x: "t" } }, {});
 if (!new TextDecoder().decode(tsvHtml.bytes).includes('"y":[1,3]')) throw new Error("tsv to html returned no figure of the table");
+const jcampSource = "##TITLE=Smoke\\n##JCAMP-DX=4.24\\n##DATA TYPE=INFRARED SPECTRUM\\n##XUNITS=1/CM\\n##YUNITS=A\\n##FIRSTX=4000\\n##LASTX=3996\\n##XFACTOR=1\\n##YFACTOR=0.5\\n##NPOINTS=5\\n##XYDATA=(X++(Y..Y))\\n4000@JV\\n3996D\\n##END=\\n";
+const jcampJson = JSON.parse(new TextDecoder().decode((await render({ type: "jcamp", source: jcampSource, format: "json" }, {})).bytes));
+if (jcampJson.traces[0].points !== 5 || jcampJson.axes[0].range[0] !== 4000 || jcampJson.records.length !== 11) throw new Error("jcamp to json returned no spectrum of 5 points with a reversed axis");
+let jcampCheck = "none";
+try {
+  await render({ type: "jcamp", source: jcampSource.replace("3996D", "3996E"), format: "svg" }, {});
+} catch (err) {
+  jcampCheck = err.code + " line " + err.line;
+}
+if (jcampCheck !== "E_INPUT line 13") throw new Error("a bad Y check of a jcamp file must reject with E_INPUT on line 13, got " + jcampCheck);
 let csvCell = "none";
 try {
   await render({ type: "csv", source: "v\\n1\\n=1+1\\n", format: "svg" }, {});

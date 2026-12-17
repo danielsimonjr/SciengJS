@@ -38,6 +38,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   plot: { folders: ["plot"], extension: ".json", expect: SVG },
   csv: { folders: ["csv"], extension: ".csv", expect: SVG },
   tsv: { folders: ["tsv"], extension: ".tsv", expect: SVG },
+  jcamp: { folders: ["jcamp"], extension: ".jdx", expect: SVG },
   smiles: { folders: ["smiles"], extension: ".smiles", expect: SVG },
   mol: { folders: ["mol"], extension: ".mol", expect: SVG },
   sdf: { folders: ["sdf"], extension: ".sdf", expect: SVG },

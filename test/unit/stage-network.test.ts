@@ -49,6 +49,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   plot: () => text("plot/line.json"),
   csv: () => text("csv/quotes.csv"),
   tsv: () => text("tsv/plain.tsv"),
+  jcamp: () => text("jcamp/infrared-difdup.jdx"),
   smiles: () => text("smiles/caffeine.smiles"),
   mol: () => text("mol/ethanol.mol"),
   sdf: () => text("sdf/three.sdf"),

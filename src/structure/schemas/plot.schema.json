@@ -22,7 +22,8 @@
         "plot",
         "csv",
         "tsv",
-        "touchstone"
+        "touchstone",
+        "jcamp"
       ]
     },
     "title": {
@@ -38,6 +39,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/axis"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
       }
     }
   },
@@ -100,6 +107,26 @@
           "items": {
             "type": "number"
           }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "label",
+        "value",
+        "line"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     }

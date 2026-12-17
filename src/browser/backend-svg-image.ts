@@ -21,6 +21,7 @@ export const SVG_BACKENDS: Partial<Record<InputType, () => Promise<SvgBackend>>>
   plot: () => import("../plot/backend-svg.ts"),
   csv: () => import("../plot/backend-svg.ts"),
   tsv: () => import("../plot/backend-svg.ts"),
+  jcamp: () => import("../plot/backend-svg.ts"),
   smiles: () => import("../chem/backend-svg.ts"),
   mol: () => import("../chem/backend-svg.ts"),
   sdf: () => import("../chem/backend-svg.ts"),
