@@ -40,7 +40,7 @@ The model must satisfy these requirements. The research can propose a change to 
 - **R8 Provenance.** Each element can hold its position in the source, for the check mode and for messages.
 - **R9 Opaque content.** The model can carry a source that the engine does not parse, at the level where the engine can use it.
 - **R10 Safety.** The model is safe as an input: limits on size, depth and counts, and a strict check before a stage runs.
-- **R11 Versions.** Each document of the model names its version. A reader refuses a version that it does not know.
+- **R11 Versions.** Each document of the model names its version. A reader refuses a version that it does not know. Section 9 of the [decision record](../../analysis/universal-model/decision.md) refines this rule. After 1.0, a reader knows each version of its own major version from the `minVersion` of the document.
 - **R12 No new runtime dependency** without the approval of the owner.
 
 ## Working hypotheses
