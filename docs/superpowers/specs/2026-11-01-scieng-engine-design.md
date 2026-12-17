@@ -293,6 +293,8 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
+The `json` output and the `./schemas/*` exports are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The label stays until the owner removes it, after the universal model decides the future form of the output.
+
 - Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
