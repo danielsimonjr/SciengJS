@@ -77,7 +77,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 250 |
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 148 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
-| `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
+| `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 139 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 1017 |
 | `src/check/backend.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/check/stages.ts` | @danielsimonjr/sciengjs | src | build-entry | 275 |
@@ -743,7 +743,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/remove-temp-folder.test.ts` | (root) | tests | test | 83 |
 | `test/unit/render-all.test.ts` | (root) | tests | test | 177 |
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 123 |
-| `test/unit/render-cleanup.test.ts` | (root) | tests | test | 119 |
+| `test/unit/render-cleanup.test.ts` | (root) | tests | test | 132 |
 | `test/unit/render-page-config.test.ts` | (root) | tests | test | 29 |
 | `test/unit/render.test.ts` | (root) | tests | test | 174 |
 | `test/unit/review-page.test.ts` | (root) | tests | test | 61 |
@@ -807,7 +807,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/wavedrom-reader.test.ts` | (root) | tests | test | 372 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
 | `test/unit/worker-heap-flags.test.ts` | (root) | tests | test | 120 |
-| `test/unit/worker-reap.test.ts` | (root) | tests | test | 227 |
+| `test/unit/worker-reap.test.ts` | (root) | tests | test | 294 |
 | `test/unit/worker-run.test.ts` | (root) | tests | test | 106 |
 | `test/unit/worker-wasm-limit.test.ts` | (root) | tests | test | 153 |
 | `tools/options-readme.ts` | (root) | tools | tool | 73 |

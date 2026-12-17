@@ -240,11 +240,11 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         // The worker has ended.
       }
     };
-    // On a system with process groups, a helper can leave the group of its browser, so the reap of a job that started a
-    // browser lists the processes that name the job folder too. The parent holds each browser that it started, so the
-    // check of a record of such a browser needs no process listing.
+    // A helper can leave the group of its browser, and on Windows a helper can be outside the tree that the kill walks. So
+    // the reap of a job that started a browser lists the processes that name the job folder too, on each system. The parent
+    // holds each browser that it started, so the check of a record of such a browser needs no process listing.
     const reapDeps = (): Partial<ReapDeps> => ({
-      mustSweep: process.platform !== "win32" && browsers.length > 0,
+      mustSweep: browsers.length > 0,
       ...limits.reapDeps,
       isRecordedBrowser: parentRecordCheck(browsers, limits.reapDeps?.isRecordedBrowser ?? isRecordedBrowser),
     });

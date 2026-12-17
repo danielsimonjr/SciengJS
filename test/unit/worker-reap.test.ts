@@ -204,7 +204,7 @@ describe("runInWorker reaps a browser that the parent started without a process 
           return fake as unknown as Worker;
         },
         reapDeps: {
-          // A system with process groups still sweeps the job folder after the kill, so the listing gives nothing there.
+          // Each system sweeps the job folder after the kill of a browser that started, so the listing gives nothing here.
           listHolding: () => {
             listings++;
             return [];
@@ -219,9 +219,76 @@ describe("runInWorker reaps a browser that the parent started without a process 
     expect(err).toMatchObject({ code: "E_TIMEOUT" });
     expect((err as { cause?: unknown }).cause).toBeUndefined();
     expect(checks).toBe(0);
-    // Windows has no sweep, so the reap of a browser that the parent holds runs no listing at all.
-    if (process.platform === "win32") expect(listings).toBe(0);
+    // The id check needs no listing, but the sweep lists once on each system, also on Windows.
+    expect(listings).toBeGreaterThanOrEqual(1);
     expect(pid).toBeGreaterThan(0);
+    expect(existsSync(folder)).toBe(false);
+  }, 30000);
+});
+
+describe("runInWorker sweeps the job folder on Windows when a browser started", () => {
+  /** Runs the work while `process.platform` says win32, so that the rule of the parent for Windows runs on each system. */
+  async function asWindows<T>(work: () => Promise<T>): Promise<T> {
+    const real = Object.getOwnPropertyDescriptor(process, "platform")!;
+    Object.defineProperty(process, "platform", { ...real, value: "win32" });
+    try {
+      return await work();
+    } finally {
+      Object.defineProperty(process, "platform", real);
+    }
+  }
+
+  test("a helper that the tree kill did not reach and that holds no file of the profile is killed before the render settles", async () => {
+    let folder = "";
+    let pid = 0;
+    const kills: number[][] = [];
+    // The helper names the job folder, as a Chrome utility helper does with --user-data-dir. It runs until a kill names its id.
+    const HELPER = 6161616;
+    let helperRuns = true;
+    const err = await asWindows(() =>
+      rejectionOf(
+        runInWorker(JOB, {
+          timeoutMs: 20000,
+          maxMemoryMb: 512,
+          reapWaitMs: 15000,
+          createWorker: (_entry, data) => {
+            folder = data.jobDir!;
+            folders.push(folder);
+            const fake = new EventEmitter() as EventEmitter & { terminate: () => Promise<number>; postMessage: (event: { kind: string; pid?: number }) => void };
+            fake.terminate = () => Promise.resolve(1);
+            fake.postMessage = (event) => {
+              if (event.kind !== "launched" || event.pid === undefined) return;
+              pid = event.pid;
+              writeFileSync(join(folder, `browser-${pid}.pid`), JSON.stringify({ pid, image: "chrome.exe" }));
+              // The worker exhausts its heap while its browser runs, so the record stays for the reap.
+              setTimeout(() => fake.emit("error", Object.assign(new Error("heap"), { code: "ERR_WORKER_OUT_OF_MEMORY" })), 0);
+            };
+            setTimeout(() => {
+              fake.emit("message", { kind: "launch", id: 0, file: process.execPath, args: ["-e", "setInterval(() => {}, 1000)"], options: { stdio: "ignore", windowsHide: true } });
+            }, 20);
+            return fake as unknown as Worker;
+          },
+          reapDeps: {
+            // The tree kill of Windows ends the browser, but not the helper: the helper was not in the tree when the kill ran.
+            killTrees: (pids) => {
+              kills.push([...pids]);
+              for (const id of pids) {
+                if (id === HELPER) helperRuns = false;
+                else process.kill(id, "SIGKILL");
+              }
+            },
+            // Windows has no process groups, so the wait for the groups ends at once.
+            waitForGroups: async () => [],
+            listHolding: () => (helperRuns ? [{ pid: HELPER, commandLine: `chrome.exe --type=utility --user-data-dir="${folder}\\sciengjs-browser-x"` }] : []),
+          },
+        }),
+      ),
+    );
+    expect(err).toMatchObject({ code: "E_LIMIT" });
+    expect((err as { cause?: unknown }).cause).toBeUndefined();
+    expect(pid).toBeGreaterThan(0);
+    expect(kills).toEqual([[pid], [HELPER]]);
+    expect(helperRuns).toBe(false);
     expect(existsSync(folder)).toBe(false);
   }, 30000);
 });

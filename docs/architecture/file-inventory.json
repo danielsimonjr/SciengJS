@@ -257,7 +257,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 139
     },
     {
       "file": "src/browser/render.ts",
@@ -4919,7 +4919,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 119
+      "loc": 132
     },
     {
       "file": "test/unit/render-page-config.test.ts",
@@ -5367,7 +5367,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 227
+      "loc": 294
     },
     {
       "file": "test/unit/worker-run.test.ts",
