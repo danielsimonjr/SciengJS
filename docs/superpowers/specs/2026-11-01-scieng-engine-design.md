@@ -406,7 +406,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./scxml` | the SCXML mapper, its DOT writer, its graph structure and the SVG render |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
-| `./fits` | the FITS header reader, the image reader, the stretch routines and the PNG writer of a grey image |
+| `./fits` | the FITS header reader, the image reader, the stretch routines, the PNG writer of a grey image, the table reader and the figure of a table |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
 | `./geojson` | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
@@ -431,7 +431,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | plot | (none) | (none) | the plotter, the tick algorithm, the Plotly JSON reader |
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram, and the VCD reader with its sampling |
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
-| fits | (none) | (none) | the FITS reader, the stretch routines and the PNG writer of a grey image |
+| fits | (none) | (none) | the FITS reader, the stretch routines, the PNG writer of a grey image and the table reader |
 | geojson | (none) | (none) | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | markdown | (none) | (none) | the Markdown reader and the document builder, and the notebook reader with its ANSI remover and its image checks |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
@@ -508,7 +508,8 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
 - The formats `webp` and `jpeg` exist for each input type that has `png`. Each such pair needs the browser stage. With no browser, the pair rejects with `E_STAGE_MISSING`.
 - Some pairs get their `png` as a browser screenshot: `html`, `step`, `iges`, `brep`, `cad` and the Mermaid types of the browser. Such a pair captures the same page in the other format.
-- The `fits` pair has its own path: an SVG that holds the PNG of the image. See section "FITS image".
+- The `fits` pair has its own path for an image: an SVG that holds the PNG of the image. See section "FITS image".
+- A table of a `fits` file uses the path of the plot pairs. See section "FITS table".
 - A pair whose `png` comes from the raster stage draws the SVG of its stage first. The browser then shows that SVG on an engine page and captures the box of the diagram.
   - The engine page is the page of the `pdf` pairs. The page has the same Content-Security-Policy, so no script runs and no resource loads.
   - The browser draws text with the fonts of the host, as for `pdf`. The `png` of the raster stage uses the bundled font, so the glyphs can differ.
