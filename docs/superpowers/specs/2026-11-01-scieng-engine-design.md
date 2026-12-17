@@ -2715,14 +2715,18 @@ The reader has its own tokenizer for a subset of the CIF 1.1 syntax. The reader 
 - A tag with no value, a value with no tag and a loop with no tag reject with `E_INPUT` and the line.
 - A loop whose value count is not a multiple of its tag count rejects with `E_INPUT` and the line.
 - A string or a text field with no end rejects with `E_INPUT`. A tag or a value before the first `data_` header rejects too.
-- A second `data_` header gives one warning, and the reader stops there.
+- A second `data_` header gives one warning, and the reader stops there. The name of the first block is the title.
+- A tag that is in the block two times rejects with `E_INPUT`. A loop with tags and no value rejects too, and so does a second loop of atom sites.
+- The values `?` and `.` as bare words tell that the file gives no value. The same text in quotes is a value.
 - A number can have a standard uncertainty in parentheses, such as `5.4307(2)`. The reader drops the parentheses and their digits.
 - The cell: `_cell_length_a`, `_cell_length_b`, `_cell_length_c`, `_cell_angle_alpha`, `_cell_angle_beta` and `_cell_angle_gamma`. An angle that the file does not give is 90 degrees, as in the core dictionary.
 - A length that is not above 0 rejects with `E_INPUT`. An angle outside the range from 0 to 180 rejects too, and so do three angles that make no cell.
-- The atoms are the rows of the loop with `_atom_site_label` or `_atom_site_type_symbol`. The element is the letters at the start of the type symbol. With no type symbol, the element is the letters at the start of the label.
+- The atoms are the rows of the loop with `_atom_site_label` or `_atom_site_type_symbol`. The element is the letters at the start of the type symbol. With no type symbol, or with a type symbol that starts with no letter, the element is the letters at the start of the label.
+- A site with no letter at the start of its type symbol and of its label rejects with `E_INPUT` and the line of its row.
 - When the two letters at the start are not a symbol of the table and the first letter is, the element is the first letter.
 - The position is `_atom_site_fract_x`, `_atom_site_fract_y` and `_atom_site_fract_z`, converted with the cell. A loop with no fractional position uses `_atom_site_Cartn_x`, `_atom_site_Cartn_y` and `_atom_site_Cartn_z`.
 - Fractional positions with no cell length reject with `E_INPUT`. A block with no atom rejects with `E_INPUT`.
+- A position that is not a number rejects with `E_INPUT` and the line of the value. A loop with Cartesian positions and a cell keeps the cell for the drawing.
 - The cell matrix is the standard one. The axis a is along x, and the axis b is in the xy plane. With the cell volume V:
   - x = a u + b cos(gamma) v + c cos(beta) w;
   - y = b sin(gamma) v + c (cos(alpha) - cos(beta) cos(gamma)) / sin(gamma) w;
