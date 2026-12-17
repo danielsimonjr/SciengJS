@@ -64,6 +64,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
 | `dmn` | the DMN XML subset of section "DMN" | json, md | dmn |
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
+| `fits` | a table of a FITS file, see section "FITS table" | svg, html | plot |
+| `fits` | a table of a FITS file | pdf | browser |
 | `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
 | `graphml`, `gexf` | the same sources | pdf | browser |
 | `graphml`, `gexf` | the same sources | json | graph |
@@ -248,7 +250,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `stl`, `glb` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
-| `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an image option, for example an `hdu` that names a table. |
+| `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
 
 #### Diagnostics of a render
 
@@ -2447,8 +2449,9 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 
 - The owner asked for the feature in issue 220, so the demand is recorded. The owner can change each decision of this list.
 - The engine has its own reader in `src/fits`. The stage adds no dependency.
-- This release has two parts. Part 1 is the header reader, the `json` output and the check. Part 2 is an image to `png`, `webp` and `jpeg`.
-- A table to the plot stage is Part 3. Part 3 is not in this release. The `json` output lists a table unit with its cards and its shape.
+- The feature has three parts. Part 1 is the header reader, the `json` output and the check. Part 2 is an image to `png`, `webp` and `jpeg`.
+- Part 3 is a binary table and an ASCII table to the plot stage. The section "FITS table" gives its rules.
+- One input type holds two kinds of content. The selected unit decides the kind of the output. The section "FITS table" gives the selection.
 - The size limit of the source stays `maxSourceBytes`. A file over the limit rejects with `E_LIMIT`, as each source does. So a large survey image is out of reach for now.
 - The engine shows pixels only. The image has no coordinate axes. The reader does not apply the world coordinate system.
 - The default limits of an image come from percentiles of its pixels. The section "FITS image" gives the rule and its cost.
@@ -2517,13 +2520,20 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - `dataBytes` is the byte count of the data, with no padding.
   - `cards` is the list of the cards before `END`. A card has `keyword`, and `value` and `comment` when the card has them.
 - The value of a card is a string, a number or a boolean.
+- A unit of the kind `table` or `bintable` can have the field `columns`. The field is optional, so the version of the schema stays.
+  - `columns` is the list of the columns, in the order of the file. A column has `format`, the value of `TFORMn`.
+  - A column has `name` when the header has `TTYPEn`, and `unit` when the header has `TUNITn`.
+  - A table whose keywords have a fault has no `columns`. The output then has one warning with the fault.
+  - A tile-compressed image has no `columns`.
 - The reader reads no data value for this output. The size checks of the data units apply.
 
 #### FITS check
 
 - `check` reads the file with the same reader as the `json` output. It reads the headers and checks the size of each data unit. It reads no pixel.
 - The reader stops at its first fault, so one call gives one fault. A warning of the reader is a `W_STAGE` diagnostic.
-- The check does not find a fault of an image option, for example an `hdu` that names a table.
+- The check also reads the table keywords of each unit of the kind `table` or `bintable`. The first fault is the fault of the check.
+  - The check does not read the keywords of a tile-compressed image, because the engine does not read that convention.
+- The check does not find a fault of an option, for example an `hdu` or a column name. It reads no value of a table.
 
 #### FITS image
 
@@ -2563,7 +2573,64 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - The SVG goes through the SVG sanitiser. The policy of the page permits a `data:` image and no other resource.
   - The two pairs take each option of the `png` pair, and `quality`. They take no `scale`: one pixel of the file is one pixel of the image in each format.
   - The limits of "WebP and JPEG output" apply. Thus a `webp` side of more than 16383 pixels rejects with `E_LIMIT`.
-- The `png` pair starts no browser and makes no network request.
+- The `png` pair of an image starts no browser and makes no network request.
+
+#### FITS table
+
+- A table is an extension unit with `XTENSION` of `BINTABLE` (a binary table) or `TABLE` (an ASCII table).
+- The pairs `fits` to `svg`, `pdf` and `html` draw one table as a figure of the plot stage. The pairs `png`, `webp` and `jpeg` draw an image or a table.
+- The selection of the content:
+  - The option `hdu` names the unit, from 0. The kind of that unit decides the content.
+  - A table unit with `png`, `webp` or `jpeg` draws as a figure.
+  - An image unit with `svg`, `pdf` or `html` rejects with `E_INPUT`. The message says that the unit is an image.
+  - Without `hdu`, the pairs `svg`, `pdf` and `html` use the first table unit. A file with no table rejects with `E_INPUT`.
+  - Without `hdu`, the pairs `png`, `webp` and `jpeg` use the first image, as before. A file with no image and with a table draws the first table.
+  - A tile-compressed image is not a table for this selection. It rejects with `E_UNSUPPORTED`, as before.
+- The options of a table are `hdu`, `x`, `y`, `type` and `title`, with the rules of the `csv` input. A table has no option `header`.
+  - `x` and `y` name a column by its `TTYPEn` value, or by its number from 1. `y` is one CSV record of names.
+  - Without `y`, the figure shows each column that the stage can draw and that is not the `x` column.
+  - `webp` and `jpeg` of a table take `quality`. No `fits` pair takes `scale`, so the option table of an image stays.
+  - An option of the other kind rejects with `E_INPUT`: for example `stretch` with a table, or `x` with an image.
+  - The check of each option value comes before the read of the file.
+- The table keywords. Each fault rejects with `E_INPUT`, and the message names the unit and the keyword:
+  - `BITPIX` is 8, `NAXIS` is 2 and `GCOUNT` is 1. `PCOUNT` of an ASCII table is 0.
+  - `TFIELDS` is an integer from 0 to 999. `NAXIS1` is the byte count of a row and `NAXIS2` is the row count.
+  - `TFORMn` of a binary table is `rT`: an optional repeat count `r` of 1 by default, and one type letter.
+    - The letters are `L`, `X`, `B`, `I`, `J`, `K`, `A`, `E`, `D`, `C`, `M`, `P` and `Q`. Text after the letter is permitted for `A`, `P` and `Q` only.
+    - The byte counts of one element are 1, 1, 1, 2, 4, 8, 1, 4, 8, 8, 16, 8 and 16. A field of `X` has one byte for each 8 bits.
+    - The repeat count of `P` and `Q` is 0 or 1. The sum of the field widths must be `NAXIS1`.
+  - `TFORMn` of an ASCII table is `Aw`, `Iw`, `Fw.d`, `Ew.d` or `Dw.d`. `TBCOLn` is the first character of the field, from 1.
+    - Each field must end in the row: `TBCOLn` plus `w` less 1 is not more than `NAXIS1`.
+  - `TSCALn` is a number that is not 0. `TZEROn` is a number. `TTYPEn` and `TUNITn` are strings.
+  - `TNULLn` of a binary table is an integer. `TNULLn` of an ASCII table is a string.
+- The column types that a figure can show:
+  - Binary table: the integers `B`, `I`, `J` and `K`, with the repeat count 1. `B` has no sign. Each other integer has a sign.
+  - Binary table: the floating point numbers `E` and `D`, with the repeat count 1.
+  - ASCII table: `I`, `F`, `E` and `D`.
+  - A selected column of another type, or with another repeat count, rejects with `E_INPUT`. The message names the column and its format.
+  - A selected column of the type `P` or `Q` rejects with `E_UNSUPPORTED`. The engine does not read the heap.
+  - A `K` column with a stored value that is not a safe integer rejects with `E_UNSUPPORTED`. The message names the column.
+- The values. All binary values are big-endian.
+  - The physical value is `TZEROn` plus `TSCALn` times the stored value.
+  - A field of an ASCII table is a decimal number with blanks before it or after it. An exponent has the letter `E` or `D`.
+    - A field of `F`, `E` or `D` with no decimal point has an implied point: the last `d` digits are the fraction.
+    - A field that is not such a number rejects with `E_INPUT`. The message names the row and the column.
+  - A missing value is: a stored integer equal to `TNULLn`, a NaN, a blank ASCII field, or an ASCII field equal to `TNULLn`.
+  - A value that is not finite after the scaling is also a missing value.
+- The figure:
+  - Each `y` column gives one trace with the column name. A column with no `TTYPEn` has the name `column N`.
+  - Without `x`, the horizontal value is the row number from 1.
+  - An axis title is the column name, with the `TUNITn` value in parentheses when the header has it. The vertical axis has a title when the figure has one trace.
+  - A point with a missing `x` or `y` value is dropped from its trace. The figure gets one warning with the count of the dropped points.
+  - A bar figure drops the row from each trace, so that the bars stay in groups.
+  - A trace with no point left rejects with `E_INPUT`. A table with no row rejects with `E_INPUT`.
+- Limits. Each limit rejects before an array of values exists:
+  - The reader of the units checks the data size against the byte length of the file.
+  - A table of more than 100000 rows rejects with `E_LIMIT`. The number is the row limit of the `csv` input.
+  - More than 1000000 points in the selected `y` columns rejects with `E_LIMIT`. A bar figure of more than 5000 bars rejects with `E_LIMIT`.
+- The backend gives the figure to the plot backends as the JSON text of a `plot` source. So each rule of the plot stage applies to the figure.
+- A `png` of a table uses the raster stage. A `webp`, a `jpeg` and a `pdf` of a table use the browser stage, as the plot pairs do.
+- The owner can change these decisions: the default of `y`, the point limit, the rule for a bar figure, and no `scale` for a table.
 
 ### HTML
 
