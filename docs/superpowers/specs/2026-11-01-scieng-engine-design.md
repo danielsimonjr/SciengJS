@@ -1180,7 +1180,7 @@ A node is a named point of a signal. An edge is a line between two nodes, with a
 - The character `.` gives no node. A letter or a digit of ASCII gives a node with that name. The node is at the start of that cell, at the mid height of the row.
 - A node text can have one character more than the wave. That last character gives a node at the end of the last cell.
 - A lower-case letter is a hidden node: the diagram draws no label for it. An upper-case letter or a digit draws its name above the wave, on the right of the node.
-- The name of a node is one character. The same name two times in one source rejects with `E_INPUT`. The message names the two signals and the two positions, from 1.
+- The name of a node is one character. Thus a source has 62 nodes at most, and the nodes need no other limit. The same name two times in one source rejects with `E_INPUT`. The message names the two signals and the two positions, from 1.
 - `edge` is a top-level key. Its value is a list of texts of the form `<from><shape><to>`, then optionally one blank and a label.
 - `<from>` is the first character of the text and `<to>` is the last character before the first blank. Each is the name of a node.
 - The characters between them are the shape. The reader knows these 28 shapes and no other:
@@ -1231,7 +1231,6 @@ Decisions that the owner can change:
 
 The reader checks these limits also, and a source over one of them rejects with `E_LIMIT`:
 
-- the nodes of all signals together: 512;
 - the edges: 256;
 - the characters of one edge text, of one `head.text` and of one `foot.text`: 256.
 
