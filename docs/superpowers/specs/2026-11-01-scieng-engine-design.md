@@ -2688,15 +2688,18 @@ The owner can change each of these decisions.
 - The reader reads the fixed columns of the classic PDB format. The record name is in columns 1 to 6.
 - `ATOM` and `HETATM`: the serial number is in columns 7 to 11, and the atom name is in columns 13 to 16.
 - The alternate location is in column 17, and the residue name is in columns 18 to 20. The x, y and z values are in columns 31 to 38, 39 to 46 and 47 to 54.
-- The element is in columns 77 and 78. When these columns are blank or absent, the element comes from the atom name:
+- The element is in columns 77 and 78. Text there that is not one or two letters rejects with `E_INPUT`. When these columns are blank or absent, the element comes from the atom name:
   - when column 13 is a blank or a digit, the element is the letter in column 14;
   - when column 13 is a letter and the record is `HETATM`, the element is the two letters of columns 13 and 14. This rule needs a symbol of the table;
-  - in each other case, the element is the letter in column 13. Thus `CA` in an `ATOM` record is a carbon, and `HG11` is a hydrogen.
+  - in each other case, the element is the letter in column 13. Thus `CA` in an `ATOM` record is a carbon, and `HG11` is a hydrogen;
+  - a name with no letter in these columns rejects with `E_INPUT`.
 - The reader keeps an atom whose alternate location is blank or `A`. The reader drops each other alternate location.
 - An `ATOM` or `HETATM` line shorter than 54 columns rejects with `E_INPUT` and the line. A coordinate field that is not a decimal number rejects too.
 - `CONECT`: the serial number of an atom is in columns 7 to 11. Up to four bonded atoms follow in columns 12 to 16, 17 to 21, 22 to 26 and 27 to 31. A line shorter than 11 columns rejects with `E_INPUT`.
 - A `CONECT` record gives explicit bonds. A serial number that names no kept atom gives one warning, and the reader ignores that bond. The reader keeps one bond for each pair of atoms.
-- `MODEL` and `ENDMDL`: the reader reads the atoms of the first model only. A second `MODEL` record gives one warning.
+- A serial number field that is not an integer rejects with `E_INPUT`. More than 16 explicit bonds for each atom, as a mean, reject with `E_LIMIT`.
+- Two atoms with the same serial number: the first atom has the number.
+- `MODEL` and `ENDMDL`: the reader reads the atoms of the first model only. The reader reads no atom after the first `ENDMDL` record. A second `MODEL` record gives one warning.
 - `END` stops the reader. The first lines of `TITLE` give the title. The reader ignores each other record.
 - A file with no atom rejects with `E_INPUT`.
 
@@ -2739,8 +2742,10 @@ The reader has its own tokenizer for a subset of the CIF 1.1 syntax. The reader 
 - The search puts the atoms in a uniform grid of cells. The edge of a cell is the longest possible bond of the atoms, and not less than 2.
 - The search compares an atom only with the atoms of its cell and of the 26 cells around it. Thus the time is linear in the atom count for matter of a real density.
 - The search counts its comparisons. More than 1500 comparisons for each atom reject with `E_LIMIT`, so a file with all atoms at one point cannot take quadratic time.
+- More than 16 computed bonds for each atom, as a mean, reject with `E_LIMIT`. This limit stops a bond list that grows faster than the atom count.
 - A test counts the comparisons of a random cloud of constant density at two sizes, 8 times apart. The large size costs not more than 9 times the comparisons of the small size.
-- PDB: the explicit bonds of the `CONECT` records are kept. A computed bond is kept only when its two atoms have no explicit bond.
+- PDB: the explicit bonds of the `CONECT` records are kept. A computed bond is kept when one of its two atoms, or each of them, has no explicit bond.
+- Thus an atom of a ligand, whose bonds are all explicit, gets no computed bond to an atom of the same ligand. A residue atom with one explicit bond keeps its computed bonds.
 - The bond list holds the explicit bonds first, then the computed bonds.
 
 #### The molecule mesh
