@@ -62,6 +62,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `xyz`, `pdb`, `cif` | atom positions, see section "Molecules and crystals: XYZ, PDB and CIF" | html, png, glb, json | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
 | `scxml` | the State Chart XML subset of section "SCXML" | svg, png, pdf, json | graph |
+| `cmmn` | the CMMN 1.1 XML subset of section "CMMN" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
 | `dxf` | one ASCII DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
@@ -98,7 +99,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "cmmn" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
@@ -194,6 +195,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | DMN mapper | the line of the element that the message names | the position of the `<` of that element. A fault of the option `decision` or `view` has no position. |
 | GraphML reader and GEXF reader | the line of the element that the message names | the position of the `<` of that element. A fault of the XML text has the position that the XML reader gives. A limit of a layout engine and a fault of an option have no position. |
 | SCXML mapper | the line of the element that the message names. A bad target gives the line of its `transition`. | the `<` of that element. An error of the XML reader has the position that the BPMN row gives. |
+| CMMN mapper | the line of the element that the message names. A bad reference gives the line of the element that holds the reference. | the `<` of that element. An error of the XML reader has the position that the BPMN row gives. |
 | Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
 | TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
 | TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
@@ -239,6 +241,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
 | `bpmn` | The XML reader, the BPMN mapper and the reader of the positions, with no layout. | One. The reader stops at the first fault. | A warning that only the layout or the SVG writer gives. |
 | `scxml` | The XML reader and the SCXML mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
+| `cmmn` | The XML reader and the CMMN mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
 | `dxf` | The reader of the DXF groups and the block expansion, with no layout. | One. The reader stops at the first fault. | A fault of the option `layers`, and a drawing with no entity to draw. |
@@ -282,7 +285,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `geojson`, `wkt`, `gpx`, `scxml`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -294,7 +297,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 
 | Schema | Inputs | Content |
 |---|---|---|
-| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf`, `scxml` | `directed`, `nodes`, `edges` and `groups` |
+| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf`, `scxml`, `cmmn` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
 | `plot` | `plot`, `csv`, `tsv`, `touchstone`, `jcamp` | `traces` and `axes`; for `jcamp`, also `records` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
@@ -427,6 +430,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./vcd` | the VCD reader, the sampling of a window and the SVG render through the WaveDrom stage |
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
 | `./scxml` | the SCXML mapper, its DOT writer, its graph structure and the SVG render |
+| `./cmmn` | the CMMN mapper, its DOT writer, its graph structure and the SVG render |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dxf` | the DXF reader, the block expansion, the arc geometry and the SVG writer of the drawing |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
@@ -445,7 +449,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 
 | Stage | Borrowed engine | Licence | What the engine writes |
 |---|---|---|---|
-| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML, GEXF and SCXML into DOT |
+| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML, GEXF, SCXML and CMMN into DOT |
 | math | `@mathjax/src` 4.x | Apache-2.0 | the request wrapper and the SVG clean-up |
 | tex | the engine compiles `tex.web` (the TeX program source) with `etex.ch` to WASM | `tex.web` and `etex.ch`: the licences of their authors; the TeX packages: LPPL; the outline fonts: OFL or GFL (see "tex") | the Pascal to WASM compiler, the change files, the WASM host functions, the format build, the bundle manager, the package detection, the DVI to SVG converter with glyph paths |
 | mesh | `occt-import-js` (OpenCascade, WASM); `manifold-3d` | LGPL-2.1; Apache-2.0 | the CSG document reader, the glTF, STL and 3MF writers, the Three.js viewer page |
@@ -1702,6 +1706,127 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - A transition with no target is an edge from its state to the same state, with the attribute `targetless` of the value `true`.
   - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
 - The check mode runs the XML reader and the mapper with its reference checks. It draws nothing.
+
+### CMMN
+
+- The input type `cmmn` takes one file of case models as XML text. The format is Case Management Model and Notation (CMMN) 1.1 of the OMG. The outputs are `svg`, `png`, `pdf` and `json`.
+- The engine draws the case plan model of the first case. The engine never runs a case, never evaluates an expression of the file and never evaluates a condition of a sentry.
+- Decisions of this increment. The owner can change each decision:
+  - The owner asked for the feature. That request is the record of the demand.
+  - The strict XML reader (section "The XML reader") reads the file. Thus each rejection and each limit of that reader applies.
+  - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
+  - The graph stage sets the layout. The engine does not read the positions of the `CMMNDI` part of the file.
+  - The graph stage cannot put a shape on the border of another shape. Thus the diamond of a criterion is the head of its arrow, which touches the border of the element.
+  - Each marker is ASCII text, because the raster stage has one font with no symbol glyphs.
+  - One stage has one plan item at most. A second plan item of the same stage rejects, because the drawing would show the content of the stage two times.
+  - The engine reads CMMN 1.1 only. A file in the namespace of CMMN 1.0 rejects.
+  - The planning table and each discretionary item are out of scope.
+- The mapper (`src/cmmn/model.ts`) reads the element tree and checks each reference. The DOT writer (`src/cmmn/dot.ts`) writes DOT. The graph stage draws the DOT, so the SVG goes through `sanitizeSvg`.
+- The mapper compares the namespace URI and the local name of an element, and never the prefix. The namespace is `http://www.omg.org/spec/CMMN/20151109/MODEL`.
+- No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
+
+#### The CMMN subset
+
+- The root element must be `definitions` in the namespace of CMMN 1.1. Any other root rejects with `E_INPUT`.
+- The mapper reads the first `case` of the root. A file with more cases gives one warning with the count.
+- The case must hold one `casePlanModel`. The mapper reads each `caseFileItem` of the `caseFileModel`, also a case file item in a `children` element.
+- The case plan model and each `stage` element hold plan items, sentries and definitions. A definition is one of the element kinds of the table below, or a `stage`.
+- A `planItem` is one drawn element. Its `definitionRef` names its definition, and the definition gives the kind.
+- The mapper reads these elements:
+
+| Element | Drawing |
+|---|---|
+| `casePlanModel` | a cluster with the name, around each other element |
+| a plan item of a `stage` that holds a drawn plan item | a cluster with the name, around the plan items of the stage |
+| a plan item of a `stage` with no plan item | an octagon with the name |
+| a plan item of a `task` | a box with round corners and the name |
+| a plan item of a `humanTask`, `processTask`, `caseTask` or `decisionTask` | the same box, with the row `<<human>>`, `<<process>>`, `<<case>>` or `<<decision>>` above the name |
+| a plan item of a `milestone` | an oval with the name |
+| a plan item of an `eventListener` | a double circle, with the name next to it |
+| a plan item of a `timerEventListener` or a `userEventListener` | a double circle with the letter `T` or `U`, with the name next to it |
+| `caseFileItem` | a note shape with the name, in the cluster of the case plan model |
+| each on part of the sentry of an `entryCriterion` or an `exitCriterion` | a dashed arrow from the source of the on part to the element with the criterion |
+
+- The name of a plan item is its `name`. Without that attribute, the name is the `name` of its definition. Without the two, the element has no name.
+- The name of the case plan model is its `name`. Without that attribute, the name is the `name` of the case.
+- A plan item of a stage puts the plan items of that stage inside its cluster. The position of the `stage` element in the file does not change the drawing.
+- A stage that no plan item names is not in the drawing, and its plan items are not in the drawing. One warning gives the count of such stages.
+- A plan item holds each `entryCriterion` and each `exitCriterion` of the element. The case plan model holds `exitCriterion` elements only.
+- The `sentryRef` of a criterion names a `sentry`. A sentry holds `planItemOnPart` elements, `caseFileItemOnPart` elements and one `ifPart` at most.
+  - The `sourceRef` of a `planItemOnPart` names a plan item. The `sourceRef` of a `caseFileItemOnPart` names a case file item.
+  - The text of the `standardEvent` child of an on part is the event of the arrow.
+  - The text of the `condition` child of the `ifPart` is the condition of the sentry.
+- The arrow of an entry criterion has an empty diamond at its head. The arrow of an exit criterion has a filled diamond at its head.
+- The label of an arrow is the event, then the condition in square brackets, for example `complete [amount > 100]`. An arrow with neither has no label.
+  - The condition is text only. A test holds that the text of a condition and of a rule changes no output except the label.
+  - The mapper changes each sequence of blanks and line ends of an event or a condition to one space.
+- A sentry with two on parts gives two arrows to the same element, each with its diamond. The `json` output names the sentry of each arrow.
+- A criterion of a sentry with no on part has a short arrow from a small point to the element. The arrow has the diamond and the condition.
+- An on part whose source is not in the drawing gives no arrow. One warning gives the count of such on parts.
+- The mapper checks the `exitCriterionRef` of a `planItemOnPart`. That reference must name an exit criterion of the case. The drawing does not show the reference.
+- The markers of an element are one row below its name. The markers are ASCII text:
+
+| Marker | Meaning | Source |
+|---|---|---|
+| `!` | required | a `requiredRule` in the item control |
+| `#` | repetition | a `repetitionRule` in the item control |
+| `\|>` | manual activation | a `manualActivationRule` in the item control |
+| `[]` | auto complete | the attribute `autoComplete` of the stage or of the case plan model, with the value `true` or `1` |
+
+- The item control of a plan item is its `itemControl` child. Without that child, the item control is the `defaultControl` child of its definition.
+  - The mapper reads only the presence of a rule. The mapper never reads the condition of a rule, so its text reaches no output.
+- The mapper ignores these children of a stage or of the case plan model with no warning: `documentation`, `extensionElements` and `defaultControl`.
+- Each other kind of element in a stage or in the case plan model gives one warning. The warning names the kind, the count and the first line.
+  - Examples are a `planningTable` and an element of a tool in another namespace.
+- The mapper reads no child of a task, a milestone or a listener, except `defaultControl`. Thus no expression of such an element reaches an output.
+- The drawing goes from the top to the bottom.
+- An arrow that starts or ends at a cluster stops at the border of the cluster.
+  - Graphviz cannot stop an arrow at the border of a cluster that holds the other end of the arrow. Such an arrow ends at a small point inside the cluster.
+- Each name and each label of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string. The DOT identifiers are numbers of the engine, never text of the file.
+
+#### CMMN limits and rejections
+
+- Each rejection below gives `E_INPUT` with the line and the column of the element:
+  - a root that is not `definitions` in the namespace of CMMN 1.1;
+  - a file with no `case`, a case with no `casePlanModel`, and a case with two `casePlanModel` elements;
+  - a case with no plan item in its case plan model and no case file item;
+  - an `id` that two elements of the case share, an empty `id`, and an `id` that holds a blank;
+  - a plan item with no `definitionRef`, and a `definitionRef` that names no definition of the case;
+  - a second plan item of one stage, and a stage that holds a plan item of itself, also through other stages;
+  - a criterion with no `sentryRef`, and a `sentryRef` that names no sentry of the case;
+  - an on part with no `sourceRef`, and a `sourceRef` that names no plan item or no case file item of the case;
+  - an `exitCriterionRef` that names no exit criterion of the case;
+  - a sentry with two `ifPart` elements;
+  - an `autoComplete` value that is not `true`, `false`, `1` or `0`.
+- The mapper reads the `id` of the case plan model and of each plan item, definition, sentry, criterion, on part and case file item.
+- The limits are constants of the mapper (`MAX_CMMN_ITEMS`, `MAX_CMMN_ARROWS`, `MAX_CMMN_ID` and `MAX_CMMN_LABEL`). Each limit rejects with `E_LIMIT`, the line and the column, before the graph stage runs:
+  - 500 items in one case, where each plan item and each case file item counts;
+  - 1000 arrows in one case, where each arrow of the drawing counts;
+  - 256 characters in an `id`;
+  - 256 characters in a name, in an event and in a condition.
+- The mapper counts an item before it makes the record of the item. The mapper counts an arrow before it makes the record of the arrow.
+- The XML reader bounds the nesting of the elements at `MAX_NESTING` open elements, see invariant I3.
+- A chain of stages through plan items can be deeper than the nesting of the file. The mapper rejects a chain deeper than `MAX_NESTING` stages with `E_LIMIT`.
+- A stage that holds a plan item of itself rejects before the mapper walks the stages. Thus a cycle of references cannot make a loop.
+- The time limit of the render bounds the layout of the graph stage.
+
+#### CMMN outputs
+
+- The `cmmn` pairs take no option, except `scale` for the `png` output, as for the `bpmn` input.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `json` output is the `graph` schema with the source `cmmn`, the diagram `case` and the direction `TB`:
+  - The case plan model, each drawn plan item and each case file item is a node. A node has its `id`, its name as the label, its kind and its line.
+  - The kind is `casePlanModel`, `caseFileItem` or the element name of the definition, for example `humanTask`.
+  - An element with no `id` has the id `[item N]`, where N is its number in the order of the drawing.
+  - The attributes of a node hold `required`, `repetition`, `manualActivation` and `autoComplete` with the value `true`, when the element has the marker.
+  - The attributes of a node also hold `definition`, the id of the definition, when the definition has an id.
+  - The case plan model and each stage with a drawn plan item is also a group with the same id. The group holds each node inside it.
+  - Each arrow of an on part is an edge with the kind `entry` or `exit`, its label and the line of its criterion. The attributes hold `event` and `condition` when the file gives them.
+  - The attributes of an edge hold `sentry`, the id of the sentry, when the sentry has an id.
+  - A criterion of a sentry with no on part is an edge from its element to the same element. Its attribute `onPart` has the value `none`.
+  - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
+- The check mode runs the XML reader and the mapper with its reference checks. It draws nothing.
+- Left for later: the positions of the `CMMNDI` part. A drawing at the positions of the file needs an own layout and an own SVG writer, because the graph stage sets each position itself.
 
 ### Newick
 
@@ -3510,6 +3635,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - MathML: the same XML reader bounds the open elements. The checker walks the tree with an explicit stack.
   - GraphML and GEXF: the same XML reader, so the same limit. The readers and the DOT writer walk a tree that is not deeper than that limit.
   - SCXML: the same XML reader bounds the depth. Thus the nesting of the states is not deeper than the bound.
+  - CMMN: the same XML reader bounds the depth of the file. The mapper bounds a chain of stages through plan items at the same number.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
@@ -3530,6 +3656,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - The sampling reads each kept change one time and each cell one time.
   - A test counts the steps of a header and of a list of changes at two sizes, 8 times apart. The large size costs not more than 8 times the steps of the small size.
 - SCXML: the mapper (`src/scxml/model.ts`) reads each element of the tree one time. A map gives the state of an id in one step.
+- CMMN: the mapper (`src/cmmn/model.ts`) reads each element of the case one time. A map gives the element of an id in one step.
   - A state has the range of the keys inside it, so the check of an initial state costs one step.
   - The group lists of the `json` output hold a node one time for each state around it. The state limit and the nesting limit bound that count.
 - BPMN and DMN: the XML reader (`src/xml/strict.ts`) goes forward only and adds each character that it reads to the step count of `src/scan-work.ts`.
