@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "vcd", "cad", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "cad", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -137,6 +137,12 @@ const checkNewickSource: StageCheck = async (source) => {
   readNewick(source);
 };
 
+/** The WaveJSON reader reads the source. The reader stops at the first fault. The check draws nothing. */
+const checkWavedromSource: StageCheck = async (source, _limits, findings) => {
+  const { readWaveJson } = await import("../wavedrom/reader.ts");
+  findings.warnings.push(...readWaveJson(source).warnings);
+};
+
 /** The VCD reader and the sampling of the default window read the source. The reader stops at the first fault. The check draws nothing. */
 const checkVcdSource: StageCheck = async (source, _limits, findings) => {
   const { readVcd } = await import("../vcd/reader.ts");
@@ -191,6 +197,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   bpmn: checkBpmnSource,
   touchstone: checkTouchstoneSource,
   newick: checkNewickSource,
+  wavedrom: checkWavedromSource,
   vcd: checkVcdSource,
   dmn: checkDmnSource,
   graphml: checkNetworkSource("graphml"),

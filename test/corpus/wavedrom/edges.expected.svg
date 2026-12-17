@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="260" viewBox="0 0 380 260">
+<rect width="380" height="260" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="50" y="0" width="320" height="260"/></clipPath><pattern id="wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M3 0V6" stroke="#888" stroke-width="1.5"/></pattern></defs>
+<path d="M50 10V250M90 10V250M130 10V250M170 10V250M210 10V250M250 10V250M290 10V250M330 10V250M370 10V250" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="40" y="34" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="40" y="74" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">req</text>
+<text x="40" y="114" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">ack</text>
+<text x="40" y="154" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">data</text>
+<text x="40" y="234" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">mark</text>
+<g clip-path="url(#wd-clip)">
+<path d="M50 40L50 20L70 20L70 40L90 40L90 20L110 20L110 40L130 40L130 20L150 20L150 40L170 40L170 20L190 20L190 40L210 40L210 20L230 20L230 40L250 40L250 20L270 20L270 40L290 40L290 20L310 20L310 40L330 40L330 20L350 20L350 40L370 40" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 80L127 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M127 80L133 60L247 60" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M247 60L253 80L370 80" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 120L207 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M207 120L213 100L287 100" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M287 100L293 120L370 120" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="50,140 167,140 170,150 167,160 50,160" fill="url(#wd-hatch)"/>
+<path d="M50 140L167 140L170 150M50 160L167 160L170 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="170,150 173,140 287,140 290,150 287,160 173,160" fill="#fff"/>
+<path d="M170 150L173 140L287 140L290 150M170 150L173 160L287 160L290 150" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="230" y="154" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">word</text>
+<polygon points="290,150 293,140 370,140 370,160 293,160" fill="url(#wd-hatch)"/>
+<path d="M290 150L293 140L370 140M290 150L293 160L370 160" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M50 240L370 240" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+<path d="M90 30L130 70" fill="none" stroke="#0041c4"/>
+<path d="M170 30C198 30 182 110 210 110" fill="none" stroke="#0041c4"/>
+<polygon points="210,110 202,113.5 202,106.5" fill="#0041c4"/>
+<path d="M130 70C158 70 170 150 170 150" fill="none" stroke="#0041c4"/>
+<polygon points="170,150 165.35,142.61 172.27,141.57" fill="#0041c4"/>
+<path d="M250 70C250 70 262 110 290 110" fill="none" stroke="#0041c4"/>
+<path d="M210 110L290 110L290 150" fill="none" stroke="#0041c4"/>
+<polygon points="290,150 286.5,142 293.5,142" fill="#0041c4"/>
+<path d="M290 110L290 230L330 230" fill="none" stroke="#0041c4"/>
+<path d="M170 150L290 150" fill="none" stroke="#0041c4"/>
+<polygon points="170,150 178,146.5 178,153.5" fill="#0041c4"/>
+<polygon points="290,150 282,153.5 282,146.5" fill="#0041c4"/>
+<path d="M90 230L130 230L170 230" fill="none" stroke="#0041c4"/>
+<polygon points="90,230 98,226.5 98,233.5" fill="#0041c4"/>
+<polygon points="170,230 162,233.5 162,226.5" fill="#0041c4"/>
+<path d="M170 230C226 230 194 230 250 230" fill="none" stroke="#0041c4"/>
+<polygon points="170,230 178,226.5 178,233.5" fill="#0041c4"/>
+<polygon points="250,230 242,233.5 242,226.5" fill="#0041c4"/>
+<path d="M250 230L290 230L330 230" fill="none" stroke="#0041c4"/>
+<path d="M130 70C214 70 250 70 250 70" fill="none" stroke="#0041c4"/>
+<polygon points="130,70 138,66.5 138,73.5" fill="#0041c4"/>
+<path d="M90 30C90 30 90 230 90 230" fill="none" stroke="#0041c4"/>
+<polygon points="90,30 93.5,38 86.5,38" fill="#0041c4"/>
+<text x="174" y="139" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">G</text>
+<text x="294" y="139" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">H</text>
+<text x="94" y="219" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">1</text>
+<text x="174" y="219" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">2</text>
+<text x="254" y="219" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">3</text>
+<text x="334" y="219" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">4</text>
+<rect x="170.75" y="62.5" width="38.5" height="15" fill="#fff"/>
+<text x="190" y="74" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">t_ack</text>
+<rect x="254" y="102.5" width="32" height="15" fill="#fff"/>
+<text x="270" y="114" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">hold</text>
+<rect x="178.25" y="142.5" width="103.5" height="15" fill="#fff"/>
+<text x="230" y="154" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">valid &lt;1&gt; &amp; &quot;2&quot;</text>
+<rect x="114" y="222.5" width="32" height="15" fill="#fff"/>
+<text x="130" y="234" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">step</text>
+</svg>

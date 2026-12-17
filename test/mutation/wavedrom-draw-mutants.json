@@ -308,8 +308,8 @@
       "id": "wd-39",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const cell = row.period * COLUMN;",
-      "replacement": "const cell = COLUMN;",
+      "original": "const cell = row.period * column;",
+      "replacement": "const cell = column;",
       "equivalent": null
     },
     {
@@ -332,24 +332,24 @@
       "id": "wd-42",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "laneX + (index * row.period - row.phase) * COLUMN;",
-      "replacement": "laneX + (index * row.period + row.phase) * COLUMN;",
+      "original": "laneX + (index * row.period - row.phase) * column;",
+      "replacement": "laneX + (index * row.period + row.phase) * column;",
       "equivalent": null
     },
     {
       "id": "wd-43",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "laneX + (index * row.period - row.phase) * COLUMN;",
-      "replacement": "laneX + (index - row.phase) * COLUMN;",
+      "original": "laneX + (index * row.period - row.phase) * column;",
+      "replacement": "laneX + (index - row.phase) * column;",
       "equivalent": null
     },
     {
       "id": "wd-44",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "laneX + (index * row.period - row.phase) * COLUMN;",
-      "replacement": "laneX + (index - row.phase) * row.period * COLUMN;",
+      "original": "laneX + (index * row.period - row.phase) * column;",
+      "replacement": "laneX + (index - row.phase) * row.period * column;",
       "equivalent": null
     },
     {
@@ -556,24 +556,24 @@
       "id": "wd-70",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "if (run.label !== undefined) out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, run.label));",
-      "replacement": "if (run.label !== undefined) out.push(text(x0, lane.mid + BASELINE, \"middle\", LABEL_SIZE, run.label));",
+      "original": "if (label !== \"\") out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, label));",
+      "replacement": "if (label !== \"\") out.push(text(x0, lane.mid + BASELINE, \"middle\", LABEL_SIZE, label));",
       "equivalent": null
     },
     {
       "id": "wd-71",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "if (run.label !== undefined) out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, run.label));",
-      "replacement": "if (run.label !== undefined) out.push(text((x0 + x1) / 2, lane.mid, \"middle\", LABEL_SIZE, run.label));",
+      "original": "if (label !== \"\") out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, label));",
+      "replacement": "if (label !== \"\") out.push(text((x0 + x1) / 2, lane.mid, \"middle\", LABEL_SIZE, label));",
       "equivalent": null
     },
     {
       "id": "wd-72",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "if (run.label !== undefined) out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, run.label));",
-      "replacement": "if (run.label !== undefined) out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"end\", LABEL_SIZE, run.label));",
+      "original": "if (label !== \"\") out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, label));",
+      "replacement": "if (label !== \"\") out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"end\", LABEL_SIZE, label));",
       "equivalent": null
     },
     {
@@ -700,8 +700,8 @@
       "id": "wd-88",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "[edge, lane.mid + 5 * head]])}\" fill=\"${INK}\"/>`);",
-      "replacement": "[edge, lane.mid + 4 * head]])}\" fill=\"${INK}\"/>`);",
+      "original": "[edge, lane.mid + 5 * head]])}\" fill=\"${INK}\"/>`;",
+      "replacement": "[edge, lane.mid + 4 * head]])}\" fill=\"${INK}\"/>`;",
       "equivalent": null
     },
     {
@@ -836,32 +836,32 @@
       "id": "wd-105",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const waveWidth = diagram.columns * COLUMN;",
-      "replacement": "const waveWidth = (diagram.columns + 1) * COLUMN;",
+      "original": "const waveWidth = diagram.columns * column;",
+      "replacement": "const waveWidth = (diagram.columns + 1) * column;",
       "equivalent": null
     },
     {
       "id": "wd-106",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const width = laneX + waveWidth + MARGIN;",
-      "replacement": "const width = laneX + waveWidth;",
+      "original": "const width = Math.max(laneX + waveWidth, captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "replacement": "const width = Math.max(laneX + waveWidth, captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN);",
       "equivalent": null
     },
     {
       "id": "wd-107",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const height = 2 * MARGIN + Math.max(signals.length, 1) * ROW;",
-      "replacement": "const height = 2 * MARGIN + signals.length * ROW;",
+      "original": "const rowsBottom = top + Math.max(signals.length, 1) * ROW;",
+      "replacement": "const rowsBottom = top + signals.length * ROW;",
       "equivalent": null
     },
     {
       "id": "wd-108",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const height = 2 * MARGIN + Math.max(signals.length, 1) * ROW;",
-      "replacement": "const height = MARGIN + Math.max(signals.length, 1) * ROW;",
+      "original": "const height = rowsBottom + foot.numbers + foot.text + MARGIN;",
+      "replacement": "const height = rowsBottom + foot.numbers + foot.text;",
       "equivalent": null
     },
     {
@@ -884,24 +884,24 @@
       "id": "wd-111",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "for (let column = 0; column <= diagram.columns; column += 1) {",
-      "replacement": "for (let column = 0; column < diagram.columns; column += 1) {",
+      "original": "for (let index = 0; index <= diagram.columns; index += 1) {\n    grid",
+      "replacement": "for (let index = 0; index < diagram.columns; index += 1) {\n    grid",
       "equivalent": null
     },
     {
       "id": "wd-112",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "for (let column = 0; column <= diagram.columns; column += 1) {",
-      "replacement": "for (let column = 1; column <= diagram.columns; column += 1) {",
+      "original": "for (let index = 0; index <= diagram.columns; index += 1) {\n    grid",
+      "replacement": "for (let index = 1; index <= diagram.columns; index += 1) {\n    grid",
       "equivalent": null
     },
     {
       "id": "wd-113",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "V${fmt(height - MARGIN)}`;",
-      "replacement": "V${fmt(height)}`;",
+      "original": "${top}V${rowsBottom}`;",
+      "replacement": "${top}V${rowsBottom + MARGIN}`;",
       "equivalent": null
     },
     {
@@ -924,16 +924,16 @@
       "id": "wd-116",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const top = MARGIN + bracket.first * ROW + 5;",
-      "replacement": "const top = MARGIN + bracket.first * ROW + 6;",
+      "original": "const high = top + bracket.first * ROW + 5;",
+      "replacement": "const high = top + bracket.first * ROW + 6;",
       "equivalent": null
     },
     {
       "id": "wd-117",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const bottom = MARGIN + (bracket.last + 1) * ROW - 5;",
-      "replacement": "const bottom = MARGIN + bracket.last * ROW - 5;",
+      "original": "const low = top + (bracket.last + 1) * ROW - 5;",
+      "replacement": "const low = top + bracket.last * ROW - 5;",
       "equivalent": null
     },
     {
@@ -948,8 +948,8 @@
       "id": "wd-119",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const middle = (top + bottom) / 2;",
-      "replacement": "const middle = top;",
+      "original": "const middle = (high + low) / 2;",
+      "replacement": "const middle = high;",
       "equivalent": null
     },
     {
@@ -972,8 +972,8 @@
       "id": "wd-122",
       "file": "src/wavedrom/draw.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "const y = MARGIN + index * ROW;",
-      "replacement": "const y = MARGIN + (index + 1) * ROW;",
+      "original": "const y = top + index * ROW;",
+      "replacement": "const y = top + (index + 1) * ROW;",
       "equivalent": null
     },
     {
@@ -1052,7 +1052,7 @@
       "id": "wd-132",
       "file": "src/wavedrom/render.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "if (holdsForbiddenChar(diagram.rows) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);\n",
+      "original": "if (holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head, diagram.foot]) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);\n",
       "replacement": "",
       "equivalent": null
     },
@@ -1060,7 +1060,7 @@
       "id": "wd-133",
       "file": "src/wavedrom/render.ts",
       "test": "test/unit/wavedrom-draw.test.ts",
-      "original": "if (holdsForbiddenChar(diagram.rows) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
+      "original": "if (holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head, diagram.foot]) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
       "replacement": "if (!warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);",
       "equivalent": null
     },
@@ -1070,6 +1070,94 @@
       "test": "test/unit/wavedrom-draw.test.ts",
       "original": "return { svg: clean.svg, width: drawing.width, height: drawing.height, warnings };",
       "replacement": "return { svg: clean.svg, width: drawing.height, height: drawing.width, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "wd-135",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "const LABEL_CHAR = 6.5;",
+      "replacement": "const LABEL_CHAR = 7.5;",
+      "equivalent": null
+    },
+    {
+      "id": "wd-136",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "const chars = [...label];",
+      "replacement": "const chars = label.split(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "wd-137",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "const most = Math.floor(room / LABEL_CHAR);",
+      "replacement": "const most = Math.ceil(room / LABEL_CHAR);",
+      "equivalent": null
+    },
+    {
+      "id": "wd-138",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "if (chars.length <= most) return label;",
+      "replacement": "if (chars.length < most) return label;",
+      "equivalent": null
+    },
+    {
+      "id": "wd-139",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "return most < 2 ? \"\" : chars.slice(0, most - 1).join(\"\") + \"\\u2026\";",
+      "replacement": "return most < 1 ? \"\" : chars.slice(0, most - 1).join(\"\") + \"\\u2026\";",
+      "equivalent": null
+    },
+    {
+      "id": "wd-140",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "return most < 2 ? \"\" : chars.slice(0, most - 1).join(\"\") + \"\\u2026\";",
+      "replacement": "return most < 3 ? \"\" : chars.slice(0, most - 1).join(\"\") + \"\\u2026\";",
+      "equivalent": null
+    },
+    {
+      "id": "wd-141",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "return most < 2 ? \"\" : chars.slice(0, most - 1).join(\"\") + \"\\u2026\";",
+      "replacement": "return most < 2 ? \"\" : chars.slice(0, most).join(\"\") + \"\\u2026\";",
+      "equivalent": null
+    },
+    {
+      "id": "wd-142",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "return most < 2 ? \"\" : chars.slice(0, most - 1).join(\"\") + \"\\u2026\";",
+      "replacement": "return most < 2 ? \"\" : chars.slice(0, most - 1).join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "wd-143",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "const label = run.label === undefined ? \"\" : fitLabel(run.label, x1 - x0 - 2 * slope);",
+      "replacement": "const label = run.label === undefined ? \"\" : fitLabel(run.label, x1 - x0 );",
+      "equivalent": null
+    },
+    {
+      "id": "wd-144",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "const label = run.label === undefined ? \"\" : fitLabel(run.label, x1 - x0 - 2 * slope);",
+      "replacement": "const label = run.label === undefined ? \"\" : fitLabel(run.label, x1 - x0 - slope);",
+      "equivalent": null
+    },
+    {
+      "id": "wd-145",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-draw.test.ts",
+      "original": "if (label !== \"\") out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, label));",
+      "replacement": "out.push(text((x0 + x1) / 2, lane.mid + BASELINE, \"middle\", LABEL_SIZE, label));",
       "equivalent": null
     }
   ]

@@ -19,7 +19,7 @@ export function renderWaveDiagramSvg(diagram: WaveDiagram): WavedromSvg {
   const drawing = drawWaveDiagram(diagram);
   const clean = sanitizeSvg(drawing.svg);
   const warnings = [...diagram.warnings, ...clean.warnings];
-  if (holdsForbiddenChar(diagram.rows) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);
+  if (holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head, diagram.foot]) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);
   return { svg: clean.svg, width: drawing.width, height: drawing.height, warnings };
 }
 

@@ -3,6 +3,18 @@
  * diagram and the SVG render.
  */
 export {
+  EDGE_SHAPES,
+  MAX_EDGES,
+  MAX_EVERY,
+  MAX_HSCALE,
+  MAX_NOTE_CHARS,
+  MAX_TICK,
+  type EdgeLine,
+  type WaveCaption,
+  type WaveEdge,
+  type WaveNode,
+} from "./annotations.ts";
+export {
   readWaveJson,
   parseWave,
   MAX_COLUMNS,

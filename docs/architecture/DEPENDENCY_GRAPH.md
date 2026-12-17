@@ -78,7 +78,7 @@ The codebase is organized into the following modules:
 - **sysml**: 10 files
 - **tex**: 18 files
 - **vcd**: 9 files
-- **wavedrom**: 7 files
+- **wavedrom**: 9 files
 - **worker**: 6 files
 - **xml**: 1 file
 - **trials/t1-graph**: 3 files
@@ -811,6 +811,7 @@ The codebase is organized into the following modules:
 | `../bpmn/model.ts` | `*` | Import |
 | `../plot/touchstone.ts` | `*` | Import |
 | `../newick/reader.ts` | `*` | Import |
+| `../wavedrom/reader.ts` | `*` | Import |
 | `../vcd/reader.ts` | `*` | Import |
 | `../vcd/sample.ts` | `*` | Import |
 | `../dmn/model.ts` | `*` | Import |
@@ -4268,6 +4269,21 @@ The codebase is organized into the following modules:
 
 ## Wavedrom Dependencies
 
+### `src/wavedrom/annotations.ts` - The reader of the annotations of a WaveJSON source: the nodes of a signal, the edges between the nodes, the head, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Interfaces: `WaveNode`, `WaveEdge`, `WaveCaption`
+- Types: `EdgeLine`
+- Functions: `readNodes`, `readEdges`, `readCaption`, `readConfig`
+- Constants: `MAX_EDGES`, `MAX_NOTE_CHARS`, `MAX_HSCALE`, `MAX_TICK`, `MAX_EVERY`, `EDGE_SHAPES`
+
+---
+
 ### `src/wavedrom/backend-pdf.ts` - Prints the SVG of one timing diagram to pdf in the browser stage. The page has the size of the diagram. A side over
 
 **Internal Dependencies:**
@@ -4320,6 +4336,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../svg/safe.ts` | `escapeXml` | Import |
+| `./overlay.ts` | `captionBands, captionWidth, drawCaption, drawEdges, nodeLabel, Frame` | Import |
 | `./reader.ts` | `SignalRow, WaveDiagram, WaveKind, WaveRow, WaveRun` | Import (type-only) |
 
 **Exports:**
@@ -4333,6 +4350,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./annotations.ts` | `EDGE_SHAPES, MAX_EDGES, MAX_EVERY, MAX_HSCALE, MAX_NOTE_CHARS, MAX_TICK, EdgeLine, WaveCaption, WaveEdge, WaveNode` | Re-export |
 | `./reader.ts` | `readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE, MAX_ROWS, MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram, WaveKind, WaveRow, WaveRun` | Re-export |
 | `./draw.ts` | `drawWaveDiagram, WaveDrawing` | Re-export |
 | `./render.ts` | `renderWaveDiagramSvg, renderWavedromSvg, WavedromSvg` | Re-export |
@@ -4341,11 +4359,28 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE, MAX_ROWS,
-  MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram, WaveKind,
-  WaveRow, WaveRun, drawWaveDiagram, WaveDrawing, renderWaveDiagramSvg, renderWavedromSvg, WavedromSvg
+  EDGE_SHAPES, MAX_EDGES, MAX_EVERY, MAX_HSCALE, MAX_NOTE_CHARS, MAX_TICK, EdgeLine, WaveCaption,
+  WaveEdge, WaveNode, readWaveJson, parseWave, MAX_COLUMNS, MAX_GROUP_DEPTH, MAX_PERIOD, MAX_PHASE,
+  MAX_ROWS, MAX_TEXT_CHARS, MAX_TOTAL_CELLS, MAX_WAVE_CHARS, GroupRow, SignalRow, WaveDiagram,
+  WaveKind, WaveRow, WaveRun, drawWaveDiagram, WaveDrawing, renderWaveDiagramSvg, renderWavedromSvg,
+  WavedromSvg
   ```
 
+
+---
+
+### `src/wavedrom/overlay.ts` - The drawing of the annotations of a timing diagram: the title, the caption and the column numbers of the head and
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `escapeXml` | Import |
+| `./annotations.ts` | `EdgeLine, WaveCaption, WaveEdge` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `Frame`
+- Types: `Point`
+- Functions: `captionBands`, `captionWidth`, `drawCaption`, `nodeLabel`, `drawEdges`
 
 ---
 
@@ -4356,6 +4391,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `./annotations.ts` | `readCaption, readConfig, readEdges, readNodes, WaveCaption, WaveEdge, WaveNode` | Import |
 
 **Exports:**
 - Interfaces: `WaveRun`, `SignalRow`, `GroupRow`, `WaveDiagram`
@@ -4590,11 +4626,11 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 118 files |
+| `src/errors` | 0 files | 119 files |
 | `src/worker/protocol` | 4 files | 81 files |
 | `src/graph/text` | 1 file | 48 files |
-| `src/svg/safe` | 1 file | 29 files |
-| `src/check/stages` | 26 files | 2 files |
+| `src/svg/safe` | 1 file | 30 files |
+| `src/check/stages` | 27 files | 2 files |
 | `src/mermaid/browser` | 6 files | 18 files |
 | `src/browser/backend-svg-image` | 22 files | 0 files |
 | `src/graph/backend-png` | 8 files | 14 files |
@@ -4907,80 +4943,82 @@ graph TD
     end
 
     subgraph Wavedrom
-        N182[backend-pdf]
-        N183[backend-png]
-        N184[backend-svg]
-        N185[draw]
-        N186[index]
-        N187[reader]
-        N188[render]
+        N182[annotations]
+        N183[backend-pdf]
+        N184[backend-png]
+        N185[backend-svg]
+        N186[draw]
+        N187[index]
+        N188[overlay]
+        N189[reader]
+        N190[render]
     end
 
     subgraph Worker
-        N189[entry]
-        N190[heap-flags]
-        N191[protocol]
-        N192[run]
-        N193[thrown]
-        N194[wasm-limit]
+        N191[entry]
+        N192[heap-flags]
+        N193[protocol]
+        N194[run]
+        N195[thrown]
+        N196[wasm-limit]
     end
 
     subgraph Xml
-        N195[strict]
+        N197[strict]
     end
 
     subgraph Trials/t1-graph
-        N196[compare-layout.mjs]
-        N197[make-sources.mjs]
-        N198[measure.mjs]
+        N198[compare-layout.mjs]
+        N199[make-sources.mjs]
+        N200[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N199[measure.mjs]
+        N201[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N200[index.cjs]
+        N202[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N201[pinned.js]
-        N202[measure.mjs]
+        N203[pinned.js]
+        N204[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N98
     N11 --> N67
-    N11 --> N191
+    N11 --> N193
     N11 --> N17
     N12 --> N61
     N12 --> N67
-    N12 --> N191
+    N12 --> N193
     N12 --> N17
-    N13 --> N191
+    N13 --> N193
     N13 --> N67
     N13 --> N17
     N14 --> N67
     N14 --> N16
-    N15 --> N195
+    N15 --> N197
     N15 --> N16
     N15 --> N14
     N15 --> N17
     N16 --> N5
-    N16 --> N195
+    N16 --> N197
     N17 --> N63
     N17 --> N14
     N17 --> N16
-    N18 --> N191
+    N18 --> N193
     N18 --> N25
-    N19 --> N191
+    N19 --> N193
     N19 --> N25
     N20 --> N61
     N20 --> N67
     N20 --> N5
     N20 --> N98
     N20 --> N100
-    N20 --> N191
+    N20 --> N193
     N20 --> N25
     N20 --> N62
     N20 --> N97
@@ -4989,7 +5027,7 @@ graph TD
     N20 --> N139
     N20 --> N34
     N20 --> N155
-    N20 --> N184
+    N20 --> N185
     N20 --> N176
     N20 --> N13
     N20 --> N130
@@ -5002,7 +5040,7 @@ graph TD
     N24 --> N21
     N24 --> N23
     N25 --> N5
-    N29 --> N191
+    N29 --> N193
     N29 --> N30
     N30 --> N5
     N30 --> N4
@@ -5016,13 +5054,13 @@ graph TD
     N30 --> N157
     N30 --> N16
     N30 --> N133
+    N30 --> N189
     N30 --> N178
     N30 --> N180
     N30 --> N45
     N30 --> N124
     N30 --> N55
     N31 --> N5
-    N31 --> N67
 ```
 
 ---
@@ -5032,17 +5070,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 719 |
+| Total Source Files | 723 |
 | Subsystems | 30 |
-| Total Lines of Code | 98066 |
-| Total Exports | 2009 |
-| Total Re-exports | 517 |
+| Total Lines of Code | 99332 |
+| Total Exports | 2040 |
+| Total Re-exports | 527 |
 | Total Classes | 13 |
-| Total Interfaces | 339 |
-| Total Functions | 777 |
+| Total Interfaces | 343 |
+| Total Functions | 786 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 261 |
+| Type-only Imports | 263 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

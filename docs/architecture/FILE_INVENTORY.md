@@ -8,37 +8,37 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 719
+**Total files**: 723
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 254 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
+| `build-entry` | 256 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 410 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 412 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **719** | |
+| **Total** | **723** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 261 |
-| `tests` | 410 |
+| `src` | 263 |
+| `tests` | 412 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 465 |
-| `@danielsimonjr/sciengjs` | 254 |
+| `(root)` | 467 |
+| `@danielsimonjr/sciengjs` | 256 |
 
 ## All files
 
@@ -80,7 +80,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 1017 |
 | `src/check/backend.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
-| `src/check/stages.ts` | @danielsimonjr/sciengjs | src | build-entry | 236 |
+| `src/check/stages.ts` | @danielsimonjr/sciengjs | src | build-entry | 243 |
 | `src/chem/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 34 |
 | `src/chem/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 13 |
 | `src/chem/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 14 |
@@ -294,12 +294,14 @@ This report lists each source file that the map census finds, with a disposition
 | `src/vcd/sample.ts` | @danielsimonjr/sciengjs | src | build-entry | 146 |
 | `src/vcd/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 3 |
+| `src/wavedrom/annotations.ts` | @danielsimonjr/sciengjs | src | build-entry | 188 |
 | `src/wavedrom/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 29 |
 | `src/wavedrom/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 15 |
 | `src/wavedrom/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
-| `src/wavedrom/draw.ts` | @danielsimonjr/sciengjs | src | build-entry | 244 |
-| `src/wavedrom/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 24 |
-| `src/wavedrom/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 305 |
+| `src/wavedrom/draw.ts` | @danielsimonjr/sciengjs | src | build-entry | 287 |
+| `src/wavedrom/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 36 |
+| `src/wavedrom/overlay.ts` | @danielsimonjr/sciengjs | src | build-entry | 175 |
+| `src/wavedrom/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 334 |
 | `src/wavedrom/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 32 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 54 |
 | `src/worker/heap-flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 89 |
@@ -709,9 +711,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/vcd-reader.test.ts` | (root) | tests | test | 416 |
 | `test/unit/vcd-sample.test.ts` | (root) | tests | test | 187 |
 | `test/unit/version.test.ts` | (root) | tests | test | 23 |
-| `test/unit/wavedrom-backends.test.ts` | (root) | tests | test | 150 |
-| `test/unit/wavedrom-corpus.test.ts` | (root) | tests | test | 67 |
-| `test/unit/wavedrom-draw.test.ts` | (root) | tests | test | 307 |
+| `test/unit/wavedrom-annotations.test.ts` | (root) | tests | test | 339 |
+| `test/unit/wavedrom-backends.test.ts` | (root) | tests | test | 185 |
+| `test/unit/wavedrom-corpus.test.ts` | (root) | tests | test | 90 |
+| `test/unit/wavedrom-draw.test.ts` | (root) | tests | test | 333 |
+| `test/unit/wavedrom-overlay.test.ts` | (root) | tests | test | 389 |
 | `test/unit/wavedrom-reader.test.ts` | (root) | tests | test | 372 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
 | `test/unit/worker-heap-flags.test.ts` | (root) | tests | test | 120 |

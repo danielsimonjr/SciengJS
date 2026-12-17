@@ -4,6 +4,7 @@
  */
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
+import { readCaption, readConfig, readEdges, readNodes, type WaveCaption, type WaveEdge, type WaveNode } from "./annotations.ts";
 
 /** The deepest nesting of the groups, in levels. */
 export const MAX_GROUP_DEPTH = 8;
@@ -64,6 +65,8 @@ export interface SignalRow {
   period: number;
   /** The move of the wave to the left, in columns. */
   phase: number;
+  /** The nodes of the signal, in the sequence of their cells. A signal with no node has no list. */
+  nodes?: WaveNode[];
 }
 
 /** One group of rows with its name. */
@@ -84,6 +87,14 @@ export interface WaveDiagram {
   /** The deepest nesting of the groups. A diagram with no group has 0. */
   groupDepth: number;
   warnings: string[];
+  /** The edges between the nodes. A diagram with no edge has no list. */
+  edges?: WaveEdge[];
+  /** The title and the column numbers above the waves. */
+  head?: WaveCaption;
+  /** The caption and the column numbers below the waves. */
+  foot?: WaveCaption;
+  /** The scale of the column width, a whole number. A diagram with no scale has the scale 1. */
+  hscale?: number;
 }
 
 /** The kind of each wave character that starts a run with no fill and no arrow. */
@@ -101,9 +112,9 @@ const LEVEL_KINDS: ReadonlyMap<string, WaveKind> = new Map<string, WaveKind>([
 ]);
 
 /** The keys of the source that the reader knows. */
-const TOP_KEYS: readonly string[] = ["signal"];
+const TOP_KEYS: readonly string[] = ["signal", "edge", "head", "foot", "config"];
 /** The keys of a signal that the reader knows. */
-const SIGNAL_KEYS: readonly string[] = ["name", "wave", "data", "period", "phase"];
+const SIGNAL_KEYS: readonly string[] = ["name", "wave", "data", "period", "phase", "node"];
 
 const inputError = (message: string): RenderError => new RenderError("E_INPUT", message);
 const limitError = (message: string): RenderError => new RenderError("E_LIMIT", message);
@@ -208,6 +219,8 @@ interface ReadState {
   columns: number;
   groupDepth: number;
   warnings: string[];
+  /** The place of each node, by its name. */
+  nodes: Map<string, string>;
 }
 
 /** Reads one signal object. `path` is the place of the signal in the source, for example `signal[1][2]`. */
@@ -252,7 +265,12 @@ function readSignal(source: Record<string, unknown>, path: string, state: ReadSt
     const spare = labels.length - buses.length;
     if (spare > 0) state.warnings.push(`${owner}: ${spare} ${spare === 1 ? "label of data has" : "labels of data have"} no bus value`);
   }
-  return { type: "signal", name, runs, cells: wave.length, period, phase };
+  const row: SignalRow = { type: "signal", name, runs, cells: wave.length, period, phase };
+  if (source.node !== undefined) {
+    const nodes = readNodes(source.node, owner, wave.length, period, phase, state.nodes);
+    if (nodes.length > 0) row.nodes = nodes;
+  }
+  return row;
 }
 
 /** Reads a list of rows. `depth` is the number of groups around the list. The recursion is at most MAX_GROUP_DEPTH deep. */
@@ -282,7 +300,7 @@ function readRows(items: readonly unknown[], path: string, first: number, depth:
 /**
  * Reads a WaveJSON source. The source is strict JSON: a text that JSON.parse refuses rejects with E_INPUT and a message
  * that tells that the source must be JSON. A source over a limit rejects with E_LIMIT. A key that the reader does not
- * know gives a warning.
+ * know gives a warning. The rows come first, then the keys `edge`, `head`, `foot` and `config`.
  */
 export function readWaveJson(source: string): WaveDiagram {
   checkNesting(source);
@@ -296,10 +314,21 @@ export function readWaveJson(source: string): WaveDiagram {
   if (!isRecord(parsed)) throw inputError("the wavedrom source must be a JSON object with the key signal");
   const signal: unknown = parsed.signal;
   if (!Array.isArray(signal)) throw inputError("the key signal of the wavedrom source must be a list of rows");
-  const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };
+  const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };
   for (const key of Object.keys(parsed)) {
     if (!TOP_KEYS.includes(key)) state.warnings.push(`the diagram ignores the top-level key ${key}`);
   }
   const rows = readRows(signal, "signal", 0, 0, state);
-  return { rows, columns: state.columns, groupDepth: state.groupDepth, warnings: state.warnings };
+  const diagram: WaveDiagram = { rows, columns: state.columns, groupDepth: state.groupDepth, warnings: state.warnings };
+  if (parsed.edge !== undefined) {
+    const edges = readEdges(parsed.edge, (name) => state.nodes.has(name));
+    if (edges.length > 0) diagram.edges = edges;
+  }
+  if (parsed.head !== undefined) diagram.head = readCaption(parsed.head, "head", state.warnings);
+  if (parsed.foot !== undefined) diagram.foot = readCaption(parsed.foot, "foot", state.warnings);
+  if (parsed.config !== undefined) {
+    const hscale = readConfig(parsed.config, state.warnings);
+    if (hscale !== undefined) diagram.hscale = hscale;
+  }
+  return diagram;
 }

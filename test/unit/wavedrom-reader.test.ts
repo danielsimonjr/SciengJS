@@ -211,13 +211,13 @@ describe("readWaveJson: the source", () => {
 
 describe("readWaveJson: warnings", () => {
   test("an unknown top-level key gives a warning and the diagram draws", () => {
-    const out = read({ signal: [{ wave: "0" }], edge: ["a~>b"], zebra: 1 });
-    expect(out.warnings).toEqual(["the diagram ignores the top-level key edge", "the diagram ignores the top-level key zebra"]);
+    const out = read({ signal: [{ wave: "0" }], reg: ["a~>b"], zebra: 1 });
+    expect(out.warnings).toEqual(["the diagram ignores the top-level key reg", "the diagram ignores the top-level key zebra"]);
     expect(out.rows.length).toBe(1);
   });
 
   test("an unknown key of a signal gives a warning", () => {
-    expect(read({ signal: [{ wave: "0", node: ".a" }] }).warnings).toEqual(['signal "" at signal[0]: the diagram ignores the key node']);
+    expect(read({ signal: [{ wave: "0", over: ".a" }] }).warnings).toEqual(['signal "" at signal[0]: the diagram ignores the key over']);
   });
 
   test("a source with known keys only gives no warning", () => {

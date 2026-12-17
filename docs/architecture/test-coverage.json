@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 260,
-    "totalTestFiles": 303,
-    "testedCount": 203,
-    "untestedCount": 57,
-    "coveragePercent": "78.1",
+    "totalSourceFiles": 262,
+    "totalTestFiles": 305,
+    "testedCount": 204,
+    "untestedCount": 58,
+    "coveragePercent": "77.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 260,
-      "testedActive": 203,
-      "activeUntested": 57,
+      "activeFiles": 262,
+      "testedActive": 204,
+      "activeUntested": 58,
       "excludedTotal": 0,
-      "percent": "78.1",
+      "percent": "77.9",
       "breakdown": {
-        "active_untested": 57
+        "active_untested": 58
       }
     }
   },
@@ -66,6 +66,7 @@
     "src/wavedrom/backend-png.ts",
     "src/wavedrom/backend-svg.ts",
     "src/wavedrom/index.ts",
+    "src/wavedrom/overlay.ts",
     "src/worker/entry.ts",
     "src/worker/wasm-limit.ts",
     "trials/t1-graph/compare-layout.mjs",
@@ -271,6 +272,7 @@
     "src/vcd/render.ts",
     "src/vcd/sample.ts",
     "src/version.ts",
+    "src/wavedrom/annotations.ts",
     "src/wavedrom/backend-pdf.ts",
     "src/wavedrom/draw.ts",
     "src/wavedrom/reader.ts",
@@ -513,7 +515,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
@@ -599,7 +602,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/dmn/backend-pdf.ts": [],
     "src/dmn/backend-png.ts": [],
@@ -691,6 +695,7 @@
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -829,7 +834,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/markdown/backend-html.ts": [],
     "src/markdown/backend-pdf.ts": [
@@ -1323,7 +1329,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
@@ -1495,7 +1502,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/scan-work.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
@@ -1557,7 +1565,8 @@
       "test/unit/sarif.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/types.ts": [
       "test/integration/browser-egress.test.ts",
@@ -1604,7 +1613,8 @@
       "test/unit/structure-write.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/write.ts": [
       "test/unit/structure-write.test.ts"
@@ -1787,7 +1797,8 @@
       "test/unit/structure-json.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
-      "test/unit/vcd-backends.test.ts"
+      "test/unit/vcd-backends.test.ts",
+      "test/unit/wavedrom-backends.test.ts"
     ],
     "src/vcd/backend-json.ts": [
       "test/unit/vcd-backends.test.ts"
@@ -1819,24 +1830,32 @@
       "test/unit/sarif.test.ts",
       "test/unit/version.test.ts"
     ],
+    "src/wavedrom/annotations.ts": [
+      "test/unit/wavedrom-annotations.test.ts"
+    ],
     "src/wavedrom/backend-pdf.ts": [
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/wavedrom/backend-png.ts": [],
     "src/wavedrom/backend-svg.ts": [],
     "src/wavedrom/draw.ts": [
-      "test/unit/wavedrom-draw.test.ts"
+      "test/unit/wavedrom-draw.test.ts",
+      "test/unit/wavedrom-overlay.test.ts"
     ],
     "src/wavedrom/index.ts": [],
+    "src/wavedrom/overlay.ts": [],
     "src/wavedrom/reader.ts": [
       "test/unit/vcd-sample.test.ts",
+      "test/unit/wavedrom-annotations.test.ts",
       "test/unit/wavedrom-draw.test.ts",
+      "test/unit/wavedrom-overlay.test.ts",
       "test/unit/wavedrom-reader.test.ts"
     ],
     "src/wavedrom/render.ts": [
       "test/unit/wavedrom-backends.test.ts",
       "test/unit/wavedrom-corpus.test.ts",
-      "test/unit/wavedrom-draw.test.ts"
+      "test/unit/wavedrom-draw.test.ts",
+      "test/unit/wavedrom-overlay.test.ts"
     ],
     "src/worker/entry.ts": [],
     "src/worker/heap-flags.ts": [
@@ -3574,9 +3593,22 @@
     "test/unit/version.test.ts": [
       "src/version.ts"
     ],
+    "test/unit/wavedrom-annotations.test.ts": [
+      "src/wavedrom/annotations.ts",
+      "src/wavedrom/reader.ts"
+    ],
     "test/unit/wavedrom-backends.test.ts": [
       "src/browser/input.ts",
       "src/core.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
       "src/registry.ts",
       "src/wavedrom/backend-pdf.ts",
       "src/wavedrom/render.ts",
@@ -3586,6 +3618,11 @@
       "src/wavedrom/render.ts"
     ],
     "test/unit/wavedrom-draw.test.ts": [
+      "src/wavedrom/draw.ts",
+      "src/wavedrom/reader.ts",
+      "src/wavedrom/render.ts"
+    ],
+    "test/unit/wavedrom-overlay.test.ts": [
       "src/wavedrom/draw.ts",
       "src/wavedrom/reader.ts",
       "src/wavedrom/render.ts"
@@ -3813,6 +3850,10 @@
     },
     {
       "file": "src/wavedrom/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/wavedrom/overlay.ts",
       "category": null
     },
     {

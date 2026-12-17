@@ -3,6 +3,7 @@
  * each cell of period 1. Each text goes through `escapeXml`. The work is linear in the cells of the diagram.
  */
 import { escapeXml } from "../svg/safe.ts";
+import { captionBands, captionWidth, drawCaption, drawEdges, nodeLabel, type Frame } from "./overlay.ts";
 import type { SignalRow, WaveDiagram, WaveKind, WaveRow, WaveRun } from "./reader.ts";
 
 /** The space around the diagram. */
@@ -21,6 +22,8 @@ const GUTTER = 22;
 const NAME_GAP = 10;
 /** The width of one character of a name, as the layout estimates it. */
 const CHAR_WIDTH = 7.5;
+/** The width of one character of a bus label, as the layout estimates it. */
+const LABEL_CHAR = 6.5;
 const NAME_SIZE = 13;
 const LABEL_SIZE = 12;
 /** The distance from the mid line of a row to the baseline of its text. */
@@ -104,11 +107,26 @@ const text = (x: number, y: number, anchor: string, size: number, value: string,
 const stroke = (d: string, dashed = false): string =>
   `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.5"${dashed ? ' stroke-dasharray="4 3"' : ""}/>`;
 
-/** Draws the wave of one signal: each run, then the gap marks, which cover the runs. */
-function drawSignal(row: SignalRow, laneX: number, lane: Lane, out: string[]): void {
-  const cell = row.period * COLUMN;
+/**
+ * The part of a bus label that fits in `room` pixels. A label that is too wide keeps its first characters and ends
+ * with the character U+2026. With room for less than 2 characters, a label that is too wide gives an empty text.
+ */
+function fitLabel(label: string, room: number): string {
+  const chars = [...label];
+  const most = Math.floor(room / LABEL_CHAR);
+  if (chars.length <= most) return label;
+  return most < 2 ? "" : chars.slice(0, most - 1).join("") + "\u2026";
+}
+
+/**
+ * Draws the wave of one signal: each run, then the gap marks, which cover the runs. `column` is the width of one
+ * column. The arrow of a clock edge on the left border of the waves goes to `over`: the caller draws it outside the
+ * clip, so that the clip does not cut its left half.
+ */
+function drawSignal(row: SignalRow, laneX: number, column: number, lane: Lane, out: string[], over: string[]): void {
+  const cell = row.period * column;
   const slope = Math.min(SLOPE, cell / 4);
-  const xOf = (index: number): number => laneX + (index * row.period - row.phase) * COLUMN;
+  const xOf = (index: number): number => laneX + (index * row.period - row.phase) * column;
   const gaps: number[] = [];
   row.runs.forEach((run, index) => {
     const prev = row.runs[index - 1];
@@ -141,7 +159,8 @@ function drawSignal(row: SignalRow, laneX: number, lane: Lane, out: string[]): v
       const fill = run.kind === "unknown" ? "url(#wd-hatch)" : (FILLS[run.fill - 2] ?? "#fff");
       out.push(`<polygon points="${pointsOf([...upper, ...back])}" fill="${fill}"/>`);
       out.push(stroke(pathOf(upper) + pathOf(lower)));
-      if (run.label !== undefined) out.push(text((x0 + x1) / 2, lane.mid + BASELINE, "middle", LABEL_SIZE, run.label));
+      const label = run.label === undefined ? "" : fitLabel(run.label, x1 - x0 - 2 * slope);
+      if (label !== "") out.push(text((x0 + x1) / 2, lane.mid + BASELINE, "middle", LABEL_SIZE, label));
       return;
     }
     const start = x0 + left;
@@ -161,7 +180,8 @@ function drawSignal(row: SignalRow, laneX: number, lane: Lane, out: string[]): v
         if (run.arrow) {
           const head = run.kind === "clockPos" ? -1 : 1;
           const tail = lane.mid - 3 * head;
-          out.push(`<polygon points="${pointsOf([[edge - 4, tail], [edge + 4, tail], [edge, lane.mid + 5 * head]])}" fill="${INK}"/>`);
+          const arrow = `<polygon points="${pointsOf([[edge - 4, tail], [edge + 4, tail], [edge, lane.mid + 5 * head]])}" fill="${INK}"/>`;
+          (edge === laneX ? over : out).push(arrow);
         }
       }
     }
@@ -201,9 +221,15 @@ export function drawWaveDiagram(diagram: WaveDiagram): WaveDrawing {
 
   const nameWidth = signals.reduce((widest, row) => Math.max(widest, row.name.length), 0) * CHAR_WIDTH;
   const laneX = MARGIN + diagram.groupDepth * GUTTER + (nameWidth > 0 ? nameWidth + NAME_GAP : 0);
-  const waveWidth = diagram.columns * COLUMN;
-  const width = laneX + waveWidth + MARGIN;
-  const height = 2 * MARGIN + Math.max(signals.length, 1) * ROW;
+  const column = COLUMN * (diagram.hscale ?? 1);
+  const waveWidth = diagram.columns * column;
+  const head = captionBands(diagram.head);
+  const foot = captionBands(diagram.foot);
+  const top = MARGIN + head.text + head.numbers;
+  const rowsBottom = top + Math.max(signals.length, 1) * ROW;
+  const width = Math.max(laneX + waveWidth, captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN) + MARGIN;
+  const height = rowsBottom + foot.numbers + foot.text + MARGIN;
+  const frame: Frame = { laneX, column, columns: diagram.columns, width };
   const hatched = signals.some((row) => row.runs.some((run) => run.kind === "unknown"));
 
   const out: string[] = [];
@@ -212,33 +238,50 @@ export function drawWaveDiagram(diagram: WaveDiagram): WaveDrawing {
   out.push(`<defs><clipPath id="wd-clip"><rect x="${fmt(laneX)}" y="0" width="${fmt(waveWidth)}" height="${fmt(height)}"/></clipPath>${hatched ? HATCH : ""}</defs>`);
 
   let grid = "";
-  for (let column = 0; column <= diagram.columns; column += 1) {
-    grid += `M${fmt(laneX + column * COLUMN)} ${MARGIN}V${fmt(height - MARGIN)}`;
+  for (let index = 0; index <= diagram.columns; index += 1) {
+    grid += `M${fmt(laneX + index * column)} ${top}V${rowsBottom}`;
   }
   out.push(`<path d="${grid}" fill="none" stroke="${GRID}" stroke-dasharray="2 3"/>`);
 
   for (const bracket of brackets) {
     const x = MARGIN + bracket.level * GUTTER + 16;
-    const top = MARGIN + bracket.first * ROW + 5;
-    const bottom = MARGIN + (bracket.last + 1) * ROW - 5;
-    out.push(`<path d="M${x + 5} ${top}H${x}V${bottom}H${x + 5}" fill="none" stroke="${INK}"/>`);
+    const high = top + bracket.first * ROW + 5;
+    const low = top + (bracket.last + 1) * ROW - 5;
+    out.push(`<path d="M${x + 5} ${high}H${x}V${low}H${x + 5}" fill="none" stroke="${INK}"/>`);
     if (bracket.name !== "") {
-      const middle = (top + bottom) / 2;
+      const middle = (high + low) / 2;
       out.push(text(x - 4, middle, "middle", LABEL_SIZE, bracket.name, ` transform="rotate(-90 ${x - 4} ${fmt(middle)})"`));
     }
   }
 
   const lanes = signals.map((_, index): Lane => {
-    const y = MARGIN + index * ROW;
+    const y = top + index * ROW;
     return { top: y + WAVE_INSET, mid: y + ROW / 2, bottom: y + ROW - WAVE_INSET };
   });
   signals.forEach((row, index) => {
     const lane = lanes[index] as Lane;
     if (row.name !== "") out.push(text(laneX - NAME_GAP, lane.mid + BASELINE, "end", NAME_SIZE, row.name));
   });
+  if (diagram.head !== undefined) drawCaption(diagram.head, MARGIN + 16, top - 5, frame, out);
+  if (diagram.foot !== undefined) drawCaption(diagram.foot, rowsBottom + foot.numbers + 18, rowsBottom + 12, frame, out);
+  const over: string[] = [];
   out.push('<g clip-path="url(#wd-clip)">');
-  signals.forEach((row, index) => drawSignal(row, laneX, lanes[index] as Lane, out));
+  signals.forEach((row, index) => drawSignal(row, laneX, column, lanes[index] as Lane, out, over));
   out.push("</g>");
+  out.push(...over);
+
+  const nodes = new Map<string, Point>();
+  const labels: string[] = [];
+  signals.forEach((row, index) => {
+    const lane = lanes[index] as Lane;
+    for (const node of row.nodes ?? []) {
+      const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.mid];
+      nodes.set(node.name, point);
+      if (node.label) labels.push(nodeLabel(node.name, point, lane.top));
+    }
+  });
+  if (diagram.edges !== undefined) drawEdges(diagram.edges, nodes, out, labels);
+  out.push(...labels);
   out.push("</svg>");
   return { svg: out.join("\n") + "\n", width, height };
 }

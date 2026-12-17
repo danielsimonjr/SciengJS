@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 719
+  totalFiles: 723
   totalModules: 3
-  totalExports: 2009
+  totalExports: 2040
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1512,6 +1512,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/newick/reader.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/wavedrom/reader.ts
           imports:
             - '*'
           typeOnly: false
@@ -8063,6 +8067,29 @@ modules:
       internalDependencies: []
       exports:
         - ENGINE_VERSION
+    src/wavedrom/annotations.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - MAX_EDGES
+        - MAX_NOTE_CHARS
+        - MAX_HSCALE
+        - MAX_TICK
+        - MAX_EVERY
+        - WaveNode
+        - EdgeLine
+        - WaveEdge
+        - WaveCaption
+        - EDGE_SHAPES
+        - readNodes
+        - readEdges
+        - readCaption
+        - readConfig
     src/wavedrom/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -8148,6 +8175,15 @@ modules:
           imports:
             - escapeXml
           typeOnly: false
+        - file: src/wavedrom/overlay.ts
+          imports:
+            - captionBands
+            - captionWidth
+            - drawCaption
+            - drawEdges
+            - nodeLabel
+            - Frame
+          typeOnly: false
         - file: src/wavedrom/reader.ts
           imports:
             - SignalRow
@@ -8163,6 +8199,19 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/wavedrom/annotations.ts
+          imports:
+            - EDGE_SHAPES
+            - MAX_EDGES
+            - MAX_EVERY
+            - MAX_HSCALE
+            - MAX_NOTE_CHARS
+            - MAX_TICK
+            - EdgeLine
+            - WaveCaption
+            - WaveEdge
+            - WaveNode
+          typeOnly: false
         - file: src/wavedrom/reader.ts
           imports:
             - readWaveJson
@@ -8194,6 +8243,16 @@ modules:
             - WavedromSvg
           typeOnly: false
       exports:
+        - EDGE_SHAPES
+        - MAX_EDGES
+        - MAX_EVERY
+        - MAX_HSCALE
+        - MAX_NOTE_CHARS
+        - MAX_TICK
+        - EdgeLine
+        - WaveCaption
+        - WaveEdge
+        - WaveNode
         - readWaveJson
         - parseWave
         - MAX_COLUMNS
@@ -8215,6 +8274,28 @@ modules:
         - renderWaveDiagramSvg
         - renderWavedromSvg
         - WavedromSvg
+    src/wavedrom/overlay.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+          typeOnly: false
+        - file: src/wavedrom/annotations.ts
+          imports:
+            - EdgeLine
+            - WaveCaption
+            - WaveEdge
+          typeOnly: true
+      exports:
+        - Point
+        - captionBands
+        - captionWidth
+        - Frame
+        - drawCaption
+        - nodeLabel
+        - drawEdges
     src/wavedrom/reader.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -8227,6 +8308,16 @@ modules:
           imports:
             - MAX_NESTING
             - nestingError
+          typeOnly: false
+        - file: src/wavedrom/annotations.ts
+          imports:
+            - readCaption
+            - readConfig
+            - readEdges
+            - readNodes
+            - WaveCaption
+            - WaveEdge
+            - WaveNode
           typeOnly: false
       exports:
         - MAX_GROUP_DEPTH
@@ -17761,6 +17852,27 @@ modules:
             - ENGINE_VERSION
           typeOnly: false
       exports: []
+    test/unit/wavedrom-annotations.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/wavedrom/annotations.ts
+          imports:
+            - EDGE_SHAPES
+            - MAX_EDGES
+            - MAX_EVERY
+            - MAX_HSCALE
+            - MAX_NOTE_CHARS
+            - MAX_TICK
+          typeOnly: false
+        - file: src/wavedrom/reader.ts
+          imports:
+            - readWaveJson
+            - SignalRow
+            - WaveDiagram
+          typeOnly: false
+      exports: []
     test/unit/wavedrom-backends.test.ts:
       externalDependencies:
         - bun:test
@@ -17775,7 +17887,12 @@ modules:
         - file: src/core.ts
           imports:
             - capabilitiesWithRegistry
+            - checkWithDeps
           typeOnly: false
+        - file: src/index.ts
+          imports:
+            - CheckRequest
+          typeOnly: true
         - file: src/registry.ts
           imports:
             - DEFAULT_REGISTRY
@@ -17831,6 +17948,29 @@ modules:
           typeOnly: false
       exports: []
     test/unit/wavedrom-draw.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/wavedrom/draw.ts
+          imports:
+            - drawWaveDiagram
+            - WaveDrawing
+          typeOnly: false
+        - file: src/wavedrom/reader.ts
+          imports:
+            - readWaveJson
+          typeOnly: false
+        - file: src/wavedrom/render.ts
+          imports:
+            - renderWavedromSvg
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
+    test/unit/wavedrom-overlay.test.ts:
       externalDependencies:
         - bun:test
       nodeDependencies: []
@@ -17996,33 +18136,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 719
-  totalSourceFiles: 719
+  totalTypeScriptFiles: 723
+  totalSourceFiles: 723
   totalModules: 3
-  totalLinesOfCode: 98066
-  totalExports: 2009
-  entryRoots: 253
-  reachableFiles: 254
+  totalLinesOfCode: 99332
+  totalExports: 2040
+  entryRoots: 255
+  reachableFiles: 256
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 261
+  totalTypeOnlyImports: 263
   noImporterFileCount: 8
-  unusedExportsCount: 100
+  unusedExportsCount: 101
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 339
-  totalFunctions: 777
+  totalInterfaces: 343
+  totalFunctions: 786
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 274
-  totalReExports: 517
+  totalConstants: 280
+  totalReExports: 527
 reachability:
   roots:
     - src/index.ts
@@ -18265,10 +18405,12 @@ reachability:
     - src/vcd/sample.ts
     - src/vcd/structure.ts
     - src/version.ts
+    - src/wavedrom/annotations.ts
     - src/wavedrom/backend-pdf.ts
     - src/wavedrom/backend-png.ts
     - src/wavedrom/backend-svg.ts
     - src/wavedrom/draw.ts
+    - src/wavedrom/overlay.ts
     - src/wavedrom/reader.ts
     - src/wavedrom/render.ts
     - src/worker/entry.ts
@@ -18278,7 +18420,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 254
+  reachableCount: 256
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

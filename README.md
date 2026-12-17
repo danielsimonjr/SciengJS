@@ -306,7 +306,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `jcamp`, `sysml`, `bpmn`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `vcd`, `cad`, `math`, `mathml`, `fits` | the first fault: the reader stops there |
+| `dot`, `jcamp`, `sysml`, `bpmn`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `cad`, `math`, `mathml`, `fits` | the first fault: the reader stops there |
 | `sdf` | the first fault of the record reader, or one fault for each record with a bad Molfile |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
@@ -564,7 +564,7 @@ Use it when you draw a chemical structure without the worker, or when you check 
 import { readWaveJson, renderWavedromSvg } from "@danielsimonjr/sciengjs/wavedrom";
 ```
 
-Main exports: `renderWavedromSvg`, `readWaveJson`, `parseWave` and `drawWaveDiagram`.
+Main exports: `renderWavedromSvg`, `readWaveJson`, `parseWave` and `drawWaveDiagram`. The constant `EDGE_SHAPES` is the list of the edge shapes.
 
 Use it when you draw a timing diagram without the worker, or when you read a WaveJSON source for your own tool. `readWaveJson` gives the rows of the diagram. `renderWavedromSvg` gives the SVG, its size and the warnings.
 
@@ -1311,7 +1311,7 @@ const { bytes, warnings } = await render({ type: "wavedrom", source, format: "sv
 
 - The source is strict JSON. A source with a key that has no quotes rejects with `E_INPUT`, and the message tells that the source must be JSON.
 - A row of `signal` is a signal object or a group. A group is a list that starts with its name.
-- A signal has the keys `name`, `wave`, `data`, `period` and `phase`. A signal with no name and no wave gives an empty row.
+- A signal has the keys `name`, `wave`, `data`, `period`, `phase` and `node`. A signal with no name and no wave gives an empty row.
 
 Each character of `wave` is one cell:
 
@@ -1331,7 +1331,46 @@ Each character of `wave` is one cell:
 - `period` is the width of a cell in columns, above 0 and not more than 64. `phase` moves the wave to the left, in columns.
 - A wave character outside the table rejects with `E_INPUT`. The message names the signal and the position of the character.
 - The limits are 256 rows, 1024 characters in a wave, 32768 cells in all waves, 4096 columns and 8 levels of groups. A source over a limit rejects with `E_LIMIT`.
-- A top-level key other than `signal` gives a warning, and the diagram ignores the key. The keys `edge`, `head`, `foot` and `config` are in this group.
+- A bus label that is wider than its bus value is shortened and ends with `…`.
+- A top-level key other than `signal`, `edge`, `head`, `foot` and `config` gives a warning, and the diagram ignores the key.
+
+The keys `node`, `edge`, `head`, `foot` and `config` add notes to the diagram:
+
+```js
+const source = JSON.stringify({
+  signal: [
+    { name: "req", wave: "0.1..0..", node: "..a..b.." },
+    { name: "ack", wave: "0...1.0.", node: "....C.d." },
+  ],
+  edge: ["a~>C t_ack", "b-|->d", "a<->b request"],
+  head: { text: "Handshake", tick: 0 },
+  foot: { text: "One transfer", tock: 1, every: 2 },
+  config: { hscale: 2 },
+});
+```
+
+- `node` is a text with one character for each cell. A `.` gives no node. A letter or a digit names a node at the start of its cell.
+- A lower-case letter is a hidden node. An upper-case letter or a digit shows its name next to the node. Each name is unique in the source.
+- `edge` is a list of texts of the form `<from><shape><to>`, then optionally a blank and a label. `<from>` and `<to>` are node names.
+- The label is at the middle of the edge, on a white box.
+- `head.text` is a centered title above the waves, and `foot.text` is a centered caption below the waves. Each is plain text.
+- `tick` numbers the borders of the columns from its value. `tock` numbers the middles of the columns. `every` keeps each n-th number.
+- `config.hscale` is a whole number from 1 to 8. It multiplies the width of a column. The key `config.skin` gives a warning.
+
+| Shape | Line |
+|---|---|
+| `-` | a straight line |
+| `~` | a curve that leaves and arrives along the time axis |
+| `-~`, `~-` | a curve at one end only |
+| `-\|`, `\|-`, `-\|-` | a step line: along the time axis first, along the other axis first, or with the step at the middle |
+
+Each shape takes an arrowhead with `>` at its end, with `<` at its start, or with the two: `->`, `<~`, `<-|->`. The list has 28 shapes.
+
+- An edge that names a node that no signal declares rejects with `E_INPUT`. The message gives the index of the edge and the node.
+- A shape outside the list rejects with `E_INPUT`, and the message names the shape. The same node name two times rejects with `E_INPUT`.
+- A `head.text` or a `foot.text` with JsonML markup rejects with `E_UNSUPPORTED`. The reader reads only plain text.
+- The limits of the notes are 256 edges and 256 characters in an edge text, a title and a caption.
+- The call `check` reads a `wavedrom` source and gives the first fault. The message has the place of the fault and no line number.
 - A `png` takes the option `scale`. A `pdf` needs the browser stage.
 
 ## Newick
@@ -1458,7 +1497,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Newick trees | newick | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The Nexus container and a radial layout: not planned |
 | Touchstone files | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Version 2, noise data and a Smith chart: not released yet |
 | SD files (`sdf`) | chem (`openchemlib`) | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage |
-| WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Edge arrows, `head`, `foot` and `config`: not released yet |
+| WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Nodes, edge arrows, `head`, `foot` and `config.hscale`: not released yet. JsonML markup in a title and the skins: not supported |
 | VCD waveform dumps | wavedrom | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The extended VCD, real and string variables: not released yet |
 | STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |

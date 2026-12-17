@@ -1,0 +1,1100 @@
+{
+  "mutants": [
+    {
+      "id": "wo-1",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const TEXT_BAND = 24;",
+      "replacement": "const TEXT_BAND = 25;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-2",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const NUMBER_BAND = 16;",
+      "replacement": "const NUMBER_BAND = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-3",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const TITLE_SIZE = 14;",
+      "replacement": "const TITLE_SIZE = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-4",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const SMALL_SIZE = 11;",
+      "replacement": "const SMALL_SIZE = 12;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-5",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const TITLE_CHAR = 8;",
+      "replacement": "const TITLE_CHAR = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-6",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const SMALL_CHAR = 6.5;",
+      "replacement": "const SMALL_CHAR = 7.5;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-7",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const BOX_PAD = 6;",
+      "replacement": "const BOX_PAD = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-8",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const BOX_HEIGHT = 15;",
+      "replacement": "const BOX_HEIGHT = 16;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-9",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const BASELINE = 4;",
+      "replacement": "const BASELINE = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-10",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const ARROW_LENGTH = 8;",
+      "replacement": "const ARROW_LENGTH = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-11",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const ARROW_HALF = 3.5;",
+      "replacement": "const ARROW_HALF = 4.5;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-12",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const EDGE_INK = \"#0041c4\";",
+      "replacement": "const EDGE_INK = \"#0041c5\";",
+      "equivalent": null
+    },
+    {
+      "id": "wo-13",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const INK = \"#000\";",
+      "replacement": "const INK = \"#001\";",
+      "equivalent": null
+    },
+    {
+      "id": "wo-14",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return String(Math.round(value * 100) / 100);",
+      "replacement": "return String(Math.round(value * 10) / 10);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-15",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const at = ([x, y]: Point): string => `${fmt(x)} ${fmt(y)}`;",
+      "replacement": "const at = ([x, y]: Point): string => `${fmt(y)} ${fmt(x)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-16",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "font-family=\"sans-serif\" font-size=\"${size}\" fill=\"${INK}\">${escapeXml(value)}</text>`;",
+      "replacement": "font-family=\"sans-serif\" font-size=\"${size}\" fill=\"${INK}\">${value}</text>`;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-17",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (caption === undefined) return { text: 0, numbers: 0 };",
+      "replacement": "if (caption === undefined) return { text: 24, numbers: 0 };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-18",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (caption === undefined) return { text: 0, numbers: 0 };",
+      "replacement": "if (caption === undefined) return { text: 0, numbers: 16 };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-19",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const numbers = caption.tick !== undefined || caption.tock !== undefined;",
+      "replacement": "const numbers = caption.tick !== undefined && caption.tock !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-20",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const numbers = caption.tick !== undefined || caption.tock !== undefined;",
+      "replacement": "const numbers = caption.tock !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-21",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const numbers = caption.tick !== undefined || caption.tock !== undefined;",
+      "replacement": "const numbers = caption.tick !== undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-22",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return { text: caption.text === \"\" ? 0 : TEXT_BAND, numbers: numbers ? NUMBER_BAND : 0 };",
+      "replacement": "return { text: caption.text === \"\" ? TEXT_BAND : 0, numbers: numbers ? NUMBER_BAND : 0 };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-23",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return { text: caption.text === \"\" ? 0 : TEXT_BAND, numbers: numbers ? NUMBER_BAND : 0 };",
+      "replacement": "return { text: caption.text === \"\" ? 0 : TEXT_BAND, numbers: numbers ? 0 : NUMBER_BAND };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-24",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return caption === undefined ? 0 : caption.text.length * TITLE_CHAR;",
+      "replacement": "return caption === undefined ? 1000 : caption.text.length * TITLE_CHAR;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-25",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (caption.text !== \"\") out.push(text(frame.width / 2, textY, \"middle\", TITLE_SIZE, caption.text));",
+      "replacement": "out.push(text(frame.width / 2, textY, \"middle\", TITLE_SIZE, caption.text));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-26",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (caption.text !== \"\") out.push(text(frame.width / 2, textY, \"middle\", TITLE_SIZE, caption.text));",
+      "replacement": "if (caption.text !== \"\") out.push(text(frame.width / 3, textY, \"middle\", TITLE_SIZE, caption.text));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-27",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (caption.text !== \"\") out.push(text(frame.width / 2, textY, \"middle\", TITLE_SIZE, caption.text));",
+      "replacement": "if (caption.text !== \"\") out.push(text(frame.width / 2, textY, \"start\", TITLE_SIZE, caption.text));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-28",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "for (let index = 0; index <= frame.columns; index += caption.every) {",
+      "replacement": "for (let index = 0; index < frame.columns; index += caption.every) {",
+      "equivalent": null
+    },
+    {
+      "id": "wo-29",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "for (let index = 0; index <= frame.columns; index += caption.every) {",
+      "replacement": "for (let index = 1; index <= frame.columns; index += caption.every) {",
+      "equivalent": null
+    },
+    {
+      "id": "wo-30",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "for (let index = 0; index <= frame.columns; index += caption.every) {",
+      "replacement": "for (let index = 0; index <= frame.columns; index += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "wo-31",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "out.push(text(frame.laneX + index * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tick + index)));",
+      "replacement": "out.push(text(frame.laneX + index * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tick)));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-32",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "out.push(text(frame.laneX + index * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tick + index)));",
+      "replacement": "out.push(text(index * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tick + index)));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-33",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "out.push(text(frame.laneX + index * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tick + index)));",
+      "replacement": "out.push(text(frame.laneX + index * frame.column, numberY, \"start\", SMALL_SIZE, String(caption.tick + index)));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-34",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "for (let index = 0; index < frame.columns; index += caption.every) {",
+      "replacement": "for (let index = 0; index <= frame.columns; index += caption.every) {",
+      "equivalent": null
+    },
+    {
+      "id": "wo-35",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "for (let index = 0; index < frame.columns; index += caption.every) {",
+      "replacement": "for (let index = 1; index < frame.columns; index += caption.every) {",
+      "equivalent": null
+    },
+    {
+      "id": "wo-36",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "for (let index = 0; index < frame.columns; index += caption.every) {",
+      "replacement": "for (let index = 0; index < frame.columns; index += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "wo-37",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "out.push(text(frame.laneX + (index + 0.5) * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tock + index)));",
+      "replacement": "out.push(text(frame.laneX + (index + 0.5) * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tock)));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-38",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "out.push(text(frame.laneX + (index + 0.5) * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tock + index)));",
+      "replacement": "out.push(text(frame.laneX + index * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tock + index)));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-39",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "out.push(text(frame.laneX + (index + 0.5) * frame.column, numberY, \"middle\", SMALL_SIZE, String(caption.tock + index)));",
+      "replacement": "out.push(text(frame.laneX + (index + 0.5) * frame.column, numberY, \"end\", SMALL_SIZE, String(caption.tock + index)));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-40",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return text(x + 4, top - 1, \"start\", SMALL_SIZE, name);",
+      "replacement": "return text(x + 5, top - 1, \"start\", SMALL_SIZE, name);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-41",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return text(x + 4, top - 1, \"start\", SMALL_SIZE, name);",
+      "replacement": "return text(x + 4, top, \"start\", SMALL_SIZE, name);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-42",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return text(x + 4, top - 1, \"start\", SMALL_SIZE, name);",
+      "replacement": "return text(x + 4, top - 1, \"middle\", SMALL_SIZE, name);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-43",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const dx = bx - ax;",
+      "replacement": "const dx = ax - bx;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-44",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.6 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-45",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.4 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-46",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, by], [ax + 0.3 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-47",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, ay], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-48",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curve\") return { curve: false, points: [a, [ax + 0.7 * dx, ay], [ax + 0.3 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-49",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], b, b] };",
+      "replacement": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.6 * dx, ay], b, b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-50",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], b, b] };",
+      "replacement": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.7 * dx, by], b, b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-51",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], b, b] };",
+      "replacement": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], a, b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-52",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"lineCurve\") return { curve: true, points: [a, [ax + 0.7 * dx, ay], b, b] };",
+      "replacement": "if (line === \"lineCurve\") return { curve: false, points: [a, [ax + 0.7 * dx, ay], b, b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-53",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curveLine\") return { curve: true, points: [a, a, [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curveLine\") return { curve: true, points: [a, a, [ax + 0.4 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-54",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curveLine\") return { curve: true, points: [a, a, [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curveLine\") return { curve: true, points: [a, a, [ax + 0.3 * dx, ay], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-55",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curveLine\") return { curve: true, points: [a, a, [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curveLine\") return { curve: true, points: [a, b, [ax + 0.3 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-56",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"curveLine\") return { curve: true, points: [a, a, [ax + 0.3 * dx, by], b] };",
+      "replacement": "if (line === \"curveLine\") return { curve: false, points: [a, a, [ax + 0.3 * dx, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-57",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"stepEnd\") return { curve: false, points: [a, [bx, ay], b] };",
+      "replacement": "if (line === \"stepEnd\") return { curve: false, points: [a, [ax, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-58",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"stepEnd\") return { curve: false, points: [a, [bx, ay], b] };",
+      "replacement": "if (line === \"stepEnd\") return { curve: true, points: [a, [bx, ay], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-59",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"stepStart\") return { curve: false, points: [a, [ax, by], b] };",
+      "replacement": "if (line === \"stepStart\") return { curve: false, points: [a, [bx, ay], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-60",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"stepMiddle\") return { curve: false, points: [a, [ax + dx / 2, ay], [ax + dx / 2, by], b] };",
+      "replacement": "if (line === \"stepMiddle\") return { curve: false, points: [a, [ax + dx / 3, ay], [ax + dx / 2, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-61",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"stepMiddle\") return { curve: false, points: [a, [ax + dx / 2, ay], [ax + dx / 2, by], b] };",
+      "replacement": "if (line === \"stepMiddle\") return { curve: false, points: [a, [ax + dx / 2, ay], [ax + dx / 3, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-62",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (line === \"stepMiddle\") return { curve: false, points: [a, [ax + dx / 2, ay], [ax + dx / 2, by], b] };",
+      "replacement": "if (line === \"stepMiddle\") return { curve: false, points: [a, [ax + dx / 2, by], [ax + dx / 2, by], b] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-63",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return { curve: false, points: [a, b] };",
+      "replacement": "return { curve: false, points: [b, a] };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-64",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const same = (a: Point, b: Point): boolean => a[0] === b[0] && a[1] === b[1];",
+      "replacement": "const same = (a: Point, b: Point): boolean => a[0] === b[0] || a[1] === b[1];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-65",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const same = (a: Point, b: Point): boolean => a[0] === b[0] && a[1] === b[1];",
+      "replacement": "const same = (a: Point, b: Point): boolean => a[0] === b[0];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-66",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const same = (a: Point, b: Point): boolean => a[0] === b[0] && a[1] === b[1];",
+      "replacement": "const same = (a: Point, b: Point): boolean => a[1] === b[1];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-67",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "    if (index > 0 && same(point, points[index - 1] as Point)) return;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wo-68",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "d += (d === \"\" ? \"M\" : \"L\") + at(point);",
+      "replacement": "d += (d === \"\" ? \"M\" : \"H\") + at(point);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-69",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "replacement": "return [(p0[0] + 2 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-70",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "replacement": "return [(p0[0] + 3 * p1[0] + 2 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-71",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "replacement": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 2 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-72",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "replacement": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 2 * p2[1] + p3[1]) / 8];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-73",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "replacement": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 4, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-74",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];",
+      "replacement": "return [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 4];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-75",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "let rest = lengths.reduce((sum, length) => sum + length, 0) / 2;",
+      "replacement": "let rest = lengths.reduce((sum, length) => sum + length, 0) / 3;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-76",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "Math.hypot(point[0] - (points[index] as Point)[0], point[1] - (points[index] as Point)[1]));",
+      "replacement": "Math.hypot(point[0] - (points[index] as Point)[0]));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-77",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (rest <= length) return [from[0] + ((to[0] - from[0]) * rest) / length, from[1] + ((to[1] - from[1]) * rest) / length];",
+      "replacement": "if (rest < length) return [from[0] + ((to[0] - from[0]) * rest) / length, from[1] + ((to[1] - from[1]) * rest) / length];",
+      "equivalent": "with rest equal to the length, the point is the end of this part, and the next part gives the same point as its start"
+    },
+    {
+      "id": "wo-78",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (rest <= length) return [from[0] + ((to[0] - from[0]) * rest) / length, from[1] + ((to[1] - from[1]) * rest) / length];",
+      "replacement": "if (rest <= length) return [from[0], from[1] + ((to[1] - from[1]) * rest) / length];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-79",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (rest <= length) return [from[0] + ((to[0] - from[0]) * rest) / length, from[1] + ((to[1] - from[1]) * rest) / length];",
+      "replacement": "if (rest <= length) return [from[0] + ((to[0] - from[0]) * rest) / length, from[1]];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-80",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "    rest -= length;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wo-81",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "  return points[points.length - 1] as Point;\n}",
+      "replacement": "  return points[0] as Point;\n}",
+      "equivalent": "the loop returns before this line: the half of the length is not more than the sum of the parts"
+    },
+    {
+      "id": "wo-82",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const list = atEnd ? [...points].reverse() : points;",
+      "replacement": "const list = !atEnd ? [...points].reverse() : points;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-83",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const before = list.find((point) => !same(point, tip)) as Point;",
+      "replacement": "const before = list.find((point) => same(point, tip)) as Point;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-84",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const ux = (tip[0] - before[0]) / length;",
+      "replacement": "const ux = (before[0] - tip[0]) / length;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-85",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const uy = (tip[1] - before[1]) / length;",
+      "replacement": "const uy = (before[1] - tip[1]) / length;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-86",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const length = Math.hypot(tip[0] - before[0], tip[1] - before[1]);",
+      "replacement": "const length = Math.hypot(tip[0] - before[0]);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-87",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const baseX = tip[0] - ARROW_LENGTH * ux;",
+      "replacement": "const baseX = tip[0] + ARROW_LENGTH * ux;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-88",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const baseY = tip[1] - ARROW_LENGTH * uy;",
+      "replacement": "const baseY = tip[1] + ARROW_LENGTH * uy;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-89",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "[baseX - ARROW_HALF * uy, baseY + ARROW_HALF * ux], [baseX + ARROW_HALF * uy, baseY - ARROW_HALF * ux]];",
+      "replacement": "[baseX + ARROW_HALF * uy, baseY + ARROW_HALF * ux], [baseX + ARROW_HALF * uy, baseY - ARROW_HALF * ux]];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-90",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "[baseX - ARROW_HALF * uy, baseY + ARROW_HALF * ux], [baseX + ARROW_HALF * uy, baseY - ARROW_HALF * ux]];",
+      "replacement": "[baseX - ARROW_HALF * uy, baseY - ARROW_HALF * ux], [baseX + ARROW_HALF * uy, baseY - ARROW_HALF * ux]];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-91",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "[baseX - ARROW_HALF * uy, baseY + ARROW_HALF * ux], [baseX + ARROW_HALF * uy, baseY - ARROW_HALF * ux]];",
+      "replacement": "[baseX - ARROW_HALF * uy, baseY + ARROW_HALF * ux], [baseX - ARROW_HALF * uy, baseY - ARROW_HALF * ux]];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-92",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const corners: Point[] = [tip, [baseX",
+      "replacement": "const corners: Point[] = [before, [baseX",
+      "equivalent": null
+    },
+    {
+      "id": "wo-93",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const trace = traceOf(edge.line, nodes.get(edge.from) as Point, nodes.get(edge.to) as Point);",
+      "replacement": "const trace = traceOf(edge.line, nodes.get(edge.to) as Point, nodes.get(edge.from) as Point);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-94",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (edge.startArrow) out.push(arrowhead(trace.points, false));",
+      "replacement": "if (edge.startArrow) out.push(arrowhead(trace.points, true));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-95",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (edge.endArrow) out.push(arrowhead(trace.points, true));",
+      "replacement": "if (edge.endArrow) out.push(arrowhead(trace.points, false));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-96",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (edge.startArrow) out.push(arrowhead(trace.points, false));",
+      "replacement": "if (edge.endArrow) out.push(arrowhead(trace.points, false));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-97",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (edge.endArrow) out.push(arrowhead(trace.points, true));",
+      "replacement": "if (edge.startArrow) out.push(arrowhead(trace.points, true));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-98",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "    if (edge.label === \"\") continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wo-99",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const width = edge.label.length * SMALL_CHAR + BOX_PAD;",
+      "replacement": "const width = edge.label.length * SMALL_CHAR;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-100",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "labels.push(`<rect x=\"${fmt(x - width / 2)}\" y=\"${fmt(y - BOX_HEIGHT / 2)}\"",
+      "replacement": "labels.push(`<rect x=\"${fmt(x - width)}\" y=\"${fmt(y - BOX_HEIGHT / 2)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "wo-101",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "labels.push(`<rect x=\"${fmt(x - width / 2)}\" y=\"${fmt(y - BOX_HEIGHT / 2)}\"",
+      "replacement": "labels.push(`<rect x=\"${fmt(x - width / 2)}\" y=\"${fmt(y - BOX_HEIGHT)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "wo-102",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "labels.push(`<rect x=\"${fmt(x - width / 2)}\" y=\"${fmt(y - BOX_HEIGHT / 2)}\"",
+      "replacement": "out.push(`<rect x=\"${fmt(x - width / 2)}\" y=\"${fmt(y - BOX_HEIGHT / 2)}\"",
+      "equivalent": null
+    },
+    {
+      "id": "wo-103",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "labels.push(text(x, y + BASELINE, \"middle\", SMALL_SIZE, edge.label));",
+      "replacement": "labels.push(text(x, y, \"middle\", SMALL_SIZE, edge.label));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-104",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "labels.push(text(x, y + BASELINE, \"middle\", SMALL_SIZE, edge.label));",
+      "replacement": "out.push(text(x, y + BASELINE, \"middle\", SMALL_SIZE, edge.label));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-105",
+      "file": "src/wavedrom/overlay.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "labels.push(text(x, y + BASELINE, \"middle\", SMALL_SIZE, edge.label));",
+      "replacement": "labels.push(text(x, y + BASELINE, \"start\", SMALL_SIZE, edge.label));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-106",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const column = COLUMN * (diagram.hscale ?? 1);",
+      "replacement": "const column = COLUMN * (diagram.hscale ?? 2);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-107",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const column = COLUMN * (diagram.hscale ?? 1);",
+      "replacement": "const column = COLUMN + (diagram.hscale ?? 1);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-108",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const top = MARGIN + head.text + head.numbers;",
+      "replacement": "const top = MARGIN + head.text;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-109",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const top = MARGIN + head.text + head.numbers;",
+      "replacement": "const top = MARGIN + head.numbers;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-110",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const height = rowsBottom + foot.numbers + foot.text + MARGIN;",
+      "replacement": "const height = rowsBottom + foot.text + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-111",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const height = rowsBottom + foot.numbers + foot.text + MARGIN;",
+      "replacement": "const height = rowsBottom + foot.numbers + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-112",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "replacement": "captionWidth(diagram.head), captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-113",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "replacement": "captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot)) + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-114",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "replacement": "captionWidth(diagram.head) + MARGIN) + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-115",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "captionWidth(diagram.head) + MARGIN, captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "replacement": "captionWidth(diagram.foot) + MARGIN) + MARGIN;",
+      "equivalent": null
+    },
+    {
+      "id": "wo-116",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const frame: Frame = { laneX, column, columns: diagram.columns, width };",
+      "replacement": "const frame: Frame = { laneX, column, columns: diagram.columns + 1, width };",
+      "equivalent": null
+    },
+    {
+      "id": "wo-117",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "drawCaption(diagram.head, MARGIN + 16, top - 5, frame, out);",
+      "replacement": "drawCaption(diagram.head, MARGIN + 17, top - 5, frame, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-118",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "drawCaption(diagram.head, MARGIN + 16, top - 5, frame, out);",
+      "replacement": "drawCaption(diagram.head, MARGIN + 16, top - 4, frame, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-119",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "drawCaption(diagram.foot, rowsBottom + foot.numbers + 18, rowsBottom + 12, frame, out);",
+      "replacement": "drawCaption(diagram.foot, rowsBottom + foot.numbers + 19, rowsBottom + 12, frame, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-120",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "drawCaption(diagram.foot, rowsBottom + foot.numbers + 18, rowsBottom + 12, frame, out);",
+      "replacement": "drawCaption(diagram.foot, rowsBottom + 18, rowsBottom + 12, frame, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-121",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "drawCaption(diagram.foot, rowsBottom + foot.numbers + 18, rowsBottom + 12, frame, out);",
+      "replacement": "drawCaption(diagram.foot, rowsBottom + foot.numbers + 18, rowsBottom + 13, frame, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-122",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "(edge === laneX ? over : out).push(arrow);",
+      "replacement": "(edge !== laneX ? over : out).push(arrow);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-123",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "(edge === laneX ? over : out).push(arrow);",
+      "replacement": "(edge <= laneX ? over : out).push(arrow);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-124",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "(edge === laneX ? over : out).push(arrow);",
+      "replacement": "(edge >= laneX ? over : out).push(arrow);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-125",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "  out.push(...over);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wo-126",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.mid];",
+      "replacement": "const point: Point = [laneX + (node.cell * row.period + row.phase) * column, lane.mid];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-127",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.mid];",
+      "replacement": "const point: Point = [laneX + (node.cell - row.phase) * column, lane.mid];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-128",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.mid];",
+      "replacement": "const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.top];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-129",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.mid];",
+      "replacement": "const point: Point = [(node.cell * row.period - row.phase) * column, lane.mid];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-130",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "const point: Point = [laneX + (node.cell * row.period - row.phase) * column, lane.mid];",
+      "replacement": "const point: Point = [laneX + (node.cell * row.period - row.phase), lane.mid];",
+      "equivalent": null
+    },
+    {
+      "id": "wo-131",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (node.label) labels.push(nodeLabel(node.name, point, lane.top));",
+      "replacement": "if (!node.label) labels.push(nodeLabel(node.name, point, lane.top));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-132",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (node.label) labels.push(nodeLabel(node.name, point, lane.top));",
+      "replacement": "if (node.label) labels.push(nodeLabel(node.name, point, lane.mid));",
+      "equivalent": null
+    },
+    {
+      "id": "wo-133",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "if (diagram.edges !== undefined) drawEdges(diagram.edges, nodes, out, labels);",
+      "replacement": "if (diagram.edges !== undefined) drawEdges(diagram.edges, nodes, out, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wo-134",
+      "file": "src/wavedrom/draw.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "  out.push(...labels);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wo-135",
+      "file": "src/wavedrom/render.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head, diagram.foot])",
+      "replacement": "holdsForbiddenChar([diagram.rows, diagram.head, diagram.foot])",
+      "equivalent": null
+    },
+    {
+      "id": "wo-136",
+      "file": "src/wavedrom/render.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head, diagram.foot])",
+      "replacement": "holdsForbiddenChar([diagram.rows, diagram.edges, diagram.foot])",
+      "equivalent": null
+    },
+    {
+      "id": "wo-137",
+      "file": "src/wavedrom/render.ts",
+      "test": "test/unit/wavedrom-overlay.test.ts",
+      "original": "holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head, diagram.foot])",
+      "replacement": "holdsForbiddenChar([diagram.rows, diagram.edges, diagram.head])",
+      "equivalent": null
+    }
+  ]
+}

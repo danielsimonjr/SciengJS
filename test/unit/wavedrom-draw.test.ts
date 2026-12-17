@@ -143,7 +143,8 @@ describe("drawWaveDiagram: clocks", () => {
   });
 
   test("P has an arrow up on each edge up, and N an arrow down on each edge down", () => {
-    expect(polygons(draw({ wave: "P." }).svg, "#000")).toEqual(["6,33 14,33 10,25", "46,33 54,33 50,25"]);
+    // The arrow on the left border of the waves comes last: the drawing writes it after the clip group.
+    expect(polygons(draw({ wave: "P." }).svg, "#000")).toEqual(["46,33 54,33 50,25", "6,33 14,33 10,25"]);
     expect(polygons(draw({ wave: "N" }).svg, "#000")).toEqual(["6,27 14,27 10,35"]);
     expect(polygons(draw({ wave: "pn" }).svg, "#000")).toEqual([]);
   });
@@ -168,6 +169,31 @@ describe("drawWaveDiagram: bus values and unknown values", () => {
 
   test("the label of a long bus value is at the center of all its cells", () => {
     expect(draw({ wave: "=...", data: ["v"] }).svg).toContain('<text x="90" y="34" text-anchor="middle"');
+  });
+
+  test("a label that is wider than its bus value is shortened, with 6.5 for each character between the slopes", () => {
+    const labels = (source: Record<string, unknown>): string[] => [...draw(source).svg.matchAll(/font-size="12" fill="#000">([^<]*)</g)].map((m) => m[1] as string);
+    // A cell of 40 less the two slopes of 3 has room for 5 characters.
+    expect(labels({ wave: "=", data: ["abcde"] })).toEqual(["abcde"]);
+    expect(labels({ wave: "=", data: ["abcdef"] })).toEqual(["abcd\u2026"]);
+    // Two cells have room for 11 characters.
+    expect(labels({ wave: "=.", data: ["abcdefghijk"] })).toEqual(["abcdefghijk"]);
+    expect(labels({ wave: "=.", data: ["abcdefghijkl"] })).toEqual(["abcdefghij\u2026"]);
+    // A cell of 20 has room for 2 characters, and a cell of 16 has room for 1.
+    expect(labels({ wave: "=", period: 0.5, data: ["ab"] })).toEqual(["ab"]);
+    expect(labels({ wave: "=", period: 0.5, data: ["abc"] })).toEqual(["a\u2026"]);
+    expect(labels({ wave: "=", period: 0.4, data: ["a"] })).toEqual(["a"]);
+    expect(labels({ wave: "=", period: 0.4, data: ["ab"] })).toEqual([]);
+    // A cell of 10 has a slope of 2.5 and no room.
+    expect(labels({ wave: "=", period: 0.25, data: ["a"] })).toEqual([]);
+    // The shortened label stays at the center of the bus value.
+    expect(draw({ wave: "=", data: ["abcdef"] }).svg).toContain('<text x="30" y="34" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">abcd\u2026</text>');
+  });
+
+  test("a shortened label keeps whole characters outside the basic plane", () => {
+    const wide = String.fromCodePoint(0x1f600);
+    const svg = draw({ wave: "=", data: [wide.repeat(6)] }).svg;
+    expect(svg).toContain(`>${wide.repeat(4)}\u2026</text>`);
   });
 
   test("a bus value with no label draws no text", () => {
@@ -275,8 +301,8 @@ describe("drawWaveDiagram: groups", () => {
 
 describe("renderWavedromSvg", () => {
   test("gives the svg, the size and the warnings of the reader", () => {
-    const out = renderWavedromSvg('{"signal":[{"name":"a","wave":"01"}],"head":{}}');
-    expect(out.warnings).toEqual(["the diagram ignores the top-level key head"]);
+    const out = renderWavedromSvg('{"signal":[{"name":"a","wave":"01"}],"reg":{}}');
+    expect(out.warnings).toEqual(["the diagram ignores the top-level key reg"]);
     expect({ width: out.width, height: out.height }).toEqual({ width: 117.5, height: 60 });
     expect(xmlErrors(out.svg)).toEqual([]);
   });
@@ -288,7 +314,7 @@ describe("renderWavedromSvg", () => {
 
   test("markup in a name, a label and a group name is text in the output", () => {
     const hostile = '<script>alert(1)</script>&"\'';
-    const out = renderWavedromSvg(JSON.stringify({ signal: [[hostile, { name: hostile, wave: "=", data: [hostile] }]] }));
+    const out = renderWavedromSvg(JSON.stringify({ signal: [[hostile, { name: hostile, wave: "=.....", data: [hostile] }]] }));
     expect(out.svg).not.toContain("<script");
     expect(out.svg.split("&lt;script&gt;alert(1)&lt;/script&gt;&amp;&quot;&apos;").length).toBe(4);
     expect(xmlErrors(out.svg)).toEqual([]);
