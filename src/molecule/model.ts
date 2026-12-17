@@ -3,6 +3,7 @@
  * "Molecules and crystals: XYZ, PDB and CIF".
  */
 import { inputError, RenderError } from "../errors.ts";
+import type { CellVectors } from "./cell.ts";
 import { isKnownElement, normalizeSymbol } from "./elements.ts";
 
 /** The input types of the molecule readers. */
@@ -41,7 +42,7 @@ export interface MoleculeCell {
   beta: number;
   gamma: number;
   /** The three cell vectors in angstrom. */
-  vectors: [[number, number, number], [number, number, number], [number, number, number]];
+  vectors: CellVectors;
 }
 
 /** The result of a reader. */

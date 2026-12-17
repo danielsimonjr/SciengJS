@@ -1,0 +1,10 @@
+data_x
+_cell_length_a 4
+_cell_length_b five
+_cell_length_c 6
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+C1 0 0 0

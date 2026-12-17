@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 804
+  totalFiles: 808
   totalModules: 3
-  totalExports: 2405
+  totalExports: 2421
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -6599,6 +6599,14 @@ modules:
         - chooseDetail
         - MoleculeMesh
         - buildMoleculeMesh
+    src/molecule/cell.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - CellVectors
+        - cellVectors
+        - fractionalToCartesian
     src/molecule/elements.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6622,6 +6630,10 @@ modules:
             - Molecule
             - MoleculeType
           typeOnly: true
+        - file: src/molecule/read-cif.ts
+          imports:
+            - readCif
+          typeOnly: false
         - file: src/molecule/read-pdb.ts
           imports:
             - readPdb
@@ -6665,6 +6677,25 @@ modules:
           imports:
             - readPdb
           typeOnly: false
+        - file: src/molecule/read-cif.ts
+          imports:
+            - cifTokens
+            - parseCifNumber
+            - readCif
+          typeOnly: false
+        - file: src/molecule/read-cif.ts
+          imports:
+            - CifToken
+          typeOnly: true
+        - file: src/molecule/cell.ts
+          imports:
+            - cellVectors
+            - fractionalToCartesian
+          typeOnly: false
+        - file: src/molecule/cell.ts
+          imports:
+            - CellVectors
+          typeOnly: true
         - file: src/molecule/bonds.ts
           imports:
             - findBonds
@@ -6712,6 +6743,13 @@ modules:
         - MoleculeType
         - readXyz
         - readPdb
+        - cifTokens
+        - parseCifNumber
+        - readCif
+        - CifToken
+        - cellVectors
+        - fractionalToCartesian
+        - CellVectors
         - findBonds
         - moleculeBonds
         - BondSearch
@@ -6736,6 +6774,10 @@ modules:
             - inputError
             - RenderError
           typeOnly: false
+        - file: src/molecule/cell.ts
+          imports:
+            - CellVectors
+          typeOnly: true
         - file: src/molecule/elements.ts
           imports:
             - isKnownElement
@@ -6759,6 +6801,42 @@ modules:
         - checkAtomCount
         - unknownElementWarnings
         - symbolOf
+    src/molecule/read-cif.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/molecule/cell.ts
+          imports:
+            - cellVectors
+            - fractionalToCartesian
+          typeOnly: false
+        - file: src/molecule/elements.ts
+          imports:
+            - isKnownElement
+            - normalizeSymbol
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - cutText
+            - lineReader
+            - MAX_COORDINATE
+            - unknownElementWarnings
+            - Molecule
+            - MoleculeAtom
+            - MoleculeCell
+          typeOnly: false
+      exports:
+        - MAX_CIF_LOOP_ROWS
+        - MAX_CIF_LOOP_COLUMNS
+        - MAX_CIF_TEXT_CHARS
+        - CifToken
+        - parseCifNumber
+        - readCif
     src/molecule/read-pdb.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -17988,6 +18066,44 @@ modules:
             - readXyz
           typeOnly: false
       exports: []
+    test/unit/molecule-cell.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/molecule/cell.ts
+          imports:
+            - cellVectors
+            - fractionalToCartesian
+          typeOnly: false
+      exports: []
+    test/unit/molecule-cif.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/molecule/bonds.ts
+          imports:
+            - moleculeBonds
+          typeOnly: false
+        - file: src/molecule/model.ts
+          imports:
+            - MAX_ATOMS
+            - MAX_TEXT_CHARS
+          typeOnly: false
+        - file: src/molecule/read-cif.ts
+          imports:
+            - MAX_CIF_LOOP_COLUMNS
+            - MAX_CIF_LOOP_ROWS
+            - MAX_CIF_TEXT_CHARS
+            - cifTokens
+            - parseCifNumber
+            - readCif
+          typeOnly: false
+      exports: []
     test/unit/molecule-mesh.test.ts:
       externalDependencies:
         - bun:test
@@ -21129,19 +21245,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 804
-  totalSourceFiles: 804
+  totalTypeScriptFiles: 808
+  totalSourceFiles: 808
   totalModules: 3
-  totalLinesOfCode: 112130
-  totalExports: 2405
-  entryRoots: 300
-  reachableFiles: 301
+  totalLinesOfCode: 113029
+  totalExports: 2421
+  entryRoots: 302
+  reachableFiles: 303
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 313
+  totalTypeOnlyImports: 316
   noImporterFileCount: 8
   unusedExportsCount: 119
   circularDepsTruncated: false
@@ -21150,12 +21266,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 391
-  totalFunctions: 896
+  totalInterfaces: 392
+  totalFunctions: 900
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 349
-  totalReExports: 652
+  totalConstants: 352
+  totalReExports: 659
 reachability:
   roots:
     - src/index.ts
@@ -21347,9 +21463,11 @@ reachability:
     - src/mesh/zip.ts
     - src/molecule/bonds.ts
     - src/molecule/build.ts
+    - src/molecule/cell.ts
     - src/molecule/elements.ts
     - src/molecule/index.ts
     - src/molecule/model.ts
+    - src/molecule/read-cif.ts
     - src/molecule/read-pdb.ts
     - src/molecule/read-xyz.ts
     - src/molecule/render.ts
@@ -21458,7 +21576,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 301
+  reachableCount: 303
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

@@ -35,6 +35,7 @@ if (!haveBrowser) {
 const SAMPLES: [InputType, string, Record<string, unknown>][] = [
   ["xyz", "water.xyz", { style: "spacefill" }],
   ["pdb", "peptide.pdb", { style: "spacefill", water: true }],
+  ["cif", "monoclinic.cif", { style: "spacefill" }],
 ];
 
 /** The numbers of the pixels that are red and that differ from the first pixel, which is the page background. */

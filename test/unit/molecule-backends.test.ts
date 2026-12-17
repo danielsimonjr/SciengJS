@@ -23,9 +23,9 @@ const render = (type: InputType, source: string, format: OutputFormat, options: 
   renderWithRegistry({ type, source, format, options }, config, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
 
 /** The molecule input types that this test file knows. A new type adds its rows to each table below. */
-const TYPES = ["xyz", "pdb"] as const;
-const DRAWING_OPTIONS: Record<(typeof TYPES)[number], string[]> = { xyz: ["style", "hydrogens"], pdb: ["style", "hydrogens", "water"] };
-const SAMPLE: Record<(typeof TYPES)[number], string> = { xyz: "water.xyz", pdb: "peptide.pdb" };
+const TYPES = ["xyz", "pdb", "cif"] as const;
+const DRAWING_OPTIONS: Record<(typeof TYPES)[number], string[]> = { xyz: ["style", "hydrogens"], pdb: ["style", "hydrogens", "water"], cif: ["style", "hydrogens"] };
+const SAMPLE: Record<(typeof TYPES)[number], string> = { xyz: "water.xyz", pdb: "peptide.pdb", cif: "nacl-p1.cif" };
 
 describe("the tables of the molecule input types", () => {
   test("each type goes to html, png, webp, jpeg and glb through the mesh stage and the browser stage", () => {
@@ -156,6 +156,36 @@ describe("pdb to glb", () => {
     const err = await rejectionOf(render("xyz", read("water.xyz"), "glb", { water: true }));
     expect(err.code).toBe("E_INPUT");
   }, 60000);
+});
+
+describe("cif to glb", () => {
+  test("sodium chloride draws its atoms, its bonds and the 12 edges of the cell", async () => {
+    const out = await renderGlb(request("cif", read("nacl-p1.cif"), "glb"));
+    expect(out.warnings).toBeUndefined();
+    const [mesh] = readGlb(out.bytes, 2_000_000);
+    expect(mesh!.name).toBe("NaCl_full_cell");
+    expect(mesh!.faces.map((face) => face.name)).toEqual(["Na", "Cl", "cell"]);
+    expect(mesh!.indices.length / 3).toBe(8 * 320 + 24 * 32 + 12 * 32);
+    const cell = mesh!.faces[2]!;
+    expect(cell.last - cell.first + 1).toBe(12 * 32);
+    expect(cell.color).toEqual([expect.closeTo(0.35, 6), expect.closeTo(0.35, 6), expect.closeTo(0.35, 6)]);
+  });
+
+  test("the listed atoms only are drawn, with the warning that no symmetry operation is applied", async () => {
+    const out = await renderGlb(request("cif", read("nacl.cif"), "glb"));
+    expect(out.warnings).toEqual(["the file has a space group other than P 1 or a list of symmetry operations; the engine applies no symmetry operation and draws only the atoms that the file lists"]);
+    expect(glbSummary(out.bytes).triangles).toBe(2 * 320 + 12 * 32);
+  });
+
+  test("spacefill keeps the cell edges, and Cartesian positions with no cell have no edges", async () => {
+    expect(glbSummary((await renderGlb(request("cif", read("nacl-p1.cif"), "glb", { style: "spacefill" }))).bytes).triangles).toBe(8 * 320 + 12 * 32);
+    expect(glbSummary((await renderGlb(request("cif", read("cartesian.cif"), "glb"))).bytes).triangles).toBe(3 * 320 + 4 * 32);
+  });
+
+  test("mmCIF rejects with E_UNSUPPORTED through the backend", async () => {
+    const err = await rejectionOf(renderGlb(request("cif", read("bad/mmcif.cif"), "glb")));
+    expect([err.code, err.line]).toEqual(["E_UNSUPPORTED", 3]);
+  });
 });
 
 describe("xyz to html", () => {

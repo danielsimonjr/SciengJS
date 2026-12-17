@@ -75,7 +75,7 @@ The codebase is organized into the following modules:
 - **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 39 files
-- **molecule**: 9 files
+- **molecule**: 11 files
 - **network**: 13 files
 - **newick**: 8 files
 - **plot**: 14 files
@@ -3496,6 +3496,14 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/molecule/cell.ts` - The vectors of a cell with the lengths a, b and c and the angles alpha, beta and gamma in degrees. The axis a is along
+
+**Exports:**
+- Types: `CellVectors`
+- Functions: `cellVectors`, `fractionalToCartesian`
+
+---
+
 ### `src/molecule/elements.ts` - The element table of the molecule readers, of the design section "The element table". The numbers are common textbook
 
 **Exports:**
@@ -3505,12 +3513,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/molecule/index.ts` - Package entry point for molecule (re-exports 31 symbols)
+### `src/molecule/index.ts` - Package entry point for molecule (re-exports 38 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `./model.ts` | `Molecule, MoleculeType` | Import (type-only) |
+| `./read-cif.ts` | `readCif` | Import |
 | `./read-pdb.ts` | `readPdb` | Import |
 | `./read-xyz.ts` | `readXyz` | Import |
 | `./elements.ts` | `ELEMENT_COUNT, elementData, isKnownElement, normalizeSymbol, symbolOfNumber` | Re-export |
@@ -3519,6 +3528,10 @@ The codebase is organized into the following modules:
 | `./model.ts` | `Molecule, MoleculeAtom, MoleculeCell, MoleculeType` | Re-export (type-only) |
 | `./read-xyz.ts` | `readXyz` | Re-export |
 | `./read-pdb.ts` | `readPdb` | Re-export |
+| `./read-cif.ts` | `cifTokens, parseCifNumber, readCif` | Re-export |
+| `./read-cif.ts` | `CifToken` | Re-export (type-only) |
+| `./cell.ts` | `cellVectors, fractionalToCartesian` | Re-export |
+| `./cell.ts` | `CellVectors` | Re-export (type-only) |
 | `./bonds.ts` | `findBonds, moleculeBonds` | Re-export |
 | `./bonds.ts` | `BondSearch, MoleculeBonds` | Re-export (type-only) |
 | `./shapes.ts` | `unitCylinder, unitSphere, DETAIL_LEVELS` | Re-export |
@@ -3532,9 +3545,10 @@ The codebase is organized into the following modules:
   ```text
   ELEMENT_COUNT, elementData, isKnownElement, normalizeSymbol, symbolOfNumber, ElementData, MAX_ATOMS,
   MAX_COORDINATE, MAX_LINE_CHARS, MAX_TEXT_CHARS, MOLECULE_TYPES, Molecule, MoleculeAtom,
-  MoleculeCell, MoleculeType, readXyz, readPdb, findBonds, moleculeBonds, BondSearch, MoleculeBonds,
-  unitCylinder, unitSphere, DETAIL_LEVELS, buildMoleculeMesh, chooseDetail, readMoleculeOptions,
-  MOLECULE_STYLES, MoleculeMesh, MoleculeOptions, MoleculeStyle
+  MoleculeCell, MoleculeType, readXyz, readPdb, cifTokens, parseCifNumber, readCif, CifToken,
+  cellVectors, fractionalToCartesian, CellVectors, findBonds, moleculeBonds, BondSearch,
+  MoleculeBonds, unitCylinder, unitSphere, DETAIL_LEVELS, buildMoleculeMesh, chooseDetail,
+  readMoleculeOptions, MOLECULE_STYLES, MoleculeMesh, MoleculeOptions, MoleculeStyle
   ```
 
 
@@ -3546,6 +3560,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `inputError, RenderError` | Import |
+| `./cell.ts` | `CellVectors` | Import (type-only) |
 | `./elements.ts` | `isKnownElement, normalizeSymbol` | Import |
 
 **Exports:**
@@ -3553,6 +3568,23 @@ The codebase is organized into the following modules:
 - Types: `MoleculeType`
 - Functions: `lineReader`, `parseDecimal`, `readCoordinate`, `cutText`, `checkAtomCount`, `unknownElementWarnings`, `symbolOf`
 - Constants: `MOLECULE_TYPES`, `MAX_ATOMS`, `MAX_LINE_CHARS`, `MAX_TEXT_CHARS`, `MAX_COORDINATE`
+
+---
+
+### `src/molecule/read-cif.ts` - The reader of a CIF file, of the design section "CIF source": a tokenizer for a subset of the CIF 1.1 syntax, and the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, RenderError` | Import |
+| `./cell.ts` | `cellVectors, fractionalToCartesian` | Import |
+| `./elements.ts` | `isKnownElement, normalizeSymbol` | Import |
+| `./model.ts` | `cutText, lineReader, MAX_COORDINATE, unknownElementWarnings, Molecule, MoleculeAtom, MoleculeCell` | Import |
+
+**Exports:**
+- Interfaces: `CifToken`
+- Functions: `parseCifNumber`, `readCif`
+- Constants: `MAX_CIF_LOOP_ROWS`, `MAX_CIF_LOOP_COLUMNS`, `MAX_CIF_TEXT_CHARS`
 
 ---
 
@@ -5442,7 +5474,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 139 files |
+| `src/errors` | 0 files | 140 files |
 | `src/worker/protocol` | 4 files | 98 files |
 | `src/graph/text` | 1 file | 62 files |
 | `src/svg/safe` | 1 file | 35 files |
@@ -5481,7 +5513,7 @@ The codebase is organized into the following modules:
 | `src/geojson/render` | 6 files | 5 files |
 | `src/ipynb/plan` | 6 files | 5 files |
 | `src/mermaid/render` | 7 files | 4 files |
-| `src/plot/plotter` | 4 files | 7 files |
+| `src/molecule/index` | 9 files | 2 files |
 
 ---
 
@@ -5695,213 +5727,215 @@ graph TD
     subgraph Molecule
         N137[bonds]
         N138[build]
-        N139[elements]
-        N140[index]
-        N141[model]
-        N142[read-pdb]
-        N143[read-xyz]
-        N144[render]
-        N145[shapes]
+        N139[cell]
+        N140[elements]
+        N141[index]
+        N142[model]
+        N143[read-cif]
+        N144[read-pdb]
+        N145[read-xyz]
+        N146[render]
+        N147[...1 more]
     end
 
     subgraph Network
-        N146[backend-json]
-        N147[backend-pdf]
-        N148[backend-png]
-        N149[backend-svg]
-        N150[dot]
-        N151[gexf]
-        N152[graphml]
-        N153[index]
-        N154[labels]
-        N155[model]
-        N156[...3 more]
+        N148[backend-json]
+        N149[backend-pdf]
+        N150[backend-png]
+        N151[backend-svg]
+        N152[dot]
+        N153[gexf]
+        N154[graphml]
+        N155[index]
+        N156[labels]
+        N157[model]
+        N158[...3 more]
     end
 
     subgraph Newick
-        N157[backend-json]
-        N158[backend-pdf]
-        N159[backend-png]
-        N160[backend-svg]
-        N161[draw]
-        N162[index]
-        N163[reader]
-        N164[render]
+        N159[backend-json]
+        N160[backend-pdf]
+        N161[backend-png]
+        N162[backend-svg]
+        N163[draw]
+        N164[index]
+        N165[reader]
+        N166[render]
     end
 
     subgraph Plot
-        N165[backend-html]
-        N166[backend-json]
-        N167[backend-pdf]
-        N168[backend-png]
-        N169[backend-svg]
-        N170[control]
-        N171[index]
-        N172[jcamp]
-        N173[plotter]
-        N174[reader]
-        N175[...4 more]
+        N167[backend-html]
+        N168[backend-json]
+        N169[backend-pdf]
+        N170[backend-png]
+        N171[backend-svg]
+        N172[control]
+        N173[index]
+        N174[jcamp]
+        N175[plotter]
+        N176[reader]
+        N177[...4 more]
     end
 
     subgraph Raster
-        N176[index]
-        N177[warnings]
+        N178[index]
+        N179[warnings]
     end
 
     subgraph Scxml
-        N178[backend-json]
-        N179[backend-pdf]
-        N180[backend-png]
-        N181[backend-svg]
-        N182[dot]
-        N183[index]
-        N184[model]
-        N185[render]
-        N186[structure]
+        N180[backend-json]
+        N181[backend-pdf]
+        N182[backend-png]
+        N183[backend-svg]
+        N184[dot]
+        N185[index]
+        N186[model]
+        N187[render]
+        N188[structure]
     end
 
     subgraph Structure
-        N187[schemas]
-        N188[types]
-        N189[write]
+        N189[schemas]
+        N190[types]
+        N191[write]
     end
 
     subgraph Svg
-        N190[safe]
+        N192[safe]
     end
 
     subgraph Sysml
-        N191[backend-json]
-        N192[backend-pdf]
-        N193[backend-png]
-        N194[backend-svg]
-        N195[index]
-        N196[parse]
-        N197[render]
-        N198[structure]
-        N199[tokens]
-        N200[views]
+        N193[backend-json]
+        N194[backend-pdf]
+        N195[backend-png]
+        N196[backend-svg]
+        N197[index]
+        N198[parse]
+        N199[render]
+        N200[structure]
+        N201[tokens]
+        N202[views]
     end
 
     subgraph Tex
-        N201[backend-pdf]
-        N202[backend-png]
-        N203[backend-svg]
-        N204[bundles]
-        N205[detect]
-        N206[dvi]
-        N207[fontmap]
-        N208[host]
-        N209[index]
-        N210[preamble]
-        N211[...8 more]
+        N203[backend-pdf]
+        N204[backend-png]
+        N205[backend-svg]
+        N206[bundles]
+        N207[detect]
+        N208[dvi]
+        N209[fontmap]
+        N210[host]
+        N211[index]
+        N212[preamble]
+        N213[...8 more]
     end
 
     subgraph Vcd
-        N212[backend-json]
-        N213[backend-pdf]
-        N214[backend-png]
-        N215[backend-svg]
-        N216[index]
-        N217[reader]
-        N218[render]
-        N219[sample]
-        N220[structure]
+        N214[backend-json]
+        N215[backend-pdf]
+        N216[backend-png]
+        N217[backend-svg]
+        N218[index]
+        N219[reader]
+        N220[render]
+        N221[sample]
+        N222[structure]
     end
 
     subgraph Wavedrom
-        N221[annotations]
-        N222[backend-pdf]
-        N223[backend-png]
-        N224[backend-svg]
-        N225[draw]
-        N226[index]
-        N227[overlay]
-        N228[reader]
-        N229[render]
+        N223[annotations]
+        N224[backend-pdf]
+        N225[backend-png]
+        N226[backend-svg]
+        N227[draw]
+        N228[index]
+        N229[overlay]
+        N230[reader]
+        N231[render]
     end
 
     subgraph Worker
-        N230[entry]
-        N231[heap-flags]
-        N232[protocol]
-        N233[run]
-        N234[thrown]
-        N235[wasm-limit]
+        N232[entry]
+        N233[heap-flags]
+        N234[protocol]
+        N235[run]
+        N236[thrown]
+        N237[wasm-limit]
     end
 
     subgraph Xml
-        N236[strict]
+        N238[strict]
     end
 
     subgraph Trials/t1-graph
-        N237[compare-layout.mjs]
-        N238[make-sources.mjs]
-        N239[measure.mjs]
+        N239[compare-layout.mjs]
+        N240[make-sources.mjs]
+        N241[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N240[measure.mjs]
+        N242[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N241[index.cjs]
+        N243[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N242[pinned.js]
-        N243[measure.mjs]
+        N244[pinned.js]
+        N245[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N119
     N11 --> N79
-    N11 --> N232
+    N11 --> N234
     N11 --> N17
     N12 --> N73
     N12 --> N79
-    N12 --> N232
+    N12 --> N234
     N12 --> N17
-    N13 --> N232
+    N13 --> N234
     N13 --> N79
     N13 --> N17
     N14 --> N79
     N14 --> N16
-    N15 --> N236
+    N15 --> N238
     N15 --> N16
     N15 --> N14
     N15 --> N17
     N16 --> N5
-    N16 --> N236
+    N16 --> N238
     N17 --> N75
     N17 --> N14
     N17 --> N16
-    N18 --> N232
+    N18 --> N234
     N18 --> N25
-    N19 --> N232
+    N19 --> N234
     N19 --> N25
     N20 --> N73
     N20 --> N79
     N20 --> N5
     N20 --> N119
     N20 --> N121
-    N20 --> N232
+    N20 --> N234
     N20 --> N25
     N20 --> N74
     N20 --> N118
     N20 --> N110
-    N20 --> N203
-    N20 --> N169
+    N20 --> N205
+    N20 --> N171
     N20 --> N34
-    N20 --> N194
-    N20 --> N224
-    N20 --> N215
+    N20 --> N196
+    N20 --> N226
+    N20 --> N217
     N20 --> N13
-    N20 --> N181
-    N20 --> N160
+    N20 --> N183
+    N20 --> N162
     N20 --> N44
     N20 --> N106
-    N20 --> N149
+    N20 --> N151
     N20 --> N65
     N21 --> N5
     N22 --> N5
@@ -5909,25 +5943,25 @@ graph TD
     N24 --> N21
     N24 --> N23
     N25 --> N5
-    N29 --> N232
+    N29 --> N234
     N29 --> N30
     N30 --> N5
     N30 --> N4
     N30 --> N75
     N30 --> N121
     N30 --> N120
-    N30 --> N174
-    N30 --> N173
+    N30 --> N176
+    N30 --> N175
     N30 --> N38
-    N30 --> N172
-    N30 --> N196
+    N30 --> N174
+    N30 --> N198
     N30 --> N16
-    N30 --> N184
+    N30 --> N186
     N30 --> N69
-    N30 --> N163
-    N30 --> N228
-    N30 --> N217
+    N30 --> N165
+    N30 --> N230
     N30 --> N219
+    N30 --> N221
 ```
 
 ---
@@ -5937,17 +5971,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 804 |
+| Total Source Files | 808 |
 | Subsystems | 34 |
-| Total Lines of Code | 112130 |
-| Total Exports | 2405 |
-| Total Re-exports | 652 |
+| Total Lines of Code | 113029 |
+| Total Exports | 2421 |
+| Total Re-exports | 659 |
 | Total Classes | 13 |
-| Total Interfaces | 391 |
-| Total Functions | 896 |
+| Total Interfaces | 392 |
+| Total Functions | 900 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 313 |
+| Type-only Imports | 316 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

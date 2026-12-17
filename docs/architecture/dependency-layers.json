@@ -10929,6 +10929,21 @@
           "CELL_COLOR"
         ]
       },
+      "src/molecule/cell.ts": {
+        "description": "The vectors of a cell with the lengths a, b and c and the angles alpha, beta and gamma in degrees. The axis a is along",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "cellVectors",
+          "fractionalToCartesian"
+        ],
+        "functions": [
+          "cellVectors",
+          "fractionalToCartesian"
+        ]
+      },
       "src/molecule/elements.ts": {
         "description": "The element table of the molecule readers, of the design section \"The element table\". The numbers are common textbook",
         "externalDependencies": [],
@@ -10962,7 +10977,7 @@
         ]
       },
       "src/molecule/index.ts": {
-        "description": "Package entry point for molecule (re-exports 31 symbols)",
+        "description": "Package entry point for molecule (re-exports 38 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10973,6 +10988,12 @@
               "MoleculeType"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./read-cif.ts",
+            "imports": [
+              "readCif"
+            ]
           },
           {
             "file": "./read-pdb.ts",
@@ -11042,6 +11063,39 @@
             "reExport": true
           },
           {
+            "file": "./read-cif.ts",
+            "imports": [
+              "cifTokens",
+              "parseCifNumber",
+              "readCif"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-cif.ts",
+            "imports": [
+              "CifToken"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
+            "file": "./cell.ts",
+            "imports": [
+              "cellVectors",
+              "fractionalToCartesian"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./cell.ts",
+            "imports": [
+              "CellVectors"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
             "file": "./bonds.ts",
             "imports": [
               "findBonds",
@@ -11107,6 +11161,13 @@
           "MoleculeType",
           "readXyz",
           "readPdb",
+          "cifTokens",
+          "parseCifNumber",
+          "readCif",
+          "CifToken",
+          "cellVectors",
+          "fractionalToCartesian",
+          "CellVectors",
           "findBonds",
           "moleculeBonds",
           "BondSearch",
@@ -11141,6 +11202,13 @@
           "MoleculeType",
           "readXyz",
           "readPdb",
+          "cifTokens",
+          "parseCifNumber",
+          "readCif",
+          "CifToken",
+          "cellVectors",
+          "fractionalToCartesian",
+          "CellVectors",
           "findBonds",
           "moleculeBonds",
           "BondSearch",
@@ -11171,6 +11239,13 @@
               "inputError",
               "RenderError"
             ]
+          },
+          {
+            "file": "./cell.ts",
+            "imports": [
+              "CellVectors"
+            ],
+            "typeOnly": true
           },
           {
             "file": "./elements.ts",
@@ -11216,6 +11291,66 @@
           "MAX_LINE_CHARS",
           "MAX_TEXT_CHARS",
           "MAX_COORDINATE"
+        ]
+      },
+      "src/molecule/read-cif.ts": {
+        "description": "The reader of a CIF file, of the design section \"CIF source\": a tokenizer for a subset of the CIF 1.1 syntax, and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./cell.ts",
+            "imports": [
+              "cellVectors",
+              "fractionalToCartesian"
+            ]
+          },
+          {
+            "file": "./elements.ts",
+            "imports": [
+              "isKnownElement",
+              "normalizeSymbol"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "cutText",
+              "lineReader",
+              "MAX_COORDINATE",
+              "unknownElementWarnings",
+              "Molecule",
+              "MoleculeAtom",
+              "MoleculeCell"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_CIF_LOOP_ROWS",
+          "MAX_CIF_LOOP_COLUMNS",
+          "MAX_CIF_TEXT_CHARS",
+          "parseCifNumber",
+          "readCif"
+        ],
+        "interfaces": [
+          "CifToken"
+        ],
+        "functions": [
+          "parseCifNumber",
+          "readCif"
+        ],
+        "constants": [
+          "MAX_CIF_LOOP_ROWS",
+          "MAX_CIF_LOOP_COLUMNS",
+          "MAX_CIF_TEXT_CHARS"
         ]
       },
       "src/molecule/read-pdb.ts": {
@@ -17306,9 +17441,11 @@
       "files": [
         "src/molecule/bonds.ts",
         "src/molecule/build.ts",
+        "src/molecule/cell.ts",
         "src/molecule/elements.ts",
         "src/molecule/index.ts",
         "src/molecule/model.ts",
+        "src/molecule/read-cif.ts",
         "src/molecule/read-pdb.ts",
         "src/molecule/read-xyz.ts",
         "src/molecule/render.ts",

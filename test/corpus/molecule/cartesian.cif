@@ -1,0 +1,9 @@
+data_water
+loop_
+_atom_site_label
+_atom_site_Cartn_x
+_atom_site_Cartn_y
+_atom_site_Cartn_z
+O1 0.0000 0.0000 0.1173
+H1 0.0000 0.7572 -0.4692
+H2 0.0000 -0.7572 -0.4692

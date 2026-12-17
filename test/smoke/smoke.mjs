@@ -140,6 +140,9 @@ if (mesh.molecule.findBonds(mesh.molecule.readXyz(waterXyz).atoms).bonds.length 
 const pdbSource = "HETATM    1  O   HOH A   1       0.000   0.000   0.117\\nHETATM    2  H1  HOH A   1       0.000   0.757  -0.469\\nCONECT    1    2\\nEND\\n";
 const pdbGlb = await render({ type: "pdb", source: pdbSource, format: "glb", options: { water: true } }, {});
 if (pdbGlb.backend !== "mesh/molecule+glb" || mesh.molecule.readPdb(pdbSource).explicitBonds.length !== 1) throw new Error("pdb to glb returned no molecule");
+const cifSource = "data_salt\\n_cell_length_a 5.64\\n_cell_length_b 5.64\\n_cell_length_c 5.64\\nloop_\\n_atom_site_label\\n_atom_site_fract_x\\n_atom_site_fract_y\\n_atom_site_fract_z\\nNa1 0 0 0\\nCl1 0.5 0 0\\n";
+const cifGlb = await render({ type: "cif", source: cifSource, format: "glb" }, {});
+if (cifGlb.backend !== "mesh/molecule+glb" || mesh.readGlb(cifGlb.bytes, 5000)[0].faces.length !== 3 || mesh.molecule.readCif(cifSource).atoms[1].x !== 2.82) throw new Error("cif to glb returned no crystal");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
@@ -443,7 +446,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 66) throw new Error("capabilities must report 66 webp and jpeg pairs, got " + images.length);
+if (images.length !== 68) throw new Error("capabilities must report 68 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");
