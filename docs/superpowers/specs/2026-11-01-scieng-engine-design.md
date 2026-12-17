@@ -1756,6 +1756,8 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - The `sourceRef` of a `planItemOnPart` names a plan item. The `sourceRef` of a `caseFileItemOnPart` names a case file item.
   - The text of the `standardEvent` child of an on part is the event of the arrow.
   - The text of the `condition` child of the `ifPart` is the condition of the sentry.
+  - The mapper reads the first `standardEvent` of an on part and the first `condition` of the `ifPart`.
+  - The mapper reads each sentry of the case, also a sentry that no criterion names. Thus each reference of each sentry has its check.
 - The arrow of an entry criterion has an empty diamond at its head. The arrow of an exit criterion has a filled diamond at its head.
 - The label of an arrow is the event, then the condition in square brackets, for example `complete [amount > 100]`. An arrow with neither has no label.
   - The condition is text only. A test holds that the text of a condition and of a rule changes no output except the label.
@@ -1777,9 +1779,12 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - The mapper reads only the presence of a rule. The mapper never reads the condition of a rule, so its text reaches no output.
 - The mapper ignores these children of a stage or of the case plan model with no warning: `documentation`, `extensionElements` and `defaultControl`.
 - Each other kind of element in a stage or in the case plan model gives one warning. The warning names the kind, the count and the first line.
-  - Examples are a `planningTable` and an element of a tool in another namespace.
+  - Examples are a `planningTable`, an `exitCriterion` in a `stage` element and an element of a tool in another namespace.
+- The mapper reads only the first `case` of the root. Thus the `CMMNDI` part of the file gives no warning.
+- The mapper does not read the `definitionRef` of a case file item, and the `processRef`, `caseRef` and `decisionRef` of a task.
+  - Such a reference can name an element of another file.
 - The mapper reads no child of a task, a milestone or a listener, except `defaultControl`. Thus no expression of such an element reaches an output.
-- The drawing goes from the top to the bottom.
+- The drawing goes from the top to the bottom. The label of a cluster is at its top left.
 - An arrow that starts or ends at a cluster stops at the border of the cluster.
   - Graphviz cannot stop an arrow at the border of a cluster that holds the other end of the arrow. Such an arrow ends at a small point inside the cluster.
 - Each name and each label of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string. The DOT identifiers are numbers of the engine, never text of the file.
