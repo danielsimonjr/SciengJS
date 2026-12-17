@@ -10,7 +10,18 @@ const SOURCES = readdirSync(DIR).filter((file) => file.endsWith(".json")).sort()
 
 describe("wavedrom corpus", () => {
   test("the corpus has a source for each part of the subset", () => {
-    expect(SOURCES).toEqual(["bus-colors.json", "escape.json", "gaps.json", "groups.json", "period-phase.json", "spi-read.json", "wave-characters.json"]);
+    expect(SOURCES).toEqual([
+      "bus-colors.json",
+      "edges.json",
+      "escape.json",
+      "gaps.json",
+      "groups.json",
+      "head-foot.json",
+      "hscale.json",
+      "period-phase.json",
+      "spi-read.json",
+      "wave-characters.json",
+    ]);
   });
 
   test("the corpus uses each wave character of the subset", () => {
@@ -25,6 +36,18 @@ describe("wavedrom corpus", () => {
     expect([...used].sort().join("")).toBe([..."01xz.=23456789pnPNhlud|"].sort().join(""));
   });
 
+  test("the corpus uses each edge shape and each key of the head, the foot and the config", () => {
+    const sources = SOURCES.map((file) => JSON.parse(readFileSync(join(DIR, file), "utf8")) as Record<string, unknown>);
+    const shapes = new Set<string>();
+    const keys = new Set<string>();
+    for (const source of sources) {
+      for (const edge of (source.edge ?? []) as string[]) shapes.add((edge.split(" ")[0] as string).slice(1, -1));
+      for (const key of ["head", "foot", "config"]) for (const name of Object.keys((source[key] ?? {}) as object)) keys.add(`${key}.${name}`);
+    }
+    expect([...shapes].sort()).toEqual(["-", "-|-", "-|>", "-~>", "<->", "<-|->", "<-~", "<~-", "<~>", "|-", "~-", "~>"]);
+    expect([...keys].sort()).toEqual(["config.hscale", "foot.every", "foot.text", "foot.tick", "foot.tock", "head.every", "head.text", "head.tick", "head.tock"]);
+  });
+
   for (const file of SOURCES) {
     test(`${file}: output is byte-exact with its expected svg and is well formed`, () => {
       const expected = readFileSync(join(DIR, file.replace(/\.json$/, ".expected.svg")), "utf8");
@@ -37,7 +60,7 @@ describe("wavedrom corpus", () => {
   test("gaps.json gives the warning of its top-level key, and the other sources give none", () => {
     for (const file of SOURCES) {
       const warnings = renderWavedromSvg(readFileSync(join(DIR, file), "utf8")).warnings;
-      expect(warnings).toEqual(file === "gaps.json" ? ["the diagram ignores the top-level key head"] : []);
+      expect(warnings).toEqual(file === "gaps.json" ? ["the diagram ignores the top-level key reg"] : []);
     }
   });
 });

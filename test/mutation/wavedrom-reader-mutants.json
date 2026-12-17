@@ -580,32 +580,32 @@
       "id": "wr-73",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\"];",
-      "replacement": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\", \"node\"];",
+      "original": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\", \"node\"];",
+      "replacement": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\", \"node\", \"over\"];",
       "equivalent": null
     },
     {
       "id": "wr-74",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\"];",
-      "replacement": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\"];",
+      "original": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"phase\", \"node\"];",
+      "replacement": "const SIGNAL_KEYS: readonly string[] = [\"name\", \"wave\", \"data\", \"period\", \"node\"];",
       "equivalent": null
     },
     {
       "id": "wr-75",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const TOP_KEYS: readonly string[] = [\"signal\"];",
-      "replacement": "const TOP_KEYS: readonly string[] = [\"signal\", \"edge\"];",
+      "original": "const TOP_KEYS: readonly string[] = [\"signal\", \"edge\", \"head\", \"foot\", \"config\"];",
+      "replacement": "const TOP_KEYS: readonly string[] = [\"signal\", \"edge\", \"head\", \"foot\", \"config\", \"reg\"];",
       "equivalent": null
     },
     {
       "id": "wr-76",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const TOP_KEYS: readonly string[] = [\"signal\"];",
-      "replacement": "const TOP_KEYS: readonly string[] = [];",
+      "original": "const TOP_KEYS: readonly string[] = [\"signal\", \"edge\", \"head\", \"foot\", \"config\"];",
+      "replacement": "const TOP_KEYS: readonly string[] = [\"edge\", \"head\", \"foot\", \"config\"];",
       "equivalent": null
     },
     {
@@ -876,8 +876,8 @@
       "id": "wr-110",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "return { type: \"signal\", name, runs, cells: wave.length, period, phase };",
-      "replacement": "return { type: \"signal\", name, runs, cells: runs.length, period, phase };",
+      "original": "const row: SignalRow = { type: \"signal\", name, runs, cells: wave.length, period, phase };",
+      "replacement": "const row: SignalRow = { type: \"signal\", name, runs, cells: runs.length, period, phase };",
       "equivalent": null
     },
     {
@@ -1036,24 +1036,24 @@
       "id": "wr-130",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
-      "replacement": "const state: ReadState = { rows: 0, cells: 0, columns: 0, groupDepth: 0, warnings: [] };",
+      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };",
+      "replacement": "const state: ReadState = { rows: 0, cells: 0, columns: 0, groupDepth: 0, warnings: [], nodes: new Map() };",
       "equivalent": null
     },
     {
       "id": "wr-131",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
-      "replacement": "const state: ReadState = { rows: 1, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
+      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };",
+      "replacement": "const state: ReadState = { rows: 1, cells: 0, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };",
       "equivalent": null
     },
     {
       "id": "wr-132",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [] };",
-      "replacement": "const state: ReadState = { rows: 0, cells: 1, columns: 1, groupDepth: 0, warnings: [] };",
+      "original": "const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };",
+      "replacement": "const state: ReadState = { rows: 0, cells: 1, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };",
       "equivalent": null
     },
     {

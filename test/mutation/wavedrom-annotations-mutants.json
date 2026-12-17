@@ -1,0 +1,924 @@
+{
+  "mutants": [
+    {
+      "id": "wa-1",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "MAX_EDGES = 256;",
+      "replacement": "MAX_EDGES = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-2",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "MAX_NOTE_CHARS = 256;",
+      "replacement": "MAX_NOTE_CHARS = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-3",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "MAX_HSCALE = 8;",
+      "replacement": "MAX_HSCALE = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-4",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "MAX_TICK = 1000000;",
+      "replacement": "MAX_TICK = 1000001;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-5",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "MAX_EVERY = 4096;",
+      "replacement": "MAX_EVERY = 4097;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-6",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"-\", \"line\"],",
+      "replacement": "[\"-\", \"curve\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-7",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"~\", \"curve\"],",
+      "replacement": "[\"~\", \"line\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-8",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"-~\", \"lineCurve\"],",
+      "replacement": "[\"-~\", \"curveLine\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-9",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"~-\", \"curveLine\"],",
+      "replacement": "[\"~-\", \"lineCurve\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-10",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"-|\", \"stepEnd\"],",
+      "replacement": "[\"-|\", \"stepStart\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-11",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"|-\", \"stepStart\"],",
+      "replacement": "[\"|-\", \"stepEnd\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-12",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[\"-|-\", \"stepMiddle\"],",
+      "replacement": "[\"-|-\", \"stepEnd\"],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-13",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[chars, { line, startArrow: false, endArrow: false }],",
+      "replacement": "[chars, { line, startArrow: true, endArrow: false }],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-14",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[`${chars}>`, { line, startArrow: false, endArrow: true }],",
+      "replacement": "[`${chars}>`, { line, startArrow: false, endArrow: false }],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-15",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[`<${chars}`, { line, startArrow: true, endArrow: false }],",
+      "replacement": "[`<${chars}`, { line, startArrow: false, endArrow: false }],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-16",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[`<${chars}>`, { line, startArrow: true, endArrow: true }],",
+      "replacement": "[`<${chars}>`, { line, startArrow: false, endArrow: true }],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-17",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "[`<${chars}>`, { line, startArrow: true, endArrow: true }],",
+      "replacement": "[`<${chars}>`, { line, startArrow: true, endArrow: false }],",
+      "equivalent": null
+    },
+    {
+      "id": "wa-18",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && !Array.isArray(value);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-19",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"object\" && value !== null && !Array.isArray(value);",
+      "replacement": "return typeof value === \"object\" && value !== null;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-20",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"number\" && Number.isInteger(value) && value >= low && value <= high;",
+      "replacement": "return typeof value === \"number\" && value >= low && value <= high;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-21",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"number\" && Number.isInteger(value) && value >= low && value <= high;",
+      "replacement": "return typeof value === \"number\" && Number.isInteger(value) && value > low && value <= high;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-22",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"number\" && Number.isInteger(value) && value >= low && value <= high;",
+      "replacement": "return typeof value === \"number\" && Number.isInteger(value) && value >= low && value < high;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-23",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"number\" && Number.isInteger(value) && value >= low && value <= high;",
+      "replacement": "return typeof value === \"number\" && Number.isInteger(value) && value <= high;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-24",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return typeof value === \"number\" && Number.isInteger(value) && value >= low && value <= high;",
+      "replacement": "return typeof value === \"number\" && Number.isInteger(value) && value >= low;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-25",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (typeof value !== \"string\") throw inputError(`${owner}: node must be a text`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-26",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (value.length > cells + 1) throw",
+      "replacement": "if (value.length > cells) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-27",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (value.length > cells + 1) throw",
+      "replacement": "if (value.length > cells + 2) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-28",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    if (name === \".\") continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-29",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const lower = name >= \"a\" && name <= \"z\";",
+      "replacement": "const lower = name > \"a\" && name <= \"z\";",
+      "equivalent": null
+    },
+    {
+      "id": "wa-30",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const lower = name >= \"a\" && name <= \"z\";",
+      "replacement": "const lower = name >= \"a\" && name < \"z\";",
+      "equivalent": null
+    },
+    {
+      "id": "wa-31",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const lower = name >= \"a\" && name <= \"z\";",
+      "replacement": "const lower = name >= \"`\" && name <= \"z\";",
+      "equivalent": null
+    },
+    {
+      "id": "wa-32",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const lower = name >= \"a\" && name <= \"z\";",
+      "replacement": "const lower = name >= \"a\" && name <= \"{\";",
+      "equivalent": null
+    },
+    {
+      "id": "wa-33",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name > \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-34",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"A\" && name < \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-35",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"@\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-36",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"A\" && name <= \"[\") && !(name >= \"0\" && name <= \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-37",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name > \"0\" && name <= \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-38",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name < \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-39",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"/\" && name <= \"9\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-40",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \"9\")) {",
+      "replacement": "if (!lower && !(name >= \"A\" && name <= \"Z\") && !(name >= \"0\" && name <= \":\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-41",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const place = `position ${cell + 1}`;",
+      "replacement": "const place = `position ${cell}`;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-42",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "at position ${cell + 1} must be a point",
+      "replacement": "at position ${cell} must be a point",
+      "equivalent": null
+    },
+    {
+      "id": "wa-43",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (first !== undefined) throw inputError(`${owner}: the node",
+      "replacement": "if (first === undefined) throw inputError(`${owner}: the node",
+      "equivalent": null
+    },
+    {
+      "id": "wa-44",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (cell * period - phase < -1e-9) throw",
+      "replacement": "if (cell * period - phase < 1e-9) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-45",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (cell * period - phase < -1e-9) throw",
+      "replacement": "if (cell * period - phase < 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-46",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (cell * period - phase < -1e-9) throw",
+      "replacement": "if (cell * period + phase < -1e-9) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-47",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (cell * period - phase < -1e-9) throw",
+      "replacement": "if (cell - phase < -1e-9) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-48",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    seen.set(name, `${place} of ${owner}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-49",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "seen.set(name, `${place} of ${owner}`);",
+      "replacement": "seen.set(name, `${place}`);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-50",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "nodes.push({ name, cell, label: !lower });",
+      "replacement": "nodes.push({ name, cell, label: lower });",
+      "equivalent": null
+    },
+    {
+      "id": "wa-51",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "nodes.push({ name, cell, label: !lower });",
+      "replacement": "nodes.push({ name, cell: cell + 1, label: !lower });",
+      "equivalent": null
+    },
+    {
+      "id": "wa-52",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (!Array.isArray(value)) throw inputError(\"the key edge of the wavedrom source must be a list of texts\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-53",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (value.length > MAX_EDGES) throw",
+      "replacement": "if (value.length >= MAX_EDGES) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-54",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    if (typeof item !== \"string\") throw inputError(`${place} must be a text`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-55",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const place = `edge[${index}]`;",
+      "replacement": "const place = `edge[${index + 1}]`;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-56",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (item.length > MAX_NOTE_CHARS) throw",
+      "replacement": "if (item.length >= MAX_NOTE_CHARS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-57",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const blank = item.indexOf(\" \");",
+      "replacement": "const blank = item.lastIndexOf(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "wa-58",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const head = blank < 0 ? item : item.slice(0, blank);",
+      "replacement": "const head = blank <= 0 ? item : item.slice(0, blank);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-59",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const label = blank < 0 ? \"\" : item.slice(blank + 1).trim();",
+      "replacement": "const label = blank < 0 ? \"\" : item.slice(blank + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-60",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const label = blank < 0 ? \"\" : item.slice(blank + 1).trim();",
+      "replacement": "const label = blank < 0 ? \"\" : item.slice(blank).trim();",
+      "equivalent": "the blank at the start of the slice is a blank at an end, and trim removes it"
+    },
+    {
+      "id": "wa-61",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const label = blank < 0 ? \"\" : item.slice(blank + 1).trim();",
+      "replacement": "const label = blank < 0 ? \"\" : item.slice(blank + 2).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "wa-62",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (head.length < 3) throw",
+      "replacement": "if (head.length < 2) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-63",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (head.length < 3) throw",
+      "replacement": "if (head.length < 4) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-64",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const shape = head.slice(1, -1);",
+      "replacement": "const shape = head.slice(1);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-65",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    if (parts === undefined) throw inputError(`${place}: unknown shape ${JSON.stringify(shape)}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-66",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const from = head.charAt(0);",
+      "replacement": "const from = head.charAt(1);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-67",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const to = head.charAt(head.length - 1);",
+      "replacement": "const to = head.charAt(head.length - 2);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-68",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "for (const name of [from, to]) {",
+      "replacement": "for (const name of [from]) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-69",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "for (const name of [from, to]) {",
+      "replacement": "for (const name of [to]) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-70",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "for (const name of [from, to]) {",
+      "replacement": "for (const name of [to, from]) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-71",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!declared(name)) throw",
+      "replacement": "if (declared(name)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-72",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    if (from === to) throw inputError(`${place} goes from the node \"${from}\" to the same node`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-73",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return { from, to, line: parts.line, startArrow: parts.startArrow, endArrow: parts.endArrow, label };",
+      "replacement": "return { from, to, line: parts.line, startArrow: parts.endArrow, endArrow: parts.endArrow, label };",
+      "equivalent": null
+    },
+    {
+      "id": "wa-74",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return { from, to, line: parts.line, startArrow: parts.startArrow, endArrow: parts.endArrow, label };",
+      "replacement": "return { from, to, line: parts.line, startArrow: parts.startArrow, endArrow: parts.startArrow, label };",
+      "equivalent": null
+    },
+    {
+      "id": "wa-75",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "return { from, to, line: parts.line, startArrow: parts.startArrow, endArrow: parts.endArrow, label };",
+      "replacement": "return { from: to, to: from, line: parts.line, startArrow: parts.startArrow, endArrow: parts.endArrow, label };",
+      "equivalent": null
+    },
+    {
+      "id": "wa-76",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (!isRecord(value)) throw inputError(`the key ${key} of the wavedrom source must be an object`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-77",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tick\", \"tock\", \"every\"];",
+      "replacement": "const CAPTION_KEYS: readonly string[] = [\"tick\", \"tock\", \"every\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wa-78",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tick\", \"tock\", \"every\"];",
+      "replacement": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tock\", \"every\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wa-79",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tick\", \"tock\", \"every\"];",
+      "replacement": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tick\", \"every\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wa-80",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tick\", \"tock\", \"every\"];",
+      "replacement": "const CAPTION_KEYS: readonly string[] = [\"text\", \"tick\", \"tock\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wa-81",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!CAPTION_KEYS.includes(name)) warnings.push",
+      "replacement": "if (CAPTION_KEYS.includes(name)) warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "wa-82",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const text: unknown = value.text ?? \"\";",
+      "replacement": "const text: unknown = value.text ?? \" \";",
+      "equivalent": null
+    },
+    {
+      "id": "wa-83",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (Array.isArray(text)) throw new RenderError(\"E_UNSUPPORTED\",",
+      "replacement": "if (Array.isArray(text)) throw new RenderError(\"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "wa-84",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (Array.isArray(text)) throw new RenderError(\"E_UNSUPPORTED\", `${key}.text is a JsonML array; the reader reads only plain text`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-85",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (typeof text !== \"string\") throw inputError(`${key}.text must be a plain text`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-86",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (text.length > MAX_NOTE_CHARS) throw",
+      "replacement": "if (text.length >= MAX_NOTE_CHARS) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-87",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const caption: WaveCaption = { text, every: 1 };",
+      "replacement": "const caption: WaveCaption = { text, every: 2 };",
+      "equivalent": null
+    },
+    {
+      "id": "wa-88",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "for (const name of [\"tick\", \"tock\"] as const) {",
+      "replacement": "for (const name of [\"tick\"] as const) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-89",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "for (const name of [\"tick\", \"tock\"] as const) {",
+      "replacement": "for (const name of [\"tock\"] as const) {",
+      "equivalent": null
+    },
+    {
+      "id": "wa-90",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    if (first === undefined) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-91",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!isWholeIn(first, -MAX_TICK, MAX_TICK)) throw",
+      "replacement": "if (!isWholeIn(first, 0, MAX_TICK)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-92",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!isWholeIn(first, -MAX_TICK, MAX_TICK)) throw",
+      "replacement": "if (!isWholeIn(first, -MAX_TICK, 0)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-93",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    caption[name] = first;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-94",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!isWholeIn(value.every, 1, MAX_EVERY)) throw",
+      "replacement": "if (!isWholeIn(value.every, 0, MAX_EVERY)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-95",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    caption.every = value.every;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-96",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (!isRecord(value)) throw inputError(\"the key config of the wavedrom source must be an object\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-97",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (name !== \"hscale\") warnings.push",
+      "replacement": "if (name === \"hscale\") warnings.push",
+      "equivalent": null
+    },
+    {
+      "id": "wa-98",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  if (value.hscale === undefined) return undefined;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-99",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (!isWholeIn(value.hscale, 1, MAX_HSCALE)) throw",
+      "replacement": "if (!isWholeIn(value.hscale, 0, MAX_HSCALE)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "wa-100",
+      "file": "src/wavedrom/annotations.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "  return value.hscale;\n}",
+      "replacement": "  return 1;\n}",
+      "equivalent": null
+    },
+    {
+      "id": "wa-101",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (nodes.length > 0) row.nodes = nodes;",
+      "replacement": "if (nodes.length >= 0) row.nodes = nodes;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-102",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "readNodes(source.node, owner, wave.length, period, phase, state.nodes);",
+      "replacement": "readNodes(source.node, owner, wave.length, phase, period, state.nodes);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-103",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "readNodes(source.node, owner, wave.length, period, phase, state.nodes);",
+      "replacement": "readNodes(source.node, owner, runs.length, period, phase, state.nodes);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-104",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "readNodes(source.node, owner, wave.length, period, phase, state.nodes);",
+      "replacement": "readNodes(source.node, owner, wave.length, period, phase, new Map());",
+      "equivalent": null
+    },
+    {
+      "id": "wa-105",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (edges.length > 0) diagram.edges = edges;",
+      "replacement": "if (edges.length >= 0) diagram.edges = edges;",
+      "equivalent": null
+    },
+    {
+      "id": "wa-106",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "readEdges(parsed.edge, (name) => state.nodes.has(name));",
+      "replacement": "readEdges(parsed.edge, () => true);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-107",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (parsed.head !== undefined) diagram.head = readCaption(parsed.head, \"head\", state.warnings);",
+      "replacement": "if (parsed.head !== undefined) diagram.head = readCaption(parsed.head, \"foot\", state.warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-108",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (parsed.foot !== undefined) diagram.foot = readCaption(parsed.foot, \"foot\", state.warnings);",
+      "replacement": "if (parsed.foot !== undefined) diagram.foot = readCaption(parsed.foot, \"head\", state.warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-109",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (parsed.head !== undefined) diagram.head = readCaption(parsed.head, \"head\", state.warnings);",
+      "replacement": "if (parsed.head !== undefined) diagram.foot = readCaption(parsed.head, \"head\", state.warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-110",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (parsed.foot !== undefined) diagram.foot = readCaption(parsed.foot, \"foot\", state.warnings);",
+      "replacement": "if (parsed.foot !== undefined) diagram.head = readCaption(parsed.foot, \"foot\", state.warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-111",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "    if (hscale !== undefined) diagram.hscale = hscale;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "wa-112",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "if (parsed.foot !== undefined) diagram.foot = readCaption(parsed.foot, \"foot\", state.warnings);",
+      "replacement": "if (parsed.foot !== undefined) diagram.foot = readCaption(parsed.foot, \"foot\", []);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-113",
+      "file": "src/wavedrom/reader.ts",
+      "test": "test/unit/wavedrom-annotations.test.ts",
+      "original": "const hscale = readConfig(parsed.config, state.warnings);",
+      "replacement": "const hscale = readConfig(parsed.config, []);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-114",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/wavedrom-backends.test.ts",
+      "original": "findings.warnings.push(...readWaveJson(source).warnings);",
+      "replacement": "readWaveJson(source);",
+      "equivalent": null
+    },
+    {
+      "id": "wa-115",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/wavedrom-backends.test.ts",
+      "original": "  wavedrom: checkWavedromSource,",
+      "replacement": "  wavedrom: checkVcdSource,",
+      "equivalent": null
+    }
+  ]
+}

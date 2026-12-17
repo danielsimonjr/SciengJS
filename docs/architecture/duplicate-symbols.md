@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 4 |
+| **TRUE_DUPLICATE** (actionable) | 5 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 4 |
+| _Total flagged names_ | 5 |
 
 ## Summary — types (interface/type/enum)
 
@@ -43,6 +43,7 @@ A name is listed here when two or more distinct files across the monorepo define
 | `MAX_SIDE` | constant | `src/browser/input.ts` (unknown, public, PLAIN)<br>`src/fits/image.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `check` | function | `src/check/backend.ts` (unknown, public, PLAIN)<br>`src/index.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `crc32` | function | `src/fits/png.ts` (unknown, public, PLAIN)<br>`src/mesh/zip.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `nodeLabel` | function | `src/network/labels.ts` (unknown, public, PLAIN)<br>`src/wavedrom/overlay.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 
 ### DISPATCH_VARIANT — distinct public typed-dispatch surfaces
 

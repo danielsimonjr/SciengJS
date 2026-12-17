@@ -2198,6 +2198,12 @@
             ]
           },
           {
+            "file": "../wavedrom/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../vcd/reader.ts",
             "imports": [
               "*"
@@ -13141,6 +13147,51 @@
       }
     },
     "wavedrom": {
+      "src/wavedrom/annotations.ts": {
+        "description": "The reader of the annotations of a WaveJSON source: the nodes of a signal, the edges between the nodes, the head, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_EDGES",
+          "MAX_NOTE_CHARS",
+          "MAX_HSCALE",
+          "MAX_TICK",
+          "MAX_EVERY",
+          "EDGE_SHAPES",
+          "readNodes",
+          "readEdges",
+          "readCaption",
+          "readConfig"
+        ],
+        "interfaces": [
+          "WaveNode",
+          "WaveEdge",
+          "WaveCaption"
+        ],
+        "functions": [
+          "readNodes",
+          "readEdges",
+          "readCaption",
+          "readConfig"
+        ],
+        "constants": [
+          "MAX_EDGES",
+          "MAX_NOTE_CHARS",
+          "MAX_HSCALE",
+          "MAX_TICK",
+          "MAX_EVERY",
+          "EDGE_SHAPES"
+        ]
+      },
       "src/wavedrom/backend-pdf.ts": {
         "description": "Prints the SVG of one timing diagram to pdf in the browser stage. The page has the size of the diagram. A side over",
         "externalDependencies": [],
@@ -13284,6 +13335,17 @@
             ]
           },
           {
+            "file": "./overlay.ts",
+            "imports": [
+              "captionBands",
+              "captionWidth",
+              "drawCaption",
+              "drawEdges",
+              "nodeLabel",
+              "Frame"
+            ]
+          },
+          {
             "file": "./reader.ts",
             "imports": [
               "SignalRow",
@@ -13311,6 +13373,22 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./annotations.ts",
+            "imports": [
+              "EDGE_SHAPES",
+              "MAX_EDGES",
+              "MAX_EVERY",
+              "MAX_HSCALE",
+              "MAX_NOTE_CHARS",
+              "MAX_TICK",
+              "EdgeLine",
+              "WaveCaption",
+              "WaveEdge",
+              "WaveNode"
+            ],
+            "reExport": true
+          },
           {
             "file": "./reader.ts",
             "imports": [
@@ -13353,6 +13431,16 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "EDGE_SHAPES",
+          "MAX_EDGES",
+          "MAX_EVERY",
+          "MAX_HSCALE",
+          "MAX_NOTE_CHARS",
+          "MAX_TICK",
+          "EdgeLine",
+          "WaveCaption",
+          "WaveEdge",
+          "WaveNode",
           "readWaveJson",
           "parseWave",
           "MAX_COLUMNS",
@@ -13376,6 +13464,16 @@
           "WavedromSvg"
         ],
         "reExported": [
+          "EDGE_SHAPES",
+          "MAX_EDGES",
+          "MAX_EVERY",
+          "MAX_HSCALE",
+          "MAX_NOTE_CHARS",
+          "MAX_TICK",
+          "EdgeLine",
+          "WaveCaption",
+          "WaveEdge",
+          "WaveNode",
           "readWaveJson",
           "parseWave",
           "MAX_COLUMNS",
@@ -13399,6 +13497,46 @@
           "WavedromSvg"
         ]
       },
+      "src/wavedrom/overlay.ts": {
+        "description": "The drawing of the annotations of a timing diagram: the title, the caption and the column numbers of the head and",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./annotations.ts",
+            "imports": [
+              "EdgeLine",
+              "WaveCaption",
+              "WaveEdge"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "captionBands",
+          "captionWidth",
+          "drawCaption",
+          "nodeLabel",
+          "drawEdges"
+        ],
+        "interfaces": [
+          "Frame"
+        ],
+        "functions": [
+          "captionBands",
+          "captionWidth",
+          "drawCaption",
+          "nodeLabel",
+          "drawEdges"
+        ]
+      },
       "src/wavedrom/reader.ts": {
         "description": "The reader of the WaveJSON subset of the design section \"WaveDrom\". The reader takes strict JSON text and gives the",
         "externalDependencies": [],
@@ -13415,6 +13553,18 @@
             "imports": [
               "MAX_NESTING",
               "nestingError"
+            ]
+          },
+          {
+            "file": "./annotations.ts",
+            "imports": [
+              "readCaption",
+              "readConfig",
+              "readEdges",
+              "readNodes",
+              "WaveCaption",
+              "WaveEdge",
+              "WaveNode"
             ]
           }
         ],
@@ -14459,11 +14609,13 @@
     {
       "name": "Wavedrom",
       "files": [
+        "src/wavedrom/annotations.ts",
         "src/wavedrom/backend-pdf.ts",
         "src/wavedrom/backend-png.ts",
         "src/wavedrom/backend-svg.ts",
         "src/wavedrom/draw.ts",
         "src/wavedrom/index.ts",
+        "src/wavedrom/overlay.ts",
         "src/wavedrom/reader.ts",
         "src/wavedrom/render.ts"
       ]

@@ -2,7 +2,8 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { MAX_SIDE } from "../../src/browser/input.ts";
-import { capabilitiesWithRegistry } from "../../src/core.ts";
+import { capabilitiesWithRegistry, checkWithDeps } from "../../src/core.ts";
+import type { CheckRequest } from "../../src/index.ts";
 import { DEFAULT_REGISTRY } from "../../src/registry.ts";
 import { render as renderPdf } from "../../src/wavedrom/backend-pdf.ts";
 import { renderWavedromSvg } from "../../src/wavedrom/render.ts";
@@ -63,8 +64,8 @@ describe("wavedrom through render", () => {
   });
 
   test("the warnings of the reader come through the worker", async () => {
-    const result = await renderIsolated({ type: "wavedrom", source: '{"signal":[{"wave":"0"}],"foot":{}}', format: "svg" }, NONE);
-    expect(result.warnings).toEqual(["the diagram ignores the top-level key foot"]);
+    const result = await renderIsolated({ type: "wavedrom", source: '{"signal":[{"wave":"0"}],"reg":{}}', format: "svg" }, NONE);
+    expect(result.warnings).toEqual(["the diagram ignores the top-level key reg"]);
   });
 
   test("png has the size of the diagram, and the option scale multiplies it", async () => {
@@ -78,8 +79,8 @@ describe("wavedrom through render", () => {
   });
 
   test("png keeps the warnings of the reader", async () => {
-    const result = await renderIsolated({ type: "wavedrom", source: '{"signal":[{"wave":"0","node":"a"}]}', format: "png" }, { ...NONE, assetsUrl: ASSETS });
-    expect(result.warnings).toEqual(['signal "" at signal[0]: the diagram ignores the key node']);
+    const result = await renderIsolated({ type: "wavedrom", source: '{"signal":[{"wave":"0","over":"a"}]}', format: "png" }, { ...NONE, assetsUrl: ASSETS });
+    expect(result.warnings).toEqual(['signal "" at signal[0]: the diagram ignores the key over']);
   });
 
   test("an option that the pair does not take rejects with E_INPUT", async () => {
@@ -146,5 +147,39 @@ describe("the wavedrom pdf backend", () => {
   test("a bad source rejects with E_INPUT before the browser starts", async () => {
     const err = await rejectionOf(renderPdf(job("{signal:[]}")));
     expect(err.code).toBe("E_INPUT");
+  });
+});
+
+describe("the check of a wavedrom source", () => {
+  const check = (value: unknown) => checkWithDeps({ type: "wavedrom", source: typeof value === "string" ? value : JSON.stringify(value) } as CheckRequest, {}, ISOLATED_CONFIG_DEPS);
+  const signal = [{ name: "x", wave: "01..", node: ".a.B" }, { name: "y", wave: "0.1.", node: "..c" }];
+  const fault = (code: "E_INPUT" | "E_LIMIT" | "E_UNSUPPORTED", message: string) => ({ diagnostics: [{ code, severity: "error" as const, message }] });
+
+  test("a good source with each new key gives an empty list", async () => {
+    expect(await check({ signal, edge: ["a~>c t"], head: { text: "H", tick: 0 }, foot: { tock: 1 }, config: { hscale: 2 } })).toEqual({ diagnostics: [] });
+  });
+
+  test("a fault of the reader has the place in its message", async () => {
+    expect(await check({ signal: [{ name: "d", wave: "01Q" }] })).toEqual(fault("E_INPUT", 'signal "d" at signal[0]: unknown wave character "Q" at position 3'));
+    expect(await check("{ signal: [] }")).toMatchObject({ diagnostics: [{ code: "E_INPUT", severity: "error" }] });
+  });
+
+  test("a fault of each new key has its place", async () => {
+    expect(await check({ signal: [{ name: "x", wave: "0...", node: "a..a" }] })).toEqual(
+      fault("E_INPUT", 'signal "x" at signal[0]: the node "a" at position 4 has the name of the node at position 1 of signal "x" at signal[0]'),
+    );
+    expect(await check({ signal, edge: ["a-c", "a-q"] })).toEqual(fault("E_INPUT", 'edge[1] names the node "q", and no signal declares it'));
+    expect(await check({ signal, edge: ["a=>c"] })).toEqual(fault("E_INPUT", 'edge[0]: unknown shape "=>"'));
+    expect(await check({ signal, head: { text: ["tspan", "x"] } })).toEqual(fault("E_UNSUPPORTED", "head.text is a JsonML array; the reader reads only plain text"));
+    expect(await check({ signal, foot: { tick: 0.5 } })).toEqual(fault("E_INPUT", "foot.tick must be a whole number from -1000000 to 1000000"));
+    expect(await check({ signal, config: { hscale: 9 } })).toEqual(fault("E_INPUT", "config.hscale must be a whole number from 1 to 8"));
+    expect(await check({ signal, edge: Array.from({ length: 257 }, () => "a-c") })).toEqual(fault("E_LIMIT", "the wavedrom source has more than 256 edges"));
+  });
+
+  test("the warnings of the reader follow as W_STAGE", async () => {
+    expect((await check({ signal, config: { skin: "narrow" }, reg: [] })).diagnostics).toEqual([
+      { code: "W_STAGE", severity: "warning", message: "the diagram ignores the top-level key reg" },
+      { code: "W_STAGE", severity: "warning", message: "the diagram ignores the key skin of config" },
+    ]);
   });
 });

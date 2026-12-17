@@ -1,0 +1,11 @@
+{
+  "signal": [
+    { "name": "clk", "wave": "p...", "node": ".a.." },
+    { "name": "sel", "wave": "01.0", "node": ".B.C" },
+    { "name": "q", "wave": "=.=|", "data": ["a long label", "b"], "period": 1, "phase": -0.5 }
+  ],
+  "edge": ["a~>C setup", "B<->C 2 cycles"],
+  "head": { "tick": -1, "tock": 10 },
+  "foot": { "tick": 0, "every": 2 },
+  "config": { "hscale": 3 }
+}

@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 100
+- **Potentially unused exports**: 101
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 94
+  - **Referenced in their own module**: 95
   - **Not classified**: 0
 
 ## Caveats
@@ -137,6 +137,7 @@ No other file imports these names, but their own module uses them.
 - `src/tex/stage.ts`: `LoadedCore`
 - `src/vcd/backend-png.ts`: `render`
 - `src/wavedrom/backend-png.ts`: `render`
+- `src/wavedrom/overlay.ts`: `Point`
 - `src/worker/heap-flags.ts`: `StartedWorker`
 - `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`

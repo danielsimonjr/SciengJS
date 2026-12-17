@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="652.5" height="172" viewBox="0 0 652.5 172">
+<rect width="652.5" height="172" fill="#fff"/>
+<defs><clipPath id="wd-clip"><rect x="42.5" y="0" width="600" height="172"/></clipPath></defs>
+<path d="M42.5 26V146M162.5 26V146M282.5 26V146M402.5 26V146M522.5 26V146M642.5 26V146" fill="none" stroke="#ccc" stroke-dasharray="2 3"/>
+<text x="32.5" y="50" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">clk</text>
+<text x="32.5" y="90" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">sel</text>
+<text x="32.5" y="130" text-anchor="end" font-family="sans-serif" font-size="13" fill="#000">q</text>
+<text x="42.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">-1</text>
+<text x="162.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">0</text>
+<text x="282.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">1</text>
+<text x="402.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">2</text>
+<text x="522.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">3</text>
+<text x="642.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">4</text>
+<text x="102.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">10</text>
+<text x="222.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">11</text>
+<text x="342.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">12</text>
+<text x="462.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">13</text>
+<text x="582.5" y="21" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">14</text>
+<text x="42.5" y="158" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">0</text>
+<text x="282.5" y="158" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">2</text>
+<text x="522.5" y="158" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">4</text>
+<g clip-path="url(#wd-clip)">
+<path d="M42.5 56L42.5 36L102.5 36L102.5 56L162.5 56L162.5 36L222.5 36L222.5 56L282.5 56L282.5 36L342.5 36L342.5 56L402.5 56L402.5 36L462.5 36L462.5 56L522.5 56" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M42.5 96L159.5 96" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M159.5 96L165.5 76L399.5 76" fill="none" stroke="#000" stroke-width="1.5"/>
+<path d="M399.5 76L405.5 96L522.5 96" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="102.5,116 339.5,116 342.5,126 339.5,136 102.5,136" fill="#fff"/>
+<path d="M102.5 116L339.5 116L342.5 126M102.5 136L339.5 136L342.5 126" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="222.5" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">a long label</text>
+<polygon points="342.5,126 345.5,116 582.5,116 582.5,136 345.5,136" fill="#fff"/>
+<path d="M342.5 126L345.5 116L582.5 116M342.5 126L345.5 136L582.5 136" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="462.5" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#000">b</text>
+<polygon points="516.5,140 522.5,112 528.5,112 522.5,140" fill="#fff"/>
+<path d="M516.5 140L522.5 112M522.5 140L528.5 112" fill="none" stroke="#000" stroke-width="1.5"/>
+</g>
+<path d="M162.5 46C330.5 46 234.5 86 402.5 86" fill="none" stroke="#0041c4"/>
+<polygon points="402.5,86 394.5,89.5 394.5,82.5" fill="#0041c4"/>
+<path d="M162.5 86L402.5 86" fill="none" stroke="#0041c4"/>
+<polygon points="162.5,86 170.5,82.5 170.5,89.5" fill="#0041c4"/>
+<polygon points="402.5,86 394.5,89.5 394.5,82.5" fill="#0041c4"/>
+<text x="166.5" y="75" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">B</text>
+<text x="406.5" y="75" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">C</text>
+<rect x="263.25" y="58.5" width="38.5" height="15" fill="#fff"/>
+<text x="282.5" y="70" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">setup</text>
+<rect x="253.5" y="78.5" width="58" height="15" fill="#fff"/>
+<text x="282.5" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">2 cycles</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "signal": [
+    { "name": "clk", "wave": "p.......", "node": ".a.b...." },
+    { "name": "req", "wave": "0.1..0..", "node": "..c..d.." },
+    { "name": "ack", "wave": "0...1.0.", "node": "....e.f." },
+    { "name": "data", "wave": "x..=..x.", "data": ["word"], "node": "...G..H." },
+    {},
+    { "name": "mark", "wave": "0.......", "node": ".1.2.3.4" }
+  ],
+  "edge": [
+    "a-c",
+    "b~>e t_ack",
+    "c-~>G",
+    "d~-f",
+    "e-|>H hold",
+    "f|-4",
+    "G<->H valid <1> & \"2\"",
+    "1<-|->2 step",
+    "2<~>3",
+    "3-|-4",
+    "c<-~d",
+    "a<~-1"
+  ]
+}
