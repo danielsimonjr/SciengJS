@@ -1,0 +1,158 @@
+{
+  "data-no-key.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "data-twice.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 6
+  },
+  "data-unknown-key.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 6
+  },
+  "data-wrong-class.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 7
+  },
+  "doctype.graphml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "duplicate-node-id.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 6
+  },
+  "edge-directed-value.graphml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "edge-label-too-long.graphml": {
+    "code": "E_LIMIT",
+    "line": 6
+  },
+  "edge-missing-source.graphml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "edge-missing-target.graphml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "edge-no-source.graphml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "edge-no-target.graphml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "edgedefault-value.graphml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 2
+  },
+  "empty.graphml": {
+    "code": "E_INPUT",
+    "line": 1
+  },
+  "entity-reference.graphml": {
+    "code": "E_INPUT",
+    "column": 15,
+    "line": 4
+  },
+  "id-too-long.graphml": {
+    "code": "E_LIMIT",
+    "line": 4
+  },
+  "key-duplicate-id.graphml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "key-duplicate-name.graphml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "key-no-id.graphml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 3
+  },
+  "label-too-long.graphml": {
+    "code": "E_LIMIT",
+    "line": 6
+  },
+  "nested-edgedefault-value.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "no-edgedefault.graphml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 2
+  },
+  "no-graph.graphml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "no-namespace.graphml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "node-no-id.graphml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "node-two-graphs.graphml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "too-many-attributes.graphml": {
+    "code": "E_LIMIT",
+    "column": 3,
+    "line": 67
+  },
+  "too-many-edges.graphml": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 5005
+  },
+  "too-many-nodes.graphml": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 2004
+  },
+  "unclosed.graphml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "wrong-namespace.graphml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "wrong-root.graphml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  }
+}

@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE graphml [<!ENTITY x "y">]>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph edgedefault="directed"><node id="&x;"/></graph></graphml>

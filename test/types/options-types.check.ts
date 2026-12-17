@@ -112,6 +112,16 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "mathml", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error math:mathml takes no option
   void render({ type: "math", source: "", format: "mathml", options: { scale: 2 } });
+  // graphml and gexf
+  void render({ type: "graphml", source: "", format: "svg", options: { layout: "neato", label: "name" } });
+  void render({ type: "gexf", source: "", format: "png", options: { layout: "dot", rankdir: "LR", scale: 2 } });
+  void render({ type: "gexf", source: "", format: "json", options: { label: "name" } });
+  // @ts-expect-error sfdp is not a layout of the option
+  void render({ type: "graphml", source: "", format: "svg", options: { layout: "sfdp" } });
+  // @ts-expect-error the json pair takes no layout
+  void render({ type: "graphml", source: "", format: "json", options: { layout: "dot" } });
+  // @ts-expect-error a rank direction that does not exist
+  void render({ type: "gexf", source: "", format: "pdf", options: { rankdir: "UP" } });
 
   // step
   void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });

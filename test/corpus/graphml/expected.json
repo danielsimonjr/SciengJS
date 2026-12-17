@@ -1,0 +1,45 @@
+{
+  "attributes.graphml": {
+    "nodes": 3,
+    "edges": 3,
+    "direction": "undirected",
+    "label": "label",
+    "warnings": [
+      "line 27: the weight of an edge is not a finite decimal number (1 in the file); the line has the width 1"
+    ]
+  },
+  "directed.graphml": {
+    "nodes": 4,
+    "edges": 4,
+    "direction": "directed",
+    "label": "name",
+    "warnings": []
+  },
+  "nested.graphml": {
+    "nodes": 8,
+    "edges": 5,
+    "direction": "directed",
+    "label": "label",
+    "warnings": []
+  },
+  "undirected.graphml": {
+    "nodes": 4,
+    "edges": 4,
+    "direction": "undirected",
+    "label": null,
+    "warnings": []
+  },
+  "vendor.graphml": {
+    "nodes": 3,
+    "edges": 2,
+    "direction": "directed",
+    "label": "name",
+    "warnings": [
+      "line 11: the engine ignores each element of another namespace (2 in the file)",
+      "line 14: the engine ignores each port (3 in the file)",
+      "line 24: the engine ignores each hyperedge (1 in the file)",
+      "line 25: the engine ignores the element locator (1 in the file)",
+      "the file holds 2 graphs; the engine draws the first graph only"
+    ]
+  }
+}

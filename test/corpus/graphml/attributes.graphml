@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declared attributes: a default value, a key for all elements, an edge label and a label with special characters. -->
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="k0" for="node" attr.name="label" attr.type="string"/>
+  <key id="k1" for="node" attr.name="color" attr.type="string">
+    <default>yellow</default>
+  </key>
+  <key id="k2" for="all" attr.name="note" attr.type="string"/>
+  <key id="k3" for="edge" attr.name="label" attr.type="string"/>
+  <key id="k4" for="edge" attr.name="weight" attr.type="double"><default>1</default></key>
+  <key id="k5" for="graph" attr.name="title" attr.type="string"/>
+  <graph edgedefault="undirected">
+    <data key="k5">A graph with attributes</data>
+    <node id="a">
+      <data key="k0">Tom &amp; "Ann" &lt;b&gt;</data>
+      <data key="k1">green</data>
+    </node>
+    <node id="b">
+      <data key="k0"><![CDATA[back\slash {x|y}]]></data>
+      <data key="k2">checked</data>
+    </node>
+    <node id="c"/>
+    <edge source="a" target="b">
+      <data key="k3">likes</data>
+      <data key="k4">3</data>
+    </edge>
+    <edge source="b" target="c">
+      <data key="k4">heavy</data>
+      <data key="k2">not sure</data>
+    </edge>
+    <edge source="c" target="a"/>
+  </graph>
+</graphml>

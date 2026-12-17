@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 698
+  totalFiles: 719
   totalModules: 3
-  totalExports: 1923
+  totalExports: 2009
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1038,6 +1038,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/network/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
       exports:
         - SVG_BACKENDS
         - render
@@ -1520,6 +1524,14 @@ modules:
             - '*'
           typeOnly: false
         - file: src/dmn/model.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/network/labels.ts
           imports:
             - '*'
           typeOnly: false
@@ -2774,6 +2786,7 @@ modules:
             - graphOfDotJson
           typeOnly: false
       exports:
+        - LayoutEngine
         - DotSvgResult
         - checkDot
         - DotGraphResult
@@ -2801,6 +2814,7 @@ modules:
           imports:
             - DotGraphResult
             - DotSvgResult
+            - LayoutEngine
           typeOnly: true
         - file: src/graph/structure.ts
           imports:
@@ -2812,6 +2826,7 @@ modules:
         - dotToSvg
         - DotGraphResult
         - DotSvgResult
+        - LayoutEngine
         - graphOfDotJson
     src/graph/structure.ts:
       externalDependencies: []
@@ -5480,6 +5495,416 @@ modules:
         - MAX_NESTING
         - nestingError
         - stackOverflowError
+    src/network/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/network/labels.ts
+          imports:
+            - selectLabel
+          typeOnly: false
+        - file: src/network/options.ts
+          imports:
+            - readNetworkOptions
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - networkFormat
+            - readNetwork
+          typeOnly: false
+        - file: src/network/structure.ts
+          imports:
+            - networkToGraph
+          typeOnly: false
+      exports:
+        - render
+    src/network/backend-pdf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/network/render.ts
+          imports:
+            - networkFormat
+            - renderNetworkSvg
+          typeOnly: false
+      exports:
+        - render
+    src/network/backend-png.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/backend-png.ts
+          imports:
+            - renderSvgStageToPng
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/network/render.ts
+          imports:
+            - networkFormat
+            - renderNetworkSvg
+          typeOnly: false
+      exports:
+        - render
+    src/network/backend-svg.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - networkFormat
+            - renderNetworkSvg
+          typeOnly: false
+      exports:
+        - render
+    src/network/dot.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - escapeDot
+          typeOnly: false
+        - file: src/network/labels.ts
+          imports:
+            - edgeLabel
+            - nodeLabel
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: true
+        - file: src/network/options.ts
+          imports:
+            - NetworkLayout
+            - RankDirection
+          typeOnly: true
+      exports:
+        - NetworkDotOptions
+        - NetworkDot
+        - weightOf
+        - lineWidths
+        - networkToDot
+    src/network/gexf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - shownName
+            - xmlAttribute
+            - XmlElement
+          typeOnly: false
+        - file: src/network/graphml.ts
+          imports:
+            - VENDOR_KIND
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - attributeClass
+            - EDGE_DIRECTIONS
+            - networkBuilder
+            - AttributeClass
+            - EdgeDirection
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: false
+      exports:
+        - GEXF_NAMESPACES
+        - readGexf
+    src/network/graphml.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - shownName
+            - xmlAttribute
+            - XmlElement
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - attributeClass
+            - networkBuilder
+            - AttributeClass
+            - EdgeDirection
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: false
+      exports:
+        - GRAPHML_NAMESPACE
+        - VENDOR_KIND
+        - readGraphml
+    src/network/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/network/graphml.ts
+          imports:
+            - readGraphml
+            - GRAPHML_NAMESPACE
+          typeOnly: false
+        - file: src/network/gexf.ts
+          imports:
+            - readGexf
+            - GEXF_NAMESPACES
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - MAX_NETWORK_ATTRIBUTES
+            - MAX_NETWORK_EDGES
+            - MAX_NETWORK_LABEL
+            - MAX_NETWORK_NODES
+            - EdgeDirection
+            - NetworkEdge
+            - NetworkFormat
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: false
+        - file: src/network/labels.ts
+          imports:
+            - selectLabel
+          typeOnly: false
+        - file: src/network/options.ts
+          imports:
+            - checkLayoutLimits
+            - LAYOUT_LIMITS
+            - NETWORK_LAYOUTS
+            - RANK_DIRECTIONS
+            - NetworkLayout
+            - NetworkOptions
+            - RankDirection
+          typeOnly: false
+        - file: src/network/dot.ts
+          imports:
+            - networkToDot
+            - NetworkDot
+            - NetworkDotOptions
+          typeOnly: false
+        - file: src/network/structure.ts
+          imports:
+            - networkToGraph
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - readNetwork
+            - renderNetworkSvg
+            - NetworkSvg
+          typeOnly: false
+      exports:
+        - readGraphml
+        - GRAPHML_NAMESPACE
+        - readGexf
+        - GEXF_NAMESPACES
+        - MAX_NETWORK_ATTRIBUTES
+        - MAX_NETWORK_EDGES
+        - MAX_NETWORK_LABEL
+        - MAX_NETWORK_NODES
+        - EdgeDirection
+        - NetworkEdge
+        - NetworkFormat
+        - NetworkGraph
+        - NetworkNode
+        - selectLabel
+        - checkLayoutLimits
+        - LAYOUT_LIMITS
+        - NETWORK_LAYOUTS
+        - RANK_DIRECTIONS
+        - NetworkLayout
+        - NetworkOptions
+        - RankDirection
+        - networkToDot
+        - NetworkDot
+        - NetworkDotOptions
+        - networkToGraph
+        - readNetwork
+        - renderNetworkSvg
+        - NetworkSvg
+    src/network/labels.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - shownName
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - MAX_NETWORK_LABEL
+            - NetworkEdge
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: false
+      exports:
+        - nodeLabel
+        - edgeLabel
+        - selectLabel
+    src/network/model.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - shownName
+            - xmlLines
+            - xmlPosition
+            - XmlElement
+          typeOnly: false
+      exports:
+        - MAX_NETWORK_NODES
+        - MAX_NETWORK_EDGES
+        - MAX_NETWORK_ATTRIBUTES
+        - MAX_NETWORK_LABEL
+        - NetworkFormat
+        - EdgeDirection
+        - EDGE_DIRECTIONS
+        - NetworkNode
+        - NetworkEdge
+        - NetworkGraph
+        - AttributeDeclaration
+        - AttributeClass
+        - attributeClass
+        - NetworkBuilder
+        - networkBuilder
+    src/network/options.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/graph/dot.ts
+          imports:
+            - LayoutEngine
+          typeOnly: true
+      exports:
+        - NETWORK_LAYOUTS
+        - NetworkLayout
+        - RANK_DIRECTIONS
+        - RankDirection
+        - LABEL_OPTION_MAX
+        - LAYOUT_LIMITS
+        - NetworkOptions
+        - readNetworkOptions
+        - checkLayoutLimits
+    src/network/render.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToSvg
+          typeOnly: false
+        - file: src/network/dot.ts
+          imports:
+            - networkToDot
+          typeOnly: false
+        - file: src/network/gexf.ts
+          imports:
+            - readGexf
+          typeOnly: false
+        - file: src/network/graphml.ts
+          imports:
+            - readGraphml
+          typeOnly: false
+        - file: src/network/labels.ts
+          imports:
+            - selectLabel
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - NetworkFormat
+            - NetworkGraph
+          typeOnly: true
+        - file: src/network/options.ts
+          imports:
+            - checkLayoutLimits
+            - readNetworkOptions
+          typeOnly: false
+      exports:
+        - NetworkSvg
+        - readNetwork
+        - networkFormat
+        - renderNetworkSvg
+    src/network/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - GraphEdge
+            - GraphGroup
+            - GraphNode
+            - GraphStructure
+          typeOnly: false
+        - file: src/network/labels.ts
+          imports:
+            - edgeLabel
+            - nodeLabel
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: true
+      exports:
+        - networkToGraph
     src/newick/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5741,6 +6166,12 @@ modules:
             - describeNumber
             - inRange
             - NumberRange
+          typeOnly: false
+        - file: src/network/options.ts
+          imports:
+            - LABEL_OPTION_MAX
+            - NETWORK_LAYOUTS
+            - RANK_DIRECTIONS
           typeOnly: false
         - file: src/plot/table.ts
           imports:
@@ -8346,6 +8777,23 @@ modules:
             - ISOLATED_CONFIG_DEPS
           typeOnly: false
       exports: []
+    test/corpus/regenerate-network.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/network/labels.ts
+          imports:
+            - selectLabel
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - readNetwork
+            - renderNetworkSvg
+          typeOnly: false
+      exports: []
     test/corpus/regenerate-newick.ts:
       externalDependencies: []
       nodeDependencies:
@@ -10294,6 +10742,26 @@ modules:
         - GlbSummary
         - glbSummary
         - dxfPolylines
+    test/support/network-fixture.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/network/model.ts
+          imports:
+            - NetworkGraph
+            - NetworkNode
+          typeOnly: true
+      exports:
+        - GRAPHML
+        - GEXF
+        - graphmlFile
+        - graphml
+        - gexfFile
+        - gexf
+        - Caught
+        - caught
+        - shape
+        - edges
     test/support/network-guard.ts:
       externalDependencies: []
       nodeDependencies:
@@ -14734,6 +15202,214 @@ modules:
             - rejectionOf
           typeOnly: false
       exports: []
+    test/unit/network-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToSvg
+          typeOnly: false
+        - file: src/network/options.ts
+          imports:
+            - LAYOUT_LIMITS
+            - NETWORK_LAYOUTS
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - renderNetworkSvg
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - check
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/network-fixture.ts
+          imports:
+            - gexf
+            - graphml
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/network-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/network/labels.ts
+          imports:
+            - selectLabel
+          typeOnly: false
+        - file: src/network/render.ts
+          imports:
+            - readNetwork
+            - renderNetworkSvg
+          typeOnly: false
+        - file: test/support/svg-compare.ts
+          imports:
+            - compareSvg
+          typeOnly: false
+      exports: []
+    test/unit/network-dot.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/network/dot.ts
+          imports:
+            - lineWidths
+            - networkToDot
+            - weightOf
+          typeOnly: false
+        - file: src/network/gexf.ts
+          imports:
+            - readGexf
+          typeOnly: false
+        - file: src/network/graphml.ts
+          imports:
+            - readGraphml
+          typeOnly: false
+        - file: src/network/labels.ts
+          imports:
+            - edgeLabel
+            - nodeLabel
+            - selectLabel
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - MAX_NETWORK_LABEL
+          typeOnly: false
+        - file: src/network/options.ts
+          imports:
+            - checkLayoutLimits
+            - LABEL_OPTION_MAX
+            - LAYOUT_LIMITS
+            - NETWORK_LAYOUTS
+            - RANK_DIRECTIONS
+            - readNetworkOptions
+            - NetworkLayout
+          typeOnly: false
+        - file: test/support/network-fixture.ts
+          imports:
+            - caught
+            - gexf
+            - graphml
+          typeOnly: false
+      exports: []
+    test/unit/network-gexf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/network/gexf.ts
+          imports:
+            - GEXF_NAMESPACES
+            - readGexf
+          typeOnly: false
+        - file: test/support/network-fixture.ts
+          imports:
+            - caught
+            - edges
+            - gexf
+            - gexfFile
+            - shape
+          typeOnly: false
+      exports: []
+    test/unit/network-graphml.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/network/graphml.ts
+          imports:
+            - GRAPHML_NAMESPACE
+            - readGraphml
+          typeOnly: false
+        - file: src/network/model.ts
+          imports:
+            - MAX_NETWORK_ATTRIBUTES
+            - MAX_NETWORK_EDGES
+            - MAX_NETWORK_NODES
+          typeOnly: false
+        - file: test/support/network-fixture.ts
+          imports:
+            - caught
+            - edges
+            - GRAPHML
+            - graphml
+            - graphmlFile
+            - shape
+          typeOnly: false
+      exports: []
+    test/unit/network-structure.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/network/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/network/gexf.ts
+          imports:
+            - readGexf
+          typeOnly: false
+        - file: src/network/graphml.ts
+          imports:
+            - readGraphml
+          typeOnly: false
+        - file: src/network/labels.ts
+          imports:
+            - selectLabel
+          typeOnly: false
+        - file: src/network/structure.ts
+          imports:
+            - networkToGraph
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/network-fixture.ts
+          imports:
+            - gexf
+            - graphml
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/newick-backends.test.ts:
       externalDependencies:
         - bun:test
@@ -17320,33 +17996,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 698
-  totalSourceFiles: 698
+  totalTypeScriptFiles: 719
+  totalSourceFiles: 719
   totalModules: 3
-  totalLinesOfCode: 95508
-  totalExports: 1923
-  entryRoots: 240
-  reachableFiles: 241
+  totalLinesOfCode: 98066
+  totalExports: 2009
+  entryRoots: 253
+  reachableFiles: 254
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 250
+  totalTypeOnlyImports: 261
   noImporterFileCount: 8
-  unusedExportsCount: 96
+  unusedExportsCount: 100
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 328
-  totalFunctions: 754
+  totalInterfaces: 339
+  totalFunctions: 777
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 256
-  totalReExports: 488
+  totalConstants: 274
+  totalReExports: 517
 reachability:
   roots:
     - src/index.ts
@@ -17366,6 +18042,7 @@ reachability:
     - src/newick/index.ts
     - src/vcd/index.ts
     - src/dmn/index.ts
+    - src/network/index.ts
     - src/tex/index.ts
     - src/assets.ts
     - src/batch.ts
@@ -17508,6 +18185,18 @@ reachability:
     - src/mesh/wall-clearance.ts
     - src/mesh/zip.ts
     - src/nesting.ts
+    - src/network/backend-json.ts
+    - src/network/backend-pdf.ts
+    - src/network/backend-png.ts
+    - src/network/backend-svg.ts
+    - src/network/dot.ts
+    - src/network/gexf.ts
+    - src/network/graphml.ts
+    - src/network/labels.ts
+    - src/network/model.ts
+    - src/network/options.ts
+    - src/network/render.ts
+    - src/network/structure.ts
     - src/newick/backend-json.ts
     - src/newick/backend-pdf.ts
     - src/newick/backend-png.ts
@@ -17589,7 +18278,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 241
+  reachableCount: 254
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

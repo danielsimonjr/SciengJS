@@ -39,7 +39,7 @@ export interface GraphEdge {
   line?: number;
 }
 
-/** One group of a graph: a DOT subgraph, or the root of a SysML ibd view. */
+/** One group of a graph: a DOT subgraph, the root of a SysML ibd view, or a node of a GraphML or GEXF file that holds nodes. */
 export interface GraphGroup {
   id: string;
   label?: string;
@@ -50,11 +50,11 @@ export interface GraphGroup {
   attributes?: Record<string, string>;
 }
 
-/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, and of sysml. */
+/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml and of gexf. */
 export interface GraphStructure {
   schema: "graph";
   version: typeof STRUCTURE_VERSION;
-  source: "dot" | "mermaid" | "sysml";
+  source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf";
   /** The name of the graph, when the source gives one. */
   name?: string;
   /** `class` or `state` for a Mermaid source, and the view for a SysML source. */

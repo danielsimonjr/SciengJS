@@ -21,6 +21,9 @@ function vizInstance(): Promise<Viz> {
   return vizInstancePromise;
 }
 
+/** The layout engines of the Graphviz build that the stage can draw with. */
+export type LayoutEngine = "dot" | "neato" | "fdp" | "circo" | "twopi";
+
 /** The SVG of a DOT graph, and the warnings of the render. */
 export interface DotSvgResult {
   svg: string;
@@ -116,12 +119,13 @@ export async function dotToGraph(source: string, getViz: () => Promise<Viz> = vi
 /**
  * Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and
  * stylesheet attributes and unsafe font names are removed before layout, and the SVG goes through the output sanitiser.
- * A syntax error rejects with E_INPUT. The viz instance is a parameter so that a test can fail it.
+ * A syntax error rejects with E_INPUT. The viz instance is a parameter so that a test can fail it. The layout engine is
+ * `dot`, and only the network stage passes another engine.
  */
-export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<DotSvgResult> {
+export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizInstance, engine: LayoutEngine = "dot"): Promise<DotSvgResult> {
   const { text, warnings } = prepareDot(source);
   const viz = await getViz();
-  const result = viz.render(text, { format: "svg" });
+  const result = viz.render(text, { format: "svg", engine });
   if (result.status === "failure") throw failure(result.errors);
   for (const entry of result.errors) warnings.push(messageWarning(entry));
 

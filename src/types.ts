@@ -23,6 +23,8 @@ export const INPUT_TYPES = [
   "newick",
   "dmn",
   "mathml",
+  "graphml",
+  "gexf",
   "step",
   "iges",
   "brep",

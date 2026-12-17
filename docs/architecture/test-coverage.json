@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 247,
-    "totalTestFiles": 297,
-    "testedCount": 194,
-    "untestedCount": 53,
-    "coveragePercent": "78.5",
+    "totalSourceFiles": 260,
+    "totalTestFiles": 303,
+    "testedCount": 203,
+    "untestedCount": 57,
+    "coveragePercent": "78.1",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 247,
-      "testedActive": 194,
-      "activeUntested": 53,
+      "activeFiles": 260,
+      "testedActive": 203,
+      "activeUntested": 57,
       "excludedTotal": 0,
-      "percent": "78.5",
+      "percent": "78.1",
       "breakdown": {
-        "active_untested": 53
+        "active_untested": 57
       }
     }
   },
@@ -44,6 +44,10 @@
     "src/mermaid/index.ts",
     "src/mermaid/line-reader.ts",
     "src/mesh/holes.ts",
+    "src/network/backend-pdf.ts",
+    "src/network/backend-png.ts",
+    "src/network/backend-svg.ts",
+    "src/network/index.ts",
     "src/newick/backend-png.ts",
     "src/newick/index.ts",
     "src/plot/backend-html.ts",
@@ -199,6 +203,15 @@
     "src/mesh/wall-clearance.ts",
     "src/mesh/zip.ts",
     "src/nesting.ts",
+    "src/network/backend-json.ts",
+    "src/network/dot.ts",
+    "src/network/gexf.ts",
+    "src/network/graphml.ts",
+    "src/network/labels.ts",
+    "src/network/model.ts",
+    "src/network/options.ts",
+    "src/network/render.ts",
+    "src/network/structure.ts",
     "src/newick/backend-json.ts",
     "src/newick/backend-pdf.ts",
     "src/newick/backend-svg.ts",
@@ -491,6 +504,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-large.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/readme-config.test.ts",
@@ -578,6 +592,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
@@ -657,6 +672,7 @@
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/plot-control.test.ts",
@@ -730,6 +746,7 @@
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-state.test.ts",
       "test/unit/mermaid-xml.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/raster-warnings.test.ts"
     ],
     "src/graph/image.ts": [
@@ -805,6 +822,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
@@ -1187,6 +1205,46 @@
       "test/unit/newick-reader.test.ts",
       "test/unit/wavedrom-reader.test.ts"
     ],
+    "src/network/backend-json.ts": [
+      "test/unit/network-structure.test.ts"
+    ],
+    "src/network/backend-pdf.ts": [],
+    "src/network/backend-png.ts": [],
+    "src/network/backend-svg.ts": [],
+    "src/network/dot.ts": [
+      "test/unit/network-dot.test.ts"
+    ],
+    "src/network/gexf.ts": [
+      "test/unit/network-dot.test.ts",
+      "test/unit/network-gexf.test.ts",
+      "test/unit/network-structure.test.ts"
+    ],
+    "src/network/graphml.ts": [
+      "test/unit/network-dot.test.ts",
+      "test/unit/network-graphml.test.ts",
+      "test/unit/network-structure.test.ts"
+    ],
+    "src/network/index.ts": [],
+    "src/network/labels.ts": [
+      "test/unit/network-corpus.test.ts",
+      "test/unit/network-dot.test.ts",
+      "test/unit/network-structure.test.ts"
+    ],
+    "src/network/model.ts": [
+      "test/unit/network-dot.test.ts",
+      "test/unit/network-graphml.test.ts"
+    ],
+    "src/network/options.ts": [
+      "test/unit/network-backends.test.ts",
+      "test/unit/network-dot.test.ts"
+    ],
+    "src/network/render.ts": [
+      "test/unit/network-backends.test.ts",
+      "test/unit/network-corpus.test.ts"
+    ],
+    "src/network/structure.ts": [
+      "test/unit/network-structure.test.ts"
+    ],
     "src/newick/backend-json.ts": [
       "test/unit/newick-backends.test.ts",
       "test/unit/newick-corpus.test.ts"
@@ -1254,6 +1312,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-table.test.ts",
@@ -1429,6 +1488,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
@@ -1489,6 +1549,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
@@ -1535,6 +1596,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
@@ -1714,6 +1776,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/nesting.test.ts",
+      "test/unit/network-backends.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/options-render.test.ts",
@@ -1807,6 +1870,7 @@
       "test/unit/mesh-limit.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/network-structure.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-pdf.test.ts",
       "test/unit/stage-network.test.ts",
@@ -3031,6 +3095,47 @@
       "src/browser/reap.ts",
       "src/mermaid/common.ts"
     ],
+    "test/unit/network-backends.test.ts": [
+      "src/graph/dot.ts",
+      "src/network/options.ts",
+      "src/network/render.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/unit/network-corpus.test.ts": [
+      "src/network/labels.ts",
+      "src/network/render.ts"
+    ],
+    "test/unit/network-dot.test.ts": [
+      "src/network/dot.ts",
+      "src/network/gexf.ts",
+      "src/network/graphml.ts",
+      "src/network/labels.ts",
+      "src/network/model.ts",
+      "src/network/options.ts"
+    ],
+    "test/unit/network-gexf.test.ts": [
+      "src/network/gexf.ts"
+    ],
+    "test/unit/network-graphml.test.ts": [
+      "src/network/graphml.ts",
+      "src/network/model.ts"
+    ],
+    "test/unit/network-structure.test.ts": [
+      "src/network/backend-json.ts",
+      "src/network/gexf.ts",
+      "src/network/graphml.ts",
+      "src/network/labels.ts",
+      "src/network/structure.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/newick-backends.test.ts": [
       "src/browser/input.ts",
       "src/check/stages.ts",
@@ -3620,6 +3725,22 @@
     },
     {
       "file": "src/mesh/holes.ts",
+      "category": null
+    },
+    {
+      "file": "src/network/backend-pdf.ts",
+      "category": null
+    },
+    {
+      "file": "src/network/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/network/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/network/index.ts",
       "category": null
     },
     {

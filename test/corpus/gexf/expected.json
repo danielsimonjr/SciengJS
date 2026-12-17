@@ -1,0 +1,45 @@
+{
+  "attributes.gexf": {
+    "nodes": 3,
+    "edges": 3,
+    "direction": "undirected",
+    "label": "label",
+    "warnings": [
+      "line 34: the weight of an edge is not a finite decimal number (1 in the file); the line has the width 1"
+    ]
+  },
+  "directed.gexf": {
+    "nodes": 4,
+    "edges": 5,
+    "direction": "directed",
+    "label": "label",
+    "warnings": []
+  },
+  "nested.gexf": {
+    "nodes": 7,
+    "edges": 4,
+    "direction": "directed",
+    "label": "label",
+    "warnings": []
+  },
+  "undirected.gexf": {
+    "nodes": 3,
+    "edges": 3,
+    "direction": "undirected",
+    "label": "label",
+    "warnings": []
+  },
+  "vendor.gexf": {
+    "nodes": 3,
+    "edges": 2,
+    "direction": "mutual",
+    "label": "label",
+    "warnings": [
+      "line 4: the engine ignores the time of a dynamic graph (1 in the file)",
+      "line 7: the engine ignores each element of another namespace (4 in the file)",
+      "line 9: the engine ignores the element spells (1 in the file)",
+      "line 11: the engine ignores each parent reference (pid or parents); only nested nodes give a cluster (2 in the file)",
+      "the file holds 2 graphs; the engine draws the first graph only"
+    ]
+  }
+}

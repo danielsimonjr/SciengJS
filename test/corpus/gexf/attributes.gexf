@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declared attributes of the nodes and of the edges, with a default value, in the namespace of GEXF 1.2. -->
+<gexf xmlns="http://gexf.net/1.2" version="1.2">
+  <graph defaultedgetype="undirected">
+    <attributes class="node">
+      <attribute id="0" title="url" type="string"/>
+      <attribute id="1" title="indegree" type="float"/>
+      <attribute id="2" title="frog" type="boolean">
+        <default>true</default>
+      </attribute>
+    </attributes>
+    <attributes class="edge">
+      <attribute id="0" title="since" type="integer"/>
+    </attributes>
+    <nodes>
+      <node id="0" label="Tom &amp; &quot;Ann&quot; &lt;b&gt;">
+        <attvalues>
+          <attvalue for="0" value="http://example.com/a"/>
+          <attvalue for="1" value="1"/>
+        </attvalues>
+      </node>
+      <node id="1" label="back\slash {x|y}">
+        <attvalues>
+          <attvalue for="2" value="false"/>
+        </attvalues>
+      </node>
+      <node id="2" label=""/>
+    </nodes>
+    <edges>
+      <edge id="0" source="0" target="1" weight="2.0">
+        <attvalues><attvalue for="0" value="2019"/></attvalues>
+      </edge>
+      <edge id="1" source="1" target="2" weight="0.5"/>
+      <edge id="2" source="2" target="0" weight="n/a"/>
+    </edges>
+  </graph>
+</gexf>

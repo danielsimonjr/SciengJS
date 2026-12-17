@@ -214,6 +214,41 @@ describe("dmn: the XML reader and the mapper stop at the first fault", () => {
   });
 });
 
+describe("graphml and gexf: the XML reader and the reader of the format stop at the first fault", () => {
+  const graphml = (body: string): string => `<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n<graph edgedefault="directed">${body}</graph>\n</graphml>`;
+  const gexf = (body: string): string => `<gexf xmlns="http://gexf.net/1.3">\n<graph>${body}</graph>\n</gexf>`;
+
+  test("a fault of the XML reader is one E_INPUT with its line and column", async () => {
+    const out = await run("graphml", graphml(`<node id="&nbsp;"/><node id="&nbsp;"/>`));
+    expect(out.map((d) => [d.code, d.severity, d.line, d.column])).toEqual([["E_INPUT", "error", 2, 41]]);
+    expect((await run("gexf", gexf(`<nodes><node id="a"/>`) + "<x")).map((d) => [d.code, d.line])).toEqual([["E_INPUT", 2]]);
+  });
+
+  test("an edge that names no node is one E_INPUT with the position of the edge", async () => {
+    const one = await run("graphml", graphml(`<node id="a"/>\n  <edge source="a" target="b"/>`));
+    expect(one.map((d) => [d.code, d.line, d.column])).toEqual([["E_INPUT", 3, 3]]);
+    expect(one[0]!.message).toContain('the target "b" of the edge names no node');
+    const two = await run("gexf", gexf(`<nodes><node id="a"/></nodes>\n<edges>\n <edge source="z" target="a"/></edges>`));
+    expect(two.map((d) => [d.code, d.line, d.column])).toEqual([["E_INPUT", 4, 2]]);
+  });
+
+  test("a source over a limit is E_LIMIT: the nesting, the node count and the label length", async () => {
+    expect((await run("graphml", "<a>".repeat(300))).map((d) => d.code)).toEqual(["E_LIMIT"]);
+    const many = Array.from({ length: 2001 }, (_, i) => `<node id="n${i}"/>`).join("");
+    expect((await run("graphml", graphml(many))).map((d) => d.code)).toEqual(["E_LIMIT"]);
+    expect((await run("gexf", gexf(`<nodes>${many}</nodes>`))).map((d) => d.code)).toEqual(["E_LIMIT"]);
+    const long = await run("gexf", gexf(`<nodes>\n<node id="a" label="${"x".repeat(257)}"/></nodes>`));
+    expect(long.map((d) => [d.code, d.line])).toEqual([["E_LIMIT", 3]]);
+  });
+
+  test("a clean source gives no diagnostic, and a warning of the reader is a warning", async () => {
+    expect(await run("graphml", graphml(`<node id="a"/>`))).toEqual([]);
+    expect(await run("gexf", gexf(`<nodes><node id="a"/></nodes>`))).toEqual([]);
+    const out = await run("graphml", graphml(`<node id="a"/><hyperedge/>`));
+    expect(out.map((d) => [d.severity, d.line, d.message])).toEqual([["warning", 2, "line 2: the engine ignores each hyperedge (1 in the file)"]]);
+  });
+});
+
 describe("bpmn: the XML reader and the mapper stop at the first fault", () => {
   const file = (body: string): string => `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">\n<process>${body}</process>\n</definitions>`;
 

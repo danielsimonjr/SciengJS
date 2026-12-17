@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<gexf xmlns="http://gexf.net/1.3">
+  <graph>
+    <nodes>
+      <node id="a"/>
+    </nodes>
+    <edges>
+      <edge target="a"/>
+    </edges>
+  </graph>
+</gexf>

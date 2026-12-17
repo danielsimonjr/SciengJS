@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "touchstone", "newick", "vcd", "cad", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "vcd", "cad", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -150,6 +150,18 @@ const checkDmnSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...readDmn(source).warnings);
 };
 
+/**
+ * The XML reader and the reader of the format read the source, and the label selection runs with no option. The
+ * reader stops at the first fault. The check draws nothing, so no limit of a layout engine applies.
+ */
+const checkNetworkSource = (format: "graphml" | "gexf"): StageCheck => async (source, _limits, findings) => {
+  const { readNetwork } = await import("../network/render.ts");
+  const { selectLabel } = await import("../network/labels.ts");
+  const graph = readNetwork(format, source);
+  findings.warnings.push(...graph.warnings);
+  selectLabel(graph);
+};
+
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
 const checkCadSource: StageCheck = async (source, limits) => {
   const { parseCadDocument } = await import("../mesh/cad-document.ts");
@@ -181,6 +193,8 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   newick: checkNewickSource,
   vcd: checkVcdSource,
   dmn: checkDmnSource,
+  graphml: checkNetworkSource("graphml"),
+  gexf: checkNetworkSource("gexf"),
   cad: checkCadSource,
 };
 

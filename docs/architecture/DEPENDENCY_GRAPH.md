@@ -27,25 +27,26 @@ This document provides a comprehensive dependency graph of all files, components
 13. [Math Dependencies](#math-dependencies)
 14. [Mermaid Dependencies](#mermaid-dependencies)
 15. [Mesh Dependencies](#mesh-dependencies)
-16. [Newick Dependencies](#newick-dependencies)
-17. [Plot Dependencies](#plot-dependencies)
-18. [Raster Dependencies](#raster-dependencies)
-19. [Structure Dependencies](#structure-dependencies)
-20. [Svg Dependencies](#svg-dependencies)
-21. [Sysml Dependencies](#sysml-dependencies)
-22. [Tex Dependencies](#tex-dependencies)
-23. [Vcd Dependencies](#vcd-dependencies)
-24. [Wavedrom Dependencies](#wavedrom-dependencies)
-25. [Worker Dependencies](#worker-dependencies)
-26. [Xml Dependencies](#xml-dependencies)
-27. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-28. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-29. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-30. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-31. [Dependency Matrix](#dependency-matrix)
-32. [Circular Dependency Analysis](#circular-dependency-analysis)
-33. [Visual Dependency Graph](#visual-dependency-graph)
-34. [Summary Statistics](#summary-statistics)
+16. [Network Dependencies](#network-dependencies)
+17. [Newick Dependencies](#newick-dependencies)
+18. [Plot Dependencies](#plot-dependencies)
+19. [Raster Dependencies](#raster-dependencies)
+20. [Structure Dependencies](#structure-dependencies)
+21. [Svg Dependencies](#svg-dependencies)
+22. [Sysml Dependencies](#sysml-dependencies)
+23. [Tex Dependencies](#tex-dependencies)
+24. [Vcd Dependencies](#vcd-dependencies)
+25. [Wavedrom Dependencies](#wavedrom-dependencies)
+26. [Worker Dependencies](#worker-dependencies)
+27. [Xml Dependencies](#xml-dependencies)
+28. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+29. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+30. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+31. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+32. [Dependency Matrix](#dependency-matrix)
+33. [Circular Dependency Analysis](#circular-dependency-analysis)
+34. [Visual Dependency Graph](#visual-dependency-graph)
+35. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -68,6 +69,7 @@ The codebase is organized into the following modules:
 - **math**: 14 files
 - **mermaid**: 15 files
 - **mesh**: 39 files
+- **network**: 13 files
 - **newick**: 8 files
 - **plot**: 14 files
 - **raster**: 2 files
@@ -211,6 +213,7 @@ The codebase is organized into the following modules:
 | `./browser/input.ts` | `MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE` | Import |
 | `./errors.ts` | `RenderError` | Import |
 | `./range.ts` | `describeNumber, inRange, NumberRange` | Import |
+| `./network/options.ts` | `LABEL_OPTION_MAX, NETWORK_LAYOUTS, RANK_DIRECTIONS` | Import |
 | `./plot/table.ts` | `TABLE_TYPES` | Import |
 | `./plot/touchstone.ts` | `MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS` | Import |
 | `./vcd/reader.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS` | Import |
@@ -501,6 +504,7 @@ The codebase is organized into the following modules:
 | `../newick/backend-svg.ts` | `*` | Import |
 | `../dmn/backend-svg.ts` | `*` | Import |
 | `../math/backend-mathml-svg.ts` | `*` | Import |
+| `../network/backend-svg.ts` | `*` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -810,6 +814,8 @@ The codebase is organized into the following modules:
 | `../vcd/reader.ts` | `*` | Import |
 | `../vcd/sample.ts` | `*` | Import |
 | `../dmn/model.ts` | `*` | Import |
+| `../network/render.ts` | `*` | Import |
+| `../network/labels.ts` | `*` | Import |
 | `../mesh/cad-document.ts` | `*` | Import |
 | `../fits/reader.ts` | `*` | Import |
 
@@ -1407,6 +1413,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `DotSvgResult`, `DotGraphResult`
+- Types: `LayoutEngine`
 - Functions: `checkDot`, `dotToGraph`, `dotToSvg`
 
 ---
@@ -1419,17 +1426,17 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/graph/index.ts` - Package entry point for graph (re-exports 6 symbols)
+### `src/graph/index.ts` - Package entry point for graph (re-exports 7 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `./dot.ts` | `checkDot, dotToGraph, dotToSvg` | Re-export |
-| `./dot.ts` | `DotGraphResult, DotSvgResult` | Re-export (type-only) |
+| `./dot.ts` | `DotGraphResult, DotSvgResult, LayoutEngine` | Re-export (type-only) |
 | `./structure.ts` | `graphOfDotJson` | Re-export |
 
 **Exports:**
-- Re-exports: `checkDot`, `dotToGraph`, `dotToSvg`, `DotGraphResult`, `DotSvgResult`, `graphOfDotJson`
+- Re-exports: `checkDot`, `dotToGraph`, `dotToSvg`, `DotGraphResult`, `DotSvgResult`, `LayoutEngine`, `graphOfDotJson`
 
 ---
 
@@ -2935,6 +2942,224 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="network-dependencies"></a>
+
+## Network Dependencies
+
+### `src/network/backend-json.ts` - Renders one GraphML or GEXF source to json: the graph schema. The output takes the option label only, and no limit
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./labels.ts` | `selectLabel` | Import |
+| `./options.ts` | `readNetworkOptions` | Import |
+| `./render.ts` | `networkFormat, readNetwork` | Import |
+| `./structure.ts` | `networkToGraph` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/network/backend-pdf.ts` - backend-pdf module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `networkFormat, renderNetworkSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/network/backend-png.ts` - Renders one GraphML or GEXF source to PNG: the SVG of the graph, then the raster stage. The option scale multiplies
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `networkFormat, renderNetworkSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/network/backend-svg.ts` - backend-svg module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `../graph/text.ts` | `sourceText` | Import |
+| `./render.ts` | `networkFormat, renderNetworkSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/network/dot.ts` - The DOT writer of the network stage. Each identifier of the DOT text is a number of the engine. Each label of the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `escapeDot` | Import |
+| `./labels.ts` | `edgeLabel, nodeLabel` | Import |
+| `./model.ts` | `NetworkGraph, NetworkNode` | Import (type-only) |
+| `./options.ts` | `NetworkLayout, RankDirection` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `NetworkDotOptions`, `NetworkDot`
+- Functions: `weightOf`, `lineWidths`, `networkToDot`
+
+---
+
+### `src/network/gexf.ts` - The GEXF reader. It reads the tree of the XML reader and gives the model of the first graph: the nodes, the edges,
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../xml/strict.ts` | `readXml, shownName, xmlAttribute, XmlElement` | Import |
+| `./graphml.ts` | `VENDOR_KIND` | Import |
+| `./model.ts` | `attributeClass, EDGE_DIRECTIONS, networkBuilder, AttributeClass, EdgeDirection, NetworkGraph, NetworkNode` | Import |
+
+**Exports:**
+- Functions: `readGexf`
+- Constants: `GEXF_NAMESPACES`
+
+---
+
+### `src/network/graphml.ts` - The GraphML reader. It reads the tree of the XML reader and gives the model of the first graph: the nodes, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../xml/strict.ts` | `readXml, shownName, xmlAttribute, XmlElement` | Import |
+| `./model.ts` | `attributeClass, networkBuilder, AttributeClass, EdgeDirection, NetworkGraph, NetworkNode` | Import |
+
+**Exports:**
+- Functions: `readGraphml`
+- Constants: `GRAPHML_NAMESPACE`, `VENDOR_KIND`
+
+---
+
+### `src/network/index.ts` - The public surface of the network stage. The surface holds the GraphML reader, the GEXF reader, the graph model, the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./graphml.ts` | `readGraphml, GRAPHML_NAMESPACE` | Re-export |
+| `./gexf.ts` | `readGexf, GEXF_NAMESPACES` | Re-export |
+| `./model.ts` | `MAX_NETWORK_ATTRIBUTES, MAX_NETWORK_EDGES, MAX_NETWORK_LABEL, MAX_NETWORK_NODES, EdgeDirection, NetworkEdge, NetworkFormat, NetworkGraph, NetworkNode` | Re-export |
+| `./labels.ts` | `selectLabel` | Re-export |
+| `./options.ts` | `checkLayoutLimits, LAYOUT_LIMITS, NETWORK_LAYOUTS, RANK_DIRECTIONS, NetworkLayout, NetworkOptions, RankDirection` | Re-export |
+| `./dot.ts` | `networkToDot, NetworkDot, NetworkDotOptions` | Re-export |
+| `./structure.ts` | `networkToGraph` | Re-export |
+| `./render.ts` | `readNetwork, renderNetworkSvg, NetworkSvg` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  readGraphml, GRAPHML_NAMESPACE, readGexf, GEXF_NAMESPACES, MAX_NETWORK_ATTRIBUTES,
+  MAX_NETWORK_EDGES, MAX_NETWORK_LABEL, MAX_NETWORK_NODES, EdgeDirection, NetworkEdge, NetworkFormat,
+  NetworkGraph, NetworkNode, selectLabel, checkLayoutLimits, LAYOUT_LIMITS, NETWORK_LAYOUTS,
+  RANK_DIRECTIONS, NetworkLayout, NetworkOptions, RankDirection, networkToDot, NetworkDot,
+  NetworkDotOptions, networkToGraph, readNetwork, renderNetworkSvg, NetworkSvg
+  ```
+
+
+---
+
+### `src/network/labels.ts` - Selects the node attribute that the drawing shows, and checks the length of each label. The result is the name of
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../xml/strict.ts` | `shownName` | Import |
+| `./model.ts` | `MAX_NETWORK_LABEL, NetworkEdge, NetworkGraph, NetworkNode` | Import |
+
+**Exports:**
+- Functions: `nodeLabel`, `edgeLabel`, `selectLabel`
+
+---
+
+### `src/network/model.ts` - The graph model of the network stage: the nodes, the edges and the declared attributes of one GraphML or GEXF file.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../xml/strict.ts` | `shownName, xmlLines, xmlPosition, XmlElement` | Import |
+
+**Exports:**
+- Interfaces: `NetworkNode`, `NetworkEdge`, `NetworkGraph`, `AttributeDeclaration`, `AttributeClass`, `NetworkBuilder`
+- Types: `NetworkFormat`, `EdgeDirection`
+- Functions: `attributeClass`, `networkBuilder`
+- Constants: `MAX_NETWORK_NODES`, `MAX_NETWORK_EDGES`, `MAX_NETWORK_ATTRIBUTES`, `MAX_NETWORK_LABEL`, `EDGE_DIRECTIONS`
+
+---
+
+### `src/network/options.ts` - The most nodes and edges that each engine draws. The time of a layout grows fast with the size, and each engine
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../graph/dot.ts` | `LayoutEngine` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `NetworkOptions`
+- Types: `NetworkLayout`, `RankDirection`
+- Functions: `readNetworkOptions`, `checkLayoutLimits`
+- Constants: `NETWORK_LAYOUTS`, `RANK_DIRECTIONS`, `LABEL_OPTION_MAX`, `LAYOUT_LIMITS`
+
+---
+
+### `src/network/render.ts` - Renders one GraphML or GEXF source to SVG: the options, the reader, the label selection and the limits of the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/dot.ts` | `dotToSvg` | Import |
+| `./dot.ts` | `networkToDot` | Import |
+| `./gexf.ts` | `readGexf` | Import |
+| `./graphml.ts` | `readGraphml` | Import |
+| `./labels.ts` | `selectLabel` | Import |
+| `./model.ts` | `NetworkFormat, NetworkGraph` | Import (type-only) |
+| `./options.ts` | `checkLayoutLimits, readNetworkOptions` | Import |
+
+**Exports:**
+- Interfaces: `NetworkSvg`
+- Functions: `readNetwork`, `networkFormat`, `renderNetworkSvg`
+
+---
+
+### `src/network/structure.ts` - Maps a network model to the graph schema. `labelAttribute` is the result of `selectLabel`. A node with a nested
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure` | Import |
+| `./labels.ts` | `edgeLabel, nodeLabel` | Import |
+| `./model.ts` | `NetworkGraph, NetworkNode` | Import (type-only) |
+
+**Exports:**
+- Functions: `networkToGraph`
+
+---
+
 <a id="newick-dependencies"></a>
 
 ## Newick Dependencies
@@ -4365,34 +4590,36 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 115 files |
-| `src/worker/protocol` | 4 files | 77 files |
-| `src/graph/text` | 1 file | 43 files |
+| `src/errors` | 0 files | 118 files |
+| `src/worker/protocol` | 4 files | 81 files |
+| `src/graph/text` | 1 file | 48 files |
 | `src/svg/safe` | 1 file | 29 files |
-| `src/check/stages` | 24 files | 2 files |
-| `src/mermaid/browser` | 6 files | 17 files |
-| `src/browser/backend-svg-image` | 21 files | 0 files |
-| `src/graph/backend-png` | 8 files | 13 files |
+| `src/check/stages` | 26 files | 2 files |
+| `src/mermaid/browser` | 6 files | 18 files |
+| `src/browser/backend-svg-image` | 22 files | 0 files |
+| `src/graph/backend-png` | 8 files | 14 files |
 | `src/browser/render` | 12 files | 8 files |
 | `src/mesh/backend-glb` | 8 files | 12 files |
-| `src/options` | 9 files | 10 files |
+| `src/options` | 10 files | 10 files |
 | `src/browser/input` | 1 file | 16 files |
+| `src/graph/dot` | 5 files | 12 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
-| `src/graph/dot` | 5 files | 10 files |
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/mesh/index` | 15 files | 0 files |
 | `src/math/source` | 6 files | 8 files |
 | `src/nesting` | 1 file | 13 files |
+| `src/structure/types` | 0 files | 14 files |
 | `src/mesh/read` | 3 files | 10 files |
-| `src/structure/types` | 0 files | 13 files |
+| `src/network/render` | 7 files | 6 files |
+| `src/structure/write` | 3 files | 10 files |
 | `src/types` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/dmn/render` | 8 files | 4 files |
 | `src/markdown/blocks` | 11 files | 1 file |
 | `src/plot/backend-svg` | 6 files | 6 files |
-| `src/structure/write` | 3 files | 9 files |
 | `src/tex/index` | 12 files | 0 files |
+| `src/xml/strict` | 3 files | 9 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
 | `src/plot/plotter` | 4 files | 7 files |
@@ -4403,8 +4630,6 @@ The codebase is organized into the following modules:
 | `src/sysml/parse` | 4 files | 6 files |
 | `src/tex/render` | 8 files | 2 files |
 | `src/vcd/render` | 5 files | 5 files |
-| `src/worker/run` | 9 files | 1 file |
-| `src/fits/reader` | 2 files | 7 files |
 
 ---
 
@@ -4588,202 +4813,216 @@ graph TD
         N115[...29 more]
     end
 
-    subgraph Newick
+    subgraph Network
         N116[backend-json]
         N117[backend-pdf]
         N118[backend-png]
         N119[backend-svg]
-        N120[draw]
-        N121[index]
-        N122[reader]
-        N123[render]
+        N120[dot]
+        N121[gexf]
+        N122[graphml]
+        N123[index]
+        N124[labels]
+        N125[model]
+        N126[...3 more]
+    end
+
+    subgraph Newick
+        N127[backend-json]
+        N128[backend-pdf]
+        N129[backend-png]
+        N130[backend-svg]
+        N131[draw]
+        N132[index]
+        N133[reader]
+        N134[render]
     end
 
     subgraph Plot
-        N124[backend-html]
-        N125[backend-json]
-        N126[backend-pdf]
-        N127[backend-png]
-        N128[backend-svg]
-        N129[control]
-        N130[index]
-        N131[jcamp]
-        N132[plotter]
-        N133[reader]
-        N134[...4 more]
+        N135[backend-html]
+        N136[backend-json]
+        N137[backend-pdf]
+        N138[backend-png]
+        N139[backend-svg]
+        N140[control]
+        N141[index]
+        N142[jcamp]
+        N143[plotter]
+        N144[reader]
+        N145[...4 more]
     end
 
     subgraph Raster
-        N135[index]
-        N136[warnings]
+        N146[index]
+        N147[warnings]
     end
 
     subgraph Structure
-        N137[schemas]
-        N138[types]
-        N139[write]
+        N148[schemas]
+        N149[types]
+        N150[write]
     end
 
     subgraph Svg
-        N140[safe]
+        N151[safe]
     end
 
     subgraph Sysml
-        N141[backend-json]
-        N142[backend-pdf]
-        N143[backend-png]
-        N144[backend-svg]
-        N145[index]
-        N146[parse]
-        N147[render]
-        N148[structure]
-        N149[tokens]
-        N150[views]
+        N152[backend-json]
+        N153[backend-pdf]
+        N154[backend-png]
+        N155[backend-svg]
+        N156[index]
+        N157[parse]
+        N158[render]
+        N159[structure]
+        N160[tokens]
+        N161[views]
     end
 
     subgraph Tex
-        N151[backend-pdf]
-        N152[backend-png]
-        N153[backend-svg]
-        N154[bundles]
-        N155[detect]
-        N156[dvi]
-        N157[fontmap]
-        N158[host]
-        N159[index]
-        N160[preamble]
-        N161[...8 more]
+        N162[backend-pdf]
+        N163[backend-png]
+        N164[backend-svg]
+        N165[bundles]
+        N166[detect]
+        N167[dvi]
+        N168[fontmap]
+        N169[host]
+        N170[index]
+        N171[preamble]
+        N172[...8 more]
     end
 
     subgraph Vcd
-        N162[backend-json]
-        N163[backend-pdf]
-        N164[backend-png]
-        N165[backend-svg]
-        N166[index]
-        N167[reader]
-        N168[render]
-        N169[sample]
-        N170[structure]
+        N173[backend-json]
+        N174[backend-pdf]
+        N175[backend-png]
+        N176[backend-svg]
+        N177[index]
+        N178[reader]
+        N179[render]
+        N180[sample]
+        N181[structure]
     end
 
     subgraph Wavedrom
-        N171[backend-pdf]
-        N172[backend-png]
-        N173[backend-svg]
-        N174[draw]
-        N175[index]
-        N176[reader]
-        N177[render]
+        N182[backend-pdf]
+        N183[backend-png]
+        N184[backend-svg]
+        N185[draw]
+        N186[index]
+        N187[reader]
+        N188[render]
     end
 
     subgraph Worker
-        N178[entry]
-        N179[heap-flags]
-        N180[protocol]
-        N181[run]
-        N182[thrown]
-        N183[wasm-limit]
+        N189[entry]
+        N190[heap-flags]
+        N191[protocol]
+        N192[run]
+        N193[thrown]
+        N194[wasm-limit]
     end
 
     subgraph Xml
-        N184[strict]
+        N195[strict]
     end
 
     subgraph Trials/t1-graph
-        N185[compare-layout.mjs]
-        N186[make-sources.mjs]
-        N187[measure.mjs]
+        N196[compare-layout.mjs]
+        N197[make-sources.mjs]
+        N198[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N188[measure.mjs]
+        N199[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N189[index.cjs]
+        N200[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N190[pinned.js]
-        N191[measure.mjs]
+        N201[pinned.js]
+        N202[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N98
     N11 --> N67
-    N11 --> N180
+    N11 --> N191
     N11 --> N17
     N12 --> N61
     N12 --> N67
-    N12 --> N180
+    N12 --> N191
     N12 --> N17
-    N13 --> N180
+    N13 --> N191
     N13 --> N67
     N13 --> N17
     N14 --> N67
     N14 --> N16
-    N15 --> N184
+    N15 --> N195
     N15 --> N16
     N15 --> N14
     N15 --> N17
     N16 --> N5
-    N16 --> N184
+    N16 --> N195
     N17 --> N63
     N17 --> N14
     N17 --> N16
-    N18 --> N180
+    N18 --> N191
     N18 --> N25
-    N19 --> N180
+    N19 --> N191
     N19 --> N25
     N20 --> N61
     N20 --> N67
     N20 --> N5
     N20 --> N98
     N20 --> N100
-    N20 --> N180
+    N20 --> N191
     N20 --> N25
     N20 --> N62
     N20 --> N97
     N20 --> N89
-    N20 --> N153
-    N20 --> N128
+    N20 --> N164
+    N20 --> N139
     N20 --> N34
-    N20 --> N144
-    N20 --> N173
-    N20 --> N165
+    N20 --> N155
+    N20 --> N184
+    N20 --> N176
     N20 --> N13
-    N20 --> N119
+    N20 --> N130
     N20 --> N42
     N20 --> N85
+    N20 --> N119
     N21 --> N5
     N22 --> N5
     N22 --> N25
     N24 --> N21
     N24 --> N23
     N25 --> N5
-    N29 --> N180
+    N29 --> N191
     N29 --> N30
     N30 --> N5
     N30 --> N4
     N30 --> N63
     N30 --> N100
     N30 --> N99
-    N30 --> N133
-    N30 --> N132
+    N30 --> N144
+    N30 --> N143
     N30 --> N38
-    N30 --> N131
-    N30 --> N146
+    N30 --> N142
+    N30 --> N157
     N30 --> N16
-    N30 --> N122
-    N30 --> N167
-    N30 --> N169
+    N30 --> N133
+    N30 --> N178
+    N30 --> N180
     N30 --> N45
+    N30 --> N124
     N30 --> N55
     N31 --> N5
     N31 --> N67
-    N31 --> N138
-    N31 --> N139
 ```
 
 ---
@@ -4793,17 +5032,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 698 |
-| Subsystems | 29 |
-| Total Lines of Code | 95508 |
-| Total Exports | 1923 |
-| Total Re-exports | 488 |
+| Total Source Files | 719 |
+| Subsystems | 30 |
+| Total Lines of Code | 98066 |
+| Total Exports | 2009 |
+| Total Re-exports | 517 |
 | Total Classes | 13 |
-| Total Interfaces | 328 |
-| Total Functions | 754 |
+| Total Interfaces | 339 |
+| Total Functions | 777 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 250 |
+| Type-only Imports | 261 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

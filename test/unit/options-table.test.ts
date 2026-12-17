@@ -9,6 +9,7 @@ import { rejection } from "../support/rejections.ts";
 const SIZE = ["height", "scale", "width"];
 const MESH = ["linearUnit"];
 const SYSML = ["lenient", "root", "view"];
+const NETWORK = ["label", "layout", "rankdir"];
 const TABLE = ["header", "title", "type", "x", "y"];
 const TOUCHSTONE = ["params", "ports", "title", "view"];
 const VCD = ["from", "signals", "step", "to"];
@@ -132,6 +133,18 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "mathml:webp": ["scale", "quality"],
   "mathml:jpeg": ["scale", "quality"],
   "mathml:pdf": [],
+  "graphml:svg": NETWORK,
+  "graphml:png": [...NETWORK, "scale"],
+  "graphml:webp": [...NETWORK, "scale", "quality"],
+  "graphml:jpeg": [...NETWORK, "scale", "quality"],
+  "graphml:pdf": NETWORK,
+  "graphml:json": ["label"],
+  "gexf:svg": NETWORK,
+  "gexf:png": [...NETWORK, "scale"],
+  "gexf:webp": [...NETWORK, "scale", "quality"],
+  "gexf:jpeg": [...NETWORK, "scale", "quality"],
+  "gexf:pdf": NETWORK,
+  "gexf:json": ["label"],
   "step:html": MESH,
   "step:png": [...SIZE, ...MESH],
   "step:webp": [...SIZE, ...MESH, "quality"],

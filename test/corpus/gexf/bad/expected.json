@@ -1,0 +1,149 @@
+{
+  "attribute-duplicate-id.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 6
+  },
+  "attribute-duplicate-name.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 6
+  },
+  "attribute-no-id.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "attributes-class.gexf": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "attributes-no-class.gexf": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "attvalue-no-for.gexf": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 9
+  },
+  "attvalue-no-value.gexf": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 9
+  },
+  "attvalue-twice.gexf": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 9
+  },
+  "attvalue-unknown-for.gexf": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 9
+  },
+  "attvalue-wrong-class.gexf": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 12
+  },
+  "defaultedgetype-value.gexf": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 3
+  },
+  "doctype.gexf": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "duplicate-node-id.gexf": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 7
+  },
+  "edge-label-too-long.gexf": {
+    "code": "E_LIMIT",
+    "line": 8
+  },
+  "edge-missing-source.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 8
+  },
+  "edge-missing-target.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 8
+  },
+  "edge-no-source.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 8
+  },
+  "edge-no-target.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 8
+  },
+  "edge-type-value.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 8
+  },
+  "id-too-long.gexf": {
+    "code": "E_LIMIT",
+    "line": 5
+  },
+  "label-too-long.gexf": {
+    "code": "E_LIMIT",
+    "line": 6
+  },
+  "no-graph.gexf": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "no-namespace.gexf": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "node-no-id.gexf": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "processing-instruction.gexf": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 2
+  },
+  "too-many-attributes.gexf": {
+    "code": "E_LIMIT",
+    "column": 7,
+    "line": 69
+  },
+  "too-many-edges.gexf": {
+    "code": "E_LIMIT",
+    "column": 7,
+    "line": 5008
+  },
+  "too-many-nodes.gexf": {
+    "code": "E_LIMIT",
+    "column": 7,
+    "line": 2005
+  },
+  "wrong-namespace.gexf": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "wrong-root.gexf": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  }
+}

@@ -235,6 +235,18 @@ export const DEFAULT_REGISTRY: Registry = {
   "fits:png": { backend: "fits/png", moduleUrl: backendUrl("fits/backend-png") },
   "fits:webp": { backend: "fits/png+browser/chromium", moduleUrl: backendUrl("fits/backend-image") },
   "fits:jpeg": { backend: "fits/png+browser/chromium", moduleUrl: backendUrl("fits/backend-image") },
+  "graphml:svg": { backend: "network/graph", moduleUrl: backendUrl("network/backend-svg") },
+  "graphml:png": { backend: "network/graph+raster/resvg", moduleUrl: backendUrl("network/backend-png") },
+  "graphml:pdf": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("network/backend-pdf") },
+  "graphml:webp": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "graphml:jpeg": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "graphml:json": { backend: "network/structure", moduleUrl: backendUrl("network/backend-json") },
+  "gexf:svg": { backend: "network/graph", moduleUrl: backendUrl("network/backend-svg") },
+  "gexf:png": { backend: "network/graph+raster/resvg", moduleUrl: backendUrl("network/backend-png") },
+  "gexf:pdf": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("network/backend-pdf") },
+  "gexf:webp": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "gexf:jpeg": { backend: "network/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "gexf:json": { backend: "network/structure", moduleUrl: backendUrl("network/backend-json") },
 };
 
 /** Builds the registry key of a pair. */

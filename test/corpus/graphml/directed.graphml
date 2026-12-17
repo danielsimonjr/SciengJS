@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A directed graph in the form that NetworkX writes: keys for the name and the weight. -->
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="d0" for="node" attr.name="name" attr.type="string"/>
+  <key id="d1" for="edge" attr.name="weight" attr.type="double"/>
+  <graph edgedefault="directed">
+    <node id="n0"><data key="d0">Sensor</data></node>
+    <node id="n1"><data key="d0">Filter</data></node>
+    <node id="n2"><data key="d0">Controller</data></node>
+    <node id="n3"><data key="d0">Valve</data></node>
+    <edge source="n0" target="n1"><data key="d1">1.0</data></edge>
+    <edge source="n1" target="n2"><data key="d1">2.5</data></edge>
+    <edge source="n2" target="n3"><data key="d1">4</data></edge>
+    <edge source="n3" target="n0" directed="false"/>
+  </graph>
+</graphml>

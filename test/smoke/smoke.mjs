@@ -228,6 +228,23 @@ try {
   dmnCode = err.code + " line " + err.line;
 }
 if (dmnCode !== "E_INPUT line 1") throw new Error("a dmn href that names no element must reject with E_INPUT on line 1, got " + dmnCode);
+
+const network = await import("@danielsimonjr/sciengjs/network");
+if (typeof network.readGraphml !== "function" || typeof network.readGexf !== "function") throw new Error("the network subpath did not load");
+const graphmlSource = '<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="n" for="node" attr.name="name"/><graph edgedefault="directed"><node id="a"><data key="n">Pump</data></node><node id="b"/><edge source="a" target="b"/></graph></graphml>';
+const graphmlSvg = await render({ type: "graphml", source: graphmlSource, format: "svg", options: { layout: "neato" } }, {});
+if (!new TextDecoder().decode(graphmlSvg.bytes).includes(">Pump</text>")) throw new Error("graphml to svg returned no node name");
+const gexfSource = '<gexf xmlns="http://gexf.net/1.3"><graph><nodes><node id="a" label="Ada"/><node id="b" label="Ben"/></nodes><edges><edge source="a" target="b"/></edges></graph></gexf>';
+const gexfGraph = JSON.parse(new TextDecoder().decode((await render({ type: "gexf", source: gexfSource, format: "json" }, {})).bytes));
+if (gexfGraph.source !== "gexf" || gexfGraph.nodes.length !== 2 || gexfGraph.nodes[0].label !== "Ada") throw new Error("gexf to json returned an unexpected graph");
+let graphmlCode = "none";
+try {
+  await render({ type: "graphml", source: graphmlSource.replace('target="b"', 'target="c"'), format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  graphmlCode = err.code + " line " + err.line;
+}
+if (graphmlCode !== "E_INPUT line 1") throw new Error("a graphml edge that names no node must reject with E_INPUT on line 1, got " + graphmlCode);
 const wavedrom = await import("@danielsimonjr/sciengjs/wavedrom");
 if (typeof wavedrom.readWaveJson !== "function" || typeof wavedrom.renderWavedromSvg !== "function") throw new Error("the wavedrom subpath did not load");
 const waveSource = JSON.stringify({ signal: [{ name: "clk", wave: "p..." }, { name: "bus", wave: "x=.x", data: ["word"] }] });
@@ -372,7 +389,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 54) throw new Error("capabilities must report 54 webp and jpeg pairs, got " + images.length);
+if (images.length !== 58) throw new Error("capabilities must report 58 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

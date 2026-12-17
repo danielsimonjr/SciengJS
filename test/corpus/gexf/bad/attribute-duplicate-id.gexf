@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<gexf xmlns="http://gexf.net/1.3">
+  <graph>
+    <attributes class="node">
+      <attribute id="0" title="x"/>
+      <attribute id="0" title="y"/>
+    </attributes>
+    <nodes>
+      <node id="a"/>
+    </nodes>
+    <edges>
+    </edges>
+  </graph>
+</gexf>

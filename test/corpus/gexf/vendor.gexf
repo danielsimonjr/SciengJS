@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file in the form of a graph tool: the viz module, a dynamic graph, parent references and a second graph. -->
+<gexf xmlns="http://gexf.net/1.3" xmlns:viz="http://gexf.net/1.3/viz" version="1.3">
+  <graph mode="dynamic" defaultedgetype="mutual" timeformat="date">
+    <nodes>
+      <node id="a" label="Core" start="2026-01-01">
+        <viz:color r="239" g="173" b="66"/>
+        <viz:position x="15.7" y="40.1" z="0.0"/>
+        <spells><spell start="2026-01-01" end="2026-02-01"/></spells>
+      </node>
+      <node id="b" label="Edge" pid="a">
+        <viz:size value="2.0"/>
+      </node>
+      <node id="c" label="Leaf">
+        <parents><parent for="a"/></parents>
+      </node>
+    </nodes>
+    <edges>
+      <edge source="a" target="b"><viz:thickness value="2"/></edge>
+      <edge source="b" target="c" type="directed"/>
+    </edges>
+  </graph>
+  <graph><nodes><node id="z"/></nodes></graph>
+</gexf>

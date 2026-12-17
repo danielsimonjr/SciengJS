@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph edgedefault="directed">
+    <node id="a"/>
+    <edge target="a"/>
+  </graph>
+</graphml>
