@@ -162,7 +162,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielsimonjr/sciengjs.git"
+    "url": "git+https://github.com/danielsimonjr/SciengJS.git"
   },
   "bugs": {
     "url": "https://github.com/danielsimonjr/sciengjs/issues"

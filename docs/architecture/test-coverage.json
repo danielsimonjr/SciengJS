@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 379,
-    "totalTestFiles": 387,
+    "totalTestFiles": 389,
     "testedCount": 291,
     "untestedCount": 88,
     "coveragePercent": "76.8",
@@ -3129,6 +3129,7 @@
     "test/scripts/audit-gate.test.mjs": [],
     "test/scripts/browser-soak.test.mjs": [],
     "test/scripts/build-changelog.test.mjs": [],
+    "test/scripts/check-installed.test.mjs": [],
     "test/scripts/ci-coverage.test.mjs": [],
     "test/scripts/docs-truth.test.mjs": [
       "src/types.ts",
@@ -3147,6 +3148,7 @@
     "test/scripts/release-requirements.test.mjs": [
       "src/config.ts"
     ],
+    "test/scripts/release-workflow.test.mjs": [],
     "test/scripts/repo-tools-pin.test.mjs": [],
     "test/scripts/runtime-closure.test.mjs": [],
     "test/scripts/sync-pins.test.mjs": [],

@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 950
+  totalFiles: 953
   totalModules: 3
-  totalExports: 3007
+  totalExports: 3012
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -56,6 +56,21 @@ modules:
         - advisoriesOf
         - evaluate
         - main
+    scripts/check-installed.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - USAGE
+        - parseVersion
+        - cleanEnv
+        - checkProbe
+        - runCheck
     scripts/check-temp-leaks.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -14604,6 +14619,20 @@ modules:
             - usesOf
           typeOnly: false
       exports: []
+    test/scripts/check-installed.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: scripts/check-installed.mjs
+          imports:
+            - checkProbe
+            - cleanEnv
+            - parseVersion
+            - runCheck
+            - USAGE
+          typeOnly: false
+      exports: []
     test/scripts/ci-coverage.test.mjs:
       externalDependencies:
         - bun:test
@@ -14805,6 +14834,22 @@ modules:
         - file: src/config.ts
           imports:
             - '*'
+          typeOnly: false
+      exports: []
+    test/scripts/release-workflow.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: test/support/ci-coverage.mjs
+          imports:
+            - jobBlock
+          typeOnly: false
+        - file: test/support/workflow-policy.mjs
+          imports:
+            - stepsOf
           typeOnly: false
       exports: []
     test/scripts/repo-tools-pin.test.mjs:
@@ -25733,11 +25778,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 950
-  totalSourceFiles: 950
+  totalTypeScriptFiles: 953
+  totalSourceFiles: 953
   totalModules: 3
-  totalLinesOfCode: 139157
-  totalExports: 3007
+  totalLinesOfCode: 139593
+  totalExports: 3012
   entryRoots: 361
   reachableFiles: 362
   dormantFiles: 18
@@ -25755,10 +25800,10 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1037
+  totalFunctions: 1041
   totalTypeGuards: 23
   totalEnums: 0
-  totalConstants: 477
+  totalConstants: 478
   totalReExports: 850
 reachability:
   roots:

@@ -1,0 +1,397 @@
+# Publishes a release when the annotated tag vX.Y.Z arrives. The jobs run steps 8 to 15 of the release procedure in
+# docs/superpowers/plans/2026-11-01-scieng-engine-build.md. Each job runs only when the repository variable
+# RELEASES_ENABLED is true. Without the variable, the release machine runs those steps by hand.
+# The job publish is the only job that reads a secret (NPM, the registry token) and the only job that requests an
+# OIDC token (for the provenance statement of npm). It runs no package install and no build: it publishes the
+# tarball of the job guard. Only the job github-release can write the contents, and it runs no package install.
+# A run again after a failure skips a GitHub release file and a publish that are already done.
+# Every action is pinned to a commit.
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+# A second run of one tag waits for the first. A cancel never stops a publish half way.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Steps 7 to 9: the tag, the CI and tex runs of the tag commit, and the bundles of the tex run.
+  verify:
+    name: verify the tag and the TeX bundles
+    if: vars.RELEASES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      # The checkout can keep the tag as a lightweight tag, so the step fetches the tag object again. The token goes
+      # to git through the environment of this step only, and no file keeps it.
+      - name: Check the tag
+        id: tag
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_VALUE_0
+          git fetch --no-tags --force origin "+refs/tags/$TAG:refs/tags/$TAG" "+refs/heads/main:refs/remotes/origin/main"
+          version=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::the tag $TAG does not name the version $version of package.json"
+            exit 1
+          fi
+          if [ "$(git cat-file -t "$TAG")" != tag ]; then
+            echo "::error::$TAG is a lightweight tag; push an annotated tag (git tag -a)"
+            exit 1
+          fi
+          sha=$(git rev-parse "$TAG^{commit}")
+          if [ "$sha" != "$(git rev-parse HEAD)" ]; then
+            echo "::error::the checkout is not the commit of $TAG"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$sha" origin/main; then
+            echo "::error::the commit of $TAG is not on main"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      # A run that has not started yet gets 10 minutes. A run that ended with no success stops the release.
+      - name: Wait for the CI run and the tex run of the tag commit
+        id: runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.tag.outputs.sha }}
+        run: |
+          set -euo pipefail
+          for workflow in ci.yml tex.yml; do
+            start=$SECONDS
+            while :; do
+              runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$SHA&per_page=50")
+              success=$(jq -r '[.workflow_runs[] | select(.conclusion == "success")][0].id // empty' <<<"$runs")
+              open=$(jq '[.workflow_runs[] | select(.status != "completed")] | length' <<<"$runs")
+              total=$(jq '.workflow_runs | length' <<<"$runs")
+              waited=$((SECONDS - start))
+              if [ -n "$success" ]; then
+                break
+              fi
+              if [ "$open" = 0 ] && { [ "$total" != 0 ] || [ "$waited" -ge 600 ]; }; then
+                echo "::error::no $workflow run on $SHA succeeded. Run $workflow on the tag, then run the failed jobs of this run again."
+                exit 1
+              fi
+              if [ "$waited" -ge 6000 ]; then
+                echo "::error::the $workflow run on $SHA did not end in 100 minutes"
+                exit 1
+              fi
+              sleep 60
+            done
+            echo "$workflow: run $success succeeded on $SHA"
+            if [ "$workflow" = tex.yml ]; then
+              echo "tex-run=$success" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+      - name: Check the advisories and the pins
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+          bun run check:audit
+          bun run pins:sync --check
+
+      - name: Download the tex-build artifact of the tex run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ steps.runs.outputs.tex-run }}
+        run: gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name tex-build --dir "$RUNNER_TEMP/tex-build"
+
+      - name: Check the bundles and the release sources against the pins
+        run: node tools/tex/check-bundles.mjs "$RUNNER_TEMP/tex-build/bundles/bundles.json" src/tex/bundles.json "$RUNNER_TEMP/tex-build/bundles/release-sources.json" src/tex/release-sources.json
+
+      - name: Hand the release files to the release job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/tex-build/bundles/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Step 10: the GitHub release with the notes of the CHANGELOG section and every pinned file.
+  github-release:
+    name: make the GitHub release
+    if: vars.RELEASES_ENABLED == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Download the release files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/release-files
+
+      # The bundle check compares the two lists. The second step reads each file and compares its size and sha256.
+      - name: Check the lists against the pins
+        run: node tools/tex/check-bundles.mjs "$RUNNER_TEMP/release-files/bundles.json" src/tex/bundles.json "$RUNNER_TEMP/release-files/release-sources.json" src/tex/release-sources.json
+
+      - name: Check each file against its pin
+        run: |
+          node --input-type=module -e '
+          import { createHash } from "node:crypto";
+          import { readFileSync } from "node:fs";
+          let problems = 0;
+          for (const list of ["src/tex/bundles.json", "src/tex/release-sources.json"]) {
+            for (const pin of JSON.parse(readFileSync(list, "utf8"))) {
+              let bytes;
+              try {
+                bytes = readFileSync(`${process.argv[1]}/${pin.file}`);
+              } catch (error) {
+                console.log(`FAIL  ${pin.file}: ${error.code}`);
+                problems++;
+                continue;
+              }
+              const sha256 = createHash("sha256").update(bytes).digest("hex");
+              if (sha256 === pin.sha256 && bytes.length === pin.bytes) {
+                console.log(`ok    ${pin.file}`);
+              } else {
+                console.log(`FAIL  ${pin.file}: ${bytes.length} bytes, sha256 ${sha256}; the pin is ${pin.bytes} bytes, ${pin.sha256}`);
+                problems++;
+              }
+            }
+          }
+          process.exit(problems === 0 ? 0 : 1);
+          ' "$RUNNER_TEMP/release-files"
+
+      - name: Make the release, or add the files that it does not have
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/release-files"
+          mapfile -t files < <(node -e 'for (const list of ["src/tex/bundles.json", "src/tex/release-sources.json"]) for (const pin of JSON.parse(require("node:fs").readFileSync(list, "utf8"))) console.log(pin.file)')
+          awk -v heading="## [$VERSION] - " 'index($0, heading) == 1 { on = 1; next } on && /^## \[/ { exit } on { print }' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            have=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            for file in "${files[@]}"; do
+              if ! grep -qxF "$file" <<<"$have"; then
+                gh release upload "$TAG" "$assets/$file"
+              fi
+            done
+          else
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" "${files[@]/#/$assets/}"
+          fi
+
+  # Steps 11 and 12: the build, the tarball and the release guard. The guard reads the release URL, so it runs after
+  # the release job.
+  guard:
+    name: guard the tarball
+    if: vars.RELEASES_ENABLED == 'true'
+    needs: [verify, github-release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      published: ${{ steps.registry.outputs.published }}
+      tarball: ${{ steps.pack.outputs.tarball }}
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      # The release guard refuses a lightweight tag. See the same step of the job verify.
+      - name: Fetch the tag object
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_VALUE_0
+          git fetch --no-tags --force origin "+refs/tags/$TAG:refs/tags/$TAG"
+
+      - name: Build from the lockfile
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+          bun run clean
+          bun run build
+
+      - name: Pack the tarball
+        id: pack
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pack"
+          npm pack --pack-destination "$RUNNER_TEMP/pack"
+          tarball=$(ls "$RUNNER_TEMP"/pack/*.tgz)
+          echo "tarball=$(basename "$tarball")" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$tarball" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          echo "TARBALL=$tarball" >> "$GITHUB_ENV"
+
+      # A failed read counts as not published. The guard then reads the registry again and fails closed.
+      - name: Read the registry
+        id: registry
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          found=$(npm view "@danielsimonjr/sciengjs@$VERSION" version 2> /dev/null || true)
+          if [ "$found" = "$VERSION" ]; then
+            echo "$VERSION is on the registry: the guard and the publish do not run again"
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run the release guard on the tarball
+        if: steps.registry.outputs.published != 'true'
+        run: bun run check:release "$TARBALL"
+
+      - name: Hand the tarball to the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarball
+          path: ${{ runner.temp }}/pack/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Steps 13 and 14: the publish with provenance and the read of the registry.
+  publish:
+    name: publish to npm with provenance
+    if: vars.RELEASES_ENABLED == 'true'
+    needs: [verify, guard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Download the tarball of the guard job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tarball
+          path: ${{ runner.temp }}/pack
+
+      - name: Check the sha256 of the tarball
+        env:
+          TARBALL_NAME: ${{ needs.guard.outputs.tarball }}
+          SHA256: ${{ needs.guard.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/pack/$TARBALL_NAME"
+          echo "$SHA256  $tarball" | sha256sum --check --strict
+          echo "TARBALL=$tarball" >> "$GITHUB_ENV"
+
+      # The user configuration file names the variable, not the token. npm reads the token from the environment of
+      # this step only.
+      - name: Publish the tarball with provenance
+        if: needs.guard.outputs.published != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM }}
+        run: |
+          set -euo pipefail
+          npmrc="$RUNNER_TEMP/publish.npmrc"
+          printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$npmrc"
+          NPM_CONFIG_USERCONFIG="$npmrc" npm publish "$TARBALL" --ignore-scripts --access public --provenance
+          rm -f "$npmrc"
+
+      # The registry can take some minutes to serve a new version. The check fails when the shasum or latest differs.
+      - name: Read the registry until it serves the version
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if node scripts/release-guard.mjs --after-publish "$TARBALL"; then
+              exit 0
+            fi
+            echo "attempt $attempt: the registry does not show the release yet"
+            sleep 30
+          done
+          exit 1
+
+  # Step 15: an install of the published version, as a user does, and one dot and one tikz render.
+  installed:
+    name: install the published version
+    if: vars.RELEASES_ENABLED == 'true'
+    needs: [verify, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Install the version in an empty folder and render dot and tikz to svg
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: node scripts/check-installed.mjs "$VERSION"
