@@ -104,7 +104,7 @@ The core passes when it holds each type of the set with no special case. The los
 
 The owner decided these points:
 
-- The universal model becomes the hub of the engine. The 13 current schemas retire after the lossless return passes for each type.
+- The universal model becomes the hub of the engine. The 13 current schemas stay as views of the model (decision Q2 of the review R1, which replaces the first plan to retire them).
 - The research comes first, then a decision record, then the code.
 - Pandoc and netCDF are examples of ideas, not a framework.
 - People, model hosts and tools write the model. The model thus needs a readable text form, and a binary form for arrays.
