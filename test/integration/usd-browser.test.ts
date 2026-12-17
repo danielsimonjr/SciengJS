@@ -12,6 +12,7 @@ import { isJpeg, isWebp, jpegSize, webpSize } from "../support/image-size.ts";
 import { LIMITS } from "../support/limits.ts";
 import { decodePng } from "../support/png-decode.ts";
 import { boxPrim, usdaFile } from "../support/usd-files.ts";
+import { zipFile } from "../support/usdz-zip-files.ts";
 
 const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
@@ -39,7 +40,10 @@ const RED_BOX = usdaFile(
 );
 
 /** The sources of the tests, by input type. */
-const SOURCES: { type: "usda"; source: string | Uint8Array }[] = [{ type: "usda", source: RED_BOX }];
+const SOURCES: { type: "usda" | "usdz"; source: string | Uint8Array }[] = [
+  { type: "usda", source: RED_BOX },
+  { type: "usdz", source: zipFile([{ name: "scene.usda", data: new TextEncoder().encode(RED_BOX) }], { align: true }) },
+];
 
 /** The count of the pixels that are red: the red channel is far above the green channel and the blue channel. */
 function redPixels(rgba: Uint8Array): number {

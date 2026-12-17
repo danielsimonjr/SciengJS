@@ -1,0 +1,236 @@
+{
+  "mutants": [
+    {
+      "id": "uz-20",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "const USDC_MAGIC = \"PXR-USDC\";",
+      "replacement": "const USDC_MAGIC = \"PXR-USD\";",
+      "equivalent": null
+    },
+    {
+      "id": "uz-23",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "const input = (message: string): RenderError => new RenderError(\"E_INPUT\", `the usdz file ${message}`);",
+      "replacement": "const input = (message: string): RenderError => new RenderError(\"E_UNSUPPORTED\", `the usdz file ${message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-24",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "const unsupported = (message: string): RenderError => new RenderError(\"E_UNSUPPORTED\", `the usdz file ${message}`);",
+      "replacement": "const unsupported = (message: string): RenderError => new RenderError(\"E_INPUT\", `the usdz file ${message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-76",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if ((flags & DESCRIPTOR_FLAG) !== 0) throw",
+      "replacement": "    if ((flags & DESCRIPTOR_FLAG) === DESCRIPTOR_FLAG + 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-77",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if (method !== 0) throw",
+      "replacement": "    if (method === 8) throw",
+      "equivalent": "The ZIP reader rejects each method other than 0 (stored) and 8 (deflated) before this line, so method !== 0 and method === 8 select the same entries here."
+    },
+    {
+      "id": "uz-102",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  for (let i = 0; i < text.length; i++) if (data[i] !== text.charCodeAt(i)) return false;",
+      "replacement": "  for (let i = 1; i < text.length; i++) if (data[i] !== text.charCodeAt(i)) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-103",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  const first = entries[0]!;",
+      "replacement": "  const first = entries[entries.length - 1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-104",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  const lower = first.name.toLowerCase();",
+      "replacement": "  const lower = first.name;",
+      "equivalent": null
+    },
+    {
+      "id": "uz-107",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  if (!lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
+      "replacement": "  if (!lower.endsWith(\".usda\")) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-108",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  if (!lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
+      "replacement": "  if (!lower.endsWith(\".usd\")) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-109",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  if (!lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
+      "replacement": "  if (!lower.includes(\".usda\") && !lower.includes(\".usd\")) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-110",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  if (found !== first.crc) {",
+      "replacement": "  if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-111",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "found.toString(16).padStart(8, \"0\")}, but the directory",
+      "replacement": "found.toString(16)}, but the directory",
+      "equivalent": null
+    },
+    {
+      "id": "uz-112",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "first.crc.toString(16).padStart(8, \"0\")}`);",
+      "replacement": "first.crc.toString(16)}`);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-115",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "text: text.charCodeAt(0) === 0xfeff ? text.slice(1) : text, others",
+      "replacement": "text, others",
+      "equivalent": null
+    },
+    {
+      "id": "uz-116",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "others: entries.length - 1 };",
+      "replacement": "others: entries.length };",
+      "equivalent": null
+    },
+    {
+      "id": "uz-117",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  if (layer.others > 0) {",
+      "replacement": "  if (layer.others >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "uz-118",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "layer.others === 1 ? \"1 other entry\"",
+      "replacement": "layer.others <= 2 ? \"1 other entry\"",
+      "equivalent": null
+    },
+    {
+      "id": "uz-119",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  const { meshes, warnings } = readUsda(layer.text, maxFacets, maxTokens);",
+      "replacement": "  const { meshes, warnings } = readUsda(layer.text, maxFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-120",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  const { meshes, warnings } = readUsda(layer.text, maxFacets, maxTokens);",
+      "replacement": "  const { meshes, warnings } = readUsda(layer.text, maxFacets + 1, maxTokens);",
+      "equivalent": null
+    },
+    {
+      "id": "uz-201",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if (name.includes(\":\")) throw",
+      "replacement": "    if (name.includes(\"/\")) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-202",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if (name.includes(\":\")) throw",
+      "replacement": "    if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-203",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if ((flags & DESCRIPTOR_FLAG) !== 0) throw",
+      "replacement": "    if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-204",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if (method !== 0) throw",
+      "replacement": "    if (method > 8) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-205",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "    if (method !== 0) throw",
+      "replacement": "    if (false) throw",
+      "equivalent": null
+    },
+    {
+      "id": "uz-206",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "entries.push({ name, data: bytes.subarray(dataOffset, dataOffset + size), crc });",
+      "replacement": "entries.push({ name, data: bytes.subarray(dataOffset, dataOffset + size - 1), crc });",
+      "equivalent": null
+    },
+    {
+      "id": "uz-207",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "entries.push({ name, data: bytes.subarray(dataOffset, dataOffset + size), crc });",
+      "replacement": "entries.push({ name, data: bytes.subarray(0, dataOffset + size), crc });",
+      "equivalent": null
+    },
+    {
+      "id": "uz-208",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "entries.push({ name, data: bytes.subarray(dataOffset, dataOffset + size), crc });",
+      "replacement": "entries.push({ name, data: bytes.subarray(dataOffset, dataOffset + size), crc: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "uz-209",
+      "file": "src/mesh/usdz-read.ts",
+      "test": "test/unit/usdz-read.test.ts",
+      "original": "  const directory = readZipDirectory(bytes);\n",
+      "replacement": "  const directory = readZipDirectory(bytes, { maxEntries: 4096, maxNameBytes: 512, maxTotalBytes: 1073741824 });\n",
+      "equivalent": null
+    }
+  ]
+}

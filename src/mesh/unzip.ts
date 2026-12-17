@@ -1,8 +1,9 @@
 /**
- * The ZIP reader of the mesh stage (design section "OBJ and 3MF"). The 3MF reader uses it. The reader checks each
- * offset and each size against the byte length before it reads the bytes. It reads the central directory first, and
- * it inflates an entry only when the caller asks for that entry. It writes no file: an entry name is a key of a table
- * and never a path on the disk. The ZIP writer is `zip.ts`.
+ * The ZIP reader of the mesh stage (design section "OBJ and 3MF"). The 3MF reader and the USD package reader use it.
+ * The reader checks each offset and each size against the byte length before it reads the bytes. It reads the central
+ * directory and checks the local header of each entry first, and it inflates an entry only when the caller asks for
+ * that entry. It writes no file: an entry name is a key of a table and never a path on the disk. The ZIP writer is
+ * `zip.ts`.
  */
 import { inflateRawSync } from "node:zlib";
 import { RenderError } from "../errors.ts";
@@ -26,15 +27,19 @@ export interface ZipDirectoryEntry {
   name: string;
   /** 0 for a stored entry, 8 for a deflated entry. */
   method: 0 | 8;
+  /** The general purpose flags, which the local header repeats. */
+  flags: number;
   crc: number;
   compressedSize: number;
   /** The declared size of the data after it is inflated. */
   size: number;
   /** The offset of the local header. */
   offset: number;
+  /** The offset of the data, after the local header. */
+  dataOffset: number;
 }
 
-/** The central directory of an archive: the entries by name, and the offset where the data of the archive ends. */
+/** The central directory of an archive: the entries by name in the sequence of the directory, and the offset where the data of the archive ends. */
 export interface ZipDirectory {
   entries: Map<string, ZipDirectoryEntry>;
   directoryOffset: number;
@@ -59,7 +64,7 @@ const MARK32 = 0xffffffff;
 /** The flag bits of an entry that is encrypted: bit 0, bit 6 (strong encryption) and bit 13 (a masked directory). */
 const ENCRYPTED_FLAGS = 0x2041;
 /** The flag bit of an entry with a data descriptor after its data. */
-const DESCRIPTOR_FLAG = 0x0008;
+export const DESCRIPTOR_FLAG = 0x0008;
 /** The header ID of the ZIP64 extra field. */
 const ZIP64_EXTRA_ID = 0x0001;
 /** The bytes of the header of an extra field: the ID and the length. */
@@ -68,7 +73,7 @@ const EXTRA_HEADER_BYTES = 4;
 const MAX_SHOWN = 64;
 
 /** A name of the archive for a message, as JSON text, so a control character cannot enter the message. */
-function shown(name: string): string {
+export function shown(name: string): string {
   return JSON.stringify(name.length > MAX_SHOWN ? `${name.slice(0, MAX_SHOWN)}...` : name);
 }
 
@@ -107,11 +112,57 @@ function hasZip64Field(view: DataView, from: number, to: number): boolean {
   return false;
 }
 
+/** Whether the bytes from `at` are the given name. */
+function sameBytes(bytes: Uint8Array, at: number, name: Uint8Array): boolean {
+  for (let k = 0; k < name.length; k++) if (bytes[at + k] !== name[k]) return false;
+  return true;
+}
+
 /**
- * Reads the central directory of a ZIP archive. The function reads no data of an entry. A structure fault rejects
- * with E_INPUT. A ZIP64 archive, an encrypted entry, an archive of more than one disk and a method that is not 0
- * (stored) or 8 (deflated) reject with E_UNSUPPORTED. An entry count, a name length or a sum of the declared sizes
- * over its limit rejects with E_LIMIT.
+ * Checks the local header of an entry and, for an entry with a data descriptor, the descriptor. The local header must
+ * agree with the central header. Returns the offset after the data and its descriptor. The header and the data must be
+ * before the central directory.
+ */
+function checkLocal(bytes: Uint8Array, view: DataView, entry: ZipDirectoryEntry, nameBytes: Uint8Array, directoryOffset: number): number {
+  const { name, offset: at } = entry;
+  const label = `the entry ${shown(name)} of the ZIP archive`;
+  if (at + LOCAL_BYTES > directoryOffset || view.getUint32(at, true) !== LOCAL_SIGNATURE) throw input(`${label} has no local header at the offset ${at}`);
+  const flags = view.getUint16(at + 6, true);
+  const method = view.getUint16(at + 8, true);
+  const crc = view.getUint32(at + 14, true);
+  const compressedSize = view.getUint32(at + 18, true);
+  const size = view.getUint32(at + 22, true);
+  const nameLength = view.getUint16(at + 26, true);
+  const extraLength = view.getUint16(at + 28, true);
+  if (nameLength !== nameBytes.length || !sameBytes(bytes, at + LOCAL_BYTES, nameBytes)) throw input(`the local header of ${label} has another name`);
+  const descriptor = (entry.flags & DESCRIPTOR_FLAG) !== 0;
+  const agrees = (local: number, central: number): boolean => local === central || (descriptor && local === 0);
+  if (flags !== entry.flags || method !== entry.method || !agrees(crc, entry.crc) || !agrees(compressedSize, entry.compressedSize) || !agrees(size, entry.size)) {
+    throw input(`the local header of ${label} does not agree with the central directory`);
+  }
+  const start = at + LOCAL_BYTES + nameLength + extraLength;
+  const stop = start + entry.compressedSize;
+  if (stop > directoryOffset) throw input(`the data of ${label} is outside the data of the archive`);
+  entry.dataOffset = start;
+  if (!descriptor) return stop;
+  if (stop + DESCRIPTOR_BYTES > directoryOffset) throw input(`the data descriptor of ${label} is outside the data of the archive`);
+  const holds = (from: number): boolean =>
+    from + DESCRIPTOR_BYTES <= directoryOffset &&
+    view.getUint32(from, true) === entry.crc &&
+    view.getUint32(from + 4, true) === entry.compressedSize &&
+    view.getUint32(from + 8, true) === entry.size;
+  if (view.getUint32(stop, true) === DESCRIPTOR_SIGNATURE && holds(stop + 4)) return stop + 4 + DESCRIPTOR_BYTES;
+  if (holds(stop)) return stop + DESCRIPTOR_BYTES;
+  throw input(`the data descriptor of ${label} does not agree with the central directory`);
+}
+
+/**
+ * Reads the central directory of a ZIP archive and checks the local header of each entry. The function inflates no
+ * entry. A structure fault rejects with E_INPUT: for example an archive with no entry, a directory that does not end
+ * at the end record, a local header that does not agree with the directory, and an entry that starts before the end
+ * of the entry before it. A ZIP64 archive, an encrypted entry, an archive of more than one disk and a method that is
+ * not 0 (stored) or 8 (deflated) reject with E_UNSUPPORTED. An entry count, a name length or a sum of the declared
+ * sizes over its limit rejects with E_LIMIT.
  */
 export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMITS): ZipDirectory {
   const length = bytes.byteLength;
@@ -129,14 +180,16 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
   const disks = (): RenderError => new RenderError("E_UNSUPPORTED", "the ZIP archive has more than one disk; the reader reads one file only");
   if (disk !== 0 || directoryDisk !== 0 || here !== count) throw disks();
   if (count > limits.maxEntries) throw new RenderError("E_LIMIT", `the ZIP archive has ${count} entries; the limit is ${limits.maxEntries}`);
+  if (count === 0) throw input("the ZIP archive has no entry");
   const directoryEnd = directoryOffset + directorySize;
-  if (directoryEnd > end) {
-    throw input(`the central directory of the ZIP archive (${directorySize} bytes at the offset ${directoryOffset}) is not before the end record at the offset ${end}`);
+  if (directoryEnd !== end) {
+    throw input(`the central directory of the ZIP archive (${directorySize} bytes at the offset ${directoryOffset}) does not end at the end record at the offset ${end}`);
   }
 
   const decoder = new TextDecoder("utf-8", { fatal: true });
   const entries = new Map<string, ZipDirectoryEntry>();
   let total = 0;
+  let freeFrom = 0;
   let at = directoryOffset;
   for (let n = 1; n <= count; n++) {
     if (at + CENTRAL_BYTES > directoryEnd) throw input(`the central directory of the ZIP archive ends before its entry ${n}`);
@@ -158,9 +211,10 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
     const nameStart = at + CENTRAL_BYTES;
     const next = nameStart + nameLength + extraLength + commentLength;
     if (next > directoryEnd) throw input(`the central directory of the ZIP archive ends before the name of its entry ${n}`);
+    const nameBytes = bytes.subarray(nameStart, nameStart + nameLength);
     let name: string;
     try {
-      name = decoder.decode(bytes.subarray(nameStart, nameStart + nameLength));
+      name = decoder.decode(nameBytes);
     } catch {
       throw input(`the name of the entry ${n} of the ZIP archive is not UTF-8 text`);
     }
@@ -176,69 +230,33 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
     if (method === 0 && compressedSize !== size) {
       throw input(`the stored entry ${shown(name)} of the ZIP archive has ${compressedSize} bytes of data and the declared size ${size}`);
     }
-    if (offset + LOCAL_BYTES + nameLength + compressedSize > directoryOffset) throw input(`the entry ${shown(name)} of the ZIP archive is outside the data of the archive`);
     if (entries.has(name)) throw input(`the ZIP archive has two entries with the name ${shown(name)}`);
+    if (offset < freeFrom) throw input(`the entry ${shown(name)} of the ZIP archive starts at the offset ${offset}, before the end of the entry before it at the offset ${freeFrom}`);
     total += size;
     if (total > limits.maxTotalBytes) {
       throw new RenderError("E_LIMIT", `the entries of the ZIP archive expand to more than ${limits.maxTotalBytes} bytes; the limit is ${limits.maxTotalBytes}`);
     }
-    entries.set(name, { name, method, crc, compressedSize, size, offset });
+    const entry: ZipDirectoryEntry = { name, method, flags, crc, compressedSize, size, offset, dataOffset: 0 };
+    freeFrom = checkLocal(bytes, view, entry, nameBytes, directoryOffset);
+    entries.set(name, entry);
     at = next;
   }
   if (at !== directoryEnd) throw input(`the central directory of the ZIP archive has ${directoryEnd - at} bytes after its last entry`);
   return { entries, directoryOffset };
 }
 
-/** Whether the bytes from `at` are the given name. */
-function sameBytes(bytes: Uint8Array, at: number, name: Uint8Array): boolean {
-  for (let k = 0; k < name.length; k++) if (bytes[at + k] !== name[k]) return false;
-  return true;
-}
-
 /**
- * Reads the data of one entry of an archive. A declared size over maxBytes rejects with E_LIMIT before the reader
- * inflates a byte. The local header must agree with the central header, and so must a data descriptor. The reader
- * inflates up to the declared size and not more. Data with another size or another CRC-32 rejects with E_INPUT. The
- * data of a stored entry is a view of the file, not a copy.
+ * Reads the data of one entry of an archive. `readZipDirectory` has checked the headers of the entry. A declared size
+ * over maxBytes rejects with E_LIMIT before the reader inflates a byte. The reader inflates up to the declared size
+ * and not more. Data with another size or another CRC-32 rejects with E_INPUT. The data of a stored entry is a view of
+ * the file, not a copy.
  */
 export function readZipEntry(bytes: Uint8Array, directory: ZipDirectory, name: string, maxBytes: number): Uint8Array {
   const entry = directory.entries.get(name);
   if (entry === undefined) throw input(`the ZIP archive has no entry ${shown(name)}`);
   const label = `the entry ${shown(name)} of the ZIP archive`;
   if (entry.size > maxBytes) throw new RenderError("E_LIMIT", `${label} expands to ${entry.size} bytes; the limit is ${maxBytes}`);
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const at = entry.offset;
-  if (view.getUint32(at, true) !== LOCAL_SIGNATURE) throw input(`${label} has no local header at the offset ${at}`);
-  const flags = view.getUint16(at + 6, true);
-  const method = view.getUint16(at + 8, true);
-  const crc = view.getUint32(at + 14, true);
-  const compressedSize = view.getUint32(at + 18, true);
-  const size = view.getUint32(at + 22, true);
-  const nameLength = view.getUint16(at + 26, true);
-  const extraLength = view.getUint16(at + 28, true);
-  if ((flags & ENCRYPTED_FLAGS) !== 0) throw encrypted(name);
-  const nameBytes = new TextEncoder().encode(name);
-  // The directory check holds that the header and a name of this length are before the central directory.
-  if (nameLength !== nameBytes.length || !sameBytes(bytes, at + LOCAL_BYTES, nameBytes)) throw input(`the local header of ${label} has another name`);
-  if (compressedSize === MARK32 || size === MARK32) throw zip64();
-  const differs = (): RenderError => input(`the local header of ${label} does not agree with the central directory`);
-  const descriptor = (flags & DESCRIPTOR_FLAG) !== 0;
-  const agrees = (local: number, central: number): boolean => local === central || (descriptor && local === 0);
-  if (method !== entry.method || !agrees(crc, entry.crc) || !agrees(compressedSize, entry.compressedSize) || !agrees(size, entry.size)) throw differs();
-  const start = at + LOCAL_BYTES + nameLength + extraLength;
-  const stop = start + entry.compressedSize;
-  if (stop > directory.directoryOffset) throw input(`the data of ${label} is outside the data of the archive`);
-  if (descriptor) {
-    if (stop + DESCRIPTOR_BYTES > directory.directoryOffset) throw input(`the data descriptor of ${label} is outside the data of the archive`);
-    const holds = (from: number): boolean =>
-      from + DESCRIPTOR_BYTES <= directory.directoryOffset &&
-      view.getUint32(from, true) === entry.crc &&
-      view.getUint32(from + 4, true) === entry.compressedSize &&
-      view.getUint32(from + 8, true) === entry.size;
-    const signed = view.getUint32(stop, true) === DESCRIPTOR_SIGNATURE && holds(stop + 4);
-    if (!signed && !holds(stop)) throw input(`the data descriptor of ${label} does not agree with the central directory`);
-  }
-  const data = bytes.subarray(start, stop);
+  const data = bytes.subarray(entry.dataOffset, entry.dataOffset + entry.compressedSize);
   let out = data;
   if (entry.method === 8) {
     try {

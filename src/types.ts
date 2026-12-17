@@ -39,6 +39,7 @@ export const INPUT_TYPES = [
   "obj",
   "3mf",
   "usda",
+  "usdz",
   "fits",
   "cdf",
   "cad",
@@ -60,7 +61,7 @@ export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md"
 export type OutputFormat = (typeof OUTPUT_FORMATS)[number];
 
 /** Input types whose source is bytes, not text. */
-export const BINARY_INPUT_TYPES: readonly InputType[] = ["step", "iges", "brep", "stl", "glb", "3mf", "fits", "cdf"];
+export const BINARY_INPUT_TYPES: readonly InputType[] = ["step", "iges", "brep", "stl", "glb", "3mf", "usdz", "fits", "cdf"];
 
 /** The open option bag of the internal request. The call `render` types the options of each pair, see `TypedRenderRequest`. */
 export type RenderOptions = Record<string, unknown>;
@@ -68,7 +69,7 @@ export type RenderOptions = Record<string, unknown>;
 /** One render request. The source is text, or bytes for the binary input types. */
 export interface RenderRequest {
   type: InputType;
-  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, fits and cdf. */
+  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits and cdf. */
   source: string | Uint8Array;
   format: OutputFormat;
   options?: RenderOptions;
@@ -80,7 +81,7 @@ export interface RenderRequest {
  */
 export interface TypedRenderRequest<T extends InputType = InputType, F extends OutputFormat = OutputFormat> {
   type: T;
-  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, fits and cdf. */
+  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits and cdf. */
   source: string | Uint8Array;
   format: F;
   options?: OptionsFor<T, F>;
@@ -110,7 +111,7 @@ export interface RenderResult {
 /** One check request. The call `check` reads these two fields only, so a render request is also a check request. */
 export interface CheckRequest {
   type: InputType;
-  /** Text for text formats, bytes for step, iges, brep, stl, glb, fits and cdf. */
+  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits and cdf. */
   source: string | Uint8Array;
 }
 

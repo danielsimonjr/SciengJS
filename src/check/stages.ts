@@ -15,10 +15,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf";
+type ByteCheckedType = "fits" | "cdf" | "usdz";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -234,7 +234,13 @@ const checkCdfSource: ByteCheck = async (source, _limits, findings) => {
   findings.warnings.push(...readCdf(source).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource };
+/** The package reader and the USD text reader read the source. The readers stop at the first fault. The check draws nothing. */
+const checkUsdzSource: ByteCheck = async (source, limits, findings) => {
+  const { readUsdz } = await import("../mesh/usdz-read.ts");
+  findings.warnings.push(...readUsdz(source, limits.maxCadFacets).warnings);
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {

@@ -42,8 +42,8 @@ describe("the central directory of a ZIP archive", () => {
     const directory = dir(bytes);
     expect([...directory.entries.keys()]).toEqual(["a.txt", "dir/b.bin"]);
     const deflated = deflateRawSync(Uint8Array.from([0, 1, 2, 255])).length;
-    expect(directory.entries.get("a.txt")).toEqual({ name: "a.txt", method: 0, crc: zipCrc(HELLO), compressedSize: HELLO.length, size: HELLO.length, offset: 0 });
-    expect(directory.entries.get("dir/b.bin")).toEqual({ name: "dir/b.bin", method: 8, crc: zipCrc(Uint8Array.from([0, 1, 2, 255])), compressedSize: deflated, size: 4, offset: 30 + 5 + HELLO.length });
+    expect(directory.entries.get("a.txt")).toEqual({ name: "a.txt", method: 0, flags: 0, crc: zipCrc(HELLO), compressedSize: HELLO.length, size: HELLO.length, offset: 0, dataOffset: 30 + 5 });
+    expect(directory.entries.get("dir/b.bin")).toEqual({ name: "dir/b.bin", method: 8, flags: 0, crc: zipCrc(Uint8Array.from([0, 1, 2, 255])), compressedSize: deflated, size: 4, offset: 30 + 5 + HELLO.length, dataOffset: 30 + 5 + HELLO.length + 30 + 9 });
     expect(directory.directoryOffset).toBe(30 + 5 + HELLO.length + 30 + 9 + deflated);
   });
 
@@ -54,8 +54,8 @@ describe("the central directory of a ZIP archive", () => {
     expect(entry(bytes, directory, "x/y", 0).length).toBe(0);
   });
 
-  test("an archive with no entry has an empty table", () => {
-    expect(dir(zipFile([])).entries.size).toBe(0);
+  test("an archive with no entry rejects", () => {
+    expect(directoryFault([])).toBe("E_INPUT: the ZIP archive has no entry");
   });
 
   test("the limits are 1024 entries, 512 bytes of a name and 1 GiB of declared data", () => {
@@ -74,7 +74,8 @@ describe("the central directory of a ZIP archive", () => {
 describe("the end record of a ZIP archive", () => {
   test("a file shorter than the record rejects", () => {
     expect(fault(() => readZipDirectory(new Uint8Array(21)))).toBe("E_INPUT: the ZIP archive has 21 bytes; an archive has 22 bytes or more");
-    expect(dir(zipFile([])).entries.size).toBe(0);
+    // A record of 22 bytes is read: the archive has no entry.
+    expect(directoryFault([])).toBe("E_INPUT: the ZIP archive has no entry");
   });
 
   test("a file with no end record rejects", () => {
@@ -99,9 +100,10 @@ describe("the end record of a ZIP archive", () => {
 
   test("the reader takes the last record whose comment ends at the end of the file", () => {
     // The comment of the outer record holds a full archive, so two records end at the end of the file. The reader takes
-    // the inner record. Its directory offset is from the start of the inner archive, so the outer data is not a directory.
+    // the inner record. Its directory offset is from the start of the inner archive, so the directory does not end at
+    // the inner record.
     const inner = zipFile([{ name: "inner", data: HELLO }]);
-    expect(directoryFault(PARTS, { comment: inner })).toBe("E_INPUT: the entry 1 of the central directory of the ZIP archive has no central header");
+    expect(directoryFault(PARTS, { comment: inner })).toContain("does not end at the end record");
   });
 
   test("a ZIP64 locator before the record rejects with E_UNSUPPORTED", () => {
@@ -110,9 +112,10 @@ describe("the end record of a ZIP archive", () => {
     expect(directoryFault(PARTS, { beforeEnd: locator })).toBe("E_UNSUPPORTED: the ZIP archive uses ZIP64; the reader reads no ZIP64 archive");
     const other = new Uint8Array(20);
     other.set([0x50, 0x4b, 0x06, 0x06]);
-    expect(dir(zipFile(PARTS, { beforeEnd: other })).entries.size).toBe(2);
+    // Other bytes between the directory and the record reject: the directory must end at the record.
+    expect(directoryFault(PARTS, { beforeEnd: other })).toContain("does not end at the end record");
     // A file that ends 19 bytes after its start has no room for a locator.
-    expect(dir(zipFile([])).directoryOffset).toBe(0);
+    expect(directoryFault([])).toBe("E_INPUT: the ZIP archive has no entry");
   });
 
   test("a ZIP64 marker value in the record rejects with E_UNSUPPORTED", () => {
@@ -139,22 +142,25 @@ describe("the end record of a ZIP archive", () => {
     const { directoryOffset } = dir(bytes);
     const size = bytes.length - 22 - directoryOffset;
     expect(directoryFault(PARTS, { directoryOffset: directoryOffset + 1 })).toBe(
-      `E_INPUT: the central directory of the ZIP archive (${size} bytes at the offset ${directoryOffset + 1}) is not before the end record at the offset ${bytes.length - 22}`,
+      `E_INPUT: the central directory of the ZIP archive (${size} bytes at the offset ${directoryOffset + 1}) does not end at the end record at the offset ${bytes.length - 22}`,
     );
-    expect(directoryFault(PARTS, { directorySize: size + 1 })).toContain("is not before the end record");
-    expect(directoryFault(PARTS, { directoryOffset: 0xfffffffe })).toContain("is not before the end record");
+    expect(directoryFault(PARTS, { directorySize: size + 1 })).toContain("does not end at the end record");
+    expect(directoryFault(PARTS, { directorySize: size - 1 })).toContain("does not end at the end record");
+    expect(directoryFault(PARTS, { directoryOffset: 0xfffffffe })).toContain("does not end at the end record");
   });
 
   test("a directory that is too short for its entry count rejects", () => {
     expect(directoryFault(PARTS, { entries: 3 })).toBe("E_INPUT: the central directory of the ZIP archive ends before its entry 3");
-    expect(directoryFault([{ name: "a", data: HELLO }], { directorySize: 46 })).toBe("E_INPUT: the central directory of the ZIP archive ends before the name of its entry 1");
-    expect(directoryFault([{ name: "a", data: HELLO }], { directorySize: 45 })).toBe("E_INPUT: the central directory of the ZIP archive ends before its entry 1");
+    // The name length of the one header is larger than the directory.
+    const long = zipFile([{ name: "a", data: HELLO }]);
+    new DataView(long.buffer).setUint16(long.length - 22 - 47 + 28, 2, true);
+    expect(fault(() => readZipDirectory(long))).toBe("E_INPUT: the central directory of the ZIP archive ends before the name of its entry 1");
   });
 
   test("bytes after the last entry of the directory reject", () => {
     expect(directoryFault(PARTS, { entries: 1 })).toContain("E_INPUT: the central directory of the ZIP archive has ");
     expect(directoryFault(PARTS, { entries: 1 })).toContain(" bytes after its last entry");
-    expect(dir(zipFile(PARTS, { beforeEnd: new Uint8Array(5) })).entries.size).toBe(2);
+    expect(directoryFault(PARTS, { beforeEnd: new Uint8Array(5) })).toContain("does not end at the end record");
   });
 
   test("an entry with a wrong signature rejects", () => {
@@ -235,9 +241,11 @@ describe("the entries that the ZIP reader does not read", () => {
   test("an encrypted entry rejects with E_UNSUPPORTED", () => {
     const encrypted = 'E_UNSUPPORTED: the entry "a" of the ZIP archive is encrypted; the reader reads no encrypted entry';
     for (const flags of [0x0001, 0x0041, 0x0040, 0x2000]) expect(directoryFault([{ name: "a", data: HELLO, flags }])).toBe(encrypted);
-    expect(entryFault({ name: "a", data: HELLO, local: { flags: 0x0001 } })).toBe(encrypted);
-    expect(entryFault({ name: "a", data: HELLO, local: { flags: 0x0040 } })).toBe(encrypted);
-    expect(entryFault({ name: "a", data: HELLO, local: { flags: 0x2000 } })).toBe(encrypted);
+    // The flags of the local header must be the flags of the central header.
+    const differs = 'E_INPUT: the local header of the entry "a" of the ZIP archive does not agree with the central directory';
+    expect(entryFault({ name: "a", data: HELLO, local: { flags: 0x0001 } })).toBe(differs);
+    expect(entryFault({ name: "a", data: HELLO, local: { flags: 0x0040 } })).toBe(differs);
+    expect(entryFault({ name: "a", data: HELLO, local: { flags: 0x2000 } })).toBe(differs);
     // The UTF-8 flag (bit 11) and the deflate option bits (1 and 2) are permitted.
     expect(one({ name: "a", data: HELLO, flags: 0x0806 }).length).toBe(HELLO.length);
   });
@@ -257,8 +265,10 @@ describe("the entries that the ZIP reader does not read", () => {
     expect(directoryFault([{ name: "a", data: HELLO, central: { extra: extraField(0x0001, [1, 2, 3, 4, 5, 6, 7, 8]) } }])).toBe(zip64);
     const second = new Uint8Array([...extraField(0x5455, [1, 2, 3, 4, 5]), ...extraField(0x0001)]);
     expect(directoryFault([{ name: "a", data: HELLO, central: { extra: second } }])).toBe(zip64);
-    expect(entryFault({ name: "a", data: HELLO, local: { size: 0xffffffff } })).toBe(zip64);
-    expect(entryFault({ name: "a", data: HELLO, local: { compressedSize: 0xffffffff } })).toBe(zip64);
+    // A marker value in the local header only does not agree with the central header.
+    const differs = 'E_INPUT: the local header of the entry "a" of the ZIP archive does not agree with the central directory';
+    expect(entryFault({ name: "a", data: HELLO, local: { size: 0xffffffff } })).toBe(differs);
+    expect(entryFault({ name: "a", data: HELLO, local: { compressedSize: 0xffffffff } })).toBe(differs);
   });
 
   test("another extra field, a cut extra field and an entry comment are permitted", () => {
@@ -281,16 +291,17 @@ describe("the offsets and the sizes of an entry", () => {
     const bytes = zipFile(PARTS);
     const { directoryOffset } = dir(bytes);
     const at = (offset: number) => directoryFault([PARTS[0]!, { ...PARTS[1]!, central: { offset } }]);
-    expect(at(directoryOffset)).toBe(`E_INPUT: the entry "dir/b.bin" of the ZIP archive is outside the data of the archive`);
-    // The header, the name and the data must end before the central directory.
-    expect(at(30 + 5 + HELLO.length + 1)).toContain("is outside the data of the archive");
+    expect(at(directoryOffset)).toBe(`E_INPUT: the entry "dir/b.bin" of the ZIP archive has no local header at the offset ${directoryOffset}`);
+    expect(at(directoryOffset - 29)).toBe(`E_INPUT: the entry "dir/b.bin" of the ZIP archive has no local header at the offset ${directoryOffset - 29}`);
+    expect(at(30 + 5 + HELLO.length + 1)).toContain("has no local header");
     expect(dir(zipFile([PARTS[0]!, { ...PARTS[1]!, central: { offset: 30 + 5 + HELLO.length } }])).entries.size).toBe(2);
   });
 
   test("an offset that points to no local header rejects", () => {
     expect(entryFault({ name: "a", data: HELLO, local: { signature: 0x04034b51 } })).toBe('E_INPUT: the entry "a" of the ZIP archive has no local header at the offset 0');
+    expect(directoryFault([{ name: "a", data: HELLO, central: { offset: 0xfffffff0 } }])).toBe('E_INPUT: the entry "a" of the ZIP archive has no local header at the offset 4294967280');
     const bytes = zipFile([{ name: "a.txt", data: HELLO }, { name: "b.txt", data: HELLO, central: { offset: 3 } }]);
-    expect(fault(() => readZipEntry(bytes, readZipDirectory(bytes), "b.txt", 100))).toBe('E_INPUT: the entry "b.txt" of the ZIP archive has no local header at the offset 3');
+    expect(fault(() => readZipEntry(bytes, readZipDirectory(bytes), "b.txt", 100))).toBe(`E_INPUT: the entry "b.txt" of the ZIP archive starts at the offset 3, before the end of the entry before it at the offset ${30 + 5 + HELLO.length}`);
   });
 
   test("a local header with another name rejects", () => {
@@ -437,6 +448,32 @@ describe("the data descriptor of an entry", () => {
     const payload = new Uint8Array([...HELLO, 1, 2, 3, 4]);
     const part: ZipPart = { name: "a", data: HELLO, payload, central: { compressedSize: HELLO.length }, descriptor: { signature: false, compressedSize: HELLO.length } };
     expect(entryFault(part)).toBe('E_INPUT: the data descriptor of the entry "a" of the ZIP archive does not agree with the central directory');
+  });
+
+  test("the next entry starts after the descriptor of the entry before it", () => {
+    const signed = 30 + 1 + HELLO.length + 16;
+    const plain = 30 + 1 + HELLO.length + 12;
+    for (const [signature, end] of [[true, signed], [false, plain]] as const) {
+      const next = zipFile([{ name: "a", data: HELLO, descriptor: { signature } }, { name: "b", data: HELLO }]);
+      expect(dir(next).entries.get("b")!.dataOffset).toBe(end + 30 + 1);
+      const inside = zipFile([{ name: "a", data: HELLO, descriptor: { signature } }, { name: "b", data: HELLO, central: { offset: end - 4 } }]);
+      expect(fault(() => readZipDirectory(inside))).toBe(`E_INPUT: the entry "b" of the ZIP archive starts at the offset ${end - 4}, before the end of the entry before it at the offset ${end}`);
+    }
+  });
+
+  test("a signed descriptor that passes the central directory is not read", () => {
+    // Twelve bytes of a plain descriptor, then the directory. Read as a signed descriptor, the size is the first four
+    // bytes of the directory, the signature of a central header. The entry declares that size.
+    const size = 0x02014b50;
+    const part: ZipPart = {
+      name: "a",
+      data: HELLO,
+      method: 8,
+      payload: Uint8Array.from([1, 2, 3]),
+      central: { crc: 0x1234, compressedSize: 3, size },
+      descriptor: { signature: false, crc: 0x08074b50, compressedSize: 0x1234, size: 3 },
+    };
+    expect(directoryFault([part])).toBe('E_INPUT: the data descriptor of the entry "a" of the ZIP archive does not agree with the central directory');
   });
 
   test("a signed descriptor of 16 bytes at the end of the data is read in full", () => {

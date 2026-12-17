@@ -1,0 +1,118 @@
+{
+  "binary-first.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the usdz file has the first entry \"scene.usdc\", which is a usdc file; the reader does not read the binary form of USD"
+  },
+  "binary-in-usd.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the usdz file has the first entry \"scene.usd\", which is a usdc file"
+  },
+  "picture-first.usdz": {
+    "code": "E_INPUT",
+    "message": "the usdz file has the first entry \"textures/skin.png\", which is not a USD file; the first entry must be a usda file"
+  },
+  "compressed.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the usdz file has the entry \"model.usda\" with the compression method 8; a USD package holds stored entries only"
+  },
+  "compressed-second.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the usdz file has the entry \"textures/skin.png\" with the compression method 8"
+  },
+  "encrypted.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the entry \"model.usda\" of the ZIP archive is encrypted"
+  },
+  "data-descriptor.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the usdz file has the entry \"model.usda\" with a data descriptor"
+  },
+  "zip64.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the ZIP archive uses ZIP64; the reader reads no ZIP64 archive"
+  },
+  "zip64-size.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the ZIP archive uses ZIP64"
+  },
+  "two-parts.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "the ZIP archive has more than one disk; the reader reads one file only"
+  },
+  "path-traversal.usdz": {
+    "code": "E_INPUT",
+    "message": "the entry name \"../../outside.usda\" of the ZIP archive has a .. segment"
+  },
+  "absolute-path.usdz": {
+    "code": "E_INPUT",
+    "message": "the entry name \"/etc/passwd\" of the ZIP archive starts with a slash"
+  },
+  "backslash-path.usdz": {
+    "code": "E_INPUT",
+    "message": "the entry name \"..\\\\model.usda\" of the ZIP archive has a backslash"
+  },
+  "name-not-utf8.usdz": {
+    "code": "E_INPUT",
+    "message": "the name of the entry 1 of the ZIP archive is not UTF-8 text"
+  },
+  "overlap.usdz": {
+    "code": "E_INPUT",
+    "message": "the entry \"other.usda\" of the ZIP archive starts at the offset 0, before the end of the entry before it at the offset"
+  },
+  "size-past-directory.usdz": {
+    "code": "E_INPUT",
+    "message": "the data of the entry \"a.usda\" of the ZIP archive is outside the data of the archive"
+  },
+  "offset-past-file.usdz": {
+    "code": "E_INPUT",
+    "message": "the entry \"model.usda\" of the ZIP archive has no local header at the offset 4000000000"
+  },
+  "directory-past-file.usdz": {
+    "code": "E_INPUT",
+    "message": "the central directory of the ZIP archive (56 bytes at the offset 4000000000)"
+  },
+  "local-name.usdz": {
+    "code": "E_INPUT",
+    "message": "the local header of the entry \"model.usda\" of the ZIP archive has another name"
+  },
+  "wrong-crc.usdz": {
+    "code": "E_INPUT",
+    "message": ", but the directory gives 12345678"
+  },
+  "too-many-entries.usdz": {
+    "code": "E_LIMIT",
+    "message": "the ZIP archive has 5000 entries; the limit is 1024"
+  },
+  "no-entry.usdz": {
+    "code": "E_INPUT",
+    "message": "the ZIP archive has no entry"
+  },
+  "cut-file.usdz": {
+    "code": "E_INPUT",
+    "message": "the ZIP archive has no end record in its last 65557 bytes"
+  },
+  "usda-text.usdz": {
+    "code": "E_INPUT",
+    "message": "the ZIP archive has no end record in its last 65557 bytes"
+  },
+  "text-not-utf8.usdz": {
+    "code": "E_INPUT",
+    "message": "the usdz file has the first entry \"model.usda\" with text that is not valid UTF-8"
+  },
+  "payload-in-text.usdz": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 8: the usda file has a payload; the reader reads one file with no composition",
+    "line": 8,
+    "column": 5
+  },
+  "fault-in-text.usdz": {
+    "code": "E_INPUT",
+    "message": "line 11: faceVertexIndices[2] is 3; the mesh has 3 points",
+    "line": 11,
+    "column": 11
+  },
+  "no-triangles.usdz": {
+    "code": "E_INPUT",
+    "message": "the usdz source holds no triangles"
+  }
+}

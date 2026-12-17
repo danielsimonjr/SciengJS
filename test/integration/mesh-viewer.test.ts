@@ -28,6 +28,7 @@ const BREP = new Uint8Array(readFileSync(CORPUS + "cylinder1.brep"));
 const STL = new Uint8Array(readFileSync(CORPUS + "../stl/box-ascii.stl"));
 const GLB = new Uint8Array(readFileSync(CORPUS + "../glb/two-nodes.glb"));
 const USDA = readFileSync(CORPUS + "../usda/nested-transforms.usda", "utf8");
+const USDZ = new Uint8Array(readFileSync(CORPUS + "../usdz/box.usdz"));
 
 // CI must name a browser and must never skip these tests. Locally a missing browser skips them with a reason.
 if (process.env.CI && !haveBrowser) {
@@ -75,7 +76,7 @@ async function drawWith(action: string): Promise<{ rgba: Uint8Array; blocked: st
 }
 
 describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
-  for (const [type, source] of [["step", STEP], ["brep", BREP], ["stl", STL], ["glb", GLB], ["usda", USDA]] as const) {
+  for (const [type, source] of [["step", STEP], ["brep", BREP], ["stl", STL], ["glb", GLB], ["usda", USDA], ["usdz", USDZ]] as const) {
     test(`${type} renders to a png that is valid and not one flat colour`, async () => {
       const result = await render({ type, source, format: "png", options: { width: 320, height: 240 } }, { browser: browserPath, assetsUrl: ASSETS });
       expect(result.mime).toBe("image/png");

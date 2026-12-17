@@ -6,6 +6,7 @@ export { readObj } from "./read-obj.ts";
 export { read3mf } from "./read-3mf.ts";
 export { readUsda } from "./usda-mesh.ts";
 export type { UsdaResult } from "./usda-mesh.ts";
+export { readUsdz } from "./usdz-read.ts";
 export type { ThreeMfLimits } from "./read-3mf.ts";
 export type { CadFormat, CadFace, CadMesh, LinearUnit, MeshFile } from "./read.ts";
 export { writeGlb } from "./glb.ts";

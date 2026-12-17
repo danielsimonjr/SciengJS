@@ -1,0 +1,180 @@
+{
+  "mutants": [
+    {
+      "id": "uw-1",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdz\"];",
+      "replacement": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\"];",
+      "equivalent": null
+    },
+    {
+      "id": "uw-2",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdz\"];",
+      "replacement": "export const USD_SOURCE_TYPES: readonly string[] = [\"usdz\"];",
+      "equivalent": null
+    },
+    {
+      "id": "uw-3",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  for (const key of Object.keys(request.options)) throw new RenderError(",
+      "replacement": "  for (const key of Object.keys({})) throw new RenderError(",
+      "equivalent": null
+    },
+    {
+      "id": "uw-4",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  if (request.type === \"usdz\") {",
+      "replacement": "  if (request.type === \"usda\") {",
+      "equivalent": null
+    },
+    {
+      "id": "uw-5",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "    if (typeof source === \"string\") throw new RenderError(\"E_INPUT\", \"usdz takes bytes, not text\");",
+      "replacement": "    if (typeof source === \"string\") throw new RenderError(\"E_INTERNAL\", \"usdz takes bytes, not text\");",
+      "equivalent": null
+    },
+    {
+      "id": "uw-6",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  if (typeof source !== \"string\") throw new RenderError(\"E_INPUT\", \"usda takes text, not bytes\");",
+      "replacement": "  if (typeof source !== \"string\") throw new RenderError(\"E_INPUT\", \"usda takes bytes, not text\");",
+      "equivalent": null
+    },
+    {
+      "id": "uw-7",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "    const file = readUsdz(source, maxCadFacets);",
+      "replacement": "    const file = readUsdz(source, maxCadFacets + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-8",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  const file = readUsda(source, maxCadFacets);",
+      "replacement": "  const file = readUsda(source, maxCadFacets + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-9",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  const file = readUsda(source, maxCadFacets);\n  warnings.push(...file.warnings);",
+      "replacement": "  const file = readUsda(source, maxCadFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-10",
+      "file": "src/mesh/read-usd.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "    const file = readUsdz(source, maxCadFacets);\n    warnings.push(...file.warnings);",
+      "replacement": "    const file = readUsdz(source, maxCadFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-11",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "    meshes = readUsdRequest(request, warnings);",
+      "replacement": "    meshes = readUsdRequest(request);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-16",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  } else if (USD_SOURCE_TYPES.includes(request.type)) {",
+      "replacement": "  } else if (USD_SOURCE_TYPES.includes(request.format)) {",
+      "equivalent": null
+    },
+    {
+      "id": "uw-17",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "return { bytes: writeGlb(meshes, request.format), ...(warnings.length === 0 ? {} : { warnings }) };",
+      "replacement": "return { bytes: writeGlb(meshes, request.format) };",
+      "equivalent": null
+    },
+    {
+      "id": "uw-18",
+      "file": "src/mesh/backend-usda.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "warnings: warnings.length > 0 ? warnings : undefined };",
+      "replacement": "warnings: undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "uw-19",
+      "file": "src/mesh/backend-stl.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  const warnings = [...fromReader, ...(colored ?",
+      "replacement": "  const warnings = [...(colored ?",
+      "equivalent": null
+    },
+    {
+      "id": "uw-20",
+      "file": "src/mesh/backend-dxf.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  const warnings = [...fromReader, ...(colored ?",
+      "replacement": "  const warnings = [...(colored ?",
+      "equivalent": null
+    },
+    {
+      "id": "uw-21",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  const warnings: string[] = [...fromReader];",
+      "replacement": "  const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "uw-22",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  const meshes = await readMeshes({ ...request, options: {} }, deps, warnings);\n  return { views:",
+      "replacement": "  const meshes = await readMeshes({ ...request, options: {} }, deps, []);\n  return { views:",
+      "equivalent": null
+    },
+    {
+      "id": "uw-23",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  findings.warnings.push(...readUsda(source, limits.maxCadFacets).warnings);",
+      "replacement": "  readUsda(source, limits.maxCadFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-24",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  findings.warnings.push(...readUsda(source, limits.maxCadFacets).warnings);",
+      "replacement": "  findings.warnings.push(...readUsda(source, limits.maxCadFacets + 1).warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-25",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "  findings.warnings.push(...readUsdz(source, limits.maxCadFacets).warnings);",
+      "replacement": "  findings.warnings.push(...readUsdz(source, limits.maxCadFacets + 1).warnings);",
+      "equivalent": null
+    },
+    {
+      "id": "uw-26",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/usd-source-render.test.ts",
+      "original": "cdf: checkCdfSource, usdz: checkUsdzSource };",
+      "replacement": "cdf: checkCdfSource, usdz: checkFitsSource };",
+      "equivalent": null
+    }
+  ]
+}

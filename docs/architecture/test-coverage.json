@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "totalSourceFiles": 355,
-    "totalTestFiles": 378,
-    "testedCount": 281,
+    "totalSourceFiles": 356,
+    "totalTestFiles": 379,
+    "testedCount": 282,
     "untestedCount": 74,
     "coveragePercent": "79.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 355,
-      "testedActive": 281,
+      "activeFiles": 356,
+      "testedActive": 282,
       "activeUntested": 74,
       "excludedTotal": 0,
       "percent": "79.2",
@@ -273,6 +273,7 @@
     "src/mesh/usda-mesh.ts",
     "src/mesh/usda-parse.ts",
     "src/mesh/usda-tokens.ts",
+    "src/mesh/usdz-read.ts",
     "src/mesh/viewer-script.ts",
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
@@ -1585,7 +1586,8 @@
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
       "test/unit/usd-source-render.test.ts",
-      "test/unit/usda-mesh.test.ts"
+      "test/unit/usda-mesh.test.ts",
+      "test/unit/usdz-read.test.ts"
     ],
     "src/mesh/section-index.ts": [
       "test/unit/mesh-section-index.test.ts"
@@ -1624,7 +1626,8 @@
       "test/unit/usd-source-render.test.ts"
     ],
     "src/mesh/unzip.ts": [
-      "test/unit/mesh-unzip.test.ts"
+      "test/unit/mesh-unzip.test.ts",
+      "test/unit/usdz-read.test.ts"
     ],
     "src/mesh/usd.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -1632,7 +1635,8 @@
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
       "test/unit/usd-source-render.test.ts",
-      "test/unit/usda-mesh.test.ts"
+      "test/unit/usda-mesh.test.ts",
+      "test/unit/usdz-read.test.ts"
     ],
     "src/mesh/usda-mesh.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -1648,6 +1652,14 @@
     "src/mesh/usda-tokens.ts": [
       "test/unit/usda-tokens.test.ts"
     ],
+    "src/mesh/usdz-read.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/obj-3mf-render.test.ts",
+      "test/unit/usd-source-render.test.ts",
+      "test/unit/usdz-read.test.ts"
+    ],
     "src/mesh/viewer-script.ts": [
       "test/unit/mesh-viewer-script.test.ts"
     ],
@@ -1662,7 +1674,8 @@
     ],
     "src/mesh/zip.ts": [
       "test/unit/mesh-unzip.test.ts",
-      "test/unit/mesh-zip.test.ts"
+      "test/unit/mesh-zip.test.ts",
+      "test/unit/usdz-read.test.ts"
     ],
     "src/molecule/backend-json.ts": [
       "test/unit/molecule-json.test.ts"
@@ -2876,6 +2889,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/usda-mesh.ts",
+      "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
       "src/mesh/backend-glb.ts",
       "src/mesh/stl.ts",
@@ -4047,6 +4061,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/usda-mesh.ts",
+      "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
       "src/mesh/stl.ts",
       "src/mesh/threemf.ts",
@@ -4166,6 +4181,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/usda-mesh.ts",
+      "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
       "src/mesh/backend-glb.ts",
       "src/mesh/stl.ts",
@@ -4395,6 +4411,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/usda-mesh.ts",
+      "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
       "src/mesh/stl.ts",
       "src/mesh/threemf.ts",
@@ -4851,6 +4868,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/usda-mesh.ts",
+      "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
       "src/mesh/backend-glb.ts",
       "src/mesh/stl.ts",
@@ -4890,6 +4908,13 @@
     "test/unit/usda-tokens.test.ts": [
       "src/errors.ts",
       "src/mesh/usda-tokens.ts"
+    ],
+    "test/unit/usdz-read.test.ts": [
+      "src/mesh/read.ts",
+      "src/mesh/usd.ts",
+      "src/mesh/unzip.ts",
+      "src/mesh/usdz-read.ts",
+      "src/mesh/zip.ts"
     ],
     "test/unit/vcd-backends.test.ts": [
       "src/browser/input.ts",
