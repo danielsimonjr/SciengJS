@@ -216,7 +216,20 @@ jobs:
             exit 1
           fi
           if gh release view "$TAG" > /dev/null 2>&1; then
+            # The release can exist before this job: a run before, or another writer. The job keeps no file that it did
+            # not check. Each pinned file that the release has must have the bytes of the checked file.
             have=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            existing="$RUNNER_TEMP/release-existing"
+            mkdir -p "$existing"
+            for file in "${files[@]}"; do
+              if grep -qxF "$file" <<<"$have"; then
+                gh release download "$TAG" --pattern "$file" --dir "$existing"
+                if ! cmp -s "$existing/$file" "$assets/$file"; then
+                  echo "::error::The release $TAG has a file $file with other bytes than the checked file. Remove the file from the release, then run the job again."
+                  exit 1
+                fi
+              fi
+            done
             for file in "${files[@]}"; do
               if ! grep -qxF "$file" <<<"$have"; then
                 gh release upload "$TAG" "$assets/$file"
