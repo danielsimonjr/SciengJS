@@ -7458,7 +7458,7 @@
         ]
       },
       "src/graph/dot.ts": {
-        "description": "The two messages that Graphviz gives for each graph when the engine is `nop`: that engine does no layout, and it",
+        "description": "The Graphviz module of the engine `nop`, apart from the module of each drawing. The engine `nop` sets a global flag",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [

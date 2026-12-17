@@ -2354,7 +2354,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/graph/dot.ts` - The two messages that Graphviz gives for each graph when the engine is `nop`: that engine does no layout, and it
+### `src/graph/dot.ts` - The Graphviz module of the engine `nop`, apart from the module of each drawing. The engine `nop` sets a global flag
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7043,9 +7043,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 936 |
+| Total Source Files | 937 |
 | Subsystems | 38 |
-| Total Lines of Code | 137242 |
+| Total Lines of Code | 137284 |
 | Total Exports | 2980 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |

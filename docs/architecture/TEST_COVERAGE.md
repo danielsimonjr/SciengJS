@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 368 |
-| Total Test Files | 384 |
+| Total Test Files | 385 |
 | Source Files with Tests | 290 |
 | Source Files without Tests | 78 |
 | Coverage (raw, direct-import) | **78.8%** |
@@ -284,7 +284,7 @@ The following 78 source files are not directly imported by any test file:
 | `graph/backend-json.ts` | `structure-json.test.ts` |
 | `graph/backend-png.ts` | `graph-png.test.ts`, `svg-stage-png.test.ts` |
 | `graph/backend-svg.ts` | `graph-svg-backend.test.ts`, `structure-json.test.ts` |
-| `graph/dot.ts` | `dmn-dot.test.ts`, `graph-corpus.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `network-backends.test.ts`, `raster-warnings.test.ts`, `scxml-dot.test.ts` |
+| `graph/dot.ts` | `dmn-dot.test.ts`, `graph-corpus.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-nop-state.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `network-backends.test.ts`, `raster-warnings.test.ts`, `scxml-dot.test.ts` |
 | `graph/image.ts` | `graph-image.test.ts` |
 | `graph/structure.ts` | `structure-write.test.ts` |
 | `graph/text.ts` | `graph-svg-backend.test.ts` |
@@ -655,6 +655,7 @@ The following 78 source files are not directly imported by any test file:
 | `unit/graph-image.test.ts` | 1 files |
 | `unit/graph-large.test.ts` | 0 files |
 | `unit/graph-network.test.ts` | 2 files |
+| `unit/graph-nop-state.test.ts` | 1 files |
 | `unit/graph-png.test.ts` | 5 files |
 | `unit/graph-registry.test.ts` | 2 files |
 | `unit/graph-svg-backend.test.ts` | 4 files |

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 368,
-    "totalTestFiles": 384,
+    "totalTestFiles": 385,
     "testedCount": 290,
     "untestedCount": 78,
     "coveragePercent": "78.8",
@@ -1090,6 +1090,7 @@
       "test/unit/graph-corpus.test.ts",
       "test/unit/graph-dot.test.ts",
       "test/unit/graph-network.test.ts",
+      "test/unit/graph-nop-state.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/mermaid-class.test.ts",
       "test/unit/mermaid-state.test.ts",
@@ -3684,6 +3685,9 @@
     "test/unit/graph-network.test.ts": [
       "src/graph/dot.ts",
       "src/raster/index.ts"
+    ],
+    "test/unit/graph-nop-state.test.ts": [
+      "src/graph/dot.ts"
     ],
     "test/unit/graph-png.test.ts": [
       "src/errors.ts",

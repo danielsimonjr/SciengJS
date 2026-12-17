@@ -8,17 +8,31 @@ type VizModule = typeof import("@viz-js/viz");
 type Viz = Awaited<ReturnType<VizModule["instance"]>>;
 
 let vizInstancePromise: Promise<Viz> | undefined;
+let nopInstancePromise: Promise<Viz> | undefined;
 
 async function createVizInstance(): Promise<Viz> {
   const viz = await import("@viz-js/viz");
   return viz.instance();
 }
 
+/** The Graphviz module of each drawing. No call of the engine `nop` goes to this module. */
 function vizInstance(): Promise<Viz> {
   if (vizInstancePromise === undefined) {
     vizInstancePromise = createVizInstance();
   }
   return vizInstancePromise;
+}
+
+/**
+ * The Graphviz module of the engine `nop`, apart from the module of each drawing. The engine `nop` sets a global flag
+ * of its module, and no call clears the flag. With the flag set, `neato` reads a fixed position in points, not in
+ * inches, so a check before a drawing changed the drawing.
+ */
+function nopInstance(): Promise<Viz> {
+  if (nopInstancePromise === undefined) {
+    nopInstancePromise = createVizInstance();
+  }
+  return nopInstancePromise;
 }
 
 /** The layout engines of the Graphviz build that the stage can draw with. */
@@ -77,7 +91,7 @@ const NO_LAYOUT_MESSAGE = /has no position$|^as required by the -n flag$/;
  * cost of the check does not grow with the cost of a layout. A syntax error rejects with E_INPUT, as in a render. The
  * parser stops at its first error. A warning that only a layout gives, for example an unknown arrow type, is not found.
  */
-export async function checkDot(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<string[]> {
+export async function checkDot(source: string, getViz: () => Promise<Viz> = nopInstance): Promise<string[]> {
   const { text, warnings } = prepareDot(source);
   const viz = await getViz();
   const result = viz.render(text, { format: "canon", engine: "nop" });
@@ -105,7 +119,7 @@ export interface DotGraphResult {
  * A syntax error rejects with E_INPUT. A warning that only a layout gives is not found, and a warning about the width
  * of a character is dropped.
  */
-export async function dotToGraph(source: string, getViz: () => Promise<Viz> = vizInstance): Promise<DotGraphResult> {
+export async function dotToGraph(source: string, getViz: () => Promise<Viz> = nopInstance): Promise<DotGraphResult> {
   const { text, warnings } = prepareDot(source);
   const viz = await getViz();
   const result = viz.render(text, { format: "dot_json", engine: "nop" });

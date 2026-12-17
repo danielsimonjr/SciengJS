@@ -53,6 +53,8 @@
     { "id": "ck-52", "file": "src/sarif.ts", "test": "test/unit/sarif.test.ts", "original": "...(ruleIndex < 0 ? {} : { ruleIndex }),", "replacement": "...(ruleIndex <= 0 ? {} : { ruleIndex }),", "equivalent": null },
     { "id": "ck-53", "file": "src/sarif.ts", "test": "test/unit/sarif.test.ts", "original": "    if (diagnostic.column !== undefined) region.startColumn = diagnostic.column;", "replacement": "", "equivalent": null },
     { "id": "ck-54", "file": "src/sarif.ts", "test": "test/unit/sarif.test.ts", "original": "  if (diagnostic.line !== undefined) {", "replacement": "  if (diagnostic.line === undefined) {", "equivalent": null },
-    { "id": "ck-55", "file": "src/sarif.ts", "test": "test/unit/sarif.test.ts", "original": "...(options.uri === undefined ? {} : { locations: [locationOf(diagnostic, options.uri)] }),", "replacement": "locations: [locationOf(diagnostic, options.uri ?? \"\")],", "equivalent": null }
+    { "id": "ck-55", "file": "src/sarif.ts", "test": "test/unit/sarif.test.ts", "original": "...(options.uri === undefined ? {} : { locations: [locationOf(diagnostic, options.uri)] }),", "replacement": "locations: [locationOf(diagnostic, options.uri ?? \"\")],", "equivalent": null },
+    { "id": "ck-56", "file": "src/graph/dot.ts", "test": "test/unit/graph-nop-state.test.ts", "original": "checkDot(source: string, getViz: () => Promise<Viz> = nopInstance)", "replacement": "checkDot(source: string, getViz: () => Promise<Viz> = vizInstance)", "equivalent": null },
+    { "id": "ck-57", "file": "src/graph/dot.ts", "test": "test/unit/graph-nop-state.test.ts", "original": "dotToGraph(source: string, getViz: () => Promise<Viz> = nopInstance)", "replacement": "dotToGraph(source: string, getViz: () => Promise<Viz> = vizInstance)", "equivalent": null }
   ]
 }
