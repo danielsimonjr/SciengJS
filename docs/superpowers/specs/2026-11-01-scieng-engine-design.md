@@ -3407,7 +3407,7 @@ Each layout of this section is not verified against the specification text. Each
 | 6 | VXR | one index record: for each used entry the first record, the last record and an offset |
 | 7 | VVR | the values of a row of records |
 | 11 | CPR | the compression type of a variable |
-| 12 | SPR | the sparse records of a variable; the reader reads its type only |
+| 12 | SPR | the sparse records of a variable; the reader reads its type only, and only for an offset above zero |
 | 13 | CVVR | the compressed values of a row of records, with the compressed size |
 
 - The CDR is at byte 8. Its fields after the type are: the GDR offset, the version, the release, the encoding, the flags, two spare fields and the increment.
@@ -3521,7 +3521,7 @@ Each layout of this section is not verified against the specification text. Each
   - A stream that fails, and a stream with a different expanded size, reject with `E_INPUT`.
   - A CVVR in a variable with no gzip compression rejects with `E_INPUT`.
 - A variable with a compression other than gzip rejects with `E_UNSUPPORTED`, and the message names the compression.
-- A variable with sparse records rejects with `E_UNSUPPORTED`.
+- A variable with sparse records rejects with `E_UNSUPPORTED`. A variable of a string type rejects with `E_INPUT`.
 - The majority of the file gives the order of the values in a record. The reader gives the values in row order.
   - In column majority, the first dimension changes fastest in the file. The reader moves each value to its row position.
 
@@ -3533,19 +3533,24 @@ Each layout of this section is not verified against the specification text. Each
   - `x` (string): the variable of the horizontal axis. Without it, the horizontal value is the record number, from 0.
   - `time` (`seconds` or `date`, default `seconds`): the form of a time variable on the horizontal axis.
   - `title` (string, 1 to 200 characters): the title of the figure.
-  - `scale`, for the `png` output only, as for the `plot` input. `scale`, `width`, `height` and `quality` for `webp` and `jpeg`.
-- A render with no `y` rejects with `E_INPUT`. The message gives the first names of the variables of the file.
+  - `scale`, for the `png` output only, as for the `plot` input. `scale` and `quality` for `webp` and `jpeg`.
+- A file with no variable rejects with `E_INPUT`. A render with no `y` rejects with `E_INPUT`, and the message gives the first 10 names of the variables.
 - A name that agrees with no variable rejects with `E_INPUT`. A name cannot hold a comma. Blanks around a name are ignored.
 - A `y` variable must have a number type. A string variable and a time variable reject with `E_INPUT`.
   - A variable with one value in a record gives one trace, with the variable name as the trace name.
   - A variable with N values in a record gives N traces. The name of a trace has the index of each dimension, for example `B[2]`.
   - A value of more than one element rejects with `E_INPUT`.
-- The `x` variable must have one value in a record, and a number type or a time type.
+- The `x` variable must have one value in a record, one element in a value, and a number type or a time type.
+  - A record of `x` with no value gives no point in each trace. The figure then gives one warning with the count of these records.
+  - The fill value rule of the next item applies to an `x` variable of a number type.
   - Each `y` variable must have the record count of the `x` variable. A different count rejects with `E_INPUT`.
 - A value that is not finite gives no point. A value that is equal to the first value of the `FILLVAL` attribute of its variable gives no point.
-  - The figure then gives one warning for each variable, with the count of the dropped points.
+  - The figure then gives one warning for each variable, with the count of these values. The count has no record that `x` dropped.
+  - A fill value of 8 bytes applies to a variable of 4 bytes: the engine compares the two numbers as numbers of 4 bytes.
   - A trace with no point rejects with `E_INPUT`.
 - The `x` variable name is the title of the horizontal axis. With one `y` variable, its name is the title of the vertical axis.
+  - A time variable in seconds adds the text `, seconds from the first value` to the title. A time variable as dates adds ` (UTC)`.
+- The warnings of the record reader come first, then the warnings of the value reader, then the warnings of the mapper.
 - A file text reaches the SVG only as a variable name. The plotter escapes each name with `escapeXml`, and the SVG goes through the sanitiser.
 
 #### CDF time
@@ -3553,7 +3558,9 @@ Each layout of this section is not verified against the specification text. Each
 - `CDF_EPOCH` counts milliseconds from the year 0, 1 January, 00:00. `CDF_EPOCH16` counts seconds from the same start, and picoseconds in the second.
 - `CDF_TIME_TT2000` counts nanoseconds of Terrestrial Time from 1 January 2000, 12:00. Its count includes each leap second.
 - A time value has no value in these cases, and its point is dropped:
-  - a `CDF_EPOCH` or `CDF_EPOCH16` value that is not finite, below zero, or after the year 9999;
+  - a `CDF_EPOCH` or `CDF_EPOCH16` value that is not finite, before the year 1, or after the year 9999;
+  - a `CDF_EPOCH16` value whose picoseconds are below zero, or are one second or more;
+  - a record that the file does not store;
   - a `CDF_TIME_TT2000` value below -9223372036854775800. The fill value and the pad value of the library are in that range.
 - With `time: "seconds"`, the horizontal value is the time minus the first time that has a value, in seconds.
   - For `CDF_TIME_TT2000`, the engine subtracts the whole numbers of 64 bits. The result is the true count of seconds.
@@ -3566,7 +3573,8 @@ Each layout of this section is not verified against the specification text. Each
   - A value before 1972 uses 10 seconds and gives one warning.
   - The author knows of no leap second from 2017 to 30 June 2026. This knowledge is not verified against the bulletins of the IERS.
   - A value after 30 June 2026 uses 37 seconds and gives one warning. The warning says that the table can be old.
-- With `time: "date"` and an `x` variable that is not a time variable, the render rejects with `E_INPUT`.
+- With `time: "date"`, the render needs an `x` variable of a time type. Each other case rejects with `E_INPUT`.
+- An `x` variable with no time that has a value rejects with `E_INPUT`.
 - The values of the `y` variables are never times.
 
 ### HTML
