@@ -1,21 +1,23 @@
 # Decision record: the structure of the universal model
 
-**Status:** accepted by the owner on 2026-12-17. This file is not the design. Before phase P1, a fit check tests the core against the 13 current schemas. Then the design file gets the core in its own commit (phase P1, issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
+**Status:** accepted by the owner on 2026-12-17. The fit check and rounds 1 and 2 of the adversarial review (phase R1) changed the record on the same day. The section "History" lists each change. The review stops only after a round with zero critical and zero high findings (owner decision Q13). This file is not the design. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
 
-**Research issue:** [#269](https://github.com/danielsimonjr/sciengjs/issues/269). **Specification:** [`../../superpowers/specs/2026-12-17-universal-model-research.md`](../../superpowers/specs/2026-12-17-universal-model-research.md).
+**Research issue:** [#269](https://github.com/danielsimonjr/sciengjs/issues/269). **Adversarial review:** [#278](https://github.com/danielsimonjr/sciengjs/issues/278). **Specification:** [`../../superpowers/specs/2026-12-17-universal-model-research.md`](../../superpowers/specs/2026-12-17-universal-model-research.md). **Plan:** [`../../superpowers/plans/2026-12-17-universal-model-plan.md`](../../superpowers/plans/2026-12-17-universal-model-plan.md).
 
-**Inputs:** [`concept-matrix.md`](concept-matrix.md), [`survey-graphs.md`](survey-graphs.md), [`survey-arrays.md`](survey-arrays.md) and [`survey-documents.md`](survey-documents.md). Each fact of this record comes from one of these files. The surveys mark each fact that they did not check.
+**Inputs:** [`concept-matrix.md`](concept-matrix.md), [`survey-graphs.md`](survey-graphs.md), [`survey-arrays.md`](survey-arrays.md), [`survey-documents.md`](survey-documents.md), [`fit-check.md`](fit-check.md) and [`challenge-register.md`](challenge-register.md). Each fact of this record comes from one of these files. The surveys mark each fact that they did not check. A theme id such as R1-03 or R2-05 names a theme of the challenge register.
 
 ## Summary
 
-The research supports a small core with namespaced vocabularies, levels side by side, axes for order and time, and arrays in a binary section. The four files agree on each of these points. No surveyed format can be the model as it is. Each one holds only a part of the concepts of the engine.
+The research supports a small core with namespaced vocabularies, levels side by side, axes for order and time, and arrays in a binary section. The four research files agree on each of these points. No surveyed format can be the model as it is. Each one holds only a part of the concepts of the engine.
+
+The fit check tested the core against 177 real outputs of the 13 current schemas. The core held each schema with 13 changes. Round 1 of the adversarial review found 109 problems in 32 themes. Round 2 found 60 new problems in 36 themes. This record holds each change and each mitigation in its normal section.
 
 | Hypothesis | Verdict | Change from the research |
 |---|---|---|
-| H1 A small core and vocabularies | Supported | The core holds order and provenance too. Vocabularies need namespaces, a version each, and shared base vocabularies first. |
-| H2 Levels with lowering | Supported with a change | An element keeps each level side by side. Each level is valid alone. The link between levels is explicit. |
-| H3 Time and order as axes | Supported with a change | An order axis has no unit. A time axis is an order axis with a unit, an epoch and a calendar. |
-| H4 Arrays out of the JSON text | Supported | A small array can stay in the text, up to a limit. One file holds the JSON text and one binary section, with no paths. |
+| H1 A small core and vocabularies | Supported | The core holds order, identity and provenance too. Vocabularies need namespaces, a `MAJOR.MINOR` version each, and shared base vocabularies first. |
+| H2 Levels with lowering | Supported with a change | Levels are an ordered list on an element. Each level is valid alone. A lowered element links to its source with the field `from`. A writer uses the lowest current level. |
+| H3 Time and order as axes | Supported with a change | An order axis has no unit. A time axis is an order axis with a tick, an epoch and a time scale. |
+| H4 Arrays out of the JSON text | Supported | A small array can stay in the text, up to a limit. One file holds a fixed header, the JSON text and one binary section, with no paths. A byte specification defines the file. |
 
 ## Evidence from the concept matrix
 
@@ -31,79 +33,611 @@ The research supports a small core with namespaced vocabularies, levels side by 
 
 ## The chosen structure
 
-### 1. The node
+### 1. The document and its header
+
+A document of the text form is one JSON object with these top-level fields.
+
+| Field | Meaning |
+|---|---|
+| `scieng` | The core version: `version`, `minVersion` and an optional `mustUnderstand` list. See section 9. |
+| `vocabularies` | A map from a local prefix to `{id, version, minVersion, required}`. See section 8. |
+| `source` | The input type and the byte count of the source, when the document comes from a source. The root holds no source text. |
+| `positionEncoding` | The unit of each column and offset: `utf16` (the default), `utf8` or `bytes`. See section 14. |
+| `root` | The root element. The root is never an embed (section 11). |
+| `losses` | The loss records of the stages `read` and `lower`. See section 14. |
+| `request` | A record of the options of the render that made the document. See section 13. |
+
+The header also holds reserved fields (section 18). A reader finds each top-level field with an own-property lookup (section 3). An unknown top-level field follows the version rule of section 9.
+
+### 2. The element
 
 The core has one element form, close to the unist node of the documents survey. A person or a model host can write the form with no tool.
 
 | Field | Meaning |
 |---|---|
-| `type` | A namespaced kind, for example `graph:node` or `doc:heading`. |
-| `id` | A unique name in the document. Optional when no element refers to the element. |
+| `type` | A namespaced kind, for example `graph:node` or `doc:heading`. The prefix is a key of `vocabularies`, or `core`. |
+| `id` | A handle of the element in its id scope. Optional when no element refers to the element. See section 3. |
+| `key` | The identifier of the element in the source, for example the node name of a DOT file. Optional. |
 | `children` | An ordered list of elements. Order is a core concept. |
 | `props` | Typed properties that the vocabulary of `type` defines and checks. |
-| `data` | Namespaced properties of other vocabularies, for example layout or style. Each vocabulary checks its own keys. |
-| `levels` | Other forms of the same element, for example a drawing next to the meaning. |
-| `position` | The source position: start and end, each with a line, a column and an offset. A generated element has no position. |
+| `data` | Namespaced properties of other vocabularies, for example style. Each vocabulary checks its own keys. A layout is a level, never `data`. |
+| `ends` | The ends of a relation. Only a relation kind has `ends`. See section 4. |
+| `levels` | Other forms of the same element, as an ordered list. See section 10. |
+| `from` | On a lowered element: a list of links to its source elements. See section 10. |
+| `derived` | `true` for a whole derived element, or a list of the derived names. See section 12. |
+| `position` | The source position. See section 14. A generated element has no position. |
 
-### 2. Relations
+The core kinds have the prefix `core`. The prefix needs no header entry. The core kinds are `core:embed`, `core:error`, `core:opaque`, `core:use`, `core:comment`, `core:axis`, `core:table`, `core:view` and `core:unlowered`. The list is closed, as each list of kinds is.
 
-A relation is an element of its own, with a list of ends. Each end has a reference, a role and an optional port. Thus one form holds an edge, a hyperedge, a bond, a message and a transition with many targets. A definition and its uses are a relation of kind `use`, with an optional transform on each use.
+The embed is the one element with header fields. A `core:embed` element has the fields of the table above and these fields:
 
-### 3. Values and units
+| Field | Meaning |
+|---|---|
+| `source` | The input type, the byte count, and the source text or a byte range of the text of the parent embed. See section 11. |
+| `scieng`, `vocabularies`, `positionEncoding` | The header of the nested scope, with the meaning of section 1. |
+| `root` | The root element of the nested scope. |
+| `losses`, `request` | The loss records and the request part of the nested scope. |
 
-A typed property holds a number, a text, a boolean or a quantity. A quantity is a value with a unit. Some units are fixed in the code now: millimetres for meshes, angstrom for molecules and degrees for maps. Each such unit becomes an explicit unit in the model.
+A writer omits an empty map and an empty list. Four lists are exceptions, because an empty list has a meaning there: `values`, `shape` and `dims` of an array, and `ends`. A CSV with no rows thus gives `values: []`, and a scalar gives `shape: []`. The pretty form puts one element on each line, so that a diff shows one changed element as one changed line.
 
-### 4. Axes, arrays and tables
+### 3. Names and identity
 
-- An axis has a name and a length. A stream of unknown length has a symbol in place of the length.
-- An axis has an optional coordinate array. A regular axis has a start and a step only.
-- A time axis adds a unit, an epoch and a calendar, as in the CF conventions.
-- An array has a closed data type, a shape, one axis name for each dimension, a fill value and its values.
-- The values of an array are inline in the JSON text up to a limit. A larger array points to chunks of the binary section.
-- A table is a set of columns that share one row axis. A column can hold text, so a DMN rule table fits.
-- Value-change data, such as a VCD signal, can use a run-end form.
+The definitions and the document maps are hostile input. A name from a document never reaches the JavaScript prototype chain (R1-02).
 
-### 5. Vocabularies
+- The engine loads definitions into `Map` objects or null-prototype objects.
+- Each lookup with a name from a document uses `Map.get` or `Object.hasOwn`. No walk copies a document map with `Object.assign` or a spread into a plain object.
+- The names `__proto__`, `constructor` and `prototype` give `E_INPUT` in each name slot. The slots are the vocabulary prefix, the kind, a prop, a data key and a request key. The role, the level name, the open-slot key, the axis name and the id are slots too. This rule is a second line of defence.
 
-- Each vocabulary has a namespace, a version and a definition file. The definition file is data: kinds, typed properties, closed or open slots, and simple checks.
-- The header of each document lists the vocabularies that it uses and the vocabularies that a reader must know, as glTF does with its extensions.
-- A reader refuses a document with a required vocabulary that the reader does not know. A reader keeps an element of an optional unknown vocabulary as opaque data, and gives a warning.
-- Shared base vocabularies come first: `doc`, `graph`, `data`, `geom`, `draw` and `unit`. An input type adds a vocabulary only for words that no base vocabulary has. Rules of storage, such as the encoding of a CDF file, go into the vocabulary of that input type.
-- In the first phases, the engine loads only the definition files that it ships. The engine never fetches a definition from the network.
+The model keeps two kinds of names apart (R2-02). An id is a handle that the model makes. A key is the text of the source. The views read keys, so the model never refuses or merges a name that the engine accepts today.
 
-### 6. Levels and lowering
+| Name | Grammar | Reason |
+|---|---|---|
+| Vocabulary prefix | `^[a-z][a-z0-9]{0,31}$`, ASCII only. The prefixes `core`, `doc`, `graph`, `data`, `chart`, `geom`, `draw` and `unit` bind only to the ids of the project. | A prefix is part of each type string. ASCII stops a look-alike prefix. A fixed binding stops a document that gives `core` another meaning. |
+| Version | `MAJOR.MINOR`, each part `0` or `[1-9][0-9]{0,5}` | One version has one text. `01` is refused. |
+| Id and axis name | `^[A-Za-z0-9_.:#%~/-]{1,1024}$`, ASCII only | ASCII ids have no invisible character, no look-alike letter of another script, no normal form and no dependence on the Unicode version of a runtime. Two ids that look equal are thus equal. |
+| Key | Any text that the source permits, at most `maxStringBytes`. A lone surrogate gives `E_INPUT`. | A Persian name with U+200C, an emoji with U+200D and the two forms of `café` stay three distinct keys, as in the source. |
+| Open-slot local name | Printable, no C0, C1 or bidi control, at most 256 code points | An open-slot key becomes an attribute name in DOT, GraphML or HTML. |
 
-- An element can hold several levels side by side: meaning, layout and drawing.
-- Each level is valid alone. A writer that reads only the drawing level does not need the meaning level.
-- A lowering converts elements of one vocabulary into elements of a lower vocabulary, for example `graph` into `draw`. A partial lowering keeps each element that has no conversion and gives a warning.
-- A lowered element keeps a link to its source element and each source position.
-- A source that the engine does not parse enters at the lowest level. For example, `tikz` enters as a drawing from the SVG of the TeX stage, with the TeX text as opaque content.
+Keys and open-slot names compare by code point, with no normalisation. Ids compare by byte. Each writer quotes and escapes a key with the rule of its format, and each writer has a test with hostile keys (issue #284). A character that XML forbids can stay in a key, and an XML writer replaces it and writes a loss record (section 5).
 
-### 7. Opaque content and embedded sources
+A reader makes the id of each element with one pure function (R2-03). No global counter makes ids.
 
-- An opaque element holds content that the engine does not parse: a media type or an input type, and the text or a binary chunk.
+1. When the vocabulary declares the key unique in the whole id scope, the id is the key. The key must obey the id grammar and must hold none of `/`, `:`, `#` and `%`.
+2. Otherwise the id is the path form. The path form is the id of the parent, a `/` and one segment. A child of the root has no parent part.
+3. A segment is the local name of the kind, a `:` and the escaped key. With no key, the segment has a `#` and an index in place of the key. The index counts the siblings of the same kind, from 0.
+4. The escape writes each UTF-8 byte of a character outside `[A-Za-z0-9_.~-]` as `%` and two upper-case hexadecimal digits.
+5. A path form can be longer than 1,024 characters. The id is then `h:` and 32 hexadecimal digits. The digits start the SHA-256 of the path form.
+
+A path form always holds `:` or `#`, and an id from rule 1 holds neither. The two forms thus never collide. For example, SysML `part def Car { part engine; }` and `part def Truck { part engine; }` give two different ids for the two `engine` usages.
+
+Identity has these further rules (change 2, R1-13):
+
+- A vocabulary declares whether `key` is unique, and in which scope. The validator checks the rule. When keys collide, a writer makes names from `id` and writes a loss record.
+- An element with a key keeps its id when the source gets a new element. An element with no key has a positional id. A new element moves the ids of the later siblings of the same kind in the same parent. For XYZ atoms the index is the identity in the source too. The register accepts this risk (R2-03).
+- Ids are unique in one id scope. The document is one scope, and each embedded document is a nested scope (section 11). Ids are global over all levels of one scope.
+- A merge of two documents renames the ids and writes a loss record.
+
+### 4. Relations, references, definition and use
+
+A relation is an element of its own with a list of `ends`. Each end has a reference, a role, an optional port and optional properties (change 1). Thus one form holds an edge, a hyperedge, a bond, a message and a transition with many targets.
+
+An association with a meaning of its own is a relation. A reference property is only for a use: an axis, a definition or an element kind that the vocabulary names. For example, a trace names its axes with reference properties (R1-14). A unit is a code of the unit table, not a reference (section 6).
+
+A reference has one of two forms:
+
+- An id of the same id scope and the same level.
+- An object `{up, id}`. `up` is the number of scopes to go out, from 1 to `maxEmbedDepth`. The form links an embedded document to an outer scope (section 11).
+
+A reference never goes into an inner scope. A link between levels uses `from` (section 10).
+
+The definition language types each reference (R1-14):
+
+- Each role of a relation kind has a `min` and a `max` count of ends and a set of allowed target kinds. A `chem:bond` thus has exactly 2 ends, and each end names a `chem:atom`.
+- Each reference property declares its target kinds. A trace that names a node as its x axis gives `E_INPUT`.
+- A reference property that names an element inside an opaque subtree gives `E_INPUT` (R2-17). The validator cannot check the kind of an element that it does not interpret.
+- A relation with an end inside an opaque subtree is not rendered. The reader gives one loss record for each such relation. No writer draws an implicit node for such an end.
+- The order of `ends` has a meaning when the vocabulary says so. The `chem` vocabulary gives an atom with stereo an explicit neighbour order, or keeps only the derived CIP labels.
+
+A definition and its uses are a relation of the core kind `core:use`. A use with no copy is also the form of instancing. Definition and use have these rules (R1-04, R2-16):
+
+- The use graph is acyclic. The validator checks the graph with an iterative depth-first search with three colours. A cycle gives `E_INPUT`, and the message names at most 8 ids of the cycle.
+- The use depth is at most 16, the same as `MAX_DXF_DEPTH` of `src/dxf/expand.ts`.
+- A use has an optional `transform`: an ordered list of typed steps. The steps are `translate`, `rotate` in degrees, `scale` and `matrix`. Each step keeps the numbers of the source, so the DXF rotation `50` and the scale texts return exactly.
+- A use has an optional core `repeat`: for each dimension, a count, a step and a `frame` word of the vocabulary. A count is a whole number from 1 to `maxExpansion`. A step is a finite number. The DXF MINSERT thus fits.
+- The validator computes the instance count before any expansion, over the use graph, with saturating products. The count is the number of placed copies, with repeats. The count must stay under `maxExpansion`, default 500,000, the same as `MAX_DXF_EXPANSION`.
+- A writer that must flatten the uses computes the flattened cost before it expands. Each vocabulary declares the cost unit of each kind. Examples are 1 for each vertex of a mesh and 1 for each text line of DXF. The budget is the limit of the target stage, for example `maxCadFacets`. An expander checks the same budget while it runs.
+- A writer that keeps instances, such as a glTF writer, counts each use as one instance. One glTF node with a mesh of 600,000 vertices thus passes, and `maxCadFacets` still applies to the mesh.
+- A prop of an element inside a definition can hold the value `{"byUse": true}`. At expansion, the value comes from the use. The use resolves its own value first, with the resolver that the vocabulary names (section 8). The DXF layer `0`, the colour BYBLOCK and BYLAYER after inheritance thus fit.
+- An end can have a `path`: a list of ids, at most `maxUseDepth` long. The validator resolves the path through `core:use` relations and through relations of a kind that the vocabulary marks as `inherits`. SysML connections to usages from specialization (`:>`) thus resolve.
+- Readers that flatten instancing today, such as glTF and 3MF, keep their limits until they write `core:use`.
+
+### 5. Values, numbers and equality
+
+A typed property holds a number, a text, a boolean, a quantity, a reference or a `url` (section 11). A quantity is a value with a unit (section 6). A vocabulary prop has one type. A union of number and text is not permitted. A value with a varying type, such as a FITS card, holds an explicit dtype field.
+
+Each number has one canonical text (change 6, R1-11, R2-14). The engine writes the canonical text. On input, the engine accepts each lexeme that the table permits and compares values.
+
+| Data type | Text form | Reason |
+|---|---|---|
+| int64 | Always a JSON text that matches `^(0\|-?[1-9][0-9]{0,18})$`, with a `BigInt` range check | A JSON number above 2^53 − 1 loses digits. |
+| uint64 | Always a JSON text that matches `^(0\|[1-9][0-9]{0,19})$`, with a `BigInt` range check from 0 to 2^64 − 1 | The largest value has 20 digits. |
+| float64 | A finite JSON number other than zero with a sign, or one of the texts `"NaN"`, `"Infinity"`, `"-Infinity"` and `"-0"` | JSON has no non-finite number. The number −0 has only the text `"-0"`. |
+| float32 | As float64. The value is the float32 that `Math.fround` gives, and a value out of the float32 range gives `E_INPUT`. | The engine writes the text of the float32 value as a float64 value. |
+| Other whole numbers | A JSON number whose value is a whole number in the range of the data type | The range fits in a JSON number. |
+
+The scanner of section 17 checks each number lexeme before `JSON.parse`:
+
+- A lexeme with a value of −0, such as `-0`, `-0.0` or `-1e-400`, gives `E_INPUT`. The text form of −0 is `"-0"` only.
+- A lexeme that is not zero but gives zero, such as `1e-400`, gives `E_INPUT`.
+- A lexeme that gives a value that is not finite, such as `1e400`, gives `E_INPUT`.
+
+The engine writes each number with the `Number.prototype.toString` text of ECMAScript, which RFC 8785 (JCS) uses too. The pretty form and JCS thus share each number text and each string text. They differ only in white space and key order.
+
+The non-finite texts apply to each numeric place: a prop, a quantity and an array. The P1 design commit amends the engine design (lines 361, 418 and 420) for the model. `fill` has the type of its `dtype`. A lone surrogate in any text gives `E_INPUT`. A character that XML forbids stays in the model, and an XML writer replaces it and writes a loss record.
+
+The design defines `equal(a, b)` and a canonical text. `equal` compares values after the conversion of the data type, compares keys by code point, and ignores white space and key order. The canonical text for a hash is JCS. Requirement R3 ("the same JSON") means `equal`. The lossless-return gate compares the bytes of the pretty text that the engine writes with the expected files.
+
+### 6. Units and time
+
+Each unit that the code fixes now becomes an explicit unit in the model: millimetres for meshes, angstrom for molecules and degrees for maps. The `unit` vocabulary defines units, and a unit or a frame can apply to a whole subtree (change 13). The frame also holds the FRM concept of the concept matrix. The units have these rules (R1-19, R2-21):
+
+- A unit is a code from a closed table that the project ships. The codes are UCUM case-sensitive codes (lead default of Q5). A code is one table row. The engine does not parse the UCUM grammar, so `mm/s2` is a unit only when the table has a row for it.
+- Each row gives the code, the dimension vector, the factor, an optional offset, the kind and an optional log reference. The kind is `linear`, `affine` (such as `Cel`) or `log` (such as `dB`).
+- A conversion to the base unit uses float64 arithmetic in this order. Linear: `x × factor`. Affine: `(x + offset) × factor`. Log: `reference × 10^(x × factor ÷ k)`, with the factor in bels.
+- `k` comes from the quantity, not from the unit code. `k` is 1 for a power quantity and 2 for a field quantity. Each vocabulary declares each level property as `power` or `field`. A Touchstone S-parameter magnitude in `dB` is a field quantity, so −60 dB gives 10^−3.
+- UCUM defines `B` as a level of a power-type ratio and gives separate codes such as `B[V]` for field-type levels (unverified). The table thus gives `dB` no fixed value of `k`.
+- A vocabulary declares the dimension of a property, never one fixed unit. A reader converts.
+- Precedence: an explicit unit on the value wins over the nearest frame, and the frame wins over the vocabulary default. A nested frame replaces the outer frame. A frame applies only to props and arrays with a dimension.
+- A source unit text that the table does not hold stays as `unitText`, with a loss record. A FITS or CDF unit text thus never throws.
+- A part axis (`_part`) can hold `units`: one code for each coordinate, for example `dB` and `deg`.
+- No units library comes in (R12). The table is data.
+
+A time axis has these fields (R1-19, R2-12):
+
+- `timescale` from the closed list `utc`, `tai`, `tt`, `gps` and `none`. A calendar is not a time scale, so TT, TAI and GPS stay apart.
+- An epoch as ISO 8601 extended text with an explicit offset, in that scale.
+- A `tick`: a unit code and a ratio `[num, den]` of positive whole numbers. The VCD timescale 10 ps gives the unit `ps` and the ratio `[10, 1]`. USD at 24 time codes for each second gives the unit `s` and the ratio `[1, 24]`.
+- Time coordinates in one of three forms:
+  - int64 counts of the tick. The form is exact, so a leap second such as 2016-12-31T23:59:60 in `utc` returns exactly.
+  - float64 values in ticks. CDF_EPOCH milliseconds, FITS MJD days and USD time codes with a fraction use this form.
+  - A pair of int64 seconds and int64 picoseconds, as a `_part` dimension of length 2. CDF EPOCH16 uses this form, because its picoseconds since year 0 overflow int64.
+
+The word `step` means only the step of a regular axis (section 7). The tick of a time axis is not a step.
+
+### 7. Axes, arrays and tables
+
+Axes and tables are core forms, `core:axis` and `core:table`, with core checks. They version with the core. An axis has these rules (change 9, R1-21):
+
+- An axis has a name and a length. A stream of unknown length has a symbol in place of the length. All arrays on one symbol axis have the same length.
+- An axis has an optional coordinate array. A regular axis has a start and a step only. A time axis adds the fields of section 6.
+- An axis is in scope in the subtree of its declaring parent, and the parent is in the scope. A shared axis is declared at the nearest common ancestor. A repeated declaration gives `E_INPUT`.
+- An inner axis with the name of an outer axis gives `E_INPUT`. No shadowing is permitted.
+- A small vector can use a local dimension name. A local name comes from a closed reserved list, for example `xyz`, `rgb` and `corner`, or has the marked form `_name`. A misspelled axis name thus gives `E_INPUT` and does not become a local dimension.
+- The axis scope is a parent-linked lookup with no copy.
+
+An array has these fields (changes 3, 5 and 7, R1-20, R1-22):
+
+| Field | Meaning |
+|---|---|
+| `dtype` | A data type of the closed list below. |
+| `shape` | The length of each dimension, from the slowest to the fastest. `[]` is a scalar. |
+| `dims` | One axis name for each dimension, in the order of `shape`. |
+| `unit` | An optional unit code. |
+| `fill` | The value written at a masked place, in the type of `dtype`. |
+| `mask` | An optional validity mask. |
+| `layout` | `dense` (the default) or a reserved layout. |
+| `values` or `chunks` | Inline values, or chunk references into the binary section. An array has exactly one of the two, or neither. |
+
+The data types follow the names of Zarr v3, plus `string`:
+
+| Group | Data types | v1 status |
+|---|---|---|
+| Boolean and text | `bool`, `string` | Implemented. |
+| Whole numbers | `int8`, `int16`, `int32`, `int64`, `uint8`, `uint16`, `uint32`, `uint64` | Implemented. |
+| Floats | `float32`, `float64` | Implemented. |
+| Floats | `float16` | Reserved. |
+| Complex | `complex64`, `complex128` | Reserved in P1, implemented in P3 for Touchstone. |
+| Raw | `r<bits>` | Reserved. |
+
+A complex value in the text form is a pair `[re, im]`, and its shape gets no extra dimension. Time is a numeric data type with time data on the axis. No input type gets a data type name of its own. An unknown data type gives `E_UNSUPPORTED` that names it.
+
+The values have one order and one byte order (R1-20):
+
+- Values are in C order: row-major, and the last dimension varies fastest. `dims` go from the slowest to the fastest dimension.
+- Chunk bytes are little-endian, unless the chunk reference states `endian` (section 15).
+- FITS and column-major CDF hold arrays in Fortran order. Each of the two readers reverses the order of the dimensions and copies no value. `majority` is a storage word of the `cdf` vocabulary only.
+- The mask wins. A masked place has no value, and `fill` is only the value written at that place.
+
+An array with neither `values` nor `chunks` holds data that the engine does not read (change 3). An array with the shape `[0]` has `values: []` and is not such an array. The element-count check also applies to an array with no values. A stage that needs values and gets an array with no values gives `E_INPUT`.
+
+The array layouts are a closed list. `dense` is implemented in v1. `ragged` comes in P6: a values array plus an offsets array that starts at 0, increases and ends at the value count. `sparse` and `runEnd` are reserved. The run-end form has the fields `runEnds` and `values`, for value-change data such as a VCD signal.
+
+A table is a set of columns that share one row axis. A column can hold text, so a DMN rule table fits. The NAXIS1 of a FITS table HDU is a storage word `fits:rowBytes`, not an axis.
+
+### 8. Vocabularies and the definition language
+
+- Each vocabulary has an id, a version and a definition file. The definition file is data: kinds, typed properties, closed or open slots, and checks.
+- The header maps a local prefix to `{id, version, minVersion, required}`. Type strings keep the short prefix. Two documents can thus bind the prefix `chem` to two different ids (R1-18). The reserved prefixes of section 3 are the exceptions.
+- The project reserves the short ids that it owns. Another id is a URI or a reverse-DNS name, at most 256 ASCII characters (lead default of Q4). The engine never fetches an id.
+- An open slot declares the type of its values (change 11). A reader keeps the value type of GraphML and GEXF when the source gives one.
+- Shared base vocabularies come first: `doc`, `graph`, `data`, `chart`, `geom`, `draw` and `unit`. `chart` holds the figure, the axis and the trace, because five input types use these words (change 12). `data` holds records and named values. Axes, arrays and tables are core forms.
+- An input type adds a vocabulary only for words that no base vocabulary has. Rules of storage, such as the encoding of a CDF file, go into the vocabulary of that input type.
+- `draw` is small. A separate `svg` vocabulary holds the rest of SVG (lead default of Q8). The layout words of BPMN shapes and routes go into `draw`.
+- The engine loads only the definition files that it ships. The engine never fetches a definition from the network.
+- R4 means: a new input type adds a shipped vocabulary with no new core version. Extension by third parties uses the ids above. The header reserves a field for embedded definitions, and a later decision opens the field.
+
+A definition file declares these facts for each kind and property:
+
+- The level names in which the kind can appear (section 10). A `graph:` element in a drawing level thus gives `E_INPUT`.
+- For each derivable prop, the name of the engine function that computes it (section 12).
+- For each number that drives an allocation, a loop count or an output size, a mandatory range. The range belongs to the vocabulary and the kind, never to the input type of the document (section 17).
+- For each level property, `power` or `field` (section 6).
+- For each resolver of `byUse` values and for each cost unit of a flattening writer, the name of an engine function (section 4).
+
+The definition language is declarative (R1-18):
+
+- A check is one of: a type, a closed list, a range, a count, a closed or open slot, or a named combinator.
+- The combinators are a closed set: `xor`, `together`, `implies`, `refKind`, `count` and `sameLength`.
+- The language holds no procedure and no regular expression. A text check comes from a closed list of named checks that run in linear time. A definition file with a `pattern` key fails to load.
+- A check that needs code stays in the engine, and the definition names the check.
+- Each definition file compiles to JSON Schema 2020-12. The project ships the generated schemas, so a model host can use constrained decoding. The schema lists each engine check that it cannot express.
+
+### 9. Versions
+
+The version model is open for additions and strict for typos (R1-01, R2-01). Each document names its version, as R11 requires. The core, each vocabulary and the container (section 15) have a version `MAJOR.MINOR`.
+
+The versions have two periods:
+
+- Before the core freeze of the plan, each major version is 0, and each minor version is a breaking version. A reader reads only a document with exactly its own version. A writer sets `minVersion` equal to `version`. The vocabularies of the project start at 0.1 too.
+- From the core freeze, the core is 1.0. A minor version adds only two sorts of items. The first sort is a field that an older reader can ignore and still give a correct render. The second sort is a new value of a closed list. Each other change is a new major version.
+
+The header gives, for the core and for each vocabulary:
+
+- `version`: the version that the writer used.
+- `minVersion`: the lowest reader version that gives a correct render. A writer computes it as the lowest version that holds each kind, each value of a closed list and each reserved feature of the document. An optional field never raises `minVersion`. A writer can give a higher `minVersion`.
+- `mustUnderstand`: an optional list of features with the form `core:<field>` or `<prefix>:<word>`. A writer lists a field here when an older reader must not ignore it.
+
+A reader with version R reads a document with version D (from the freeze) as follows. The first row that applies wins.
+
+| Case | Action of the reader |
+|---|---|
+| The major version of D is not the major version of R | `E_UNSUPPORTED` that names both versions. A known vocabulary with an unknown major version gives the same, also when the document marks the vocabulary as optional. |
+| `minVersion` of D is higher than R | `E_UNSUPPORTED` that names `minVersion`. |
+| A `mustUnderstand` feature is unknown to R | `E_UNSUPPORTED` that names the feature. |
+| A kind, a value of a closed list or a reserved name of section 18 is unknown to R | `E_UNSUPPORTED` that names it. |
+| D is equal to R or lower than R | Strict check. An unknown field gives `E_INPUT`. A reader knows each field of its own version and of each lower version, so an unknown field is a typo. |
+| D is higher than R | An unknown field stays in place as opaque data. The reader gives one warning for each unknown field name, under the cap `maxWarnings`. The data counts against the limits of section 17. |
+
+The document cannot lower the strictness of a reader. A document can only raise it, with `minVersion` and `mustUnderstand`. A document that claims a higher version skips only the typo check of fields. The reader keeps such fields as inert data and never renders them.
+
+Further rules:
+
+- An unknown optional vocabulary stays as opaque data. The ids inside an opaque subtree go into the id set, so the uniqueness check covers them. The kinds inside the subtree are not interpreted, and an opaque element is never rendered. The reader gives one loss record for each unknown vocabulary.
+- An unknown required vocabulary gives `E_UNSUPPORTED`.
+- Inside an embedded document, each refusal of this section gives one `core:error` element in place of the embed. The other blocks stay (section 11).
+- The limits of section 17 apply to opaque subtrees and to unknown fields.
+- The P1 design commit amends the ignore rule of the engine design (lines 409 to 415) for the model. The 13 views keep the integer version rule of the engine design.
+- At the core freeze, each core entry that no step before the freeze used becomes a reserved name of section 18. The entry comes later as a minor version. The plan names these entries.
+
+### 10. Levels and lowering
+
+An element can hold several levels side by side: meaning, layout and drawing. The levels have these rules (R1-15, R2-11):
+
+- `levels` is an ordered list of entries. An entry has the fields `name`, `node`, `origin`, an optional `digest` and an optional `view`.
+- `name` comes from the closed ordered list `meaning`, `layout` and `drawing`.
+- `origin` is `source` when the reader found the level in the source, such as the BPMN DI or the SVG of the TeX stage. `origin` is `lowering` when the engine made the level.
+- `view` is the id of a `core:view` element on the root. A `core:view` element names one diagram of the source, for example one BPMN diagram. The layouts of two BPMN diagrams thus pair with their diagrams by id, not by list position.
+- A level cannot hold levels.
+- The drawing level is one tree on the root, in paint order. A layout level can sit on each element.
+- Each level is valid alone: the validator checks a level with its own vocabularies only. Each vocabulary declares the level names of its kinds (section 8).
+- A lowering converts elements of one vocabulary into elements of a lower vocabulary, for example `graph` into `draw`. Lowered elements get new ids.
+- A lowered element has the core field `from`: a list of 1 to 16 links. Each link has the id of an element of a higher level in the same scope and an optional position.
+- A pass after the check of each level resolves each `from` link. A link with no target gives one warning, and the writers treat the element as one with no source.
+- A partial lowering puts a `core:unlowered` placeholder where an element has no conversion. The placeholder names the element with `from`, not with a reference. The placeholder keeps the paint position. A writer skips the placeholder and writes a loss record.
+
+A lowered level carries a digest of its input:
+
+- `digest` is `sha256:` and the hexadecimal SHA-256 of the JCS text of the meaning tree of the scope. The input leaves out each `levels`, `from`, `position` and `derived` field and each derived value.
+- The digest covers the whole meaning tree, because a layout such as Graphviz is global. The lowered levels of one lowering in one scope thus share one digest.
+- A level with the origin `source` has no digest.
+
+A writer chooses its level with one rule, so one fact has one winner:
+
+1. A level with the origin `source` is current. A level whose digest equals the digest of the meaning tree now is current too. The engine computes the digest again for the comparison (G4).
+2. A writer takes the lowest current level that its format can draw.
+3. When no level is current, the writer lowers again from the meaning level. When a lowered level was stale, the writer writes the loss record `core:staleLevel`. The text of the record goes into `warnings` as a `W_STAGE` diagnostic.
+
+The BPMN DI of a file is thus used before a new Graphviz layout, as the engine does today (`src/bpmn/di.ts`). A hand edit of a current drawing level renders as edited. A changed meaning label gives a new lowering and a loss record, never a silent old drawing.
+
+A digest is not authentication. A level is content of the document, as an SVG file is. Each level passes each check and each sanitiser of its vocabularies. The digest only tells a writer whether the meaning changed after the lowering. The 13 views read only the meaning level (section 16).
+
+A source that the engine does not parse enters at the lowest level, with the origin `source`. For example, `tikz` enters as a drawing from the SVG of the TeX stage, with the TeX text as opaque content. The lost glyph text of the SVG is a loss record.
+
+### 11. Opaque content, embedded documents and content with effects
+
+- A `core:opaque` element holds content that the engine does not parse: a media type or an input type, and the text or a binary chunk.
 - An opaque field holds a short expression that the engine does not evaluate: a language name and the text. DMN, SCXML, CMMN and Modelica need this form.
-- An element can hold a document of another vocabulary. A Markdown document can thus hold a graph, a plot or a formula.
+- A `core:embed` element holds a document of another input type (section 2). A Markdown document can thus hold a graph, a plot or a formula.
 
-### 8. Derived values, request options and losses
+An embedded document is a nested scope (R1-07, R2-06, R2-07):
 
-- The model marks each value that the engine computes, such as a bound, a count or a sampled wave. The lossless return of R3 then can tell source content from a result.
-- The options of the request, such as a projection or a time window, go into a separate `request` part. The content holds only content of the source.
-- Each loss is a typed record in the model: a code, the detail, the path of the element and a count. The free text of the `warnings` list comes from these records.
+- The scope has its own ids and its own header. The scope can have its own losses and its own request part. Two `dot` fences with a node `pump` thus fit in one Markdown document.
+- The source text of an embed is the one source of truth. On input, the engine drops the parsed subtree of an embed with source text and reads the text again (G4). A document subtree that differs gives one warning.
+- An embed with no source text renders from its subtree. A model host that edits an embed removes the source text. The writer then writes the source from the subtree (P5).
+- An embed inside the subtree of another embed gives its text as a byte range of the text of that embed, not as a copy. The budget thus counts each byte of source text once.
+- A reference goes from an inner scope to an outer scope only through the form `{up, id}` (section 4). A reference never goes into an inner scope.
+- `position.source` is the id of the embed whose text holds the position. A position with no `source` counts in the source of the document.
+- An embed with an unknown required vocabulary, or with a version that section 9 refuses, becomes one `core:error` element with the code. The other blocks stay.
+- The root element is never an embed, and a model writer never embeds the whole input source. A writer embeds only a source that the input source holds itself, such as a fence, a cell or a formula. Reason: the model of a source is never its own text.
+- For each vocabulary, the design states which levels render without the source. The capability answer of the model input lists one route for each embedded type, with its stage.
+- The no-cheat walk counts the text bytes of an embed as opaque, except an embed that the input source holds itself.
 
-### 9. The two forms
+The embeds of one document share one set of budgets:
 
-- **The text form** is one JSON document. A person or a model host can read and write the text form.
-- **The container form** is one file with a header, the JSON text and one binary section, as GLB is. A chunk reference holds an offset and a length only, never a path or a URL.
-- The array survey gives 13 checks for each chunk before a stage runs. The checks cover the bounds, an element count that cannot overflow, alignment, overlap, an exact decoded length and a checksum. The design takes these checks as its base.
+- At most `maxEmbeds` embeds, default 64, the same as `MAX_DIAGRAM_BLOCKS` of `src/markdown/document.ts`. The reader counts the embeds before the first embed renders.
+- At most `maxEmbedDepth` nested embeds, default 4.
+- At most `maxSourceBytes` of embedded source text in total.
+- All embeds render in the one worker of the document, under one `timeoutMs` and one `maxMemoryMb`, as the Markdown document stage does today.
+- Each embedded source runs under the network policy of the request.
 
-### 10. Validation and versions
+Content with effects is never executed (R1-06, R2-08). A writer shows content only through an allowlist:
 
-- A check is declarative only: types, counts, closed lists, ranges, and closed or open slots. A check that needs code stays in the engine, and the definition names the check.
-- The core has a strict check. An optional vocabulary has a loose check with warnings.
+- Opaque content is inert. No stage executes opaque content.
+- A writer matches a media type after it changes the type to lower case and removes its parameters. `Text/HTML; charset=x` is thus `text/html`.
+- A writer shows `image/png`, `image/jpeg`, `image/gif` and `image/webp` content as a `data:` image, and only when the bytes start with the signature of the type.
+- A writer shows `image/svg+xml` content only through `sanitizeSvg` (`src/svg/safe.ts`).
+- A writer writes each other type as escaped text, or leaves it out with a loss record. The other types include `text/html`, `text/javascript`, `application/javascript`, `application/xhtml+xml`, the XML types and widget JSON.
+- The output context chooses the escape, never the declared type.
+
+An embedded source renders only through the full pipeline of its input type: the reader, the limits, the sanitiser and the engine-page CSP. The pipeline of the `html` type makes a user page with script (engine design line 531). An embedded `html` source thus never uses that pipeline. The engine reads it into the outline of the `doc` vocabulary, or writes it as escaped text.
+
+The URL rules are output rules, so a URL in any string, style text or open slot is covered (R2-09):
+
+- Each SVG that a model writer makes goes through `sanitizeSvg`. The sanitiser also refuses a CSS `url()` that is not a fragment, `@import` and the other CSS loads.
+- Each HTML page that a model writer makes carries the engine-page CSP `default-src 'none'`, with the exceptions of engine design line 531. No model writer makes a user page.
+- The core has a value type `url` with a closed list of schemes. The list is `http`, `https`, `mailto` and a fragment. `data:` is in the list only for the four raster image types above. A `url` value with another scheme gives `E_INPUT`.
+- The engine never fetches a `url` value of a document. A fetch needs the options of the caller and `allowNetwork`, as for each other source.
+
+### 12. Derived values
+
+The model marks each value that the engine computes, such as a bound, a count or a sampled wave (change 4). The lossless return can then tell source content from a result.
+
+- `derived` is `true` for a whole element, or a list of names. A name is a prop, a data key or the reserved word `ends`.
+- A vocabulary declares each prop that can be derived, with the engine function that computes it (section 8). A document that marks another name as derived gives `E_INPUT`. The engine can thus compute each derived value.
+- A derived value in an input document is untrusted (R1-10). The engine drops each derived value and computes it again. No check is skipped because of `derived`.
+- A mismatch between a document value and the engine value gives one warning. The engine value wins. A model host that edits content and forgets a derived value thus gets a render, not a refusal.
+- A derived value never sizes an allocation, a viewport or a raster.
+
+### 13. The request part
+
+The options of the request, such as a projection or a time window, go into a separate `request` part. The content holds only content of the source. One fact has one place: an axis takes its values from the content, and a request window stays in the request part (R1-09).
+
+The request part is complete (change 10, R1-08):
+
+- The request part holds each option that changes the content and that the option table of the pair accepts. Each `OptionSpec` of `src/options.ts` gets a flag that marks an option that changes the content (issue #282). A test derives the list from the flag.
+- The engine writes the options `decision` of DMN, `signals` of VCD and `root` of SysML into the request part.
+- A content value that comes from an option is in `request` only. Content does not copy the value. For example, the `title` option does not become the source prop `title`.
+- The request part also records each configuration value that changed the content. Such values are the version of the TeX bundle, and the network policy when a network use changed the content.
+- Each skip of the `lenient` option gives a loss record.
+
+The request part has one direction (R1-08):
+
+- On input, the request part is a record of the earlier render only. The engine never applies it as live options. The options of the caller and the configuration always win.
+- A caller can replay the request of a document only with an explicit option. The normal option checks then apply.
+- A view of section 16 uses the recorded request part as the defaults of the view only. No limit, setting or network use comes from the request part.
+- Engine settings never come from a document. The vocabulary loader refuses a request word that names a configuration key, a limit, a timeout or a network setting.
+
+### 14. Loss records, coverage and positions
+
+Each loss is a typed record (R1-16):
+
+| Field | Meaning |
+|---|---|
+| `code` | A code from the closed list of a vocabulary, or a `core:` code. Each code has one text template. |
+| `kind` | `loss`, `approximation` or `refusal`. |
+| `stage` | `read`, `lower` or `write`. |
+| `detail` | The values for the template. |
+| `count` | The number of cases, at least 1. |
+| `path` | Optional: `{id}` or `{pointer}` with an RFC 6901 JSON Pointer, to the nearest element that remains. The validator resolves the path. |
+| `position` | Optional: the source position of the first case. |
+
+- The model stores only records of the stages `read` and `lower`. A writer makes its `write` records at render time.
+- The free text of the `warnings` list comes from the records. The text stays byte-equal to the current text when a phase moves a reader to loss codes.
+- Losses and reports in an input document are content (R1-10). The engine never copies them into its own `warnings` or diagnostics.
+- Engine warnings use a closed list of codes with text that the engine writes. Section 17 gives the rule for each quoted value.
+
+Each reader knows what it drops (R1-17, R2-31). Each reader gets an explicit drop list. The source-coverage walk counts bytes, so one rule covers text and binary formats:
+
+- For each corpus source, the reader reports byte ranges. A range is mapped to a model place, dropped with a loss record, or syntax.
+- Syntax comes from a fixed list for each format, such as white space and delimiters. A comment, a header card or the 80-byte header of a binary STL is not syntax.
+- A byte in no range is a gap, and a gap fails the gate. The default is thus a gap, so a reader cannot pass the gate with a drop that its parser never shows.
+- A model place is a typed place: not opaque content, not an embed text and not a loss record. Section 11 counts opaque bytes.
+
+Comments are a `core:comment` node, because SysML v2 treats comments as model elements (lead default of Q10). A comment between the values of an array, such as a Touchstone `!` line, is a `core:comment` node next to the array. Its field `at` gives the index of the value after the comment.
+
+A position has these rules (change 8, R1-26):
+
+- A position has a `start` and an optional `end`. Each has a `line`, a `column` and an `offset`. At least one of `line` and `offset` is necessary. A `column` comes only with a `line`, as engine design line 190 states.
+- A binary source, such as FITS, CDF, binary STL or GLB, uses `offset` only.
+- `offset` counts from 0, after the BOM. Lines and columns count from 1.
+- The unit of `column` and `offset` comes from the header field `positionEncoding`. The default `utf16` is the unit of the engine diagnostics. Another tool declares `utf8` or `bytes`, as LSP does.
+- On input, a position is provenance only. A diagnostic uses a position from the document only when the source bytes are present and the offsets fall inside them.
+
+### 15. The two forms
+
+**The text form** is one JSON document. A person or a model host can read and write the text form (R1-25, R2-04):
+
+- The text form has one encoding. No second profile leaves out fields or puts elements into columns. A model host that needs a small text asks for a view (section 16).
+- An array is inline in the text form up to `maxInlineBytes`, default 1 MiB of text for each array. A larger array makes the text form refuse with a pointer to the container form. Reason: a large array costs tokens and adds no structure for a model host.
+- A rule that does not protect a reader is a warning, not an error. An example is a vocabulary in the header with no use.
+- A document over a limit gives `E_LIMIT` with a clear message, not a crash.
+- A stream form (RFC 7464 JSON text sequence) is reserved (section 18).
+
+**The container form** is one file with a fixed header, the JSON text, one binary section and an optional trailer, in that order. A chunk reference holds an offset and a length, never a path or a URL. The array survey gives 13 checks for each chunk before a stage runs. The checks cover the bounds, an element count that cannot overflow, alignment, overlap, an exact decoded length and a checksum. The byte specification below completes the checks (R1-23, R2-13).
+
+The header is 64 bytes. Each number of the header is little-endian.
+
+| Bytes | Field | Rule |
+|---|---|---|
+| 0 to 7 | Signature | The hexadecimal bytes `89 53 43 4E 47 0D 0A 1A`. |
+| 8 to 11 | Container version | The major version and the minor version, as two u16 numbers. Section 9 applies. |
+| 12 to 15 | Flags | A u32. Bits 0 to 15 are critical: an unknown set bit gives `E_UNSUPPORTED` that names the bit. Bits 16 to 31 can be ignored: an unknown set bit gives one warning. v1 defines no flag. |
+| 16 to 31 | JSON region | Offset and length, as u64 numbers. The offset is 64. |
+| 32 to 47 | Binary region | Offset and length, as u64 numbers. The offset is a multiple of 64. |
+| 48 to 63 | Trailer region | Offset and length, as u64 numbers. Both are 0 in v1. The reserved footer index uses the trailer (section 18). |
+
+The byte rules:
+
+| Rule | Value | Reason |
+|---|---|---|
+| Lengths and offsets | u64. The reader reads each one with `getBigUint64` and checks it as a `BigInt` before it makes a number. | A 32-bit length stops at 4 GiB. |
+| Largest file | `maxModelBytes` plus `maxArrayBytes` plus 64, checked before the worker starts | The file is the source of a model input (section 17). |
+| Regions | Inside the file, in the order of the header, with no overlap. No byte follows the last region. | Each byte of the file has a known role. |
+| JSON region | Starts with `{"scieng"`. Spaces pad it to the binary region. | A reader finds the JSON text at a fixed offset. |
+| Chunk start | A file offset that is a multiple of 64 | 64 bytes covers each data type and the alignment that Apache Arrow uses. |
+| Padding | After each chunk, at most 63 zero bytes up to the next chunk or the end of the region. A byte that no chunk names and that is not padding gives `E_INPUT` with its offset. | The chunks and the padding tile the binary region exactly. |
+| `maxChunks` | 65,536 | The overlap check sorts by offset in O(n log n). A larger count belongs to the reserved chunk grid. |
+| Chunk use | The byte ranges of different arrays do not overlap. The columns of one record chunk name disjoint field ranges inside the stride. No chunk has length zero: use `fill`. | One change touches one array, and no byte reads as two types. |
+
+Each byte of the file is thus named, or is padding. The content of a chunk is still bytes that the writer chose. A file can therefore also be a valid file of another format, such as ZIP. The design makes no claim against such a polyglot file. Hosts serve the container with its own MIME type and the header `X-Content-Type-Options: nosniff`, and never by sniffing.
+
+A chunk reference has the fields `{offset, length, codecs, endian, checksum, decodedLength}`:
+
+- `codecs` is a closed list. In v1 the list holds no codec or the one codec `deflate`, through `node:zlib`, with `maxOutputLength` equal to `decodedLength`. A list of more codecs and other codecs are reserved. The `RangeError` of `node:zlib` for an output over the bound gives `E_LIMIT`.
+- `endian` is `little` (the default) or `big`. The typed arrays of JavaScript use the byte order of the platform. The reader thus reads a big-endian chunk through a `DataView`, or makes one swapped copy that counts against `maxArrayBytes`.
+- The caller gives the container as a `Uint8Array`, which can start at any `byteOffset`. When the start of a chunk in memory is not a multiple of its element size, the reader makes one copy that counts against `maxArrayBytes`. A `RangeError` from a view never occurs.
+- `checksum` is `<algorithm>:<hex>`. v1 permits `sha256` through `node:crypto`. SHA-256 detects more than CRC32C, and `node:crypto` adds no dependency.
+- A `string` chunk is an offsets buffer (uint32 or uint64) plus a UTF-8 bytes buffer. Each buffer has its own `decodedLength`. The offsets increase. Each string is valid UTF-8, and the total string bytes count against the limits.
+- `bool` is one byte for each value, 0 or 1. A mask is bit-packed in exactly ceil(n / 8) bytes, with zero tail bits.
+- A column can name a record chunk with `byteOffset` and `byteStride`, as a glTF accessor does. The checks cover each stride and offset. A stride smaller than the element gives `E_INPUT`.
+
+The container comes with the risky slice of the plan, with a small FITS image as its first producer. FITS image values follow in P3 and meshes in P6. The engine reads the container into memory. A lazy read waits until a source can be larger than memory.
+
+### 16. API delivery and the 13 schemas as views
+
+A caller asks for the model with two new output formats (R1-24):
+
+- A text form format and a container format. Each format has its own MIME type. The lead defaults of Q6 are `model` with `application/vnd.scieng.model+json`, and `scng` with `application/vnd.scieng.model`.
+- `model` and `scng` join `OUTPUT_FORMATS` only after the go of the plan (R2-35). Before the go, they exist only in tests.
+- P5 adds `model` and `scng` as input types. Before P5, the model input is a test route only. The route is not in `INPUT_TYPES` and not in `capabilities()` (R2-10).
+- A model input has the limits of section 17, never limits that a header field chooses.
+
+The 13 current schemas stay. They are views of the model (owner decision Q2, R2-18):
+
+- From P2, the readers write the model. One projection module for each schema makes the schema from the model.
+- A view is a function `view(model, request)`. `request` is the options of the caller when the caller gives options. Otherwise `request` is the recorded request part of the model (section 13).
+- A view reads only the meaning level. A view needs a model whose `source` names a type of the view, with each position that the view schema requires. Otherwise `json` gives `E_UNSUPPORTED` that names the missing part.
+- The `json` output format gives the 13 schemas as now. `json` never switches to the model.
+- After P1, no new schema comes. A new input type gets a `model` pair. The type gets a `json` pair only when one of the 13 views fits, for example `solid` for a mesh type.
+- The next release ships `json` and `./schemas/*` as experimental, with a note in the README and the documents (owner decision Q1). The views leave experimental at a release that the owner names. The model formats stay experimental until the core freeze.
+
+### 17. Validation, limits and safety
+
+The model reader is a reader of hostile input (R1-03, R2-05). These general rules apply to each part of the model:
+
+- G1. The rules of the engine design for other readers apply to the model reader too.
+- G2. Each walk over a model document is iterative, with an explicit stack. No walk uses the call stack in proportion to the depth. The validator builds a path string only for an error, from parent links. No writer calls `JSON.stringify` on a whole document. The text writer is iterative too.
+- G3. The validator is a total function. A hostile document gives `E_INPUT`, `E_LIMIT` or `E_UNSUPPORTED`. The tests require zero `E_INTERNAL` results on the fuzz run and the bad corpus.
+- G4. A field that an input document carries, but that the engine normally makes, is untrusted. The engine computes the field again, checks it, or ignores it.
+- G5. Each limit has a default and a test at the limit and at the limit plus one. Each limit that a caller can need to change has a configuration key with a range. A core rule has no key.
+
+The scanner runs before `JSON.parse` (R1-09, R2-14):
+
+- The scanner is a full iterative RFC 8259 tokenizer with no dependency.
+- The scanner decodes the escapes of each key and compares the decoded keys. A duplicate name in any JSON object gives `E_INPUT` at the line of the second name, as I-JSON (RFC 7493) requires. `{"label":"A","lab\u0065l":"B"}` thus gives `E_INPUT`.
+- The scanner refuses each text that `JSON.parse` refuses. The two never disagree on a token.
+- The scanner checks each number lexeme (section 5).
+- The scanner counts the JSON values and the JSON depth. A text over `maxJsonValues` or over the JSON depth gives `E_LIMIT`, and `JSON.parse` never runs.
+- The scanner gets a mutant list. The list includes the escape decoder.
+
+Each engine text that holds text from a document follows one rule (R2-15). Such texts are messages, diagnostics, warnings, report records and the loss details in an output.
+
+- The engine quotes the value as a JSON string literal. Each control, bidi and line-separator character is escaped as `\u` and four hexadecimal digits. The quoted value thus cannot close its quote.
+- A quoted value has at most 256 characters, then a mark that names the cut.
+- A list in a message names at most 8 items, then the count of the others. A cycle of 1,000 ids thus gives a short message.
+- A render gives at most `maxWarnings` warnings, then one warning "and K more".
+
+Further rules:
+
+- The core has a strict check. An unknown optional vocabulary gets a loose check with warnings (section 9).
 - The validation report is data in the same model.
-- The core has a version and a minimum version, as glTF does. Each vocabulary has a version of its own.
-- A reader refuses a core version or a required vocabulary version that it does not know.
+- Each validator rule has a rule id, and each rule id has at least one file in `test/corpus/model/bad/`. A rule that applies to several name slots has one file for each slot.
+- A seeded fuzz harness with no dependency mutates good documents. Its dictionary holds the prototype names. The harness has depth and width amplifiers. The model reader gets a mutant list with a baseline.
+- P1 writes a threat model and a new row of the Security table into the design file.
+
+The model as an input calls the same limits as each native reader (R1-05, R2-19, R2-29):
+
+- Each stage exposes one limit function. The native reader and the model entry both call that function. A limit such as `maxCadNodes` thus applies to a model input too.
+- Each limit has an id in one registry `LIMITS` of `src/`, with its stage, its key and its default. Each `E_LIMIT` error carries the id in an optional field `limit` of `RenderError`. The P1 design commit adds the field.
+- The budget of a model input is the limits of this section and the limits of each stage that renders the model. A header field, such as `source.type`, never chooses a budget.
+- Each number that drives an allocation, a loop count or an output size has a mandatory range in the definition of its vocabulary and kind.
+
+The memory of a model render has two parts (R2-05):
+
+- The heap limit of the worker (`resourceLimits`) does not count the memory of an `ArrayBuffer`, as it does not count WebAssembly memory. The P1 design commit states the fact in the engine design.
+- `maxArrayBytes` counts all decoded array bytes, the input buffer of a container, each counted copy of section 15 and each copy of a stage. The counter is explicit.
+- For a model input, the worker gets the heap limit `maxMemoryMb` minus `maxArrayBytes`. A model render thus stays inside `maxMemoryMb`, as each render of a batch does (engine design line 174).
+
+The size of a model and the size of its source are linked (R2-05):
+
+- A model input has its own size key, `maxModelBytes`. The check before the worker uses `maxModelBytes` in place of `maxSourceBytes` for a model input.
+- The model writer checks the same keys as the model reader. The engine thus never writes a model that it refuses to read with the same configuration. Over a limit, the write gives `E_LIMIT` that names the key.
+- The model of a source can be much larger than the source. A 10 MiB DOT source with 300,000 nodes gave 70.4 MiB of model with no positions and 164 MiB with positions. An XYZ source gave a schema 15.9 times its size, because the engine computes the bonds.
+- P1b measures the ratio of model bytes to source bytes for each input type. P1 states, for each type, the largest source whose model fits the defaults. A larger source still renders to each other format.
+
+The limits table (the numbers are lead defaults that P1 confirms with a benchmark on Node and on Bun):
+
+| Limit | Key | Default | What counts | Reason |
+|---|---|---|---|---|
+| Model text | `maxModelBytes` | 64 MiB | The text form, or the JSON region of the container | The default holds the model of a DOT source of about 9 MiB with no positions. P1 confirms the heap and the time at the limit. |
+| JSON values | `maxJsonValues` | 8,000,000 | Each object, array, string, number and literal of the text, counted by the scanner | `JSON.parse` kept about 64 bytes of heap for each value: 22.4 million empty objects took 1,429 MiB on Node. 8 million values thus take about 512 MiB. |
+| JSON depth | none (core rule) | 8,192 | Nested JSON objects and arrays | `JSON.parse` handled a depth of 10^6 on both runtimes. The bound only stops the scanner stack from growth without limit. |
+| Model depth | `maxModelDepth` | 288 for each id scope, range 1 to 1,024 | Children and levels in one scope | `MAX_NESTING` of `src/nesting.ts` is 256, plus 32 for the root, the levels and the wrappers. The DOT reader gets the same nesting limit (issue #285). |
+| Elements | `maxModelElements` | 1,000,000 | Each element of each level, embed and opaque subtree | A bound of the walk of each check. |
+| One text value | `maxStringBytes` | 10 MiB | The UTF-8 bytes of one text or key | The same as `maxSourceBytes`: no text of an accepted source is longer than the source. |
+| Ends of one relation | `maxEnds` | 1,024 | The ends | The limit bounds the end checks of a hyperedge. P1b confirms that no corpus relation comes near the limit. |
+| Vocabularies in one document | `maxVocabularies` | 64 | Header entries over all scopes | The fit check used 23 vocabularies over all 177 samples. One document uses far fewer. |
+| Id length | none (grammar) | 1,024 characters | Ids and axis names | A path form of a deep SysML usage fits. A longer path form becomes a hash (section 3). |
+| Open-slot name length | none (grammar) | 256 code points | Open-slot keys | An open-slot key becomes an attribute name. |
+| Axes in one scope | `maxAxes` | 1,024 | Declared axes on the path to the root | FITS permits at most 999 axes. |
+| Rank of an array | none (core rule) | 32 | Dimensions | The NumPy limit before its second major version. No surveyed format needs more. |
+| One dimension or axis length | `maxArrayDim` | 2^31 − 1 | The length | The largest signed 32-bit count. A typed-array index of each target runtime holds it. A shape `[0, 2^60]` fails here. |
+| Elements of one array | none (core rule) | 2^31 − 1 | The product of the shape, with saturating products, also with no values | As the row above. |
+| Array memory | `maxArrayBytes` | 512 MiB, a quarter of the default `maxMemoryMb` | Decoded bytes, the container buffer, counted copies and stage copies | Array memory is outside the heap limit, so the worker heap gets `maxMemoryMb` minus this value. |
+| Container file | none (derived) | `maxModelBytes` + `maxArrayBytes` + 64 | The file bytes, before the worker starts | See section 15. |
+| Chunks | `maxChunks` | 65,536 | Chunk entries | See section 15. |
+| Inline array text | `maxInlineBytes` | 1 MiB | The text of one inline array | See section 15. |
+| Use depth | `maxUseDepth` | 16 | Nested uses, and the length of a `path` | The same as `MAX_DXF_DEPTH`. |
+| Instances | `maxExpansion` | 500,000 | Placed copies of all uses, with repeats | The same as `MAX_DXF_EXPANSION`. |
+| Flattened cost | none (stage limit) | The limit of the target stage | The cost units of section 4 | A flattening writer has the budget of its stage, for example `maxCadFacets`. |
+| Embeds | `maxEmbeds` | 64 | Embeds over the whole document | The same as `MAX_DIAGRAM_BLOCKS`. |
+| Embed depth | `maxEmbedDepth` | 4 | Nested embeds | A notebook with a Markdown cell with a fence has depth 2. Depth 4 leaves room. |
+| Embedded source bytes | `maxSourceBytes` | 10 MiB | All embedded source text, each byte once | One budget for the document, as for one source. |
+| Errors in one report | `maxReportErrors` | 100, then one record "and K more" | Report records | A report grows with no bound otherwise. A 255 KB input gave a 150 MB report. |
+| Warnings | `maxWarnings` | 100, then one warning "and K more" | Warnings of one render | The same as `MAX_DOCUMENT_WARNINGS` of the Markdown document. |
+| Links of a lowered element | none (core rule) | 16 | `from` links | A lowered element keeps its sources, but a forged list stays small. |
+| Quoted text | none (core rule) | 256 characters, 8 list items | One quoted value, one list in a message | A document cannot put long text for a model host into the engine texts. |
+| Validation time | benchmark | Under 10 s at each byte and count limit, on Node and on Bun | Deep, wide, many-axes, many-values and many-unknown-fields shapes | `timeoutMs` is 60 s by default. The validation stays a small part of it. |
+
+The budgets of this table apply to the whole document, over all scopes and all levels. Only the model depth counts in each id scope.
+
+### 18. Reserved forward fields
+
+The owner decided to reserve these names now (Q11). The "v1 reader" column gives the action of a reader that does not implement the name. Each name can then come later as a minor version (section 9).
+
+| Reserved name | Purpose | v1 reader | Theme |
+|---|---|---|---|
+| Array `layout`: `ragged`, `sparse`, `runEnd` | Arrays that are not dense and rectangular. `ragged` comes in P6. | Refuses, as an unknown value of a closed list | R1-22 |
+| Data types `float16`, `r<bits>`, and `complex64` and `complex128` before P3 | Half floats, raw bytes and complex values | Refuses, as an unknown value of a closed list | R1-22 |
+| Chunk `codecs` other than `deflate`, and a list of more than one codec | Compression and filters | Refuses | R1-23, R2-13 |
+| Chunk grid of an array | Arrays in many chunks, for reads of a part | Refuses | R1-23 |
+| Footer index | An index in the trailer region, for reads through `read(offset, length)` | Ignores, with one warning, through a flag that can be ignored | R1-23, R2-13 |
+| JSON region after the binary region | A writer that streams the chunks and writes the offsets last | Refuses, through a critical flag | R1-23, R2-13 |
+| `core:alternatives` element | A set of forms with an optional selection: USD variants, ipynb mime bundles, CAD configurations | Refuses, as an unknown kind | R1-27 |
+| Sampled property value | Inline times or a time-axis reference, the values and an interpolation word: USD time samples. A definition marks each prop that can hold samples with the reserved flag `sampleable`. | Refuses | R1-27, R2-12 |
+| Core entries that no step before the freeze used | The plan names them, for example `core:use` | Refuses, as an unknown kind or field | R2-27 |
+| Stream form | RFC 7464 JSON text sequence for large documents. Each line holds one element with `parent` and an order key, with each definition before its use. | Not a document form of v1 | R1-25 |
+| Embedded definitions | A vocabulary definition inside a document | Refuses | R1-18 |
 
 ## A small example of the text form
 
@@ -112,27 +646,31 @@ The example is a sketch for the review. The design names the final fields.
 ```json
 {
   "scieng": { "version": "0.1", "minVersion": "0.1" },
-  "vocabularies": { "used": ["graph@1", "draw@1"], "required": ["graph@1"] },
+  "vocabularies": {
+    "graph": { "id": "graph", "version": "0.1", "minVersion": "0.1", "required": true }
+  },
   "source": { "type": "dot", "bytes": 52 },
   "root": {
     "type": "graph:graph",
     "props": { "directed": true },
     "children": [
-      { "type": "graph:node", "id": "a", "props": { "label": "A" },
+      { "type": "graph:node", "id": "a", "key": "a", "props": { "label": "A" },
         "position": { "start": { "line": 1, "column": 11, "offset": 10 }, "end": { "line": 1, "column": 12, "offset": 11 } } },
-      { "type": "graph:node", "id": "b", "props": { "label": "B" } },
-      { "type": "graph:edge", "props": { "ends": [{ "ref": "a", "role": "tail" }, { "ref": "b", "role": "head" }] } }
+      { "type": "graph:node", "id": "b", "key": "b", "props": { "label": "B" } },
+      { "type": "graph:edge", "ends": [{ "ref": "a", "role": "tail" }, { "ref": "b", "role": "head" }] }
     ]
-  },
-  "losses": []
+  }
 }
 ```
+
+The example has no `losses` and no `request`, because a writer omits an empty list and an empty map. The node ids equal the keys, because the `graph` vocabulary declares node keys unique in the scope (section 3).
 
 ## Rejected options
 
 | Option | Reason |
 |---|---|
-| Keep 13 schemas and add more | The schemas already use different names for one concept. Each new type adds one more schema. |
+| Keep 13 schemas and add more | The schemas already use different names for one concept. Each new type adds one more schema. The 13 schemas stay only as views of the model. |
+| Retire the 13 schemas in P6 | The owner rejected the retirement (Q2). The views cost little, and a model host can still ask for the smaller schema. |
 | Take RDF and JSON-LD as the model | The core holds only triples. Order, lists, relations with many ends and binary data need patterns. JSON-LD fetches remote contexts, which breaks the network rule of the engine. |
 | Take the Pandoc AST as the model | The kinds are fixed, and the model holds documents only. The manual of Pandoc says that the model is less expressive than many formats. |
 | Take netCDF, HDF5 or Zarr as the model | These models hold arrays well, but they have no graph and no document structure. |
@@ -140,62 +678,134 @@ The example is a sketch for the review. The design names the final fields.
 | Take USD composition | One value can come from many layers. A reader and a model host cannot easily predict a value. The model takes schemas as data from USD, but not composition. |
 | Take MLIR SSA values | The input types of the engine have no control flow. The model takes dialects and lowering from MLIR, but not SSA values. |
 | A directory of files for arrays | A path can escape its folder. One file with offsets has no paths. |
-| Procedural checks in definitions | A procedure in an input is not safe. |
+| Procedural checks or regular expressions in definitions | A procedure in an input is not safe. A regular expression can take exponential time. |
+| One extension slot for unknown fields | After an upgrade, one field has two places. Minor versions keep unknown fields in place (section 9). |
+| Embedded vocabularies hoisted into the outer header | Two fences with the node `pump` need separate id scopes, and one bad fence must not refuse the document (section 11). |
+| A tagged form for 64-bit numbers | A second encoding makes equality hard. One text form for each data type is simpler (section 5). |
+| A compact profile with columns of nodes and edges | A second encoding of one content needs its own equality, references into rows and its own loss paths. The views give the small form (R2-04, Q14). |
+| A critical mark in the name of each later field | A minor version adds only fields that a reader can ignore, or new values of closed lists. A reader thus needs no mark (section 9). |
+| Unicode ids with NFC and a list of refused categories | The categories depend on the Unicode version of the runtime, and look-alike letters still pass. ASCII ids and exact keys close both problems (section 3). |
+| Always lower again and never reuse a stored level | The writer then throws away a layout of the source, such as BPMN DI, and each hand edit of a drawing (section 10). |
+| Transpose column-major CDF values | A reversal of the dimensions holds the same values with no copy, as for FITS (section 7). |
+| A units library | R12 permits no new runtime dependency. A closed table is data (section 6). |
+| Apply the request part of an input document | A document must not choose its own options or engine settings (section 13). |
 
-## The two open points
+## The open points
 
 - **Who writes the model:** the owner decided on 2026-12-17. People, model hosts and tools write the model. Thus the text form must stay readable, and the container form holds large arrays.
 - **A specification apart from the engine:** the owner decided on 2026-12-17. A separate specification does not come before phase P6. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
+- **Lead defaults:** the questions Q3 to Q10 and Q14 to Q20 of the challenge register have lead defaults. This record uses each default. The owner can change each default at the review.
 
 ## Open risks
 
 | Risk | Mitigation |
 |---|---|
-| The definition language grows into a second programming language. | A small JSON definition form with declarative checks only. |
+| The definition language grows into a second programming language. | A closed set of declarative checks and combinators. No procedure and no regular expression. |
 | Too many vocabularies, with no shared words. | Base vocabularies first. A new vocabulary only for words that no base vocabulary has. |
-| The versions of vocabularies drift. | A version for each vocabulary, an upgrade step for each version, and a refusal of an unknown major version. |
-| The text form becomes slow for large content. | The container form for arrays, and limits from the configuration. |
-| A lowering loses meaning. | The higher level stays next to the lower level. |
+| The versions of vocabularies drift. | `MAJOR.MINOR` with `minVersion`, the reader table of section 9, and a refusal of an unknown major version. |
+| The text form becomes large for model hosts. | The 13 views, the container form for arrays, the limits of section 17, and a measured ratio for each input type. |
+| The model of a large accepted source is over `maxModelBytes`. | The write gives `E_LIMIT` that names the key. P1 states the largest source for each type. The other output formats still work. |
+| The ids of elements with no key move after an insertion. | Accepted. An element with a key keeps its id. A diff tool matches elements with no key through their content. |
+| A lowering loses meaning. | The higher level stays next to the lower level. A placeholder and a loss record mark each element with no conversion. |
+| The core freezes before the hard areas are tried. | The second fit check, the risky slice and the pilot come before the core freeze. A core entry with no use before the freeze becomes a reserved name. A kill criterion can stop the work. |
+| The move of the warnings to loss records is large. | Each phase moves the readers that it touches. The `warnings` text stays byte-equal. Each phase issue estimates the files and the mutant rebase. |
 | Some facts of the surveys are not checked. | Each such fact is marked in its survey. The design checks each fact that it uses against a primary source. |
 | The texts of GQL, STEP, PRC and PDF/E are for sale. | The model takes ideas only and copies no text. |
-| The checksum algorithm is open: SHA-256 or CRC32C. | The design chooses. SHA-256 detects more, and CRC32C is faster. |
 
 ## Findings for the engine now
 
-The research found these points in the code. Each point is independent of the model.
+The research and the review found these points in the code. Each point is independent of the model.
 
-- The comment at the top of `src/structure/types.ts` says "twelve schemas". The code has 13.
-- The `gpx` reader drops the time and the elevation of each point and gives no warning (`src/geojson/gpx.ts`). The design leaves the elevation out of the `json` output by intent, but names no warning. The `wkt` reader gives a warning when it drops an extra ordinate.
-- Three schemas hold request options in the content: `map.projection`, `graph.diagram` and `waveform.window`.
+- Three schemas hold request options in the content: `map.projection`, `graph.diagram` and `waveform.window`. The views keep these fields. The model puts the options in the request part.
+- Some readers drop content with no warning (item N2 of the challenge register, issue #281). Examples are the waypoint names of `gpx`, the `<title>` of `html` and the header of binary STL. The `gpx` reader warns for the elevation and the time of each point since PR #279.
+- Some `json` outputs do not record each option that changes the content, for example the `view` option of `touchstone` (item N3, issue #282). `OptionSpec` has no flag that marks such an option.
+- The prototype validator of the fit check is not for reuse. Prototype names and deep nesting crash it (item N8).
+- `dot` to `json` with 3,000 nested subgraphs gives `E_INTERNAL` from the Graphviz WASM. 1,000 nested subgraphs work. The DOT reader has no nesting limit below that depth (item N9, issue #285).
+- The engine design states that the heap limit of a worker does not count WebAssembly memory. The design does not state the same fact for an `ArrayBuffer`. The current readers bound typed arrays through count limits, such as `maxCadFacets` (item N10, issue to come).
 
-## Changes from the fit check
+## The fit check
 
-The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 current schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The owner accepted the 13 changes on 2026-12-17, each with the note of the lead.
+The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 current schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The owner accepted the 13 changes on 2026-12-17, each with the note of the lead. PR #279 mapped three new schema fields, and the check is back at 177 of 177.
 
-| No. | Change | Kind | Recommendation of the lead |
-|---|---|---|---|
-| 1 | `ends` becomes a field of each relation kind. Each end can have properties. | Core | Accept. Also permit a typed reference value in a property, for example a trace that names its axes. The validator checks that each reference names an element. |
-| 2 | `id` is a handle of the document. The identifier of the source is a property `key`. | Core | Accept. |
-| 3 | An array form with no values, for data that the engine does not read. | Core | Accept. The same form serves a lazy read of the container form. |
-| 4 | A field `derived` on the node lists the derived properties. A whole element can be derived. | Core | Accept, with `derived: true` for a whole element. |
-| 5 | An array has an optional unit. | Core | Accept. |
-| 6 | An inline 64-bit whole number is a decimal text. `NaN`, `Infinity` and `-Infinity` are texts. | Rule | Accept. |
-| 7 | An array has an optional validity mask. The closed list of data types has `string` and `bool`. | Core | Accept. |
-| 8 | In a position, only the start line is necessary. | Core | Accept. |
-| 9 | An axis is in scope in the subtree of its parent. A small vector can use a local dimension name. Axes and tables are core forms with core checks. | Core | Accept. |
-| 10 | The request part holds each option that changes the content. | Rule | Accept. This change needs the engine to write three options that it does not write now: `decision` of DMN, `signals` of VCD and `root` of SysML. |
-| 11 | An open slot declares the type of its values. | Rule | Accept. A reader keeps the value type of GraphML and GEXF when the source gives one. |
-| 12 | `chart` becomes a base vocabulary: figure, axis and trace. | Rule | Accept. Five input types use the words. |
-| 13 | The `unit` vocabulary defines units with a factor. A unit or a frame can apply to a whole subtree. | Core | Accept. The frame also holds the FRM concept of the concept matrix. |
+| No. | Change | Section of this record |
+|---|---|---|
+| 1 | `ends` is a field of each relation kind. Each end can have properties. A property can hold a typed reference. | 2, 4 |
+| 2 | `id` is a handle of the document. The identifier of the source is `key`. | 2, 3 |
+| 3 | An array form with no values, for data that the engine does not read. | 7 |
+| 4 | A field `derived` lists the derived names, or is `true` for a whole element. | 12 |
+| 5 | An array has an optional unit. | 7 |
+| 6 | An inline 64-bit whole number is a decimal text. `NaN`, `Infinity` and `-Infinity` are texts. | 5 |
+| 7 | An array has an optional validity mask. The closed list of data types has `string` and `bool`. | 7 |
+| 8 | In a position, only the start is necessary. | 14 |
+| 9 | An axis is in scope in the subtree of its parent. A small vector can use a local dimension name. Axes and tables are core forms. | 7 |
+| 10 | The request part holds each option that changes the content. | 13 |
+| 11 | An open slot declares the type of its values. | 8 |
+| 12 | `chart` is a base vocabulary: figure, axis and trace. | 8 |
+| 13 | The `unit` vocabulary defines units. A unit or a frame can apply to a whole subtree. | 6 |
 
-No current schema holds some parts of the core, so the check did not test them:
-
-- levels and lowering;
-- the container form and its chunk checks;
-- loss records, embedded sources, and definition with use.
-
-Phase P1 must test each one with the prototype on the varied set.
+No current schema holds levels, the container form, loss records, embedded sources or definition with use. The second fit check (P1b) and the risky slice test these parts before the core freeze. A core entry that no step before the freeze uses becomes a reserved name (section 18).
 
 ## Next step
 
-The owner accepted this record. The fit check passed with 13 changes, and the owner accepted each change. Phase P1 starts with the design of the core in the design file, in its own commit.
+The owner signs the kill criterion of the plan before P1 starts. Phase P1 then starts with the design of the core in the design file, in its own commit. After P1, the plan gives this order: the second fit check, the risky slice, the pilot, the go or no-go and the core freeze.
+
+## History
+
+| Date | Event | Sections changed |
+|---|---|---|
+| 2026-12-17 | The owner accepted the record. | All. |
+| 2026-12-17 | The fit check passed with 13 changes, and the owner accepted each change. | 2, 3, 4, 5, 6, 7, 8, 12, 13, 14 (changes 1 to 13). |
+| 2026-12-17 | Round 1 of R1 (issue #278) changed the record. The owner decided Q1, Q2, Q11 and Q12. | See the first table below. |
+| 2026-12-17 | Round 2 of R1 changed the record. The owner decided Q13: the review stops only after a round with zero critical and zero high findings. | See the second table below. |
+
+The sections that round 1 of R1 changed, with the themes of the challenge register:
+
+| Section | Themes |
+|---|---|
+| Summary | R1-15, R1-19, R1-23 |
+| 1. The document and its header | R1-01, R1-18, R1-26 |
+| 2. The element | R1-10, R1-13, R1-14, R1-15 |
+| 3. Names and identity | R1-02, R1-12, R1-13 |
+| 4. Relations, references, definition and use | R1-04, R1-14 |
+| 5. Values, numbers and equality | R1-11 |
+| 6. Units and time | R1-19 |
+| 7. Axes, arrays and tables | R1-05, R1-09, R1-20, R1-21, R1-22 |
+| 8. Vocabularies and the definition language | R1-18 |
+| 9. Versions | R1-01, R1-29 |
+| 10. Levels and lowering | R1-15 |
+| 11. Opaque content, embedded documents and content with effects | R1-06, R1-07 |
+| 12. Derived values | R1-10 |
+| 13. The request part | R1-08, R1-09 |
+| 14. Loss records and positions | R1-10, R1-16, R1-17, R1-26 |
+| 15. The two forms | R1-23, R1-24, R1-25 |
+| 16. API delivery and the 13 schemas as views | R1-24, R1-28, R1-32 |
+| 17. Validation, limits and safety | R1-03, R1-04, R1-05, R1-09 |
+| 18. Reserved forward fields | R1-18, R1-22, R1-23, R1-25, R1-27 |
+| Rejected options, open points, open risks | R1-01, R1-07, R1-11, R1-19, R1-25, R1-29, R1-31, R1-32 |
+| Findings for the engine now | R1-08, R1-17 |
+
+The sections that round 2 of R1 changed, with the themes of the challenge register:
+
+| Section | Themes |
+|---|---|
+| Status, Summary | R2-11, R2-12, R2-13, Q13 |
+| 1. The document and its header | R2-01, R2-07 |
+| 2. The element | R2-07, R2-11, R2-20, R2-22 |
+| 3. Names and identity | R2-02, R2-03, R2-22 |
+| 4. Relations, references, definition and use | R2-02, R2-16, R2-17, R2-21 |
+| 5. Values, numbers and equality | R2-14 |
+| 6. Units and time | R2-12, R2-21 |
+| 7. Axes, arrays and tables | R2-20, R2-22, R2-23 |
+| 8. Vocabularies and the definition language | R2-11, R2-16, R2-19, R2-21, R2-22 |
+| 9. Versions | R2-01, R2-27 |
+| 10. Levels and lowering | R2-07, R2-11 |
+| 11. Opaque content, embedded documents and content with effects | R2-02, R2-06, R2-07, R2-08, R2-09, R2-24 |
+| 12. Derived values | R2-07 |
+| 13. The request part | R2-18 |
+| 14. Loss records, coverage and positions | R2-02, R2-23, R2-24, R2-31 |
+| 15. The two forms | R2-04, R2-13, R2-23 |
+| 16. API delivery and the 13 schemas as views | R2-10, R2-18, R2-35 |
+| 17. Validation, limits and safety | R2-05, R2-06, R2-14, R2-15, R2-16, R2-19, R2-29, R2-30 |
+| 18. Reserved forward fields | R2-01, R2-12, R2-13, R2-27 |
+| Example, rejected options, open points, open risks | R2-01, R2-02, R2-03, R2-04, R2-05, R2-11, R2-23 |
+| Findings for the engine now | R2-05, R2-33 |

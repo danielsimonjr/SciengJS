@@ -982,7 +982,7 @@ This report lists each source file that the map census finds, with a disposition
 | `trials/t4-browser/assets/pinned.js` | (root) | src | orphan | 8 |
 | `trials/t4-browser/measure.mjs` | (root) | src | orphan | 912 |
 | `trials/t7-universal-fit/check.ts` | (root) | src | orphan | 163 |
-| `trials/t7-universal-fit/core.ts` | (root) | src | orphan | 265 |
+| `trials/t7-universal-fit/core.ts` | (root) | src | orphan | 267 |
 | `trials/t7-universal-fit/gen-cad.ts` | (root) | src | orphan | 14 |
 | `trials/t7-universal-fit/gen-opts.ts` | (root) | src | orphan | 33 |
 | `trials/t7-universal-fit/gen.ts` | (root) | src | orphan | 62 |
