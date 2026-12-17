@@ -23,7 +23,7 @@ The first table ranks seventeen features by feasibility. Rank 1 is the most feas
 | 13 | DMN 1.3 decision tables and decision requirements diagrams | `dmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` and `md` | Medium to high. The XML reader of the BPMN stage reads the file; the table drawing is new. | [#213](https://github.com/danielsimonjr/sciengjs/issues/213) |
 | 14 | CMMN 1.1 case diagrams | `cmmn` to `svg`, `png`, `webp`, `jpeg`, `pdf`; later `json` | Medium to low. The XML reader is in the code; the layout of a case plan is new work. | [#214](https://github.com/danielsimonjr/sciengjs/issues/214) |
 | 15 | CDF files: variables as plots | `cdf` to `svg`, `png`, `pdf`, `html`, `json` | Medium to low. Many record kinds, a time encoding of its own and compressed variables. | [#221](https://github.com/danielsimonjr/sciengjs/issues/221) |
-| 16 | USD input | `usda` (a subset), `usdz` that holds it | Low to medium. An own parser of a subset; the binary form `usdc` is out of scope. | [#218](https://github.com/danielsimonjr/sciengjs/issues/218) |
+| 16 | USD input | `usda` (a subset), `usdz` that holds it | Low to medium. An own parser of a subset; the binary form `usdc` is rank 37. | [#218](https://github.com/danielsimonjr/sciengjs/issues/218) |
 | 17 | Modelica models: components and connections | `modelica` to `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` | Low. An own parser of a subset of a full language; no simulation. | [#215](https://github.com/danielsimonjr/sciengjs/issues/215) |
 
 Status on 2026-12-16, not released yet. Ranks 1, 2, 3, 4, 7, 8 and 10 are on `main`. Ranks 5, 6 and 9 are on `main` in part: the issue of each rank names the part that is open. Ranks 11 to 17 have no code.
@@ -50,6 +50,24 @@ The second table holds twelve more formats. Each one reuses a stage that is in t
 | 29 | DXF input: 2D drawings as SVG | `dxf` to `svg`, `png`, `pdf`, `json` | Medium to low. Many entity kinds, blocks and text styles. | [#233](https://github.com/danielsimonjr/sciengjs/issues/233) |
 
 The demand for each format of the second table is an assumption. The engine has 20 input types on `main` and no release of them yet. Each new type adds a reader, a corpus, a mutant list and a review of its limits.
+
+### Binary formats
+
+The third table holds nine binary formats for later work. Each one needs an own reader of bytes, with a check of each offset and size before an array exists. The ranks continue from the second table, and the order inside this table is by feasibility. Ranks 30 to 38 have no code.
+
+| Rank | Feature | Formats | Feasibility | Issue |
+|---|---|---|---|---|
+| 30 | Binary DXF input | `dxf` in its binary form | High. The same groups as the text form, in a binary encoding. | [#246](https://github.com/danielsimonjr/sciengjs/issues/246) |
+| 31 | PLY meshes and point clouds | `ply` to the mesh outputs; point clouds to `html`, `png`, `glb` | Medium to high. A text header, then a table of values. | [#247](https://github.com/danielsimonjr/sciengjs/issues/247) |
+| 32 | FITS tile-compressed images | `fits` units with `ZIMAGE = T` | Medium. Rice and GZIP tiles in the heap of a binary table. | [#248](https://github.com/danielsimonjr/sciengjs/issues/248) |
+| 33 | CDF: version 2 files and the other compressions | `cdf` version 2; RLE, Huffman and whole-file compression | Medium to low. Each compression is an own decoder. | [#249](https://github.com/danielsimonjr/sciengjs/issues/249) |
+| 34 | netCDF classic files: variables as plots | `netcdf` (CDF-1, CDF-2, CDF-5) to plots, images and `json` | Medium to high. A short public specification. | [#250](https://github.com/danielsimonjr/sciengjs/issues/250) |
+| 35 | DICOM images | `dicom` to `png`, `webp`, `jpeg`, `json` | Medium for uncompressed images. JPEG forms need a dependency. | [#251](https://github.com/danielsimonjr/sciengjs/issues/251) |
+| 36 | LAS point clouds | `las` to `html`, `png`, `glb`, `json` | Medium. Fixed records; LAZ is out of scope. | [#252](https://github.com/danielsimonjr/sciengjs/issues/252) |
+| 37 | Binary USD (usdc crate files) | `usdc`, and `usdc` layers in `usdz` | Low. No public specification; LZ4 and an own integer compression. | [#253](https://github.com/danielsimonjr/sciengjs/issues/253) |
+| 38 | HDF5 and netCDF-4 files | `hdf5`, `netcdf4` to plots, images and `json` | Low. B-trees, heaps and filters; a decision of the owner first. | [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
+
+Ranks 30, 32, 33 and 37 extend a reader of an earlier rank. Rank 36 uses the point clouds of rank 31. Ranks 35, 37 and 38 each start with a record of the demand. Rank 38 also starts with a decision of the owner, because a WASM build of the HDF5 library is a new runtime dependency.
 
 ## Implemented
 
