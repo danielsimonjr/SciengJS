@@ -1,0 +1,1860 @@
+{
+  "mutants": [
+    {
+      "id": "mf-1",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\";",
+      "replacement": "\"http://schemas.microsoft.com/3dmanufacturing/core/2015/03\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-2",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "\"http://schemas.microsoft.com/3dmanufacturing/production/2015/06\";",
+      "replacement": "\"http://schemas.microsoft.com/3dmanufacturing/production/2015/07\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-3",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const XML_NAMESPACE = \"http://www.w3.org/XML/1998/namespace\";",
+      "replacement": "const XML_NAMESPACE = \"http://www.w3.org/XML/1998/namespaces\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-4",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "micron: 0.001,",
+      "replacement": "micron: 0.01,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-5",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "millimeter: 1,",
+      "replacement": "millimeter: 2,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-6",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "centimeter: 10,",
+      "replacement": "centimeter: 100,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-7",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "inch: 25.4,",
+      "replacement": "inch: 25,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-8",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "foot: 304.8,",
+      "replacement": "foot: 300,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-9",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "meter: 1000 }",
+      "replacement": "meter: 100 }",
+      "equivalent": null
+    },
+    {
+      "id": "mf-10",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "new Set([\"model\", \"solidsupport\", \"support\", \"surface\", \"other\"]);",
+      "replacement": "new Set([\"model\", \"solidsupport\", \"support\", \"surface\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-11",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "new Set([\"model\", \"solidsupport\", \"support\", \"surface\", \"other\"]);",
+      "replacement": "new Set([\"model\", \"solidsupport\", \"surface\", \"other\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-12",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "new Set([\"model\", \"solidsupport\", \"support\", \"surface\", \"other\"]);",
+      "replacement": "new Set([\"model\", \"support\", \"surface\", \"other\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-13",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "new Set([\"model\", \"solidsupport\", \"support\", \"surface\", \"other\"]);",
+      "replacement": "new Set([\"model\", \"solidsupport\", \"support\", \"other\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-14",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const DEFAULT_NAME = \"model\";",
+      "replacement": "const DEFAULT_NAME = \"mesh\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-15",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const FIRST_ROOM = 256;",
+      "replacement": "const FIRST_ROOM = 1;",
+      "equivalent": "The first room is only the first length of each array. The arrays grow to the needed length, and each mesh is a slice of the used part, so each first room of 1 or more gives the same meshes."
+    },
+    {
+      "id": "mf-16",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "export const MAX_3MF_COPIES = 65536;",
+      "replacement": "export const MAX_3MF_COPIES = 65537;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-17",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const NUMBER = /^[+-]?(?:",
+      "replacement": "const NUMBER = /^(?:",
+      "equivalent": null
+    },
+    {
+      "id": "mf-18",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
+      "replacement": "(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE]",
+      "equivalent": null
+    },
+    {
+      "id": "mf-19",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
+      "replacement": "(?:\\d+(?:\\.\\d*)?)(?:[eE]",
+      "equivalent": null
+    },
+    {
+      "id": "mf-20",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[e][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-21",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-22",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const NUMBER = /^[+-]?",
+      "replacement": "const NUMBER = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "mf-23",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const INDEX = /^\\d+$/;",
+      "replacement": "const INDEX = /^\\d+/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-24",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const INDEX = /^\\d+$/;",
+      "replacement": "const INDEX = /\\d+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-25",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/;",
+      "replacement": "([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-26",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/;",
+      "replacement": "([0-9a-fA-F]{2})$/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-27",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/;",
+      "replacement": "([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?/;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-28",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const COLOUR = /^#(",
+      "replacement": "const COLOUR = /^#?(",
+      "equivalent": null
+    },
+    {
+      "id": "mf-29",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "let sum = row === 3 ? second[9 + column]! : 0;",
+      "replacement": "let sum = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-30",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "sum += first[3 * row + k]! * second[3 * k + column]!;",
+      "replacement": "sum += first[3 * row + k]! * second[3 * column + k]!;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-31",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "sum += first[3 * row + k]! * second[3 * k + column]!;",
+      "replacement": "sum += first[3 * k + row]! * second[3 * k + column]!;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-32",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "for (let row = 0; row < 4; row++) {",
+      "replacement": "for (let row = 0; row < 3; row++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-33",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "return m[0]! * (m[4]! * m[8]! - m[5]! * m[7]!) - m[1]!",
+      "replacement": "return -m[0]! * (m[4]! * m[8]! - m[5]! * m[7]!) - m[1]!",
+      "equivalent": null
+    },
+    {
+      "id": "mf-34",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "- m[1]! * (m[3]! * m[8]! - m[5]! * m[6]!) +",
+      "replacement": "+ m[1]! * (m[3]! * m[8]! - m[5]! * m[6]!) +",
+      "equivalent": null
+    },
+    {
+      "id": "mf-35",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "+ m[2]! * (m[3]! * m[7]! - m[4]! * m[6]!);",
+      "replacement": "- m[2]! * (m[3]! * m[7]! - m[4]! * m[6]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-36",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "(m[4]! * m[8]! - m[5]! * m[7]!)",
+      "replacement": "(m[4]! * m[8]! + m[5]! * m[7]!)",
+      "equivalent": null
+    },
+    {
+      "id": "mf-37",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "text.length > MAX_SHOWN ?",
+      "replacement": "text.length < MAX_SHOWN ?",
+      "equivalent": null
+    },
+    {
+      "id": "mf-38",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const maxVertices = 3 * maxFacets;",
+      "replacement": "const maxVertices = 2 * maxFacets;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-39",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const maxVertices = 3 * maxFacets;",
+      "replacement": "const maxVertices = 4 * maxFacets;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-40",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (value === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute ${name}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-41",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const number = INDEX.test(value) ? Number(value) : NaN;\n    if (!Number.isSafeInteger(number)) throw",
+      "replacement": "const number = INDEX.test(value) ? Number(value) : NaN;\n    if (!Number.isInteger(number)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-42",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    need(element, name);\n    return index(element, name)!;",
+      "replacement": "    return index(element, name)!;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-43",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (!Number.isFinite(Math.fround(number))) throw",
+      "replacement": "if (!Number.isFinite(number)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-44",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (value === undefined) return IDENTITY;\n    const words = value.trim().split(/ +/);",
+      "replacement": "    if (value === undefined) return IDENTITY;\n    const words = value.split(/ +/);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-45",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (numbers.length !== 12 || !numbers.every(Number.isFinite)) {",
+      "replacement": "if (!numbers.every(Number.isFinite)) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-46",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (numbers.length !== 12 || !numbers.every(Number.isFinite)) {",
+      "replacement": "if (numbers.length !== 12) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-47",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (numbers.length !== 12 || !numbers.every(Number.isFinite)) {",
+      "replacement": "if (numbers.length < 12 || !numbers.every(Number.isFinite)) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-48",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (allVertices >= maxVertices) {",
+      "replacement": "    if (allVertices > maxVertices) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-49",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "vertices[3 * vertexCount + 1] = coordinate(element, \"y\");",
+      "replacement": "vertices[3 * vertexCount + 1] = coordinate(element, \"x\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-50",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "vertices[3 * vertexCount + 2] = coordinate(element, \"z\");",
+      "replacement": "vertices[3 * vertexCount + 2] = coordinate(element, \"y\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-51",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    vertexCount += 1;\n    allVertices += 1;",
+      "replacement": "    vertexCount += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-52",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    vertexCount += 1;\n    allVertices += 1;",
+      "replacement": "    allVertices += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-53",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (allTriangles >= maxFacets) throw",
+      "replacement": "if (allTriangles > maxFacets) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-54",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (vertex >= vertexCount) throw",
+      "replacement": "if (vertex > vertexCount) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-55",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "indices[3 * triangleCount + k] = vertex;",
+      "replacement": "indices[3 * triangleCount] = vertex;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-56",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if ((p2 !== undefined && p2 !== p1) || (p3 !== undefined && p3 !== p1)) ignoredProperty = true;",
+      "replacement": "if (p3 !== undefined && p3 !== p1) ignoredProperty = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-57",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if ((p2 !== undefined && p2 !== p1) || (p3 !== undefined && p3 !== p1)) ignoredProperty = true;",
+      "replacement": "if (p2 !== undefined && p2 !== p1) ignoredProperty = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-58",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if ((p2 !== undefined && p2 !== p1) || (p3 !== undefined && p3 !== p1)) ignoredProperty = true;",
+      "replacement": "if (p2 !== p1 || (p3 !== undefined && p3 !== p1)) ignoredProperty = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-59",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if ((p2 !== undefined && p2 !== p1) || (p3 !== undefined && p3 !== p1)) ignoredProperty = true;",
+      "replacement": "if ((p2 !== undefined && p2 !== p1) || p3 !== p1) ignoredProperty = true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-60",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (pid !== undefined || p1 !== undefined) {",
+      "replacement": "if (pid !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-61",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (pid !== undefined || p1 !== undefined) {",
+      "replacement": "if (p1 !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-62",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const key = `${pid ?? \"\"}/${p1 ?? \"\"}`;",
+      "replacement": "const key = `${pid ?? \"\"}`;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-63",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const key = `${pid ?? \"\"}/${p1 ?? \"\"}`;",
+      "replacement": "const key = `${p1 ?? \"\"}`;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-64",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "propertyTable.push({ pid, index: p1 });",
+      "replacement": "propertyTable.push({ pid, index: undefined });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-65",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      } else number = known;",
+      "replacement": "      }",
+      "equivalent": null
+    },
+    {
+      "id": "mf-66",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    properties[triangleCount] = number;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-67",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (!firstUse.has(number)) firstUse.set(number, element.offset);",
+      "replacement": "firstUse.set(number, element.offset);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-68",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    triangleCount += 1;\n    allTriangles += 1;",
+      "replacement": "    triangleCount += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-69",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    triangleCount += 1;\n    allTriangles += 1;",
+      "replacement": "    allTriangles += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-70",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      foreign.add(element.namespace);\n      return true;",
+      "replacement": "      return true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-71",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      foreign.add(element.namespace);\n      return true;",
+      "replacement": "      foreign.add(element.namespace);\n      return false;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-72",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);",
+      "replacement": "if (attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-73",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);",
+      "replacement": "if (attribute.namespace !== \"\") foreign.add(attribute.namespace);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-74",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "element.local === local && element.namespace === THREEMF_CORE_NAMESPACE;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-75",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    noteAttributes(element);\n    switch",
+      "replacement": "    switch",
+      "equivalent": null
+    },
+    {
+      "id": "mf-76",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (!inCore(parent, \"vertices\")) return false;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-77",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (!inCore(parent, \"triangles\")) return false;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-78",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        takeVertex(element);\n        return true;",
+      "replacement": "        takeVertex(element);\n        return false;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-79",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        takeTriangle(element);\n        return true;",
+      "replacement": "        takeTriangle(element);\n        return false;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-80",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (!inCore(parent, \"mesh\")) throw fail(element.offset, \"the vertices element of the 3mf model is not in a mesh\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-81",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (verticesClosed) throw fail(element.offset, \"a mesh of the 3mf model has two vertices elements\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-82",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        verticesClosed = true;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-83",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (!inCore(parent, \"mesh\")) throw fail(element.offset, \"the triangles element of the 3mf model is not in a mesh\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-84",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (trianglesClosed) throw fail(element.offset, \"a mesh of the 3mf model has two triangles elements\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-85",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        trianglesClosed = true;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-86",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (!inCore(parent, \"object\")) throw fail(element.offset, \"the mesh element of the 3mf model is not in an object\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-87",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions: vertices.slice(0, 3 * vertexCount),",
+      "replacement": "positions: vertices.slice(0),",
+      "equivalent": null
+    },
+    {
+      "id": "mf-88",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "indices: indices.slice(0, 3 * triangleCount),",
+      "replacement": "indices: indices.slice(0),",
+      "equivalent": null
+    },
+    {
+      "id": "mf-89",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "properties: properties.slice(0, triangleCount),",
+      "replacement": "properties: properties.slice(0),",
+      "equivalent": null
+    },
+    {
+      "id": "mf-90",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        vertexCount = 0;\n        triangleCount = 0;",
+      "replacement": "        triangleCount = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-91",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        vertexCount = 0;\n        triangleCount = 0;",
+      "replacement": "        vertexCount = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-92",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        firstUse = new Map();\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-93",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        verticesClosed = false;\n        trianglesClosed = false;",
+      "replacement": "        trianglesClosed = false;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-94",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        verticesClosed = false;\n        trianglesClosed = false;",
+      "replacement": "        verticesClosed = false;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-95",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      case \"metadata\":\n      case \"metadatagroup\":\n        return true;",
+      "replacement": "      case \"metadata\":\n        return true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-96",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      case \"metadata\":\n      case \"metadatagroup\":\n        return true;",
+      "replacement": "      case \"metadatagroup\":\n        return true;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-97",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "readXml(source, { take, skipBlankText: true });",
+      "replacement": "readXml(source, { take, skipBlankText: false });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-98",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "readXml(source, { take, skipBlankText: true });",
+      "replacement": "readXml(source, { skipBlankText: true });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-99",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "  noteAttributes(root);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-100",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "xmlAttribute(root, \"unit\") ?? \"millimeter\";",
+      "replacement": "xmlAttribute(root, \"unit\") ?? \"inch\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-101",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (!Object.hasOwn(UNIT_MM, unitName)) {",
+      "replacement": "if (!(unitName in UNIT_MM)) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-102",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const required = (xmlAttribute(root, \"requiredextensions\") ?? \"\").trim();",
+      "replacement": "const required = xmlAttribute(root, \"requiredextensions\") ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-103",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "  if (required !== \"\") throw error(\"E_UNSUPPORTED\", root.offset,",
+      "replacement": "  if (required !== \"\") throw error(\"E_INPUT\", root.offset,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-104",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const path = xmlAttribute(element, \"path\", PRODUCTION_NAMESPACE);",
+      "replacement": "const path = xmlAttribute(element, \"path\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-105",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "throw error(\"E_UNSUPPORTED\", element.offset, `the ${element.local} of the 3mf model names an object in the part",
+      "replacement": "throw error(\"E_INPUT\", element.offset, `the ${element.local} of the 3mf model names an object in the part",
+      "equivalent": null
+    },
+    {
+      "id": "mf-106",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "list.push({ color: [Number.parseInt(match[1]!, 16) / 255, Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255],",
+      "replacement": "list.push({ color: [Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255],",
+      "equivalent": null
+    },
+    {
+      "id": "mf-107",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "list.push({ color: [Number.parseInt(match[1]!, 16) / 255, Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255],",
+      "replacement": "list.push({ color: [Number.parseInt(match[1]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255],",
+      "equivalent": null
+    },
+    {
+      "id": "mf-108",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "list.push({ color: [Number.parseInt(match[1]!, 16) / 255, Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255],",
+      "replacement": "list.push({ color: [Number.parseInt(match[1]!, 16) / 255, Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[1]!, 16) / 255],",
+      "equivalent": null
+    },
+    {
+      "id": "mf-109",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "list.push({ color: [Number.parseInt(match[1]!, 16) / 255, Number.parseInt(match[2]!, 16) / 255, Number.parseInt(match[3]!, 16) / 255],",
+      "replacement": "list.push({ color: [Number.parseInt(match[1]!, 16) / 256, Number.parseInt(match[2]!, 16) / 256, Number.parseInt(match[3]!, 16) / 256],",
+      "equivalent": null
+    },
+    {
+      "id": "mf-110",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const name = (xmlAttribute(base, \"name\") ?? \"\").slice(0, MESH_NAME_MAX);",
+      "replacement": "const name = xmlAttribute(base, \"name\") ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-111",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "name: name === \"\" ? undefined : name });",
+      "replacement": "name });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-112",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (objects.has(id)) throw fail(resource.offset, `the 3mf model has two objects with the id ${id}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-113",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const type = xmlAttribute(resource, \"type\") ?? \"model\";",
+      "replacement": "const type = xmlAttribute(resource, \"type\") ?? \"Model\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-114",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (content.length !== 1) throw",
+      "replacement": "if (content.length > 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-115",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (content.length !== 1) throw",
+      "replacement": "if (content.length < 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-116",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "            checkPath(component);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-117",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "components.push({ objectid: needIndex(component, \"objectid\"), transform: transformOf(component), element: component });",
+      "replacement": "components.push({ objectid: needIndex(component, \"objectid\"), transform: IDENTITY, element: component });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-118",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const name = (xmlAttribute(resource, \"name\") ?? \"\").slice(0, MESH_NAME_MAX);",
+      "replacement": "const name = xmlAttribute(resource, \"name\") ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-119",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "name: name === \"\" ? DEFAULT_NAME : name,",
+      "replacement": "name,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-120",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      if (property.pid === undefined) return null;\n      if (property.index === undefined) throw fail(offset, `${who} has a pid and no property index`);\n",
+      "replacement": "      if (property.pid === undefined) return null;\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-121",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      if (list === undefined) {\n        ignoredProperty = true;\n        return null;",
+      "replacement": "      if (list === undefined) {\n        return null;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-122",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (property.index >= list.length) throw",
+      "replacement": "if (property.index > list.length) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-123",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    baseOf(fallback, object.element.offset, label);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-124",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "baseOf({ pid: property.pid ?? fallback.pid, index: property.index ?? fallback.index }, offset,",
+      "replacement": "baseOf({ pid: property.pid, index: property.index ?? fallback.index }, offset,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-125",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "baseOf({ pid: property.pid ?? fallback.pid, index: property.index ?? fallback.index }, offset,",
+      "replacement": "baseOf({ pid: property.pid ?? fallback.pid, index: property.index }, offset,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-126",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (open !== undefined && open.style === style) {",
+      "replacement": "if (open !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-127",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        open.face.last = t;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-128",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "const face: CadFace = { first: t, last: t, color: style === null ? null : style.color };",
+      "replacement": "const face: CadFace = { first: t, last: t, color: null };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-129",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      if (style?.name !== undefined) face.name = style.name;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-130",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        if (child === undefined) throw fail(component.element.offset, `the component of the 3mf model names the object ${component.objectid}; the model has no such object`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-131",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      object.copies = 1;\n",
+      "replacement": "      object.copies = 0;\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-132",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "object.triangles = object.mesh === undefined ? 0 : object.mesh.indices.length / 3;",
+      "replacement": "object.triangles = object.mesh === undefined ? 0 : object.mesh.indices.length;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-133",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "object.vertices = object.mesh === undefined ? 0 : object.mesh.positions.length / 3;",
+      "replacement": "object.vertices = object.mesh === undefined ? 0 : object.mesh.positions.length;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-134",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "object.copies = capped(object.copies + child.copies);",
+      "replacement": "object.copies = capped(child.copies);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-135",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "object.triangles = capped(object.triangles + child.triangles);",
+      "replacement": "object.triangles = capped(child.triangles);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-136",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "object.vertices = capped(object.vertices + child.vertices);",
+      "replacement": "object.vertices = capped(child.vertices);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-137",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "object.depth = Math.max(object.depth, child.depth + 1);",
+      "replacement": "object.depth = Math.max(object.depth, child.depth);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-138",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      if (object.depth > MAX_NESTING) {",
+      "replacement": "      if (object.depth >= MAX_NESTING) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-139",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "      object.state = 2;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-140",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "  if (build === undefined) throw fail(root.offset, \"the 3mf model has no build element\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-141",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    checkPath(item);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-142",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (object === undefined) throw fail(item.offset, `the item of the 3mf model names the object ${objectid}; the model has no such object`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-143",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "items.push({ object, transform: transformOf(item) });",
+      "replacement": "items.push({ object, transform: IDENTITY });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-144",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "copies = capped(copies + object.copies);",
+      "replacement": "copies = capped(object.copies);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-145",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "triangles = capped(triangles + object.triangles);",
+      "replacement": "triangles = capped(object.triangles);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-146",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "vertexSum = capped(vertexSum + object.vertices);",
+      "replacement": "vertexSum = capped(object.vertices);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-147",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (copies > maxCopies) throw",
+      "replacement": "if (copies >= maxCopies) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-148",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "if (triangles > maxFacets) throw",
+      "replacement": "if (triangles >= maxFacets) throw",
+      "equivalent": null
+    },
+    {
+      "id": "mf-149",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "  if (vertexSum > maxVertices) {",
+      "replacement": "  if (vertexSum >= maxVertices) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-150",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (mesh.indices.length === 0) return;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-151",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions[v] = (x * m[0]! + y * m[3]! + z * m[6]! + m[9]!) * unit;",
+      "replacement": "positions[v] = (x * m[0]! + y * m[1]! + z * m[6]! + m[9]!) * unit;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-152",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions[v] = (x * m[0]! + y * m[3]! + z * m[6]! + m[9]!) * unit;",
+      "replacement": "positions[v] = x * m[0]! + y * m[3]! + z * m[6]! + m[9]!;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-153",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions[v + 1] = (x * m[1]! + y * m[4]! + z * m[7]! + m[10]!) * unit;",
+      "replacement": "positions[v + 1] = (x * m[1]! + y * m[4]! + z * m[5]! + m[10]!) * unit;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-154",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions[v + 1] = (x * m[1]! + y * m[4]! + z * m[7]! + m[10]!) * unit;",
+      "replacement": "positions[v + 1] = (x * m[1]! + y * m[4]! + z * m[7]! + m[10]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-155",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions[v + 2] = (x * m[2]! + y * m[5]! + z * m[8]! + m[11]!) * unit;",
+      "replacement": "positions[v + 2] = (x * m[6]! + y * m[5]! + z * m[8]! + m[11]!) * unit;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-156",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "positions[v + 2] = (x * m[2]! + y * m[5]! + z * m[8]! + m[11]!) * unit;",
+      "replacement": "positions[v + 2] = (x * m[2]! + y * m[5]! + z * m[8]! + m[11]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-157",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (!finite) {\n",
+      "replacement": "    if (!finite && false) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-158",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "finite &&= Number.isFinite(positions[v]!) && Number.isFinite(positions[v + 1]!) && Number.isFinite(positions[v + 2]!);",
+      "replacement": "finite &&= Number.isFinite(positions[v + 1]!) && Number.isFinite(positions[v + 2]!);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-159",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "    if (determinant(m) < 0) {",
+      "replacement": "    if (determinant(m) > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-160",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "        copy[t + 2] = second;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-161",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "faces: object.faces.map((face) => ({ ...face })) });",
+      "replacement": "faces: object.faces });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-162",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "for (let k = object.components.length - 1; k >= 0; k--) {",
+      "replacement": "for (let k = 0; k < object.components.length; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-163",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "transform: compose(component.transform, transform) });",
+      "replacement": "transform: compose(transform, component.transform) });",
+      "equivalent": null
+    },
+    {
+      "id": "mf-164",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "  const warnings = [...document.warnings];\n  for (const namespace of foreign) {",
+      "replacement": "  const warnings: string[] = [];\n  for (const namespace of foreign) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-165",
+      "file": "src/mesh/threemf-model.ts",
+      "test": "test/unit/mesh-3mf-model.test.ts",
+      "original": "  if (ignoredProperty) warnings.push(THREEMF_PROPERTY_WARNING);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-166",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "maxModelBytes: 268435456,",
+      "replacement": "maxModelBytes: 268435457,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-167",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "maxSmallPartBytes: 1048576,",
+      "replacement": "maxSmallPartBytes: 1048577,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-168",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const CONTENT_TYPES_PART = \"[Content_Types].xml\";",
+      "replacement": "const CONTENT_TYPES_PART = \"[Content_Types].XML\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-169",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const RELATIONSHIPS_PART = \"_rels/.rels\";",
+      "replacement": "const RELATIONSHIPS_PART = \"_rels/.rel\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-170",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const DEFAULT_MODEL_PART = \"3D/3dmodel.model\";",
+      "replacement": "const DEFAULT_MODEL_PART = \"3D/model.model\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-171",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "\"http://schemas.openxmlformats.org/package/2006/content-types\";",
+      "replacement": "\"http://schemas.openxmlformats.org/package/2006/content-type\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-172",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const RELATIONSHIPS_NAMESPACE = \"http://schemas.openxmlformats.org/package/2006/relationships\";",
+      "replacement": "const RELATIONSHIPS_NAMESPACE = \"http://schemas.openxmlformats.org/package/2006/relationship\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-173",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const MODEL_RELATIONSHIP = \"http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel\";",
+      "replacement": "const MODEL_RELATIONSHIP = \"http://schemas.microsoft.com/3dmanufacturing/2013/01/model\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-174",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const MODEL_CONTENT_TYPE = \"application/vnd.ms-package.3dmanufacturing-3dmodel+xml\";",
+      "replacement": "const MODEL_CONTENT_TYPE = \"application/vnd.ms-package.3dmanufacturing-3dmodel\";",
+      "equivalent": null
+    },
+    {
+      "id": "mf-175",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "readZipDirectory(bytes, limits);",
+      "replacement": "readZipDirectory(bytes);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-176",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "return new TextDecoder(\"utf-8\", { fatal: true }).decode(data);",
+      "replacement": "return new TextDecoder(\"utf-8\", { fatal: false }).decode(data);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-177",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const text = textOf(name, limits.maxSmallPartBytes);",
+      "replacement": "const text = textOf(name, limits.maxModelBytes);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-178",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "if (error instanceof RenderError) throw new RenderError(error.code, `the part ${name} of the 3mf file: ${error.message}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-179",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "if (root.local !== local || root.namespace !== namespace) {",
+      "replacement": "if (root.namespace !== namespace) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-180",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "if (root.local !== local || root.namespace !== namespace) {",
+      "replacement": "if (root.local !== local) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-181",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "  if (!directory.entries.has(CONTENT_TYPES_PART)) throw input(`the 3mf file has no part ${CONTENT_TYPES_PART}; the file is not a 3MF package`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-182",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "(child) => child.local === \"Relationship\" && child.namespace === RELATIONSHIPS_NAMESPACE && xmlAttribute(child, \"Type\") === MODEL_RELATIONSHIP,",
+      "replacement": "(child) => child.local === \"Relationship\" && xmlAttribute(child, \"Type\") === MODEL_RELATIONSHIP,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-183",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "(child) => child.local === \"Relationship\" && child.namespace === RELATIONSHIPS_NAMESPACE && xmlAttribute(child, \"Type\") === MODEL_RELATIONSHIP,",
+      "replacement": "(child) => child.local === \"Relationship\" && child.namespace === RELATIONSHIPS_NAMESPACE,",
+      "equivalent": null
+    },
+    {
+      "id": "mf-184",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "      if (xmlAttribute(relationship, \"TargetMode\") === \"External\") throw input(`${where} has an external target; the reader reads no file outside the package`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-185",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "      if (target === undefined) throw input(`${where} has no Target`);\n",
+      "replacement": "      if (target === undefined) return { meshes: [], warnings };\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-186",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "modelPart = target.startsWith(\"/\") ? target.slice(1) : target;",
+      "replacement": "modelPart = target.slice(1);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-187",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "modelPart = target.startsWith(\"/\") ? target.slice(1) : target;",
+      "replacement": "modelPart = target;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-188",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "      if (!directory.entries.has(modelPart)) throw input(`the 3mf file has no part ${shown(modelPart)}, which ${RELATIONSHIPS_PART} names as the 3D model part`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-189",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "    warnings.push(THREEMF_FALLBACK_WARNING);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-190",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "    if (!directory.entries.has(modelPart)) throw input(`the 3mf file has no part ${shown(modelPart)}; the file has no 3D model part`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-191",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const lastSegment = modelPart.slice(modelPart.lastIndexOf(\"/\") + 1);",
+      "replacement": "const lastSegment = modelPart;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-192",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "lastSegment.slice(dot + 1).toLowerCase();",
+      "replacement": "lastSegment.slice(dot + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-193",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "xmlAttribute(child, \"Extension\")?.toLowerCase() === extension);",
+      "replacement": "xmlAttribute(child, \"Extension\") === extension);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-194",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "child.local === \"Override\" && xmlAttribute(child, \"PartName\") === `/${modelPart}`);",
+      "replacement": "child.local === \"Override\");",
+      "equivalent": null
+    },
+    {
+      "id": "mf-195",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const declared = override ?? byDefault;",
+      "replacement": "const declared = byDefault ?? override;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-196",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "const declared = override ?? byDefault;",
+      "replacement": "const declared = byDefault;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-197",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "if (contentType?.toLowerCase() !== MODEL_CONTENT_TYPE) {",
+      "replacement": "if (contentType !== MODEL_CONTENT_TYPE) {",
+      "equivalent": null
+    },
+    {
+      "id": "mf-198",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "read3mfModel(textOf(modelPart, limits.maxModelBytes), maxFacets, limits.maxCopies);",
+      "replacement": "read3mfModel(textOf(modelPart, limits.maxSmallPartBytes), maxFacets, limits.maxCopies);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-199",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "read3mfModel(textOf(modelPart, limits.maxModelBytes), maxFacets, limits.maxCopies);",
+      "replacement": "read3mfModel(textOf(modelPart, limits.maxModelBytes), maxFacets);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-200",
+      "file": "src/mesh/read-3mf.ts",
+      "test": "test/unit/mesh-read-3mf.test.ts",
+      "original": "warnings: [...warnings, ...model.warnings] };",
+      "replacement": "warnings: [...warnings] };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-201",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "if (parent === undefined || options.take === undefined || !options.take(element, parent)) return;",
+      "replacement": "if (parent === undefined || options.take === undefined || options.take(element, parent)) return;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-202",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "    parent.children.pop();\n    elements -= 1;",
+      "replacement": "    elements -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-203",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "    parent.children.pop();\n    elements -= 1;",
+      "replacement": "    parent.children.pop();",
+      "equivalent": null
+    },
+    {
+      "id": "mf-204",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "    if (empty) closed(element);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-205",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "    closed(open.element);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-206",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "if (options.skipBlankText === true && skipSpace(at) >= to) return to;",
+      "replacement": "if (skipSpace(at) >= to) return to;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-207",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "if (options.skipBlankText === true && skipSpace(at) >= to) return to;",
+      "replacement": "if (options.skipBlankText === true && skipSpace(at) > to) return to;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-208",
+      "file": "src/xml/strict.ts",
+      "test": "test/unit/xml-take.test.ts",
+      "original": "if (options.skipBlankText === true && skipSpace(at) >= to) return to;",
+      "replacement": "if (options.skipBlankText === true) return to;",
+      "equivalent": null
+    },
+    {
+      "id": "mf-209",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "    if (typeof source !== \"string\") throw new RenderError(\"E_INPUT\", \"obj takes text, not bytes\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-210",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  if (!(source instanceof Uint8Array)) throw new RenderError(\"E_INPUT\", \"3mf takes bytes, not text\");\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-211",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "    if (option !== undefined) throw new RenderError(\"E_INPUT\", `${request.type} takes no option ${option}`);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-212",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "    warnings.push(...file.warnings);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-213",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "const file = readWarningFile(request.type, request.source, request.settings.maxCadFacets);",
+      "replacement": "const file = readWarningFile(request.type, request.source, 2000000);",
+      "equivalent": null
+    },
+    {
+      "id": "mf-214",
+      "file": "src/mesh/backend-glb.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "return { bytes: writeGlb(meshes, request.format), ...(warnings.length === 0 ? {} : { warnings }) };",
+      "replacement": "return { bytes: writeGlb(meshes, request.format) };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-215",
+      "file": "src/mesh/backend-stl.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "const warnings = [...fromReader, ...(colored ? [\"stl holds no colour; the colours of the model are dropped\"] : [])];",
+      "replacement": "const warnings = [...(colored ? [\"stl holds no colour; the colours of the model are dropped\"] : [])];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-216",
+      "file": "src/mesh/backend-stl.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "const warnings = [...fromReader, ...(colored ? [\"stl holds no colour; the colours of the model are dropped\"] : [])];",
+      "replacement": "const warnings = [...(colored ? [\"stl holds no colour; the colours of the model are dropped\"] : []), ...fromReader];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-217",
+      "file": "src/mesh/backend-usda.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  const meshes = await readMeshes(request, deps, warnings);\n  const unit",
+      "replacement": "  const meshes = await readMeshes(request, deps);\n  const unit",
+      "equivalent": null
+    },
+    {
+      "id": "mf-218",
+      "file": "src/mesh/backend-dxf.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "const warnings = [...fromReader, ...(colored",
+      "replacement": "const warnings = [...(colored",
+      "equivalent": null
+    },
+    {
+      "id": "mf-219",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "title, warnings };",
+      "replacement": "title, warnings: [] };",
+      "equivalent": null
+    },
+    {
+      "id": "mf-220",
+      "file": "src/mesh/backend-pdf.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  const warnings: string[] = [...fromReader];",
+      "replacement": "  const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-221",
+      "file": "src/types.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"fits\"];",
+      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"fits\"];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-222",
+      "file": "src/types.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"fits\"];",
+      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"fits\", \"obj\"];",
+      "equivalent": null
+    },
+    {
+      "id": "mf-223",
+      "file": "src/pairs.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  { type: \"obj\", format: \"stl\", stage: \"mesh\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-224",
+      "file": "src/pairs.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  { type: \"3mf\", format: \"usdz\", stage: \"mesh\" },\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-225",
+      "file": "src/pairs.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  { type: \"3mf\", format: \"pdf\", stage: \"browser\" },\n",
+      "replacement": "  { type: \"3mf\", format: \"pdf\", stage: \"mesh\" },\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-226",
+      "file": "src/registry.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "\"obj:stl\": { backend: \"mesh/obj+stl\", moduleUrl: backendUrl(\"mesh/backend-stl\") },",
+      "replacement": "\"obj:stl\": { backend: \"mesh/obj+stl\", moduleUrl: backendUrl(\"mesh/backend-glb\") },",
+      "equivalent": null
+    },
+    {
+      "id": "mf-227",
+      "file": "src/registry.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "\"3mf:glb\": { backend: \"mesh/3mf+glb\", moduleUrl: backendUrl(\"mesh/backend-glb\") },",
+      "replacement": "\"3mf:glb\": { backend: \"mesh/3mf+glb\", moduleUrl: backendUrl(\"mesh/backend-stl\") },",
+      "equivalent": null
+    },
+    {
+      "id": "mf-228",
+      "file": "src/registry.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "\"3mf:webp\": { backend: \"mesh/3mf+viewer+browser/chromium\", moduleUrl: backendUrl(\"mesh/backend-png\") },",
+      "replacement": "\"3mf:webp\": { backend: \"mesh/3mf+viewer+browser/chromium\", moduleUrl: backendUrl(\"mesh/backend-html\") },",
+      "equivalent": null
+    },
+    {
+      "id": "mf-229",
+      "file": "src/options.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  \"obj:dxf\": { z: Z },\n",
+      "replacement": "  \"obj:dxf\": NONE,\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-230",
+      "file": "src/options.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "  \"3mf:svg\": DRAWING,\n",
+      "replacement": "  \"3mf:svg\": NONE,\n",
+      "equivalent": null
+    },
+    {
+      "id": "mf-231",
+      "file": "src/mesh/index.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "export { readObj } from \"./read-obj.ts\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "mf-232",
+      "file": "src/mesh/index.ts",
+      "test": "test/unit/obj-3mf-render.test.ts",
+      "original": "export { read3mf } from \"./read-3mf.ts\";\n",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

@@ -36,6 +36,12 @@ export interface CadMesh {
   faces: CadFace[];
 }
 
+/** The result of a mesh file reader that can warn: the meshes, and the warnings of the reader in a fixed order. */
+export interface MeshFile {
+  meshes: CadMesh[];
+  warnings: string[];
+}
+
 /** The shape of one mesh as occt-import-js returns it. */
 interface OcctMesh {
   name: string;

@@ -26,17 +26,18 @@ function readTitle(pair: string, options: Record<string, unknown>, fallback: str
  * default title is the name of the model. A STEP, IGES or BREP file gives the solid of its meshes in millimetres, as
  * the dxf output does, and the default title is model. For a file, the option check runs before the read of the source.
  */
-async function readViews(request: WorkerJob["request"], format: string, deps: Partial<GlbDeps>): Promise<{ views: CadViews; title: string }> {
+async function readViews(request: WorkerJob["request"], format: string, deps: Partial<GlbDeps>): Promise<{ views: CadViews; title: string; warnings: string[] }> {
   const { maxCadFacets, maxDrawingFacets } = request.settings;
   const pair = `${request.type} to ${format}`;
   if (request.type === "cad") {
     const document = readCadRequest(request);
     const title = readTitle(pair, request.options, document.model.name ?? "model");
-    return { views: await drawCadViews(document, maxCadFacets, maxDrawingFacets), title };
+    return { views: await drawCadViews(document, maxCadFacets, maxDrawingFacets), title, warnings: [] };
   }
   const title = readTitle(pair, request.options, "model");
-  const meshes = await readMeshes({ ...request, options: {} }, deps);
-  return { views: await drawMeshViews(meshes, maxCadFacets, maxDrawingFacets), title };
+  const warnings: string[] = [];
+  const meshes = await readMeshes({ ...request, options: {} }, deps, warnings);
+  return { views: await drawMeshViews(meshes, maxCadFacets, maxDrawingFacets), title, warnings };
 }
 
 /**
@@ -49,7 +50,7 @@ async function readViews(request: WorkerJob["request"], format: string, deps: Pa
  */
 export async function cadDrawingSvg(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<{ svg: string; warnings: string[] }> {
   const format = request.format === "svg" ? "svg" : "pdf";
-  const { views, title } = await readViews(request, format, deps);
+  const { views, title, warnings: fromReader } = await readViews(request, format, deps);
   if (views.top.length === 0) throw new RenderError("E_INPUT", "the drawing holds no contour");
   const needed = drawingByteLength(views);
   const limitBytes = Math.floor(request.settings.maxMemoryMb * 1048576);
@@ -57,7 +58,7 @@ export async function cadDrawingSvg(request: WorkerJob["request"], deps: Partial
     throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
   }
   const svg = writeCadDrawingSvg(views, { title, format });
-  const warnings: string[] = [];
+  const warnings: string[] = [...fromReader];
   if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);
   if (!layoutViews(views).fits) warnings.push("the model does not fit the sheet at 1:100");
   if (views.colored) {

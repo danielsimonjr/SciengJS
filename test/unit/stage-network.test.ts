@@ -89,6 +89,8 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   brep: () => bytes("mesh/cylinder1.brep"),
   stl: () => bytes("stl/box-ascii.stl"),
   glb: () => bytes("glb/two-nodes.glb"),
+  obj: () => text("obj/quads-groups.obj"),
+  "3mf": () => bytes("3mf/assembly-inch.3mf"),
   fits: () => bytes("fits/tables.fits"),
   cad: () => text("cad/plate-bore.json"),
   xyz: () => text("molecule/water.xyz"),

@@ -62,6 +62,21 @@ export interface XmlDocument {
   warnings: string[];
 }
 
+/** The options of one read. */
+export interface XmlReadOptions {
+  /**
+   * The reader calls this function with each element that closes and with its parent. The root element is not given.
+   * When the function returns true, the element leaves the tree and the element count decreases by one. Thus a caller
+   * reads a long list of small elements with a small tree. The caller sets its own limit on the elements that it takes.
+   */
+  take?: (element: XmlElement, parent: XmlElement) => boolean;
+  /**
+   * When true, text of white space only is not text of its element: the reader does not keep it and does not count it
+   * against MAX_XML_TEXT. Thus the line ends between a long list of child elements are not a limit.
+   */
+  skipBlankText?: boolean;
+}
+
 /** The one-based line and column of an offset. An offset at the end of the source has no column. */
 export function xmlPosition(source: string, offset: number): { line: number; column?: number } {
   let line = 1;
@@ -163,9 +178,10 @@ interface OpenElement {
 
 /**
  * Reads one XML source into a tree. A construct that the reader does not permit rejects with E_INPUT, and a source over
- * a limit rejects with E_LIMIT. Each error has the line and the column of its construct.
+ * a limit rejects with E_LIMIT. Each error has the line and the column of its construct. The option `take` gives each
+ * closed element to the caller, see `XmlReadOptions`.
  */
-export function readXml(source: string): XmlDocument {
+export function readXml(source: string, options: XmlReadOptions = {}): XmlDocument {
   const end = source.length;
   const warnings: string[] = [];
   const stack: OpenElement[] = [];
@@ -298,6 +314,7 @@ export function readXml(source: string): XmlDocument {
     const less = indexFrom(source, "<", at);
     const to = less < 0 ? end : less;
     if (stack.length > 0) {
+      if (options.skipBlankText === true && skipSpace(at) >= to) return to;
       addText(at, to, "text");
       return to;
     }
@@ -380,6 +397,14 @@ export function readXml(source: string): XmlDocument {
   /** Removes the declarations of an element that closes. */
   const leave = (declared: string[]): void => {
     for (const prefix of declared) scopes.get(prefix)!.pop();
+  };
+
+  /** Gives an element that closed to the caller. The parent is then the open element. An element that the caller takes leaves the tree. */
+  const closed = (element: XmlElement): void => {
+    const parent = stack[stack.length - 1]?.element;
+    if (parent === undefined || options.take === undefined || !options.take(element, parent)) return;
+    parent.children.pop();
+    elements -= 1;
   };
 
   /** Reads the start tag or the empty-element tag at `at`, with its attributes and its namespace declarations. */
@@ -468,6 +493,7 @@ export function readXml(source: string): XmlDocument {
     else stack[stack.length - 1]!.element.children.push(element);
     if (empty) leave(declared);
     else stack.push({ element, declared, parts: [], textLength: 0 });
+    if (empty) closed(element);
     return k;
   };
 
@@ -485,6 +511,7 @@ export function readXml(source: string): XmlDocument {
     }
     stack.pop();
     open.element.text = open.parts.join("");
+    closed(open.element);
     leave(open.declared);
     return close + 1;
   };

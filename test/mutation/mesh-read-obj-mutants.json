@@ -1,0 +1,756 @@
+{
+  "mutants": [
+    {
+      "id": "ro-1",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "export const MAX_OBJ_STATEMENT = 65536;",
+      "replacement": "export const MAX_OBJ_STATEMENT = 65535;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-2",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "export const MAX_OBJ_STATEMENT = 65536;",
+      "replacement": "export const MAX_OBJ_STATEMENT = 65537;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-3",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const DEFAULT_NAME = \"model\";",
+      "replacement": "const DEFAULT_NAME = \"mesh\";",
+      "equivalent": null
+    },
+    {
+      "id": "ro-4",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const MAX_SHOWN = 40;",
+      "replacement": "const MAX_SHOWN = 39;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-5",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const MAX_SHOWN = 40;",
+      "replacement": "const MAX_SHOWN = 41;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-6",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const FIRST_ROOM = 256;",
+      "replacement": "const FIRST_ROOM = 1;",
+      "equivalent": "The first room is only the first length of each array. The arrays grow to the needed length, and each mesh is a slice of the used part, so each first room of 1 or more gives the same meshes."
+    },
+    {
+      "id": "ro-7",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const CR = 0x0d;",
+      "replacement": "const CR = 0x0b;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-8",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const BACKSLASH = 0x5c;",
+      "replacement": "const BACKSLASH = 0x2f;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-9",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const NUMBER = /^[+-]?(?:",
+      "replacement": "const NUMBER = /^(?:",
+      "equivalent": null
+    },
+    {
+      "id": "ro-10",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
+      "replacement": "(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE]",
+      "equivalent": null
+    },
+    {
+      "id": "ro-11",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
+      "replacement": "(?:\\d+(?:\\.\\d*)?)(?:[eE]",
+      "equivalent": null
+    },
+    {
+      "id": "ro-12",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[e][+-]?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-13",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-14",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE]\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-15",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const NUMBER = /^[+-]?",
+      "replacement": "const NUMBER = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "ro-16",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const REFERENCE = /^(-?\\d+)",
+      "replacement": "const REFERENCE = /^(\\d+)",
+      "equivalent": null
+    },
+    {
+      "id": "ro-17",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "replacement": "(?:\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-18",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "replacement": "(?:\\/-?\\d+|\\/-?\\d+\\/-?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-19",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "replacement": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-20",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "replacement": "(?:\\/-?\\d*|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-21",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"vt\", \"vn\", \"vp\", \"s\"]);",
+      "replacement": "new Set([\"vn\", \"vp\", \"s\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-22",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"vt\", \"vn\", \"vp\", \"s\"]);",
+      "replacement": "new Set([\"vt\", \"vp\", \"s\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-23",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"vt\", \"vn\", \"vp\", \"s\"]);",
+      "replacement": "new Set([\"vt\", \"vn\", \"s\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-24",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"vt\", \"vn\", \"vp\", \"s\"]);",
+      "replacement": "new Set([\"vt\", \"vn\", \"vp\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-25",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"mtllib\", \"usemtl\"]);",
+      "replacement": "new Set([\"usemtl\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-26",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"mtllib\", \"usemtl\"]);",
+      "replacement": "new Set([\"mtllib\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-27",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"l\", \"p\"]);",
+      "replacement": "new Set([\"p\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-28",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "new Set([\"l\", \"p\"]);",
+      "replacement": "new Set([\"l\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-29",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  \"cstype\", \"deg\", \"bmat\",",
+      "replacement": "  \"deg\", \"bmat\",",
+      "equivalent": null
+    },
+    {
+      "id": "ro-30",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "\"ctech\", \"stech\",\n",
+      "replacement": "\"ctech\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-31",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "\"con\", \"mg\",\n",
+      "replacement": "\"con\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-32",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "word.length > MAX_SHOWN ?",
+      "replacement": "word.length >= MAX_SHOWN ?",
+      "equivalent": null
+    },
+    {
+      "id": "ro-33",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (!Number.isFinite(Math.fround(value))) throw",
+      "replacement": "if (!Number.isFinite(value)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ro-34",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const maxVertices = 3 * maxFacets;",
+      "replacement": "const maxVertices = 2 * maxFacets;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-35",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const maxVertices = 3 * maxFacets;",
+      "replacement": "const maxVertices = 4 * maxFacets;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-36",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  let stamp = 1;",
+      "replacement": "  let stamp = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-37",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "    if (indexCount > 0) {",
+      "replacement": "    if (indexCount >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-38",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "positions: positions.slice(0, 3 * positionCount),",
+      "replacement": "positions: positions.slice(0),",
+      "equivalent": null
+    },
+    {
+      "id": "ro-39",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "indices: indices.slice(0, indexCount),",
+      "replacement": "indices: indices.slice(0),",
+      "equivalent": null
+    },
+    {
+      "id": "ro-40",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "last: indexCount / 3 - 1,",
+      "replacement": "last: indexCount / 3,",
+      "equivalent": null
+    },
+    {
+      "id": "ro-41",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "    positionCount = 0;\n    indexCount = 0;",
+      "replacement": "    indexCount = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-42",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "    positionCount = 0;\n    indexCount = 0;",
+      "replacement": "    positionCount = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-43",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "    stamp += 1;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-44",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (words.length < 4) throw",
+      "replacement": "if (words.length < 3) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ro-45",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (vertexCount >= maxVertices) {",
+      "replacement": "if (vertexCount > maxVertices) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-46",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "vertices[3 * vertexCount + k] = numberWord(words[k + 1]!, line);",
+      "replacement": "vertices[3 * vertexCount + k] = numberWord(words[k + 1]!, line + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-47",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "    vertexCount += 1;\n  };",
+      "replacement": "  };",
+      "equivalent": null
+    },
+    {
+      "id": "ro-48",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "written < 0 ? vertexCount + written : written - 1;",
+      "replacement": "written < 0 ? vertexCount + written - 1 : written - 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-49",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "written < 0 ? vertexCount + written : written - 1;",
+      "replacement": "written < 0 ? vertexCount + written : written;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-50",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "written < 0 ? vertexCount + written : written - 1;",
+      "replacement": "written <= 0 ? vertexCount + written : written - 1;",
+      "equivalent": "With this change the index 0 gives the vertex count and not -1. The next line rejects both values with the same message, because the message shows the index as the file writes it."
+    },
+    {
+      "id": "ro-51",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (index < 0 || index >= vertexCount) {",
+      "replacement": "if (index >= vertexCount) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-52",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (index < 0 || index >= vertexCount) {",
+      "replacement": "if (index < 0 || index > vertexCount) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-53",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (stampOf[index] !== stamp) {",
+      "replacement": "if (stampOf[index] !== stamp || true) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-54",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      stampOf[index] = stamp;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-55",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      localOf[index] = positionCount;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-56",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "positions[3 * positionCount + k] = vertices[3 * index + k]!;",
+      "replacement": "positions[3 * positionCount + k] = vertices[3 * index]!;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-57",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      positionCount += 1;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-58",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (corners < 3) throw",
+      "replacement": "if (corners < 2) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ro-59",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (triangles + corners - 2 > maxFacets) {",
+      "replacement": "if (triangles + corners - 2 >= maxFacets) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-60",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (triangles + corners - 2 > maxFacets) {",
+      "replacement": "if (triangles + corners - 3 > maxFacets) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-61",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (triangles + corners - 2 > maxFacets) {",
+      "replacement": "if (corners - 2 > maxFacets) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-62",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (corners > 3) fan = true;",
+      "replacement": "if (corners >= 3) fan = true;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-63",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "indices = withRoom(indices, indexCount, 3 * (corners - 2));",
+      "replacement": "indices = withRoom(indices, indexCount, 3);",
+      "equivalent": null
+    },
+    {
+      "id": "ro-64",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "for (let k = 3; k <= corners; k++) {",
+      "replacement": "for (let k = 3; k < corners; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-65",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      indices[indexCount + 1] = previous;\n      indices[indexCount + 2] = next;",
+      "replacement": "      indices[indexCount + 1] = next;\n      indices[indexCount + 2] = previous;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-66",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      previous = next;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-67",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "    triangles += corners - 2;",
+      "replacement": "    triangles += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-68",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (trimmed === \"\" || trimmed.startsWith(\"#\")) return;",
+      "replacement": "if (trimmed.startsWith(\"#\")) return;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-69",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (trimmed === \"\" || trimmed.startsWith(\"#\")) return;",
+      "replacement": "if (trimmed === \"\") return;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-70",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "else if (key === \"o\" || key === \"g\") {",
+      "replacement": "else if (key === \"o\") {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-71",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "else if (key === \"o\" || key === \"g\") {",
+      "replacement": "else if (key === \"g\") {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-72",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      closeMesh();\n      const given",
+      "replacement": "      const given",
+      "equivalent": null
+    },
+    {
+      "id": "ro-73",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const given = trimmed.slice(1).trim().slice(0, MESH_NAME_MAX);",
+      "replacement": "const given = trimmed.slice(1).trim();",
+      "equivalent": null
+    },
+    {
+      "id": "ro-74",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "name = given === \"\" ? DEFAULT_NAME : given;",
+      "replacement": "name = given;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-75",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "else if (MATERIAL.has(key)) material = true;",
+      "replacement": "else if (MATERIAL.has(key)) return;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-76",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "else if (LINES.has(key)) lines = true;",
+      "replacement": "else if (LINES.has(key)) return;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-77",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "skipped ??= { word: key, line };",
+      "replacement": "skipped = { word: key, line };",
+      "equivalent": null
+    },
+    {
+      "id": "ro-78",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  let line = 0;\n",
+      "replacement": "  let line = 1;\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-79",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "const first = line + 1;",
+      "replacement": "const first = line;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-80",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      line += 1;\n      let to = stop;",
+      "replacement": "      let to = stop;",
+      "equivalent": null
+    },
+    {
+      "id": "ro-81",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      if (source.charCodeAt(to - 1) === CR) to -= 1;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-82",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      if (joined) to -= 1;\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-83",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (text.length + (to - at) > MAX_OBJ_STATEMENT) {",
+      "replacement": "if (text.length + (to - at) >= MAX_OBJ_STATEMENT) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-84",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (text.length + (to - at) > MAX_OBJ_STATEMENT) {",
+      "replacement": "if (to - at > MAX_OBJ_STATEMENT) {",
+      "equivalent": null
+    },
+    {
+      "id": "ro-85",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "      text += \" \";\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-86",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  closeMesh();\n\n  const warnings",
+      "replacement": "\n  const warnings",
+      "equivalent": null
+    },
+    {
+      "id": "ro-87",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  if (fan) warnings.push(OBJ_FAN_WARNING);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-88",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  if (material) warnings.push(OBJ_MATERIAL_WARNING);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-89",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  if (lines) warnings.push(OBJ_LINES_WARNING);\n",
+      "replacement": "\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-90",
+      "file": "src/mesh/read-obj.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  if (skipped !== undefined) {\n",
+      "replacement": "  if (skipped === undefined) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "ro-91",
+      "file": "src/mesh/grow.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "if (used + extra <= data.length) return data;",
+      "replacement": "if (used + extra < data.length) return data;",
+      "equivalent": "With this change the array grows one value earlier. The length of the array is never a result: each mesh is a slice of the used part."
+    },
+    {
+      "id": "ro-92",
+      "file": "src/mesh/grow.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "Math.max(used + extra, data.length * 2)",
+      "replacement": "data.length * 2",
+      "equivalent": null
+    },
+    {
+      "id": "ro-93",
+      "file": "src/mesh/grow.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "Math.max(used + extra, data.length * 2)",
+      "replacement": "used + extra",
+      "equivalent": "With this change the array grows by the needed room only and not by a factor of two. The values are the same; only the number of copies changes."
+    },
+    {
+      "id": "ro-94",
+      "file": "src/mesh/grow.ts",
+      "test": "test/unit/mesh-read-obj.test.ts",
+      "original": "  next.set(data.subarray(0, used));\n",
+      "replacement": "\n",
+      "equivalent": null
+    }
+  ]
+}

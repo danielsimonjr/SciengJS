@@ -1,11 +1,11 @@
 {
-  "totalFiles": 831,
+  "totalFiles": 852,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 316,
+    "build-entry": 321,
     "test-only": 0,
     "orphan": 7,
-    "test": 460,
+    "test": 476,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 323,
-    "tests": 460
+    "src": 328,
+    "tests": 476
   },
   "byPackage": {
-    "(root)": 515,
-    "@danielsimonjr/sciengjs": 316
+    "(root)": 531,
+    "@danielsimonjr/sciengjs": 321
   },
   "files": [
     {
@@ -1167,14 +1167,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 44
+      "loc": 41
     },
     {
       "file": "src/mesh/backend-glb.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 157
     },
     {
       "file": "src/mesh/backend-html.ts",
@@ -1195,7 +1195,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 77
+      "loc": 78
     },
     {
       "file": "src/mesh/backend-png.ts",
@@ -1209,7 +1209,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 20
+      "loc": 22
     },
     {
       "file": "src/mesh/backend-svg.ts",
@@ -1223,7 +1223,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 33
+      "loc": 34
     },
     {
       "file": "src/mesh/backend-usdz.ts",
@@ -1303,6 +1303,13 @@
       "loc": 207
     },
     {
+      "file": "src/mesh/grow.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 12
+    },
+    {
       "file": "src/mesh/holes.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1314,7 +1321,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 23
+      "loc": 26
     },
     {
       "file": "src/mesh/occt-import-js.d.ts",
@@ -1338,11 +1345,25 @@
       "loc": 22
     },
     {
+      "file": "src/mesh/read-3mf.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 123
+    },
+    {
       "file": "src/mesh/read-glb.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
       "loc": 471
+    },
+    {
+      "file": "src/mesh/read-obj.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 209
     },
     {
       "file": "src/mesh/read-stl.ts",
@@ -1356,7 +1377,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 119
+      "loc": 125
     },
     {
       "file": "src/mesh/section-index.ts",
@@ -1380,11 +1401,25 @@
       "loc": 45
     },
     {
+      "file": "src/mesh/threemf-model.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 506
+    },
+    {
       "file": "src/mesh/threemf.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
       "loc": 156
+    },
+    {
+      "file": "src/mesh/unzip.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 261
     },
     {
       "file": "src/mesh/usd.ts",
@@ -1671,14 +1706,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 547
+      "loc": 569
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 308
+      "loc": 330
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1804,7 +1839,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 299
+      "loc": 321
     },
     {
       "file": "src/sarif.ts",
@@ -2119,7 +2154,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 152
+      "loc": 154
     },
     {
       "file": "src/vcd/backend-json.ts",
@@ -2301,7 +2336,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 512
+      "loc": 539
     },
     {
       "file": "test/corpus/dxf/make.ts",
@@ -2428,6 +2463,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 22
+    },
+    {
+      "file": "test/corpus/regenerate-obj-3mf-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 29
     },
     {
       "file": "test/corpus/regenerate-scxml.ts",
@@ -2610,6 +2652,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 96
+    },
+    {
+      "file": "test/integration/obj-3mf-browser.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 99
     },
     {
       "file": "test/integration/page-checker.test.ts",
@@ -2864,6 +2913,13 @@
       "loc": 32
     },
     {
+      "file": "test/node/mesh-zip.node.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 76
+    },
+    {
       "file": "test/node/mesh.node.mjs",
       "package": "(root)",
       "area": "tests",
@@ -3064,7 +3120,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 587
+      "loc": 600
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3169,7 +3225,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 246
+      "loc": 250
     },
     {
       "file": "test/support/glb-reader.ts",
@@ -3289,6 +3345,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 43
+    },
+    {
+      "file": "test/support/obj-3mf-corpus.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 162
+    },
+    {
+      "file": "test/support/obj-3mf-summary.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 21
+    },
+    {
+      "file": "test/support/obj-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 48
     },
     {
       "file": "test/support/own-temp-child.mjs",
@@ -3473,6 +3550,13 @@
       "loc": 67
     },
     {
+      "file": "test/support/threemf-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
+    },
+    {
       "file": "test/support/tikz-corpus.ts",
       "package": "(root)",
       "area": "tests",
@@ -3499,6 +3583,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 45
+    },
+    {
+      "file": "test/support/zip-files.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 144
     },
     {
       "file": "test/tex-tools/etrip-gate.test.mjs",
@@ -3841,7 +3932,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 115
+      "loc": 117
     },
     {
       "file": "test/unit/declared-imports.test.ts",
@@ -4432,6 +4523,20 @@
       "loc": 191
     },
     {
+      "file": "test/unit/mesh-3mf-copies.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 41
+    },
+    {
+      "file": "test/unit/mesh-3mf-model.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 635
+    },
+    {
       "file": "test/unit/mesh-3mf.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -4586,11 +4691,25 @@
       "loc": 87
     },
     {
+      "file": "test/unit/mesh-read-3mf.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 214
+    },
+    {
       "file": "test/unit/mesh-read-glb.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
       "loc": 641
+    },
+    {
+      "file": "test/unit/mesh-read-obj.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 340
     },
     {
       "file": "test/unit/mesh-read-stl.test.ts",
@@ -4619,6 +4738,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 217
+    },
+    {
+      "file": "test/unit/mesh-unzip.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 448
     },
     {
       "file": "test/unit/mesh-usd.test.ts",
@@ -4803,6 +4929,20 @@
       "loc": 44
     },
     {
+      "file": "test/unit/obj-3mf-corpus.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 49
+    },
+    {
+      "file": "test/unit/obj-3mf-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 271
+    },
+    {
       "file": "test/unit/options-contract.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -4828,7 +4968,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 421
+      "loc": 443
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -5052,7 +5192,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 124
+      "loc": 126
     },
     {
       "file": "test/unit/render-cleanup.test.ts",
@@ -5129,7 +5269,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 194
+      "loc": 196
     },
     {
       "file": "test/unit/structure-json.test.ts",
@@ -5522,6 +5662,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 153
+    },
+    {
+      "file": "test/unit/xml-take.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
     },
     {
       "file": "tools/options-readme.ts",

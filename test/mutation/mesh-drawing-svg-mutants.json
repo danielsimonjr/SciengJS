@@ -60,16 +60,16 @@
       "id": "ds-8",
       "file": "src/mesh/backend-pdf.ts",
       "test": "test/unit/mesh-file-drawing.test.ts",
-      "original": "readMeshes({ ...request, options: {} }, deps)",
-      "replacement": "readMeshes(request, deps)",
+      "original": "readMeshes({ ...request, options: {} }, deps, warnings)",
+      "replacement": "readMeshes(request, deps, warnings)",
       "equivalent": null
     },
     {
       "id": "ds-9",
       "file": "src/mesh/backend-pdf.ts",
       "test": "test/unit/mesh-file-drawing.test.ts",
-      "original": "readMeshes({ ...request, options: {} }, deps)",
-      "replacement": "readMeshes({ ...request, options: {} })",
+      "original": "readMeshes({ ...request, options: {} }, deps, warnings)",
+      "replacement": "readMeshes({ ...request, options: {} }, undefined, warnings)",
       "equivalent": null
     },
     {

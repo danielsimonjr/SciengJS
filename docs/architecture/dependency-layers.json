@@ -9722,13 +9722,26 @@
               "readCad",
               "CadFormat",
               "CadMesh",
-              "LinearUnit"
+              "LinearUnit",
+              "MeshFile"
+            ]
+          },
+          {
+            "file": "./read-3mf.ts",
+            "imports": [
+              "read3mf"
             ]
           },
           {
             "file": "./read-glb.ts",
             "imports": [
               "readGlb"
+            ]
+          },
+          {
+            "file": "./read-obj.ts",
+            "imports": [
+              "readObj"
             ]
           },
           {
@@ -10706,6 +10719,19 @@
           "DEFAULT_COLOUR"
         ]
       },
+      "src/mesh/grow.ts": {
+        "description": "A typed array with room for `extra` values after its first `used` values. The function gives the same array when it",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "withRoom"
+        ],
+        "functions": [
+          "withRoom"
+        ]
+      },
       "src/mesh/holes.ts": {
         "description": "The round holes of a triangle mesh whose axis is the X, the Y or the Z axis. A hole is a closed ring of wall",
         "externalDependencies": [],
@@ -10731,7 +10757,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 44 symbols)",
+        "description": "Package entry point for mesh (re-exports 48 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10757,12 +10783,35 @@
             "reExport": true
           },
           {
+            "file": "./read-obj.ts",
+            "imports": [
+              "readObj"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-3mf.ts",
+            "imports": [
+              "read3mf"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-3mf.ts",
+            "imports": [
+              "ThreeMfLimits"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          },
+          {
             "file": "./read.ts",
             "imports": [
               "CadFormat",
               "CadFace",
               "CadMesh",
-              "LinearUnit"
+              "LinearUnit",
+              "MeshFile"
             ],
             "reExport": true,
             "typeOnly": true
@@ -10923,10 +10972,14 @@
           "readCad",
           "readStl",
           "readGlb",
+          "readObj",
+          "read3mf",
+          "ThreeMfLimits",
           "CadFormat",
           "CadFace",
           "CadMesh",
           "LinearUnit",
+          "MeshFile",
           "writeGlb",
           "readMeshOptions",
           "writeStl",
@@ -10968,10 +11021,14 @@
           "readCad",
           "readStl",
           "readGlb",
+          "readObj",
+          "read3mf",
+          "ThreeMfLimits",
           "CadFormat",
           "CadFace",
           "CadMesh",
           "LinearUnit",
+          "MeshFile",
           "writeGlb",
           "readMeshOptions",
           "writeStl",
@@ -11090,6 +11147,67 @@
           "pinnedThree"
         ]
       },
+      "src/mesh/read-3mf.ts": {
+        "description": "The 3MF reader of the mesh stage (design section \"OBJ and 3MF\"). A 3MF file is a ZIP archive. The reader reads the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "xmlAttribute",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "MeshFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./threemf-model.ts",
+            "imports": [
+              "MAX_3MF_COPIES",
+              "read3mfModel"
+            ]
+          },
+          {
+            "file": "./unzip.ts",
+            "imports": [
+              "ZIP_LIMITS",
+              "readZipDirectory",
+              "readZipEntry",
+              "ZipDirectory",
+              "ZipLimits"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "THREEMF_LIMITS",
+          "THREEMF_FALLBACK_WARNING",
+          "read3mf"
+        ],
+        "interfaces": [
+          "ThreeMfLimits"
+        ],
+        "functions": [
+          "read3mf"
+        ],
+        "constants": [
+          "THREEMF_LIMITS",
+          "THREEMF_FALLBACK_WARNING"
+        ]
+      },
       "src/mesh/read-glb.ts": {
         "description": "Rejects JSON text that nests deeper than MAX_NESTING with E_LIMIT, in one pass over the bytes, before the JSON parser",
         "externalDependencies": [],
@@ -11123,6 +11241,51 @@
         ],
         "functions": [
           "readGlb"
+        ]
+      },
+      "src/mesh/read-obj.ts": {
+        "description": "The OBJ reader of the mesh stage (design section \"OBJ and 3MF\"). The source is text. The reader reads the vertices",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError",
+              "inputError"
+            ]
+          },
+          {
+            "file": "./grow.ts",
+            "imports": [
+              "withRoom"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "MESH_NAME_MAX",
+              "CadMesh",
+              "MeshFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_OBJ_STATEMENT",
+          "OBJ_FAN_WARNING",
+          "OBJ_MATERIAL_WARNING",
+          "OBJ_LINES_WARNING",
+          "readObj"
+        ],
+        "functions": [
+          "readObj"
+        ],
+        "constants": [
+          "MAX_OBJ_STATEMENT",
+          "OBJ_FAN_WARNING",
+          "OBJ_MATERIAL_WARNING",
+          "OBJ_LINES_WARNING"
         ]
       },
       "src/mesh/read-stl.ts": {
@@ -11189,7 +11352,8 @@
         ],
         "interfaces": [
           "CadFace",
-          "CadMesh"
+          "CadMesh",
+          "MeshFile"
         ],
         "functions": [
           "readCad"
@@ -11293,6 +11457,65 @@
           "solidNodes"
         ]
       },
+      "src/mesh/threemf-model.ts": {
+        "description": "The reader of the 3D model part of a 3MF package (design section \"OBJ and 3MF\"). The part goes through the strict",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "xmlAttribute",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./grow.ts",
+            "imports": [
+              "withRoom"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "MESH_NAME_MAX",
+              "CadFace",
+              "CadMesh",
+              "MeshFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "THREEMF_CORE_NAMESPACE",
+          "MAX_3MF_COPIES",
+          "THREEMF_PROPERTY_WARNING",
+          "read3mfModel"
+        ],
+        "functions": [
+          "read3mfModel"
+        ],
+        "constants": [
+          "THREEMF_CORE_NAMESPACE",
+          "MAX_3MF_COPIES",
+          "THREEMF_PROPERTY_WARNING"
+        ]
+      },
       "src/mesh/threemf.ts": {
         "description": "The 3MF writer of the mesh stage (design section \"CAD\"). The output is a 3MF Core package: a ZIP archive with",
         "externalDependencies": [],
@@ -11348,6 +11571,50 @@
           "escapeAttribute",
           "threemfByteLength",
           "write3mf"
+        ]
+      },
+      "src/mesh/unzip.ts": {
+        "description": "The ZIP reader of the mesh stage (design section \"OBJ and 3MF\"). The 3MF reader uses it. The reader checks each",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "inflateRawSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./zip.ts",
+            "imports": [
+              "crc32"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ZIP_LIMITS",
+          "readZipDirectory",
+          "readZipEntry"
+        ],
+        "interfaces": [
+          "ZipLimits",
+          "ZipDirectoryEntry",
+          "ZipDirectory"
+        ],
+        "functions": [
+          "readZipDirectory",
+          "readZipEntry"
+        ],
+        "constants": [
+          "ZIP_LIMITS"
         ]
       },
       "src/mesh/usd.ts": {
@@ -17760,7 +18027,8 @@
         "interfaces": [
           "XmlAttribute",
           "XmlElement",
-          "XmlDocument"
+          "XmlDocument",
+          "XmlReadOptions"
         ],
         "functions": [
           "xmlPosition",
@@ -18266,18 +18534,23 @@
         "src/mesh/file-unit.ts",
         "src/mesh/finite.ts",
         "src/mesh/glb.ts",
+        "src/mesh/grow.ts",
         "src/mesh/holes.ts",
         "src/mesh/index.ts",
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
+        "src/mesh/read-3mf.ts",
         "src/mesh/read-glb.ts",
+        "src/mesh/read-obj.ts",
         "src/mesh/read-stl.ts",
         "src/mesh/read.ts",
         "src/mesh/section-index.ts",
         "src/mesh/stl.ts",
         "src/mesh/structure.ts",
+        "src/mesh/threemf-model.ts",
         "src/mesh/threemf.ts",
+        "src/mesh/unzip.ts",
         "src/mesh/usd.ts",
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",

@@ -1,0 +1,78 @@
+{
+  "not-a-zip.3mf": {
+    "code": "E_INPUT",
+    "message": "the ZIP archive has no end record"
+  },
+  "bad-crc.3mf": {
+    "code": "E_INPUT",
+    "message": "the central directory gives 12345678"
+  },
+  "wrong-size.3mf": {
+    "code": "E_INPUT",
+    "message": "the deflated entry \"3D/3dmodel.model\" of the ZIP archive expands to more than its declared size of 100 bytes"
+  },
+  "local-size-differs.3mf": {
+    "code": "E_INPUT",
+    "message": "the local header of the entry \"3D/3dmodel.model\" of the ZIP archive does not agree with the central directory"
+  },
+  "dot-dot-path.3mf": {
+    "code": "E_INPUT",
+    "message": "the entry name \"../../outside.txt\" of the ZIP archive has a .. segment"
+  },
+  "absolute-path.3mf": {
+    "code": "E_INPUT",
+    "message": "starts with a slash"
+  },
+  "zip64-marker.3mf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the ZIP archive uses ZIP64"
+  },
+  "zip64-locator.3mf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the ZIP archive uses ZIP64"
+  },
+  "encrypted.3mf": {
+    "code": "E_UNSUPPORTED",
+    "message": "the entry \"3D/3dmodel.model\" of the ZIP archive is encrypted"
+  },
+  "method-bzip2.3mf": {
+    "code": "E_UNSUPPORTED",
+    "message": "has the compression method 12"
+  },
+  "model-over-limit.3mf": {
+    "code": "E_LIMIT",
+    "message": "the entry \"3D/3dmodel.model\" of the ZIP archive expands to 300000000 bytes; the limit is 268435456"
+  },
+  "total-over-limit.3mf": {
+    "code": "E_LIMIT",
+    "message": "the entries of the ZIP archive expand to more than 1073741824 bytes"
+  },
+  "no-content-types.3mf": {
+    "code": "E_INPUT",
+    "message": "the 3mf file has no part [Content_Types].xml"
+  },
+  "external-target.3mf": {
+    "code": "E_INPUT",
+    "message": "has an external target; the reader reads no file outside the package"
+  },
+  "doctype.3mf": {
+    "code": "E_INPUT",
+    "message": "line 2: a DOCTYPE declaration is not permitted"
+  },
+  "index-past-vertices.3mf": {
+    "code": "E_INPUT",
+    "message": "line 28: the triangle of the 3mf model names the vertex 8; its mesh has 8 vertices"
+  },
+  "required-extension.3mf": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 2: the 3mf model requires the extensions \"p\""
+  },
+  "component-cycle.3mf": {
+    "code": "E_INPUT",
+    "message": "the components make a cycle"
+  },
+  "no-triangle.3mf": {
+    "code": "E_INPUT",
+    "message": "the 3mf source holds no triangles"
+  }
+}

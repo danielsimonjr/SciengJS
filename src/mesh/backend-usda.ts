@@ -13,7 +13,8 @@ const WRITERS = { usda: { byteLength: usdaByteLength, write: writeUsda }, usdz: 
  * maxMemoryMb rejects with E_LIMIT before the writer starts.
  */
 export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
-  const meshes = await readMeshes(request, deps);
+  const warnings: string[] = [];
+  const meshes = await readMeshes(request, deps, warnings);
   const unit = (request.options.linearUnit ?? "millimeter") as LinearUnit;
   const { byteLength, write } = WRITERS[format];
   const needed = byteLength(meshes);
@@ -21,7 +22,7 @@ export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["req
   if (needed > limitBytes) {
     throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
   }
-  return { bytes: write(meshes, { metersPerUnit: USD_METERS_PER_UNIT[unit] }) };
+  return { bytes: write(meshes, { metersPerUnit: USD_METERS_PER_UNIT[unit] }), warnings: warnings.length > 0 ? warnings : undefined };
 }
 
 /**

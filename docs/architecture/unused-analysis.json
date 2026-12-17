@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 120,
+    "unusedExportCount": 122,
     "unreferencedAnywhereCount": 5,
-    "referencedInModuleCount": 115,
+    "referencedInModuleCount": 117,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 8
   },
@@ -195,8 +195,14 @@
     "src/mesh/stl.ts": [
       "stlFacetCount"
     ],
+    "src/mesh/threemf-model.ts": [
+      "THREEMF_CORE_NAMESPACE"
+    ],
     "src/mesh/threemf.ts": [
       "escapeAttribute"
+    ],
+    "src/mesh/unzip.ts": [
+      "ZipDirectoryEntry"
     ],
     "src/mesh/viewer.ts": [
       "ViewerOptions"

@@ -25,10 +25,9 @@ function readZ(type: string, options: Record<string, unknown>): number | undefin
 export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
   const z = readZ(request.type, request.options);
   const { maxCadFacets } = request.settings;
-  const { contours, colored } =
-    request.type === "cad"
-      ? await drawCad(readCadRequest(request), maxCadFacets, z)
-      : await drawMeshes(await readMeshes({ ...request, options: {} }, deps), maxCadFacets, z);
+  const fromReader: string[] = [];
+  const meshes = request.type === "cad" ? undefined : await readMeshes({ ...request, options: {} }, deps, fromReader);
+  const { contours, colored } = meshes === undefined ? await drawCad(readCadRequest(request), maxCadFacets, z) : await drawMeshes(meshes, maxCadFacets, z);
   if (contours.length === 0) {
     throw new RenderError("E_INPUT", z === undefined ? "the outline holds no contour" : `the drawing at z = ${z} holds no contour`);
   }
@@ -37,8 +36,6 @@ export async function render(request: WorkerJob["request"], deps: Partial<GlbDep
   if (needed > limitBytes) {
     throw new RenderError("E_LIMIT", "the dxf output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
   }
-  return {
-    bytes: writeDxf(contours),
-    warnings: colored ? ["dxf holds no colour and no name; the colours of the model are dropped"] : undefined,
-  };
+  const warnings = [...fromReader, ...(colored ? ["dxf holds no colour and no name; the colours of the model are dropped"] : [])];
+  return { bytes: writeDxf(contours), warnings: warnings.length > 0 ? warnings : undefined };
 }

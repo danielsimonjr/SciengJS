@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 831
+  totalFiles: 852
   totalModules: 3
-  totalExports: 2561
+  totalExports: 2619
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -5936,10 +5936,19 @@ modules:
             - CadFormat
             - CadMesh
             - LinearUnit
+            - MeshFile
+          typeOnly: false
+        - file: src/mesh/read-3mf.ts
+          imports:
+            - read3mf
           typeOnly: false
         - file: src/mesh/read-glb.ts
           imports:
             - readGlb
+          typeOnly: false
+        - file: src/mesh/read-obj.ts
+          imports:
+            - readObj
           typeOnly: false
         - file: src/mesh/read-stl.ts
           imports:
@@ -6515,6 +6524,12 @@ modules:
         - materialName
         - triangleGroups
         - writeGlb
+    src/mesh/grow.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - withRoom
     src/mesh/holes.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6542,12 +6557,25 @@ modules:
           imports:
             - readGlb
           typeOnly: false
+        - file: src/mesh/read-obj.ts
+          imports:
+            - readObj
+          typeOnly: false
+        - file: src/mesh/read-3mf.ts
+          imports:
+            - read3mf
+          typeOnly: false
+        - file: src/mesh/read-3mf.ts
+          imports:
+            - ThreeMfLimits
+          typeOnly: true
         - file: src/mesh/read.ts
           imports:
             - CadFormat
             - CadFace
             - CadMesh
             - LinearUnit
+            - MeshFile
           typeOnly: true
         - file: src/mesh/glb.ts
           imports:
@@ -6643,10 +6671,14 @@ modules:
         - readCad
         - readStl
         - readGlb
+        - readObj
+        - read3mf
+        - ThreeMfLimits
         - CadFormat
         - CadFace
         - CadMesh
         - LinearUnit
+        - MeshFile
         - writeGlb
         - readMeshOptions
         - writeStl
@@ -6723,6 +6755,42 @@ modules:
           typeOnly: false
       exports:
         - pinnedThree
+    src/mesh/read-3mf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - xmlAttribute
+            - XmlElement
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - MeshFile
+          typeOnly: true
+        - file: src/mesh/threemf-model.ts
+          imports:
+            - MAX_3MF_COPIES
+            - read3mfModel
+          typeOnly: false
+        - file: src/mesh/unzip.ts
+          imports:
+            - ZIP_LIMITS
+            - readZipDirectory
+            - readZipEntry
+            - ZipDirectory
+            - ZipLimits
+          typeOnly: false
+      exports:
+        - ThreeMfLimits
+        - THREEMF_LIMITS
+        - THREEMF_FALLBACK_WARNING
+        - read3mf
     src/mesh/read-glb.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6744,6 +6812,31 @@ modules:
           typeOnly: false
       exports:
         - readGlb
+    src/mesh/read-obj.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+            - inputError
+          typeOnly: false
+        - file: src/mesh/grow.ts
+          imports:
+            - withRoom
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - MESH_NAME_MAX
+            - CadMesh
+            - MeshFile
+          typeOnly: false
+      exports:
+        - MAX_OBJ_STATEMENT
+        - OBJ_FAN_WARNING
+        - OBJ_MATERIAL_WARNING
+        - OBJ_LINES_WARNING
+        - readObj
     src/mesh/read-stl.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6785,6 +6878,7 @@ modules:
         - MESH_NAME_MAX
         - CadFace
         - CadMesh
+        - MeshFile
         - readCad
     src/mesh/section-index.ts:
       externalDependencies: []
@@ -6834,6 +6928,42 @@ modules:
           typeOnly: true
       exports:
         - solidNodes
+    src/mesh/threemf-model.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/nesting.ts
+          imports:
+            - MAX_NESTING
+            - nestingError
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - xmlAttribute
+            - xmlPosition
+            - XmlElement
+          typeOnly: false
+        - file: src/mesh/grow.ts
+          imports:
+            - withRoom
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - MESH_NAME_MAX
+            - CadFace
+            - CadMesh
+            - MeshFile
+          typeOnly: false
+      exports:
+        - THREEMF_CORE_NAMESPACE
+        - MAX_3MF_COPIES
+        - THREEMF_PROPERTY_WARNING
+        - read3mfModel
     src/mesh/threemf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -6868,6 +6998,26 @@ modules:
         - escapeAttribute
         - threemfByteLength
         - write3mf
+    src/mesh/unzip.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - crc32
+          typeOnly: false
+      exports:
+        - ZipLimits
+        - ZIP_LIMITS
+        - ZipDirectoryEntry
+        - ZipDirectory
+        - readZipDirectory
+        - readZipEntry
     src/mesh/usd.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -10762,6 +10912,7 @@ modules:
         - XmlAttribute
         - XmlElement
         - XmlDocument
+        - XmlReadOptions
         - xmlPosition
         - xmlLines
         - xmlAttribute
@@ -11236,6 +11387,22 @@ modules:
         - file: src/structure/write.ts
           imports:
             - writeStructure
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-obj-3mf-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: test/support/obj-3mf-corpus.ts
+          imports:
+            - BAD_MESH_FILES
+            - GOOD_MESH_FILES
+          typeOnly: false
+        - file: test/support/obj-3mf-summary.ts
+          imports:
+            - meshFileSummary
           typeOnly: false
       exports: []
     test/corpus/regenerate-scxml.ts:
@@ -11975,6 +12142,50 @@ modules:
             - decodePng
           typeOnly: false
       exports: []
+    test/integration/obj-3mf-browser.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - makeThreeAssetsFolder
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/obj-files.ts
+          imports:
+            - objQuads
+            - objVertices
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
+          typeOnly: false
+        - file: test/support/threemf-files.ts
+          imports:
+            - BOX_MODEL
+            - package3mf
+          typeOnly: false
+      exports: []
     test/integration/page-checker.test.ts:
       externalDependencies:
         - bun:test
@@ -12498,6 +12709,16 @@ modules:
         - node:path
         - node:test
         - node:url
+      internalDependencies: []
+      exports: []
+    test/node/mesh-zip.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:path
+        - node:test
+        - node:url
+        - node:zlib
       internalDependencies: []
       exports: []
     test/node/mesh.node.mjs:
@@ -13424,6 +13645,101 @@ modules:
         - pngHeader
         - tinyPng
         - jpegHeader
+    test/support/obj-3mf-corpus.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+        - file: src/mesh/threemf.ts
+          imports:
+            - write3mf
+          typeOnly: false
+        - file: test/support/mesh-files.ts
+          imports:
+            - boxTriangles
+            - bytesOf
+          typeOnly: false
+        - file: test/support/obj-files.ts
+          imports:
+            - boxObj
+            - objQuads
+            - objTriangles
+            - objVertices
+          typeOnly: false
+        - file: test/support/threemf-files.ts
+          imports:
+            - BOX_MODEL
+            - CONTENT_TYPES
+            - MATERIAL_NAMESPACE
+            - PRODUCTION_NAMESPACE
+            - boxObject
+            - modelOf
+            - package3mf
+            - relationships
+            - PackageOptions
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - fixedDeflate
+            - zipFile
+            - ZipPart
+          typeOnly: false
+      exports:
+        - BadMeshFile
+        - GOOD_MESH_FILES
+        - BAD_MESH_FILES
+    test/support/obj-3mf-summary.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - OutputFormat
+            - RenderResult
+          typeOnly: true
+        - file: test/support/mesh-file-corpus.ts
+          imports:
+            - stlSummary
+          typeOnly: false
+        - file: test/support/mesh-summary.ts
+          imports:
+            - dxfPolylines
+            - glbSummary
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports:
+        - renderMeshFile
+        - meshFileSummary
+    test/support/obj-files.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/mesh-files.ts
+          imports:
+            - BOX_INDICES
+            - boxVertices
+          typeOnly: false
+      exports:
+        - BOX_QUADS
+        - objVertices
+        - objTriangles
+        - objQuads
+        - boxObj
+        - trianglesOf
     test/support/own-temp-child.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -13760,6 +14076,36 @@ modules:
         - median
         - ratios
         - judge
+    test/support/threemf-files.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/mesh-files.ts
+          imports:
+            - BOX_INDICES
+            - boxVertices
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - zipFile
+            - ZipFileOptions
+            - ZipPart
+          typeOnly: false
+      exports:
+        - CORE_NAMESPACE
+        - PRODUCTION_NAMESPACE
+        - MATERIAL_NAMESPACE
+        - MODEL_RELATIONSHIP
+        - MODEL_CONTENT_TYPE
+        - CONTENT_TYPES
+        - relationships
+        - model
+        - boxMesh
+        - boxObject
+        - modelOf
+        - BOX_MODEL
+        - PackageOptions
+        - package3mf
     test/support/tikz-corpus.ts:
       externalDependencies: []
       nodeDependencies:
@@ -13802,6 +14148,19 @@ modules:
       internalDependencies: []
       exports:
         - xmlErrors
+    test/support/zip-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - zipCrc
+        - ZipNumbers
+        - ZipPart
+        - ZipFileOptions
+        - zipFile
+        - extraField
+        - fixedDeflate
     test/tex-tools/etrip-gate.test.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -17600,6 +17959,61 @@ modules:
             - removeScratch
           typeOnly: false
       exports: []
+    test/unit/mesh-3mf-copies.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/threemf-model.ts
+          imports:
+            - read3mfModel
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+        - file: test/support/threemf-files.ts
+          imports:
+            - modelOf
+          typeOnly: false
+      exports: []
+    test/unit/mesh-3mf-model.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/threemf-model.ts
+          imports:
+            - THREEMF_PROPERTY_WARNING
+            - read3mfModel
+          typeOnly: false
+        - file: test/support/mesh-files.ts
+          imports:
+            - bounds
+            - boxTriangles
+            - volume6
+          typeOnly: false
+        - file: test/support/obj-files.ts
+          imports:
+            - trianglesOf
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+        - file: test/support/threemf-files.ts
+          imports:
+            - BOX_MODEL
+            - CORE_NAMESPACE
+            - MATERIAL_NAMESPACE
+            - PRODUCTION_NAMESPACE
+            - boxMesh
+            - boxObject
+            - model
+            - modelOf
+          typeOnly: false
+      exports: []
     test/unit/mesh-3mf.test.ts:
       externalDependencies:
         - bun:test
@@ -18470,6 +18884,54 @@ modules:
             - LIMITS
           typeOnly: false
       exports: []
+    test/unit/mesh-read-3mf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/read-3mf.ts
+          imports:
+            - THREEMF_LIMITS
+            - read3mf
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+        - file: src/mesh/threemf-model.ts
+          imports:
+            - THREEMF_PROPERTY_WARNING
+          typeOnly: false
+        - file: src/mesh/threemf.ts
+          imports:
+            - write3mf
+          typeOnly: false
+        - file: test/support/mesh-files.ts
+          imports:
+            - boxTriangles
+          typeOnly: false
+        - file: test/support/obj-files.ts
+          imports:
+            - trianglesOf
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+        - file: test/support/threemf-files.ts
+          imports:
+            - BOX_MODEL
+            - CONTENT_TYPES
+            - MODEL_CONTENT_TYPE
+            - MODEL_RELATIONSHIP
+            - boxObject
+            - modelOf
+            - package3mf
+            - relationships
+            - PackageOptions
+          typeOnly: false
+      exports: []
     test/unit/mesh-read-glb.test.ts:
       externalDependencies:
         - bun:test
@@ -18497,6 +18959,39 @@ modules:
             - uints
             - volume6
             - BoxGltf
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+      exports: []
+    test/unit/mesh-read-obj.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/read-obj.ts
+          imports:
+            - MAX_OBJ_STATEMENT
+            - OBJ_FAN_WARNING
+            - OBJ_LINES_WARNING
+            - OBJ_MATERIAL_WARNING
+            - readObj
+          typeOnly: false
+        - file: test/support/mesh-files.ts
+          imports:
+            - bounds
+            - boxTriangles
+            - volume6
+          typeOnly: false
+        - file: test/support/obj-files.ts
+          imports:
+            - boxObj
+            - objQuads
+            - objTriangles
+            - objVertices
+            - trianglesOf
           typeOnly: false
         - file: test/support/rejections.ts
           imports:
@@ -18618,6 +19113,37 @@ modules:
         - file: test/support/test-registry.ts
           imports:
             - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/mesh-unzip.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/mesh/unzip.ts
+          imports:
+            - ZIP_LIMITS
+            - readZipDirectory
+            - readZipEntry
+            - ZipDirectory
+          typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - writeStoredZip
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - extraField
+            - zipCrc
+            - zipFile
+            - ZipFileOptions
+            - ZipPart
           typeOnly: false
       exports: []
     test/unit/mesh-usd.test.ts:
@@ -19533,6 +20059,119 @@ modules:
         - file: test/support/limits.ts
           imports:
             - LIMITS
+          typeOnly: false
+      exports: []
+    test/unit/obj-3mf-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: test/support/obj-3mf-corpus.ts
+          imports:
+            - BAD_MESH_FILES
+            - GOOD_MESH_FILES
+          typeOnly: false
+        - file: test/support/obj-3mf-summary.ts
+          imports:
+            - meshFileSummary
+            - renderMeshFile
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+      exports: []
+    test/unit/obj-3mf-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - check
+          typeOnly: false
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - readMeshes
+          typeOnly: false
+        - file: src/mesh/index.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mesh/read-obj.ts
+          imports:
+            - OBJ_FAN_WARNING
+            - OBJ_MATERIAL_WARNING
+          typeOnly: false
+        - file: src/mesh/read-3mf.ts
+          imports:
+            - THREEMF_FALLBACK_WARNING
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - registryKey
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - INPUT_TYPES
+            - InputType
+            - OutputFormat
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/glb-reader.ts
+          imports:
+            - readGlb
+          typeOnly: false
+        - file: test/support/mesh-file-corpus.ts
+          imports:
+            - stlSummary
+          typeOnly: false
+        - file: test/support/mesh-summary.ts
+          imports:
+            - dxfPolylines
+            - glbSummary
+          typeOnly: false
+        - file: test/support/obj-files.ts
+          imports:
+            - boxObj
+            - objQuads
+            - objVertices
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: test/support/threemf-files.ts
+          imports:
+            - BOX_MODEL
+            - package3mf
           typeOnly: false
       exports: []
     test/unit/options-contract.test.ts:
@@ -22114,34 +22753,54 @@ modules:
             - removeTempFolder
           typeOnly: false
       exports: []
+    test/unit/xml-take.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/xml/strict.ts
+          imports:
+            - MAX_XML_ELEMENTS
+            - readXml
+            - xmlAttribute
+            - XmlDocument
+            - XmlElement
+            - XmlReadOptions
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+      exports: []
 statistics:
-  totalTypeScriptFiles: 831
-  totalSourceFiles: 831
+  totalTypeScriptFiles: 852
+  totalSourceFiles: 852
   totalModules: 3
-  totalLinesOfCode: 117120
-  totalExports: 2561
-  entryRoots: 315
-  reachableFiles: 316
+  totalLinesOfCode: 121145
+  totalExports: 2619
+  entryRoots: 320
+  reachableFiles: 321
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 327
+  totalTypeOnlyImports: 333
   noImporterFileCount: 8
-  unusedExportsCount: 120
+  unusedExportsCount: 122
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 415
-  totalFunctions: 930
+  totalInterfaces: 426
+  totalFunctions: 953
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 371
-  totalReExports: 723
+  totalConstants: 391
+  totalReExports: 727
 reachability:
   roots:
     - src/index.ts
@@ -22327,16 +22986,21 @@ reachability:
     - src/mesh/file-unit.ts
     - src/mesh/finite.ts
     - src/mesh/glb.ts
+    - src/mesh/grow.ts
     - src/mesh/holes.ts
     - src/mesh/part-frame.ts
     - src/mesh/pinned-three.ts
+    - src/mesh/read-3mf.ts
     - src/mesh/read-glb.ts
+    - src/mesh/read-obj.ts
     - src/mesh/read-stl.ts
     - src/mesh/read.ts
     - src/mesh/section-index.ts
     - src/mesh/stl.ts
     - src/mesh/structure.ts
+    - src/mesh/threemf-model.ts
     - src/mesh/threemf.ts
+    - src/mesh/unzip.ts
     - src/mesh/usd.ts
     - src/mesh/viewer-script.ts
     - src/mesh/viewer.ts
@@ -22459,7 +23123,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 316
+  reachableCount: 321
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

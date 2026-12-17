@@ -1,0 +1,104 @@
+{
+  "box.obj": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": []
+  },
+  "quads-groups.obj": {
+    "glb": {
+      "materials": 1,
+      "primitives": 2,
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        45,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        45,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 2,
+    "warnings": [
+      "the obj file has faces with more than 3 vertices; each one became a fan of triangles, which is correct for a convex face only",
+      "the obj file names a material (mtllib or usemtl); the reader reads no material file, so the model has no colour"
+    ]
+  },
+  "negative-continued.obj": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        4,
+        5,
+        6
+      ]
+    },
+    "stl": {
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        4,
+        5,
+        6
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": [
+      "the obj file has lines or points (l or p); the reader reads faces only",
+      "the obj file has statements of free-form geometry or of display, first cstype on line 9; the reader skips them"
+    ]
+  }
+}
