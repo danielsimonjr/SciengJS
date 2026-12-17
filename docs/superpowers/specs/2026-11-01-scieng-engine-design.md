@@ -269,7 +269,7 @@ The output format `json` gives the parsed source as data. A caller reads the nod
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The eight schemas
+#### The nine schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -285,7 +285,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `fits` | `fits` | `units`, see section "FITS structure output" |
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform` or `fits`. The root export has the TypeScript types of the eight schemas, and the object `STRUCTURE_SCHEMAS` with the eight schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits` or `map`. The root export has the TypeScript types of the nine schemas, and the object `STRUCTURE_SCHEMAS` with the nine schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -403,7 +403,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform` or `fits` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits` or `map` |
 
 ## Stages
 
@@ -1914,7 +1914,7 @@ The owner of the project asked for the feature, so the demand is on record. The 
 - A `Polygon` and each `Multi` type can have an empty list of coordinates. Such a geometry draws nothing.
 - A `GeometryCollection` has the member `geometries`, a list of geometry objects.
 - The reader ignores the member `bbox` and each member that this section does not name.
-- A source with no position gives an empty map and one warning.
+- A source with no position gives an empty map and one warning. The empty map has no graticule and no scale bar.
 
 #### GeoJSON projections and fit
 
@@ -1924,10 +1924,11 @@ The option `projection` selects the projection. The values are `equirectangular`
 - The factor `cos(lat0)` makes one unit of `x` and one unit of `y` the same distance on the ground at the latitude `lat0`. Thus a shape near the middle of the data keeps its proportion.
 - `mercator`: `x = lon` and `y = ln(tan(pi/4 + lat/2))`, with `y` changed from radians to degrees.
 - `mercator` has no value at a pole. A latitude beyond 85.05113 degrees north or south is cut to that value. The render then gives one warning.
+- `mercator` cuts the bounds of the data at that latitude before the next rule applies.
 - The bounds of the data are the smallest and the largest longitude and latitude of the source.
 - When the bounds have no extent in one direction, that direction takes the extent of the other direction. When the bounds have no extent in the two directions, each direction takes 1 degree. The data stays at the middle.
-- The options `width` and `height` give the size of the page in CSS pixels. Each is an integer from 100 to 4096. The defaults are 800 and 600.
-- The page has a margin of 20 pixels on each side. With `graticule`, the margin is 40 pixels, for the degree labels. With `scaleBar`, the bottom margin is 30 pixels larger.
+- The options `width` and `height` give the size of the page in CSS pixels. Each is an integer from 200 to 4096. The defaults are 800 and 600.
+- The page has a margin of 20 pixels on each side. With `graticule`, the margin is 40 pixels, for the degree labels. With `scaleBar`, the bottom margin is 40 pixels larger.
 - The fit uses one scale for the two directions, so the map keeps the aspect ratio of the projected data. The scale is the largest that puts the bounds into the page inside the margins.
 - The bounds are at the middle of the area inside the margins. North is up.
 
@@ -1950,17 +1951,18 @@ The option `projection` selects the projection. The values are `equirectangular`
 
 - A value that fails its pattern is ignored, and the default applies. The render gives one warning for each property name, with the number of the features. The warning does not show the value.
 - A colour name, an `rgb()` form and a number as a string fail the pattern.
+- The check reads each of the six properties of each feature, also a property that the geometry of the feature does not use.
 - The option `label` names a property. The value of that property, a string or a finite number, draws as the label of the feature.
 - The label is at the first part of the geometry of the feature. For a point, the label is on the right of the circle.
-- For a line, the label is at the point at half of the length of the line on the page.
+- For a line, the label is above the point at half of the length of the line on the page.
 - For a polygon, the label is at the centroid of the outside ring on the page. The centroid has the weight of the area. A ring with no area uses the mean of its positions.
 - A label over 64 characters is cut to 64 characters, and the mark `…` follows. Each label goes through `escapeXml`.
-- A feature without the property, or with a value of another kind, has no label.
+- A feature without the property, with an empty text, or with a value of another kind, has no label.
 
 #### GeoJSON graticule and scale bar
 
 - The option `graticule` is a boolean. The default is false. With it, the map shows a frame at the bounds, with meridians and parallels inside the frame.
-- The step of the graticule is one number of degrees for the two directions. The steps are 1, 2 and 5 times a power of 10 from 0.001 to 10, and then 15, 30, 45 and 90.
+- The step of the graticule is one number of degrees for the two directions. The steps are 1, 2 and 5 times a power of 10 from 0.001 to 10, and then 15, 30 and 45.
 - The step is the smallest that gives no more than 8 steps across the larger extent of the bounds, in degrees.
 - A line is at each multiple of the step inside the bounds. A degree label is at the frame: below it for a meridian, and on its left for a parallel.
 - A label has the number of degrees and a letter: `E` or `W` for a meridian, and `N` or `S` for a parallel. Zero has no letter.
