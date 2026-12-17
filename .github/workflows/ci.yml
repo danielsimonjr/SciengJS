@@ -77,6 +77,8 @@ jobs:
           read -r url file sha < <(node -e 'const m = require("./test/corpus/mesh/large.json"); console.log([m.url, m.file, m.sha256].join(" "))')
           mkdir -p "$(dirname "$file")"
           curl --fail --silent --show-error --location --retry 3 "$url" --output "$file"
+          # The script is JavaScript in single quotes. The shell must not expand its ${...} text.
+          # shellcheck disable=SC2016
           node -e 'const [f, s] = process.argv.slice(1); const h = require("crypto").createHash("sha256").update(require("fs").readFileSync(f)).digest("hex"); if (h !== s) { console.error(`${f}: SHA-256 is ${h}, want ${s}`); process.exit(1); } console.log(`${f}: OK`)' "$file" "$sha"
 
       # The run must remove each temporary folder that it makes. The checker fails on a new sciengjs-* or scieng-* entry.
