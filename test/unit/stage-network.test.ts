@@ -83,6 +83,9 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   graphml: () => text("graphml/directed.graphml"),
   gexf: () => text("gexf/directed.gexf"),
   geojson: () => text("geojson/styles.geojson"),
+  wkt: () => text("wkt/collection.wkt"),
+  // The GPX source holds two link elements and a schema address. The engine follows none of them.
+  gpx: () => text("gpx/mixed.gpx"),
   dxf: () => text("dxf/plate.dxf"),
   step: () => bytes("mesh/red_cube_blue_cylinder.step"),
   iges: () => bytes("mesh/cube-10x10mm.igs"),

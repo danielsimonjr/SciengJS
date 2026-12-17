@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M217.79 40V520M308.9 40V520M400 40V520M491.1 40V520M582.21 40V520M217.79 520H582.21M217.79 386.67H582.21M217.79 253.33H582.21M217.79 120H582.21" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="217.79" y="40" width="364.41" height="480" fill="none" stroke="#999" stroke-width="1"/>
+<text x="217.79" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8°E</text>
+<text x="308.9" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.5°E</text>
+<text x="400" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">9°E</text>
+<text x="491.1" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">9.5°E</text>
+<text x="582.21" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">10°E</text>
+<text x="212.79" y="523.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">46°N</text>
+<text x="212.79" y="390.17" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">46.5°N</text>
+<text x="212.79" y="256.83" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">47°N</text>
+<text x="212.79" y="123.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">47.5°N</text>
+<circle cx="308.9" cy="146.67" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<path d="M217.79 253.33L400 120 582.21 253.33" fill="none" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M217.79 520L582.21 520 400 306.67 217.79 520Z" fill-rule="evenodd" fill="#555555" fill-opacity="0.6" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+<circle cx="254.23" cy="40" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<circle cx="545.77" cy="40" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<path d="M40 550H159.91M40 546V554M159.91 546V554" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="99.95" y="566" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">50 km</text>
+</svg>

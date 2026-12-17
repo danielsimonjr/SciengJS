@@ -35,6 +35,8 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "mermaid", request: { type: "mermaid", format: "pdf", source: "graph TD; A-->B" } },
   { name: "sysml", request: { type: "sysml", format: "pdf", source: "part def A { part b : B; } part def B;" } },
   { name: "geojson", request: { type: "geojson", format: "pdf", source: '{"type":"Polygon","coordinates":[[[0,0],[10,0],[10,5],[0,0]]]}', options: { graticule: true } } },
+  { name: "wkt", request: { type: "wkt", format: "pdf", source: "POLYGON ((0 0, 10 0, 10 5, 0 0))", options: { graticule: true } } },
+  { name: "gpx", request: { type: "gpx", format: "pdf", source: '<gpx xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="5" lon="10"><name>A</name></wpt><rte><rtept lat="0" lon="0"/><rtept lat="5" lon="10"/></rte></gpx>', options: { graticule: true, label: "name" } } },
   { name: "dxf", request: { type: "dxf", format: "pdf", source: "0\nSECTION\n2\nENTITIES\n0\nCIRCLE\n10\n0\n20\n0\n40\n5\n0\nENDSEC\n0\nEOF\n" } },
   { name: "newick", request: { type: "newick", format: "pdf", source: "((A:1,B:2)95:1,C:4)root;" } },
   { name: "wavedrom", request: { type: "wavedrom", format: "pdf", source: JSON.stringify({ signal: [{ name: "clk", wave: "p.." }, { name: "d", wave: "x=x", data: ["a"] }] }) } },

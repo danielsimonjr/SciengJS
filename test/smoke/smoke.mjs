@@ -332,6 +332,18 @@ if (geoMap.schema !== "map" || geoMap.features !== 1 || geoMap.geometries.Polygo
 if (STRUCTURE_SCHEMAS.map.properties.schema.const !== "map") throw new Error("the package did not ship the map schema");
 const geoCheck = await check({ type: "geojson", source: '{"type":"Point","coordinates":[181,0]}' }, {});
 if (geoCheck.diagnostics.length !== 1 || geoCheck.diagnostics[0].code !== "E_INPUT" || !geoCheck.diagnostics[0].message.startsWith("coordinates: the longitude 181")) throw new Error("check of geojson returned " + JSON.stringify(geoCheck));
+if (typeof geojson.readWkt !== "function" || typeof geojson.readGpx !== "function") throw new Error("the geojson subpath did not export the wkt reader and the gpx reader");
+const wktSvg = new TextDecoder().decode((await render({ type: "wkt", source: "POLYGON ((0 0, 10 0, 10 5, 0 0))\\nPOINT Z (5 2 9)", format: "svg" }, {})).bytes);
+if (!wktSvg.includes('fill-rule="evenodd"') || !wktSvg.includes("<circle")) throw new Error("wkt to svg returned no polygon and no point");
+const gpxSource = '<gpx xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="2" lon="5"><name>Hut</name></wpt><rte><rtept lat="0" lon="0"/><rtept lat="5" lon="10"/></rte></gpx>';
+const gpxSvg = new TextDecoder().decode((await render({ type: "gpx", source: gpxSource, format: "svg", options: { label: "name" } }, {})).bytes);
+if (!gpxSvg.includes(">Hut</text>") || !gpxSvg.includes("<path")) throw new Error("gpx to svg returned no line and no label");
+const gpxPng = await render({ type: "gpx", source: gpxSource, format: "png" }, {});
+if (gpxPng.bytes[1] !== 0x50 || gpxPng.bytes[2] !== 0x4e) throw new Error("gpx to png returned no png");
+const gpxMap = JSON.parse(new TextDecoder().decode((await render({ type: "gpx", source: gpxSource, format: "json" }, {})).bytes));
+if (gpxMap.schema !== "map" || gpxMap.source !== "gpx" || gpxMap.features !== 2 || gpxMap.geometries.LineString !== 1) throw new Error("gpx to json returned " + JSON.stringify(gpxMap));
+const wktCheck = await check({ type: "wkt", source: "POINT (181 0)" }, {});
+if (wktCheck.diagnostics.length !== 1 || wktCheck.diagnostics[0].code !== "E_INPUT" || wktCheck.diagnostics[0].line !== 1 || wktCheck.diagnostics[0].column !== 8) throw new Error("check of wkt returned " + JSON.stringify(wktCheck.diagnostics));
 const vcd = await import("@danielsimonjr/sciengjs/vcd");
 if (typeof vcd.readVcd !== "function" || typeof vcd.renderVcdSvg !== "function") throw new Error("the vcd subpath did not load");
 const vcdSource = "$timescale 1ns $end $scope module top $end $var wire 1 ! clk $end $var wire 8 # bus [7:0] $end $upscope $end $enddefinitions $end\\n#0 0! b0 #\\n#5 1! b10100101 #\\n#10 0!\\n";
@@ -478,7 +490,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 74) throw new Error("capabilities must report 74 webp and jpeg pairs, got " + images.length);
+if (images.length !== 78) throw new Error("capabilities must report 78 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

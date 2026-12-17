@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 852
+  totalFiles: 860
   totalModules: 3
-  totalExports: 2619
+  totalExports: 2645
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1528,6 +1528,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/geojson/reader.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/geojson/source.ts
           imports:
             - '*'
           typeOnly: false
@@ -3464,12 +3468,17 @@ modules:
           typeOnly: true
         - file: src/geojson/reader.ts
           imports:
-            - readGeoJson
             - GeoData
-          typeOnly: false
+          typeOnly: true
         - file: src/geojson/render.ts
           imports:
             - readProjection
+          typeOnly: false
+        - file: src/geojson/source.ts
+          imports:
+            - mapSourceName
+            - readMapSource
+            - MapSourceType
           typeOnly: false
       exports:
         - geoJsonToMap
@@ -3543,6 +3552,23 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/geojson/collect.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/geojson/reader.ts
+          imports:
+            - GeoData
+            - GeoFeature
+            - GeometryType
+          typeOnly: true
+      exports:
+        - MapCounts
+        - newCounts
+        - rangeMessage
+        - addPosition
+        - addSpan
+        - finishMap
     src/geojson/draw.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3577,6 +3603,42 @@ modules:
         - featureStyle
         - labelText
         - drawMap
+    src/geojson/gpx.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - xmlAttribute
+            - xmlPosition
+            - XmlElement
+          typeOnly: false
+        - file: src/geojson/collect.ts
+          imports:
+            - addPosition
+            - addSpan
+            - finishMap
+            - newCounts
+            - rangeMessage
+          typeOnly: false
+        - file: src/geojson/reader.ts
+          imports:
+            - MAX_FEATURES
+            - MAX_LINE_POSITIONS
+            - MAX_POSITIONS
+            - GeoData
+            - GeoFeature
+            - GeoShape
+          typeOnly: false
+      exports:
+        - GPX_NAMESPACE
+        - MAX_GPX_ELEMENTS
+        - readGpx
     src/geojson/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3642,6 +3704,24 @@ modules:
           imports:
             - geoJsonToMap
           typeOnly: false
+        - file: src/geojson/wkt.ts
+          imports:
+            - readWkt
+            - MAX_WKT_NUMBER_CHARS
+          typeOnly: false
+        - file: src/geojson/gpx.ts
+          imports:
+            - readGpx
+            - GPX_NAMESPACE
+            - MAX_GPX_ELEMENTS
+          typeOnly: false
+        - file: src/geojson/source.ts
+          imports:
+            - mapSourceName
+            - readMapSource
+            - MAP_SOURCE_TYPES
+            - MapSourceType
+          typeOnly: false
       exports:
         - readGeoJson
         - GEOMETRY_TYPES
@@ -3686,6 +3766,15 @@ modules:
         - GeoJsonSvg
         - GEOJSON_PROJECTIONS
         - geoJsonToMap
+        - readWkt
+        - MAX_WKT_NUMBER_CHARS
+        - readGpx
+        - GPX_NAMESPACE
+        - MAX_GPX_ELEMENTS
+        - mapSourceName
+        - readMapSource
+        - MAP_SOURCE_TYPES
+        - MapSourceType
     src/geojson/project.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3777,13 +3866,76 @@ modules:
         - file: src/geojson/reader.ts
           imports:
             - MAX_PROPERTY_NAME_CHARS
-            - readGeoJson
+          typeOnly: false
+        - file: src/geojson/source.ts
+          imports:
+            - readMapSource
           typeOnly: false
       exports:
         - GeoJsonSvg
         - readProjection
         - readMapOptions
         - renderGeoJsonSvg
+    src/geojson/source.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/geojson/gpx.ts
+          imports:
+            - readGpx
+          typeOnly: false
+        - file: src/geojson/reader.ts
+          imports:
+            - readGeoJson
+            - GeoData
+          typeOnly: false
+        - file: src/geojson/wkt.ts
+          imports:
+            - readWkt
+          typeOnly: false
+      exports:
+        - MAP_SOURCE_TYPES
+        - MapSourceType
+        - readMapSource
+        - mapSourceName
+    src/geojson/wkt.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - count
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - shownName
+          typeOnly: false
+        - file: src/geojson/collect.ts
+          imports:
+            - addPosition
+            - addSpan
+            - finishMap
+            - newCounts
+            - rangeMessage
+          typeOnly: false
+        - file: src/geojson/reader.ts
+          imports:
+            - MAX_COLLECTION_NESTING
+            - MAX_FEATURES
+            - MAX_LINE_POSITIONS
+            - MAX_POSITIONS
+            - GeoData
+            - GeoFeature
+            - GeoShape
+            - GeometryType
+          typeOnly: false
+      exports:
+        - MAX_WKT_NUMBER_CHARS
+        - readWkt
     src/graph/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -11195,6 +11347,33 @@ modules:
             - jcampCorpus
           typeOnly: false
       exports: []
+    test/corpus/regenerate-maps.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/geojson/backend-json.ts
+          imports:
+            - geoJsonToMap
+          typeOnly: false
+        - file: src/geojson/render.ts
+          imports:
+            - readMapOptions
+            - renderGeoJsonSvg
+          typeOnly: false
+        - file: src/geojson/source.ts
+          imports:
+            - readMapSource
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - writeStructure
+          typeOnly: false
+      exports:
+        - MAP_TYPES
+        - MAP_VARIANTS
     test/corpus/regenerate-math.ts:
       externalDependencies: []
       nodeDependencies:
@@ -16590,6 +16769,129 @@ modules:
             - xmlErrors
           typeOnly: false
       exports: []
+    test/unit/geojson-gpx.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/geojson/gpx.ts
+          imports:
+            - GPX_NAMESPACE
+            - MAX_GPX_ELEMENTS
+            - readGpx
+          typeOnly: false
+        - file: src/geojson/reader.ts
+          imports:
+            - MAX_FEATURES
+            - MAX_LINE_POSITIONS
+            - MAX_POSITIONS
+            - GeoData
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - MAX_XML_ELEMENTS
+            - readXml
+          typeOnly: false
+      exports: []
+    test/unit/geojson-map-types.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+          typeOnly: false
+        - file: src/geojson/backend-json.ts
+          imports:
+            - geoJsonToMap
+            - render
+          typeOnly: false
+        - file: src/geojson/backend-pdf.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/geojson/backend-svg.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/geojson/reader.ts
+          imports:
+            - readGeoJson
+          typeOnly: false
+        - file: src/geojson/render.ts
+          imports:
+            - readMapOptions
+            - renderGeoJsonSvg
+          typeOnly: false
+        - file: src/geojson/source.ts
+          imports:
+            - MAP_SOURCE_TYPES
+            - mapSourceName
+            - readMapSource
+          typeOnly: false
+        - file: src/options.ts
+          imports:
+            - OPTION_TABLE
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/corpus/regenerate-maps.ts
+          imports:
+            - MAP_TYPES
+            - MAP_VARIANTS
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+        - file: test/support/xml-wellformed.ts
+          imports:
+            - xmlErrors
+          typeOnly: false
+      exports: []
     test/unit/geojson-project.test.ts:
       externalDependencies:
         - bun:test
@@ -16632,6 +16934,29 @@ modules:
             - MAX_PROPERTY_NAME_CHARS
             - readGeoJson
             - GeoData
+          typeOnly: false
+      exports: []
+    test/unit/geojson-wkt.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/geojson/reader.ts
+          imports:
+            - MAX_COLLECTION_NESTING
+            - MAX_FEATURES
+            - MAX_LINE_POSITIONS
+            - MAX_POSITIONS
+            - GeoData
+          typeOnly: false
+        - file: src/geojson/wkt.ts
+          imports:
+            - MAX_WKT_NUMBER_CHARS
+            - readWkt
+          typeOnly: false
+        - file: src/scan-work.ts
+          imports:
+            - scanWork
           typeOnly: false
       exports: []
     test/unit/glb-writer.test.ts:
@@ -22774,33 +23099,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 852
-  totalSourceFiles: 852
+  totalTypeScriptFiles: 860
+  totalSourceFiles: 860
   totalModules: 3
-  totalLinesOfCode: 121145
-  totalExports: 2619
-  entryRoots: 320
-  reachableFiles: 321
+  totalLinesOfCode: 122862
+  totalExports: 2645
+  entryRoots: 324
+  reachableFiles: 325
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 333
+  totalTypeOnlyImports: 336
   noImporterFileCount: 8
-  unusedExportsCount: 122
+  unusedExportsCount: 123
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 426
-  totalFunctions: 953
+  totalInterfaces: 427
+  totalFunctions: 962
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 391
-  totalReExports: 727
+  totalConstants: 397
+  totalReExports: 736
 reachability:
   roots:
     - src/index.ts
@@ -22902,10 +23227,14 @@ reachability:
     - src/geojson/backend-pdf.ts
     - src/geojson/backend-png.ts
     - src/geojson/backend-svg.ts
+    - src/geojson/collect.ts
     - src/geojson/draw.ts
+    - src/geojson/gpx.ts
     - src/geojson/project.ts
     - src/geojson/reader.ts
     - src/geojson/render.ts
+    - src/geojson/source.ts
+    - src/geojson/wkt.ts
     - src/graph/backend-json.ts
     - src/graph/backend-pdf.ts
     - src/graph/backend-png.ts
@@ -23123,7 +23452,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 321
+  reachableCount: 325
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

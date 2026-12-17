@@ -54,6 +54,8 @@ const ROWS: Record<InputType, CorpusRow> = {
   graphml: { folders: ["graphml"], extension: ".graphml", expect: SVG },
   gexf: { folders: ["gexf"], extension: ".gexf", expect: SVG },
   geojson: { folders: ["geojson"], extension: ".geojson", expect: SVG },
+  wkt: { folders: ["wkt"], extension: ".wkt", expect: SVG },
+  gpx: { folders: ["gpx"], extension: ".gpx", expect: SVG },
   dxf: { folders: ["dxf"], extension: ".dxf", expect: SVG },
   step: { folders: ["mesh"], extension: ".step", expect: { kind: "entry", json: "expected.json" } },
   iges: { folders: ["mesh"], extension: ".igs", expect: { kind: "entry", json: "expected.json" } },

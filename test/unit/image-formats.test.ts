@@ -40,8 +40,8 @@ describe("the webp and jpeg formats", () => {
     expect(isImageFormat("png")).toBe(false);
   });
 
-  test("37 input types have png, and each one has webp and jpeg on the browser stage", () => {
-    expect(pngTypes).toHaveLength(37);
+  test("39 input types have png, and each one has webp and jpeg on the browser stage", () => {
+    expect(pngTypes).toHaveLength(39);
     for (const format of NEW_FORMATS) {
       expect(PAIRS.filter((p) => p.format === format).map((p) => p.type)).toEqual(pngTypes);
       for (const type of pngTypes) {
@@ -49,7 +49,7 @@ describe("the webp and jpeg formats", () => {
         expect(DEFAULT_REGISTRY[`${type}:${format}`]).toBeDefined();
       }
     }
-    expect(PAIRS).toHaveLength(265);
+    expect(PAIRS).toHaveLength(277);
   });
 
   test("the mermaid pairs name both routes, and both need the browser", () => {
@@ -114,7 +114,7 @@ describe("the webp and jpeg formats", () => {
   test("capabilities reports each new pair as not ready without a browser", async () => {
     const caps = await capabilitiesWithRegistry({}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
     const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-    expect(images).toHaveLength(74);
+    expect(images).toHaveLength(78);
     for (const cap of images) expect({ type: cap.type, ready: cap.ready, stage: cap.stage }).toEqual({ type: cap.type, ready: false, stage: "browser" });
   });
 });

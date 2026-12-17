@@ -548,8 +548,8 @@
       "id": "bx-69",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (elements >= MAX_XML_ELEMENTS) overLimit(",
-      "replacement": "    if (elements > MAX_XML_ELEMENTS) overLimit(",
+      "original": "    if (elements >= maxElements) overLimit(",
+      "replacement": "    if (elements > maxElements) overLimit(",
       "equivalent": null
     },
     {

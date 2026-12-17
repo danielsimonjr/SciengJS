@@ -45,7 +45,7 @@ The second table holds twelve more formats. Each one reuses a stage that is in t
 | 24 | GraphML and GEXF: network graphs | `graphml`, `gexf` through the graph stage | Medium. The XML reader is in the code; the attribute mapping is the work. | [#228](https://github.com/danielsimonjr/sciengjs/issues/228) |
 | 25 | SCXML state charts | `scxml` through the graph stage | Medium. Nested and parallel states map to clusters. | [#229](https://github.com/danielsimonjr/sciengjs/issues/229) |
 | 26 | Jupyter notebooks | `ipynb` to `html`, `pdf`, `md` | Medium. The Markdown document stage builds the page; the stored outputs are the work. | [#230](https://github.com/danielsimonjr/sciengjs/issues/230) |
-| 27 | GeoJSON maps as SVG | `geojson` to `svg`, `png`, `pdf`; later `wkt`, `gpx` | Medium. A projection, a fit to the page and a path writer. | [#231](https://github.com/danielsimonjr/sciengjs/issues/231) |
+| 27 | GeoJSON maps as SVG | `geojson`, `wkt` and `gpx` to `svg`, `png`, `pdf` | Medium. A projection, a fit to the page and a path writer. | [#231](https://github.com/danielsimonjr/sciengjs/issues/231) |
 | 28 | XYZ, PDB and CIF in the 3D viewer | `xyz`, `pdb`, `cif` to `html`, `png`, `glb` | Medium to low. A ball-and-stick mesh and the detection of bonds. | [#232](https://github.com/danielsimonjr/sciengjs/issues/232) |
 | 29 | DXF input: 2D drawings as SVG | `dxf` to `svg`, `png`, `pdf`, `json` | Medium to low. Many entity kinds, blocks and text styles. | [#233](https://github.com/danielsimonjr/sciengjs/issues/233) |
 

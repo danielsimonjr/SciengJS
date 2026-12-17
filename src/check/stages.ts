@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -143,6 +143,12 @@ const checkGeoJsonSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...readGeoJson(source).warnings);
 };
 
+/** The WKT reader or the GPX mapper reads the source, with no projection and no drawing. The reader stops at the first fault. */
+const checkMapSource = (type: "wkt" | "gpx"): StageCheck => async (source, _limits, findings) => {
+  const { readMapSource } = await import("../geojson/source.ts");
+  findings.warnings.push(...readMapSource(type, source).warnings);
+};
+
 /** The Newick reader reads the source, with no layout. The reader stops at the first fault. */
 const checkNewickSource: StageCheck = async (source) => {
   const { readNewick } = await import("../newick/reader.ts");
@@ -234,6 +240,8 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   newick: checkNewickSource,
   wavedrom: checkWavedromSource,
   geojson: checkGeoJsonSource,
+  wkt: checkMapSource("wkt"),
+  gpx: checkMapSource("gpx"),
   vcd: checkVcdSource,
   dmn: checkDmnSource,
   graphml: checkNetworkSource("graphml"),

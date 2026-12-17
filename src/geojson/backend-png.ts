@@ -9,7 +9,7 @@ import { readMapOptions, renderGeoJsonSvg } from "./render.ts";
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const scale = readScale(request.options);
-  const result = renderGeoJsonSvg(sourceText(request.source), readMapOptions(request.options));
+  const result = renderGeoJsonSvg(sourceText(request.source), readMapOptions(request.options), request.type);
   const png = await svgDocumentToPng(result.svg, request, scale);
   return { bytes: png.bytes, warnings: [...result.warnings, ...(png.warnings ?? [])] };
 }

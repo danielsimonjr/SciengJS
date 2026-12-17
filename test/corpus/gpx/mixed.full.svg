@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M40 154.78V405.22M211.43 154.78V405.22M382.86 154.78V405.22M554.29 154.78V405.22M725.71 154.78V405.22M40 305.04H760" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="40" y="154.78" width="720" height="250.45" fill="none" stroke="#999" stroke-width="1"/>
+<text x="40" y="419.22" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.15°E</text>
+<text x="211.43" y="419.22" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.2°E</text>
+<text x="382.86" y="419.22" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.25°E</text>
+<text x="554.29" y="419.22" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.3°E</text>
+<text x="725.71" y="419.22" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.35°E</text>
+<text x="35" y="308.54" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">46.8°N</text>
+<circle cx="211.43" cy="305.04" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<circle cx="348.57" cy="154.78" r="4" fill="#7e7e7e" stroke="#fff" stroke-width="1"/>
+<path d="M40 405.22L417.14 355.13 760 405.22" fill="none" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M211.43 305.04L245.71 229.91 348.57 154.78" fill="none" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="218.43" y="309.04" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">Hut</text>
+<text x="355.57" y="158.78" text-anchor="start" font-family="sans-serif" font-size="11" fill="#000">Summit &lt;2&gt;</text>
+<text x="400.31" y="351.37" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">Road</text>
+<text x="263.8" y="210.7" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#000">Ascent</text>
+<path d="M40 550H130.09M40 546V554M130.09 546V554" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="85.05" y="566" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">2 km</text>
+</svg>

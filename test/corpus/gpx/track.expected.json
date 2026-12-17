@@ -1,0 +1,23 @@
+{
+  "schema": "map",
+  "version": 1,
+  "source": "gpx",
+  "projection": "equirectangular",
+  "bounds": {
+    "west": 8.2,
+    "south": 46.795,
+    "east": 8.31,
+    "north": 46.835
+  },
+  "features": 1,
+  "positions": 7,
+  "geometries": {
+    "Point": 0,
+    "MultiPoint": 0,
+    "LineString": 0,
+    "MultiLineString": 1,
+    "Polygon": 0,
+    "MultiPolygon": 0,
+    "GeometryCollection": 0
+  }
+}

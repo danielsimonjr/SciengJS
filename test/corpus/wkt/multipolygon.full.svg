@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff"/>
+<path d="M72.64 40V520M154.48 40V520M236.32 40V520M318.16 40V520M400 40V520M481.84 40V520M563.68 40V520M645.52 40V520M727.36 40V520M72.64 520H727.36M72.64 400H727.36M72.64 280H727.36M72.64 160H727.36M72.64 40H727.36" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<rect x="72.64" y="40" width="654.72" height="480" fill="none" stroke="#999" stroke-width="1"/>
+<text x="72.64" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8°E</text>
+<text x="154.48" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">8.5°E</text>
+<text x="236.32" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">9°E</text>
+<text x="318.16" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">9.5°E</text>
+<text x="400" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">10°E</text>
+<text x="481.84" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">10.5°E</text>
+<text x="563.68" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">11°E</text>
+<text x="645.52" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">11.5°E</text>
+<text x="727.36" y="534" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">12°E</text>
+<text x="67.64" y="523.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">46°N</text>
+<text x="67.64" y="403.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">46.5°N</text>
+<text x="67.64" y="283.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">47°N</text>
+<text x="67.64" y="163.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">47.5°N</text>
+<text x="67.64" y="43.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#555">48°N</text>
+<path d="M72.64 520L236.32 520 236.32 280 72.64 520Z" fill-rule="evenodd" fill="#555555" fill-opacity="0.6" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M400 520L727.36 520 727.36 40 400 40 400 520ZM481.84 400L481.84 160 645.52 160 645.52 400 481.84 400Z" fill-rule="evenodd" fill="#555555" fill-opacity="0.6" stroke="#555555" stroke-width="2" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M40 550H147.92M40 546V554M147.92 546V554" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="93.96" y="566" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#000">50 km</text>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="sciengjs corpus" xmlns="http://www.topografix.com/GPX/1/1">
+  <rte><name>One point</name><rtept lat="10" lon="10"/></rte>
+  <trk>
+    <name>Two parts</name>
+    <trkseg><trkpt lat="1" lon="1"/></trkseg>
+    <trkseg><trkpt lat="1" lon="1"/><trkpt lat="2" lon="3"/></trkseg>
+  </trk>
+</gpx>

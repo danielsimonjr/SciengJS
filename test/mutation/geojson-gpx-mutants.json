@@ -1,0 +1,492 @@
+{
+  "mutants": [
+    {
+      "id": "gpx-1",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "GPX_NAMESPACE = \"http://www.topografix.com/GPX/1/1\";",
+      "replacement": "GPX_NAMESPACE = \"http://www.topografix.com/GPX/1/2\";",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-2",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "GPX_1_0_NAMESPACE = \"http://www.topografix.com/GPX/1/0\";",
+      "replacement": "GPX_1_0_NAMESPACE = \"http://www.topografix.com/GPX/1/1\";",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-3",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "MAX_GPX_ELEMENTS = 200000;",
+      "replacement": "MAX_GPX_ELEMENTS = 200001;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-4",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "const DECIMAL = /^[+-]?",
+      "replacement": "const DECIMAL = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-5",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "|\\.\\d+)$/;",
+      "replacement": "|\\.\\d+)/;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-6",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "/^[+-]?(?:\\d+",
+      "replacement": "/^-?(?:\\d+",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-7",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "(?:\\.\\d*)?|",
+      "replacement": "(?:\\.\\d+)?|",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-8",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "\\d*)?|\\.\\d+)$/;",
+      "replacement": "\\d*)?)$/;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-9",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "readXml(source, { maxElements: MAX_GPX_ELEMENTS });",
+      "replacement": "readXml(source);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-10",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "const position = xmlPosition(source, element.offset);",
+      "replacement": "const position = xmlPosition(source, root.offset);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-11",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "throw new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "throw new RenderError(code, `line ${position.line}: ${message}`, { line: position.line });",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-12",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "element.namespace === GPX_NAMESPACE && element.local === local;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-13",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "const isGpx = (element: XmlElement, local: string): boolean => element.namespace === GPX_NAMESPACE && element.local === local;",
+      "replacement": "const isGpx = (element: XmlElement, local: string): boolean => element.namespace === GPX_NAMESPACE;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-14",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (root.namespace === GPX_1_0_NAMESPACE && root.local === \"gpx\") fail(",
+      "replacement": "if (root.namespace === GPX_1_0_NAMESPACE) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-15",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (root.namespace === GPX_1_0_NAMESPACE && root.local === \"gpx\") fail(root, \"E_UNSUPPORTED\",",
+      "replacement": "if (root.namespace === GPX_1_0_NAMESPACE && root.local === \"gpx\") fail(root, \"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-16",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    fail(root, \"E_INPUT\", `the root element must be gpx in the namespace ${GPX_NAMESPACE}`);\n",
+      "replacement": "    fail(root, \"E_UNSUPPORTED\", `the root element must be gpx in the namespace ${GPX_NAMESPACE}`);\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-17",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "  if (!isGpx(root, \"gpx\")) {",
+      "replacement": "  if (!isGpx(root, \"wpt\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-18",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (lat === undefined || lon === undefined) return fail(",
+      "replacement": "if (lat === undefined && lon === undefined) return fail(",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-19",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    if (!DECIMAL.test(lat)) fail(",
+      "replacement": "    if (!DECIMAL.test(lon)) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-20",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    if (!DECIMAL.test(lon)) fail(element, \"E_INPUT\", `the attribute lon",
+      "replacement": "    if (!DECIMAL.test(lat)) fail(element, \"E_INPUT\", `the attribute lon",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-21",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "[Number(lon), Number(lat)];",
+      "replacement": "[Number(lat), Number(lon)];",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-22",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "const range = rangeMessage(position[0], position[1]);",
+      "replacement": "const range = rangeMessage(position[1], position[0]);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-23",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    if (range !== undefined) fail(element, \"E_INPUT\", range);\n",
+      "replacement": "    if (range === undefined) fail(element, \"E_INPUT\", \"x\");\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-24",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "xmlAttribute(element, \"lat\");",
+      "replacement": "xmlAttribute(element, \"lon\");",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-25",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (points.length > MAX_LINE_POSITIONS) {",
+      "replacement": "if (points.length >= MAX_LINE_POSITIONS) {",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-26",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "points; the limit is ${MAX_LINE_POSITIONS}`);",
+      "replacement": "points; the limit is ${MAX_POSITIONS}`);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-27",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "fail(owner, \"E_LIMIT\", `a route or a track segment has",
+      "replacement": "fail(owner, \"E_INPUT\", `a route or a track segment has",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-28",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (points.length < 2) {",
+      "replacement": "if (points.length < 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-29",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (points.length < 2) {\n",
+      "replacement": "if (points.length <= 2) {\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-30",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "      for (const point of points) readPoint(point);\n      short += 1;",
+      "replacement": "      short += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-31",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "      short += 1;\n      return false;",
+      "replacement": "      return false;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-32",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "      short += 1;\n      return false;\n",
+      "replacement": "      short += 1;\n      return true;\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-33",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (counts.positions + points.length > MAX_POSITIONS) fail(owner,",
+      "replacement": "if (counts.positions + points.length >= MAX_POSITIONS) fail(owner,",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-34",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (counts.positions + points.length > MAX_POSITIONS)",
+      "replacement": "if (points.length > MAX_POSITIONS)",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-35",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "fail(owner, \"E_LIMIT\", `the source has more than ${MAX_POSITIONS} points`);",
+      "replacement": "fail(owner, \"E_INPUT\", `the source has more than ${MAX_POSITIONS} points`);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-36",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    counts.positions += points.length;\n",
+      "replacement": "    counts.positions += 1;\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-37",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "      const [lon, lat] = readPoint(point);\n      addPosition(counts, lon, lat, flat);\n    }",
+      "replacement": "      const [lat, lon] = readPoint(point);\n      addPosition(counts, lon, lat, flat);\n    }",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-38",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    addSpan(counts, flat);\n",
+      "replacement": "    addSpan(counts, []);\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-39",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "    shapes.push({ kind: \"line\", rings: [flat] });\n    return true;",
+      "replacement": "    shapes.push({ kind: \"line\", rings: [flat] });\n    return false;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-40",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "shapes.push({ kind: \"line\", rings: [flat] });",
+      "replacement": "shapes.push({ kind: \"polygon\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-41",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (!isGpx(child, \"wpt\") && !isGpx(child, \"rte\") && !isGpx(child, \"trk\")) continue;",
+      "replacement": "if (!isGpx(child, \"wpt\") && !isGpx(child, \"rte\")) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-42",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (features.length >= MAX_FEATURES) fail(child,",
+      "replacement": "if (features.length > MAX_FEATURES) fail(child,",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-43",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "fail(child, \"E_LIMIT\", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);",
+      "replacement": "fail(child, \"E_INPUT\", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-44",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (counts.positions >= MAX_POSITIONS) fail(child, \"E_LIMIT\",",
+      "replacement": "if (counts.positions > MAX_POSITIONS) fail(child, \"E_LIMIT\",",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-45",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (counts.positions >= MAX_POSITIONS) fail(child, \"E_LIMIT\", `the source has more than ${MAX_POSITIONS} points`);",
+      "replacement": "if (counts.positions >= MAX_POSITIONS) fail(child, \"E_INPUT\", `the source has more than ${MAX_POSITIONS} points`);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-46",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "      const [lon, lat] = readPoint(child);\n      counts.positions += 1;",
+      "replacement": "      const [lon, lat] = readPoint(child);\n      counts.positions += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-47",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "      const [lon, lat] = readPoint(child);\n",
+      "replacement": "      const [lat, lon] = readPoint(child);\n",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-48",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "shapes.push({ kind: \"point\", rings: [flat] });",
+      "replacement": "shapes.push({ kind: \"line\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-49",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "counts.geometries.Point += 1;",
+      "replacement": "counts.geometries.MultiPoint += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-50",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (readLine(child, \"rtept\", shapes)) counts.geometries.LineString += 1;",
+      "replacement": "readLine(child, \"rtept\", shapes);\n      counts.geometries.LineString += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-51",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "readLine(child, \"rtept\", shapes)",
+      "replacement": "readLine(child, \"trkpt\", shapes)",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-52",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "} else if (child.local === \"rte\") {",
+      "replacement": "} else if (child.local === \"trk\") {",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-53",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "if (isGpx(segment, \"trkseg\")) readLine(segment, \"trkpt\", shapes);",
+      "replacement": "readLine(segment, \"trkpt\", shapes);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-54",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "readLine(segment, \"trkpt\", shapes);",
+      "replacement": "readLine(segment, \"rtept\", shapes);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-55",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "counts.geometries.MultiLineString += 1;",
+      "replacement": "counts.geometries.LineString += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-56",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "child.children.find((item) => isGpx(item, \"name\"))?.text.trim() ?? \"\";",
+      "replacement": "child.children.find((item) => isGpx(item, \"name\"))?.text ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-57",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "child.children.find((item) => isGpx(item, \"name\"))",
+      "replacement": "child.children.find((item) => item.local === \"name\")",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-58",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "child.children.find((item)",
+      "replacement": "child.children.findLast((item)",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-59",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "properties: name === \"\" ? null : { name }, shapes",
+      "replacement": "properties: { name }, shapes",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-60",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "const more = short > 0 ?",
+      "replacement": "const more = short >= 0 ?",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-61",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/geojson-gpx.test.ts",
+      "original": "data.warnings.unshift(...document.warnings);",
+      "replacement": "data.warnings.push(...document.warnings);",
+      "equivalent": null
+    }
+  ]
+}
