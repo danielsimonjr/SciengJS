@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 95
+- **Potentially unused exports**: 96
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 89
+  - **Referenced in their own module**: 90
   - **Not classified**: 0
 
 ## Caveats
@@ -95,6 +95,7 @@ No other file imports these names, but their own module uses them.
 - `src/dmn/backend-pdf.ts`: `render`
 - `src/dmn/backend-png.ts`: `render`
 - `src/errors.ts`: `RenderErrorPosition`
+- `src/fits/backend-png.ts`: `render`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
 - `src/html/address.ts`: `BlockedRange`
 - `src/html/backend-md.ts`: `render`

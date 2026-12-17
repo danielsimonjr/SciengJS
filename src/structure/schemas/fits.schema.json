@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/fits.schema.json",
+  "title": "The fits structure output of sciengjs: the header cards and the data shape of each unit of a FITS file.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "units"
+  ],
+  "properties": {
+    "schema": {
+      "const": "fits"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "fits"
+      ]
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "required": [
+        "index",
+        "kind",
+        "bitpix",
+        "axes",
+        "dataBytes",
+        "cards"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "table",
+            "bintable",
+            "groups",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "bitpix": {
+          "enum": [
+            8,
+            16,
+            32,
+            64,
+            -32,
+            -64
+          ]
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "dataBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/card"
+          }
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": [
+        "keyword"
+      ],
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "comment": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

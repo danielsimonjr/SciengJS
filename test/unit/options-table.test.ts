@@ -12,6 +12,7 @@ const SYSML = ["lenient", "root", "view"];
 const TABLE = ["header", "title", "type", "x", "y"];
 const TOUCHSTONE = ["params", "ports", "title", "view"];
 const VCD = ["from", "signals", "step", "to"];
+const FITS = ["hdu", "max", "min", "percentile", "plane", "stretch"];
 
 /**
  * Every option that a reader in src/ takes, for each pair. The list is written by hand from the readers of the stages
@@ -181,6 +182,10 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "stl:pdf": ["title"],
   "glb:svg": ["title"],
   "glb:pdf": ["title"],
+  "fits:png": FITS,
+  "fits:webp": [...FITS, "quality"],
+  "fits:jpeg": [...FITS, "quality"],
+  "fits:json": [],
   "cad:html": [],
   "cad:png": SIZE,
   "cad:webp": [...SIZE, "quality"],

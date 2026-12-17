@@ -1,0 +1,700 @@
+{
+  "mutants": [
+    {
+      "id": "fi-1",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "export const MAX_PIXELS = 67108864;",
+      "replacement": "export const MAX_PIXELS = 67108865;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-2",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "export const MAX_SIDE = 65535;",
+      "replacement": "export const MAX_SIDE = 65536;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-3",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "export const WORK_BYTES_PER_PIXEL = 18;",
+      "replacement": "export const WORK_BYTES_PER_PIXEL = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-4",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "findCard(unit.cards, \"ZIMAGE\")?.value === true) {",
+      "replacement": "findCard(unit.cards, \"ZIMAGE\")?.value !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-5",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "\"E_UNSUPPORTED\", `unit ${unit.index} holds a tile-compressed",
+      "replacement": "\"E_INPUT\", `unit ${unit.index} holds a tile-compressed",
+      "equivalent": null
+    },
+    {
+      "id": "fi-6",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.kind === \"groups\") return new RenderError(\"E_UNSUPPORTED\",",
+      "replacement": "if (unit.kind === \"groups\") return new RenderError(\"E_INPUT\",",
+      "equivalent": null
+    },
+    {
+      "id": "fi-7",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.kind === \"groups\") return",
+      "replacement": "if (unit.kind === \"other\") return",
+      "equivalent": null
+    },
+    {
+      "id": "fi-8",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.kind !== \"image\") return",
+      "replacement": "if (unit.kind === \"table\") return",
+      "equivalent": null
+    },
+    {
+      "id": "fi-9",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.axes.length !== 2 && unit.axes.length !== 3) {",
+      "replacement": "if (unit.axes.length !== 2 && unit.axes.length !== 4) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-10",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.axes.length !== 2 && unit.axes.length !== 3) {",
+      "replacement": "if (unit.axes.length !== 3) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-11",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.axes.length !== 2 && unit.axes.length !== 3) {",
+      "replacement": "if (unit.axes.length < 2) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-12",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.axes.includes(0)) return",
+      "replacement": "if (unit.axes.includes(1)) return",
+      "equivalent": null
+    },
+    {
+      "id": "fi-13",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "  if (unit.axes.includes(0)) return new RenderError(\"E_INPUT\", `unit ${unit.index} has an axis of length 0`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fi-14",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "the file has the units 0 to ${file.units.length - 1}`",
+      "replacement": "the file has the units 0 to ${file.units.length}`",
+      "equivalent": null
+    },
+    {
+      "id": "fi-15",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "    if (why !== undefined) throw why;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fi-16",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (why === undefined) return unit;",
+      "replacement": "if (why !== undefined) return unit;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-17",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.kind === \"bintable\" && why.code === \"E_UNSUPPORTED\") unsupported ??= why;",
+      "replacement": "if (why.code === \"E_UNSUPPORTED\") unsupported ??= why;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-18",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (unit.kind === \"bintable\" && why.code === \"E_UNSUPPORTED\") unsupported ??= why;",
+      "replacement": "if (unit.kind === \"bintable\") unsupported ??= why;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-19",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "throw unsupported ?? new RenderError(\"E_INPUT\", \"the file holds no image",
+      "replacement": "throw unsupported ?? new RenderError(\"E_UNSUPPORTED\", \"the file holds no image",
+      "equivalent": null
+    },
+    {
+      "id": "fi-20",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "throw unsupported ?? new RenderError(",
+      "replacement": "throw new RenderError(",
+      "equivalent": null
+    },
+    {
+      "id": "fi-21",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const planes = depth ?? 1;",
+      "replacement": "const planes = depth ?? 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-22",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (depth === undefined) throw new RenderError",
+      "replacement": "if (depth !== undefined) throw new RenderError",
+      "equivalent": null
+    },
+    {
+      "id": "fi-23",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (options.plane > planes) throw",
+      "replacement": "if (options.plane >= planes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fi-24",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "} else if (planes > 1) {",
+      "replacement": "} else if (planes >= 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-25",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "plane: options.plane ?? 1, warnings };",
+      "replacement": "plane: options.plane ?? 0, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "fi-26",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (width * height > MAX_PIXELS) {",
+      "replacement": "if (width * height >= MAX_PIXELS) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-27",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (width > MAX_SIDE || height > MAX_SIDE) {",
+      "replacement": "if (width > MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-28",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (width > MAX_SIDE || height > MAX_SIDE) {",
+      "replacement": "if (height > MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-29",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (width > MAX_SIDE || height > MAX_SIDE) {",
+      "replacement": "if (width >= MAX_SIDE || height > MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-30",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (width > MAX_SIDE || height > MAX_SIDE) {",
+      "replacement": "if (width > MAX_SIDE || height >= MAX_SIDE) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-31",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const need = width * height * WORK_BYTES_PER_PIXEL;",
+      "replacement": "const need = width * WORK_BYTES_PER_PIXEL;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-32",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const limit = Math.floor(maxMemoryMb * 1048576);",
+      "replacement": "const limit = Math.floor(maxMemoryMb * 1048575);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-33",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const limit = Math.floor(maxMemoryMb * 1048576);",
+      "replacement": "const limit = Math.ceil(maxMemoryMb * 1048576);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-34",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (need > limit) {",
+      "replacement": "if (need >= limit) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-35",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "return typeof value === \"number\" ? value : fallback;",
+      "replacement": "return fallback;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-36",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "8: (view, at) => view.getUint8(at),",
+      "replacement": "8: (view, at) => view.getInt8(at),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-37",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "16: (view, at) => view.getInt16(at),",
+      "replacement": "16: (view, at) => view.getUint16(at),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-38",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "16: (view, at) => view.getInt16(at),",
+      "replacement": "16: (view, at) => view.getInt16(at, true),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-39",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "32: (view, at) => view.getInt32(at),",
+      "replacement": "32: (view, at) => view.getUint32(at),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-40",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "32: (view, at) => view.getInt32(at),",
+      "replacement": "32: (view, at) => view.getInt32(at, true),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-41",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "64: (view, at) => Number(view.getBigInt64(at)),",
+      "replacement": "64: (view, at) => Number(view.getBigUint64(at)),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-42",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "64: (view, at) => Number(view.getBigInt64(at)),",
+      "replacement": "64: (view, at) => Number(view.getBigInt64(at, true)),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-43",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "[-32]: (view, at) => view.getFloat32(at),",
+      "replacement": "[-32]: (view, at) => view.getFloat32(at, true),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-44",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "[-64]: (view, at) => view.getFloat64(at),",
+      "replacement": "[-64]: (view, at) => view.getFloat64(at, true),",
+      "equivalent": null
+    },
+    {
+      "id": "fi-45",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const size = Math.abs(unit.bitpix) / 8;",
+      "replacement": "const size = Math.abs(unit.bitpix) / 4;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-46",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
+      "replacement": "unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-47",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
+      "replacement": "bytes.byteOffset + unit.dataOffset + choice.plane * count * size, count * size);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-48",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
+      "replacement": "bytes.byteOffset + (choice.plane - 1) * count * size, count * size);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-49",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const bscale = numberOf(unit, \"BSCALE\", 1);",
+      "replacement": "const bscale = numberOf(unit, \"BSCALE\", 2);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-50",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const bzero = numberOf(unit, \"BZERO\", 0);",
+      "replacement": "const bzero = numberOf(unit, \"BZERO\", 1);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-51",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const blankValue = unit.bitpix > 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
+      "replacement": "const blankValue = numberOf(unit, \"BLANK\", Number.NaN);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-52",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const blankValue = unit.bitpix > 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
+      "replacement": "const blankValue = unit.bitpix > 0 ? numberOf(unit, \"BLANK\", 0) : Number.NaN;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-53",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "replacement": "const value = stored === blankValue ? Number.NaN : bscale + bzero * stored;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-54",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "replacement": "const value = bzero + bscale * stored;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-55",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "replacement": "const value = bzero + bscale * stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-56",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (Number.isFinite(value)) values[i] = value;",
+      "replacement": "if (!Number.isNaN(value)) values[i] = value;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-57",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "      blank += 1;",
+      "replacement": "      blank += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-58",
+      "file": "src/fits/image.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const stored = get(view, i * size);",
+      "replacement": "const stored = get(view, i);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-59",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "[\"hdu\", \"plane\", \"stretch\", \"min\", \"max\", \"percentile\"];",
+      "replacement": "[\"hdu\", \"plane\", \"stretch\", \"min\", \"max\", \"percentile\", \"scale\"];",
+      "equivalent": null
+    },
+    {
+      "id": "fi-60",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "[\"hdu\", \"plane\", \"stretch\", \"min\", \"max\", \"percentile\"];",
+      "replacement": "[\"hdu\", \"stretch\", \"min\", \"max\", \"percentile\"];",
+      "equivalent": null
+    },
+    {
+      "id": "fi-61",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "Number.isInteger(value) && value >= least) return value;",
+      "replacement": "Number.isInteger(value) && value > least) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-62",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (typeof value === \"number\" && Number.isInteger(value) && value >= least) return value;",
+      "replacement": "if (typeof value === \"number\" && value >= least) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-63",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (typeof value === \"number\" && Number.isFinite(value)) return value;",
+      "replacement": "if (typeof value === \"number\") return value;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-64",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (typeof value === \"number\" && Number.isFinite(value)) return value;",
+      "replacement": "if (Number.isFinite(Number(value))) return value as number;",
+      "equivalent": null
+    },
+    {
+      "id": "fi-65",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "readInteger(options, \"hdu\", 0, \"an integer that is not negative\");",
+      "replacement": "readInteger(options, \"hdu\", 1, \"an integer that is not negative\");",
+      "equivalent": null
+    },
+    {
+      "id": "fi-66",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "readInteger(options, \"plane\", 1, \"an integer of 1 or more\");",
+      "replacement": "readInteger(options, \"plane\", 0, \"an integer of 1 or more\");",
+      "equivalent": null
+    },
+    {
+      "id": "fi-67",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const stretch: unknown = options.stretch ?? \"linear\";",
+      "replacement": "const stretch: unknown = options.stretch ?? \"sqrt\";",
+      "equivalent": null
+    },
+    {
+      "id": "fi-68",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "  if (!(STRETCHES as readonly unknown[]).includes(stretch)) {",
+      "replacement": "  if (false) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-69",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "percentile > 50 && percentile <= 100)) {",
+      "replacement": "percentile >= 50 && percentile <= 100)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-70",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "percentile > 50 && percentile <= 100)) {",
+      "replacement": "percentile > 50 && percentile < 100)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-71",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "percentile > 50 && percentile <= 100)) {",
+      "replacement": "percentile > 50 && percentile <= 101)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-72",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (!(typeof percentile === \"number\" && percentile > 50",
+      "replacement": "if (!(Number(percentile) > 50",
+      "equivalent": null
+    },
+    {
+      "id": "fi-73",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "  if (min !== undefined && max !== undefined) checkRange(min, max);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fi-74",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (!(low < high)) throw",
+      "replacement": "if (!(low <= high)) throw",
+      "equivalent": null
+    },
+    {
+      "id": "fi-75",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "return count === 1 ? \"1 pixel has no value",
+      "replacement": "return count === 2 ? \"1 pixel has no value",
+      "equivalent": null
+    },
+    {
+      "id": "fi-76",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "  checkImageMemory(width, height, maxMemoryMb);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fi-77",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const warnings = [...file.warnings, ...choice.warnings];",
+      "replacement": "const warnings = [...choice.warnings];",
+      "equivalent": null
+    },
+    {
+      "id": "fi-78",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const warnings = [...file.warnings, ...choice.warnings];",
+      "replacement": "const warnings = [...file.warnings];",
+      "equivalent": null
+    },
+    {
+      "id": "fi-79",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (plane.blank > 0) warnings.push(blankWarning(plane.blank));",
+      "replacement": "if (plane.blank >= 0) warnings.push(blankWarning(plane.blank));",
+      "equivalent": null
+    },
+    {
+      "id": "fi-80",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (plane.blank > 0) warnings.push(blankWarning(plane.blank));",
+      "replacement": "if (plane.blank > 1) warnings.push(blankWarning(plane.blank));",
+      "equivalent": null
+    },
+    {
+      "id": "fi-81",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (limits !== undefined && !(limits.low < limits.high)) {",
+      "replacement": "if (limits !== undefined && !(limits.low <= limits.high)) {",
+      "equivalent": null
+    },
+    {
+      "id": "fi-82",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (options.min !== undefined || options.max !== undefined) checkRange(limits.low, limits.high);",
+      "replacement": "if (options.min !== undefined && options.max !== undefined) checkRange(limits.low, limits.high);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-83",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (options.min !== undefined || options.max !== undefined) checkRange(limits.low, limits.high);",
+      "replacement": "if (options.min !== undefined) checkRange(limits.low, limits.high);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-84",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "if (options.min !== undefined || options.max !== undefined) checkRange(limits.low, limits.high);",
+      "replacement": "if (options.max !== undefined) checkRange(limits.low, limits.high);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-85",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "const pixels = greyPixels(plane.values, width, height, limits, options.stretch);",
+      "replacement": "const pixels = greyPixels(plane.values, height, width, limits, options.stretch);",
+      "equivalent": null
+    },
+    {
+      "id": "fi-86",
+      "file": "src/fits/render.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "return { png: writeGreyPng(width, height, pixels), width, height, warnings };",
+      "replacement": "return { png: writeGreyPng(width, height, pixels), width: height, height: width, warnings };",
+      "equivalent": null
+    },
+    {
+      "id": "fi-87",
+      "file": "src/fits/stretch.ts",
+      "test": "test/unit/fits-image.test.ts",
+      "original": "export const DEFAULT_PERCENTILE = 99.5;",
+      "replacement": "export const DEFAULT_PERCENTILE = 99;",
+      "equivalent": null
+    }
+  ]
+}

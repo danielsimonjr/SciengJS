@@ -407,6 +407,18 @@
             ]
           },
           {
+            "file": "./fits/reader.ts",
+            "imports": [
+              "MAX_UNITS"
+            ]
+          },
+          {
+            "file": "./fits/stretch.ts",
+            "imports": [
+              "STRETCHES"
+            ]
+          },
+          {
             "file": "./types.ts",
             "imports": [
               "RenderOptions"
@@ -2194,6 +2206,12 @@
             "imports": [
               "*"
             ]
+          },
+          {
+            "file": "../fits/reader.ts",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -3224,6 +3242,635 @@
         ]
       }
     },
+    "fits": {
+      "src/fits/backend-image.ts": {
+        "description": "Renders one image of a FITS file to webp or jpeg. The stage writes the PNG of the image first. The browser then",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "buffer",
+            "imports": [
+              "Buffer"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "browserPathOf",
+              "isImageFormat",
+              "readQuality"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToImage"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderFitsPng"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "fitsBytes"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "pngInSvg",
+          "render"
+        ],
+        "functions": [
+          "pngInSvg",
+          "render"
+        ]
+      },
+      "src/fits/backend-json.ts": {
+        "description": "Renders a FITS file to json: the `fits` schema of the structure output, with the cards and the shape of each unit.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readFits"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "fitsBytes"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "fitsStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/fits/backend-png.ts": {
+        "description": "Renders one image of a FITS file to a grey PNG. The PNG writer of the stage writes the file, so the render needs no",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderFitsPng"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "fitsBytes"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/fits/cards.ts": {
+        "description": "Reads a string that starts with the quote at `start`. Two quotes in a row are one quote of the string. The result is",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "CARD_CHARS",
+          "MAX_STRING_CHARS",
+          "readCard",
+          "continueString"
+        ],
+        "interfaces": [
+          "FitsCard",
+          "ReadCard"
+        ],
+        "functions": [
+          "readCard",
+          "continueString"
+        ],
+        "constants": [
+          "CARD_CHARS",
+          "MAX_STRING_CHARS"
+        ]
+      },
+      "src/fits/image.ts": {
+        "description": "Chooses the image of a render. The option hdu names the unit. Without it, the image is the first unit with two or",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "findCard",
+              "FitsFile",
+              "FitsUnit"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_PIXELS",
+          "MAX_SIDE",
+          "WORK_BYTES_PER_PIXEL",
+          "chooseImage",
+          "checkImageMemory",
+          "readPlane"
+        ],
+        "interfaces": [
+          "ImageChoice",
+          "ChoiceOptions",
+          "PlaneValues"
+        ],
+        "functions": [
+          "chooseImage",
+          "checkImageMemory",
+          "readPlane"
+        ],
+        "constants": [
+          "MAX_PIXELS",
+          "MAX_SIDE",
+          "WORK_BYTES_PER_PIXEL"
+        ]
+      },
+      "src/fits/index.ts": {
+        "description": "The public surface of the FITS stage. The surface holds the card reader, the reader of the units of a file, the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./cards.ts",
+            "imports": [
+              "readCard",
+              "continueString",
+              "CARD_CHARS",
+              "MAX_STRING_CHARS",
+              "FitsCard"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readFits",
+              "findCard",
+              "BLOCK_BYTES",
+              "MAX_UNITS",
+              "MAX_AXES",
+              "BITPIX_VALUES",
+              "FitsFile",
+              "FitsKind",
+              "FitsUnit"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./image.ts",
+            "imports": [
+              "chooseImage",
+              "checkImageMemory",
+              "readPlane",
+              "MAX_PIXELS",
+              "MAX_SIDE",
+              "WORK_BYTES_PER_PIXEL",
+              "ChoiceOptions",
+              "ImageChoice",
+              "PlaneValues"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./stretch.ts",
+            "imports": [
+              "percentileOf",
+              "limitsOf",
+              "stretchOf",
+              "greyOf",
+              "greyPixels",
+              "STRETCHES",
+              "LOG_FACTOR",
+              "ASINH_FACTOR",
+              "DEFAULT_PERCENTILE",
+              "Limits",
+              "LimitOptions",
+              "Stretch"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./png.ts",
+            "imports": [
+              "crc32",
+              "writeGreyPng"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderFitsPng",
+              "readImageOptions",
+              "FitsImageOptions",
+              "FitsPng"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "fitsStructure"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readCard",
+          "continueString",
+          "CARD_CHARS",
+          "MAX_STRING_CHARS",
+          "FitsCard",
+          "readFits",
+          "findCard",
+          "BLOCK_BYTES",
+          "MAX_UNITS",
+          "MAX_AXES",
+          "BITPIX_VALUES",
+          "FitsFile",
+          "FitsKind",
+          "FitsUnit",
+          "chooseImage",
+          "checkImageMemory",
+          "readPlane",
+          "MAX_PIXELS",
+          "MAX_SIDE",
+          "WORK_BYTES_PER_PIXEL",
+          "ChoiceOptions",
+          "ImageChoice",
+          "PlaneValues",
+          "percentileOf",
+          "limitsOf",
+          "stretchOf",
+          "greyOf",
+          "greyPixels",
+          "STRETCHES",
+          "LOG_FACTOR",
+          "ASINH_FACTOR",
+          "DEFAULT_PERCENTILE",
+          "Limits",
+          "LimitOptions",
+          "Stretch",
+          "crc32",
+          "writeGreyPng",
+          "renderFitsPng",
+          "readImageOptions",
+          "FitsImageOptions",
+          "FitsPng",
+          "fitsStructure"
+        ],
+        "reExported": [
+          "readCard",
+          "continueString",
+          "CARD_CHARS",
+          "MAX_STRING_CHARS",
+          "FitsCard",
+          "readFits",
+          "findCard",
+          "BLOCK_BYTES",
+          "MAX_UNITS",
+          "MAX_AXES",
+          "BITPIX_VALUES",
+          "FitsFile",
+          "FitsKind",
+          "FitsUnit",
+          "chooseImage",
+          "checkImageMemory",
+          "readPlane",
+          "MAX_PIXELS",
+          "MAX_SIDE",
+          "WORK_BYTES_PER_PIXEL",
+          "ChoiceOptions",
+          "ImageChoice",
+          "PlaneValues",
+          "percentileOf",
+          "limitsOf",
+          "stretchOf",
+          "greyOf",
+          "greyPixels",
+          "STRETCHES",
+          "LOG_FACTOR",
+          "ASINH_FACTOR",
+          "DEFAULT_PERCENTILE",
+          "Limits",
+          "LimitOptions",
+          "Stretch",
+          "crc32",
+          "writeGreyPng",
+          "renderFitsPng",
+          "readImageOptions",
+          "FitsImageOptions",
+          "FitsPng",
+          "fitsStructure"
+        ]
+      },
+      "src/fits/png.ts": {
+        "description": "Writes a grey image of 8 bits as a PNG file. The pixels are one byte each, the top row first. The file has the",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "deflateSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "crc32",
+          "writeGreyPng"
+        ],
+        "functions": [
+          "crc32",
+          "writeGreyPng"
+        ]
+      },
+      "src/fits/reader.ts": {
+        "description": "Reads the cards of one header from the offset to the END card. A byte outside the printable ASCII range rejects",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./cards.ts",
+            "imports": [
+              "CARD_CHARS",
+              "continueString",
+              "readCard",
+              "FitsCard",
+              "ReadCard"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "BLOCK_BYTES",
+          "MAX_UNITS",
+          "MAX_AXES",
+          "BITPIX_VALUES",
+          "findCard",
+          "readFits"
+        ],
+        "interfaces": [
+          "FitsUnit",
+          "FitsFile"
+        ],
+        "functions": [
+          "findCard",
+          "readFits"
+        ],
+        "constants": [
+          "BLOCK_BYTES",
+          "MAX_UNITS",
+          "MAX_AXES",
+          "BITPIX_VALUES"
+        ]
+      },
+      "src/fits/render.ts": {
+        "description": "Reads the options of an image. A name that is not an option of an image, and a value of the wrong kind or outside",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./image.ts",
+            "imports": [
+              "checkImageMemory",
+              "chooseImage",
+              "readPlane"
+            ]
+          },
+          {
+            "file": "./png.ts",
+            "imports": [
+              "writeGreyPng"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readFits"
+            ]
+          },
+          {
+            "file": "./stretch.ts",
+            "imports": [
+              "DEFAULT_PERCENTILE",
+              "greyPixels",
+              "limitsOf",
+              "STRETCHES",
+              "Stretch"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readImageOptions",
+          "renderFitsPng"
+        ],
+        "interfaces": [
+          "FitsImageOptions",
+          "FitsPng"
+        ],
+        "functions": [
+          "readImageOptions",
+          "renderFitsPng"
+        ]
+      },
+      "src/fits/source.ts": {
+        "description": "source module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "fitsBytes"
+        ],
+        "functions": [
+          "fitsBytes"
+        ]
+      },
+      "src/fits/stretch.ts": {
+        "description": "The percentile of sorted values, from 0 to 100. The rank is the percentile times the count less 1, divided by 100.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "STRETCHES",
+          "LOG_FACTOR",
+          "ASINH_FACTOR",
+          "DEFAULT_PERCENTILE",
+          "percentileOf",
+          "limitsOf",
+          "stretchOf",
+          "greyOf",
+          "greyPixels"
+        ],
+        "interfaces": [
+          "Limits",
+          "LimitOptions"
+        ],
+        "functions": [
+          "percentileOf",
+          "limitsOf",
+          "stretchOf",
+          "greyOf",
+          "greyPixels"
+        ],
+        "constants": [
+          "STRETCHES",
+          "LOG_FACTOR",
+          "ASINH_FACTOR",
+          "DEFAULT_PERCENTILE"
+        ]
+      },
+      "src/fits/structure.ts": {
+        "description": "The `fits` structure of a file: for each unit its index, its kind, its name, its shape, the byte count of its data",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "FitsStructure"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "FitsFile"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "fitsStructure"
+        ],
+        "functions": [
+          "fitsStructure"
+        ]
+      }
+    },
     "graph": {
       "src/graph/backend-json.ts": {
         "description": "Renders dot to json: the graph schema of the structure output. The backend takes no options, so any option is an",
@@ -4015,6 +4662,9 @@
               "GraphEdge",
               "GraphGroup",
               "GraphNode",
+              "FitsCardStructure",
+              "FitsStructure",
+              "FitsUnitStructure",
               "GraphStructure",
               "PlotAxis",
               "PlotStructure",
@@ -4104,6 +4754,9 @@
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
+          "FitsCardStructure",
+          "FitsStructure",
+          "FitsUnitStructure",
           "GraphStructure",
           "PlotAxis",
           "PlotStructure",
@@ -4175,6 +4828,9 @@
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
+          "FitsCardStructure",
+          "FitsStructure",
+          "FitsUnitStructure",
           "GraphStructure",
           "PlotAxis",
           "PlotStructure",
@@ -9673,7 +10329,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of seven schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of eight schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -9704,7 +10360,10 @@
           "WaveformScope",
           "WaveformVariable",
           "WaveformSignal",
-          "WaveformStructure"
+          "WaveformStructure",
+          "FitsCardStructure",
+          "FitsUnitStructure",
+          "FitsStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -12803,6 +13462,23 @@
         "src/dmn/model.ts",
         "src/dmn/render.ts",
         "src/dmn/table.ts"
+      ]
+    },
+    {
+      "name": "Fits",
+      "files": [
+        "src/fits/backend-image.ts",
+        "src/fits/backend-json.ts",
+        "src/fits/backend-png.ts",
+        "src/fits/cards.ts",
+        "src/fits/image.ts",
+        "src/fits/index.ts",
+        "src/fits/png.ts",
+        "src/fits/reader.ts",
+        "src/fits/render.ts",
+        "src/fits/source.ts",
+        "src/fits/stretch.ts",
+        "src/fits/structure.ts"
       ]
     },
     {

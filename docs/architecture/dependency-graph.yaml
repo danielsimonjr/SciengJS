@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 673
+  totalFiles: 698
   totalModules: 3
-  totalExports: 1808
+  totalExports: 1923
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1527,6 +1527,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - '*'
+          typeOnly: false
       exports:
         - CheckLimits
         - CHECKED_TYPES
@@ -2265,6 +2269,360 @@ modules:
         - isRenderError
         - withCleanupFailure
         - inputError
+    src/fits/backend-image.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:buffer
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - browserPathOf
+            - isImageFormat
+            - readQuality
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToImage
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
+          typeOnly: false
+        - file: src/fits/source.ts
+          imports:
+            - fitsBytes
+          typeOnly: false
+      exports:
+        - pngInSvg
+        - render
+    src/fits/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/source.ts
+          imports:
+            - fitsBytes
+          typeOnly: false
+        - file: src/fits/structure.ts
+          imports:
+            - fitsStructure
+          typeOnly: false
+      exports:
+        - render
+    src/fits/backend-png.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
+          typeOnly: false
+        - file: src/fits/source.ts
+          imports:
+            - fitsBytes
+          typeOnly: false
+      exports:
+        - render
+    src/fits/cards.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - CARD_CHARS
+        - MAX_STRING_CHARS
+        - FitsCard
+        - ReadCard
+        - readCard
+        - continueString
+    src/fits/image.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - findCard
+            - FitsFile
+            - FitsUnit
+          typeOnly: false
+      exports:
+        - MAX_PIXELS
+        - MAX_SIDE
+        - WORK_BYTES_PER_PIXEL
+        - ImageChoice
+        - ChoiceOptions
+        - chooseImage
+        - checkImageMemory
+        - PlaneValues
+        - readPlane
+    src/fits/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/cards.ts
+          imports:
+            - readCard
+            - continueString
+            - CARD_CHARS
+            - MAX_STRING_CHARS
+            - FitsCard
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+            - findCard
+            - BLOCK_BYTES
+            - MAX_UNITS
+            - MAX_AXES
+            - BITPIX_VALUES
+            - FitsFile
+            - FitsKind
+            - FitsUnit
+          typeOnly: false
+        - file: src/fits/image.ts
+          imports:
+            - chooseImage
+            - checkImageMemory
+            - readPlane
+            - MAX_PIXELS
+            - MAX_SIDE
+            - WORK_BYTES_PER_PIXEL
+            - ChoiceOptions
+            - ImageChoice
+            - PlaneValues
+          typeOnly: false
+        - file: src/fits/stretch.ts
+          imports:
+            - percentileOf
+            - limitsOf
+            - stretchOf
+            - greyOf
+            - greyPixels
+            - STRETCHES
+            - LOG_FACTOR
+            - ASINH_FACTOR
+            - DEFAULT_PERCENTILE
+            - Limits
+            - LimitOptions
+            - Stretch
+          typeOnly: false
+        - file: src/fits/png.ts
+          imports:
+            - crc32
+            - writeGreyPng
+          typeOnly: false
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
+            - readImageOptions
+            - FitsImageOptions
+            - FitsPng
+          typeOnly: false
+        - file: src/fits/structure.ts
+          imports:
+            - fitsStructure
+          typeOnly: false
+      exports:
+        - readCard
+        - continueString
+        - CARD_CHARS
+        - MAX_STRING_CHARS
+        - FitsCard
+        - readFits
+        - findCard
+        - BLOCK_BYTES
+        - MAX_UNITS
+        - MAX_AXES
+        - BITPIX_VALUES
+        - FitsFile
+        - FitsKind
+        - FitsUnit
+        - chooseImage
+        - checkImageMemory
+        - readPlane
+        - MAX_PIXELS
+        - MAX_SIDE
+        - WORK_BYTES_PER_PIXEL
+        - ChoiceOptions
+        - ImageChoice
+        - PlaneValues
+        - percentileOf
+        - limitsOf
+        - stretchOf
+        - greyOf
+        - greyPixels
+        - STRETCHES
+        - LOG_FACTOR
+        - ASINH_FACTOR
+        - DEFAULT_PERCENTILE
+        - Limits
+        - LimitOptions
+        - Stretch
+        - crc32
+        - writeGreyPng
+        - renderFitsPng
+        - readImageOptions
+        - FitsImageOptions
+        - FitsPng
+        - fitsStructure
+    src/fits/png.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - crc32
+        - writeGreyPng
+    src/fits/reader.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/fits/cards.ts
+          imports:
+            - CARD_CHARS
+            - continueString
+            - readCard
+            - FitsCard
+            - ReadCard
+          typeOnly: false
+      exports:
+        - BLOCK_BYTES
+        - MAX_UNITS
+        - MAX_AXES
+        - BITPIX_VALUES
+        - FitsKind
+        - FitsUnit
+        - FitsFile
+        - findCard
+        - readFits
+    src/fits/render.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/fits/image.ts
+          imports:
+            - checkImageMemory
+            - chooseImage
+            - readPlane
+          typeOnly: false
+        - file: src/fits/png.ts
+          imports:
+            - writeGreyPng
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/stretch.ts
+          imports:
+            - DEFAULT_PERCENTILE
+            - greyPixels
+            - limitsOf
+            - STRETCHES
+            - Stretch
+          typeOnly: false
+      exports:
+        - FitsImageOptions
+        - FitsPng
+        - readImageOptions
+        - renderFitsPng
+    src/fits/source.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - fitsBytes
+    src/fits/stretch.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - STRETCHES
+        - Stretch
+        - LOG_FACTOR
+        - ASINH_FACTOR
+        - DEFAULT_PERCENTILE
+        - Limits
+        - LimitOptions
+        - percentileOf
+        - limitsOf
+        - stretchOf
+        - greyOf
+        - greyPixels
+    src/fits/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - FitsStructure
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - FitsFile
+          typeOnly: true
+      exports:
+        - fitsStructure
     src/graph/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2699,6 +3057,9 @@ modules:
             - GraphEdge
             - GraphGroup
             - GraphNode
+            - FitsCardStructure
+            - FitsStructure
+            - FitsUnitStructure
             - GraphStructure
             - PlotAxis
             - PlotStructure
@@ -2775,6 +3136,9 @@ modules:
         - GraphEdge
         - GraphGroup
         - GraphNode
+        - FitsCardStructure
+        - FitsStructure
+        - FitsUnitStructure
         - GraphStructure
         - PlotAxis
         - PlotStructure
@@ -5395,6 +5759,14 @@ modules:
             - MAX_VCD_SIGNALS
             - MAX_VCD_SIGNALS_CHARS
           typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - MAX_UNITS
+          typeOnly: false
+        - file: src/fits/stretch.ts
+          imports:
+            - STRETCHES
+          typeOnly: false
         - file: src/types.ts
           imports:
             - RenderOptions
@@ -6038,6 +6410,9 @@ modules:
         - WaveformVariable
         - WaveformSignal
         - WaveformStructure
+        - FitsCardStructure
+        - FitsUnitStructure
+        - FitsStructure
         - Structure
     src/structure/write.ts:
       externalDependencies: []
@@ -7795,6 +8170,36 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/corpus/regenerate-fits.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/fits-corpus.ts
+          imports:
+            - BAD_FITS
+            - GOOD_FITS
+            - pngSummary
+            - unitSummary
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
     test/corpus/regenerate-jcamp.ts:
       externalDependencies: []
       nodeDependencies:
@@ -8241,6 +8646,51 @@ modules:
             - inspectPdf
             - pathOperatorCount
             - textOperatorCount
+          typeOnly: false
+      exports: []
+    test/integration/fits-image-formats.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/fits-corpus.ts
+          imports:
+            - GOOD_FITS
+          typeOnly: false
+        - file: test/support/fits-png.ts
+          imports:
+            - decodeGreyPng
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
           typeOnly: false
       exports: []
     test/integration/gallery.test.ts:
@@ -8983,6 +9433,17 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/node/fits.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:path
+        - node:test
+        - node:url
+        - node:zlib
+      internalDependencies: []
+      exports: []
     test/node/fixtures/render-under-node-test.fixture.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -9558,6 +10019,59 @@ modules:
         - importedNames
         - listedExports
         - entryProblems
+    test/support/fits-corpus.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/fits-png.ts
+          imports:
+            - decodeGreyPng
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - arrayData
+            - ascii
+            - BLOCK
+            - card
+            - extensionCards
+            - header
+            - imageFile
+            - join
+            - primaryCards
+            - rawCard
+            - unit
+          typeOnly: false
+      exports:
+        - BadFits
+        - GOOD_FITS
+        - BAD_FITS
+        - pngSummary
+        - unitSummary
+    test/support/fits-files.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - BLOCK
+        - rawCard
+        - card
+        - ascii
+        - join
+        - padBlock
+        - header
+        - arrayData
+        - unit
+        - primaryCards
+        - extensionCards
+        - imageFile
+    test/support/fits-png.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - GreyPng
+        - decodeGreyPng
     test/support/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -11582,6 +12096,242 @@ modules:
             - isRenderError
             - RenderError
             - RENDER_ERROR_CODES
+          typeOnly: false
+      exports: []
+    test/unit/fits-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/fits/backend-image.ts
+          imports:
+            - pngInSvg
+            - '*'
+          typeOnly: false
+        - file: src/fits/source.ts
+          imports:
+            - fitsBytes
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/fits-corpus.ts
+          imports:
+            - GOOD_FITS
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - imageFile
+            - rawCard
+            - primaryCards
+            - unit
+          typeOnly: false
+        - file: test/support/fits-png.ts
+          imports:
+            - decodeGreyPng
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: src/fits/backend-json.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
+    test/unit/fits-cards.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/cards.ts
+          imports:
+            - continueString
+            - MAX_STRING_CHARS
+            - readCard
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - card
+            - rawCard
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/fits-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/fits-corpus.ts
+          imports:
+            - BAD_FITS
+            - GOOD_FITS
+            - pngSummary
+            - unitSummary
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/fits-image.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/image.ts
+          imports:
+            - checkImageMemory
+            - chooseImage
+            - MAX_PIXELS
+            - MAX_SIDE
+            - readPlane
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - arrayData
+            - card
+            - extensionCards
+            - imageFile
+            - join
+            - primaryCards
+            - unit
+          typeOnly: false
+        - file: test/support/fits-png.ts
+          imports:
+            - decodeGreyPng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/fits-png.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/fits/png.ts
+          imports:
+            - crc32
+            - writeGreyPng
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - ascii
+          typeOnly: false
+        - file: test/support/fits-png.ts
+          imports:
+            - decodeGreyPng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/fits-reader.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/reader.ts
+          imports:
+            - MAX_UNITS
+            - readFits
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - arrayData
+            - ascii
+            - BLOCK
+            - card
+            - extensionCards
+            - header
+            - imageFile
+            - join
+            - primaryCards
+            - rawCard
+            - unit
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+      exports: []
+    test/unit/fits-stretch.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/fits/stretch.ts
+          imports:
+            - greyOf
+            - greyPixels
+            - limitsOf
+            - percentileOf
+            - stretchOf
           typeOnly: false
       exports: []
     test/unit/gallery-page.test.ts:
@@ -16570,33 +17320,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 673
-  totalSourceFiles: 673
+  totalTypeScriptFiles: 698
+  totalSourceFiles: 698
   totalModules: 3
-  totalLinesOfCode: 92980
-  totalExports: 1808
-  entryRoots: 228
-  reachableFiles: 229
+  totalLinesOfCode: 95508
+  totalExports: 1923
+  entryRoots: 240
+  reachableFiles: 241
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 1
-  totalTypeOnlyImports: 246
+  totalTypeOnlyImports: 250
   noImporterFileCount: 8
-  unusedExportsCount: 95
+  unusedExportsCount: 96
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 2
   totalClasses: 13
-  totalInterfaces: 312
-  totalFunctions: 718
+  totalInterfaces: 328
+  totalFunctions: 754
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 240
-  totalReExports: 443
+  totalConstants: 256
+  totalReExports: 488
 reachability:
   roots:
     - src/index.ts
@@ -16611,6 +17361,7 @@ reachability:
     - src/mesh/index.ts
     - src/sysml/index.ts
     - src/wavedrom/index.ts
+    - src/fits/index.ts
     - src/bpmn/index.ts
     - src/newick/index.ts
     - src/vcd/index.ts
@@ -16660,6 +17411,17 @@ reachability:
     - src/dmn/render.ts
     - src/dmn/table.ts
     - src/errors.ts
+    - src/fits/backend-image.ts
+    - src/fits/backend-json.ts
+    - src/fits/backend-png.ts
+    - src/fits/cards.ts
+    - src/fits/image.ts
+    - src/fits/png.ts
+    - src/fits/reader.ts
+    - src/fits/render.ts
+    - src/fits/source.ts
+    - src/fits/stretch.ts
+    - src/fits/structure.ts
     - src/graph/backend-json.ts
     - src/graph/backend-pdf.ts
     - src/graph/backend-png.ts
@@ -16827,7 +17589,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 229
+  reachableCount: 241
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

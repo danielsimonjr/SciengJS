@@ -40,8 +40,8 @@ describe("the webp and jpeg formats", () => {
     expect(isImageFormat("png")).toBe(false);
   });
 
-  test("26 input types have png, and each one has webp and jpeg on the browser stage", () => {
-    expect(pngTypes).toHaveLength(26);
+  test("27 input types have png, and each one has webp and jpeg on the browser stage", () => {
+    expect(pngTypes).toHaveLength(27);
     for (const format of NEW_FORMATS) {
       expect(PAIRS.filter((p) => p.format === format).map((p) => p.type)).toEqual(pngTypes);
       for (const type of pngTypes) {
@@ -49,7 +49,7 @@ describe("the webp and jpeg formats", () => {
         expect(DEFAULT_REGISTRY[`${type}:${format}`]).toBeDefined();
       }
     }
-    expect(PAIRS).toHaveLength(183);
+    expect(PAIRS).toHaveLength(187);
   });
 
   test("the mermaid pairs name both routes, and both need the browser", () => {
@@ -75,7 +75,9 @@ describe("the webp and jpeg formats", () => {
         const names = Object.keys(specsOf(`${type}:${format}`)).sort();
         expect(names).toEqual([...Object.keys(specsOf(`${type}:png`)), "quality"].sort());
         expect(specsOf(`${type}:${format}`).quality).toMatchObject({ kind: "number", integer: true, min: 1, max: 100 });
-        expect(specsOf(`${type}:${format}`).scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
+        // One pixel of a FITS file is one pixel of the image in each format, so the fits pairs have no scale.
+        if (type === "fits") expect(names).not.toContain("scale");
+        else expect(specsOf(`${type}:${format}`).scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
       }
     }
   });
@@ -112,7 +114,7 @@ describe("the webp and jpeg formats", () => {
   test("capabilities reports each new pair as not ready without a browser", async () => {
     const caps = await capabilitiesWithRegistry({}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
     const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-    expect(images).toHaveLength(52);
+    expect(images).toHaveLength(54);
     for (const cap of images) expect({ type: cap.type, ready: cap.ready, stage: cap.stage }).toEqual({ type: cap.type, ready: false, stage: "browser" });
   });
 });

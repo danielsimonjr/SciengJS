@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 235,
-    "totalTestFiles": 289,
-    "testedCount": 185,
-    "untestedCount": 50,
-    "coveragePercent": "78.7",
+    "totalSourceFiles": 247,
+    "totalTestFiles": 297,
+    "testedCount": 194,
+    "untestedCount": 53,
+    "coveragePercent": "78.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 235,
-      "testedActive": 185,
-      "activeUntested": 50,
+      "activeFiles": 247,
+      "testedActive": 194,
+      "activeUntested": 53,
       "excludedTotal": 0,
-      "percent": "78.7",
+      "percent": "78.5",
       "breakdown": {
-        "active_untested": 50
+        "active_untested": 53
       }
     }
   },
@@ -28,6 +28,9 @@
     "src/dmn/backend-png.ts",
     "src/dmn/backend-svg.ts",
     "src/dmn/index.ts",
+    "src/fits/backend-png.ts",
+    "src/fits/index.ts",
+    "src/fits/structure.ts",
     "src/graph/backend-pdf.ts",
     "src/graph/index.ts",
     "src/html/backend-md.ts",
@@ -108,6 +111,15 @@
     "src/dmn/render.ts",
     "src/dmn/table.ts",
     "src/errors.ts",
+    "src/fits/backend-image.ts",
+    "src/fits/backend-json.ts",
+    "src/fits/cards.ts",
+    "src/fits/image.ts",
+    "src/fits/png.ts",
+    "src/fits/reader.ts",
+    "src/fits/render.ts",
+    "src/fits/source.ts",
+    "src/fits/stretch.ts",
     "src/graph/backend-json.ts",
     "src/graph/backend-png.ts",
     "src/graph/backend-svg.ts",
@@ -387,6 +399,7 @@
       "test/unit/check-stages.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/fits-backends.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-jcamp-render.test.ts",
@@ -442,6 +455,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -494,6 +508,8 @@
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/fits-backends.test.ts",
+      "test/unit/fits-corpus.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -531,6 +547,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -598,6 +615,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -660,6 +678,37 @@
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts"
     ],
+    "src/fits/backend-image.ts": [
+      "test/unit/fits-backends.test.ts"
+    ],
+    "src/fits/backend-json.ts": [
+      "test/unit/fits-backends.test.ts"
+    ],
+    "src/fits/backend-png.ts": [],
+    "src/fits/cards.ts": [
+      "test/unit/fits-cards.test.ts"
+    ],
+    "src/fits/image.ts": [
+      "test/unit/fits-image.test.ts"
+    ],
+    "src/fits/index.ts": [],
+    "src/fits/png.ts": [
+      "test/unit/fits-png.test.ts"
+    ],
+    "src/fits/reader.ts": [
+      "test/unit/fits-image.test.ts",
+      "test/unit/fits-reader.test.ts"
+    ],
+    "src/fits/render.ts": [
+      "test/unit/fits-image.test.ts"
+    ],
+    "src/fits/source.ts": [
+      "test/unit/fits-backends.test.ts"
+    ],
+    "src/fits/stretch.ts": [
+      "test/unit/fits-stretch.test.ts"
+    ],
+    "src/fits/structure.ts": [],
     "src/graph/backend-json.ts": [
       "test/unit/structure-json.test.ts"
     ],
@@ -726,6 +775,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1169,6 +1219,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1304,6 +1355,8 @@
       "test/unit/capability-routes.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/fits-backends.test.ts",
+      "test/unit/fits-corpus.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1346,6 +1399,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1403,6 +1457,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1420,6 +1475,7 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/fits-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -1449,6 +1505,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1493,6 +1550,7 @@
     "src/svg/safe.ts": [
       "test/unit/chem-draw.test.ts",
       "test/unit/dmn-table.test.ts",
+      "test/unit/fits-backends.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/mathml-output.test.ts",
       "test/unit/mermaid-xml.test.ts",
@@ -1617,6 +1675,7 @@
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
       "test/integration/chem-pdf.test.ts",
+      "test/integration/fits-image-formats.test.ts",
       "test/integration/image-formats.test.ts",
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
@@ -1637,6 +1696,7 @@
       "test/unit/check.test.ts",
       "test/unit/corpus-coverage.test.ts",
       "test/unit/error-column.test.ts",
+      "test/unit/fits-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1852,6 +1912,17 @@
       "src/mermaid/browser.ts"
     ],
     "test/integration/chem-pdf.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/fits-image-formats.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/diagnostics.ts",
@@ -2361,6 +2432,38 @@
     ],
     "test/unit/errors.test.ts": [
       "src/errors.ts"
+    ],
+    "test/unit/fits-backends.test.ts": [
+      "src/check/stages.ts",
+      "src/core.ts",
+      "src/fits/backend-image.ts",
+      "src/fits/source.ts",
+      "src/types.ts",
+      "src/structure/schemas.ts",
+      "src/svg/safe.ts",
+      "src/registry.ts",
+      "src/fits/backend-json.ts"
+    ],
+    "test/unit/fits-cards.test.ts": [
+      "src/fits/cards.ts"
+    ],
+    "test/unit/fits-corpus.test.ts": [
+      "src/core.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/fits-image.test.ts": [
+      "src/fits/image.ts",
+      "src/fits/reader.ts",
+      "src/fits/render.ts"
+    ],
+    "test/unit/fits-png.test.ts": [
+      "src/fits/png.ts"
+    ],
+    "test/unit/fits-reader.test.ts": [
+      "src/fits/reader.ts"
+    ],
+    "test/unit/fits-stretch.test.ts": [
+      "src/fits/stretch.ts"
     ],
     "test/unit/gallery-page.test.ts": [
       "src/index.ts",
@@ -3453,6 +3556,18 @@
     },
     {
       "file": "src/dmn/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/fits/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/fits/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/fits/structure.ts",
       "category": null
     },
     {
