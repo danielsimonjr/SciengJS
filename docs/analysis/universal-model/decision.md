@@ -142,12 +142,10 @@ The example is a sketch for the review. The design names the final fields.
 | A directory of files for arrays | A path can escape its folder. One file with offsets has no paths. |
 | Procedural checks in definitions | A procedure in an input is not safe. |
 
-## Assumed answers to the two open points
+## The two open points
 
-The owner did not decide two points yet. This record assumes these answers. The owner can change each one.
-
-- **Who writes the model:** people, model hosts and tools. Thus the text form must stay readable, and the container form holds large arrays.
-- **A specification apart from the engine:** not in phases P1 to P5. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
+- **Who writes the model:** the owner decided on 2026-12-17. People, model hosts and tools write the model. Thus the text form must stay readable, and the container form holds large arrays.
+- **A specification apart from the engine:** the owner did not decide this point yet. This record assumes the answer below, and the owner can change it. The answer is: not in phases P1 to P5. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
 
 ## Open risks
 

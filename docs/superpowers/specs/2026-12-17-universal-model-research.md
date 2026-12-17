@@ -107,8 +107,8 @@ The owner decided these points:
 - The universal model becomes the hub of the engine. The 13 current schemas retire after the lossless return passes for each type.
 - The research comes first, then a decision record, then the code.
 - Pandoc and netCDF are examples of ideas, not a framework.
+- People, model hosts and tools write the model. The model thus needs a readable text form, and a binary form for arrays.
 
-These points stay open for the owner:
+This point stays open for the owner:
 
-- Who writes the model: people and model hosts, or tools only. The research recommends both, with a readable form and a binary form for arrays.
 - Whether the model becomes a specification apart from the engine, for other tools.
