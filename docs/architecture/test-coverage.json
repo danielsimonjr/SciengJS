@@ -2,18 +2,18 @@
   "metadata": {
     "totalSourceFiles": 379,
     "totalTestFiles": 385,
-    "testedCount": 290,
-    "untestedCount": 89,
-    "coveragePercent": "76.5",
+    "testedCount": 291,
+    "untestedCount": 88,
+    "coveragePercent": "76.8",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 379,
-      "testedActive": 290,
-      "activeUntested": 89,
+      "testedActive": 291,
+      "activeUntested": 88,
       "excludedTotal": 0,
-      "percent": "76.5",
+      "percent": "76.8",
       "breakdown": {
-        "active_untested": 89
+        "active_untested": 88
       }
     }
   },
@@ -77,7 +77,6 @@
     "src/sysml/backend-pdf.ts",
     "src/sysml/backend-svg.ts",
     "src/sysml/index.ts",
-    "src/sysml/structure.ts",
     "src/tex/backend-pdf.ts",
     "src/tex/index.ts",
     "src/vcd/backend-png.ts",
@@ -362,6 +361,7 @@
     "src/sysml/backend-png.ts",
     "src/sysml/parse.ts",
     "src/sysml/render.ts",
+    "src/sysml/structure.ts",
     "src/sysml/tokens.ts",
     "src/sysml/views.ts",
     "src/tex/backend-png.ts",
@@ -2432,6 +2432,7 @@
     "src/sysml/index.ts": [],
     "src/sysml/parse.ts": [
       "test/unit/nesting.test.ts",
+      "test/unit/structure-json.test.ts",
       "test/unit/sysml-parse.test.ts",
       "test/unit/sysml-views.test.ts"
     ],
@@ -2440,11 +2441,14 @@
       "test/unit/sysml-corpus.test.ts",
       "test/unit/sysml-views.test.ts"
     ],
-    "src/sysml/structure.ts": [],
+    "src/sysml/structure.ts": [
+      "test/unit/structure-json.test.ts"
+    ],
     "src/sysml/tokens.ts": [
       "test/unit/sysml-parse.test.ts"
     ],
     "src/sysml/views.ts": [
+      "test/unit/structure-json.test.ts",
       "test/unit/sysml-views.test.ts"
     ],
     "src/tex/backend-pdf.ts": [],
@@ -4809,6 +4813,9 @@
       "src/mesh/backend-json.ts",
       "src/plot/backend-json.ts",
       "src/sysml/backend-json.ts",
+      "src/sysml/parse.ts",
+      "src/sysml/structure.ts",
+      "src/sysml/views.ts",
       "src/svg/safe.ts",
       "src/types.ts",
       "src/worker/protocol.ts"
@@ -5380,10 +5387,6 @@
     },
     {
       "file": "src/sysml/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/sysml/structure.ts",
       "category": null
     },
     {

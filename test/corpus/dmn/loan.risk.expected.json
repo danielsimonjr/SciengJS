@@ -3,6 +3,7 @@
   "version": 1,
   "source": "dmn",
   "name": "Loan approval",
+  "decision": "risk",
   "nodes": [
     {
       "id": "applicant",

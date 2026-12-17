@@ -2,6 +2,7 @@
  * The mapper of a GPX 1.1 source of the design section "WKT and GPX". The strict XML reader reads the text, so a
  * DOCTYPE and an entity reject. The mapper reads the waypoints, the routes and the tracks into the model of the
  * GeoJSON reader. The mapper follows no address of the source, and it ignores each element that it does not know.
+ * The map has no place for the elevation and the time of a point, so the mapper drops them with one warning.
  */
 import { RenderError } from "../errors.ts";
 import { readXml, xmlAttribute, xmlPosition, type XmlElement } from "../xml/strict.ts";
@@ -37,6 +38,8 @@ export function readGpx(source: string): GeoData {
   const counts = newCounts();
   /** The number of the routes and the track segments with fewer than two points. */
   let short = 0;
+  /** The number of the points with an elevation or a time. The map has no place for them. */
+  let dropped = 0;
 
   /** Reads the attributes `lat` and `lon` of one point: the longitude first. */
   const readPoint = (element: XmlElement): [number, number] => {
@@ -45,6 +48,7 @@ export function readGpx(source: string): GeoData {
     if (lat === undefined || lon === undefined) return fail(element, "E_INPUT", `the element ${element.local} needs the attributes lat and lon`);
     if (!DECIMAL.test(lat)) fail(element, "E_INPUT", `the attribute lat of the element ${element.local} must be a decimal number`);
     if (!DECIMAL.test(lon)) fail(element, "E_INPUT", `the attribute lon of the element ${element.local} must be a decimal number`);
+    if (element.children.some((child) => isGpx(child, "ele") || isGpx(child, "time"))) dropped += 1;
     const position: [number, number] = [Number(lon), Number(lat)];
     const range = rangeMessage(position[0], position[1]);
     if (range !== undefined) fail(element, "E_INPUT", range);
@@ -99,6 +103,7 @@ export function readGpx(source: string): GeoData {
     features.push({ properties: name === "" ? null : { name }, shapes });
   }
   const more = short > 0 ? [`routes and track segments with fewer than two points: ${short}; such a line draws nothing`] : [];
+  if (dropped > 0) more.push(`points with an elevation or a time: ${dropped}; the reader drops each elevation and each time`);
   const data = finishMap(features, counts, more);
   data.warnings.unshift(...document.warnings);
   return data;

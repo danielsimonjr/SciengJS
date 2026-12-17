@@ -38,6 +38,7 @@ const LIMITS = { maxMathChars: 20000, maxChemChars: 2000, maxCadNodes: 10000, ma
 const FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "json"] as const;
 const WIDE = "lines and polygons with a longitude span over 180 degrees: 1; such a shape can cross the antimeridian and then draws as a band across the page";
 const TAGS = "geometries with a Z, M or ZM tag: 4; the reader drops each extra ordinate";
+const DROPPED = (count: number): string => `points with an elevation or a time: ${count}; the reader drops each elevation and each time`;
 const SHORT = "routes and track segments with fewer than two points: 2; such a line draws nothing";
 
 /** One good source, one bad source with its fault, and the same shapes as a GeoJSON text, for each type. */
@@ -291,8 +292,22 @@ describe("the warnings of the two readers through the stage", () => {
     expect(await checkSource("gpx", source, LIMITS)).toEqual([{ code: "W_STAGE", severity: "warning", message: SHORT }]);
   });
 
-  test("only the sources with a tag, a wide line, no position or a short line give a warning", () => {
-    const expected: Record<string, string[]> = { "wkt/zm.wkt": [TAGS], "wkt/several.wkt": [WIDE], "gpx/short.gpx": [SHORT] };
+  test("a GPX source with an elevation or a time gives its warning for the drawing, for the json and for the check", async () => {
+    const source = read("gpx", "track.gpx");
+    expect(renderGeoJsonSvg(source, readMapOptions({}), "gpx").warnings).toEqual([DROPPED(7)]);
+    expect((await renderJson(job("gpx", "json", source))).warnings).toEqual([DROPPED(7)]);
+    expect(await checkSource("gpx", source, LIMITS)).toEqual([{ code: "W_STAGE", severity: "warning", message: DROPPED(7) }]);
+  });
+
+  test("only the sources with a tag, a wide line, no position, a short line, an elevation or a time give a warning", () => {
+    const expected: Record<string, string[]> = {
+      "wkt/zm.wkt": [TAGS],
+      "wkt/several.wkt": [WIDE],
+      "gpx/short.gpx": [SHORT],
+      "gpx/route.gpx": [DROPPED(1)],
+      "gpx/track.gpx": [DROPPED(7)],
+      "gpx/waypoints.gpx": [DROPPED(1)],
+    };
     for (const type of MAP_TYPES) {
       for (const file of sourcesOf(type)) {
         const name = `${type}/${file}`;

@@ -37,6 +37,9 @@
     "diagram": {
       "type": "string"
     },
+    "root": {
+      "type": "string"
+    },
     "direction": {
       "enum": [
         "TB",

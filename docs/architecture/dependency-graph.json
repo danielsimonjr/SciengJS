@@ -36082,6 +36082,27 @@
             "typeOnly": false
           },
           {
+            "file": "src/sysml/parse.ts",
+            "imports": [
+              "parseSysml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/structure.ts",
+            "imports": [
+              "sysmlToGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/views.ts",
+            "imports": [
+              "readSysmlOptions"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/svg/safe.ts",
             "imports": [
               "FORBIDDEN_CHAR_WARNING"
@@ -38674,7 +38695,7 @@
     "totalTypeScriptFiles": 948,
     "totalSourceFiles": 948,
     "totalModules": 3,
-    "totalLinesOfCode": 138609,
+    "totalLinesOfCode": 138675,
     "totalExports": 3007,
     "entryRoots": 361,
     "reachableFiles": 362,

@@ -123,7 +123,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/dmn/md.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
 | `src/dmn/model.ts` | @danielsimonjr/sciengjs | src | build-entry | 368 |
 | `src/dmn/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 102 |
-| `src/dmn/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 46 |
+| `src/dmn/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
 | `src/dmn/table.ts` | @danielsimonjr/sciengjs | src | build-entry | 277 |
 | `src/dxf/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 45 |
 | `src/dxf/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 14 |
@@ -159,7 +159,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/geojson/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
 | `src/geojson/collect.ts` | @danielsimonjr/sciengjs | src | build-entry | 73 |
 | `src/geojson/draw.ts` | @danielsimonjr/sciengjs | src | build-entry | 253 |
-| `src/geojson/gpx.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
+| `src/geojson/gpx.ts` | @danielsimonjr/sciengjs | src | build-entry | 110 |
 | `src/geojson/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 45 |
 | `src/geojson/project.ts` | @danielsimonjr/sciengjs | src | build-entry | 221 |
 | `src/geojson/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 306 |
@@ -357,7 +357,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/scxml/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/scxml/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 86 |
 | `src/structure/schemas.ts` | @danielsimonjr/sciengjs | src | build-entry | 33 |
-| `src/structure/types.ts` | @danielsimonjr/sciengjs | src | build-entry | 529 |
+| `src/structure/types.ts` | @danielsimonjr/sciengjs | src | build-entry | 535 |
 | `src/structure/write.ts` | @danielsimonjr/sciengjs | src | build-entry | 68 |
 | `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 416 |
 | `src/sysml/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
@@ -367,7 +367,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/sysml/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 23 |
 | `src/sysml/parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 658 |
 | `src/sysml/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
-| `src/sysml/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 124 |
+| `src/sysml/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 126 |
 | `src/sysml/tokens.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/sysml/views.ts` | @danielsimonjr/sciengjs | src | build-entry | 199 |
 | `src/tex/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 11 |
@@ -390,7 +390,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/tex/wasm.ts` | @danielsimonjr/sciengjs | src | build-entry | 26 |
 | `src/timer.ts` | @danielsimonjr/sciengjs | src | build-entry | 34 |
 | `src/types.ts` | @danielsimonjr/sciengjs | src | build-entry | 161 |
-| `src/vcd/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
+| `src/vcd/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
 | `src/vcd/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/vcd/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 15 |
 | `src/vcd/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
@@ -398,7 +398,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/vcd/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 606 |
 | `src/vcd/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 44 |
 | `src/vcd/sample.ts` | @danielsimonjr/sciengjs | src | build-entry | 146 |
-| `src/vcd/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 22 |
+| `src/vcd/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 24 |
 | `src/version.ts` | @danielsimonjr/sciengjs | src | build-entry | 3 |
 | `src/wavedrom/annotations.ts` | @danielsimonjr/sciengjs | src | build-entry | 188 |
 | `src/wavedrom/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 29 |
@@ -679,7 +679,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/dmn-md.test.ts` | (root) | tests | test | 294 |
 | `test/unit/dmn-model.test.ts` | (root) | tests | test | 456 |
 | `test/unit/dmn-render.test.ts` | (root) | tests | test | 137 |
-| `test/unit/dmn-structure.test.ts` | (root) | tests | test | 247 |
+| `test/unit/dmn-structure.test.ts` | (root) | tests | test | 250 |
 | `test/unit/dmn-table.test.ts` | (root) | tests | test | 275 |
 | `test/unit/dxf-backends.test.ts` | (root) | tests | test | 389 |
 | `test/unit/dxf-corpus.test.ts` | (root) | tests | test | 109 |
@@ -705,8 +705,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/geojson-backends.test.ts` | (root) | tests | test | 312 |
 | `test/unit/geojson-corpus.test.ts` | (root) | tests | test | 94 |
 | `test/unit/geojson-draw.test.ts` | (root) | tests | test | 464 |
-| `test/unit/geojson-gpx.test.ts` | (root) | tests | test | 259 |
-| `test/unit/geojson-map-types.test.ts` | (root) | tests | test | 332 |
+| `test/unit/geojson-gpx.test.ts` | (root) | tests | test | 273 |
+| `test/unit/geojson-map-types.test.ts` | (root) | tests | test | 347 |
 | `test/unit/geojson-project.test.ts` | (root) | tests | test | 337 |
 | `test/unit/geojson-reader.test.ts` | (root) | tests | test | 347 |
 | `test/unit/geojson-wkt.test.ts` | (root) | tests | test | 472 |
@@ -873,7 +873,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/scxml-model.test.ts` | (root) | tests | test | 477 |
 | `test/unit/scxml-structure.test.ts` | (root) | tests | test | 160 |
 | `test/unit/stage-network.test.ts` | (root) | tests | test | 205 |
-| `test/unit/structure-json.test.ts` | (root) | tests | test | 518 |
+| `test/unit/structure-json.test.ts` | (root) | tests | test | 526 |
 | `test/unit/structure-write.test.ts` | (root) | tests | test | 258 |
 | `test/unit/svg-animation.test.ts` | (root) | tests | test | 256 |
 | `test/unit/svg-compare.test.ts` | (root) | tests | test | 74 |
@@ -919,7 +919,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/usda-parse.test.ts` | (root) | tests | test | 401 |
 | `test/unit/usda-tokens.test.ts` | (root) | tests | test | 256 |
 | `test/unit/usdz-read.test.ts` | (root) | tests | test | 377 |
-| `test/unit/vcd-backends.test.ts` | (root) | tests | test | 327 |
+| `test/unit/vcd-backends.test.ts` | (root) | tests | test | 336 |
 | `test/unit/vcd-corpus.test.ts` | (root) | tests | test | 91 |
 | `test/unit/vcd-reader.test.ts` | (root) | tests | test | 416 |
 | `test/unit/vcd-sample.test.ts` | (root) | tests | test | 187 |

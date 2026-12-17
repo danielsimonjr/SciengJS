@@ -26,6 +26,9 @@
     "name": {
       "type": "string"
     },
+    "decision": {
+      "type": "string"
+    },
     "nodes": {
       "type": "array",
       "minItems": 1,

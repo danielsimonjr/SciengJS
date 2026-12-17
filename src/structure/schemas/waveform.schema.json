@@ -94,6 +94,12 @@
         }
       }
     },
+    "selection": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "signals": {
       "type": "array",
       "items": {

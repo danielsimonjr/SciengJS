@@ -264,9 +264,18 @@ describe("vcd to json", () => {
   test("a dump with no timescale has no field timescale, and the options select the window", async () => {
     const { value, warnings } = await structure("$var wire 1 ! a $end $enddefinitions $end #0 0! #1 1! #2 0! #9", { step: 3, to: 9 });
     expect(Object.hasOwn(value, "timescale")).toBe(false);
+    // With no option signals, the output has no field selection.
+    expect(Object.hasOwn(value, "selection")).toBe(false);
     expect(value).toMatchObject({ start: 0, end: 9, scopes: [], window: { from: 0, to: 9, step: 3 }, signals: [{ name: "a", path: "a", size: 1, wave: "0.." }] });
     expect((value.variables as Record<string, unknown>[])[0]).toEqual({ name: "a", type: "wire", size: 1, code: "!", path: "a", line: 1 });
     expect(warnings).toEqual(["signal a: 2 or more changes in one cell, first in the cell at time 0; a smaller step shows each value"]);
+  });
+
+  test("the option signals gives the field selection: each item, with no white space at its ends, in the order of the option", async () => {
+    const source = "$scope module top $end $var wire 1 ! a $end $var wire 1 \" b $end $upscope $end $enddefinitions $end #0 0! 1\" #4";
+    const { value } = await structure(source, { signals: " top.b ,a" });
+    expect(value.selection).toEqual(["top.b", "a"]);
+    expect((value.signals as { path: string }[]).map((signal) => signal.path)).toEqual(["top.b", "top.a"]);
   });
 
   test("the corpus source with nested scopes gives the flat scope list with the parents", async () => {

@@ -1,0 +1,3 @@
+kind: Fixed
+
+The `json` output now keeps three options that change its content. The `decision` schema has the field `decision` with the option `decision` of DMN. The `waveform` schema has the field `selection` with the items of the option `signals` of VCD. The `graph` schema has the field `root` with the option `root` of a SysML `ibd` view. Each field is optional, so the schema version stays 1. The map drops the elevation and the time of a GPX point. A GPX source now gives one warning with the number of such points. Before, the reader dropped them with no warning. The fit check of the universal model found these three gaps.

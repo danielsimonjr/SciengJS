@@ -164,16 +164,16 @@
       "id": "dst-21",
       "file": "src/dmn/structure.ts",
       "test": "test/unit/dmn-structure.test.ts",
-      "original": "...given(\"name\", model.name), nodes, edges,",
-      "replacement": "name: model.name, nodes, edges,",
+      "original": "...given(\"name\", model.name), ...given(\"decision\"",
+      "replacement": "name: model.name, ...given(\"decision\"",
       "equivalent": null
     },
     {
       "id": "dst-22",
       "file": "src/dmn/structure.ts",
       "test": "test/unit/dmn-structure.test.ts",
-      "original": "...given(\"name\", model.name), nodes, edges,",
-      "replacement": "nodes, edges,",
+      "original": "...given(\"name\", model.name), ...given(\"decision\"",
+      "replacement": "...given(\"decision\"",
       "equivalent": null
     },
     {
@@ -286,6 +286,22 @@
       "test": "test/unit/dmn-md.test.ts",
       "original": "readDmnDataOptions(request.options, \"md\");",
       "replacement": "readDmnDataOptions(request.options, \"json\");",
+      "equivalent": null
+    },
+    {
+      "id": "dst-37",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"decision\", decision?.id), nodes",
+      "replacement": "nodes",
+      "equivalent": null
+    },
+    {
+      "id": "dst-38",
+      "file": "src/dmn/structure.ts",
+      "test": "test/unit/dmn-structure.test.ts",
+      "original": "...given(\"decision\", decision?.id), nodes",
+      "replacement": "...given(\"decision\", decision?.name), nodes",
       "equivalent": null
     }
   ]
