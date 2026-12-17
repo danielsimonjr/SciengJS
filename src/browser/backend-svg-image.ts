@@ -32,6 +32,7 @@ export const SVG_BACKENDS: Partial<Record<InputType, () => Promise<SvgBackend>>>
   scxml: () => import("../scxml/backend-svg.ts"),
   cmmn: () => import("../cmmn/backend-svg.ts"),
   touchstone: () => import("../plot/backend-svg.ts"),
+  cdf: () => import("../plot/backend-svg.ts"),
   newick: () => import("../newick/backend-svg.ts"),
   dmn: () => import("../dmn/backend-svg.ts"),
   mathml: () => import("../math/backend-mathml-svg.ts"),

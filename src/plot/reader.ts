@@ -53,7 +53,7 @@ const LAYOUT_SPECS: SpecTable = new Map<string, string>([
 ]);
 
 const AXIS_SPECS: SpecTable = new Map<string, string>([
-  ["type", "enum:linear|log"],
+  ["type", "enum:linear|log|date"],
   ["title.text", "string"],
   ["range", "pair"],
   ["dtick", "positiveNumber"],

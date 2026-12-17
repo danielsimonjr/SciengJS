@@ -16,43 +16,44 @@ This document provides a comprehensive dependency graph of all files, components
 2. [Root Dependencies](#root-dependencies)
 3. [Bpmn Dependencies](#bpmn-dependencies)
 4. [Browser Dependencies](#browser-dependencies)
-5. [Check Dependencies](#check-dependencies)
-6. [Chem Dependencies](#chem-dependencies)
-7. [Cmmn Dependencies](#cmmn-dependencies)
-8. [Dmn Dependencies](#dmn-dependencies)
-9. [Dxf Dependencies](#dxf-dependencies)
-10. [Fits Dependencies](#fits-dependencies)
-11. [Geojson Dependencies](#geojson-dependencies)
-12. [Graph Dependencies](#graph-dependencies)
-13. [Html Dependencies](#html-dependencies)
-14. [Entry Dependencies](#entry-dependencies)
-15. [Ipynb Dependencies](#ipynb-dependencies)
-16. [Markdown Dependencies](#markdown-dependencies)
-17. [Math Dependencies](#math-dependencies)
-18. [Mermaid Dependencies](#mermaid-dependencies)
-19. [Mesh Dependencies](#mesh-dependencies)
-20. [Molecule Dependencies](#molecule-dependencies)
-21. [Network Dependencies](#network-dependencies)
-22. [Newick Dependencies](#newick-dependencies)
-23. [Plot Dependencies](#plot-dependencies)
-24. [Raster Dependencies](#raster-dependencies)
-25. [Scxml Dependencies](#scxml-dependencies)
-26. [Structure Dependencies](#structure-dependencies)
-27. [Svg Dependencies](#svg-dependencies)
-28. [Sysml Dependencies](#sysml-dependencies)
-29. [Tex Dependencies](#tex-dependencies)
-30. [Vcd Dependencies](#vcd-dependencies)
-31. [Wavedrom Dependencies](#wavedrom-dependencies)
-32. [Worker Dependencies](#worker-dependencies)
-33. [Xml Dependencies](#xml-dependencies)
-34. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-35. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-36. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-37. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-38. [Dependency Matrix](#dependency-matrix)
-39. [Circular Dependency Analysis](#circular-dependency-analysis)
-40. [Visual Dependency Graph](#visual-dependency-graph)
-41. [Summary Statistics](#summary-statistics)
+5. [Cdf Dependencies](#cdf-dependencies)
+6. [Check Dependencies](#check-dependencies)
+7. [Chem Dependencies](#chem-dependencies)
+8. [Cmmn Dependencies](#cmmn-dependencies)
+9. [Dmn Dependencies](#dmn-dependencies)
+10. [Dxf Dependencies](#dxf-dependencies)
+11. [Fits Dependencies](#fits-dependencies)
+12. [Geojson Dependencies](#geojson-dependencies)
+13. [Graph Dependencies](#graph-dependencies)
+14. [Html Dependencies](#html-dependencies)
+15. [Entry Dependencies](#entry-dependencies)
+16. [Ipynb Dependencies](#ipynb-dependencies)
+17. [Markdown Dependencies](#markdown-dependencies)
+18. [Math Dependencies](#math-dependencies)
+19. [Mermaid Dependencies](#mermaid-dependencies)
+20. [Mesh Dependencies](#mesh-dependencies)
+21. [Molecule Dependencies](#molecule-dependencies)
+22. [Network Dependencies](#network-dependencies)
+23. [Newick Dependencies](#newick-dependencies)
+24. [Plot Dependencies](#plot-dependencies)
+25. [Raster Dependencies](#raster-dependencies)
+26. [Scxml Dependencies](#scxml-dependencies)
+27. [Structure Dependencies](#structure-dependencies)
+28. [Svg Dependencies](#svg-dependencies)
+29. [Sysml Dependencies](#sysml-dependencies)
+30. [Tex Dependencies](#tex-dependencies)
+31. [Vcd Dependencies](#vcd-dependencies)
+32. [Wavedrom Dependencies](#wavedrom-dependencies)
+33. [Worker Dependencies](#worker-dependencies)
+34. [Xml Dependencies](#xml-dependencies)
+35. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+36. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+37. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+38. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+39. [Dependency Matrix](#dependency-matrix)
+40. [Circular Dependency Analysis](#circular-dependency-analysis)
+41. [Visual Dependency Graph](#visual-dependency-graph)
+42. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -64,6 +65,7 @@ The codebase is organized into the following modules:
 - **root**: 16 files
 - **bpmn**: 9 files
 - **browser**: 16 files
+- **cdf**: 9 files
 - **check**: 2 files
 - **chem**: 9 files
 - **cmmn**: 9 files
@@ -233,6 +235,7 @@ The codebase is organized into the following modules:
 | `./vcd/reader.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS` | Import |
 | `./fits/reader.ts` | `MAX_UNITS` | Import |
 | `./fits/stretch.ts` | `STRETCHES` | Import |
+| `./cdf/figure.ts` | `CDF_TIMES, CDF_X_MAX, CDF_Y_MAX` | Import |
 | `./types.ts` | `RenderOptions` | Import (type-only) |
 
 **Exports:**
@@ -832,6 +835,155 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="cdf-dependencies"></a>
+
+## Cdf Dependencies
+
+### `src/cdf/backend-json.ts` - Renders a CDF file to json: the `cdf` schema of the structure output, with each variable and each attribute.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./records.ts` | `readCdf` | Import |
+| `./source.ts` | `cdfBytes` | Import |
+| `./structure.ts` | `cdfStructure` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/cdf/figure.ts` - Builds a figure of the plot subset from the variables of a CDF file. The option `y` names the variables of the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../plot/table.ts` | `TableFigure` | Import (type-only) |
+| `./records.ts` | `readCdf, CdfFile, CdfVariable` | Import |
+| `./time.ts` | `epoch16ToUnixMs, epochToUnixMs, tt2000ToUnixMs` | Import |
+| `./values.ts` | `readValues, valuesInRecord, CdfValues` | Import |
+
+**Exports:**
+- Interfaces: `CdfPlotOptions`
+- Functions: `cdfToFigure`
+- Constants: `MAX_CDF_PLOT_RECORDS`, `MAX_CDF_TRACES`, `CDF_Y_MAX`, `CDF_X_MAX`, `CDF_TIMES`
+
+---
+
+### `src/cdf/index.ts` - The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 3, the value
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./records.ts` | `readCdf, CDF_TYPES, MAX_FILE_RECORDS, MAX_VARIABLES, MAX_ATTRIBUTES, MAX_DIMS, MAX_INDEX_DEPTH, MAX_ENTRY_ELEMENTS, CdfAttribute, CdfCompression, CdfEntry, CdfFile, CdfKind, CdfSegment, CdfType, CdfValue, CdfVariable, CdfVariableEntry` | Re-export |
+| `./values.ts` | `readValues, rowPositions, valuesInRecord, MAX_VALUE_BYTES, CdfValues` | Re-export |
+| `./time.ts` | `epochToUnixMs, epoch16ToUnixMs, hasEpoch, hasEpoch16, tt2000ToUnixMs, EPOCH_UNIX_MS, LEAP_SECONDS, LEAP_TABLE_END_MS, TT2000_NO_VALUE, Tt2000Date` | Re-export |
+| `./figure.ts` | `cdfToFigure, CDF_TIMES, CDF_X_MAX, CDF_Y_MAX, MAX_CDF_PLOT_RECORDS, MAX_CDF_TRACES, CdfPlotOptions` | Re-export |
+| `./structure.ts` | `cdfStructure` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  readCdf, CDF_TYPES, MAX_FILE_RECORDS, MAX_VARIABLES, MAX_ATTRIBUTES, MAX_DIMS, MAX_INDEX_DEPTH,
+  MAX_ENTRY_ELEMENTS, CdfAttribute, CdfCompression, CdfEntry, CdfFile, CdfKind, CdfSegment, CdfType,
+  CdfValue, CdfVariable, CdfVariableEntry, readValues, rowPositions, valuesInRecord, MAX_VALUE_BYTES,
+  CdfValues, epochToUnixMs, epoch16ToUnixMs, hasEpoch, hasEpoch16, tt2000ToUnixMs, EPOCH_UNIX_MS,
+  LEAP_SECONDS, LEAP_TABLE_END_MS, TT2000_NO_VALUE, Tt2000Date, cdfToFigure, CDF_TIMES, CDF_X_MAX,
+  CDF_Y_MAX, MAX_CDF_PLOT_RECORDS, MAX_CDF_TRACES, CdfPlotOptions, cdfStructure
+  ```
+
+
+---
+
+### `src/cdf/plot-input.ts` - Reads the figure and the options of a `cdf` request for a plot backend. The options are x, y, time and title, and
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
+| `./figure.ts` | `cdfToFigure, CdfPlotOptions` | Import |
+| `./source.ts` | `cdfBytes` | Import |
+
+**Exports:**
+- Functions: `cdfPlotInput`
+
+---
+
+### `src/cdf/records.ts` - Reads the records of a CDF file of version 3 in one file: the CDR, the GDR, each VDR with its index and each ADR
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Interfaces: `CdfType`, `CdfVariableEntry`, `CdfEntry`, `CdfAttribute`, `CdfSegment`, `CdfVariable`, `CdfFile`
+- Types: `CdfKind`, `CdfCompression`, `CdfValue`
+- Functions: `readCdf`
+- Constants: `MAX_FILE_RECORDS`, `MAX_VARIABLES`, `MAX_ATTRIBUTES`, `MAX_DIMS`, `MAX_INDEX_DEPTH`, `MAX_ENTRY_ELEMENTS`, `CDF_TYPES`
+
+---
+
+### `src/cdf/source.ts` - source module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Functions: `cdfBytes`
+
+---
+
+### `src/cdf/structure.ts` - The `cdf` structure of a file: the format numbers, the encoding, the majority, each global attribute with its
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/types.ts` | `STRUCTURE_VERSION, CdfStructure` | Import |
+| `./records.ts` | `CdfFile` | Import (type-only) |
+
+**Exports:**
+- Functions: `cdfStructure`
+
+---
+
+### `src/cdf/time.ts` - The difference of TAI and UTC in seconds from a UTC date, as the count of milliseconds from 1970. The table ends
+
+**Exports:**
+- Interfaces: `Tt2000Date`
+- Functions: `hasEpoch`, `epochToUnixMs`, `hasEpoch16`, `epoch16ToUnixMs`, `tt2000ToUnixMs`
+- Constants: `EPOCH_UNIX_MS`, `LEAP_SECONDS`, `LEAP_TABLE_END_MS`, `TT2000_NO_VALUE`
+
+---
+
+### `src/cdf/values.ts` - The position in row order of each value of a record in column order. In column order the first dimension changes
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `zlib` | `gunzipSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./records.ts` | `CdfFile, CdfSegment, CdfVariable` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `CdfValues`
+- Functions: `valuesInRecord`, `rowPositions`, `readValues`
+- Constants: `MAX_VALUE_BYTES`
+
+---
+
 <a id="check-dependencies"></a>
 
 ## Check Dependencies
@@ -889,6 +1041,7 @@ The codebase is organized into the following modules:
 | `../molecule/read.ts` | `*` | Import |
 | `../fits/reader.ts` | `*` | Import |
 | `../fits/table.ts` | `*` | Import |
+| `../cdf/records.ts` | `*` | Import |
 | `../ipynb/reader.ts` | `*` | Import |
 
 **Exports:**
@@ -2401,7 +2554,7 @@ The codebase is organized into the following modules:
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
-| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
+| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, CdfStructure, CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
@@ -2417,14 +2570,14 @@ The codebase is organized into the following modules:
   StringSpec, STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput,
   DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer,
   DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure,
-  FitsUnitStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField,
-  RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode,
-  SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope,
-  WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry,
-  MoleculeStructure, STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES,
-  BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest,
-  TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability,
-  CapabilityRoute
+  FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, CdfStructure, CdfVariableStructure,
+  GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor,
+  SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode,
+  TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal,
+  WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure,
+  STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES,
+  OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest,
+  RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
   ```
 
 
@@ -4645,6 +4798,7 @@ The codebase is organized into the following modules:
 | `./jcamp.ts` | `jcampToFigure` | Import |
 | `./table.ts` | `tableToFigure, TableOptions` | Import |
 | `./touchstone.ts` | `touchstoneToFigure, TouchstoneOptions` | Import |
+| `../cdf/plot-input.ts` | `cdfPlotInput` | Import |
 
 **Exports:**
 - Functions: `readPlotOptions`, `plotInput`, `render`
@@ -4730,7 +4884,7 @@ The codebase is organized into the following modules:
 | `../svg/safe.ts` | `escapeXml, FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
-| `./ticks.ts` | `MAX_TICKS, linearTicks, logTicks, paddedRange` | Import |
+| `./ticks.ts` | `DATE_END_MS, DATE_START_MS, MAX_TICKS, dateTicks, linearTicks, logTicks, paddedRange` | Import |
 
 **Exports:**
 - Interfaces: `PlotSvg`
@@ -4779,7 +4933,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/plot/ticks.ts` - ticks module
+### `src/plot/ticks.ts` - The steps of months: 1, 2, 3 and 6 months, then 1, 2 or 5 years times a power of ten. The last step is 2000 years:
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4787,9 +4941,9 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
-- Interfaces: `LogTick`
-- Functions: `paddedRange`, `linearTicks`, `logTicks`
-- Constants: `MAX_TICKS`
+- Interfaces: `LogTick`, `DateTick`
+- Functions: `paddedRange`, `linearTicks`, `logTicks`, `dateTicks`
+- Constants: `MAX_TICKS`, `DATE_START_MS`, `DATE_END_MS`, `MAX_DATE_TICKS`
 
 ---
 
@@ -5009,9 +5163,10 @@ The codebase is organized into the following modules:
   SequenceStructure, PlotTrace, PlotAxis, PlotRecord, PlotStructure, SolidNode, SolidStructure,
   TreeNode, TreeStructure, RecordField, StructureRecord, RecordsStructure, WaveformScope,
   WaveformVariable, WaveformSignal, WaveformStructure, FitsCardStructure, FitsUnitStructure,
-  FitsStructure, MapStructure, DecisionNode, DecisionEdge, DecisionInput, DecisionOutput,
-  DecisionRule, DecisionTable, DecisionStructure, MoleculeAtomEntry, MoleculeCellEntry,
-  MoleculeStructure, DrawingLayer, DrawingBox, DrawingKindCount, DrawingStructure
+  FitsStructure, CdfEntryStructure, CdfAttributeStructure, CdfVariableStructure, CdfStructure,
+  MapStructure, DecisionNode, DecisionEdge, DecisionInput, DecisionOutput, DecisionRule,
+  DecisionTable, DecisionStructure, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure,
+  DrawingLayer, DrawingBox, DrawingKindCount, DrawingStructure
   ```
 
 - Types: `Structure`
@@ -6039,21 +6194,21 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 152 files |
-| `src/worker/protocol` | 4 files | 108 files |
+| `src/errors` | 0 files | 158 files |
+| `src/worker/protocol` | 4 files | 110 files |
 | `src/graph/text` | 1 file | 71 files |
 | `src/svg/safe` | 1 file | 39 files |
-| `src/check/stages` | 36 files | 2 files |
+| `src/check/stages` | 37 files | 2 files |
 | `src/mermaid/browser` | 6 files | 22 files |
 | `src/browser/backend-svg-image` | 26 files | 1 file |
+| `src/options` | 13 files | 14 files |
 | `src/graph/backend-png` | 8 files | 18 files |
-| `src/options` | 12 files | 14 files |
 | `src/mesh/backend-glb` | 11 files | 12 files |
 | `src/browser/render` | 12 files | 9 files |
-| `src/structure/types` | 0 files | 20 files |
+| `src/structure/types` | 0 files | 21 files |
+| `src/structure/write` | 3 files | 17 files |
 | `src/graph/dot` | 5 files | 14 files |
 | `src/nesting` | 1 file | 18 files |
-| `src/structure/write` | 3 files | 16 files |
 | `src/xml/strict` | 3 files | 16 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/mesh/index` | 18 files | 0 files |
@@ -6063,11 +6218,11 @@ The codebase is organized into the following modules:
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/dmn/render` | 8 files | 6 files |
 | `src/math/source` | 6 files | 8 files |
+| `src/plot/backend-svg` | 7 files | 7 files |
 | `src/scan-work` | 0 files | 14 files |
 | `src/geojson/reader` | 2 files | 11 files |
 | `src/markdown/blocks` | 11 files | 2 files |
 | `src/network/render` | 7 files | 6 files |
-| `src/plot/backend-svg` | 6 files | 7 files |
 | `src/types` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
@@ -6146,361 +6301,373 @@ graph TD
         N30[...6 more]
     end
 
+    subgraph Cdf
+        N31[backend-json]
+        N32[figure]
+        N33[index]
+        N34[plot-input]
+        N35[records]
+        N36[source]
+        N37[structure]
+        N38[time]
+        N39[values]
+    end
+
     subgraph Check
-        N31[backend]
-        N32[stages]
+        N40[backend]
+        N41[stages]
     end
 
     subgraph Chem
-        N33[backend-json]
-        N34[backend-pdf]
-        N35[backend-png]
-        N36[backend-svg]
-        N37[draw]
-        N38[index]
-        N39[sdf-draw]
-        N40[sdf]
-        N41[source]
-    end
-
-    subgraph Cmmn
         N42[backend-json]
         N43[backend-pdf]
         N44[backend-png]
         N45[backend-svg]
-        N46[dot]
+        N46[draw]
         N47[index]
-        N48[model]
-        N49[render]
-        N50[structure]
+        N48[sdf-draw]
+        N49[sdf]
+        N50[source]
+    end
+
+    subgraph Cmmn
+        N51[backend-json]
+        N52[backend-pdf]
+        N53[backend-png]
+        N54[backend-svg]
+        N55[dot]
+        N56[index]
+        N57[model]
+        N58[render]
+        N59[structure]
     end
 
     subgraph Dmn
-        N51[backend-json]
-        N52[backend-md]
-        N53[backend-pdf]
-        N54[backend-png]
-        N55[backend-svg]
-        N56[dot]
-        N57[index]
-        N58[md]
-        N59[model]
-        N60[render]
-        N61[...2 more]
+        N60[backend-json]
+        N61[backend-md]
+        N62[backend-pdf]
+        N63[backend-png]
+        N64[backend-svg]
+        N65[dot]
+        N66[index]
+        N67[md]
+        N68[model]
+        N69[render]
+        N70[...2 more]
     end
 
     subgraph Dxf
-        N62[backend-json]
-        N63[backend-pdf]
-        N64[backend-png]
-        N65[backend-svg]
-        N66[draw]
-        N67[expand]
-        N68[geometry]
-        N69[index]
-        N70[reader]
-        N71[render]
-        N72[...1 more]
+        N71[backend-json]
+        N72[backend-pdf]
+        N73[backend-png]
+        N74[backend-svg]
+        N75[draw]
+        N76[expand]
+        N77[geometry]
+        N78[index]
+        N79[reader]
+        N80[render]
+        N81[...1 more]
     end
 
     subgraph Fits
-        N73[backend-image]
-        N74[backend-json]
-        N75[backend-plot]
-        N76[backend-png]
-        N77[cards]
-        N78[content]
-        N79[image]
-        N80[index]
-        N81[png]
-        N82[reader]
-        N83[...6 more]
+        N82[backend-image]
+        N83[backend-json]
+        N84[backend-plot]
+        N85[backend-png]
+        N86[cards]
+        N87[content]
+        N88[image]
+        N89[index]
+        N90[png]
+        N91[reader]
+        N92[...6 more]
     end
 
     subgraph Geojson
-        N84[backend-json]
-        N85[backend-pdf]
-        N86[backend-png]
-        N87[backend-svg]
-        N88[collect]
-        N89[draw]
-        N90[gpx]
-        N91[index]
-        N92[project]
-        N93[reader]
-        N94[...3 more]
+        N93[backend-json]
+        N94[backend-pdf]
+        N95[backend-png]
+        N96[backend-svg]
+        N97[collect]
+        N98[draw]
+        N99[gpx]
+        N100[index]
+        N101[project]
+        N102[reader]
+        N103[...3 more]
     end
 
     subgraph Graph
-        N95[backend-json]
-        N96[backend-pdf]
-        N97[backend-png]
-        N98[backend-svg]
-        N99[dot]
-        N100[image]
-        N101[index]
-        N102[structure]
-        N103[text]
+        N104[backend-json]
+        N105[backend-pdf]
+        N106[backend-png]
+        N107[backend-svg]
+        N108[dot]
+        N109[image]
+        N110[index]
+        N111[structure]
+        N112[text]
     end
 
     subgraph Html
-        N104[address]
-        N105[backend-md]
-        N106[convert]
-        N107[fetch-image]
-        N108[images]
-        N109[index]
-        N110[md]
+        N113[address]
+        N114[backend-md]
+        N115[convert]
+        N116[fetch-image]
+        N117[images]
+        N118[index]
+        N119[md]
     end
 
     subgraph Entry
-        N111[index]
+        N120[index]
     end
 
     subgraph Ipynb
-        N112[ansi]
-        N113[backend-html]
-        N114[backend-md]
-        N115[backend-pdf]
-        N116[document]
-        N117[image]
-        N118[markdown]
-        N119[plan]
-        N120[reader]
+        N121[ansi]
+        N122[backend-html]
+        N123[backend-md]
+        N124[backend-pdf]
+        N125[document]
+        N126[image]
+        N127[markdown]
+        N128[plan]
+        N129[reader]
     end
 
     subgraph Markdown
-        N121[backend-html]
-        N122[backend-pdf]
-        N123[blocks]
-        N124[document]
-        N125[inline-svg]
-        N126[inline]
-        N127[reader]
+        N130[backend-html]
+        N131[backend-pdf]
+        N132[blocks]
+        N133[document]
+        N134[inline-svg]
+        N135[inline]
+        N136[reader]
     end
 
     subgraph Math
-        N128[backend-mathml-pdf]
-        N129[backend-mathml-png]
-        N130[backend-mathml-svg]
-        N131[backend-mathml]
-        N132[backend-pdf]
-        N133[backend-png]
-        N134[backend-svg]
-        N135[font-ranges]
-        N136[index]
-        N137[mathml-draw]
-        N138[...5 more]
+        N137[backend-mathml-pdf]
+        N138[backend-mathml-png]
+        N139[backend-mathml-svg]
+        N140[backend-mathml]
+        N141[backend-pdf]
+        N142[backend-png]
+        N143[backend-svg]
+        N144[font-ranges]
+        N145[index]
+        N146[mathml-draw]
+        N147[...5 more]
     end
 
     subgraph Mermaid
-        N139[backend-json]
-        N140[backend-pdf]
-        N141[backend-png]
-        N142[backend-svg]
-        N143[browser]
-        N144[class]
-        N145[common]
-        N146[diagrams]
-        N147[index]
-        N148[line-reader]
-        N149[...5 more]
+        N148[backend-json]
+        N149[backend-pdf]
+        N150[backend-png]
+        N151[backend-svg]
+        N152[browser]
+        N153[class]
+        N154[common]
+        N155[diagrams]
+        N156[index]
+        N157[line-reader]
+        N158[...5 more]
     end
 
     subgraph Mesh
-        N150[backend-3mf]
-        N151[backend-dfm]
-        N152[backend-dxf]
-        N153[backend-glb]
-        N154[backend-html]
-        N155[backend-json]
-        N156[backend-pdf]
-        N157[backend-png]
-        N158[backend-stl]
-        N159[backend-svg]
-        N160[...34 more]
+        N159[backend-3mf]
+        N160[backend-dfm]
+        N161[backend-dxf]
+        N162[backend-glb]
+        N163[backend-html]
+        N164[backend-json]
+        N165[backend-pdf]
+        N166[backend-png]
+        N167[backend-stl]
+        N168[backend-svg]
+        N169[...34 more]
     end
 
     subgraph Molecule
-        N161[backend-json]
-        N162[bonds]
-        N163[build]
-        N164[cell]
-        N165[elements]
-        N166[index]
-        N167[model]
-        N168[read-cif]
-        N169[read-pdb]
-        N170[read-xyz]
-        N171[...3 more]
+        N170[backend-json]
+        N171[bonds]
+        N172[build]
+        N173[cell]
+        N174[elements]
+        N175[index]
+        N176[model]
+        N177[read-cif]
+        N178[read-pdb]
+        N179[read-xyz]
+        N180[...3 more]
     end
 
     subgraph Network
-        N172[backend-json]
-        N173[backend-pdf]
-        N174[backend-png]
-        N175[backend-svg]
-        N176[dot]
-        N177[gexf]
-        N178[graphml]
-        N179[index]
-        N180[labels]
-        N181[model]
-        N182[...3 more]
+        N181[backend-json]
+        N182[backend-pdf]
+        N183[backend-png]
+        N184[backend-svg]
+        N185[dot]
+        N186[gexf]
+        N187[graphml]
+        N188[index]
+        N189[labels]
+        N190[model]
+        N191[...3 more]
     end
 
     subgraph Newick
-        N183[backend-json]
-        N184[backend-pdf]
-        N185[backend-png]
-        N186[backend-svg]
-        N187[draw]
-        N188[index]
-        N189[reader]
-        N190[render]
-    end
-
-    subgraph Plot
-        N191[backend-html]
         N192[backend-json]
         N193[backend-pdf]
         N194[backend-png]
         N195[backend-svg]
-        N196[control]
+        N196[draw]
         N197[index]
-        N198[jcamp]
-        N199[plotter]
-        N200[reader]
-        N201[...4 more]
+        N198[reader]
+        N199[render]
+    end
+
+    subgraph Plot
+        N200[backend-html]
+        N201[backend-json]
+        N202[backend-pdf]
+        N203[backend-png]
+        N204[backend-svg]
+        N205[control]
+        N206[index]
+        N207[jcamp]
+        N208[plotter]
+        N209[reader]
+        N210[...4 more]
     end
 
     subgraph Raster
-        N202[index]
-        N203[warnings]
+        N211[index]
+        N212[warnings]
     end
 
     subgraph Scxml
-        N204[backend-json]
-        N205[backend-pdf]
-        N206[backend-png]
-        N207[backend-svg]
-        N208[dot]
-        N209[index]
-        N210[model]
-        N211[render]
-        N212[structure]
+        N213[backend-json]
+        N214[backend-pdf]
+        N215[backend-png]
+        N216[backend-svg]
+        N217[dot]
+        N218[index]
+        N219[model]
+        N220[render]
+        N221[structure]
     end
 
     subgraph Structure
-        N213[schemas]
-        N214[types]
-        N215[write]
+        N222[schemas]
+        N223[types]
+        N224[write]
     end
 
     subgraph Svg
-        N216[safe]
+        N225[safe]
     end
 
     subgraph Sysml
-        N217[backend-json]
-        N218[backend-pdf]
-        N219[backend-png]
-        N220[backend-svg]
-        N221[index]
-        N222[parse]
-        N223[render]
-        N224[structure]
-        N225[tokens]
-        N226[views]
-    end
-
-    subgraph Tex
+        N226[backend-json]
         N227[backend-pdf]
         N228[backend-png]
         N229[backend-svg]
-        N230[bundles]
-        N231[detect]
-        N232[dvi]
-        N233[fontmap]
-        N234[host]
-        N235[index]
-        N236[preamble]
-        N237[...8 more]
+        N230[index]
+        N231[parse]
+        N232[render]
+        N233[structure]
+        N234[tokens]
+        N235[views]
+    end
+
+    subgraph Tex
+        N236[backend-pdf]
+        N237[backend-png]
+        N238[backend-svg]
+        N239[bundles]
+        N240[detect]
+        N241[dvi]
+        N242[fontmap]
+        N243[host]
+        N244[index]
+        N245[preamble]
+        N246[...8 more]
     end
 
     subgraph Vcd
-        N238[backend-json]
-        N239[backend-pdf]
-        N240[backend-png]
-        N241[backend-svg]
-        N242[index]
-        N243[reader]
-        N244[render]
-        N245[sample]
-        N246[structure]
-    end
-
-    subgraph Wavedrom
-        N247[annotations]
+        N247[backend-json]
         N248[backend-pdf]
         N249[backend-png]
         N250[backend-svg]
-        N251[draw]
-        N252[index]
-        N253[overlay]
-        N254[reader]
-        N255[render]
+        N251[index]
+        N252[reader]
+        N253[render]
+        N254[sample]
+        N255[structure]
+    end
+
+    subgraph Wavedrom
+        N256[annotations]
+        N257[backend-pdf]
+        N258[backend-png]
+        N259[backend-svg]
+        N260[draw]
+        N261[index]
+        N262[overlay]
+        N263[reader]
+        N264[render]
     end
 
     subgraph Worker
-        N256[entry]
-        N257[heap-flags]
-        N258[protocol]
-        N259[run]
-        N260[thrown]
-        N261[wasm-limit]
+        N265[entry]
+        N266[heap-flags]
+        N267[protocol]
+        N268[run]
+        N269[thrown]
+        N270[wasm-limit]
     end
 
     subgraph Xml
-        N262[strict]
+        N271[strict]
     end
 
     subgraph Trials/t1-graph
-        N263[compare-layout.mjs]
-        N264[make-sources.mjs]
-        N265[measure.mjs]
+        N272[compare-layout.mjs]
+        N273[make-sources.mjs]
+        N274[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N266[measure.mjs]
+        N275[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N267[index.cjs]
+        N276[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N268[pinned.js]
-        N269[measure.mjs]
+        N277[pinned.js]
+        N278[measure.mjs]
     end
 
     N0 --> N5
-    N11 --> N143
-    N11 --> N103
-    N11 --> N258
+    N11 --> N152
+    N11 --> N112
+    N11 --> N267
     N11 --> N18
-    N12 --> N97
-    N12 --> N103
-    N12 --> N258
+    N12 --> N106
+    N12 --> N112
+    N12 --> N267
     N12 --> N18
-    N13 --> N258
-    N13 --> N103
+    N13 --> N267
+    N13 --> N112
     N13 --> N18
-    N14 --> N262
+    N14 --> N271
     N14 --> N17
-    N15 --> N103
+    N15 --> N112
     N15 --> N17
-    N16 --> N262
+    N16 --> N271
     N16 --> N17
     N16 --> N14
     N16 --> N19
@@ -6508,57 +6675,57 @@ graph TD
     N16 --> N18
     N17 --> N5
     N17 --> N14
-    N17 --> N262
-    N18 --> N99
-    N18 --> N216
+    N17 --> N271
+    N18 --> N108
+    N18 --> N225
     N18 --> N15
     N18 --> N17
     N18 --> N19
-    N19 --> N216
+    N19 --> N225
     N19 --> N14
     N19 --> N17
-    N20 --> N258
+    N20 --> N267
     N20 --> N27
-    N21 --> N258
+    N21 --> N267
     N21 --> N27
-    N22 --> N97
-    N22 --> N103
+    N22 --> N106
+    N22 --> N112
     N22 --> N5
-    N22 --> N143
-    N22 --> N145
-    N22 --> N258
+    N22 --> N152
+    N22 --> N154
+    N22 --> N267
     N22 --> N27
-    N22 --> N98
-    N22 --> N142
-    N22 --> N134
-    N22 --> N229
-    N22 --> N195
-    N22 --> N36
-    N22 --> N220
-    N22 --> N250
-    N22 --> N241
-    N22 --> N13
-    N22 --> N207
+    N22 --> N107
+    N22 --> N151
+    N22 --> N143
+    N22 --> N238
+    N22 --> N204
     N22 --> N45
-    N22 --> N186
-    N22 --> N55
-    N22 --> N130
-    N22 --> N175
-    N22 --> N87
-    N22 --> N65
+    N22 --> N229
+    N22 --> N259
+    N22 --> N250
+    N22 --> N13
+    N22 --> N216
+    N22 --> N54
+    N22 --> N195
+    N22 --> N64
+    N22 --> N139
+    N22 --> N184
+    N22 --> N96
+    N22 --> N74
     N23 --> N5
     N24 --> N5
     N24 --> N27
     N26 --> N23
     N26 --> N25
     N27 --> N5
-    N31 --> N258
-    N31 --> N32
+    N31 --> N5
+    N31 --> N224
+    N31 --> N267
+    N31 --> N35
+    N31 --> N36
+    N31 --> N37
     N32 --> N5
-    N32 --> N4
-    N32 --> N99
-    N32 --> N145
-    N32 --> N144
 ```
 
 ---
@@ -6568,17 +6735,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 880 |
-| Subsystems | 36 |
-| Total Lines of Code | 126457 |
-| Total Exports | 2714 |
-| Total Re-exports | 764 |
+| Total Source Files | 901 |
+| Subsystems | 37 |
+| Total Lines of Code | 130100 |
+| Total Exports | 2847 |
+| Total Re-exports | 809 |
 | Total Classes | 13 |
-| Total Interfaces | 440 |
-| Total Functions | 977 |
+| Total Interfaces | 462 |
+| Total Functions | 999 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 346 |
+| Type-only Imports | 351 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

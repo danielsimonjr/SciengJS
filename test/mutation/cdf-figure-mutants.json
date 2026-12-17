@@ -1,0 +1,1020 @@
+{
+  "mutants": [
+    {
+      "id": "cf-1",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "export const MAX_CDF_PLOT_RECORDS = 100000;",
+      "replacement": "export const MAX_CDF_PLOT_RECORDS = 100001;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-2",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "export const MAX_CDF_TRACES = 16;",
+      "replacement": "export const MAX_CDF_TRACES = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-3",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "export const CDF_Y_MAX = 1000;",
+      "replacement": "export const CDF_Y_MAX = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-4",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "export const CDF_X_MAX = 256;",
+      "replacement": "export const CDF_X_MAX = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-5",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const TITLE_MAX = 200;",
+      "replacement": "const TITLE_MAX = 201;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-6",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const NAMES_SHOWN = 10;",
+      "replacement": "const NAMES_SHOWN = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-7",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined && (typeof value !== \"string\" || value.length <= 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-8",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length >= max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-9",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value === undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-10",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined && (typeof value === \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-11",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined || (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-12",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined && (typeof value !== \"string\" && value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-13",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 && value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-14",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (value !== undefined && (typeof value !== \"string\" || value.length < 1 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "replacement": "if (value !== undefined && (typeof value !== \"string\" || value.length < 2 || value.length > max)) throw input(`option ${name} must be a string of 1 to ${max} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-15",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (options.time !== undefined && !CDF_TIMES.includes(options.time)) throw input(`option time must be ${CDF_TIMES.join(\" or \")}`);",
+      "replacement": "if (options.time === undefined && !CDF_TIMES.includes(options.time)) throw input(`option time must be ${CDF_TIMES.join(\" or \")}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-16",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (options.time !== undefined && !CDF_TIMES.includes(options.time)) throw input(`option time must be ${CDF_TIMES.join(\" or \")}`);",
+      "replacement": "if (options.time !== undefined || !CDF_TIMES.includes(options.time)) throw input(`option time must be ${CDF_TIMES.join(\" or \")}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-17",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const variable = file.variables.find((item) => item.name === name);",
+      "replacement": "const variable = file.variables.find((item) => item.name !== name);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-18",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable === undefined) throw input(`option ${option}: the file has no variable ${name}`);",
+      "replacement": "if (variable !== undefined) throw input(`option ${option}: the file has no variable ${name}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-19",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable.type.kind === \"char\") throw input(`option ${option}: the variable ${name} has the string type ${variable.type.name}`);",
+      "replacement": "if (variable.type.kind !== \"char\") throw input(`option ${option}: the variable ${name} has the string type ${variable.type.name}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-20",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable.elements !== 1) throw input(`option ${option}: the variable ${name} has ${variable.elements} elements in a value; the figure needs 1`);",
+      "replacement": "if (variable.elements === 1) throw input(`option ${option}: the variable ${name} has ${variable.elements} elements in a value; the figure needs 1`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-21",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable.elements !== 1) throw input(`option ${option}: the variable ${name} has ${variable.elements} elements in a value; the figure needs 1`);",
+      "replacement": "if (variable.elements !== 2) throw input(`option ${option}: the variable ${name} has ${variable.elements} elements in a value; the figure needs 1`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-22",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable.records > MAX_CDF_PLOT_RECORDS) throw new RenderError(\"E_LIMIT\", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`);",
+      "replacement": "if (variable.records >= MAX_CDF_PLOT_RECORDS) throw new RenderError(\"E_LIMIT\", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-23",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "replacement": "return variable.type.kind !== \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-24",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "replacement": "return variable.type.kind === \"epoch\" || variable.type.kind !== \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-25",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "replacement": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind !== \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-26",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "replacement": "return variable.type.kind === \"epoch\" && variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-27",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" || variable.type.kind === \"tt2000\";",
+      "replacement": "return variable.type.kind === \"epoch\" || variable.type.kind === \"epoch16\" && variable.type.kind === \"tt2000\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-28",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const entry = variable.attributes.find((item) => item.name === \"FILLVAL\");",
+      "replacement": "const entry = variable.attributes.find((item) => item.name !== \"FILLVAL\");",
+      "equivalent": null
+    },
+    {
+      "id": "cf-29",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const first = entry === undefined || typeof entry.value === \"string\" ? undefined : entry.value[0];",
+      "replacement": "const first = entry !== undefined || typeof entry.value === \"string\" ? undefined : entry.value[0];",
+      "equivalent": null
+    },
+    {
+      "id": "cf-30",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const first = entry === undefined || typeof entry.value === \"string\" ? undefined : entry.value[0];",
+      "replacement": "const first = entry === undefined || typeof entry.value !== \"string\" ? undefined : entry.value[0];",
+      "equivalent": null
+    },
+    {
+      "id": "cf-31",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const first = entry === undefined || typeof entry.value === \"string\" ? undefined : entry.value[0];",
+      "replacement": "const first = entry === undefined && typeof entry.value === \"string\" ? undefined : entry.value[0];",
+      "equivalent": null
+    },
+    {
+      "id": "cf-32",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const first = entry === undefined || typeof entry.value === \"string\" ? undefined : entry.value[0];",
+      "replacement": "const first = entry === undefined || typeof entry.value === \"string\" ? undefined : entry.value[1];",
+      "equivalent": null
+    },
+    {
+      "id": "cf-33",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (first === undefined) return { number: undefined, exact: undefined };",
+      "replacement": "if (first !== undefined) return { number: undefined, exact: undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-34",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (typeof first === \"string\") {",
+      "replacement": "if (typeof first !== \"string\") {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-35",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return { number: variable.type.kind === \"float\" && variable.type.bytes === 4 ? Math.fround(first) : first, exact: undefined };",
+      "replacement": "return { number: variable.type.kind !== \"float\" && variable.type.bytes === 4 ? Math.fround(first) : first, exact: undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-36",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return { number: variable.type.kind === \"float\" && variable.type.bytes === 4 ? Math.fround(first) : first, exact: undefined };",
+      "replacement": "return { number: variable.type.kind === \"float\" && variable.type.bytes !== 4 ? Math.fround(first) : first, exact: undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-37",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return { number: variable.type.kind === \"float\" && variable.type.bytes === 4 ? Math.fround(first) : first, exact: undefined };",
+      "replacement": "return { number: variable.type.kind === \"float\" || variable.type.bytes === 4 ? Math.fround(first) : first, exact: undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-38",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return { number: variable.type.kind === \"float\" && variable.type.bytes === 4 ? Math.fround(first) : first, exact: undefined };",
+      "replacement": "return { number: variable.type.kind === \"float\" && variable.type.bytes === 5 ? Math.fround(first) : first, exact: undefined };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-39",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let k = 0; k < values.numbers.length; k++) {",
+      "replacement": "for (let k = 0; k <= values.numbers.length; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-40",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let k = 0; k < values.numbers.length; k++) {",
+      "replacement": "for (let k = 1; k < values.numbers.length; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-41",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "replacement": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] !== fill.exact : value === fill.number;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-42",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "replacement": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value !== fill.number;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-43",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "replacement": "const filled = values.exact === undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-44",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "replacement": "const filled = values.exact !== undefined && fill.exact === undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-45",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "replacement": "const filled = values.exact !== undefined || fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-46",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) && values.exact[k] === fill.exact : value === fill.number;",
+      "replacement": "const filled = values.exact !== undefined && fill.exact !== undefined ? !Number.isNaN(value) || values.exact[k] === fill.exact : value === fill.number;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-47",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "out.push(Number.isFinite(value) && !filled ? value : Number.NaN);",
+      "replacement": "out.push(Number.isFinite(value) || !filled ? value : Number.NaN);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-48",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "let before = 0;",
+      "replacement": "let before = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-49",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "let after = 0;",
+      "replacement": "let after = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-50",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let k = 0; k < count; k++) {",
+      "replacement": "for (let k = 0; k <= count; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-51",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let k = 0; k < count; k++) {",
+      "replacement": "for (let k = 1; k < count; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-52",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch\") dates.push(epochToUnixMs(values.numbers[k]!));",
+      "replacement": "if (kind !== \"epoch\") dates.push(epochToUnixMs(values.numbers[k]!));",
+      "equivalent": null
+    },
+    {
+      "id": "cf-53",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "else if (kind === \"epoch16\") dates.push(epoch16ToUnixMs(values.numbers[k]!, values.pico![k]!));",
+      "replacement": "else if (kind !== \"epoch16\") dates.push(epoch16ToUnixMs(values.numbers[k]!, values.pico![k]!));",
+      "equivalent": null
+    },
+    {
+      "id": "cf-54",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date.note === \"before\") before += 1;",
+      "replacement": "if (date.note !== \"before\") before += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-55",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date.note === \"before\") before += 1;",
+      "replacement": "if (date.note === \"before\") before -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-56",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date.note === \"before\") before += 1;",
+      "replacement": "if (date.note === \"before\") before += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-57",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date.note === \"after\") after += 1;",
+      "replacement": "if (date.note !== \"after\") after += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-58",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date.note === \"after\") after += 1;",
+      "replacement": "if (date.note === \"after\") after -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-59",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date.note === \"after\") after += 1;",
+      "replacement": "if (date.note === \"after\") after += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-60",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const first = dates.findIndex((date) => date !== undefined);",
+      "replacement": "const first = dates.findIndex((date) => date === undefined);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-61",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (first < 0) throw input(`the x variable ${name} has no time with a value`);",
+      "replacement": "if (first <= 0) throw input(`the x variable ${name} has no time with a value`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-62",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (first < 0) throw input(`the x variable ${name} has no time with a value`);",
+      "replacement": "if (first < 1) throw input(`the x variable ${name} has no time with a value`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-63",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (before > 0) warnings.push(`the x variable ${name}: ${before} value(s) are before 1972; the engine uses a difference of 10 seconds between TAI and UTC for them`);",
+      "replacement": "if (before >= 0) warnings.push(`the x variable ${name}: ${before} value(s) are before 1972; the engine uses a difference of 10 seconds between TAI and UTC for them`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-64",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (before > 0) warnings.push(`the x variable ${name}: ${before} value(s) are before 1972; the engine uses a difference of 10 seconds between TAI and UTC for them`);",
+      "replacement": "if (before > 1) warnings.push(`the x variable ${name}: ${before} value(s) are before 1972; the engine uses a difference of 10 seconds between TAI and UTC for them`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-65",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (after > 0) warnings.push(`the x variable ${name}: ${after} value(s) are after 30 June 2026; the table of leap seconds of the engine can be old, and the engine uses 37 seconds for them`);",
+      "replacement": "if (after >= 0) warnings.push(`the x variable ${name}: ${after} value(s) are after 30 June 2026; the table of leap seconds of the engine can be old, and the engine uses 37 seconds for them`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-66",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (after > 0) warnings.push(`the x variable ${name}: ${after} value(s) are after 30 June 2026; the table of leap seconds of the engine can be old, and the engine uses 37 seconds for them`);",
+      "replacement": "if (after > 1) warnings.push(`the x variable ${name}: ${after} value(s) are after 30 June 2026; the table of leap seconds of the engine can be old, and the engine uses 37 seconds for them`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-67",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return dates.map((date) => date ?? Number.NaN);",
+      "replacement": "return dates.map((date) => date && Number.NaN);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-68",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (date === undefined) return Number.NaN;",
+      "replacement": "if (date !== undefined) return Number.NaN;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-69",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch\") return (values.numbers[k]! - values.numbers[first]!) / 1000;",
+      "replacement": "if (kind !== \"epoch\") return (values.numbers[k]! - values.numbers[first]!) / 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-70",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch\") return (values.numbers[k]! - values.numbers[first]!) / 1000;",
+      "replacement": "if (kind === \"epoch\") return (values.numbers[k]! + values.numbers[first]!) / 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-71",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch\") return (values.numbers[k]! - values.numbers[first]!) / 1000;",
+      "replacement": "if (kind === \"epoch\") return (values.numbers[k]! - values.numbers[first]!) * 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-72",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch\") return (values.numbers[k]! - values.numbers[first]!) / 1000;",
+      "replacement": "if (kind === \"epoch\") return (values.numbers[k]! - values.numbers[first]!) / 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-73",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "replacement": "if (kind !== \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-74",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "replacement": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! - (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-75",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "replacement": "if (kind === \"epoch16\") return values.numbers[k]! + values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-76",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "replacement": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! + values.pico![first]!) / 1e12;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-77",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) / 1e12;",
+      "replacement": "if (kind === \"epoch16\") return values.numbers[k]! - values.numbers[first]! + (values.pico![k]! - values.pico![first]!) * 1e12;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-78",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return Number(values.exact![k]! - values.exact![first]!) / 1e9;",
+      "replacement": "return Number(values.exact![k]! + values.exact![first]!) / 1e9;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-79",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return Number(values.exact![k]! - values.exact![first]!) / 1e9;",
+      "replacement": "return Number(values.exact![k]! - values.exact![first]!) * 1e9;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-80",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === true);",
+      "replacement": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] !== true);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-81",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === true);",
+      "replacement": "const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === false);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-82",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (const size of sizes) texts = texts.flatMap((text) => Array.from({ length: size }, (_v, k) => (text === \"\" ? `${k}` : `${text},${k}`)));",
+      "replacement": "for (const size of sizes) texts = texts.flatMap((text) => Array.from({ length: size }, (_v, k) => (text !== \"\" ? `${k}` : `${text},${k}`)));",
+      "equivalent": null
+    },
+    {
+      "id": "cf-83",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return sizes.length === 0 ? [\"\"] : texts.map((text) => `[${text}]`);",
+      "replacement": "return sizes.length !== 0 ? [\"\"] : texts.map((text) => `[${text}]`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-84",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "return sizes.length === 0 ? [\"\"] : texts.map((text) => `[${text}]`);",
+      "replacement": "return sizes.length === 1 ? [\"\"] : texts.map((text) => `[${text}]`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-85",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (file.variables.length === 0) throw input(\"the file has no variable\");",
+      "replacement": "if (file.variables.length !== 0) throw input(\"the file has no variable\");",
+      "equivalent": null
+    },
+    {
+      "id": "cf-86",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (file.variables.length === 0) throw input(\"the file has no variable\");",
+      "replacement": "if (file.variables.length === 1) throw input(\"the file has no variable\");",
+      "equivalent": null
+    },
+    {
+      "id": "cf-87",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (options.y === undefined) {",
+      "replacement": "if (options.y !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-88",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const more = names.length > NAMES_SHOWN ? ` and ${names.length - NAMES_SHOWN} more` : \"\";",
+      "replacement": "const more = names.length >= NAMES_SHOWN ? ` and ${names.length - NAMES_SHOWN} more` : \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-89",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const more = names.length > NAMES_SHOWN ? ` and ${names.length - NAMES_SHOWN} more` : \"\";",
+      "replacement": "const more = names.length > NAMES_SHOWN ? ` and ${names.length + NAMES_SHOWN} more` : \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-90",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "let traces = 0;",
+      "replacement": "let traces = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-91",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (name === \"\") throw input(\"option y: a name between two commas is empty\");",
+      "replacement": "if (name !== \"\") throw input(\"option y: a name between two commas is empty\");",
+      "equivalent": null
+    },
+    {
+      "id": "cf-92",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (selected.some((variable) => variable.name === name)) throw input(`option y: the variable ${name} is in the list two times`);",
+      "replacement": "if (selected.some((variable) => variable.name !== name)) throw input(`option y: the variable ${name} is in the list two times`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-93",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable.records === 0) throw input(`option y: the variable ${name} has no record`);",
+      "replacement": "if (variable.records !== 0) throw input(`option y: the variable ${name} has no record`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-94",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (variable.records === 0) throw input(`option y: the variable ${name} has no record`);",
+      "replacement": "if (variable.records === 1) throw input(`option y: the variable ${name} has no record`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-95",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "traces += valuesInRecord(variable);",
+      "replacement": "traces -= valuesInRecord(variable);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-96",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (traces > MAX_CDF_TRACES) throw new RenderError(\"E_LIMIT\", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`);",
+      "replacement": "if (traces >= MAX_CDF_TRACES) throw new RenderError(\"E_LIMIT\", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-97",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const asDate = options.time === \"date\";",
+      "replacement": "const asDate = options.time !== \"date\";",
+      "equivalent": null
+    },
+    {
+      "id": "cf-98",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (options.x === undefined) {",
+      "replacement": "if (options.x !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-99",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (inRecord !== 1) throw input(`option x: the variable ${xVariable.name} has ${inRecord} values in a record; the horizontal axis needs 1`);",
+      "replacement": "if (inRecord === 1) throw input(`option x: the variable ${xVariable.name} has ${inRecord} values in a record; the horizontal axis needs 1`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-100",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (inRecord !== 1) throw input(`option x: the variable ${xVariable.name} has ${inRecord} values in a record; the horizontal axis needs 1`);",
+      "replacement": "if (inRecord !== 2) throw input(`option x: the variable ${xVariable.name} has ${inRecord} values in a record; the horizontal axis needs 1`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-101",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (asDate && !isTime(xVariable)) throw input(`option time: the value date needs a time variable as x; the variable ${xVariable.name} has the type ${xVariable.type.name}`);",
+      "replacement": "if (asDate || !isTime(xVariable)) throw input(`option time: the value date needs a time variable as x; the variable ${xVariable.name} has the type ${xVariable.type.name}`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-102",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let k = 0; k < selected.length; k++) {",
+      "replacement": "for (let k = 0; k <= selected.length; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-103",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let k = 0; k < selected.length; k++) {",
+      "replacement": "for (let k = 1; k < selected.length; k++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-104",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (read[k]!.records !== result.values.records) {",
+      "replacement": "if (read[k]!.records === result.values.records) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-105",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const none = xs.reduce((sum, value) => (Number.isNaN(value) ? sum + 1 : sum), 0);",
+      "replacement": "const none = xs.reduce((sum, value) => (Number.isNaN(value) ? sum - 1 : sum), 0);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-106",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const none = xs.reduce((sum, value) => (Number.isNaN(value) ? sum + 1 : sum), 0);",
+      "replacement": "const none = xs.reduce((sum, value) => (Number.isNaN(value) ? sum + 2 : sum), 0);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-107",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const none = xs.reduce((sum, value) => (Number.isNaN(value) ? sum + 1 : sum), 0);",
+      "replacement": "const none = xs.reduce((sum, value) => (Number.isNaN(value) ? sum + 1 : sum), 1);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-108",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (none > 0) warnings.push(`the x variable ${xVariable.name}: ${none} record(s) have no value and give no point`);",
+      "replacement": "if (none >= 0) warnings.push(`the x variable ${xVariable.name}: ${none} record(s) have no value and give no point`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-109",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (none > 0) warnings.push(`the x variable ${xVariable.name}: ${none} record(s) have no value and give no point`);",
+      "replacement": "if (none > 1) warnings.push(`the x variable ${xVariable.name}: ${none} record(s) have no value and give no point`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-110",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "let dropped = 0;",
+      "replacement": "let dropped = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-111",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let position = 0; position < values.perRecord; position++) {",
+      "replacement": "for (let position = 0; position <= values.perRecord; position++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-112",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let position = 0; position < values.perRecord; position++) {",
+      "replacement": "for (let position = 1; position < values.perRecord; position++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-113",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let record = 0; record < values.records; record++) {",
+      "replacement": "for (let record = 0; record <= values.records; record++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-114",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "for (let record = 0; record < values.records; record++) {",
+      "replacement": "for (let record = 1; record < values.records; record++) {",
+      "equivalent": null
+    },
+    {
+      "id": "cf-115",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const horizontal = xs === undefined ? record : xs[record]!;",
+      "replacement": "const horizontal = xs !== undefined ? record : xs[record]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-116",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const value = ys[record * values.perRecord + position]!;",
+      "replacement": "const value = ys[record * values.perRecord - position]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-117",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "const value = ys[record * values.perRecord + position]!;",
+      "replacement": "const value = ys[record / values.perRecord + position]!;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-118",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "dropped += 1;",
+      "replacement": "dropped -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-119",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "dropped += 1;",
+      "replacement": "dropped += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cf-120",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (y.length === 0) throw input(`the trace ${name} has no point`);",
+      "replacement": "if (y.length !== 0) throw input(`the trace ${name} has no point`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-121",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (y.length === 0) throw input(`the trace ${name} has no point`);",
+      "replacement": "if (y.length === 1) throw input(`the trace ${name} has no point`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-122",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (dropped > 0) warnings.push(`the variable ${variable.name}: ${dropped} value(s) give no point, because they are not finite or are the fill value`);",
+      "replacement": "if (dropped >= 0) warnings.push(`the variable ${variable.name}: ${dropped} value(s) give no point, because they are not finite or are the fill value`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-123",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (dropped > 0) warnings.push(`the variable ${variable.name}: ${dropped} value(s) give no point, because they are not finite or are the fill value`);",
+      "replacement": "if (dropped > 1) warnings.push(`the variable ${variable.name}: ${dropped} value(s) give no point, because they are not finite or are the fill value`);",
+      "equivalent": null
+    },
+    {
+      "id": "cf-124",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (options.title !== undefined) layout.title = { text: options.title };",
+      "replacement": "if (options.title === undefined) layout.title = { text: options.title };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-125",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (selected.length === 1) layout.yaxis = { title: { text: selected[0]!.name } };",
+      "replacement": "if (selected.length !== 1) layout.yaxis = { title: { text: selected[0]!.name } };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-126",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (selected.length === 1) layout.yaxis = { title: { text: selected[0]!.name } };",
+      "replacement": "if (selected.length === 2) layout.yaxis = { title: { text: selected[0]!.name } };",
+      "equivalent": null
+    },
+    {
+      "id": "cf-127",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/cdf-figure.test.ts",
+      "original": "if (selected.length === 1) layout.yaxis = { title: { text: selected[0]!.name } };",
+      "replacement": "if (selected.length === 1) layout.yaxis = { title: { text: selected[1]!.name } };",
+      "equivalent": null
+    }
+  ]
+}

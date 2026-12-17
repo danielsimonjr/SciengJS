@@ -123,7 +123,7 @@ export interface PlotTrace {
 /** One axis of a figure. The title and the range are present only when the source gives them. */
 export interface PlotAxis {
   id: string;
-  type: "linear" | "log";
+  type: "linear" | "log" | "date";
   title?: string;
   range?: [number, number];
 }
@@ -314,6 +314,50 @@ export interface FitsStructure {
   units: FitsUnitStructure[];
 }
 
+/** One entry of a global attribute of a CDF file. A list item is a string for a 64-bit whole number and for a number that is not finite. */
+export interface CdfEntryStructure {
+  entry: number;
+  /** The name of the data type, for example `CDF_REAL4`. */
+  type: string;
+  value: string | Array<number | string>;
+}
+
+/** One global attribute of a CDF file. */
+export interface CdfAttributeStructure {
+  name: string;
+  entries: CdfEntryStructure[];
+}
+
+/** One variable of a CDF file, with the entries of the variable attributes. The output holds no value of the variable. */
+export interface CdfVariableStructure {
+  name: string;
+  kind: "r" | "z";
+  number: number;
+  /** The name of the data type, for example `CDF_REAL4`. */
+  type: string;
+  elements: number;
+  dims: number[];
+  dimVarys: boolean[];
+  /** The last record plus 1. */
+  records: number;
+  recordVariance: boolean;
+  compression: "none" | "rle" | "huffman" | "adaptive-huffman" | "gzip" | "zstd" | "unknown";
+  sparse: boolean;
+  attributes: Array<{ name: string; type: string; value: string | Array<number | string> }>;
+}
+
+/** The `cdf` schema: the output of cdf. The list holds each rVariable, then each zVariable, in the order of the file. */
+export interface CdfStructure {
+  schema: "cdf";
+  version: typeof STRUCTURE_VERSION;
+  source: "cdf";
+  format: { version: number; release: number; increment: number };
+  encoding: "big-endian" | "little-endian";
+  majority: "row" | "column";
+  attributes: CdfAttributeStructure[];
+  variables: CdfVariableStructure[];
+}
+
 /** The `map` schema: the output of geojson, of wkt and of gpx. The output holds the bounds and the counts of the source, and no coordinate. */
 export interface MapStructure {
   schema: "map";
@@ -332,7 +376,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {

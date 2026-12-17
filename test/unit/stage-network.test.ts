@@ -96,6 +96,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   obj: () => text("obj/quads-groups.obj"),
   "3mf": () => bytes("3mf/assembly-inch.3mf"),
   fits: () => bytes("fits/tables.fits"),
+  cdf: () => bytes("cdf/scalar.cdf"),
   cad: () => text("cad/plate-bore.json"),
   xyz: () => text("molecule/water.xyz"),
   pdb: () => text("molecule/peptide.pdb"),
@@ -127,7 +128,8 @@ function jobOf(pair: PairSpec, options: Record<string, unknown> = {}): WorkerJob
     type: pair.type,
     format: pair.format,
     source: sample(),
-    options,
+    // A figure of a CDF file needs the option y.
+    options: pair.type === "cdf" && pair.format !== "json" ? { y: "density", ...options } : options,
     settings: testSettings({ allowNetwork: "none" }),
   };
 }

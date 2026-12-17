@@ -214,7 +214,7 @@ describe("plotToSvg axes", () => {
   });
 
   test("an unsupported axis type rejects in the reader with E_INPUT", () => {
-    expect(() => plotToSvg(scatter({}, { xaxis: { type: "date" } }))).toThrow(RenderError);
+    expect(() => plotToSvg(scatter({}, { xaxis: { type: "category" } }))).toThrow(RenderError);
   });
 });
 

@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/cdf.schema.json",
+  "title": "The cdf structure output of sciengjs: the global attributes and the variables of a CDF file, with no value of a variable.",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "format",
+    "encoding",
+    "majority",
+    "attributes",
+    "variables"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cdf"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "cdf"
+      ]
+    },
+    "format": {
+      "type": "object",
+      "required": [
+        "version",
+        "release",
+        "increment"
+      ],
+      "properties": {
+        "version": {
+          "const": 3
+        },
+        "release": {
+          "type": "integer"
+        },
+        "increment": {
+          "type": "integer"
+        }
+      }
+    },
+    "encoding": {
+      "enum": [
+        "big-endian",
+        "little-endian"
+      ]
+    },
+    "majority": {
+      "enum": [
+        "row",
+        "column"
+      ]
+    },
+    "attributes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/attribute"
+      }
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variable"
+      }
+    }
+  },
+  "$defs": {
+    "value": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "items": {
+        "type": [
+          "number",
+          "string"
+        ]
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "required": [
+        "name",
+        "entries"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "entry",
+              "type",
+              "value"
+            ],
+            "properties": {
+              "entry": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          }
+        }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "number",
+        "type",
+        "elements",
+        "dims",
+        "dimVarys",
+        "records",
+        "recordVariance",
+        "compression",
+        "sparse",
+        "attributes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "r",
+            "z"
+          ]
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dims": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "dimVarys": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordVariance": {
+          "type": "boolean"
+        },
+        "compression": {
+          "enum": [
+            "none",
+            "rle",
+            "huffman",
+            "adaptive-huffman",
+            "gzip",
+            "zstd",
+            "unknown"
+          ]
+        },
+        "sparse": {
+          "type": "boolean"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "value"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

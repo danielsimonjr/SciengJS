@@ -60,7 +60,7 @@ describe("the pairs of the mesh file inputs", () => {
   });
 
   test("the sources are bytes: text rejects with E_INPUT", async () => {
-    expect([...BINARY_INPUT_TYPES]).toEqual(["step", "iges", "brep", "stl", "glb", "3mf", "fits"]);
+    expect([...BINARY_INPUT_TYPES]).toEqual(["step", "iges", "brep", "stl", "glb", "3mf", "fits", "cdf"]);
     expect(await fault(render("stl", asciiSolid("box", BOX), "glb"))).toBe("E_INPUT: stl takes bytes, not text");
     expect(await fault(render("glb", "glTF", "stl"))).toBe("E_INPUT: glb takes bytes, not text");
   });

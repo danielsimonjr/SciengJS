@@ -12,6 +12,7 @@ const SYSML = ["lenient", "root", "view"];
 const NETWORK = ["label", "layout", "rankdir"];
 const TABLE = ["header", "title", "type", "x", "y"];
 const TOUCHSTONE = ["params", "ports", "title", "view"];
+const CDF = ["time", "title", "x", "y"];
 const VCD = ["from", "signals", "step", "to"];
 const FITS = ["hdu", "max", "min", "percentile", "plane", "stretch"];
 const GEOJSON = ["graticule", "height", "label", "projection", "scaleBar", "width"];
@@ -281,6 +282,13 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "fits:pdf": ["hdu", "x", "y", "type", "title"],
   "fits:html": ["hdu", "x", "y", "type", "title"],
   "fits:json": [],
+  "cdf:svg": CDF,
+  "cdf:png": [...CDF, "scale"],
+  "cdf:webp": [...CDF, "scale", "quality"],
+  "cdf:jpeg": [...CDF, "scale", "quality"],
+  "cdf:pdf": CDF,
+  "cdf:html": CDF,
+  "cdf:json": [],
   "cad:html": [],
   "cad:png": SIZE,
   "cad:webp": [...SIZE, "quality"],

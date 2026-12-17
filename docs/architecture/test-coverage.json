@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 342,
-    "totalTestFiles": 364,
-    "testedCount": 270,
-    "untestedCount": 72,
+    "totalSourceFiles": 351,
+    "totalTestFiles": 372,
+    "testedCount": 277,
+    "untestedCount": 74,
     "coveragePercent": "78.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 342,
-      "testedActive": 270,
-      "activeUntested": 72,
+      "activeFiles": 351,
+      "testedActive": 277,
+      "activeUntested": 74,
       "excludedTotal": 0,
       "percent": "78.9",
       "breakdown": {
-        "active_untested": 72
+        "active_untested": 74
       }
     }
   },
@@ -23,6 +23,9 @@
     "src/bpmn/backend-svg.ts",
     "src/bpmn/index.ts",
     "src/browser/index.ts",
+    "src/cdf/index.ts",
+    "src/cdf/plot-input.ts",
+    "src/cdf/structure.ts",
     "src/check/backend.ts",
     "src/cmmn/backend-pdf.ts",
     "src/cmmn/backend-png.ts",
@@ -62,7 +65,6 @@
     "src/newick/index.ts",
     "src/plot/backend-html.ts",
     "src/plot/backend-png.ts",
-    "src/plot/backend-svg.ts",
     "src/plot/index.ts",
     "src/scxml/backend-pdf.ts",
     "src/scxml/backend-png.ts",
@@ -114,6 +116,12 @@
     "src/browser/proxy.ts",
     "src/browser/reap.ts",
     "src/browser/render.ts",
+    "src/cdf/backend-json.ts",
+    "src/cdf/figure.ts",
+    "src/cdf/records.ts",
+    "src/cdf/source.ts",
+    "src/cdf/time.ts",
+    "src/cdf/values.ts",
     "src/check/stages.ts",
     "src/chem/backend-json.ts",
     "src/chem/backend-pdf.ts",
@@ -298,6 +306,7 @@
     "src/pairs.ts",
     "src/plot/backend-json.ts",
     "src/plot/backend-pdf.ts",
+    "src/plot/backend-svg.ts",
     "src/plot/control.ts",
     "src/plot/jcamp.ts",
     "src/plot/plotter.ts",
@@ -504,8 +513,31 @@
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts"
     ],
+    "src/cdf/backend-json.ts": [
+      "test/unit/cdf-backends.test.ts"
+    ],
+    "src/cdf/figure.ts": [
+      "test/unit/cdf-figure.test.ts"
+    ],
+    "src/cdf/index.ts": [],
+    "src/cdf/plot-input.ts": [],
+    "src/cdf/records.ts": [
+      "test/unit/cdf-records.test.ts",
+      "test/unit/cdf-values.test.ts"
+    ],
+    "src/cdf/source.ts": [
+      "test/unit/cdf-backends.test.ts"
+    ],
+    "src/cdf/structure.ts": [],
+    "src/cdf/time.ts": [
+      "test/unit/cdf-time.test.ts"
+    ],
+    "src/cdf/values.ts": [
+      "test/unit/cdf-values.test.ts"
+    ],
     "src/check/backend.ts": [],
     "src/check/stages.ts": [
+      "test/unit/cdf-backends.test.ts",
       "test/unit/check-stages.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
@@ -593,6 +625,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -655,6 +688,8 @@
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
       "test/unit/capability-routes.test.ts",
+      "test/unit/cdf-backends.test.ts",
+      "test/unit/cdf-corpus.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
@@ -704,6 +739,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -835,6 +871,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -1075,6 +1112,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -1758,6 +1796,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -1779,6 +1818,7 @@
       "test/integration/tikz-render.test.ts",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/cdf-backends.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
@@ -1825,6 +1865,7 @@
     "src/pairs.ts": [
       "test/scripts/docs-truth.test.mjs",
       "test/unit/browser-pdf-pairs.test.ts",
+      "test/unit/cdf-backends.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/corpus-coverage.test.ts",
@@ -1863,7 +1904,9 @@
       "test/unit/plot-pdf.test.ts"
     ],
     "src/plot/backend-png.ts": [],
-    "src/plot/backend-svg.ts": [],
+    "src/plot/backend-svg.ts": [
+      "test/unit/cdf-backends.test.ts"
+    ],
     "src/plot/control.ts": [
       "test/unit/plot-control.test.ts"
     ],
@@ -1875,6 +1918,7 @@
     "src/plot/plotter.ts": [
       "test/unit/plot-control.test.ts",
       "test/unit/plot-corpus.test.ts",
+      "test/unit/plot-date-axis.test.ts",
       "test/unit/plot-jcamp-corpus.test.ts",
       "test/unit/plot-jcamp.test.ts",
       "test/unit/plot-pdf.test.ts",
@@ -1884,10 +1928,13 @@
       "test/unit/plot-touchstone-corpus.test.ts"
     ],
     "src/plot/reader.ts": [
+      "test/unit/cdf-figure.test.ts",
+      "test/unit/plot-date-axis.test.ts",
       "test/unit/plot-reader.test.ts",
       "test/unit/plot-table.test.ts"
     ],
     "src/plot/structure.ts": [
+      "test/unit/plot-date-axis.test.ts",
       "test/unit/structure-write.test.ts"
     ],
     "src/plot/table.ts": [
@@ -1896,6 +1943,7 @@
       "test/unit/plot-table.test.ts"
     ],
     "src/plot/ticks.ts": [
+      "test/unit/plot-date-axis.test.ts",
       "test/unit/plot-ticks.test.ts"
     ],
     "src/plot/touchstone.ts": [
@@ -1918,6 +1966,8 @@
       "test/unit/browser-pdf-pairs.test.ts",
       "test/unit/browser-stage.test.ts",
       "test/unit/capability-routes.test.ts",
+      "test/unit/cdf-backends.test.ts",
+      "test/unit/cdf-corpus.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/dmn-md.test.ts",
@@ -1974,6 +2024,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -2070,6 +2121,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -2091,6 +2143,7 @@
       "test/integration/tikz-render.test.ts",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
+      "test/unit/cdf-backends.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/cmmn-backends.test.ts",
@@ -2134,6 +2187,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -2192,6 +2246,7 @@
     ],
     "src/svg/safe.ts": [
       "test/unit/bpmn-svg.test.ts",
+      "test/unit/cdf-backends.test.ts",
       "test/unit/chem-draw.test.ts",
       "test/unit/dmn-table.test.ts",
       "test/unit/dxf-draw.test.ts",
@@ -2320,6 +2375,7 @@
       "test/integration/browser-lifetime.test.ts",
       "test/integration/browser-navigation.test.ts",
       "test/integration/browser-render.test.ts",
+      "test/integration/cdf-image-formats.test.ts",
       "test/integration/chem-pdf.test.ts",
       "test/integration/fits-image-formats.test.ts",
       "test/integration/fits-table-formats.test.ts",
@@ -2343,6 +2399,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/capability-routes.test.ts",
+      "test/unit/cdf-backends.test.ts",
       "test/unit/check.test.ts",
       "test/unit/cmmn-backends.test.ts",
       "test/unit/corpus-coverage.test.ts",
@@ -2589,6 +2646,17 @@
     "test/integration/browser-svg-page-policy.test.ts": [
       "src/browser/page.ts",
       "src/mermaid/browser.ts"
+    ],
+    "test/integration/cdf-image-formats.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
     ],
     "test/integration/chem-pdf.test.ts": [
       "src/index.ts",
@@ -3066,6 +3134,37 @@
       "src/mermaid/diagrams.ts",
       "src/mermaid/common.ts",
       "src/types.ts"
+    ],
+    "test/unit/cdf-backends.test.ts": [
+      "src/check/stages.ts",
+      "src/cdf/source.ts",
+      "src/core.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/structure/schemas.ts",
+      "src/svg/safe.ts",
+      "src/types.ts",
+      "src/cdf/backend-json.ts",
+      "src/plot/backend-svg.ts"
+    ],
+    "test/unit/cdf-corpus.test.ts": [
+      "src/core.ts",
+      "src/registry.ts"
+    ],
+    "test/unit/cdf-figure.test.ts": [
+      "src/cdf/figure.ts",
+      "src/plot/reader.ts"
+    ],
+    "test/unit/cdf-records.test.ts": [
+      "src/cdf/records.ts"
+    ],
+    "test/unit/cdf-time.test.ts": [
+      "src/cdf/time.ts"
+    ],
+    "test/unit/cdf-values.test.ts": [
+      "src/cdf/records.ts",
+      "src/cdf/values.ts"
     ],
     "test/unit/check-stages.test.ts": [
       "src/check/stages.ts",
@@ -4279,6 +4378,12 @@
     "test/unit/plot-corpus.test.ts": [
       "src/plot/plotter.ts"
     ],
+    "test/unit/plot-date-axis.test.ts": [
+      "src/plot/plotter.ts",
+      "src/plot/reader.ts",
+      "src/plot/structure.ts",
+      "src/plot/ticks.ts"
+    ],
     "test/unit/plot-html.test.ts": [
       "src/core.ts",
       "src/registry.ts",
@@ -4764,6 +4869,18 @@
       "category": null
     },
     {
+      "file": "src/cdf/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/cdf/plot-input.ts",
+      "category": null
+    },
+    {
+      "file": "src/cdf/structure.ts",
+      "category": null
+    },
+    {
       "file": "src/check/backend.ts",
       "category": null
     },
@@ -4917,10 +5034,6 @@
     },
     {
       "file": "src/plot/backend-png.ts",
-      "category": null
-    },
-    {
-      "file": "src/plot/backend-svg.ts",
       "category": null
     },
     {

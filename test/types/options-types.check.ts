@@ -126,6 +126,16 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "fits", source: new Uint8Array(0), format: "svg", options: { stretch: "log" } });
   // @ts-expect-error a trace type that the option does not allow
   void render({ type: "fits", source: new Uint8Array(0), format: "pdf", options: { type: "area" } });
+  // cdf
+  void render({ type: "cdf", source: new Uint8Array(0), format: "svg", options: { x: "Epoch", y: "B", time: "date", title: "t" } });
+  void render({ type: "cdf", source: new Uint8Array(0), format: "webp", options: { y: "B", scale: 2, quality: 80 } });
+  void render({ type: "cdf", source: new Uint8Array(0), format: "json", options: {} });
+  // @ts-expect-error a time form that the option does not allow
+  void render({ type: "cdf", source: new Uint8Array(0), format: "svg", options: { y: "B", time: "utc" } });
+  // @ts-expect-error the svg pair of cdf takes no scale
+  void render({ type: "cdf", source: new Uint8Array(0), format: "svg", options: { y: "B", scale: 2 } });
+  // @ts-expect-error the json pair takes no option
+  void render({ type: "cdf", source: new Uint8Array(0), format: "json", options: { y: "B" } });
   // bpmn
   void render({ type: "bpmn", source: "", format: "png", options: { scale: 2 } });
   // @ts-expect-error bpmn:svg takes no option

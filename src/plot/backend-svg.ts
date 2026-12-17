@@ -4,6 +4,7 @@ import { plotToSvg } from "./plotter.ts";
 import { jcampToFigure } from "./jcamp.ts";
 import { tableToFigure, type TableOptions } from "./table.ts";
 import { touchstoneToFigure, type TouchstoneOptions } from "./touchstone.ts";
+import { cdfPlotInput } from "../cdf/plot-input.ts";
 
 /** Reads the plot options. The only key is lenient, a boolean. Any other key rejects with E_INPUT. */
 export function readPlotOptions(options: Record<string, unknown>, allowed: readonly string[]): { lenient: boolean } {
@@ -36,6 +37,7 @@ export function plotInput(request: WorkerJob["request"], allowed: readonly strin
     }
     return { source: jcampToFigure(String(request.source)).figure, lenient: false, warnings: [] };
   }
+  if (type === "cdf") return cdfPlotInput(request, extra);
   if (type !== "csv" && type !== "tsv" && type !== "touchstone") {
     return { source: String(request.source), lenient: readPlotOptions(request.options, allowed).lenient, warnings: [] };
   }

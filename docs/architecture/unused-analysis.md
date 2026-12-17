@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 128
+- **Potentially unused exports**: 129
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 123
+  - **Referenced in their own module**: 124
   - **Not classified**: 0
 
 ## Caveats
@@ -137,7 +137,7 @@ No other file imports these names, but their own module uses them.
 - `src/options.ts`: `DXF_LAYERS_MAX`, `TABLE_TITLE_MAX`
 - `src/pairs.ts`: `RouteSpec`
 - `src/plot/control.ts`: `FrequencyOptions`, `RootLocusOptions`, `TimeOptions`
-- `src/plot/ticks.ts`: `LogTick`
+- `src/plot/ticks.ts`: `DateTick`, `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`
 - `src/raster/warnings.ts`: `CoverageTest`
 - `src/registry.ts`: `BackendEntry`
