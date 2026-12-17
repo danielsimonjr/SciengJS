@@ -58,6 +58,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `obj` | Wavefront OBJ text, with no material file | html, png, glb, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `3mf` | 3MF Core package | html, png, glb, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
+| `usda` | the USD text subset of section "USD input" | html, png, glb, stl, usdz, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, usda, usdz, dxf, md, svg, pdf | mesh, browser |
 | `xyz`, `pdb`, `cif` | atom positions, see section "Molecules and crystals: XYZ, PDB and CIF" | html, png, glb, json | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
@@ -104,7 +105,7 @@ export type InputType =
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
@@ -265,6 +266,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `stl`, `glb`, `obj`, `3mf` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
+| `usda` | The USD text reader, with the checks of each mesh. The check draws nothing. | One. The reader stops at the first fault. | A fault of an output, for example a mesh that is not a closed solid for `dxf`. |
 | `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
 | `cdf` | The record reader, with the offset checks and the index of each variable. The reader reads no value. | One. The reader stops at the first fault. | A fault of a plot option, and a fault in compressed data. |
 
@@ -739,6 +741,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - An STL file and a glTF binary file go through the readers of the engine, with no other package. The section "STL and glTF binary" gives the rules.
 - An XYZ, PDB or CIF file goes through the readers and the mesh builder of `src/molecule`, with no other package. The section "Molecules and crystals: XYZ, PDB and CIF" gives the rules.
 - An OBJ file and a 3MF file go through the readers of the engine, with no other package. The section "OBJ and 3MF" gives the rules.
+- A USD text file goes through the USD reader of the engine, with no other package. The section "USD input" gives the rules.
 - Outputs: a glTF binary (`glb`), an HTML viewer page, and a PNG of the page through the browser stage.
 - CAD documents, glTF binary files, OBJ files and 3MF files: an STL file (`stl`).
 - CAD documents only: a 3MF file (`3mf`).
@@ -2948,6 +2951,121 @@ glTF binary:
 - Each primitive is one face group. Its colour is the first three values of `baseColorFactor` of its material, and its name is the material name. A primitive with no material has no colour.
 - The reader adds the triangles and the vertices of all nodes before the reader allocates a mesh. A triangle sum over `maxCadFacets` rejects with `E_LIMIT`. A vertex sum over three times `maxCadFacets` rejects with `E_LIMIT`.
 - Not read: cameras, skins, animations, morph targets, textures and each attribute other than `POSITION`.
+
+### USD input
+
+The input type `usda` reads a Universal Scene Description (USD) file as text. The source is text. The reader gives the mesh form of the STEP reader, so each output of a mesh works on it. The reader is the code of the engine, with no other package.
+
+#### USD input decisions
+
+- The owner asked for the feature in issue 218, so the demand is recorded. The owner can change each decision of this list.
+- The reader reads a stated subset of the text form. The binary form `usdc` is out of scope, because it needs a new runtime dependency or a large port.
+- The reader opens no file and makes no network request. A USD file can name other files in four ways. Each way has one rule, and no rule opens a path or an address.
+- A composition arc rejects with `E_UNSUPPORTED`, because the shape of the model is then in another file. The message names the arc.
+- An asset path in an attribute or in other stage data does not change the shape. The reader ignores it and gives one warning with the count.
+- The reader converts the lengths to millimetres and turns the Y axis up to the Z axis up. The mesh stage works in millimetres with Z up, and the USD output writes that frame.
+- A face with more than three points becomes a fan of triangles. The reader gives a warning only when a face is not convex.
+- The reader reads no normals, no texture, no material, no animation and no instance.
+- A file does not go to its own format: there is no pair `usda` to `usda`. The rule is that of the `stl` and `glb` inputs.
+
+#### USD input pairs, options and limits
+
+- Pairs: `usda` goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `dxf`, `svg` and `pdf`.
+- Options: `html`, `glb`, `stl` and `usdz` take no option. `png`, `webp` and `jpeg` take the options of a mesh file. `dxf` takes `z`. `svg` and `pdf` take `title`.
+- A source that is bytes rejects with `E_INPUT`.
+- A check of a `usda` source runs the reader and draws nothing. The reader stops at the first fault. The diagnostic has the line and the column.
+- Limits: the source size (`maxSourceBytes`), the triangle count (`maxCadFacets`), the time of the render (`timeoutMs`), the nesting and the token count.
+- The prims and the brackets of a value nest together to `MAX_NESTING` levels or fewer. A deeper file rejects with `E_LIMIT`.
+- A file has 16000000 tokens or fewer. A file with more tokens rejects with `E_LIMIT`.
+- The reader counts the values of each array while it reads them. The sum over all meshes is the bound, so many small meshes cannot pass it.
+- The `points` of a file hold three times `maxCadFacets` points or fewer. The `faceVertexIndices` hold three times `maxCadFacets` indexes or fewer. The `faceVertexCounts` hold `maxCadFacets` counts or fewer. More values reject with `E_LIMIT`.
+- The colours of a file hold three times `maxCadFacets` values or fewer. An `xformOpOrder` holds 64 names or fewer. More values reject with `E_LIMIT`.
+- The reader allocates the typed arrays of a mesh only after all checks of that mesh. A triangle sum over `maxCadFacets` rejects with `E_LIMIT`.
+- Each fault of the text rejects with `E_INPUT`, `E_UNSUPPORTED` or `E_LIMIT`, and the error has the line and the column.
+
+#### USD text tokens
+
+The tokenizer reads each character one time, from left to right. It uses no regular expression on the text.
+
+- The first characters of the file are `#usda 1.0`. A blank or the end of the line follows them. Any other start rejects with `E_INPUT`.
+- A comment starts with `#` and ends at the end of the line. The forms `//` and `/* */` are not in the subset and reject with `E_INPUT`.
+- A line ends with a line feed, a carriage return, or the two together. The first line is line 1 and the first column is column 1.
+- An identifier starts with an ASCII letter or an underscore. It continues with ASCII letters, digits and underscores.
+- A colon or a full stop continues an identifier when a letter or an underscore follows it. Thus `xformOp:translate` and `outputs:surface.connect` are one token each.
+- A number is a decimal number with an optional sign, fraction and exponent. A letter, a digit, an underscore or a full stop directly after a number rejects with `E_INPUT`.
+- The words `inf` and `nan`, with or without a sign, are identifiers. They reject with `E_INPUT` where the reader needs a number. A number that is too large to be finite rejects there too.
+- A string is in double quotes or in single quotes, on one line. A string in three quotes of one kind can continue over lines.
+- A backslash in a string takes the next character with it. The text of a name reads `\n`, `\r`, `\t` and `\x` with two hexadecimal digits. Each other escaped character stands for itself.
+- An asset path is between two `@` characters on one line, or between `@@@` and `@@@`. The tokenizer counts the asset paths.
+- A scene path is between `<` and `>` on one line. A scene path names a prim of the same file, and the reader does not follow it.
+- The punctuation tokens are `(`, `)`, `[`, `]`, `{`, `}`, `=`, `,`, `;` and `:`.
+- Each other character outside a string rejects with `E_INPUT`. A string, an asset path or a scene path that does not end rejects with `E_INPUT`.
+
+#### USD text grammar
+
+- The stage data comes first, in round brackets, and is optional. Then the root prims follow. A statement `reorder rootPrims` between them is read and ignored.
+- An entry of stage data or of prim data is a key, `=` and a value. One of `add`, `prepend`, `append`, `delete` and `reorder` can come before the key. An entry can also be one string, which is a comment.
+- A prim starts with `def`, `over` or `class`. An optional type and a name as a string follow. Then come optional prim data in round brackets and a body in braces.
+- A body holds child prims and properties. A statement `reorder nameChildren` or `reorder properties` is read and ignored.
+- A property is optional words, then a type and a name, then an optional `=` and a value, then optional data in round brackets. The words are `custom`, `uniform`, `varying`, `config` and the five list words.
+- A type is an identifier with an optional `[]`. A relationship has the word `rel` and no type. The reader does not compare the type with the value.
+- A semicolon after a statement is optional.
+- A value that the reader needs has a strict form. A tuple is numbers in round brackets with commas between them. An array is values in square brackets with commas between them. A comma before the closing bracket rejects.
+- A value that the reader skips is one token or one group in brackets. The reader checks the tokens and the pairs of the brackets of that group, and no more.
+- The value `None` of an attribute that the reader needs means that the attribute has no value.
+- An attribute that the reader needs, given two times in one prim, rejects with `E_INPUT`.
+
+#### USD stage data and prims
+
+- `metersPerUnit` is a finite number larger than 0. The default is 0.01, the default of USD. The reader multiplies each length by `metersPerUnit` times 1000.
+- `upAxis` is `"Y"` or `"Z"`. The default is `"Y"`, the default of USD. With `"Y"`, a point (x, y, z) becomes (x, -z, y). Any other value rejects with `E_INPUT`.
+- `subLayers` rejects with `E_UNSUPPORTED`: a sublayer. Each other key of the stage data is read and ignored, and so is `defaultPrim`: the reader reads each root prim.
+- The prim data keys `references`, `payload`, `inherits`, `specializes`, `variantSets` and `variants` reject with `E_UNSUPPORTED`. The message names a reference, a payload, an inherit arc, a specialize arc or a variant set.
+- A statement `variantSet` in a body rejects with `E_UNSUPPORTED`: a variant set. These rejections apply to each prim of the file, also to a prim that the reader skips.
+- `active = false` in the prim data removes the prim and its children. The value is `true`, `false`, 1 or 0.
+- `displayName` is a string. Each other key of the prim data is read and ignored.
+- A prim with `over` or `class` is not a part of the model. The reader skips it with its children.
+- The reader reads `def` prims of the types `Xform`, `Mesh` and `Scope`, and `def` prims with no type. Their children are read.
+- A `def` prim of any other type is skipped with its children. The types `Material`, `Shader`, `NodeGraph` and `GeomSubset` are skipped with no message. Each other skipped type gives one warning with its name.
+- The attribute `visibility` of an `Xform`, a `Mesh` or a `Scope` is `"inherited"` or `"invisible"`. An invisible prim and its children give no mesh.
+- A property with the suffix `.timeSamples` on an attribute that the reader needs rejects with `E_UNSUPPORTED`: animation is not read. Each other property with a suffix is ignored.
+- Each attribute that this section does not name is read and ignored. The attribute `purpose` is one of them.
+
+#### USD transforms
+
+- An `Xform` and a `Mesh` have a transform. A `Scope` and a prim with no type have none, as in USD.
+- `xformOpOrder` is an array of strings. Each string names one op attribute of the same prim. With no `xformOpOrder`, the transform is the identity, and the op attributes have no effect.
+- The last op of the order applies to a point first. Then the transform of each parent applies, from the nearest parent to the root.
+- An op name is `xformOp:`, the op type, and an optional suffix after a colon, for example `xformOp:translate:pivot`.
+- The op types are `translate`, `scale`, `rotateX`, `rotateY`, `rotateZ`, `rotateXYZ`, `rotateXZY`, `rotateYXZ`, `rotateYZX`, `rotateZXY`, `rotateZYX` and `transform`.
+- `translate` and `scale` take three numbers. A rotation about one axis takes one angle in degrees. A rotation about three axes takes three angles in degrees, for X, Y and Z.
+- The letters of a rotation about three axes give the sequence: `rotateXYZ` turns about X first, then about Y, then about Z. A positive angle turns counter-clockwise when the axis points to the viewer.
+- An angle that is a multiple of 90 degrees gives the exact values 0, 1 and -1 for its sine and its cosine. So such a turn adds no rounding error.
+- `transform` takes four rows of four numbers, with the translation in the last row, as USD writes a matrix. The last column must be 0, 0, 0 and 1. Any other matrix rejects with `E_INPUT`.
+- Each other op type rejects with `E_UNSUPPORTED` when the order names it, and the message names the op. `xformOp:orient` is one of them.
+- A name in the order with the prefix `!invert!`, and the name `!resetXformStack!`, reject with `E_UNSUPPORTED`.
+- A name in the order with no attribute value in the prim rejects with `E_INPUT`. An op attribute that the order does not name has no effect.
+- A transform that mirrors the mesh also turns the order of each triangle, so the triangles stay turned outward.
+
+#### USD meshes
+
+- `points` is an array of tuples of three numbers. `faceVertexCounts` and `faceVertexIndices` are arrays of integers.
+- A `Mesh` with no `faceVertexCounts`, or with an empty one, gives no mesh. For each other `Mesh`, `points` and `faceVertexIndices` are necessary.
+- A count less than 3 rejects with `E_INPUT`. An index less than 0 rejects with `E_INPUT`. An index that is not less than the point count rejects with `E_INPUT`.
+- The sum of the counts must be the number of the indexes. A different number rejects with `E_INPUT`.
+- A face of three points is one triangle. A face of n points becomes n minus 2 triangles as a fan from its first point: the points 0, k and k plus 1.
+- The reader tests each face of four or more points. It computes the normal of the face with the method of Newell. A corner that turns against that normal makes the face not convex. The test has a relative tolerance of 1e-9, so a rounding error of a flat face gives no warning.
+- The fan can draw a face that is not convex wrong. The reader gives one warning with the count of those faces. The reader does not repair them.
+- `orientation` is `"rightHanded"` (the default) or `"leftHanded"`. A left-handed mesh gets the order of each triangle turned.
+- `holeIndices` with a value that is not empty rejects with `E_UNSUPPORTED`.
+- `subdivisionScheme` other than `"none"` means a subdivision surface. Its default in USD is `catmullClark`. The reader draws the control mesh and gives one warning with the count of those meshes.
+- `primvars:displayColor` is an array of tuples of three numbers. Its data can hold `interpolation`. The default is `"constant"`.
+- A `constant` colour has one value, which is the colour of each face. A `uniform` colour has one value for each face. A different number of values rejects with `E_INPUT`.
+- Each other interpolation gives no colour and one warning, because the mesh form holds one colour for each face. A colour with `primvars:displayColor:indices` gives no colour and one warning too.
+- The reader clamps each colour channel to the range 0 to 1. Triangles in sequence with the same colour are one face group.
+- The name of a mesh is the `displayName` of the `Mesh` prim. Without it, the name is the `displayName` of the parent prim, or the name of the `Mesh` prim. A name keeps its first 256 characters. An empty name becomes `model`.
+- The reader keeps the points of the file, also a point that no face uses. Each coordinate after the transform must be a finite single-precision number. Any other value rejects with `E_INPUT`.
+- The names of the face groups of the USD output are in its materials, so the reader does not get them back. The colours, the mesh names, the points and the triangles of a USD output come back unchanged.
 
 ### FITS
 
