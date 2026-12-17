@@ -75,6 +75,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `graphml`, `gexf` | the same sources | json | graph |
 | `geojson` | one GeoJSON text (RFC 7946), see section "GeoJSON" | svg, png, pdf | geojson, browser |
 | `geojson` | one GeoJSON text (RFC 7946), see section "GeoJSON" | json | geojson |
+| `wkt`, `gpx` | a Well-Known Text source and a GPX 1.1 source, see section "WKT and GPX" | svg, png, pdf | geojson, browser |
+| `wkt`, `gpx` | the same sources | json | geojson |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | `ipynb` | a Jupyter notebook of format 4, see section "Jupyter notebooks" | html, pdf, md | markdown, browser |
@@ -97,6 +99,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 ```ts
 export type InputType =
   | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
+  | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
   | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "fits" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
@@ -239,6 +242,8 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
 | `dxf` | The reader of the DXF groups and the block expansion, with no layout. | One. The reader stops at the first fault. | A fault of the option `layers`, and a drawing with no entity to draw. |
+| `wkt` | The WKT reader, with no projection and no drawing. | One. The reader stops at the first fault. The diagnostic has the line and the column of the token. | A warning that only the drawing gives. |
+| `gpx` | The XML reader and the GPX mapper, with no projection and no drawing. | One. The reader stops at the first fault. The diagnostic has the line and the column of the element. | A warning that only the drawing gives. |
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
 | `wavedrom` | The WaveJSON reader, with no drawing. | One. The reader stops at the first fault. The message gives the place: the signal, the edge or the key. | None that is known. |
 | `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
@@ -277,7 +282,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson`, `scxml`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `geojson`, `wkt`, `gpx`, `scxml`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -297,7 +302,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `records` | `sdf` | `records`, each with its data fields |
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`, see section "FITS structure output" |
-| `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` |
+| `map` | `geojson`, `wkt`, `gpx` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 | `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
 | `drawing` | `dxf` | `units`, `layers`, `blocks`, `entities`, `skipped` and `bounds` |
@@ -2260,7 +2265,7 @@ The owner of the project asked for the feature, so the demand is on record. The 
 - A style value of a feature goes into an SVG attribute only after a strict pattern check. A value that fails the check is never written.
 - A feature has one label, at the first part of its geometry.
 - The scale bar is an option and applies to `equirectangular` only. In `mercator`, the scale changes with the latitude.
-- Each other projection, background tiles, TopoJSON, and the input types `wkt` and `gpx` are out of scope of this increment.
+- Each other projection, background tiles and TopoJSON are out of scope. The section "WKT and GPX" adds the input types `wkt` and `gpx` on the same stage.
 
 #### GeoJSON source
 
@@ -2378,6 +2383,126 @@ The reader gives one warning with the number of the lines and the polygons whose
 - The `svg`, `png`, `webp`, `jpeg` and `pdf` outputs take the options `projection`, `width`, `height`, `label`, `graticule` and `scaleBar`.
 - The `json` output gives the `map` schema of section "Structure output". The output takes the option `projection` only.
 - The call `check` runs the reader only. It gives the fault of the reader, with the path of the member in the message.
+
+### WKT and GPX
+
+The input types `wkt` and `gpx` draw a map through the stage of section "GeoJSON". Each type has its own reader in `src/geojson`. Each reader gives the internal model of the GeoJSON reader: features, shapes, bounds and counts. Thus the projections, the fit, the drawing, the graticule, the scale bar and each option of `geojson` apply with no change. A WKT source and a GPX source have no style properties, so each shape has the default style.
+
+#### WKT and GPX decisions
+
+The owner of the project asked for the two types, so the demand is on record. The owner can change each decision of this list.
+
+- Each type has its own reader and adds no dependency. The GPX reader uses the strict XML reader of `src/xml/strict.ts`.
+- The two types have the six pairs of `geojson`, with the same options. The stage of each pair is the stage of the `geojson` pair.
+- A WKT geometry with the tag `Z`, `M` or `ZM` is accepted. The reader drops each extra ordinate, and the render gives one warning.
+- A WKT source can hold more than one geometry. Each geometry starts on a new line and gives one feature.
+- An SRID prefix other than `SRID=4326;` rejects, because the engine does not change coordinates from another reference system.
+- A GPX source must have the root `gpx` in the namespace of GPX 1.1. The reader does not read GPX 1.0.
+- The elevation of a GPX point has no place in the `map` schema, because the schema holds no coordinate. The `json` output leaves the elevation out.
+- The XML reader takes a larger element limit for a GPX source, because one track point can hold many child elements.
+
+#### WKT source
+
+The type `wkt` reads the Well-Known Text of the OGC Simple Feature Access standard, with the SRID prefix of EWKT.
+
+- A source is a sequence of one or more geometries. Each geometry gives one feature with no properties.
+- Each geometry after the first starts on a line after the last line of the geometry before it. A blank line is permitted between two geometries.
+- White space is a space, a tab, a carriage return or a line feed. White space is permitted between two tokens.
+- The keywords are `POINT`, `LINESTRING`, `POLYGON`, `MULTIPOINT`, `MULTILINESTRING`, `MULTIPOLYGON` and `GEOMETRYCOLLECTION`. The case of a letter of a keyword has no effect.
+- A tag `Z`, `M` or `ZM` can follow the keyword, with white space or with none: `POINT Z` and `POINTZ` are equal.
+- The word `EMPTY` can follow the keyword or its tag, in place of the list in parentheses. An empty geometry draws nothing, and the counts include it.
+- `EMPTY` is permitted only there. For example, `MULTIPOINT (EMPTY, 1 2)` rejects.
+- A position is a sequence of numbers with white space between them: the X ordinate, then the Y ordinate. X is the longitude and Y is the latitude, in degrees.
+- A position has exactly two numbers with no tag, three numbers with `Z` or with `M`, and four numbers with `ZM`.
+- The reader checks each extra ordinate as a number and then drops it. The render gives one warning with the number of the geometries that have a tag.
+- `POINT (x y)` is one position in parentheses. `LINESTRING (x y, x y)` is a list of two or more positions.
+- `POLYGON ((x y, ...), (x y, ...))` is a list of one or more rings. A ring has four or more positions, and its first position is equal to its last position.
+- `MULTIPOINT` takes each of its positions with parentheses or without them: `MULTIPOINT (1 2, 3 4)` and `MULTIPOINT ((1 2), (3 4))` are equal.
+- `MULTILINESTRING` is a list of lines. `MULTIPOLYGON` is a list of polygons.
+- `GEOMETRYCOLLECTION (...)` is a list of one or more geometries with a comma between them. Each member has its own keyword and its own tag.
+- A number has an optional sign, digits with an optional decimal point, and an optional exponent. Examples are `7`, `-7.5`, `.5`, `5.` and `1e-3`.
+- A hexadecimal number, `Infinity`, `NaN` and a number that a double holds as an infinite value reject.
+- The prefix `SRID=4326;` is permitted before a geometry of the top level. The prefix is not permitted before a member of a collection.
+- The counts of the `geometries` use the names of GeoJSON: `POINT` counts as `Point`, and `GEOMETRYCOLLECTION` counts as `GeometryCollection`.
+- The reader makes one pass over the text. The reader keeps no list of tokens.
+
+#### WKT limits and rejections
+
+A source over a limit rejects with `E_LIMIT`. The reader checks each limit of a position before it stores that position.
+
+- the top-level geometries of the source: 5000, the feature limit of `geojson`;
+- the positions of the source: 100000 in total;
+- the positions of one ring or of one line: 20000;
+- the nesting of `GEOMETRYCOLLECTION`: 8 levels;
+- the characters of one number: 64.
+
+The reader rejects each of these sources with `E_INPUT`:
+
+- a source with no geometry;
+- a character that is not part of a token, and a word that is not a keyword;
+- a token that the grammar does not permit at its place, for example an absent parenthesis or an absent comma;
+- a number outside the number grammar, and a position with a wrong number of ordinates;
+- a longitude outside the range from -180 to 180, and a latitude outside the range from -90 to 90;
+- a line with fewer than two positions, a ring with fewer than four positions, and a ring that is not closed;
+- a geometry that starts on the last line of the geometry before it;
+- an SRID prefix with a wrong form.
+
+These sources reject with `E_UNSUPPORTED`:
+
+- an SRID other than 4326;
+- a keyword of a geometry type that the stage does not draw: `CIRCULARSTRING`, `COMPOUNDCURVE`, `CURVEPOLYGON`, `MULTICURVE`, `MULTISURFACE`, `POLYHEDRALSURFACE`, `TIN` and `TRIANGLE`.
+
+Each fault has the line and the column of its token. The message starts with them, for example `line 3, column 14:`. The warning for a shape that spans more than 180 degrees of longitude applies as for `geojson`.
+
+#### GPX source
+
+The type `gpx` reads a GPX 1.1 document. The strict XML reader reads the text. Thus a DOCTYPE, an entity declaration and a processing instruction reject, as for `bpmn`.
+
+- The root element is `gpx` in the namespace `http://www.topografix.com/GPX/1/1`. Another root rejects with `E_INPUT`.
+- A root `gpx` in the namespace `http://www.topografix.com/GPX/1/0` rejects with `E_UNSUPPORTED`.
+- The mapper reads the elements `wpt`, `rte`, `rtept`, `trk`, `trkseg`, `trkpt` and `name` of the GPX namespace. The mapper ignores each other element and each other attribute, with no fault.
+- A `wpt` child of the root gives one feature with one point. The count is one `Point`.
+- A `rte` child of the root gives one feature. Its `rtept` children give one line, in their sequence. The count is one `LineString`.
+- A `trk` child of the root gives one feature. Each `trkseg` child gives one line from its `trkpt` children. The count is one `MultiLineString`.
+- The features are in the sequence of the source.
+- A route or a track segment with fewer than two points draws nothing. Its points are checked, and they are not part of the counts or of the bounds.
+- The render gives one warning with the number of such routes and track segments.
+- Each point has the attributes `lat` and `lon`, with no namespace. An absent attribute rejects.
+- The value of `lat` and of `lon` is a decimal number: an optional sign and digits with an optional decimal point. An exponent and surrounding white space reject.
+- `lat` is from -90 to 90 degrees. `lon` is from -180 to 180 degrees. A value outside its range rejects.
+- The first `name` child of a `wpt`, a `rte` or a `trk` gives the property `name` of the feature, when its text is not empty. White space at the two ends of the text is removed.
+- Thus the option `label` with the value `name` shows the names. A feature has no other property.
+- The mapper does not read `ele`, `time`, `desc`, `metadata`, `link` and `extensions`. Thus an elevation and a time are not drawn.
+- The engine follows no address of the source. A `link` element, a schema location and a namespace URI are text only, and a test holds this rule.
+
+#### GPX limits and rejections
+
+A source over a limit rejects with `E_LIMIT`:
+
+- the limits of the XML reader for names, attributes, attribute values, text and nesting;
+- the elements of the source: 200000. This limit replaces the limit of 20000 elements of the XML reader for this type only;
+- the features of the source, which are the `wpt`, `rte` and `trk` elements: 5000;
+- the points of the source: 100000 in total;
+- the points of one route or of one track segment: 20000.
+
+The mapper checks the number of the points of a route or of a segment before it makes the list of their positions.
+
+The mapper rejects each of these sources with `E_INPUT`:
+
+- a root that is not `gpx`;
+- a point with no `lat` or no `lon`;
+- a value of `lat` or of `lon` outside the decimal pattern, and a value outside its range.
+
+A fault of the XML reader rejects as that reader states.
+
+Each fault has the line and the column of its element. The message starts with the line, for example `line 12:`, as for each XML input.
+
+#### WKT and GPX outputs
+
+- The pairs are `wkt` and `gpx` to `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`. The options of each pair are the options of the `geojson` pair.
+- The `map` schema of the `json` output has the member `source`. Its value is `geojson`, `wkt` or `gpx`. The two new values are an addition to the schema, so its version stays 1.
+- The call `check` runs the reader of the type only. The diagnostic has the line and the column of the fault.
+- The subpath `./geojson` exports the two readers: `readWkt` and `readGpx`.
 
 ### CAD
 
