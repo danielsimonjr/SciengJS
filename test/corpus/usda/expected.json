@@ -1,0 +1,135 @@
+{
+  "box-quads.usda": {
+    "glb": {
+      "materials": 1,
+      "primitives": 1,
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 12,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": []
+  },
+  "nested-transforms.usda": {
+    "glb": {
+      "materials": 1,
+      "primitives": 2,
+      "triangles": 24,
+      "min": [
+        -40,
+        -160,
+        -60
+      ],
+      "max": [
+        0,
+        -100,
+        70
+      ]
+    },
+    "stl": {
+      "triangles": 24,
+      "min": [
+        -40,
+        -160,
+        -60
+      ],
+      "max": [
+        0,
+        -100,
+        70
+      ]
+    },
+    "dxfPolylines": 1,
+    "warnings": []
+  },
+  "colours.usda": {
+    "glb": {
+      "materials": 6,
+      "primitives": 6,
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        45,
+        20,
+        30
+      ]
+    },
+    "stl": {
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        45,
+        20,
+        30
+      ]
+    },
+    "dxfPolylines": 2,
+    "warnings": []
+  },
+  "prim-kinds.usda": {
+    "glb": {
+      "materials": 1,
+      "primitives": 2,
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        11,
+        5,
+        6
+      ]
+    },
+    "stl": {
+      "triangles": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        11,
+        5,
+        6
+      ]
+    },
+    "dxfPolylines": 2,
+    "warnings": [
+      "the file names 1 asset path; the reader opens no file",
+      "the reader skips each prim of the type Camera",
+      "the reader skips each prim of the type Sphere",
+      "1 mesh is a subdivision surface; the reader draws the control mesh"
+    ]
+  }
+}

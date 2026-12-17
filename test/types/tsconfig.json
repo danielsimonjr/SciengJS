@@ -1,4 +1,4 @@
 {
   "extends": "../../tsconfig.json",
-  "include": ["options-types.check.ts"]
+  "include": ["options-types.check.ts", "../../src/mesh/occt-import-js.d.ts"]
 }

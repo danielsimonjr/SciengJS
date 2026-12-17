@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 129
+- **Potentially unused exports**: 136
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 124
+  - **Referenced in their own module**: 131
   - **Not classified**: 0
 
 ## Caveats
@@ -122,6 +122,8 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/threemf-model.ts`: `THREEMF_CORE_NAMESPACE`
 - `src/mesh/threemf.ts`: `escapeAttribute`
 - `src/mesh/unzip.ts`: `ZipDirectoryEntry`
+- `src/mesh/usda-parse.ts`: `MAX_USDA_OPS`, `UsdaArray`, `UsdaLayer`, `UsdaOp`, `UsdaOpOrder`, `UsdaPrimType`
+- `src/mesh/usda-tokens.ts`: `UsdaTokenKind`
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`

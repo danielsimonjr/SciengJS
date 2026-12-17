@@ -25,6 +25,7 @@ function readTitle(pair: string, options: Record<string, unknown>, fallback: str
  * Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the
  * default title is the name of the model. A STEP, IGES or BREP file gives the solid of its meshes in millimetres, as
  * the dxf output does, and the default title is model. For a file, the option check runs before the read of the source.
+ * The result also holds the warnings of the reader of a file.
  */
 async function readViews(request: WorkerJob["request"], format: string, deps: Partial<GlbDeps>): Promise<{ views: CadViews; title: string; warnings: string[] }> {
   const { maxCadFacets, maxDrawingFacets } = request.settings;

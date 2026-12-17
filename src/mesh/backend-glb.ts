@@ -9,6 +9,7 @@ import { readGlb } from "./read-glb.ts";
 import { readObj } from "./read-obj.ts";
 import { readStl } from "./read-stl.ts";
 import { isMoleculeType, moleculeMeshes } from "../molecule/render.ts";
+import { readUsdRequest, USD_SOURCE_TYPES } from "./read-usd.ts";
 
 /** The default linear unit of the STEP and IGES readers. */
 const DEFAULT_LINEAR_UNIT: LinearUnit = "millimeter";
@@ -100,9 +101,10 @@ export function readCadRequest(request: WorkerJob["request"]): CadDocument {
  * Reads the meshes of a mesh render. A CAD document is JSON text, checked against the node and facet limits and
  * built through manifold-3d. A CAD render takes no option. STEP, IGES and BREP are bytes, read through occt-import-js.
  * An STL file and a glTF binary file are bytes, read by the readers of the engine against the facet limit. They take no
- * option. An OBJ file is text and a 3MF file is bytes. They take no option. A source with no triangles rejects with
- * E_INPUT. An XYZ, PDB or CIF source is text, read and built by the molecule code. The warnings of the reader of an
- * OBJ, 3MF, XYZ, PDB or CIF source go into `warnings`, in the order of the reader. Each output of the source gives them.
+ * option. An OBJ file is text and a 3MF file is bytes. They take no option. A USD text file (`usda`) is text and
+ * takes no option. A source with no triangles rejects with E_INPUT. An XYZ, PDB or CIF source is text, read and built
+ * by the molecule code. The warnings of the reader of an OBJ, 3MF, USD, XYZ, PDB or CIF source go into `warnings`, in
+ * the order of the reader. Each output of the source gives them.
  */
 export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}, warnings: string[] = []): Promise<CadMesh[]> {
   const d = { ...DEFAULT_DEPS, ...deps };
@@ -110,6 +112,8 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
   if (request.type === "cad") {
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `cad takes no option ${key}`);
     meshes = [(await d.buildCad(readCadRequest(request), request.settings.maxCadFacets)).mesh];
+  } else if (USD_SOURCE_TYPES.includes(request.type)) {
+    meshes = readUsdRequest(request, warnings);
   } else if (Object.hasOwn(FILE_READERS, request.type)) {
     if (!(request.source instanceof Uint8Array)) {
       throw new RenderError("E_INPUT", `${request.type} takes bytes, not text`);

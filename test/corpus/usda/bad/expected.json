@@ -1,0 +1,210 @@
+{
+  "reference.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 8: the usda file has a reference; the reader reads one file with no composition",
+    "line": 8,
+    "column": 13
+  },
+  "payload.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 8: the usda file has a payload; the reader reads one file with no composition",
+    "line": 8,
+    "column": 5
+  },
+  "inherits.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 8: the usda file has an inherit arc; the reader reads one file with no composition",
+    "line": 8,
+    "column": 5
+  },
+  "specializes.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 8: the usda file has a specialize arc; the reader reads one file with no composition",
+    "line": 8,
+    "column": 5
+  },
+  "variant-selection.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 8: the usda file has a variant set; the reader reads one file with no composition",
+    "line": 8,
+    "column": 5
+  },
+  "variant-set.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 9: the usda file has a variant set; the reader reads one file with no composition",
+    "line": 9,
+    "column": 5
+  },
+  "sublayer.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 3: the usda file has a sublayer; the reader reads one file and opens no other file",
+    "line": 3,
+    "column": 5
+  },
+  "time-samples.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 12: the attribute points has time samples; the reader reads no animation",
+    "line": 12,
+    "column": 15
+  },
+  "hole-indices.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 12: the mesh has holeIndices; the reader reads no hole of a face",
+    "line": 12,
+    "column": 11
+  },
+  "orient-op.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 9: the reader does not read the transform op xformOp:orient",
+    "line": 9,
+    "column": 11
+  },
+  "invert-op.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 10: xformOpOrder names !invert!xformOp:translate:pivot; the reader does not invert an op",
+    "line": 10,
+    "column": 21
+  },
+  "reset-stack.usda": {
+    "code": "E_UNSUPPORTED",
+    "message": "line 10: xformOpOrder names !resetXformStack!; the reader does not reset the transform of the parents",
+    "line": 10,
+    "column": 21
+  },
+  "missing-op.usda": {
+    "code": "E_INPUT",
+    "message": "line 9: xformOpOrder names xformOp:translate, and the prim has no value for that attribute",
+    "line": 9,
+    "column": 21
+  },
+  "projective-matrix.usda": {
+    "code": "E_INPUT",
+    "message": "line 9: the matrix of xformOp:transform is not an affine transform; its last column must be 0, 0, 0 and 1",
+    "line": 9,
+    "column": 14
+  },
+  "index-past-points.usda": {
+    "code": "E_INPUT",
+    "message": "line 11: faceVertexIndices[2] is 3; the mesh has 3 points",
+    "line": 11,
+    "column": 11
+  },
+  "negative-index.usda": {
+    "code": "E_INPUT",
+    "message": "line 11: the index -1 is less than 0",
+    "line": 11,
+    "column": 35
+  },
+  "count-sum.usda": {
+    "code": "E_INPUT",
+    "message": "line 11: faceVertexIndices has 3 indexes, and the sum of faceVertexCounts is 6",
+    "line": 11,
+    "column": 11
+  },
+  "face-of-two-points.usda": {
+    "code": "E_INPUT",
+    "message": "line 10: a face has 2 points; a face has 3 points or more",
+    "line": 10,
+    "column": 31
+  },
+  "nan-point.usda": {
+    "code": "E_INPUT",
+    "message": "line 9: the usda file has \"nan\" where a finite number must be",
+    "line": 9,
+    "column": 51
+  },
+  "huge-point.usda": {
+    "code": "E_INPUT",
+    "message": "line 9: point 2 of the mesh \"t\" is not a finite single-precision number after the transform",
+    "line": 9,
+    "column": 15
+  },
+  "fraction-count.usda": {
+    "code": "E_INPUT",
+    "message": "line 10: the usda file has \"3.0\" where an integer must be",
+    "line": 10,
+    "column": 31
+  },
+  "trailing-comma.usda": {
+    "code": "E_INPUT",
+    "message": "line 11: the usda file has \"]\" where an integer must be",
+    "line": 11,
+    "column": 40
+  },
+  "colour-count.usda": {
+    "code": "E_INPUT",
+    "message": "line 12: primvars:displayColor has 2 values; a uniform colour has one value for each of the 1 faces",
+    "line": 12,
+    "column": 15
+  },
+  "points-two-times.usda": {
+    "code": "E_INPUT",
+    "message": "line 12: the prim has the attribute points two times",
+    "line": 12,
+    "column": 15
+  },
+  "up-axis-x.usda": {
+    "code": "E_INPUT",
+    "message": "line 3: upAxis is \"X\"; the value must be \"Y\" or \"Z\"",
+    "line": 3,
+    "column": 14
+  },
+  "meters-per-unit-zero.usda": {
+    "code": "E_INPUT",
+    "message": "line 3: metersPerUnit is 0; the value must be a finite number larger than 0",
+    "line": 3,
+    "column": 21
+  },
+  "cut-file.usda": {
+    "code": "E_INPUT",
+    "message": "line 9: the usda file ends where \",\" must be",
+    "line": 9,
+    "column": 52
+  },
+  "open-string.usda": {
+    "code": "E_INPUT",
+    "message": "line 7: the string does not end on its line",
+    "line": 7,
+    "column": 10
+  },
+  "c-comment.usda": {
+    "code": "E_INPUT",
+    "message": "line 7: the character \"/\" is not in the USD text subset",
+    "line": 7,
+    "column": 1
+  },
+  "wrong-bracket.usda": {
+    "code": "E_INPUT",
+    "message": "line 10: the usda file has \")\" where \"]\" must be",
+    "line": 10,
+    "column": 24
+  },
+  "binary-form.usda": {
+    "code": "E_INPUT",
+    "message": "line 1: the file must start with \"#usda 1.0\"",
+    "line": 1,
+    "column": 1
+  },
+  "version-2.usda": {
+    "code": "E_INPUT",
+    "message": "line 1: the file must start with \"#usda 1.0\"",
+    "line": 1,
+    "column": 1
+  },
+  "deep-prims.usda": {
+    "code": "E_LIMIT",
+    "message": "the usda file nests deeper than 256 levels",
+    "line": 263,
+    "column": 1
+  },
+  "deep-value.usda": {
+    "code": "E_LIMIT",
+    "message": "the usda file nests deeper than 256 levels",
+    "line": 9,
+    "column": 280
+  },
+  "no-triangles.usda": {
+    "code": "E_INPUT",
+    "message": "the usda source holds no triangles"
+  }
+}

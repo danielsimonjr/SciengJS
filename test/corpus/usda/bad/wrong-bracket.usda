@@ -1,0 +1,12 @@
+#usda 1.0
+(
+    metersPerUnit = 0.001
+    upAxis = "Z"
+)
+
+def Mesh "t"
+{
+    custom dictionary data = {
+        int[] a = [1, 2)
+    }
+}

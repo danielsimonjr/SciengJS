@@ -80,7 +80,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 15 files
 - **mermaid**: 15 files
-- **mesh**: 44 files
+- **mesh**: 48 files
 - **molecule**: 13 files
 - **network**: 13 files
 - **newick**: 8 files
@@ -1041,6 +1041,7 @@ The codebase is organized into the following modules:
 | `../molecule/read.ts` | `*` | Import |
 | `../fits/reader.ts` | `*` | Import |
 | `../fits/table.ts` | `*` | Import |
+| `../mesh/usda-mesh.ts` | `*` | Import |
 | `../cdf/records.ts` | `*` | Import |
 | `../ipynb/reader.ts` | `*` | Import |
 
@@ -3498,6 +3499,7 @@ The codebase is organized into the following modules:
 | `./read-obj.ts` | `readObj` | Import |
 | `./read-stl.ts` | `readStl` | Import |
 | `../molecule/render.ts` | `isMoleculeType, moleculeMeshes` | Import |
+| `./read-usd.ts` | `readUsdRequest, USD_SOURCE_TYPES` | Import |
 
 **Exports:**
 - Interfaces: `GlbDeps`
@@ -3820,7 +3822,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 48 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 50 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3830,6 +3832,8 @@ The codebase is organized into the following modules:
 | `./read-glb.ts` | `readGlb` | Re-export |
 | `./read-obj.ts` | `readObj` | Re-export |
 | `./read-3mf.ts` | `read3mf` | Re-export |
+| `./usda-mesh.ts` | `readUsda` | Re-export |
+| `./usda-mesh.ts` | `UsdaResult` | Re-export (type-only) |
 | `./read-3mf.ts` | `ThreeMfLimits` | Re-export (type-only) |
 | `./read.ts` | `CadFormat, CadFace, CadMesh, LinearUnit, MeshFile` | Re-export (type-only) |
 | `./glb.ts` | `writeGlb` | Re-export |
@@ -3855,13 +3859,13 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  readCad, readStl, readGlb, readObj, read3mf, ThreeMfLimits, CadFormat, CadFace, CadMesh, LinearUnit,
-  MeshFile, writeGlb, readMeshOptions, writeStl, write3mf, writeUsda, writeUsdz, UsdOptions, writeDxf,
-  DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument,
-  DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad,
-  drawCadViews, drawMeshes, measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing,
-  CadMeasures, CadSize, CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad,
-  solidNodes, molecule
+  readCad, readStl, readGlb, readObj, read3mf, readUsda, UsdaResult, ThreeMfLimits, CadFormat,
+  CadFace, CadMesh, LinearUnit, MeshFile, writeGlb, readMeshOptions, writeStl, write3mf, writeUsda,
+  writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions,
+  checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS,
+  type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes, measureCad, sizeCad,
+  WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews, ThinSection, chooseScale,
+  writeCadDrawingSvg, DrawingOptions, cad, solidNodes, molecule
   ```
 
 
@@ -3965,6 +3969,22 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `binaryFacetCount`, `startsWithSolid`, `readStl`
+
+---
+
+### `src/mesh/read-usd.ts` - The USD sources of the mesh stage (design section "USD input"): the reader of a render request with the input type
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
+| `./read.ts` | `CadMesh` | Import (type-only) |
+| `./usda-mesh.ts` | `readUsda` | Import |
+
+**Exports:**
+- Functions: `readUsdRequest`
+- Constants: `USD_SOURCE_TYPES`
 
 ---
 
@@ -4095,6 +4115,53 @@ The codebase is organized into the following modules:
 - Interfaces: `UsdOptions`
 - Functions: `floatText`, `usdIdentifier`, `uniqueIdentifier`, `escapeUsdString`, `usdaByteLength`, `usdzByteLength`, `writeUsda`, `writeUsdz`
 - Constants: `USD_METERS_PER_UNIT`
+
+---
+
+### `src/mesh/usda-mesh.ts` - The USD text reader of the mesh stage (design section "USD input"). It gives the meshes of one `usda` text in the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, inputError` | Import |
+| `./read.ts` | `MESH_NAME_MAX, CadFace, CadMesh` | Import |
+| `./usda-parse.ts` | `parseUsda, UsdaMesh, UsdaPosition, UsdaPrim` | Import |
+
+**Exports:**
+- Interfaces: `UsdaResult`
+- Functions: `readUsda`
+
+---
+
+### `src/mesh/usda-parse.ts` - The parser of the USD text reader (design sections "USD text grammar", "USD stage data and prims" and "USD
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, inputError, RenderErrorCode` | Import |
+| `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `./usda-tokens.ts` | `decodeUsdaString, nextToken, usdaScanner, UsdaScanner, UsdaToken` | Import |
+
+**Exports:**
+- Interfaces: `UsdaPosition`, `UsdaArray`, `UsdaOp`, `UsdaOpOrder`, `UsdaMesh`, `UsdaPrim`, `UsdaLayer`
+- Types: `UsdaPrimType`
+- Functions: `parseUsda`
+- Constants: `MAX_USDA_OPS`
+
+---
+
+### `src/mesh/usda-tokens.ts` - The tokenizer of the USD text reader (design section "USD text tokens"). It reads each character one time, from left
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, inputError` | Import |
+
+**Exports:**
+- Interfaces: `UsdaToken`, `UsdaScanner`
+- Types: `UsdaTokenKind`
+- Functions: `usdaScanner`, `nextToken`, `decodeUsdaString`
+- Constants: `MAX_USDA_TOKENS`
 
 ---
 
@@ -6194,25 +6261,25 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 158 files |
-| `src/worker/protocol` | 4 files | 110 files |
+| `src/errors` | 0 files | 162 files |
+| `src/worker/protocol` | 4 files | 111 files |
 | `src/graph/text` | 1 file | 71 files |
+| `src/check/stages` | 38 files | 2 files |
 | `src/svg/safe` | 1 file | 39 files |
-| `src/check/stages` | 37 files | 2 files |
 | `src/mermaid/browser` | 6 files | 22 files |
 | `src/browser/backend-svg-image` | 26 files | 1 file |
 | `src/options` | 13 files | 14 files |
 | `src/graph/backend-png` | 8 files | 18 files |
-| `src/mesh/backend-glb` | 11 files | 12 files |
+| `src/mesh/backend-glb` | 12 files | 12 files |
 | `src/browser/render` | 12 files | 9 files |
 | `src/structure/types` | 0 files | 21 files |
+| `src/mesh/read` | 3 files | 17 files |
+| `src/nesting` | 1 file | 19 files |
 | `src/structure/write` | 3 files | 17 files |
 | `src/graph/dot` | 5 files | 14 files |
-| `src/nesting` | 1 file | 18 files |
+| `src/mesh/index` | 19 files | 0 files |
 | `src/xml/strict` | 3 files | 16 files |
 | `src/browser/input` | 1 file | 17 files |
-| `src/mesh/index` | 18 files | 0 files |
-| `src/mesh/read` | 3 files | 15 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/fits/content` | 13 files | 3 files |
 | `src/mermaid/common` | 3 files | 12 files |
@@ -6485,7 +6552,7 @@ graph TD
         N166[backend-png]
         N167[backend-stl]
         N168[backend-svg]
-        N169[...34 more]
+        N169[...38 more]
     end
 
     subgraph Molecule
@@ -6735,17 +6802,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 901 |
+| Total Source Files | 915 |
 | Subsystems | 37 |
-| Total Lines of Code | 130103 |
-| Total Exports | 2847 |
-| Total Re-exports | 809 |
+| Total Lines of Code | 133052 |
+| Total Exports | 2882 |
+| Total Re-exports | 811 |
 | Total Classes | 13 |
-| Total Interfaces | 462 |
-| Total Functions | 999 |
+| Total Interfaces | 473 |
+| Total Functions | 1012 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 351 |
+| Type-only Imports | 357 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

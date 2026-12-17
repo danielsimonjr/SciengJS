@@ -1,0 +1,772 @@
+{
+  "mutants": [
+    {
+      "id": "ut-1",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "export const MAX_USDA_TOKENS = 16000000;",
+      "replacement": "export const MAX_USDA_TOKENS = 1600000;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-2",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const HEADER = \"#usda 1.0\";",
+      "replacement": "const HEADER = \"#usda 1.\";",
+      "equivalent": null
+    },
+    {
+      "id": "ut-3",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === UNDERSCORE;",
+      "replacement": "return (c >= 65 && c <= 90) || (c >= 97 && c <= 122);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-4",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return (c >= 65 && c <= 90) ||",
+      "replacement": "return (c > 65 && c <= 90) ||",
+      "equivalent": null
+    },
+    {
+      "id": "ut-5",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "(c >= 65 && c <= 90) ||",
+      "replacement": "(c >= 65 && c < 90) ||",
+      "equivalent": null
+    },
+    {
+      "id": "ut-6",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "|| (c >= 97 && c <= 122) ||",
+      "replacement": "|| (c > 97 && c <= 122) ||",
+      "equivalent": null
+    },
+    {
+      "id": "ut-7",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "(c >= 97 && c <= 122) ||",
+      "replacement": "(c >= 97 && c < 122) ||",
+      "equivalent": null
+    },
+    {
+      "id": "ut-8",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === UNDERSCORE;",
+      "replacement": "return (c >= 64 && c <= 91) || (c >= 96 && c <= 123) || c === UNDERSCORE;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-9",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return c >= 48 && c <= 57;",
+      "replacement": "return c >= 48 && c < 57;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-10",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return c >= 48 && c <= 57;",
+      "replacement": "return c > 48 && c <= 57;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-11",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return c >= 48 && c <= 57;",
+      "replacement": "return c >= 47 && c <= 58;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-12",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return c === LF || c === CR;",
+      "replacement": "return c === LF;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-13",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return c === LF || c === CR;",
+      "replacement": "return c === CR;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-14",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "after === SPACE || after === TAB || isLineEnd(after)",
+      "replacement": "after === SPACE || isLineEnd(after)",
+      "equivalent": null
+    },
+    {
+      "id": "ut-15",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "after === SPACE || after === TAB || isLineEnd(after)",
+      "replacement": "after === TAB || isLineEnd(after)",
+      "equivalent": null
+    },
+    {
+      "id": "ut-16",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "after === SPACE || after === TAB || isLineEnd(after)",
+      "replacement": "after === SPACE || after === TAB",
+      "equivalent": null
+    },
+    {
+      "id": "ut-17",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "!(Number.isNaN(after) || after === SPACE",
+      "replacement": "!(after === SPACE",
+      "equivalent": null
+    },
+    {
+      "id": "ut-18",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (!text.startsWith(HEADER) || !(",
+      "replacement": "if (!(",
+      "equivalent": null
+    },
+    {
+      "id": "ut-19",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "throw inputError(1, `the file must start with \"${HEADER}\"`, 1);",
+      "replacement": "throw inputError(1, `the file must start with \"${HEADER}\"`, 2);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-20",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "=== CR && scan.text.charCodeAt(at + 1) === LF ? at + 2 : at + 1;",
+      "replacement": "=== CR && scan.text.charCodeAt(at + 1) === LF ? at + 1 : at + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-21",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "scan.line++;",
+      "replacement": "scan.line += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-22",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "scan.lineStart = next;",
+      "replacement": "scan.lineStart = at;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-23",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (c === SPACE || c === TAB) at++;",
+      "replacement": "if (c === SPACE) at++;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-24",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === HASH) {",
+      "replacement": "else if (c === HASH && false) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-25",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "while (at < text.length && !isLineEnd(text.charCodeAt(at))) at++;",
+      "replacement": "while (at < text.length && text.charCodeAt(at) !== LF) at++;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-26",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if ((c === COLON || c === FULL_STOP) && isIdentStart(text.charCodeAt(i + 1))) i += 2;",
+      "replacement": "else if (c === COLON && isIdentStart(text.charCodeAt(i + 1))) i += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-27",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if ((c === COLON || c === FULL_STOP) && isIdentStart(text.charCodeAt(i + 1))) i += 2;",
+      "replacement": "else if (c === FULL_STOP && isIdentStart(text.charCodeAt(i + 1))) i += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-28",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if ((c === COLON || c === FULL_STOP) && isIdentStart(text.charCodeAt(i + 1))) i += 2;",
+      "replacement": "else if (c === COLON || c === FULL_STOP) i += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-29",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if ((c === COLON || c === FULL_STOP) && isIdentStart(text.charCodeAt(i + 1))) i += 2;",
+      "replacement": "else if ((c === COLON || c === FULL_STOP) && isIdentPart(text.charCodeAt(i + 1))) i += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-30",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return isDigit(c) || (c === FULL_STOP && isDigit(text.charCodeAt(at + 1)));",
+      "replacement": "return isDigit(c);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-31",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return isDigit(c) || (c === FULL_STOP && isDigit(text.charCodeAt(at + 1)));",
+      "replacement": "return isDigit(c) || c === FULL_STOP;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-32",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (scan.tokens >= scan.maxTokens) {",
+      "replacement": "if (scan.tokens > scan.maxTokens) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-33",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "scan.tokens++;",
+      "replacement": "scan.tokens += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-34",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (at >= text.length) return token(\"end\", \"\", at);\n  if (scan.tokens >= scan.maxTokens) {",
+      "replacement": "if (scan.tokens >= scan.maxTokens) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-35",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const column = at - scan.lineStart + 1;",
+      "replacement": "const column = at - scan.lineStart;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-36",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "throw new RenderError(\"E_LIMIT\", `line ${line}: the usda file has more than ${scan.maxTokens} tokens`, { line, column });",
+      "replacement": "throw new RenderError(\"E_LIMIT\", `line ${line}: the usda file has more than ${scan.maxTokens} tokens`, { line });",
+      "equivalent": null
+    },
+    {
+      "id": "ut-37",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (c === DOUBLE_QUOTE || c === SINGLE_QUOTE) {",
+      "replacement": "if (c === DOUBLE_QUOTE) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-38",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (c === DOUBLE_QUOTE || c === SINGLE_QUOTE) {",
+      "replacement": "if (c === SINGLE_QUOTE) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-39",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const triple = text.charCodeAt(at + 1) === c && text.charCodeAt(at + 2) === c;",
+      "replacement": "const triple = false;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-40",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const triple = text.charCodeAt(at + 1) === c && text.charCodeAt(at + 2) === c;",
+      "replacement": "const triple = text.charCodeAt(at + 1) === c;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-41",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (i >= text.length) throw fail(\"the string does not end\");",
+      "replacement": "if (i > text.length) throw fail(\"the string does not end\");",
+      "equivalent": "At the end of the text the character code is NaN. The loop then adds 1 to the index, and the next check rejects with the same error."
+    },
+    {
+      "id": "ut-42",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (d === BACKSLASH) i += 2;",
+      "replacement": "if (d === BACKSLASH) i += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-43",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (!triple) throw fail(\"the string does not end on its line\");",
+      "replacement": "if (triple) throw fail(\"the string does not end on its line\");",
+      "equivalent": null
+    },
+    {
+      "id": "ut-44",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "i = passLineEnd(scan, i);",
+      "replacement": "i++;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-45",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "} else if (d === c && (!triple || (text.charCodeAt(i + 1) === c && text.charCodeAt(i + 2) === c))) break;",
+      "replacement": "} else if (d === c && (!triple || text.charCodeAt(i + 1) === c)) break;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-46",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "} else if (d === c && (!triple || (text.charCodeAt(i + 1) === c && text.charCodeAt(i + 2) === c))) break;",
+      "replacement": "} else if (d === c) break;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-47",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"string\", text.slice(from, i), triple ? i + 3 : i + 1);",
+      "replacement": "return token(\"string\", text.slice(from, i), triple ? i + 2 : i + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-48",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"string\", text.slice(from, i), triple ? i + 3 : i + 1);",
+      "replacement": "return token(\"string\", text.slice(from, i), triple ? i + 3 : i);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-49",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const triple = text.charCodeAt(at + 1) === AT && text.charCodeAt(at + 2) === AT;",
+      "replacement": "const triple = false;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-50",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const triple = text.charCodeAt(at + 1) === AT && text.charCodeAt(at + 2) === AT;",
+      "replacement": "const triple = text.charCodeAt(at + 1) === AT;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-51",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (i >= text.length || isLineEnd(d)) throw fail(\"the asset path does not end on its line\");",
+      "replacement": "if (i >= text.length) throw fail(\"the asset path does not end on its line\");",
+      "equivalent": null
+    },
+    {
+      "id": "ut-52",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (d === AT && (!triple || (text.charCodeAt(i + 1) === AT && text.charCodeAt(i + 2) === AT))) break;",
+      "replacement": "if (d === AT) break;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-53",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (d === AT && (!triple || (text.charCodeAt(i + 1) === AT && text.charCodeAt(i + 2) === AT))) break;",
+      "replacement": "if (d === AT && (!triple || text.charCodeAt(i + 1) === AT)) break;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-54",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "scan.assets++;",
+      "replacement": "scan.assets += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-55",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"asset\", text.slice(from, i), triple ? i + 3 : i + 1);",
+      "replacement": "return token(\"asset\", text.slice(from, i), triple ? i + 2 : i + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-56",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (i >= text.length || isLineEnd(d)) throw fail(\"the scene path does not end on its line\");",
+      "replacement": "if (i >= text.length) throw fail(\"the scene path does not end on its line\");",
+      "equivalent": null
+    },
+    {
+      "id": "ut-57",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"path\", text.slice(at + 1, i), i + 1);",
+      "replacement": "return token(\"path\", text.slice(at + 1, i), i);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-58",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"path\", text.slice(at + 1, i), i + 1);",
+      "replacement": "return token(\"path\", text.slice(at, i), i + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-59",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const signed = c === PLUS || c === MINUS;",
+      "replacement": "const signed = c === MINUS;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-60",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const signed = c === PLUS || c === MINUS;",
+      "replacement": "const signed = c === PLUS;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-61",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const first = signed ? at + 1 : at;",
+      "replacement": "const first = at;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-62",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (text.charCodeAt(i) === FULL_STOP) {\n      integer = false;",
+      "replacement": "if (text.charCodeAt(i) === FULL_STOP) {\n      integer = true;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-63",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (e === 69 || e === 101) {",
+      "replacement": "if (e === 101) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-64",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (e === 69 || e === 101) {",
+      "replacement": "if (e === 69) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-65",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (e === 69 || e === 101) {\n      integer = false;",
+      "replacement": "if (e === 69 || e === 101) {\n      integer = true;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-66",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const digits = sign === PLUS || sign === MINUS ? i + 2 : i + 1;",
+      "replacement": "const digits = sign === MINUS ? i + 2 : i + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-67",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const digits = sign === PLUS || sign === MINUS ? i + 2 : i + 1;",
+      "replacement": "const digits = sign === PLUS ? i + 2 : i + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-68",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (i === digits) throw fail(\"the exponent of a number has no digit\");",
+      "replacement": "if (false) throw fail(\"the exponent of a number has no digit\");",
+      "equivalent": null
+    },
+    {
+      "id": "ut-69",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (isIdentPart(after) || after === FULL_STOP) {",
+      "replacement": "if (isIdentPart(after)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-70",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (isIdentPart(after) || after === FULL_STOP) {",
+      "replacement": "if (after === FULL_STOP) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-71",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"number\", content, i, Number(content), integer);",
+      "replacement": "return token(\"number\", content, i, Number(content), true);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-72",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return token(\"number\", content, i, Number(content), integer);",
+      "replacement": "return token(\"number\", content, i + 1, Number(content), integer);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-73",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (word !== \"inf\" && word !== \"nan\") throw fail(\"a sign has no number after it\");",
+      "replacement": "if (word !== \"inf\") throw fail(\"a sign has no number after it\");",
+      "equivalent": null
+    },
+    {
+      "id": "ut-74",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (word !== \"inf\" && word !== \"nan\") throw fail(\"a sign has no number after it\");",
+      "replacement": "if (word !== \"nan\") throw fail(\"a sign has no number after it\");",
+      "equivalent": null
+    },
+    {
+      "id": "ut-75",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const end = isIdentStart(text.charCodeAt(first)) ? identEnd(text, first) : first;",
+      "replacement": "const end = identEnd(text, first);",
+      "equivalent": "The first character after the sign is not a letter here. So the word cannot be inf or nan, and the same error follows."
+    },
+    {
+      "id": "ut-76",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const PUNCTUATION = \"()[]{}=,;:\";",
+      "replacement": "const PUNCTUATION = \"()[]{}=,;\";",
+      "equivalent": null
+    },
+    {
+      "id": "ut-77",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const PUNCTUATION = \"()[]{}=,;:\";",
+      "replacement": "const PUNCTUATION = \"()[]{}=,;:|\";",
+      "equivalent": null
+    },
+    {
+      "id": "ut-78",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (PUNCTUATION.includes(text[at]!)) return token(\"punct\", text[at]!, at + 1);",
+      "replacement": "if (PUNCTUATION.includes(text[at]!)) return token(\"punct\", text[at]!, at + 2);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-79",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "JSON.stringify(String.fromCodePoint(text.codePointAt(at)!))",
+      "replacement": "JSON.stringify(text[at])",
+      "equivalent": null
+    },
+    {
+      "id": "ut-80",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return lower >= 97 && lower <= 102 ? lower - 87 : -1;",
+      "replacement": "return lower >= 97 && lower < 102 ? lower - 87 : -1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-81",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return lower >= 97 && lower <= 102 ? lower - 87 : -1;",
+      "replacement": "return lower > 97 && lower <= 102 ? lower - 87 : -1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-82",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return lower >= 97 && lower <= 102 ? lower - 87 : -1;",
+      "replacement": "return lower >= 97 && lower <= 102 ? lower - 86 : -1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-83",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "return lower >= 97 && lower <= 102 ? lower - 87 : -1;",
+      "replacement": "return lower >= 96 && lower <= 103 ? lower - 87 : -1;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-84",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "const lower = c | 32;",
+      "replacement": "const lower = c;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-85",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (isDigit(c)) return c - 48;",
+      "replacement": "if (isDigit(c)) return c - 47;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-86",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (!raw.includes(\"\\\\\")) return raw;",
+      "replacement": "if (false) return raw;",
+      "equivalent": "The line is a fast path for a text with no backslash. The loop after it gives the same text."
+    },
+    {
+      "id": "ut-87",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (i >= raw.length) break;",
+      "replacement": "if (i > raw.length) break;",
+      "equivalent": null
+    },
+    {
+      "id": "ut-88",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "if (c === \"n\") out += \"\\n\";",
+      "replacement": "if (c === \"n\") out += \"n\";",
+      "equivalent": null
+    },
+    {
+      "id": "ut-89",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === \"r\") out += \"\\r\";",
+      "replacement": "else if (c === \"r\") out += \"r\";",
+      "equivalent": null
+    },
+    {
+      "id": "ut-90",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === \"t\") out += \"\\t\";",
+      "replacement": "else if (c === \"t\") out += \"t\";",
+      "equivalent": null
+    },
+    {
+      "id": "ut-91",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === \"x\" && high >= 0 && low >= 0) {",
+      "replacement": "else if (c === \"x\" && high >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-92",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === \"x\" && high >= 0 && low >= 0) {",
+      "replacement": "else if (c === \"x\" && low >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-93",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === \"x\" && high >= 0 && low >= 0) {",
+      "replacement": "else if (c === \"x\" && high > 0 && low >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-94",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "else if (c === \"x\" && high >= 0 && low >= 0) {",
+      "replacement": "else if (c === \"x\" && high >= 0 && low > 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "ut-95",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "out += String.fromCharCode(high * 16 + low);",
+      "replacement": "out += String.fromCharCode(high * 10 + low);",
+      "equivalent": null
+    },
+    {
+      "id": "ut-96",
+      "file": "src/mesh/usda-tokens.ts",
+      "test": "test/unit/usda-tokens.test.ts",
+      "original": "out += String.fromCharCode(high * 16 + low);\n      i += 2;",
+      "replacement": "out += String.fromCharCode(high * 16 + low);\n      i += 1;",
+      "equivalent": null
+    }
+  ]
+}

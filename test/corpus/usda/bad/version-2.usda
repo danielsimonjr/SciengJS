@@ -1,0 +1,4 @@
+#usda 2.0
+def Mesh "t"
+{
+}

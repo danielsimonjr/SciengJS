@@ -221,6 +221,11 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "stl", source: bytes, format: "glb", options: { linearUnit: "inch" } });
   // @ts-expect-error an unknown name: glb to stl takes no option
   void render({ type: "glb", source: bytes, format: "stl", options: { z: 1 } });
+  // usda
+  void render({ type: "usda", source: "", format: "dxf", options: { z: 1.5 } });
+  void render({ type: "usda", source: "", format: "jpeg", options: { width: 100, height: 100, scale: 1, quality: 80 } });
+  // @ts-expect-error an unknown name: usda to glb takes no option
+  void render({ type: "usda", source: "", format: "glb", options: { linearUnit: "inch" } });
 
   // xyz
   void render({ type: "xyz", source: "", format: "glb", options: { style: "spacefill", hydrogens: false } });

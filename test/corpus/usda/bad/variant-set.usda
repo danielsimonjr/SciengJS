@@ -1,0 +1,14 @@
+#usda 1.0
+(
+    metersPerUnit = 0.001
+    upAxis = "Z"
+)
+
+def Xform "part"
+{
+    variantSet "size" = {
+        "big" {
+            def Mesh "m" { }
+        }
+    }
+}
