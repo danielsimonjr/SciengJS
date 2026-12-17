@@ -450,6 +450,18 @@ describe("Markdown that a reader must not read as a link", () => {
     expect(convertHtml("<p>ftp://e.example/x FTP://e.example/y sftp://z</p>").markdown).toBe("ftp\\://e.example/x FTP\\://e.example/y sftp\\://z\n");
   });
 
+  test("an xmpp URL in a text gets a zero width space, so a GFM reader makes no link of it", () => {
+    // A GFM reader makes a link of "xmpp:" and an e-mail address, and the link rule refuses the xmpp scheme. Some readers
+    // find that link in the decoded text, so a backslash does not stop it.
+    const html = "<p>xmpp:a@b.example XMPP:c@d.example/r mailto:e@f.example</p><h2>xmpp:g@h.example</h2><table><tr><th>xmpp:u@example.com</th></tr></table>";
+    expect(convertHtml(html).markdown).toBe("xmpp&#8203;:a@b.example XMPP&#8203;:c@d.example/r mailto:e@f.example\n\n## xmpp&#8203;:g@h.example\n\n| xmpp&#8203;:u@example.com |\n| --- |\n");
+  });
+
+  test("an xmpp URL that elements split gets a zero width space at the join", () => {
+    const html = "<p>xmpp<span></span>:a@b.example xm<!---->pp:c@d.example <span>xmpp</span>:e@f.example XM<b></b>PP:g@h.example xmpp<!---->:</p>";
+    expect(convertHtml(html).markdown).toBe("xmpp&#8203;:a@b.example xm&#8203;pp:c@d.example xmpp&#8203;:e@f.example XM&#8203;PP:g@h.example xmpp&#8203;:\n");
+  });
+
   test("an http, https or www URL in a text is escaped, so a GFM reader makes no link of it", () => {
     const html = "<p>http://e.example/a HTTPS://e.example/b www.e.example WWW.e.example xhttp://c http:d http:/e</p>";
     expect(convertHtml(html).markdown).toBe("http\\://e.example/a HTTPS\\://e.example/b www\\.e.example WWW\\.e.example xhttp\\://c http:d http:/e\n");
@@ -501,6 +513,10 @@ describe("Markdown that a reader must not read as a link", () => {
   test("the TeX of a formula gets a space where a Markdown reader would start a link, an image or markup", () => {
     const html = `<p>${tex("a&lt;b &lt;/i&gt; &lt;!-- [c](d) ![e] ftp://f FTP://g a &lt; b [h] (i)")}</p>`;
     expect(convertHtml(html).markdown).toBe("$a< b < /i> < !-- [c] (d) ! [e] ftp: //f FTP: //g a < b [h] (i)$\n");
+  });
+
+  test("the TeX of a formula gets a space after the colon of an xmpp URL", () => {
+    expect(convertHtml(`<p>${tex("xmpp:a@b.example XMPP:c@d.example")}</p>`).markdown).toBe("$xmpp: a@b.example XMPP: c@d.example$\n");
   });
 
   test("the TeX of a display formula is one line with no comment", () => {
@@ -600,6 +616,11 @@ describe("Markdown that a reader must not read as a link", () => {
 
   test("a ~ of TeX gets a space at each side, so a GFM reader starts and ends no strikethrough there", () => {
     expect(convertHtml(`<p>${tex("a~b \\~{c} \\\\~d")}</p>`).markdown).toBe("$a ~ b \\~{c} \\\\ ~ d$\n");
+  });
+
+  test("a destination escapes the colon of an xmpp URL", () => {
+    const html = '<p><a href="https://e.example/xmpp:a@b.example">t</a> <img alt="i" src="i.png?XMPP:c@d.example"></p>';
+    expect(convertHtml(html).markdown).toBe("[t](https\\://e.example/xmpp\\:a@b.example) ![i](i.png?XMPP\\:c@d.example)\n");
   });
 
   test("a destination escapes a ~", () => {

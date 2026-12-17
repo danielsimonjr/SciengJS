@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Markdown output and the xmpp autolink. A GFM reader links `xmpp:` with an e-mail address, and the link rule refuses the xmpp scheme. GitHub's reader finds that link in the decoded text, so a backslash does not stop it. In a text and at a join, a zero width space now goes before the colon of `xmpp:`. A destination gives the colon a backslash, and a formula gives it a space. Four new tests failed first. 8 new mutants are killed, and 9 stale mutant texts follow the new code.
+- five-axis (Markdown output and the xmpp autolink). Speed: one more replace in each text. Stability: only a text with `xmpp:` changes. Reliability: GitHub's reader finds no refused link in 44 sample pages. Security: the output holds no `xmpp` link. Maintainability: one constant, one branch at a join and four tests.
+
 - [x] Release files that exist. A release of the tag can exist before the job `github-release`. Then the job downloads each pinned file of the release. The job compares the file with the checked file and stops when the bytes differ. A new test keeps the comparison before the upload.
 - five-axis (Release files that exist). Speed: one download for each file that the release has, only on a run again. Stability: a first run makes the release as before. Reliability: the test fails when the comparison goes or moves after the upload. Security: the release keeps no file that the job did not check. Maintainability: one loop in the step and one test.
 

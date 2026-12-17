@@ -74,11 +74,21 @@ const URL_COLON = /(https?|ftp):(?=\/\/)/gi;
 const WWW_DOT = /(www)\./gi;
 
 /**
+ * The colon of "xmpp:". A GFM reader makes a link of "xmpp:" and an e-mail address in a text, and the link rule refuses
+ * the xmpp scheme. Some readers find that link in the decoded text, so a backslash does not stop it. In a text, a zero
+ * width space goes before the colon. A destination gives the colon a backslash, as it does the colon of an http URL.
+ */
+const XMPP_COLON = /(xmpp):/gi;
+
+/** A zero width space as a character reference. It breaks a sequence that a reader finds in the decoded text. */
+const ZERO_WIDTH_SPACE = "&#8203;";
+
+/**
  * A sequence that a reader reads as markup only when it is in one run of text: the start of a URL that a GFM reader
  * makes a link of, and a character reference. `escapeText` escapes such a sequence in one text node. Elements of the
  * page, for example a comment or an empty span, can split it over two runs, and the join then makes it.
  */
-const JOIN_SEQUENCE = /(?:https?|ftp):\/\/|www\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;
+const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\/\/|www\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;
 
 /** The longest start of a URL of JOIN_SEQUENCE, "https://", less one character. */
 const URL_START_REACH = 7;
@@ -434,10 +444,11 @@ function svgAsset(el: Element, ctx: Context): string {
 
 /**
  * Escapes a text for Markdown: each special character, each `&` that starts a reference, the colon of an http, https or
- * ftp URL and the dot after "www".
+ * ftp URL and the dot after "www". A zero width space goes before the colon of "xmpp:".
  */
 function escapeText(value: string): string {
-  return value.replace(SPECIAL, "\\$&").replace(ENTITY_START, "\\&").replace(URL_COLON, "$1\\:").replace(WWW_DOT, "$1\\.");
+  const escaped = value.replace(SPECIAL, "\\$&").replace(ENTITY_START, "\\&").replace(URL_COLON, "$1\\:").replace(WWW_DOT, "$1\\.");
+  return escaped.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);
 }
 
 /**
@@ -476,11 +487,11 @@ function blockText(nodes: readonly Node[], ctx: Context): string {
 
 /**
  * A link destination. Each character of ENCODED is percent-encoded, each backslash becomes `\\`, each ampersand becomes
- * `&amp;`, and each character of DESTINATION_MARK, the colon of an http, https or ftp URL and the dot after "www" get a
- * backslash, so a Markdown reader decodes the URL that the check read. Some readers do not read some links. The text of
- * such a link then holds no angle bracket, which can start an element, and no URL, which a GFM reader makes a link of.
- * An empty destination is `<>`. In a table cell, each "|" gets a backslash: a GFM reader cuts a row at each "|" with no
- * backslash, and then removes the backslash.
+ * `&amp;`, and each character of DESTINATION_MARK, the colon of an http, https, ftp or xmpp URL and the dot after "www"
+ * get a backslash, so a Markdown reader decodes the URL that the check read. Some readers do not read some links. The
+ * text of such a link then holds no angle bracket, which can start an element, and no URL, which a GFM reader makes a
+ * link of. An empty destination is `<>`. In a table cell, each "|" gets a backslash: a GFM reader cuts a row at each
+ * "|" with no backslash, and then removes the backslash.
  */
 function destination(url: string, inCell: boolean): string {
   if (url === "") return "<>";
@@ -488,6 +499,7 @@ function destination(url: string, inCell: boolean): string {
     .replace(ENCODED, (c) => encodeURIComponent(c))
     .replace(DECODED, (c) => (c === "&" ? "&amp;" : "\\\\"))
     .replace(DESTINATION_MARK, "\\$&")
+    .replace(XMPP_COLON, "$1\\:")
     .replace(URL_COLON, "$1\\:")
     .replace(WWW_DOT, "$1\\.");
   return inCell ? flat.replace(/\|/g, "\\|") : flat;
@@ -581,8 +593,9 @@ function endsWithMark(text: string, mark: string): boolean {
 
 /**
  * Two runs of inline Markdown, with each sequence of JOIN_SEQUENCE that their join makes escaped as `escapeText`
- * escapes it in one text: the colon of a URL, the dot after "www" and the "&" of a reference get a backslash. A sequence
- * that is in one run is not changed. An "&" that a backslash escapes starts no reference.
+ * escapes it in one text: the colon of a URL, the dot after "www" and the "&" of a reference get a backslash, and a zero
+ * width space goes in "xmpp:". A sequence that is in one run is not changed. An "&" that a backslash escapes starts no
+ * reference.
  */
 function escapedAcross(out: string, part: string): [string, string] {
   const text = out + part;
@@ -597,6 +610,8 @@ function escapedAcross(out: string, part: string): [string, string] {
     if (match[0][0] === "&") {
       return endsWithMark(text.slice(0, at + 1), "&") ? [`${out.slice(0, at)}\\${out.slice(at)}`, part] : [out, part];
     }
+    // A backslash does not stop the link of "xmpp:" (see XMPP_COLON), so a zero width space goes at the join.
+    if (/^xmpp/i.test(match[0])) return [`${out}${ZERO_WIDTH_SPACE}`, part];
     const mark = at + match[0].search(/[:.]/);
     if (mark < out.length) return [`${out.slice(0, mark)}\\${out.slice(mark)}`, part];
     return [out, `${part.slice(0, mark - out.length)}\\${part.slice(mark - out.length)}`];
@@ -740,6 +755,7 @@ function formula(tex: string, marker: string, ctx: Context): string {
     .replace(/!(?=\\*\[)/g, "! ")
     .replace(URL_COLON, "$1: ")
     .replace(WWW_DOT, "$1 .")
+    .replace(XMPP_COLON, "$1: ")
     .replace(/\\*~/g, (run) => (run.length % 2 === 1 ? `${run.slice(0, -1)} ~ ` : run));
   return `${marker}${ctx.inCell ? cellPipes(text) : text}${marker}`;
 }
