@@ -5,6 +5,7 @@ import { RenderError } from "../../src/errors.ts";
 import { cssSafe, escapeXml, FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../../src/svg/safe.ts";
 
 const S = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">';
+const X = ' xmlns="http://www.w3.org/1999/xhtml"';
 const wrap = (body: string): string => `${S}${body}</svg>`;
 
 function code(fn: () => unknown): string {
@@ -79,13 +80,13 @@ describe("sanitizeSvg: removals", () => {
     ["a style element with a remote url in CDATA", "<style><![CDATA[a{background:url(http://h/x)}]]></style>", "", "a style element that loads or runs content was removed"],
     ["a style element with image-set", '<style>a{background:image-set("x.png" 1x)}</style>', "", "a style element that loads or runs content was removed"],
     ["a form in a foreignObject", '<foreignObject><form action="http://h/"><p>x</p></form></foreignObject>', "<foreignObject></foreignObject>", "an element form was removed"],
-    ["an img in a foreignObject", '<foreignObject><div><img src="http://h/x"/>t</div></foreignObject>', "<foreignObject><div>t</div></foreignObject>", "an element img was removed"],
+    ["an img in a foreignObject", `<foreignObject><div${X}><img src="http://h/x"/>t</div></foreignObject>`, `<foreignObject><div${X}>t</div></foreignObject>`, "an element img was removed"],
     ["an svg in a foreignObject", "<foreignObject><svg><image href='http://h/x'/></svg></foreignObject>", "<foreignObject></foreignObject>", "an element svg was removed"],
     ["an HTML element outside a foreignObject", "<div>x</div><g/>", "<g/>", "an element div was removed"],
     ["a prefixed element", '<h:script xmlns:h="http://www.w3.org/1999/xhtml">x</h:script>', "", "an element h:script was removed"],
     ["an element with another namespace", '<g xmlns="http://www.w3.org/1999/xhtml"><g/></g>', "", "an element g that referenced a resource was removed"],
     ["an element that rebinds xlink", '<a xmlns:xlink="urn:x"/>', "", "an element a that referenced a resource was removed"],
-    ["xlink on an HTML element", '<foreignObject><div xmlns:xlink="http://www.w3.org/1999/xlink"/></foreignObject>', "<foreignObject></foreignObject>", "an element div that referenced a resource was removed"],
+    ["xlink on an HTML element", `<foreignObject><div${X} xmlns:xlink="http://www.w3.org/1999/xlink"/></foreignObject>`, "<foreignObject></foreignObject>", "an element div that referenced a resource was removed"],
     ["an animation", '<a><set attributeName="href" to="javascript:x"/></a>', "<a></a>", "an element set was removed"],
     ["a processing instruction", '<?xml-stylesheet href="http://h/x.css"?>\n', "", "a style sheet instruction that referenced a file was removed"],
   ];
@@ -150,8 +151,8 @@ describe("sanitizeSvg: an output that an HTML parser reads as an XML reader does
     ["removes an element in a title", "<title>a<tspan>b</tspan>c</title>", "<title>ac</title>", ["an element tspan in title was removed"]],
     ["removes an element in a desc", "<desc><style>a{}</style>d</desc>", "<desc>d</desc>", ["an element style in desc was removed"]],
     ["removes an element in a style element", "<style>a{}<g/></style>", "<style>a{}</style>", ["an element g in style was removed"]],
-    ["gives an end tag to an empty HTML element in a foreignObject", "<foreignObject><div/><span/></foreignObject>", "<foreignObject><div></div><span></span></foreignObject>", []],
-    ["keeps an empty br and an empty hr in a foreignObject", "<foreignObject><p>a<br/>b<hr/></p></foreignObject>", "<foreignObject><p>a<br/>b<hr/></p></foreignObject>", []],
+    ["gives an end tag to an empty HTML element in a foreignObject", `<foreignObject><div${X}/><span${X}/></foreignObject>`, `<foreignObject><div${X}></div><span${X}></span></foreignObject>`, []],
+    ["keeps an empty br and an empty hr in a foreignObject", `<foreignObject><div${X}>a<br/>b<hr/></div></foreignObject>`, `<foreignObject><div${X}>a<br/>b<hr/></div></foreignObject>`, []],
     ["keeps an empty SVG element", "<g/><rect/>", "<g/><rect/>", []],
     ["removes a style element whose text loads a resource only as written", "<style>a{fill:url(&#35;g)}</style><g/>", "<g/>", ["a style element that loads or runs content was removed"]],
     ["removes a style element whose text loads a resource only when decoded", "<style>&#64;import 'http://h/x.css';</style><g/>", "<g/>", ["a style element that loads or runs content was removed"]],
@@ -190,6 +191,159 @@ describe("sanitizeSvg: an output that an HTML parser reads as an XML reader does
   });
 });
 
+describe("sanitizeSvg: the place of an XHTML element in a foreignObject", () => {
+  const fo = (body: string): string => `<foreignObject>${body}</foreignObject>`;
+  const TABLE = `<table${X}><thead><tr><th>h</th></tr></thead><tbody><tr><td>a</td><td/></tr></tbody></table>`;
+  const cases: Array<[string, string, string, string[]]> = [
+    ["removes an element directly in a foreignObject with no XHTML namespace", fo(`<div>a<span>b</span></div><span${X}>c</span>`), fo(`<span${X}>c</span>`), ["an element div with no XHTML namespace was removed"]],
+    ["keeps the XHTML namespace of a parent for its children", fo(`<div${X}><span>a</span></div>`), fo(`<div${X}><span>a</span></div>`), []],
+    ["removes a tr with no table", fo(`<div${X}><tr><td>a</td></tr>b</div>`), fo(`<div${X}>b</div>`), ["an element tr outside its table was removed"]],
+    ["removes a td with no row", fo(`<div${X}><td>a</td></div>`), fo(`<div${X}></div>`), ["an element td outside its table was removed"]],
+    ["removes a th with no row", fo(`<span${X}><th>a</th></span>`), fo(`<span${X}></span>`), ["an element th outside its table was removed"]],
+    ["removes a tbody with no table", fo(`<div${X}><tbody><tr><td>a</td></tr></tbody></div>`), fo(`<div${X}></div>`), ["an element tbody outside its table was removed"]],
+    ["removes a thead with no table", fo(`<div${X}><thead/></div>`), fo(`<div${X}></div>`), ["an element thead outside its table was removed"]],
+    ["removes a table row in a cell", fo(`<table${X}><tbody><tr><td><div><tr><td>a</td></tr></div>b</td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td><div></div>b</td></tr></tbody></table>`), ["an element tr outside its table was removed"]],
+    ["removes a tr directly in a table", fo(`<table${X}><tr><td>a</td></tr><tbody><tr><td>b</td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td>b</td></tr></tbody></table>`), ["an element tr in table was removed"]],
+    ["removes a td directly in a tbody", fo(`<table${X}><tbody><td>a</td></tbody></table>`), fo(`<table${X}><tbody></tbody></table>`), ["an element td in tbody was removed"]],
+    ["removes a th directly in a thead", fo(`<table${X}><thead><th>a</th></thead></table>`), fo(`<table${X}><thead></thead></table>`), ["an element th in thead was removed"]],
+    ["removes a table directly in a table", fo(`<table${X}><table><tbody/></table><tbody/></table>`), fo(`<table${X}><tbody></tbody></table>`), ["an element table in table was removed"]],
+    ["removes a div directly in a table", fo(`<table${X}><div>a</div></table>`), fo(`<table${X}></table>`), ["an element div in table was removed"]],
+    ["removes a div directly in a row", fo(`<table${X}><tbody><tr><div>a</div><td>b</td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td>b</td></tr></tbody></table>`), ["an element div in tr was removed"]],
+    ["keeps a complete table", fo(TABLE), fo(TABLE.replace("<td/>", "<td></td>")), []],
+    ["keeps a table in a cell", fo(`<table${X}><tbody><tr><td><div><table><tbody><tr><th>a</th></tr></tbody></table></div></td></tr></tbody></table>`), fo(`<table${X}><tbody><tr><td><div><table><tbody><tr><th>a</th></tr></tbody></table></div></td></tr></tbody></table>`), []],
+    ["removes a block element in a p", fo(`<p${X}>a<span><div>b</div></span><ul><li>c</li></ul><hr/>d</p>`), fo(`<p${X}>a<span></span>d</p>`), ["an element div in p was removed", "an element ul in p was removed", "an element hr in p was removed"]],
+    ["removes a p and a table in a p", fo(`<p${X}><p>a</p><table><tbody/></table></p>`), fo(`<p${X}></p>`), ["an element p in p was removed", "an element table in p was removed"]],
+    ["removes a table part in a p", fo(`<p${X}><tr/></p>`), fo(`<p${X}></p>`), ["an element tr outside its table was removed"]],
+    ["keeps the phrasing elements in a p", fo(`<p${X}><a href="#x"><b>a</b></a><span><i>b</i><em>c</em><strong>d</strong><u>e</u><s>f</s><sub>g</sub><sup>h</sup><small>i</small><code>j</code></span><br/></p>`), fo(`<p${X}><a href="#x"><b>a</b></a><span><i>b</i><em>c</em><strong>d</strong><u>e</u><s>f</s><sub>g</sub><sup>h</sup><small>i</small><code>j</code></span><br/></p>`), []],
+    ["removes an li with no list", fo(`<div${X}><li>a</li>b</div>`), fo(`<div${X}>b</div>`), ["an element li outside a list was removed"]],
+    ["keeps an li in a ul and in an ol", fo(`<ul${X}><li>a<ol><li>b</li></ol></li></ul>`), fo(`<ul${X}><li>a<ol><li>b</li></ol></li></ul>`), []],
+    ["removes an a in an a", fo(`<a${X} href="#x"><span><a href="#y">a</a></span>b</a><a${X} href="#z">c</a>`), fo(`<a${X} href="#x"><span></span>b</a><a${X} href="#z">c</a>`), ["an element a in a was removed"]],
+    ["removes a br with an end tag", fo(`<div${X}>a<br></br>b</div>`), fo(`<div${X}>ab</div>`), ["an element br with an end tag was removed"]],
+    ["removes an hr with an end tag and its content", fo(`<div${X}><hr><span>a</span></hr></div>`), fo(`<div${X}></div>`), ["an element hr with an end tag was removed"]],
+    ["checks no element in a removed table part", fo(`<div${X}><tr><div><tr/></div></tr></div>`), fo(`<div${X}></div>`), ["an element tr outside its table was removed"]],
+    ["checks the place before the attributes", fo(`<div${X}><li onclick="x" xmlns:xlink="http://www.w3.org/1999/xlink"/></div>`), fo(`<div${X}></div>`), ["an element li outside a list was removed"]],
+    ["checks the attributes of an element in its place", fo(`<ul${X}><li onclick="x"/><li xmlns:xlink="http://www.w3.org/1999/xlink"/></ul>`), fo(`<ul${X}><li></li></ul>`), ["an attribute onclick of li was removed", "an element li that referenced a resource was removed"]],
+  ];
+  for (const [what, body, kept, warnings] of cases) {
+    test(what, () => {
+      expect(sanitizeSvg(wrap(body))).toEqual({ svg: wrap(kept), warnings });
+    });
+  }
+});
+
+describe("sanitizeSvg: deep nesting", () => {
+  const DEPTH = 40_000;
+  const nested = "<g>".repeat(DEPTH) + "</g>".repeat(DEPTH);
+  /** The time limit of one pass. A check of each open element at each tag took about 2,000 ms here. */
+  const LIMIT_MS = 400;
+
+  const timed = (svg: string): { result: ReturnType<typeof sanitizeSvg>; ms: number } => {
+    const start = performance.now();
+    const result = sanitizeSvg(svg);
+    return { result, ms: performance.now() - start };
+  };
+
+  test("a deep tree of allowed elements keeps its bytes in linear time", () => {
+    const svg = wrap(nested);
+    const { result, ms } = timed(svg);
+    expect(result).toEqual({ svg, warnings: [] });
+    expect(ms).toBeLessThan(LIMIT_MS);
+  });
+
+  test("a deep tree in a removed element goes with it in linear time", () => {
+    const { result, ms } = timed(wrap(`<script>${nested}</script><rect/>`));
+    expect(result).toEqual({ svg: wrap("<rect/>"), warnings: ["an element script was removed"] });
+    expect(ms).toBeLessThan(LIMIT_MS);
+  });
+
+  test("an element in a removed element gets no check, and an element after it gets its own check", () => {
+    expect(sanitizeSvg(wrap("<script><foo onclick=\"x\"/><!-- <b> --></script><bar>x</bar><style>@import 'x';</style><baz>y</baz><?pi?><g/>"))).toEqual({
+      svg: wrap("<g/>"),
+      warnings: [
+        "an element script was removed",
+        "an element bar was removed",
+        "a style element that loads or runs content was removed",
+        "an element baz was removed",
+        "a processing instruction was removed",
+      ],
+    });
+  });
+});
+
+describe("sanitizeSvg: the size of the warnings", () => {
+  const MORE = "further warnings of the sanitiser were not listed";
+
+  test("a name of at most 64 characters stays whole in a warning", () => {
+    const name = `x${"a".repeat(63)}`;
+    expect(sanitizeSvg(wrap(`<${name}/><g ${name}="1"/>`)).warnings).toEqual([
+      `an element ${name} was removed`,
+      `an attribute ${name} of g was removed`,
+    ]);
+  });
+
+  test("a longer name is cut to 63 characters and an ellipsis", () => {
+    const long = `x${"a".repeat(999_999)}`;
+    const cut = `x${"a".repeat(62)}\u2026`;
+    expect(sanitizeSvg(wrap(`<${long}>t</${long}><g ${long}="1"/><g/>`))).toEqual({
+      svg: wrap("<g/><g/>"),
+      warnings: [`an element ${cut} was removed`, `an attribute ${cut} of g was removed`],
+    });
+    expect(sanitizeSvg(wrap(`<${long.slice(0, 65)}/>`)).warnings).toEqual([`an element ${cut} was removed`]);
+  });
+
+  test("an error message cuts a long name too", () => {
+    const long = `x${"a".repeat(999_999)}`;
+    expect(code(() => sanitizeSvg(wrap(`<g ${long}/>`)))).toBe(
+      `E_INPUT the SVG output is not well-formed XML at offset ${S.length + 3 + long.length}: the attribute x${"a".repeat(62)}\u2026 has no value; the source holds text that the stage cannot write safely`,
+    );
+  });
+
+  const long = `x${"a".repeat(99_999)}`;
+  const cut = `x${"a".repeat(62)}\u2026`;
+  const errors: Array<[string, string, string]> = [
+    ["an attribute with no quote", wrap(`<g ${long}=x/>`), `the value of ${cut} has no quote`],
+    ["an attribute with no end quote", `${S}<g ${long}="x/>`, `the value of ${cut} has no end quote`],
+    ["an attribute value with a <", wrap(`<g ${long}="<"/>`), `the value of ${cut} holds a <`],
+    ["an attribute given twice", wrap(`<g ${long}="1" ${long}="2"/>`), `the attribute ${cut} is given twice`],
+    ["an end tag with no >", wrap(`<g></${long} x>`), `the end tag of ${cut} has no >`],
+    ["an end tag that closes no open element", wrap(`<g></${long}>`), `the end tag of ${cut} closes no open element`],
+    ["a root that is not svg", `<${long}/>`, `the root element is ${cut}, not svg`],
+    ["an element with no end tag", `${S}<${long}>`, `the element ${cut} has no end tag`],
+  ];
+  for (const [what, input, message] of errors) {
+    test(`the message of ${what} cuts a long name`, () => {
+      const text = code(() => sanitizeSvg(input));
+      expect(text).toContain(`: ${message}; `);
+      expect(text.length).toBeLessThan(300);
+    });
+  }
+
+  test("a long name of an element in a title is cut", () => {
+    expect(sanitizeSvg(wrap(`<title><${long}/></title>`)).warnings).toEqual([`an element ${cut} in title was removed`]);
+  });
+
+  test("at most 100 warnings come out, then one warning for the rest", () => {
+    const attributes = Array.from({ length: 50_000 }, (_, i) => ` a${i}="1"`).join("");
+    const result = sanitizeSvg(wrap(`<g${attributes}/><script/>`));
+    expect(result.svg).toBe(wrap("<g/>"));
+    expect(result.warnings).toEqual([...Array.from({ length: 100 }, (_, i) => `an attribute a${i} of g was removed`), MORE]);
+  });
+
+  test("100 distinct warnings come out with no further warning", () => {
+    const attributes = Array.from({ length: 100 }, (_, i) => ` a${i}="1"`).join("");
+    const result = sanitizeSvg(wrap(`<g${attributes}/><g a0="2"/>`));
+    expect(result.warnings).toEqual(Array.from({ length: 100 }, (_, i) => `an attribute a${i} of g was removed`));
+  });
+
+  test("a warning that repeats one of the first 100 adds no further warning", () => {
+    const attributes = Array.from({ length: 101 }, (_, i) => ` a${i}="1"`).join("");
+    const result = sanitizeSvg(wrap(`<g${attributes}/><g a0="2"/>`));
+    expect(result.warnings).toHaveLength(101);
+    expect(result.warnings.at(-1)).toBe(MORE);
+    expect(result.warnings.filter((w) => w === MORE)).toHaveLength(1);
+  });
+});
+
 describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT", () => {
   const bad: Array<[string, string]> = [
     ["a quote in an attribute", '<svg><text font-family="g"x">a</text></svg>'],
@@ -212,6 +366,7 @@ describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT",
     ["an unclosed CDATA", "<svg><![CDATA[x</svg>"],
     ["an unclosed comment", "<svg><!-- x</svg>"],
     ["a comment that holds --", "<svg><!-- a -- b --></svg>"],
+    ["a comment that ends with -", "<svg><!-- a ---></svg>"],
     ["an unclosed processing instruction", "<svg><?pi x</svg>"],
     ["a DOCTYPE with an internal subset", '<!DOCTYPE svg [<!ENTITY x "y">]><svg/>'],
     ["a DOCTYPE with an empty internal subset", "<!DOCTYPE svg []><svg/>"],

@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 953
+  totalFiles: 954
   totalModules: 3
-  totalExports: 3012
+  totalExports: 3016
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2668,6 +2668,7 @@ modules:
           imports:
             - errorDiagnostic
             - isSourceFault
+            - returnedWarning
             - warningDiagnostic
             - Diagnostic
           typeOnly: false
@@ -2723,6 +2724,8 @@ modules:
         - isSourceFault
         - errorDiagnostic
         - warningDiagnostic
+        - MAX_WARNING_CODE_POINTS
+        - returnedWarning
     src/dmn/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4898,6 +4901,8 @@ modules:
         - file: src/svg/safe.ts
           imports:
             - escapeXml
+            - imageUrlAllowed
+            - linkUrlAllowed
             - sanitizeSvg
           typeOnly: false
       exports:
@@ -10645,6 +10650,8 @@ modules:
         - ANIMATED_ATTRIBUTES
         - SVG_ATTRIBUTES
         - SanitizeResult
+        - linkUrlAllowed
+        - imageUrlAllowed
         - cssSafe
         - sanitizeSvg
     src/sysml/backend-json.ts:
@@ -19471,6 +19478,7 @@ modules:
       internalDependencies:
         - file: src/html/convert.ts
           imports:
+            - convertHtml
             - htmlToMarkdown
           typeOnly: false
         - file: src/html/md.ts
@@ -19485,6 +19493,7 @@ modules:
     test/unit/html-convert.test.ts:
       externalDependencies:
         - bun:test
+        - parse5
       nodeDependencies:
         - node:fs
         - node:url
@@ -25475,6 +25484,34 @@ modules:
             - ENGINE_VERSION
           typeOnly: false
       exports: []
+    test/unit/warning-text.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderAllWithRegistry
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+      exports: []
     test/unit/wavedrom-annotations.test.ts:
       externalDependencies:
         - bun:test
@@ -25779,11 +25816,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 953
-  totalSourceFiles: 953
+  totalTypeScriptFiles: 954
+  totalSourceFiles: 954
   totalModules: 3
-  totalLinesOfCode: 139595
-  totalExports: 3012
+  totalLinesOfCode: 140407
+  totalExports: 3016
   entryRoots: 361
   reachableFiles: 362
   dormantFiles: 18
@@ -25801,10 +25838,10 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1041
+  totalFunctions: 1044
   totalTypeGuards: 23
   totalEnums: 0
-  totalConstants: 478
+  totalConstants: 479
   totalReExports: 850
 reachability:
   roots:

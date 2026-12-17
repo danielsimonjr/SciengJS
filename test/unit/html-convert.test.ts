@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 import { convertHtml, htmlToMarkdown } from "../../src/html/convert.ts";
 
 const CORPUS = fileURLToPath(new URL("../corpus/html/", import.meta.url));
@@ -184,6 +185,209 @@ describe("MathML", () => {
   });
   test("display math without an annotation keeps its text as a block", () => {
     expect(htmlToMarkdown('<math display="block"><mi>y</mi></math>')).toBe("y\n");
+  });
+});
+
+describe("link and image URLs", () => {
+  const LINK_WARNING = "a link with a URL that is not allowed is shown as its text";
+  const IMAGE_WARNING = "an image with a URL that is not allowed is shown as its alt text";
+
+  const keptLinks: Array<[string, string]> = [
+    ["#part", "[t](#part)\n"],
+    ["page.html", "[t](page.html)\n"],
+    ["../a/b?q=1&amp;r=2", "[t](../a/b?q=1&amp;r=2)\n"],
+    ["https://example.org/x", "[t](https://example.org/x)\n"],
+    ["HTTP://EXAMPLE.ORG", "[t](HTTP://EXAMPLE.ORG)\n"],
+    ["mailto:a@example.org", "[t](mailto:a@example.org)\n"],
+  ];
+  for (const [href, md] of keptLinks) {
+    test(`a link keeps the URL ${href}`, () => {
+      expect(convertHtml(`<p><a href="${href}">t</a></p>`)).toEqual({ markdown: md, assets: [], warnings: [] });
+    });
+  }
+
+  const refusedLinks: Array<[string, string]> = [
+    ["a script URL", "javascript:x"],
+    ["a script URL with a space, a tab and upper case", " Java&#9;Script:x"],
+    ["a data URL", "data:text/html,x"],
+    ["a vbscript URL", "vbscript:x"],
+    ["a file URL", "file:///etc/passwd"],
+    ["a URL with no scheme and a host", "//example.org/x"],
+    ["a URL that starts with a backslash", "\\\\example.org\\x"],
+  ];
+  for (const [what, href] of refusedLinks) {
+    test(`a link with ${what} becomes its text`, () => {
+      expect(convertHtml(`<p>a <a href="${href}">t <b>u</b></a> b</p>`)).toEqual({ markdown: "a t **u** b\n", assets: [], warnings: [LINK_WARNING] });
+    });
+  }
+
+  const keptImages: Array<[string, string]> = [
+    ["chart.png", "![c](chart.png)\n"],
+    ["#a", "![c](#a)\n"],
+    ["https://example.org/x.png", "![c](https://example.org/x.png)\n"],
+    ["http://example.org/x.png", "![c](http://example.org/x.png)\n"],
+    ["data:image/png;base64,AAAA", "![c](data:image/png;base64,AAAA)\n"],
+    ["DATA:image/webp,x", "![c](DATA:image/webp,x)\n"],
+  ];
+  for (const [src, md] of keptImages) {
+    test(`an image keeps the URL ${src}`, () => {
+      expect(convertHtml(`<p><img alt="c" src="${src}"></p>`)).toEqual({ markdown: md, assets: [], warnings: [] });
+    });
+  }
+
+  const refusedImages: Array<[string, string]> = [
+    ["a script URL", "javascript:x"],
+    ["an SVG data URL", "data:image/svg+xml,x"],
+    ["a data URL that is not an image", "data:text/html,x"],
+    ["a mailto URL", "mailto:a@example.org"],
+    ["a URL with no scheme and a host", "//example.org/x.png"],
+    ["a file URL", "file:///x.png"],
+  ];
+  for (const [what, src] of refusedImages) {
+    test(`an image with ${what} becomes its alt text`, () => {
+      expect(convertHtml(`<p>a <img alt="c*d" src="${src}"> b</p>`)).toEqual({ markdown: "a c\\*d b\n", assets: [], warnings: [IMAGE_WARNING] });
+    });
+  }
+
+  test("each warning comes once for a page", () => {
+    const html = '<p><a href="javascript:a">x</a><img alt="y" src="file:///b"><a href="data:,c">z</a><img alt="w" src="javascript:d"></p>';
+    expect(convertHtml(html)).toEqual({ markdown: "xyzw\n", assets: [], warnings: [LINK_WARNING, IMAGE_WARNING] });
+  });
+
+  test("a link with no href and a link with an empty href are text with no warning", () => {
+    expect(convertHtml('<p><a>x</a> <a href="">y</a></p>')).toEqual({ markdown: "x y\n", assets: [], warnings: [] });
+  });
+
+  test("a destination writes each backslash as \\\\ and each & as &amp;, so a reader decodes the same URL", () => {
+    const html = '<p><a href="x&amp;#58;y">a</a> <a href="x&amp;colon;y">b</a> <a href="a\\b">c</a> <a href="?q=1&amp;r=2&amp;s">d</a></p>';
+    expect(convertHtml(html).markdown).toBe("[a](x&amp;#58;y) [b](x&amp;colon;y) [c](a\\\\b) [d](?q=1&amp;r=2&amp;s)\n");
+  });
+
+  test("an image destination is written the same way", () => {
+    expect(convertHtml('<img alt="a" src="x&amp;#x3a;y.png">').markdown).toBe("![a](x&amp;#x3a;y.png)\n");
+  });
+
+  test("a destination percent-encodes each control character", () => {
+    expect(convertHtml('<p><a href="a&#9;b&#1;c&#127;d&#10;e">t</a></p>').markdown).toBe("[t](a%09b%01c%7Fd%0Ae)\n");
+  });
+
+  /** The href or src of the one element of a fragment, as parse5 gives it to the converter. */
+  function attributeOf(html: string, name: string): string {
+    const element = parseFragment(html).childNodes[0] as DefaultTreeAdapterMap["element"];
+    return element.attrs.find((a) => a.name === name)!.value;
+  }
+
+  /** The named references that the test decoder knows. The converter writes no other name, so another name fails the test. */
+  const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', colon: ":", Tab: "\t", NewLine: "\n" };
+
+  /**
+   * A link destination as a CommonMark reader decodes it: a backslash before ASCII punctuation is removed, and each
+   * character reference is replaced. A form that a reader does not read as a destination fails the test.
+   */
+  function decodeDestination(raw: string): string {
+    const bracketed = raw.startsWith("<");
+    if (bracketed && !raw.endsWith(">")) throw new Error(`the destination ${JSON.stringify(raw)} has no closing >`);
+    const body = bracketed ? raw.slice(1, -1) : raw;
+    let out = "";
+    for (let i = 0; i < body.length; i += 1) {
+      const c = body[i]!;
+      if (c === "\\" && /[!-/:-@[-`{-~]/.test(body[i + 1] ?? "")) {
+        out += body[i + 1];
+        i += 1;
+        continue;
+      }
+      if (bracketed ? /[<>\r\n]/.test(c) : /[\u0000-\u0020\u007f()<]/.test(c)) {
+        throw new Error(`the destination ${JSON.stringify(raw)} ends early at ${i}`);
+      }
+      const ref = c === "&" ? /^&(?:#(\d{1,7})|#[xX]([0-9A-Fa-f]{1,6})|([A-Za-z][A-Za-z0-9]{0,31}));/.exec(body.slice(i)) : null;
+      if (ref === null) {
+        out += c;
+        continue;
+      }
+      if (ref[3] !== undefined && NAMED[ref[3]] === undefined) throw new Error(`the test decoder does not know ${ref[0]}`);
+      const code = ref[1] !== undefined ? Number(ref[1]) : ref[2] !== undefined ? parseInt(ref[2], 16) : -1;
+      out += code === -1 ? NAMED[ref[3]!] : code === 0 || code > 0x10ffff ? "\ufffd" : String.fromCodePoint(code);
+      i += ref[0].length - 1;
+    }
+    return out;
+  }
+
+  /** The scheme of a URL as a browser reads it, in lower case, or undefined for a URL with no scheme. */
+  function browserScheme(url: string): string | undefined {
+    const flat = url.replace(/^[\u0000-\u0020]+|[\u0000-\u0020]+$/g, "").replace(/[\t\n\r]/g, "");
+    return /^([A-Za-z][A-Za-z0-9+.-]*):/.exec(flat)?.[1]?.toLowerCase();
+  }
+
+  /** The values of an href or a src in the HTML source. Each one is a test of the destination and of the check. */
+  const DESTINATIONS = [
+    "&amp;#106;avascript:x()",
+    "&amp;#x6A;avascript:x()",
+    "&amp;#X6a;avascript:x()",
+    "javascript\\:x()",
+    "javascript&amp;colon;x()",
+    "javascript&amp;#58x()",
+    "&#106;avascript:x()",
+    "java&#9;script:x()",
+    "&#1;javascript:x()",
+    "a&#1;b&#127;c&#31;d",
+    "x\\\\y",
+    "a\\",
+    "a b\\",
+    "?q=1&amp;r=2&amp;amp;s",
+    "a b(c)&lt;d&gt;",
+    "a\\&lt;x",
+    "https://example.org/a?b=&amp;c#d",
+    "mailto:a@example.org?subject=a&amp;amp;b",
+    "&amp;",
+  ];
+
+  /**
+   * The verdict of one written element. A kept URL decodes to the URL of the check, with each control character
+   * percent-encoded, and its scheme is allowed. A refused URL gives the text and the warning.
+   */
+  function verdict(html: string, name: string, open: string, text: string, warning: string, schemes: readonly string[]): string {
+    const checked = attributeOf(html, name);
+    const result = convertHtml(html);
+    if (result.markdown === `${text}\n`) return result.warnings.length === 1 && result.warnings[0] === warning ? "text" : "text with no warning";
+    if (!result.markdown.startsWith(open) || !result.markdown.endsWith(")\n")) return `not one element: ${result.markdown}`;
+    let decoded: string;
+    try {
+      decoded = decodeDestination(result.markdown.slice(open.length, -2));
+    } catch (err) {
+      return (err as Error).message;
+    }
+    const expected = checked.replace(/[\u0000-\u001f\u007f]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
+    if (decoded !== expected) return `decodes to ${JSON.stringify(decoded)}, not ${JSON.stringify(expected)}`;
+    const scheme = browserScheme(decoded);
+    return scheme === undefined || schemes.includes(scheme) ? "kept" : `kept with the scheme ${scheme}`;
+  }
+
+  test("each link destination decodes to the URL that the check read, or the link is its text with a warning", () => {
+    const verdicts = DESTINATIONS.map((href) => verdict(`<a href="${href}">t</a>`, "href", "[t](", "t", LINK_WARNING, ["http", "https", "mailto"]));
+    expect(verdicts.filter((v) => v !== "kept" && v !== "text")).toEqual([]);
+    expect(verdicts.filter((v) => v === "text").length).toBe(3);
+  });
+
+  test("each image destination decodes to the URL that the check read, or the image is its alt text with a warning", () => {
+    const verdicts = DESTINATIONS.map((src) => verdict(`<img alt="a" src="${src}">`, "src", "![a](", "a", IMAGE_WARNING, ["http", "https"]));
+    expect(verdicts.filter((v) => v !== "kept" && v !== "text")).toEqual([]);
+    expect(verdicts.filter((v) => v === "text").length).toBe(4);
+  });
+
+  test("a footnote label is escaped, so it cannot end the reference early", () => {
+    const html =
+      '<p>a<a href="#fn](javascript:x)">1</a></p><div class="footnotes"><ol><li id="fn](javascript:x)">note</li></ol></div>';
+    expect(convertHtml(html).markdown).toBe("a[^\\](javascript:x)]\n\n[^\\](javascript:x)]: note\n");
+  });
+
+  test("a ( right after a footnote reference is escaped, so the two cannot form a link", () => {
+    expect(htmlToMarkdown('<p>a<a href="#fn1">1</a>(javascript:x) and <a href="#fn2">2</a><span>(y)</span> (z) <i>k</i><span>(m)</span></p>')).toBe(
+      "a[^1]\\(javascript:x) and [^2]\\(y) (z) *k*(m)\n",
+    );
+  });
+
+  test("a ( right after an escaped ] gets a backslash too, and a ( in the same text does not", () => {
+    expect(htmlToMarkdown("<p>a]<span>(x)</span> c](d) e]<b>(f)</b></p>")).toBe("a\\]\\(x) c\\](d) e\\]**(f)**\n");
   });
 });
 

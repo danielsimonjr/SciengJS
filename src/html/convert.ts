@@ -3,7 +3,7 @@ import { parse, type DefaultTreeAdapterMap } from "parse5";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { indexFrom } from "../scan-work.ts";
-import { escapeXml, sanitizeSvg } from "../svg/safe.ts";
+import { escapeXml, imageUrlAllowed, linkUrlAllowed, sanitizeSvg } from "../svg/safe.ts";
 
 type Element = DefaultTreeAdapterMap["element"];
 type Text = DefaultTreeAdapterMap["textNode"];
@@ -29,7 +29,7 @@ export interface AssetCounter {
   count: number;
 }
 
-/** The result of one conversion: the Markdown, the assets that it links and the warnings of the SVG assets. */
+/** The result of one conversion: the Markdown, the assets that it links, and the warnings of the assets and the URLs. */
 export interface ConvertResult {
   readonly markdown: string;
   readonly assets: Asset[];
@@ -41,11 +41,29 @@ interface Context {
   readonly footnotes: string[];
   readonly assets: Asset[];
   readonly warnings: string[];
+  /** The warnings that the page gives once, however many elements give them. */
+  readonly once: Set<string>;
   readonly assetPrefix: string;
   readonly counter: AssetCounter;
   /** True while the walk is inside a table cell. */
   inCell: boolean;
 }
+
+/** The warning of a link whose URL is not a fragment, a relative path, or an http, https or mailto URL. */
+const LINK_WARNING = "a link with a URL that is not allowed is shown as its text";
+
+/** The warning of an image whose URL is not a fragment, a relative path, an http or https URL, or an image data URL. */
+const IMAGE_WARNING = "an image with a URL that is not allowed is shown as its alt text";
+
+/**
+ * A character of a destination that a Markdown reader decodes: a backslash, which starts an escape, or an ampersand,
+ * which starts a character reference. Some readers leave a reference in the HTML that they write, and the browser then
+ * decodes it.
+ */
+const DECODED = /[\\&]/g;
+
+/** A control character. A destination with no angle brackets cannot hold one, and a line ending ends a destination. */
+const CONTROL = /[\u0000-\u001f\u007f]/g;
 
 /** The block type of a scieng page block when the page does not name it. */
 const RAW_HTML = "raw-html";
@@ -70,6 +88,12 @@ const BLOCK_START = /^( *)([0-9]{1,9}(?=[.)])|[-+=#>])/;
 
 /** The fence info text of a data-scieng-type. Any other value falls back to the inferred type. */
 const BLOCK_TYPE = /^[A-Za-z0-9_+-]+$/;
+
+/**
+ * The fence language of a code block: letters, digits, `_`, `+`, `.`, `#` and `-`. A backtick or a line ending in the
+ * info string breaks the fence, so the converter drops any other language.
+ */
+const CODE_LANGUAGE = /^[A-Za-z0-9_+.#-]+$/;
 
 function isElement(node: Node): node is Element {
   return "tagName" in node;
@@ -358,9 +382,13 @@ function blockText(nodes: readonly Node[], ctx: Context): string {
   return escapeLineStarts(inline(nodes, ctx).trim());
 }
 
-/** A link destination. A destination with a space, a paren or an angle bracket goes in angle brackets. */
+/**
+ * A link destination. Each control character is percent-encoded, each backslash becomes `\\` and each ampersand
+ * becomes `&amp;`, so a Markdown reader decodes the URL that the check read. A destination with a space, a paren or an
+ * angle bracket goes in angle brackets.
+ */
 function destination(url: string): string {
-  const flat = url.replace(/[\r\n]/g, (c) => encodeURIComponent(c));
+  const flat = url.replace(CONTROL, (c) => encodeURIComponent(c)).replace(DECODED, (c) => (c === "&" ? "&amp;" : "\\\\"));
   return /[\s()<>]/.test(flat) || flat === "" ? `<${flat.replace(/[<>]/g, "\\$&")}>` : flat;
 }
 
@@ -401,14 +429,29 @@ function rawText(node: Node): string {
   return "";
 }
 
-/** Inline Markdown for a run of nodes. */
+/** Adds a warning that the page gives once. */
+function warnOnce(ctx: Context, warning: string): void {
+  if (ctx.once.has(warning)) return;
+  ctx.once.add(warning);
+  ctx.warnings.push(warning);
+}
+
+/** The label of a footnote, from the text after "fn" in its id. The label is escaped, so it cannot end the reference. */
+function footnoteLabel(text: string): string {
+  return escapeText(text.replace(/^-/, ""));
+}
+
+/**
+ * Inline Markdown for a run of nodes. A "(" right after a "]" is escaped: after a footnote reference, the two would
+ * make a link that the page does not hold.
+ */
 function inline(nodes: readonly Node[], ctx: Context): string {
-  return nodes.map((node) => {
-    if (isText(node)) {
-      return escapeText(node.value.replace(/\s+/g, " "));
-    }
-    return isElement(node) ? inlineElement(node, ctx) : "";
-  }).join("");
+  let out = "";
+  for (const node of nodes) {
+    const part = isText(node) ? escapeText(node.value.replace(/\s+/g, " ")) : isElement(node) ? inlineElement(node, ctx) : "";
+    out += out.endsWith("]") && part.startsWith("(") ? `\\${part}` : part;
+  }
+  return out;
 }
 
 function inlineElement(el: Element, ctx: Context): string {
@@ -431,12 +474,26 @@ function inlineElement(el: Element, ctx: Context): string {
         return "";
       }
       if (href.startsWith("#fn")) {
-        return `[^${href.slice(3).replace(/^-/, "")}]`;
+        return `[^${footnoteLabel(href.slice(3))}]`;
       }
-      return href === "" ? children() : `[${children()}](${destination(href)})`;
+      if (href === "") {
+        return children();
+      }
+      if (!linkUrlAllowed(href)) {
+        warnOnce(ctx, LINK_WARNING);
+        return children();
+      }
+      return `[${children()}](${destination(href)})`;
     }
-    case "img":
-      return `![${escapeText((attr(el, "alt") ?? "").replace(/\s+/g, " "))}](${destination(attr(el, "src") ?? "")})`;
+    case "img": {
+      const alt = escapeText((attr(el, "alt") ?? "").replace(/\s+/g, " "));
+      const src = attr(el, "src") ?? "";
+      if (!imageUrlAllowed(src)) {
+        warnOnce(ctx, IMAGE_WARNING);
+        return alt;
+      }
+      return `![${alt}](${destination(src)})`;
+    }
     case "math": {
       const tex = texOf(el);
       return tex === undefined ? escapeText(rawText(el).trim().replace(/\s+/g, " ")) : `$${tex.replace(/\s+/g, " ")}$`;
@@ -619,10 +676,14 @@ function table(el: Element, ctx: Context): string {
   return out.join("\n");
 }
 
-/** A fenced code block. The fence language comes from a `language-X` class of the code element. */
+/**
+ * A fenced code block. The fence language comes from a `language-X` class of the code element. A language with a
+ * character that is not in CODE_LANGUAGE gives a fence with no language.
+ */
 function codeBlock(pre: Element): string {
   const code = pre.childNodes.find((c): c is Element => isElement(c) && c.tagName === "code");
-  const language = code ? /language-(\S+)/.exec(attr(code, "class") ?? "")?.[1] ?? "" : "";
+  const named = code ? /language-(\S+)/.exec(attr(code, "class") ?? "")?.[1] ?? "" : "";
+  const language = CODE_LANGUAGE.test(named) ? named : "";
   let content = rawText(code ?? pre);
   if (content.endsWith("\n")) {
     content = content.slice(0, -1);
@@ -648,7 +709,7 @@ function collectFootnotes(el: Element, ctx: Context): void {
       const id = attr(child, "id") ?? "";
       if (child.tagName === "li" && id.startsWith("fn")) {
         const text = blockText(child.childNodes, ctx);
-        ctx.footnotes.push(`[^${id.slice(2).replace(/^-/, "")}]: ${text}`);
+        ctx.footnotes.push(`[^${footnoteLabel(id.slice(2))}]: ${text}`);
       } else {
         visit(child);
       }
@@ -669,6 +730,7 @@ export function convertHtml(html: string, options: ConvertOptions = {}): Convert
     footnotes: [],
     assets: [],
     warnings: [],
+    once: new Set(),
     assetPrefix: options.assetPrefix ?? "",
     counter: options.counter ?? { count: 0 },
     inCell: false,
