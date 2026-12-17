@@ -420,6 +420,8 @@
           "SYSML_VIEWS",
           "NEWICK_LAYOUTS",
           "TITLE_MAX",
+          "DMN_VIEWS",
+          "DECISION_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE",
           "describeSpec",
@@ -440,6 +442,8 @@
           "SYSML_VIEWS",
           "NEWICK_LAYOUTS",
           "TITLE_MAX",
+          "DMN_VIEWS",
+          "DECISION_MAX",
           "TABLE_TITLE_MAX",
           "OPTION_TABLE"
         ]
@@ -1222,6 +1226,12 @@
           },
           {
             "file": "../newick/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../dmn/backend-svg.ts",
             "imports": [
               "*"
             ]
@@ -2162,6 +2172,12 @@
             ]
           },
           {
+            "file": "../dmn/model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../mesh/cad-document.ts",
             "imports": [
               "*"
@@ -2741,6 +2757,458 @@
           "MAX_CHEM_ATOMS",
           "MAX_ATOM_BONDS",
           "MAX_CHEM_RINGS"
+        ]
+      }
+    },
+    "dmn": {
+      "src/dmn/backend-pdf.ts": {
+        "description": "Renders one DMN source to pdf: the SVG of the view, then the pdf of that SVG in the browser stage. The page of a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "MAX_SIDE"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dmn/backend-png.ts": {
+        "description": "Renders one DMN source to PNG: the SVG of the view, then the raster stage. The option scale multiplies the pixel",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dmn/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderDmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dmn/dot.ts": {
+        "description": "The DOT writer of the DMN requirements diagram. Each identifier of the DOT text is a number of the engine. Each name",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "DmnModel",
+              "DmnNodeKind",
+              "DmnRequirementKind"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "dmnToDot"
+        ],
+        "functions": [
+          "dmnToDot"
+        ]
+      },
+      "src/dmn/index.ts": {
+        "description": "The public surface of the DMN stage. The surface holds the mapper of the DMN subset, the DOT writer of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readDmn",
+              "DMN_NAMESPACES",
+              "MAX_DMN_CELL",
+              "MAX_DMN_COLUMNS",
+              "MAX_DMN_RULES",
+              "DmnInput",
+              "DmnModel",
+              "DmnNode",
+              "DmnNodeKind",
+              "DmnOutput",
+              "DmnRequirement",
+              "DmnRequirementKind",
+              "DmnRule",
+              "DmnTable",
+              "DmnVersion"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "dmnToDot"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "drawDmnTable",
+              "textUnits",
+              "wrapCell",
+              "CELL_CAP",
+              "CELL_LINES",
+              "DmnTableDrawing",
+              "WrappedCell"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderDmnSvg",
+              "readDmnOptions",
+              "selectDmnDecision",
+              "DMN_VIEWS",
+              "DECISION_MAX",
+              "DmnOptions",
+              "DmnSvg",
+              "DmnView"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readDmn",
+          "DMN_NAMESPACES",
+          "MAX_DMN_CELL",
+          "MAX_DMN_COLUMNS",
+          "MAX_DMN_RULES",
+          "DmnInput",
+          "DmnModel",
+          "DmnNode",
+          "DmnNodeKind",
+          "DmnOutput",
+          "DmnRequirement",
+          "DmnRequirementKind",
+          "DmnRule",
+          "DmnTable",
+          "DmnVersion",
+          "dmnToDot",
+          "drawDmnTable",
+          "textUnits",
+          "wrapCell",
+          "CELL_CAP",
+          "CELL_LINES",
+          "DmnTableDrawing",
+          "WrappedCell",
+          "renderDmnSvg",
+          "readDmnOptions",
+          "selectDmnDecision",
+          "DMN_VIEWS",
+          "DECISION_MAX",
+          "DmnOptions",
+          "DmnSvg",
+          "DmnView"
+        ],
+        "reExported": [
+          "readDmn",
+          "DMN_NAMESPACES",
+          "MAX_DMN_CELL",
+          "MAX_DMN_COLUMNS",
+          "MAX_DMN_RULES",
+          "DmnInput",
+          "DmnModel",
+          "DmnNode",
+          "DmnNodeKind",
+          "DmnOutput",
+          "DmnRequirement",
+          "DmnRequirementKind",
+          "DmnRule",
+          "DmnTable",
+          "DmnVersion",
+          "dmnToDot",
+          "drawDmnTable",
+          "textUnits",
+          "wrapCell",
+          "CELL_CAP",
+          "CELL_LINES",
+          "DmnTableDrawing",
+          "WrappedCell",
+          "renderDmnSvg",
+          "readDmnOptions",
+          "selectDmnDecision",
+          "DMN_VIEWS",
+          "DECISION_MAX",
+          "DmnOptions",
+          "DmnSvg",
+          "DmnView"
+        ]
+      },
+      "src/dmn/model.ts": {
+        "description": "The DMN mapper. It reads the tree of the XML reader and gives the model of the file: the nodes and the requirements",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DMN_NAMESPACES",
+          "MAX_DMN_RULES",
+          "MAX_DMN_COLUMNS",
+          "MAX_DMN_CELL",
+          "readDmn"
+        ],
+        "interfaces": [
+          "DmnInput",
+          "DmnOutput",
+          "DmnRule",
+          "DmnTable",
+          "DmnNode",
+          "DmnRequirement",
+          "DmnModel"
+        ],
+        "functions": [
+          "readDmn"
+        ],
+        "constants": [
+          "DMN_NAMESPACES",
+          "MAX_DMN_RULES",
+          "MAX_DMN_COLUMNS",
+          "MAX_DMN_CELL"
+        ]
+      },
+      "src/dmn/render.ts": {
+        "description": "Selects the decision whose table the engine draws, or undefined for the requirements diagram. The option decision",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ]
+          },
+          {
+            "file": "../options.ts",
+            "imports": [
+              "DECISION_MAX",
+              "DMN_VIEWS"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "shownName"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "dmnToDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readDmn",
+              "DmnModel",
+              "DmnNode"
+            ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "drawDmnTable"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DECISION_MAX",
+          "DMN_VIEWS",
+          "readDmnOptions",
+          "selectDmnDecision",
+          "renderDmnSvg"
+        ],
+        "interfaces": [
+          "DmnOptions",
+          "DmnSvg"
+        ],
+        "functions": [
+          "readDmnOptions",
+          "selectDmnDecision",
+          "renderDmnSvg"
+        ]
+      },
+      "src/dmn/table.ts": {
+        "description": "The layout and the SVG writer of a DMN decision table. The layout is a grid: one column for the rule numbers, then",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "DmnTable"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "CELL_CAP",
+          "CELL_LINES",
+          "textUnits",
+          "wrapCell",
+          "drawDmnTable"
+        ],
+        "interfaces": [
+          "DmnTableDrawing",
+          "WrappedCell"
+        ],
+        "functions": [
+          "textUnits",
+          "wrapCell",
+          "drawDmnTable"
+        ],
+        "constants": [
+          "CELL_CAP",
+          "CELL_LINES"
         ]
       }
     },
@@ -11866,6 +12334,19 @@
         "src/chem/sdf-draw.ts",
         "src/chem/sdf.ts",
         "src/chem/source.ts"
+      ]
+    },
+    {
+      "name": "Dmn",
+      "files": [
+        "src/dmn/backend-pdf.ts",
+        "src/dmn/backend-png.ts",
+        "src/dmn/backend-svg.ts",
+        "src/dmn/dot.ts",
+        "src/dmn/index.ts",
+        "src/dmn/model.ts",
+        "src/dmn/render.ts",
+        "src/dmn/table.ts"
       ]
     },
     {

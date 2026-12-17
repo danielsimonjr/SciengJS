@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file of the project: DMN 1.3 with annotations, a long cell that the table cuts, and a text with markup characters. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="routing" name="Routing" namespace="urn:sciengjs:corpus:routing">
+  <decision id="queue" name="Support queue &lt;v2&gt;">
+    <decisionTable hitPolicy="PRIORITY" preferredOrientation="Rule-as-Column">
+      <input label="Topic"><inputExpression><text>ticket.topic</text></inputExpression></input>
+      <input label="Age in hours"><inputExpression><text>(now() - ticket.created) / duration("PT1H")</text></inputExpression></input>
+      <output label="Queue" name="queue"/>
+      <annotation name="Reason"/>
+      <annotation/>
+      <rule>
+        <inputEntry><text>"billing", "refund"</text></inputEntry>
+        <inputEntry><text>&gt; 24</text></inputEntry>
+        <outputEntry><text>"finance-urgent"</text></outputEntry>
+        <annotationEntry><text>An old ticket about money goes to the urgent queue of the finance team, because the service agreement gives a reply time of two days for such a ticket and each later reply costs a credit.</text></annotationEntry>
+        <annotationEntry><text>2026</text></annotationEntry>
+      </rule>
+      <rule>
+        <inputEntry><text>"billing", "refund"</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"finance"</text></outputEntry>
+        <annotationEntry><text>first line
+second line</text></annotationEntry>
+      </rule>
+      <rule>
+        <inputEntry><text>matches(ticket.topic,"^a_very_long_pattern_with_no_space_in_it_at_all$")</text></inputEntry>
+        <inputEntry><text>-</text></inputEntry>
+        <outputEntry><text>"&lt;script&gt;alert(1)&lt;/script&gt;"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

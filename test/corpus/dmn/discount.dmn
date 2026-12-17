@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file of the project: DMN 1.2 with the prefix dmn. One decision table, so the default view is the table. -->
+<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/" id="discount" name="Discount" namespace="urn:sciengjs:corpus:discount">
+  <dmn:inputData id="order" name="Order"/>
+  <dmn:decision id="rate" name="Discount rate">
+    <dmn:informationRequirement><dmn:requiredInput href="#order"/></dmn:informationRequirement>
+    <dmn:decisionTable hitPolicy="COLLECT" aggregation="SUM">
+      <dmn:input label="Customer"><dmn:inputExpression><dmn:text>order.customer.kind</dmn:text></dmn:inputExpression></dmn:input>
+      <dmn:input><dmn:inputExpression><dmn:text>order.total</dmn:text></dmn:inputExpression></dmn:input>
+      <dmn:output label="Rate in percent" name="rate"/>
+      <dmn:rule><dmn:inputEntry><dmn:text>"business"</dmn:text></dmn:inputEntry><dmn:inputEntry><dmn:text>-</dmn:text></dmn:inputEntry><dmn:outputEntry><dmn:text>5</dmn:text></dmn:outputEntry></dmn:rule>
+      <dmn:rule><dmn:inputEntry><dmn:text>-</dmn:text></dmn:inputEntry><dmn:inputEntry><dmn:text>&gt; 1000</dmn:text></dmn:inputEntry><dmn:outputEntry><dmn:text>1 + 1</dmn:text></dmn:outputEntry></dmn:rule>
+      <dmn:rule><dmn:inputEntry><dmn:text>not("private")</dmn:text></dmn:inputEntry><dmn:inputEntry><dmn:text>[500..1000]</dmn:text></dmn:inputEntry><dmn:outputEntry><dmn:text>1</dmn:text></dmn:outputEntry></dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+</dmn:definitions>

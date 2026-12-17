@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A bad file of the project. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/">
+  <decision id="d" name="D">
+    <decisionTable>
+      <input label="A"><inputExpression><text>a</text></inputExpression></input>
+    </decisionTable>
+  </decision>
+</definitions>

@@ -220,6 +220,11 @@ export const DEFAULT_REGISTRY: Registry = {
   "newick:webp": { backend: "newick/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "newick:jpeg": { backend: "newick/svg+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
   "newick:json": { backend: "newick/structure", moduleUrl: backendUrl("newick/backend-json") },
+  "dmn:svg": { backend: "dmn/graph", moduleUrl: backendUrl("dmn/backend-svg") },
+  "dmn:png": { backend: "dmn/graph+raster/resvg", moduleUrl: backendUrl("dmn/backend-png") },
+  "dmn:pdf": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("dmn/backend-pdf") },
+  "dmn:webp": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
+  "dmn:jpeg": { backend: "dmn/graph+browser/chromium", moduleUrl: backendUrl("browser/backend-svg-image") },
 };
 
 /** Builds the registry key of a pair. */

@@ -1,0 +1,131 @@
+{
+  "aggregation.dmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "cell-length.dmn": {
+    "code": "E_LIMIT",
+    "column": 22,
+    "line": 10
+  },
+  "column-limit.dmn": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 5
+  },
+  "doctype.dmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "duplicate-id.dmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 5
+  },
+  "empty.dmn": {
+    "code": "E_INPUT",
+    "line": 1
+  },
+  "entity-reference.dmn": {
+    "code": "E_INPUT",
+    "column": 26,
+    "line": 4
+  },
+  "header-length.dmn": {
+    "code": "E_LIMIT",
+    "column": 7,
+    "line": 6
+  },
+  "hit-policy.dmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "href-authority-wrong-kind.dmn": {
+    "code": "E_INPUT",
+    "column": 27,
+    "line": 6
+  },
+  "href-knowledge-wrong-kind.dmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 7
+  },
+  "href-missing.dmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 7
+  },
+  "href-wrong-kind.dmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 7
+  },
+  "no-element.dmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 3
+  },
+  "no-namespace.dmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "processing-instruction.dmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "requirement-empty.dmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 6
+  },
+  "requirement-no-href.dmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 7
+  },
+  "requirement-wrong-child.dmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 6
+  },
+  "rule-input-count.dmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 8
+  },
+  "rule-limit.dmn": {
+    "code": "E_LIMIT",
+    "column": 7,
+    "line": 508
+  },
+  "rule-output-count.dmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 9
+  },
+  "table-no-output.dmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "unclosed.dmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 3
+  },
+  "wrong-namespace.dmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 3
+  },
+  "wrong-root.dmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 3
+  }
+}

@@ -1,0 +1,1212 @@
+{
+  "mutants": [
+    {
+      "id": "dm-1",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "\"1.1\": \"http://www.omg.org/spec/DMN/20151101/dmn.xsd\",",
+      "replacement": "\"1.1\": \"http://www.omg.org/spec/DMN/20151101/dmn.xsd/\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-2",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "\"1.2\": \"http://www.omg.org/spec/DMN/20180521/MODEL/\",",
+      "replacement": "\"1.2\": \"https://www.omg.org/spec/DMN/20180521/MODEL/\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-3",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "\"1.3\": \"https://www.omg.org/spec/DMN/20191111/MODEL/\",",
+      "replacement": "\"1.3\": \"http://www.omg.org/spec/DMN/20191111/MODEL/\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-4",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "export const MAX_DMN_RULES = 500;",
+      "replacement": "export const MAX_DMN_RULES = 501;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-5",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "export const MAX_DMN_COLUMNS = 32;",
+      "replacement": "export const MAX_DMN_COLUMNS = 33;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-6",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "export const MAX_DMN_CELL = 1000;",
+      "replacement": "export const MAX_DMN_CELL = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-7",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"decision\", \"decision\"],\n  [\"inputData\"",
+      "replacement": "[\"decision\", \"input\"],\n  [\"inputData\"",
+      "equivalent": null
+    },
+    {
+      "id": "dm-8",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"inputData\", \"input\"],",
+      "replacement": "[\"inputData\", \"decision\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-9",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"businessKnowledgeModel\", \"knowledge\"],",
+      "replacement": "[\"businessKnowledgeModel\", \"source\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-10",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"knowledgeSource\", \"source\"],",
+      "replacement": "[\"knowledgeSource\", \"knowledge\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-11",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "      kind: \"information\",",
+      "replacement": "      kind: \"knowledge\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-12",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "{ kind: \"knowledge\", children:",
+      "replacement": "{ kind: \"authority\", children:",
+      "equivalent": null
+    },
+    {
+      "id": "dm-13",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "      kind: \"authority\",",
+      "replacement": "      kind: \"information\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-14",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[[\"requiredKnowledge\", \"knowledge\"]]",
+      "replacement": "[[\"requiredKnowledge\", \"source\"]]",
+      "equivalent": null
+    },
+    {
+      "id": "dm-15",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"requiredAuthority\", \"source\"],",
+      "replacement": "[\"requiredAuthority\", \"knowledge\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-16",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "      children: new Map<string, DmnNodeKind>([\n        [\"requiredDecision\", \"decision\"],\n        [\"requiredInput\", \"input\"],\n      ]),",
+      "replacement": "      children: new Map<string, DmnNodeKind>([\n        [\"requiredDecision\", \"input\"],\n        [\"requiredInput\", \"input\"],\n      ]),",
+      "equivalent": null
+    },
+    {
+      "id": "dm-17",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "        [\"requiredDecision\", \"decision\"],\n        [\"requiredInput\", \"input\"],\n      ]),\n    },\n  ],\n  [\"knowledgeRequirement\"",
+      "replacement": "        [\"requiredDecision\", \"decision\"],\n      ]),\n    },\n  ],\n  [\"knowledgeRequirement\"",
+      "equivalent": null
+    },
+    {
+      "id": "dm-18",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "        [\"requiredAuthority\", \"source\"],\n        [\"requiredDecision\", \"decision\"],\n        [\"requiredInput\", \"input\"],",
+      "replacement": "        [\"requiredAuthority\", \"source\"],\n        [\"requiredDecision\", \"decision\"],\n        [\"requiredInput\", \"decision\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-19",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "        [\"requiredAuthority\", \"source\"],\n        [\"requiredDecision\", \"decision\"],\n",
+      "replacement": "        [\"requiredAuthority\", \"source\"],\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-20",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "decision: \"a decision\",",
+      "replacement": "decision: \"the decision\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-21",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "input: \"an input data element\",",
+      "replacement": "input: \"an input data\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-22",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "knowledge: \"a business knowledge model\",",
+      "replacement": "knowledge: \"a knowledge model\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-23",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "source: \"a knowledge source\",",
+      "replacement": "source: \"a source\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-24",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"UNIQUE\", \"U\"],",
+      "replacement": "[\"UNIQUE\", \"A\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-25",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"ANY\", \"A\"],",
+      "replacement": "[\"ANY\", \"U\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-26",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"PRIORITY\", \"P\"],",
+      "replacement": "[\"PRIORITY\", \"F\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-27",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"FIRST\", \"F\"],",
+      "replacement": "[\"FIRST\", \"P\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-28",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"RULE ORDER\", \"R\"],",
+      "replacement": "[\"RULE_ORDER\", \"R\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-29",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"OUTPUT ORDER\", \"O\"],",
+      "replacement": "[\"OUTPUT ORDER\", \"0\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-30",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"COLLECT\", \"C\"],",
+      "replacement": "[\"COLLECT\", \"c\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-31",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"SUM\", \"+\"],",
+      "replacement": "[\"SUM\", \"#\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-32",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"COUNT\", \"#\"],",
+      "replacement": "[\"COUNT\", \"+\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-33",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"MIN\", \"<\"],",
+      "replacement": "[\"MIN\", \">\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-34",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "[\"MAX\", \">\"],",
+      "replacement": "[\"MAX\", \"<\"],",
+      "equivalent": null
+    },
+    {
+      "id": "dm-35",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const NO_SHAPE: ReadonlySet<string> = new Set([\n  \"description\",\n",
+      "replacement": "const NO_SHAPE: ReadonlySet<string> = new Set([\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-36",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"extensionElements\",\n  \"import\",\n",
+      "replacement": "  \"import\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-37",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"import\",\n",
+      "replacement": "  \"imports\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-38",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"itemDefinition\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-39",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"elementCollection\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-40",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"performanceIndicator\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-41",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"organizationUnit\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-42",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const NOT_LOGIC: ReadonlySet<string> = new Set([\n  \"description\",\n",
+      "replacement": "const NOT_LOGIC: ReadonlySet<string> = new Set([\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-43",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"extensionElements\",\n  \"question\",\n",
+      "replacement": "  \"question\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-44",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"question\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-45",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"allowedAnswers\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-46",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"variable\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-47",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"informationRequirement\",\n  \"knowledgeRequirement\",\n",
+      "replacement": "  \"knowledgeRequirement\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-48",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"knowledgeRequirement\",\n  \"authorityRequirement\",\n",
+      "replacement": "  \"authorityRequirement\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-49",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"authorityRequirement\",\n  \"supportedObjective\",\n",
+      "replacement": "  \"supportedObjective\",\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-50",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"supportedObjective\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-51",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"impactedPerformanceIndicator\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-52",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"decisionMaker\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-53",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"decisionOwner\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-54",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"usingProcess\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-55",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "  \"usingTask\",\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-56",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const warnings = [...document.warnings];",
+      "replacement": "const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "dm-57",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (version === undefined || root.local !== \"definitions\") {",
+      "replacement": "if (version === undefined && root.local !== \"definitions\") {",
+      "equivalent": null
+    },
+    {
+      "id": "dm-58",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (version === undefined || root.local !== \"definitions\") {",
+      "replacement": "if (version === undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "dm-59",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "element.children.filter((child) => child.namespace === namespace && child.local === local);",
+      "replacement": "element.children.filter((child) => child.local === local);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-60",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const text = holder.text.trim();",
+      "replacement": "const text = holder.text;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-61",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (text.length > MAX_DMN_CELL) overLimit(holder,",
+      "replacement": "if (text.length >= MAX_DMN_CELL) overLimit(holder,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-62",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (text.length > MAX_DMN_CELL) overLimit(holder,",
+      "replacement": "if (text.length > MAX_DMN_CELL) overLimit(element!,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-63",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const value = (xmlAttribute(element, attribute) ?? \"\").trim();",
+      "replacement": "const value = xmlAttribute(element, attribute) ?? \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "dm-64",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (value.length > MAX_DMN_CELL) overLimit(element,",
+      "replacement": "if (value.length >= MAX_DMN_CELL) overLimit(element,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-65",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "xmlAttribute(table, \"hitPolicy\") ?? \"UNIQUE\";",
+      "replacement": "xmlAttribute(table, \"hitPolicy\") ?? \"ANY\";",
+      "equivalent": null
+    },
+    {
+      "id": "dm-66",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "else if (policyName === \"COLLECT\") policy += sign;",
+      "replacement": "else if (policyName !== \"COLLECT\") policy += sign;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-67",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (sign === undefined) fail(table, `the aggregation",
+      "replacement": "if (sign === undefined && policyName === \"COLLECT\") fail(table, `the aggregation",
+      "equivalent": null
+    },
+    {
+      "id": "dm-68",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (orientation !== undefined && orientation !== \"Rule-as-Row\") {",
+      "replacement": "if (orientation !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "dm-69",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (outputElements.length === 0) fail(table,",
+      "replacement": "if (outputElements.length < 0) fail(table,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-70",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (ruleElements.length > MAX_DMN_RULES) {",
+      "replacement": "if (ruleElements.length >= MAX_DMN_RULES) {",
+      "equivalent": null
+    },
+    {
+      "id": "dm-71",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "overLimit(ruleElements[MAX_DMN_RULES]!,",
+      "replacement": "overLimit(ruleElements[0]!,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-72",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const count = inputs.length + outputs.length + annotations.length;",
+      "replacement": "const count = inputs.length + outputs.length;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-73",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const count = inputs.length + outputs.length + annotations.length;",
+      "replacement": "const count = inputs.length + annotations.length;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-74",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const count = inputs.length + outputs.length + annotations.length;",
+      "replacement": "const count = outputs.length + annotations.length;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-75",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (count > MAX_DMN_COLUMNS) overLimit(",
+      "replacement": "if (count >= MAX_DMN_COLUMNS) overLimit(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-76",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "    checkColumns(table);\n",
+      "replacement": "    void checkColumns;\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-77",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "      checkColumns(rule);\n",
+      "replacement": "      void rule;\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-78",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (inputEntries.length !== inputs.length) fail(",
+      "replacement": "if (inputEntries.length < inputs.length) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-79",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (inputEntries.length !== inputs.length) fail(",
+      "replacement": "if (inputEntries.length > inputs.length) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-80",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (outputEntries.length !== outputs.length) fail(",
+      "replacement": "if (outputEntries.length < outputs.length) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-81",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (outputEntries.length !== outputs.length) fail(",
+      "replacement": "if (outputEntries.length > outputs.length) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-82",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "while (annotations.length < annotationEntries.length) annotations.push(\"\");",
+      "replacement": "while (annotations.length <= annotationEntries.length) annotations.push(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "dm-83",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "while (annotations.length < annotationEntries.length) annotations.push(\"\");",
+      "replacement": "void annotationEntries;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-84",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "expression: textOf(children(input, \"inputExpression\")[0], \"an input expression\")",
+      "replacement": "expression: textOf(input, \"an input expression\")",
+      "equivalent": null
+    },
+    {
+      "id": "dm-85",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "    if (child.namespace !== namespace) {\n      if (child.local === \"DMNDI\") positions = true;",
+      "replacement": "    if (child.namespace !== namespace) {\n      positions = true;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-86",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (!NO_SHAPE.has(child.local)) note(",
+      "replacement": "if (NO_SHAPE.has(child.local)) note(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-87",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "name: xmlAttribute(child, \"name\") ?? id ?? \"\" };",
+      "replacement": "name: xmlAttribute(child, \"name\") ?? \"\" };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-88",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "name: xmlAttribute(child, \"name\") ?? id ?? \"\" };",
+      "replacement": "name: id ?? xmlAttribute(child, \"name\") ?? \"\" };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-89",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (byId.has(id)) fail(child,",
+      "replacement": "if (!byId.has(id)) void fail; else void(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-90",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "      node.id = id;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-91",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (kind !== \"input\") holders.push(",
+      "replacement": "holders.push(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-92",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "    if (kind !== \"decision\") continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-93",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const table = children(child, \"decisionTable\")[0];",
+      "replacement": "const table = children(child, \"decisionTable\")[1];",
+      "equivalent": null
+    },
+    {
+      "id": "dm-94",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "child.children.find((part) => part.namespace === namespace && !NOT_LOGIC.has(part.local));",
+      "replacement": "child.children.find((part) => !NOT_LOGIC.has(part.local));",
+      "equivalent": null
+    },
+    {
+      "id": "dm-95",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "note(`logic ${logic.local}`, logic,",
+      "replacement": "note(`element ${logic.local}`, logic,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-96",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (nodes.length === 0) fail(root,",
+      "replacement": "if (nodes.length < 0) fail(root,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-97",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const requirement = child.namespace === namespace ? REQUIREMENTS.get(child.local) : undefined;",
+      "replacement": "const requirement = REQUIREMENTS.get(child.local);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-98",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "child.children.find((part) => part.namespace === namespace && requirement.children.has(part.local));",
+      "replacement": "child.children.find((part) => requirement.children.has(part.local));",
+      "equivalent": null
+    },
+    {
+      "id": "dm-99",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (named === undefined) return fail(child,",
+      "replacement": "if (named === undefined) return fail(element,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-100",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (href === undefined) return fail(named, `the ${named.local} has no href`);",
+      "replacement": "if (href === undefined) return fail(child, `the ${named.local} has no href`);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-101",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (!href.startsWith(\"#\")) {",
+      "replacement": "if (!href.includes(\"#\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "dm-102",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "        external += 1;",
+      "replacement": "        external += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-103",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "firstExternal ??= named;",
+      "replacement": "firstExternal = named;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-104",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const target = byId.get(href.slice(1));",
+      "replacement": "const target = byId.get(href);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-105",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (target === undefined) return fail(named, `the href",
+      "replacement": "if (target === undefined) return fail(child, `the href",
+      "equivalent": null
+    },
+    {
+      "id": "dm-106",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (target.kind !== wanted) fail(named,",
+      "replacement": "if (target.kind === wanted) fail(named,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-107",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "requirements.push({ kind: requirement.kind, from: target.key, to: key });",
+      "replacement": "requirements.push({ kind: requirement.kind, from: key, to: target.key });",
+      "equivalent": null
+    },
+    {
+      "id": "dm-108",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (positions) warnings.push(",
+      "replacement": "if (!positions) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-109",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "const kinds = [...unknown.values()];",
+      "replacement": "const kinds = [...unknown.values()].reverse();",
+      "equivalent": null
+    },
+    {
+      "id": "dm-110",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "if (entry === undefined) unknown.set(name, { element, count: 1, what });",
+      "replacement": "if (entry === undefined) unknown.set(name, { element, count: 0, what });",
+      "equivalent": null
+    },
+    {
+      "id": "dm-111",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "    else entry.count += 1;",
+      "replacement": "    else entry.count += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dm-112",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/dmn-model.test.ts",
+      "original": "return { version, name: xmlAttribute(root, \"name\") ?? \"\", nodes,",
+      "replacement": "return { version, name: xmlAttribute(root, \"id\") ?? \"\", nodes,",
+      "equivalent": null
+    },
+    {
+      "id": "dm-113",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "decision: \"box\",",
+      "replacement": "decision: \"oval\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-114",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "input: \"oval\",",
+      "replacement": "input: \"box\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-115",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "knowledge: \"octagon\",",
+      "replacement": "knowledge: \"box\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-116",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "source: \"note\",",
+      "replacement": "source: \"box\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-117",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "information: \"\",",
+      "replacement": "information: \" [style=dashed]\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-118",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "knowledge: \" [style=dashed, arrowhead=open]\",",
+      "replacement": "knowledge: \" [style=dashed, arrowhead=dot]\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-119",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "authority: \" [style=dashed, arrowhead=dot]\",",
+      "replacement": "authority: \" [style=dashed, arrowhead=open]\",",
+      "equivalent": null
+    },
+    {
+      "id": "dm-120",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "return `\"${escapeDot(text).replace",
+      "replacement": "return `\"${text.replace",
+      "equivalent": null
+    },
+    {
+      "id": "dm-121",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": ".replace(/&/g, \"&amp;\")",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-122",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\")",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-123",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\")",
+      "replacement": ".replace(/\\r|\\n/g, \"\\\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "dm-124",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": ".replace(/\\t/g, \" \")}",
+      "replacement": "}",
+      "equivalent": null
+    },
+    {
+      "id": "dm-125",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "\"  rankdir=BT;\"",
+      "replacement": "\"  rankdir=TB;\"",
+      "equivalent": null
+    },
+    {
+      "id": "dm-126",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "if (model.name !== \"\") out.push(",
+      "replacement": "if (model.name === \"\") out.push(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-127",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "`  n${requirement.from} -> n${requirement.to}$",
+      "replacement": "`  n${requirement.to} -> n${requirement.from}$",
+      "equivalent": null
+    },
+    {
+      "id": "dm-128",
+      "file": "src/dmn/dot.ts",
+      "test": "test/unit/dmn-dot.test.ts",
+      "original": "[shape=${SHAPES[node.kind]}, label=${quoted(node.name)}]",
+      "replacement": "[shape=${SHAPES[node.kind]}, label=\"${node.name}\"]",
+      "equivalent": null
+    },
+    {
+      "id": "dm-129",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "const out: DmnOptions = { view: \"auto\" };",
+      "replacement": "const out: DmnOptions = { view: \"table\" };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-130",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "    if (value === undefined) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-131",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "value.length < 1 ||",
+      "replacement": "value.length < 0 ||",
+      "equivalent": null
+    },
+    {
+      "id": "dm-132",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "value.length > DECISION_MAX) {",
+      "replacement": "value.length >= DECISION_MAX) {",
+      "equivalent": null
+    },
+    {
+      "id": "dm-133",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (typeof value !== \"string\" || value.length < 1",
+      "replacement": "if (value.length < 1",
+      "equivalent": null
+    },
+    {
+      "id": "dm-134",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (!DMN_VIEWS.includes(value as DmnView)) throw",
+      "replacement": "if (typeof value !== \"string\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "dm-135",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (out.decision !== undefined && out.view === \"diagram\") throw",
+      "replacement": "if (out.decision !== undefined && out.view !== \"table\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "dm-136",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (out.decision !== undefined && out.view === \"diagram\") throw",
+      "replacement": "if (out.decision === undefined && out.view === \"diagram\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "dm-137",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "model.nodes.find((item) => item.kind === \"decision\" && item.id === options.decision);",
+      "replacement": "model.nodes.find((item) => item.id === options.decision);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-138",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (node.table === undefined) throw",
+      "replacement": "if (node.table !== undefined) throw",
+      "equivalent": null
+    },
+    {
+      "id": "dm-139",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "  if (options.view === \"diagram\") return undefined;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dm-140",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (tables.length === 1) return tables[0];",
+      "replacement": "if (tables.length >= 1) return tables[0];",
+      "equivalent": null
+    },
+    {
+      "id": "dm-141",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (tables.length === 1) return tables[0];",
+      "replacement": "if (tables.length === 1) return tables[1];",
+      "equivalent": null
+    },
+    {
+      "id": "dm-142",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "  if (options.view === \"table\") {\n",
+      "replacement": "  if (options.view !== \"diagram\") {\n",
+      "equivalent": null
+    },
+    {
+      "id": "dm-143",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "const model = readDmn(source);\n  const decision = selectDmnDecision(model, opts);",
+      "replacement": "const decision = selectDmnDecision(readDmn(\"\"), opts);\n  const model = readDmn(source);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-144",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings], view: \"diagram\" };",
+      "replacement": "return { svg: dot.svg, warnings: [...dot.warnings], view: \"diagram\" };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-145",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings], view: \"diagram\" };",
+      "replacement": "return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings], view: \"table\" };",
+      "equivalent": null
+    },
+    {
+      "id": "dm-146",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "const clean = sanitizeSvg(drawing.svg);",
+      "replacement": "const clean = { svg: drawing.svg, warnings: [] as string[] };",
+      "equivalent": "the sanitiser changes no SVG that the table writer makes, as a test of the table writer holds; the call is a second control of the output"
+    },
+    {
+      "id": "dm-147",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "const warnings = [...model.warnings];",
+      "replacement": "const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "dm-148",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "if (drawing.cut > 0) warnings.push(",
+      "replacement": "if (drawing.cut >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "dm-149",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "drawing.cut === 1 ? \"cell\" : \"cells\"",
+      "replacement": "drawing.cut <= 2 ? \"cell\" : \"cells\"",
+      "equivalent": null
+    },
+    {
+      "id": "dm-150",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "drawDmnTable(decision.name, decision.table!);",
+      "replacement": "drawDmnTable(\"\", decision.table!);",
+      "equivalent": null
+    },
+    {
+      "id": "dm-151",
+      "file": "src/dmn/render.ts",
+      "test": "test/unit/dmn-render.test.ts",
+      "original": "view: \"table\", width: drawing.width, height: drawing.height };",
+      "replacement": "view: \"table\", width: drawing.height, height: drawing.width };",
+      "equivalent": null
+    }
+  ]
+}

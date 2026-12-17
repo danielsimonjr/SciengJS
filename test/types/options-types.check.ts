@@ -86,6 +86,15 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "bpmn", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error an unknown name
   void render({ type: "bpmn", source: "", format: "pdf", options: { view: "bdd" } });
+  // dmn
+  void render({ type: "dmn", source: "", format: "svg", options: { decision: "d", view: "table" } });
+  void render({ type: "dmn", source: "", format: "png", options: { view: "diagram", scale: 2 } });
+  // @ts-expect-error a view that is not in the list
+  void render({ type: "dmn", source: "", format: "svg", options: { view: "bdd" } });
+  // @ts-expect-error dmn:svg takes no option scale
+  void render({ type: "dmn", source: "", format: "svg", options: { scale: 2 } });
+  // @ts-expect-error a number given as an id
+  void render({ type: "dmn", source: "", format: "pdf", options: { decision: 1 } });
 
   // step
   void render({ type: "step", source: bytes, format: "glb", options: { linearUnit: "inch" } });

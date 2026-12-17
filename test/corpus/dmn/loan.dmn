@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file of the project: DMN 1.3 with no prefix. Two decision tables, so the default view is the requirements diagram. -->
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" id="loan" name="Loan approval" namespace="urn:sciengjs:corpus:loan">
+  <inputData id="applicant" name="Applicant data"/>
+  <inputData id="requested" name="Requested amount"/>
+  <knowledgeSource id="policy" name="Credit policy"/>
+  <knowledgeSource id="officer" name="Risk officer">
+    <authorityRequirement><requiredInput href="#applicant"/></authorityRequirement>
+    <authorityRequirement><requiredDecision href="#risk"/></authorityRequirement>
+  </knowledgeSource>
+  <businessKnowledgeModel id="score" name="Score model">
+    <authorityRequirement><requiredAuthority href="#policy"/></authorityRequirement>
+  </businessKnowledgeModel>
+  <businessKnowledgeModel id="limits" name="Limit table">
+    <knowledgeRequirement><requiredKnowledge href="#score"/></knowledgeRequirement>
+  </businessKnowledgeModel>
+  <decision id="risk" name="Risk category">
+    <informationRequirement><requiredInput href="#applicant"/></informationRequirement>
+    <knowledgeRequirement><requiredKnowledge href="#score"/></knowledgeRequirement>
+    <authorityRequirement><requiredAuthority href="#policy"/></authorityRequirement>
+    <decisionTable hitPolicy="UNIQUE">
+      <input label="Credit score"><inputExpression typeRef="number"><text>applicant.score</text></inputExpression></input>
+      <output name="risk" typeRef="string"/>
+      <rule><inputEntry><text>&lt; 580</text></inputEntry><outputEntry><text>"high"</text></outputEntry></rule>
+      <rule><inputEntry><text>[580..720)</text></inputEntry><outputEntry><text>"medium"</text></outputEntry></rule>
+      <rule><inputEntry><text>&gt;= 720</text></inputEntry><outputEntry><text>"low"</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+  <decision id="approval" name="Approval">
+    <informationRequirement><requiredDecision href="#risk"/></informationRequirement>
+    <informationRequirement><requiredInput href="#requested"/></informationRequirement>
+    <decisionTable hitPolicy="FIRST">
+      <input label="Risk"><inputExpression><text>Risk category</text></inputExpression></input>
+      <input label="Amount"><inputExpression><text>Requested amount</text></inputExpression></input>
+      <output label="Result" name="approval"/>
+      <rule><inputEntry><text>"high"</text></inputEntry><inputEntry><text/></inputEntry><outputEntry><text>"refuse"</text></outputEntry></rule>
+      <rule><inputEntry><text>"low"</text></inputEntry><inputEntry><text>&lt;= 50000</text></inputEntry><outputEntry><text>"approve"</text></outputEntry></rule>
+      <rule><inputEntry><text>-</text></inputEntry><inputEntry><text>-</text></inputEntry><outputEntry><text>"review"</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="diagram"/>
+  </dmndi:DMNDI>
+</definitions>

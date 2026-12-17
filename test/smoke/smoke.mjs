@@ -213,6 +213,21 @@ if (newickTree.schema !== "tree" || newickTree.nodes.length !== 5 || newickTree.
 if (STRUCTURE_SCHEMAS.tree.properties.schema.const !== "tree") throw new Error("the package did not ship the tree schema");
 const newickCheck = await check({ type: "newick", source: "(A,\\n B C);" }, {});
 if (newickCheck.diagnostics.length !== 1 || newickCheck.diagnostics[0].code !== "E_INPUT" || newickCheck.diagnostics[0].line !== 2 || newickCheck.diagnostics[0].column !== 4) throw new Error("check of newick returned " + JSON.stringify(newickCheck));
+const dmn = await import("@danielsimonjr/sciengjs/dmn");
+if (typeof dmn.readDmn !== "function" || typeof dmn.drawDmnTable !== "function") throw new Error("the dmn subpath did not load");
+const dmnSource = '<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><inputData id="i" name="Order"/><decision id="d" name="Rate"><informationRequirement><requiredInput href="#i"/></informationRequirement><decisionTable><output name="rate"/><rule><outputEntry><text>1 + 1</text></outputEntry></rule></decisionTable></decision></definitions>';
+const dmnTable = new TextDecoder().decode((await render({ type: "dmn", source: dmnSource, format: "svg" }, {})).bytes);
+if (!dmnTable.includes(">1 + 1</text>") || dmnTable.includes(">2</text>")) throw new Error("dmn to svg must show the expression of a cell as text");
+const dmnDiagram = new TextDecoder().decode((await render({ type: "dmn", source: dmnSource, format: "svg", options: { view: "diagram" } }, {})).bytes);
+if (!dmnDiagram.includes(">Order</text>")) throw new Error("dmn to svg with the view diagram returned no input data name");
+let dmnCode = "none";
+try {
+  await render({ type: "dmn", source: dmnSource.replace('href="#i"', 'href="#x"'), format: "svg" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  dmnCode = err.code + " line " + err.line;
+}
+if (dmnCode !== "E_INPUT line 1") throw new Error("a dmn href that names no element must reject with E_INPUT on line 1, got " + dmnCode);
 const wavedrom = await import("@danielsimonjr/sciengjs/wavedrom");
 if (typeof wavedrom.readWaveJson !== "function" || typeof wavedrom.renderWavedromSvg !== "function") throw new Error("the wavedrom subpath did not load");
 const waveSource = JSON.stringify({ signal: [{ name: "clk", wave: "p..." }, { name: "bus", wave: "x=.x", data: ["word"] }] });
@@ -340,7 +355,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 48) throw new Error("capabilities must report 48 webp and jpeg pairs, got " + images.length);
+if (images.length !== 50) throw new Error("capabilities must report 50 webp and jpeg pairs, got " + images.length);
 let dotWebpCode = "none";
 try {
   await render({ type: "dot", source: "digraph { a -> b }", format: "webp" }, {});

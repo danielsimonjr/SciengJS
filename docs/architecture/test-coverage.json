@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 220,
-    "totalTestFiles": 280,
-    "testedCount": 174,
-    "untestedCount": 46,
-    "coveragePercent": "79.1",
+    "totalSourceFiles": 228,
+    "totalTestFiles": 286,
+    "testedCount": 178,
+    "untestedCount": 50,
+    "coveragePercent": "78.1",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 220,
-      "testedActive": 174,
-      "activeUntested": 46,
+      "activeFiles": 228,
+      "testedActive": 178,
+      "activeUntested": 50,
       "excludedTotal": 0,
-      "percent": "79.1",
+      "percent": "78.1",
       "breakdown": {
-        "active_untested": 46
+        "active_untested": 50
       }
     }
   },
@@ -24,6 +24,10 @@
     "src/bpmn/index.ts",
     "src/browser/index.ts",
     "src/check/backend.ts",
+    "src/dmn/backend-pdf.ts",
+    "src/dmn/backend-png.ts",
+    "src/dmn/backend-svg.ts",
+    "src/dmn/index.ts",
     "src/graph/backend-pdf.ts",
     "src/graph/index.ts",
     "src/html/backend-md.ts",
@@ -99,6 +103,10 @@
     "src/config.ts",
     "src/core.ts",
     "src/diagnostics.ts",
+    "src/dmn/dot.ts",
+    "src/dmn/model.ts",
+    "src/dmn/render.ts",
+    "src/dmn/table.ts",
     "src/errors.ts",
     "src/graph/backend-json.ts",
     "src/graph/backend-png.ts",
@@ -553,6 +561,28 @@
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts"
     ],
+    "src/dmn/backend-pdf.ts": [],
+    "src/dmn/backend-png.ts": [],
+    "src/dmn/backend-svg.ts": [],
+    "src/dmn/dot.ts": [
+      "test/unit/dmn-dot.test.ts"
+    ],
+    "src/dmn/index.ts": [],
+    "src/dmn/model.ts": [
+      "test/unit/dmn-backends.test.ts",
+      "test/unit/dmn-corpus.test.ts",
+      "test/unit/dmn-dot.test.ts",
+      "test/unit/dmn-model.test.ts",
+      "test/unit/dmn-render.test.ts",
+      "test/unit/dmn-table.test.ts"
+    ],
+    "src/dmn/render.ts": [
+      "test/unit/dmn-corpus.test.ts",
+      "test/unit/dmn-render.test.ts"
+    ],
+    "src/dmn/table.ts": [
+      "test/unit/dmn-table.test.ts"
+    ],
     "src/errors.ts": [
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -634,6 +664,7 @@
       "test/unit/structure-json.test.ts"
     ],
     "src/graph/dot.ts": [
+      "test/unit/dmn-dot.test.ts",
       "test/unit/graph-corpus.test.ts",
       "test/unit/graph-dot.test.ts",
       "test/unit/graph-network.test.ts",
@@ -1117,6 +1148,7 @@
       "test/unit/check.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/dmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1421,6 +1453,7 @@
     ],
     "src/svg/safe.ts": [
       "test/unit/chem-draw.test.ts",
+      "test/unit/dmn-table.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/mesh-drawing-svg.test.ts",
       "test/unit/mesh-file-drawing.test.ts",
@@ -2252,6 +2285,31 @@
       "src/types.ts"
     ],
     "test/unit/declared-imports.test.ts": [],
+    "test/unit/dmn-backends.test.ts": [
+      "src/dmn/model.ts",
+      "src/options.ts"
+    ],
+    "test/unit/dmn-corpus.test.ts": [
+      "src/dmn/model.ts",
+      "src/dmn/render.ts"
+    ],
+    "test/unit/dmn-dot.test.ts": [
+      "src/dmn/dot.ts",
+      "src/dmn/model.ts",
+      "src/graph/dot.ts"
+    ],
+    "test/unit/dmn-model.test.ts": [
+      "src/dmn/model.ts"
+    ],
+    "test/unit/dmn-render.test.ts": [
+      "src/dmn/model.ts",
+      "src/dmn/render.ts"
+    ],
+    "test/unit/dmn-table.test.ts": [
+      "src/dmn/model.ts",
+      "src/dmn/table.ts",
+      "src/svg/safe.ts"
+    ],
     "test/unit/error-column.test.ts": [
       "src/errors.ts",
       "src/mermaid/common.ts",
@@ -3306,6 +3364,22 @@
     },
     {
       "file": "src/check/backend.ts",
+      "category": null
+    },
+    {
+      "file": "src/dmn/backend-pdf.ts",
+      "category": null
+    },
+    {
+      "file": "src/dmn/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/dmn/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/dmn/index.ts",
       "category": null
     },
     {

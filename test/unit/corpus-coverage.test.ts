@@ -48,6 +48,7 @@ const ROWS: Record<InputType, CorpusRow> = {
   bpmn: { folders: ["bpmn"], extension: ".bpmn", expect: SVG },
   touchstone: { folders: ["touchstone"], extension: ".snp", expect: SVG },
   newick: { folders: ["newick"], extension: ".nwk", expect: SVG },
+  dmn: { folders: ["dmn"], extension: ".dmn", expect: SVG },
   step: { folders: ["mesh"], extension: ".step", expect: { kind: "entry", json: "expected.json" } },
   iges: { folders: ["mesh"], extension: ".igs", expect: { kind: "entry", json: "expected.json" } },
   brep: { folders: ["mesh"], extension: ".brep", expect: { kind: "entry", json: "expected.json" } },

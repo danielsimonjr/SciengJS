@@ -27,7 +27,7 @@ describe("sanitizeSvg: a clean SVG", () => {
   test("every expected SVG of the corpus comes out with the same bytes and no warning", () => {
     const root = path.join(import.meta.dir, "..", "corpus");
     let count = 0;
-    for (const dir of ["bpmn", "dot", "mermaid", "plot", "sysml", "tikz"]) {
+    for (const dir of ["bpmn", "dmn", "dot", "mermaid", "plot", "sysml", "tikz"]) {
       for (const name of readdirSync(path.join(root, dir)).filter((n) => n.endsWith(".expected.svg"))) {
         const svg = readFileSync(path.join(root, dir, name), "utf8");
         expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });

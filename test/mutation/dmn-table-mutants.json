@@ -1,0 +1,1100 @@
+{
+  "mutants": [
+    {
+      "id": "dt-1",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "export const CELL_CAP = 32;",
+      "replacement": "export const CELL_CAP = 33;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-2",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "export const CELL_LINES = 3;",
+      "replacement": "export const CELL_LINES = 4;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-3",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const CUT_MARK = \"...\";",
+      "replacement": "const CUT_MARK = \"..\";",
+      "equivalent": null
+    },
+    {
+      "id": "dt-4",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const MARGIN = 10;",
+      "replacement": "const MARGIN = 11;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-5",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const UNIT = 7;",
+      "replacement": "const UNIT = 8;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-6",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const FONT = 12;",
+      "replacement": "const FONT = 13;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-7",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const LINE = 16;",
+      "replacement": "const LINE = 17;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-8",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const PAD_X = 8;",
+      "replacement": "const PAD_X = 9;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-9",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const PAD_Y = 6;",
+      "replacement": "const PAD_Y = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-10",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const MIN_UNITS = 2;",
+      "replacement": "const MIN_UNITS = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-11",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const TITLE_FONT = 14;",
+      "replacement": "const TITLE_FONT = 15;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-12",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const TITLE_UNIT = 9;",
+      "replacement": "const TITLE_UNIT = 10;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-13",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const TITLE_LINE = 20;",
+      "replacement": "const TITLE_LINE = 21;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-14",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const TITLE_GAP = 6;",
+      "replacement": "const TITLE_GAP = 7;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-15",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const BASELINE = 4;",
+      "replacement": "const BASELINE = 5;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-16",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1100, 0x115f],",
+      "replacement": "  [0x1100, 0x115e],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-17",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1100, 0x115f],",
+      "replacement": "  [0x1100, 0x1160],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-18",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1100, 0x115f],",
+      "replacement": "  [0x10ff, 0x115f],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-19",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1100, 0x115f],",
+      "replacement": "  [0x1101, 0x115f],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-20",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x2e80, 0xa4cf],",
+      "replacement": "  [0x2e80, 0xa4ce],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-21",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x2e80, 0xa4cf],",
+      "replacement": "  [0x2e80, 0xa4d0],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-22",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x2e80, 0xa4cf],",
+      "replacement": "  [0x2e7f, 0xa4cf],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-23",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x2e80, 0xa4cf],",
+      "replacement": "  [0x2e81, 0xa4cf],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-24",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xac00, 0xd7a3],",
+      "replacement": "  [0xac00, 0xd7a2],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-25",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xac00, 0xd7a3],",
+      "replacement": "  [0xac00, 0xd7a4],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-26",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xac00, 0xd7a3],",
+      "replacement": "  [0xabff, 0xd7a3],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-27",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xac00, 0xd7a3],",
+      "replacement": "  [0xac01, 0xd7a3],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-28",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xf900, 0xfaff],",
+      "replacement": "  [0xf900, 0xfafe],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-29",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xf900, 0xfaff],",
+      "replacement": "  [0xf900, 0xfb00],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-30",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xf900, 0xfaff],",
+      "replacement": "  [0xf8ff, 0xfaff],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-31",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xf900, 0xfaff],",
+      "replacement": "  [0xf901, 0xfaff],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-32",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xfe30, 0xfe4f],",
+      "replacement": "  [0xfe30, 0xfe4e],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-33",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xfe30, 0xfe4f],",
+      "replacement": "  [0xfe30, 0xfe50],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-34",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xfe30, 0xfe4f],",
+      "replacement": "  [0xfe2f, 0xfe4f],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-35",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xfe30, 0xfe4f],",
+      "replacement": "  [0xfe31, 0xfe4f],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-36",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xff00, 0xff60],",
+      "replacement": "  [0xff00, 0xff5f],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-37",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xff00, 0xff60],",
+      "replacement": "  [0xff00, 0xff61],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-38",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xff00, 0xff60],",
+      "replacement": "  [0xfeff, 0xff60],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-39",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xff00, 0xff60],",
+      "replacement": "  [0xff01, 0xff60],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-40",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xffe0, 0xffe6],",
+      "replacement": "  [0xffe0, 0xffe5],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-41",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xffe0, 0xffe6],",
+      "replacement": "  [0xffe0, 0xffe7],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-42",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xffe0, 0xffe6],",
+      "replacement": "  [0xffdf, 0xffe6],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-43",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0xffe0, 0xffe6],",
+      "replacement": "  [0xffe1, 0xffe6],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-44",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1f300, 0x1faff],",
+      "replacement": "  [0x1f300, 0x1fafe],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-45",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1f300, 0x1faff],",
+      "replacement": "  [0x1f300, 0x1fb00],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-46",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1f300, 0x1faff],",
+      "replacement": "  [0x1f2ff, 0x1faff],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-47",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x1f300, 0x1faff],",
+      "replacement": "  [0x1f301, 0x1faff],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-48",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x20000, 0x3fffd],",
+      "replacement": "  [0x20000, 0x3fffc],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-49",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x20000, 0x3fffd],",
+      "replacement": "  [0x20000, 0x3fffe],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-50",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x20000, 0x3fffd],",
+      "replacement": "  [0x1ffff, 0x3fffd],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-51",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  [0x20000, 0x3fffd],",
+      "replacement": "  [0x20001, 0x3fffd],",
+      "equivalent": null
+    },
+    {
+      "id": "dt-52",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    if (code < first) return 1;\n",
+      "replacement": "",
+      "equivalent": "the ranges are in ascending order, so the line only ends the search early: a code under a range is in no later range"
+    },
+    {
+      "id": "dt-53",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    if (code <= last) return 2;",
+      "replacement": "    if (code < last) return 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-54",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  for (const character of text) units += unitsOf(character);",
+      "replacement": "  for (const character of text.split(\"\")) units += unitsOf(character);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-55",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const line = characters.join(\"\").trim();",
+      "replacement": "const line = characters.join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "dt-56",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (line !== \"\") lines.push(line);",
+      "replacement": "lines.push(line);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-57",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "for (const paragraph of text.split(/\\r\\n?|\\n/)) {",
+      "replacement": "for (const paragraph of text.split(/\\n/)) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-58",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "for (const paragraph of text.split(/\\r\\n?|\\n/)) {",
+      "replacement": "for (const paragraph of text.split(/\\r\\n|\\n/)) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-59",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    if (lines.length > maxLines) break;\n",
+      "replacement": "",
+      "equivalent": "the condition only stops the work early: a line after the limit is removed in each case, so the result is the same"
+    },
+    {
+      "id": "dt-60",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "k < characters.length && lines.length <= maxLines; k++",
+      "replacement": "k < characters.length; k++",
+      "equivalent": "the condition only stops the work early: a line after the limit is removed in each case, so the result is the same"
+    },
+    {
+      "id": "dt-61",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Array.from(paragraph.replace(/\\t/g, \" \").trim());",
+      "replacement": "Array.from(paragraph.trim());",
+      "equivalent": null
+    },
+    {
+      "id": "dt-62",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Array.from(paragraph.replace(/\\t/g, \" \").trim());",
+      "replacement": "paragraph.replace(/\\t/g, \" \").trim().split(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "dt-63",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "      if (units + width > cap) {",
+      "replacement": "      if (units + width >= cap) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-64",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "        if (character === \" \") {\n          add(characters.slice(start, k));\n          start = k + 1;",
+      "replacement": "        if (character === \" \") {\n          add(characters.slice(start, k));\n          start = k;",
+      "equivalent": "the line then starts with the space, the width of the line does not count that space, and the function removes the white space at the ends of each line"
+    },
+    {
+      "id": "dt-65",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "        if (space >= 0) {",
+      "replacement": "        if (space > 0) {",
+      "equivalent": "the function removes the white space at the ends of a paragraph, so the first character is not a space and the index of a space is never 0"
+    },
+    {
+      "id": "dt-66",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "          add(characters.slice(start, space));\n          start = space + 1;\n          units = afterSpace;",
+      "replacement": "          add(characters.slice(start, space));\n          start = space + 1;\n          units = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-67",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "          add(characters.slice(start, space));\n          start = space + 1;",
+      "replacement": "          add(characters.slice(start, space));\n          start = space;",
+      "equivalent": "the line starts with the space of the break, and the function removes the white space at the ends of each line; the width of the line counts from after the space in each case"
+    },
+    {
+      "id": "dt-68",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "          add(characters.slice(start, k));\n          start = k;\n          units = 0;\n        }",
+      "replacement": "          add(characters.slice(start, k));\n          start = k + 1;\n          units = 0;\n        }",
+      "equivalent": null
+    },
+    {
+      "id": "dt-69",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "        }\n        space = -1;\n      }\n      units += width;",
+      "replacement": "        }\n      }\n      units += width;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-70",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "          units = 0;\n          space = -1;\n          continue;",
+      "replacement": "          units = 0;\n          continue;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-71",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "      units += width;\n      if (character === \" \") {",
+      "replacement": "      units += 1;\n      if (character === \" \") {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-72",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "        space = k;\n        afterSpace = 0;",
+      "replacement": "        space = k;\n        afterSpace = 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-73",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "        afterSpace += width;",
+      "replacement": "        afterSpace += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-74",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    add(characters.slice(start));\n",
+      "replacement": "    add(characters.slice(start + 1));\n",
+      "equivalent": null
+    },
+    {
+      "id": "dt-75",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (lines.length <= maxLines) return { lines, cut: false };",
+      "replacement": "if (lines.length < maxLines) return { lines, cut: false };",
+      "equivalent": null
+    },
+    {
+      "id": "dt-76",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  lines.length = maxLines;\n",
+      "replacement": "  lines.length = maxLines + 1;\n",
+      "equivalent": null
+    },
+    {
+      "id": "dt-77",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "for (const character of lines[maxLines - 1]!) {",
+      "replacement": "for (const character of lines[maxLines - 1]!.split(\"\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "dt-78",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (units + width > cap - CUT_MARK.length) break;",
+      "replacement": "if (units + width >= cap - CUT_MARK.length) break;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-79",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (units + width > cap - CUT_MARK.length) break;",
+      "replacement": "if (units + width > cap) break;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-80",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "lines[maxLines - 1] = kept.trimEnd() + CUT_MARK;",
+      "replacement": "lines[maxLines - 1] = kept + CUT_MARK;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-81",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  return { lines, cut: true };",
+      "replacement": "  return { lines, cut: false };",
+      "equivalent": null
+    },
+    {
+      "id": "dt-82",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "return String(Math.round(value * 100) / 100);",
+      "replacement": "return String(Math.round(value));",
+      "equivalent": null
+    },
+    {
+      "id": "dt-83",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    if (wrapped.cut) cut += 1;",
+      "replacement": "    if (wrapped.cut) cut += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-84",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const wrapped = wrapCell(text, cap);",
+      "replacement": "const wrapped = wrapCell(text);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-85",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "first.push(input.label === \"\" ? input.expression : input.label);",
+      "replacement": "first.push(input.label);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-86",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "second.push(input.label === \"\" || input.expression === input.label ? \"\" : input.expression);",
+      "replacement": "second.push(input.label === \"\" ? \"\" : input.expression);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-87",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "second.push(input.label === \"\" || input.expression === input.label ? \"\" : input.expression);",
+      "replacement": "second.push(input.expression === input.label ? \"\" : input.expression);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-88",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "first.push(output.label === \"\" ? output.name : output.label);",
+      "replacement": "first.push(output.label);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-89",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "second.push(output.label === \"\" || output.name === output.label ? \"\" : output.name);",
+      "replacement": "second.push(output.label === \"\" ? \"\" : output.name);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-90",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "second.push(output.label === \"\" || output.name === output.label ? \"\" : output.name);",
+      "replacement": "second.push(output.name === output.label ? \"\" : output.name);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-91",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "first.push(annotation === \"\" ? \"Annotation\" : annotation);",
+      "replacement": "first.push(annotation);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-92",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const twoRows = second.some((text) => text !== \"\");",
+      "replacement": "const twoRows = true;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-93",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const twoRows = second.some((text) => text !== \"\");",
+      "replacement": "const twoRows = false;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-94",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const rows: Cell[][] = [first.map((text) => cell(text, true, true))];",
+      "replacement": "const rows: Cell[][] = [first.map((text) => cell(text, false, true))];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-95",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const rows: Cell[][] = [first.map((text) => cell(text, true, true))];",
+      "replacement": "const rows: Cell[][] = [first.map((text) => cell(text, true, false))];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-96",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (twoRows) rows.push(second.map((text) => cell(text, true, false)));",
+      "replacement": "if (twoRows) rows.push(second.map((text) => cell(text, true, true)));",
+      "equivalent": null
+    },
+    {
+      "id": "dt-97",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (twoRows) rows.push(second.map((text) => cell(text, true, false)));",
+      "replacement": "if (twoRows) rows.push(second.map((text) => cell(text, false, false)));",
+      "equivalent": null
+    },
+    {
+      "id": "dt-98",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "...rule.inputs.map((text) => (text === \"\" ? \"-\" : text)), ...rule.outputs, ...rule.annotations];",
+      "replacement": "...rule.inputs, ...rule.outputs, ...rule.annotations];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-99",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "...rule.inputs.map((text) => (text === \"\" ? \"-\" : text)), ...rule.outputs, ...rule.annotations];",
+      "replacement": "...rule.inputs.map((text) => (text === \"\" ? \"-\" : text)), ...rule.annotations, ...rule.outputs];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-100",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "cell(texts[index] ?? \"\", false, false)));",
+      "replacement": "cell(texts[index] ?? \"\", true, false)));",
+      "equivalent": null
+    },
+    {
+      "id": "dt-101",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Math.max(MIN_UNITS, textUnits(table.policy), String(table.rules.length).length) * UNIT + 2 * PAD_X];",
+      "replacement": "Math.max(MIN_UNITS, String(table.rules.length).length) * UNIT + 2 * PAD_X];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-102",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Math.max(MIN_UNITS, textUnits(table.policy), String(table.rules.length).length) * UNIT + 2 * PAD_X];",
+      "replacement": "Math.max(MIN_UNITS, textUnits(table.policy)) * UNIT + 2 * PAD_X];",
+      "equivalent": null
+    },
+    {
+      "id": "dt-103",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    let units = MIN_UNITS;\n",
+      "replacement": "    let units = 0;\n",
+      "equivalent": null
+    },
+    {
+      "id": "dt-104",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "units = Math.max(units, textUnits(line));",
+      "replacement": "units = Math.max(units, line.length);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-105",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    widths.push(units * UNIT + 2 * PAD_X);",
+      "replacement": "    widths.push(units * UNIT + PAD_X);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-106",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Math.max(1, ...row.map((item) => item.lines.length)) * LINE + 2 * PAD_Y);",
+      "replacement": "Math.max(0, ...row.map((item) => item.lines.length)) * LINE + 2 * PAD_Y);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-107",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Math.max(1, ...row.map((item) => item.lines.length)) * LINE + 2 * PAD_Y);",
+      "replacement": "Math.max(1, ...row.map((item) => item.lines.length)) * LINE + PAD_Y);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-108",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Math.max(CELL_CAP, Math.floor(tableWidth / TITLE_UNIT)));",
+      "replacement": "Math.max(CELL_CAP, Math.ceil(tableWidth / TITLE_UNIT)));",
+      "equivalent": null
+    },
+    {
+      "id": "dt-109",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "Math.max(CELL_CAP, Math.floor(tableWidth / TITLE_UNIT)));",
+      "replacement": "CELL_CAP);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-110",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const title = cell(name, false, true, Math.max(",
+      "replacement": "const title = cell(name.slice(1), false, true, Math.max(",
+      "equivalent": null
+    },
+    {
+      "id": "dt-111",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const titleWidth = Math.max(0, ...title.lines.map(textUnits)) * TITLE_UNIT;",
+      "replacement": "const titleWidth = 0;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-112",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "title.lines.length === 0 ? 0 : title.lines.length * TITLE_LINE + TITLE_GAP;",
+      "replacement": "title.lines.length * TITLE_LINE + TITLE_GAP;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-113",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const width = 2 * MARGIN + Math.max(tableWidth, titleWidth);",
+      "replacement": "const width = 2 * MARGIN + tableWidth;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-114",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const width = 2 * MARGIN + Math.max(tableWidth, titleWidth);",
+      "replacement": "const width = MARGIN + Math.max(tableWidth, titleWidth);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-115",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const height = top + tableHeight + MARGIN;",
+      "replacement": "const height = top + tableHeight;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-116",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const outputsLeft = xs[1 + table.inputs.length]!;",
+      "replacement": "const outputsLeft = xs[table.inputs.length]!;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-117",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const annotationsLeft = xs[1 + table.inputs.length + table.outputs.length]!;",
+      "replacement": "const annotationsLeft = xs[1 + table.inputs.length]!;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-118",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "    if (x1 > x0) out.push(",
+      "replacement": "    if (x1 >= x0) out.push(",
+      "equivalent": null
+    },
+    {
+      "id": "dt-119",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  fill(left, xs[1]!, PLAIN_FILL);",
+      "replacement": "  fill(left, xs[1]!, INPUT_FILL);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-120",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  fill(xs[1]!, outputsLeft, INPUT_FILL);",
+      "replacement": "  fill(xs[1]!, outputsLeft, OUTPUT_FILL);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-121",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  fill(outputsLeft, annotationsLeft, OUTPUT_FILL);",
+      "replacement": "  fill(outputsLeft, annotationsLeft, INPUT_FILL);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-122",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  fill(annotationsLeft, right, PLAIN_FILL);",
+      "replacement": "  fill(annotationsLeft, right, OUTPUT_FILL);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-123",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": ">${escapeXml(value)}</text>`);",
+      "replacement": ">${value}</text>`);",
+      "equivalent": null
+    },
+    {
+      "id": "dt-124",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "MARGIN + TITLE_FONT + 1 + index * TITLE_LINE, line,",
+      "replacement": "MARGIN + TITLE_FONT + 1 + TITLE_LINE, line,",
+      "equivalent": null
+    },
+    {
+      "id": "dt-125",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "(top + headerBottom) / 2 + BASELINE, table.policy,",
+      "replacement": "top + BASELINE, table.policy,",
+      "equivalent": null
+    },
+    {
+      "id": "dt-126",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const number = rowIndex - headerRows + 1;",
+      "replacement": "const number = rowIndex - headerRows;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-127",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "if (number > 0) text(",
+      "replacement": "if (number >= 0) text(",
+      "equivalent": null
+    },
+    {
+      "id": "dt-128",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "const x = item.centered ? (xs[column + 1]! + xs[column + 2]!) / 2 : xs[column + 1]! + PAD_X;",
+      "replacement": "const x = item.centered ? (xs[column + 1]! + xs[column + 2]!) / 2 : xs[column + 1]!;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-129",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "rowTop + PAD_Y + FONT + index * LINE, line, attributes));",
+      "replacement": "rowTop + PAD_Y + FONT + LINE, line, attributes));",
+      "equivalent": null
+    },
+    {
+      "id": "dt-130",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "for (let column = 1; column < xs.length - 1; column++) grid +=",
+      "replacement": "for (let column = 0; column < xs.length - 1; column++) grid +=",
+      "equivalent": null
+    },
+    {
+      "id": "dt-131",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "for (let row = 1; row < ys.length - 1; row++) grid +=",
+      "replacement": "for (let row = 0; row < ys.length - 1; row++) grid +=",
+      "equivalent": null
+    },
+    {
+      "id": "dt-132",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "row < headerRows ? xs[1]! : left)",
+      "replacement": "row <= headerRows ? xs[1]! : left)",
+      "equivalent": null
+    },
+    {
+      "id": "dt-133",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "row < headerRows ? xs[1]! : left)",
+      "replacement": "left)",
+      "equivalent": null
+    },
+    {
+      "id": "dt-134",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  if (grid !== \"\") out.push(",
+      "replacement": "  out.push(",
+      "equivalent": null
+    },
+    {
+      "id": "dt-135",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  if (table.inputs.length > 0) thick +=",
+      "replacement": "  thick +=",
+      "equivalent": null
+    },
+    {
+      "id": "dt-136",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "let thick = `M${fmt(left)} ${fmt(headerBottom)}H${fmt(right)}`;",
+      "replacement": "let thick = `M${fmt(left)} ${fmt(top)}H${fmt(right)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "dt-137",
+      "file": "src/dmn/table.ts",
+      "test": "test/unit/dmn-table.test.ts",
+      "original": "  return { svg: out.join(\"\"), width, height, cut };",
+      "replacement": "  return { svg: out.join(\"\"), width: height, height: width, cut };",
+      "equivalent": null
+    }
+  ]
+}

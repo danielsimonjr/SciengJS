@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A file of the project: DMN 1.1 with the prefix semantic. One decision table with two outputs. -->
+<semantic:definitions xmlns:semantic="http://www.omg.org/spec/DMN/20151101/dmn.xsd" id="dish" name="Dish" namespace="urn:sciengjs:corpus:dish">
+  <semantic:decision id="dish" name="Dish of the day">
+    <semantic:decisionTable>
+      <semantic:input label="Season"><semantic:inputExpression><semantic:text>season</semantic:text></semantic:inputExpression></semantic:input>
+      <semantic:input label="Guests"><semantic:inputExpression><semantic:text>guest count</semantic:text></semantic:inputExpression></semantic:input>
+      <semantic:output label="Dish" name="dish"/>
+      <semantic:output name="drink"/>
+      <semantic:rule>
+        <semantic:inputEntry><semantic:text>"winter"</semantic:text></semantic:inputEntry>
+        <semantic:inputEntry><semantic:text>&lt;= 8</semantic:text></semantic:inputEntry>
+        <semantic:outputEntry><semantic:text>"roast"</semantic:text></semantic:outputEntry>
+        <semantic:outputEntry><semantic:text>"tea"</semantic:text></semantic:outputEntry>
+      </semantic:rule>
+      <semantic:rule>
+        <semantic:inputEntry><semantic:text>"summer"</semantic:text></semantic:inputEntry>
+        <semantic:inputEntry><semantic:text/></semantic:inputEntry>
+        <semantic:outputEntry><semantic:text>"salad"</semantic:text></semantic:outputEntry>
+        <semantic:outputEntry><semantic:text><![CDATA["water" + " & ice"]]></semantic:text></semantic:outputEntry>
+      </semantic:rule>
+    </semantic:decisionTable>
+  </semantic:decision>
+</semantic:definitions>
