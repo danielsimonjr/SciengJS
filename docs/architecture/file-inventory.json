@@ -1,11 +1,11 @@
 {
-  "totalFiles": 936,
+  "totalFiles": 937,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 362,
     "test-only": 0,
     "orphan": 7,
-    "test": 519,
+    "test": 520,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 48,
     "src": 369,
-    "tests": 519
+    "tests": 520
   },
   "byPackage": {
-    "(root)": 574,
+    "(root)": 575,
     "@danielsimonjr/sciengjs": 362
   },
   "files": [
@@ -908,7 +908,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 135
+      "loc": 149
     },
     {
       "file": "src/graph/image.ts",
@@ -4724,6 +4724,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 100
+    },
+    {
+      "file": "test/unit/graph-nop-state.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 28
     },
     {
       "file": "test/unit/graph-png.test.ts",

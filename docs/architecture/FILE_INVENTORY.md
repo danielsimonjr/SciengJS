@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 936
+**Total files**: 937
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 362 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 519 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 520 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **936** | |
+| **Total** | **937** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 369 |
-| `tests` | 519 |
+| `tests` | 520 |
 | `tools` | 48 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 574 |
+| `(root)` | 575 |
 | `@danielsimonjr/sciengjs` | 362 |
 
 ## All files
@@ -170,7 +170,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/graph/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
 | `src/graph/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/graph/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 14 |
-| `src/graph/dot.ts` | @danielsimonjr/sciengjs | src | build-entry | 135 |
+| `src/graph/dot.ts` | @danielsimonjr/sciengjs | src | build-entry | 149 |
 | `src/graph/image.ts` | @danielsimonjr/sciengjs | src | build-entry | 290 |
 | `src/graph/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 4 |
 | `src/graph/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 121 |
@@ -716,6 +716,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/graph-image.test.ts` | (root) | tests | test | 163 |
 | `test/unit/graph-large.test.ts` | (root) | tests | test | 27 |
 | `test/unit/graph-network.test.ts` | (root) | tests | test | 100 |
+| `test/unit/graph-nop-state.test.ts` | (root) | tests | test | 28 |
 | `test/unit/graph-png.test.ts` | (root) | tests | test | 224 |
 | `test/unit/graph-registry.test.ts` | (root) | tests | test | 34 |
 | `test/unit/graph-svg-backend.test.ts` | (root) | tests | test | 55 |

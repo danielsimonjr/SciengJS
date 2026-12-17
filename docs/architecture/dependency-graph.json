@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 936,
+    "totalFiles": 937,
     "totalModules": 3,
     "totalExports": 2980
   },
@@ -28108,6 +28108,24 @@
         ],
         "exports": []
       },
+      "test/unit/graph-nop-state.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "checkDot",
+              "dotToGraph",
+              "dotToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/graph-png.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -38408,10 +38426,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 936,
-    "totalSourceFiles": 936,
+    "totalTypeScriptFiles": 937,
+    "totalSourceFiles": 937,
     "totalModules": 3,
-    "totalLinesOfCode": 137242,
+    "totalLinesOfCode": 137284,
     "totalExports": 2980,
     "entryRoots": 361,
     "reachableFiles": 362,
