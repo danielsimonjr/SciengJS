@@ -69,6 +69,12 @@ describe("the secrets and the write permissions", () => {
     expect(holder[0].text).toContain("npm publish");
   });
 
+  test("only the publish job names a deployment environment, and the environment is npm", () => {
+    // The owner can keep the secret NPM in the environment npm, with a deployment rule for the tags v*.
+    expect(jobs.filter((name) => /^ {4}environment:/m.test(job(name)))).toEqual(["publish"]);
+    expect(job("publish").split("\n")).toContain("    environment: npm");
+  });
+
   test("only the publish job requests an OIDC token, and only the release job can write the contents", () => {
     expect(jobs.filter((name) => /id-token: write/.test(job(name)))).toEqual(["publish"]);
     expect(jobs.filter((name) => /contents: write/.test(job(name)))).toEqual(["github-release"]);
