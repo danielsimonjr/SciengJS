@@ -1,10 +1,10 @@
 {
-  "totalFiles": 937,
+  "totalFiles": 948,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 362,
     "test-only": 0,
-    "orphan": 7,
+    "orphan": 18,
     "test": 520,
     "tool": 48,
     "config": 0,
@@ -13,11 +13,11 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 369,
+    "src": 380,
     "tests": 520
   },
   "byPackage": {
-    "(root)": 575,
+    "(root)": 586,
     "@danielsimonjr/sciengjs": 362
   },
   "files": [
@@ -6579,6 +6579,83 @@
       "area": "src",
       "disposition": "orphan",
       "loc": 912
+    },
+    {
+      "file": "trials/t7-universal-fit/check.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 163
+    },
+    {
+      "file": "trials/t7-universal-fit/core.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 265
+    },
+    {
+      "file": "trials/t7-universal-fit/gen-cad.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 14
+    },
+    {
+      "file": "trials/t7-universal-fit/gen-opts.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 33
+    },
+    {
+      "file": "trials/t7-universal-fit/gen.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 62
+    },
+    {
+      "file": "trials/t7-universal-fit/keys.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 12
+    },
+    {
+      "file": "trials/t7-universal-fit/mappings.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 554
+    },
+    {
+      "file": "trials/t7-universal-fit/sanity.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 46
+    },
+    {
+      "file": "trials/t7-universal-fit/stats.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 29
+    },
+    {
+      "file": "trials/t7-universal-fit/v.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 14
+    },
+    {
+      "file": "trials/t7-universal-fit/vocab.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 133
     }
   ],
   "skippedLinks": [],

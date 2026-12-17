@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 368 |
+| Total Source Files | 379 |
 | Total Test Files | 385 |
 | Source Files with Tests | 290 |
-| Source Files without Tests | 78 |
-| Coverage (raw, direct-import) | **78.8%** |
+| Source Files without Tests | 89 |
+| Coverage (raw, direct-import) | **76.5%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 78 source files are not directly imported by any test file:
+The following 89 source files are not directly imported by any test file:
 
 ### bpmn/
 
@@ -186,6 +186,20 @@ The following 78 source files are not directly imported by any test file:
 
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
+
+### t7-universal-fit/
+
+- `trials/t7-universal-fit/check.ts`
+- `trials/t7-universal-fit/core.ts`
+- `trials/t7-universal-fit/gen-cad.ts`
+- `trials/t7-universal-fit/gen-opts.ts`
+- `trials/t7-universal-fit/gen.ts`
+- `trials/t7-universal-fit/keys.ts`
+- `trials/t7-universal-fit/mappings.ts`
+- `trials/t7-universal-fit/sanity.ts`
+- `trials/t7-universal-fit/stats.ts`
+- `trials/t7-universal-fit/v.ts`
+- `trials/t7-universal-fit/vocab.ts`
 
 ---
 

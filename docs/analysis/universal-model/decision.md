@@ -168,6 +168,32 @@ The research found these points in the code. Each point is independent of the mo
 - The `gpx` reader drops the time and the elevation of each point and gives no warning (`src/geojson/gpx.ts`). The design leaves the elevation out of the `json` output by intent, but names no warning. The `wkt` reader gives a warning when it drops an extra ordinate.
 - Three schemas hold request options in the content: `map.projection`, `graph.diagram` and `waveform.window`.
 
+## Changes from the fit check
+
+The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 current schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The changes are proposals. The owner decides each one before phase P1.
+
+| No. | Change | Kind | Recommendation of the lead |
+|---|---|---|---|
+| 1 | `ends` becomes a field of each relation kind. Each end can have properties. | Core | Accept. Also permit a typed reference value in a property, for example a trace that names its axes. The validator checks that each reference names an element. |
+| 2 | `id` is a handle of the document. The identifier of the source is a property `key`. | Core | Accept. |
+| 3 | An array form with no values, for data that the engine does not read. | Core | Accept. The same form serves a lazy read of the container form. |
+| 4 | A field `derived` on the node lists the derived properties. A whole element can be derived. | Core | Accept, with `derived: true` for a whole element. |
+| 5 | An array has an optional unit. | Core | Accept. |
+| 6 | An inline 64-bit whole number is a decimal text. `NaN`, `Infinity` and `-Infinity` are texts. | Rule | Accept. |
+| 7 | An array has an optional validity mask. The closed list of data types has `string` and `bool`. | Core | Accept. |
+| 8 | In a position, only the start line is necessary. | Core | Accept. |
+| 9 | An axis is in scope in the subtree of its parent. A small vector can use a local dimension name. Axes and tables are core forms with core checks. | Core | Accept. |
+| 10 | The request part holds each option that changes the content. | Rule | Accept. This change needs the engine to write three options that it does not write now: `decision` of DMN, `signals` of VCD and `root` of SysML. |
+| 11 | An open slot declares the type of its values. | Rule | Accept. A reader keeps the value type of GraphML and GEXF when the source gives one. |
+| 12 | `chart` becomes a base vocabulary: figure, axis and trace. | Rule | Accept. Five input types use the words. |
+| 13 | The `unit` vocabulary defines units with a factor. A unit or a frame can apply to a whole subtree. | Core | Accept. The frame also holds the FRM concept of the concept matrix. |
+
+No current schema holds some parts of the core, so the check did not test them:
+
+- levels and lowering;
+- the container form and its chunk checks;
+- loss records, embedded sources, and definition with use. Phase P1 must test each one with the prototype on the varied set.
+
 ## Next step
 
-The owner accepted this record. A fit check now tests the core against the 13 current schemas, with a lossless return for each one. The result goes into `fit-check.md`. Then phase P1 starts with the design of the core in the design file, in its own commit.
+The owner accepted this record. The fit check passed with 13 proposed changes. The owner decides each change. Then phase P1 starts with the design of the core in the design file, in its own commit.

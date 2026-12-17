@@ -27,11 +27,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 4 |
+| **TRUE_DUPLICATE** (actionable) | 7 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 4 |
+| _Total flagged names_ | 7 |
 
 ## Runtime duplicates
 
@@ -66,6 +66,9 @@ _None._
 | Name | Category | Defining files (package, public?, sub-tag) | Canonical hint |
 | --- | --- | --- | --- |
 | `Box` | interface | `src/dxf/draw.ts` (unknown, public, PLAIN)<br>`src/mesh/section-index.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `CheckResult` | interface | `src/types.ts` (unknown, public, PLAIN)<br>`trials/t7-universal-fit/core.ts` (unknown, internal, PLAIN) | `src/types.ts` |
+| `End` | interface | `src/sysml/parse.ts` (unknown, public, PLAIN)<br>`trials/t7-universal-fit/core.ts` (unknown, internal, PLAIN) | `src/sysml/parse.ts` |
+| `Point` | interface+type | `src/wavedrom/overlay.ts` (unknown, public, PLAIN)<br>`trials/t7-universal-fit/core.ts` (unknown, internal, PLAIN) | `src/wavedrom/overlay.ts` |
 | `SolidNode` | interface+type | `src/mesh/cad-document.ts` (unknown, public, PLAIN)<br>`src/structure/types.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `Token` | interface | `src/modelica/tokens.ts` (unknown, public, PLAIN)<br>`src/sysml/tokens.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `TokenKind` | type | `src/modelica/tokens.ts` (unknown, public, PLAIN)<br>`src/sysml/tokens.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |

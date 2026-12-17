@@ -7,11 +7,11 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 139,
+    "unusedExportCount": 150,
     "unreferencedAnywhereCount": 6,
-    "referencedInModuleCount": 133,
+    "referencedInModuleCount": 144,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 8
+    "noImporterFileCount": 15
   },
   "unreferencedAnywhere": {
     "src/check/backend.ts": [
@@ -354,6 +354,19 @@
     ],
     "src/worker/thrown.ts": [
       "MAX_THROWN_TEXT"
+    ],
+    "trials/t7-universal-fit/core.ts": [
+      "CheckResult",
+      "DOC_FIELDS",
+      "DTYPES",
+      "KindDef",
+      "Loss",
+      "NODE_FIELDS",
+      "OpaqueField",
+      "Point",
+      "Position",
+      "Scalar",
+      "VType"
     ]
   },
   "unclassifiedExports": {},
@@ -365,6 +378,13 @@
     "trials/t2-mesh/measure.mjs",
     "trials/t3-tex/shim/index.cjs",
     "trials/t4-browser/assets/pinned.js",
-    "trials/t4-browser/measure.mjs"
+    "trials/t4-browser/measure.mjs",
+    "trials/t7-universal-fit/gen-cad.ts",
+    "trials/t7-universal-fit/gen-opts.ts",
+    "trials/t7-universal-fit/gen.ts",
+    "trials/t7-universal-fit/keys.ts",
+    "trials/t7-universal-fit/sanity.ts",
+    "trials/t7-universal-fit/stats.ts",
+    "trials/t7-universal-fit/v.ts"
   ]
 }

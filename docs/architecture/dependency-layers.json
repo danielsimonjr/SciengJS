@@ -20594,6 +20594,389 @@
         "workspaceDependencies": [],
         "exports": []
       }
+    },
+    "trials/t7-universal-fit": {
+      "trials/t7-universal-fit/check.ts": {
+        "description": "The fit check: for each sample, toCore, the strict validator, fromCore, the lossless return and the \"no cheating\" walk.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync",
+              "writeFileSync"
+            ]
+          },
+          {
+            "module": "util",
+            "imports": [
+              "isDeepStrictEqual"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "./core.ts",
+            "imports": [
+              "validate",
+              "isArray",
+              "isQuantity",
+              "isOpaque",
+              "CoreDoc",
+              "CoreNode",
+              "End"
+            ]
+          },
+          {
+            "file": "./mappings.ts",
+            "imports": [
+              "MAPPINGS",
+              "schemaOf"
+            ]
+          },
+          {
+            "file": "./vocab.ts",
+            "imports": [
+              "VOCABS"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "noCheating"
+        ],
+        "functions": [
+          "noCheating"
+        ]
+      },
+      "trials/t7-universal-fit/core.ts": {
+        "description": "An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "DTYPES",
+          "NODE_FIELDS",
+          "DOC_FIELDS",
+          "isQuantity",
+          "isArray",
+          "isOpaque",
+          "validate"
+        ],
+        "interfaces": [
+          "Quantity",
+          "InlineArray",
+          "OpaqueField",
+          "End",
+          "Point",
+          "Position",
+          "CoreNode",
+          "Loss",
+          "CoreDoc",
+          "KindDef",
+          "VocabDef",
+          "CheckResult"
+        ],
+        "functions": [
+          "isQuantity",
+          "isArray",
+          "isOpaque",
+          "validate"
+        ],
+        "constants": [
+          "DTYPES",
+          "NODE_FIELDS",
+          "DOC_FIELDS"
+        ]
+      },
+      "trials/t7-universal-fit/gen-cad.ts": {
+        "description": "gen-cad module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readdirSync",
+              "readFileSync",
+              "writeFileSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../../src/index.ts",
+            "imports": [
+              "render"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/gen-opts.ts": {
+        "description": "Adds samples that use request options of the json pairs.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync",
+              "writeFileSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../../src/index.ts",
+            "imports": [
+              "render"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/gen.ts": {
+        "description": "Generates real json outputs of the engine from the corpus.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readdirSync",
+              "readFileSync",
+              "writeFileSync"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "join",
+              "basename"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../../src/index.ts",
+            "imports": [
+              "render"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/keys.ts": {
+        "description": "keys module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readdirSync",
+              "readFileSync"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/mappings.ts": {
+        "description": "toCore and fromCore for each of the 13 schemas of the json output.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "./core.ts",
+            "imports": [
+              "CoreDoc",
+              "CoreNode",
+              "DType",
+              "End",
+              "InlineArray",
+              "Quantity",
+              "Value"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./core.ts",
+            "imports": [
+              "isArray",
+              "isQuantity"
+            ]
+          },
+          {
+            "file": "./vocab.ts",
+            "imports": [
+              "VOCABS"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAPPINGS",
+          "schemaOf"
+        ],
+        "functions": [
+          "schemaOf"
+        ],
+        "constants": [
+          "MAPPINGS"
+        ]
+      },
+      "trials/t7-universal-fit/sanity.ts": {
+        "description": "Negative controls: each mutation must make at least one check fail.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync"
+            ]
+          },
+          {
+            "module": "util",
+            "imports": [
+              "isDeepStrictEqual"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "./core.ts",
+            "imports": [
+              "validate"
+            ]
+          },
+          {
+            "file": "./mappings.ts",
+            "imports": [
+              "MAPPINGS"
+            ]
+          },
+          {
+            "file": "./vocab.ts",
+            "imports": [
+              "VOCABS"
+            ]
+          },
+          {
+            "file": "./check.ts",
+            "imports": [
+              "noCheating"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/stats.ts": {
+        "description": "stats module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync",
+              "readdirSync"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/v.ts": {
+        "description": "v module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          },
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync",
+              "readdirSync"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/vocab.ts": {
+        "description": "The vocabularies of the fit check, as data. `base: true` marks the shared base vocabularies of the decision record.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./core.ts",
+            "imports": [
+              "VocabDef"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "VOCABS"
+        ],
+        "constants": [
+          "VOCABS"
+        ]
+      }
     }
   },
   "cyclicComponents": {
@@ -21182,6 +21565,22 @@
       "files": [
         "trials/t4-browser/assets/pinned.js",
         "trials/t4-browser/measure.mjs"
+      ]
+    },
+    {
+      "name": "Trials/t7-universal-fit",
+      "files": [
+        "trials/t7-universal-fit/check.ts",
+        "trials/t7-universal-fit/core.ts",
+        "trials/t7-universal-fit/gen-cad.ts",
+        "trials/t7-universal-fit/gen-opts.ts",
+        "trials/t7-universal-fit/gen.ts",
+        "trials/t7-universal-fit/keys.ts",
+        "trials/t7-universal-fit/mappings.ts",
+        "trials/t7-universal-fit/sanity.ts",
+        "trials/t7-universal-fit/stats.ts",
+        "trials/t7-universal-fit/v.ts",
+        "trials/t7-universal-fit/vocab.ts"
       ]
     }
   ]
