@@ -25,7 +25,8 @@
         "mermaid",
         "sysml",
         "graphml",
-        "gexf"
+        "gexf",
+        "scxml"
       ]
     },
     "name": {

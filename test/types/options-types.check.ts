@@ -81,6 +81,11 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "geojson", source: "", format: "json", options: { graticule: true } });
   // @ts-expect-error geojson:svg takes no scale
   void render({ type: "geojson", source: "", format: "svg", options: { scale: 2 } });
+  // scxml
+  void render({ type: "scxml", source: "", format: "png", options: { scale: 2 } });
+  void render({ type: "scxml", source: "", format: "json" });
+  // @ts-expect-error the svg pair takes no scale
+  void render({ type: "scxml", source: "", format: "svg", options: { scale: 2 } });
   // vcd
   void render({ type: "vcd", source: "", format: "svg", options: { signals: "a,b", from: 0, to: 10, step: 2 } });
   void render({ type: "vcd", source: "", format: "png", options: { signals: "a", scale: 2 } });

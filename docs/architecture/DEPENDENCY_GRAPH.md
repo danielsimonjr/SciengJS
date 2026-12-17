@@ -32,22 +32,23 @@ This document provides a comprehensive dependency graph of all files, components
 18. [Newick Dependencies](#newick-dependencies)
 19. [Plot Dependencies](#plot-dependencies)
 20. [Raster Dependencies](#raster-dependencies)
-21. [Structure Dependencies](#structure-dependencies)
-22. [Svg Dependencies](#svg-dependencies)
-23. [Sysml Dependencies](#sysml-dependencies)
-24. [Tex Dependencies](#tex-dependencies)
-25. [Vcd Dependencies](#vcd-dependencies)
-26. [Wavedrom Dependencies](#wavedrom-dependencies)
-27. [Worker Dependencies](#worker-dependencies)
-28. [Xml Dependencies](#xml-dependencies)
-29. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-30. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-31. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-32. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-33. [Dependency Matrix](#dependency-matrix)
-34. [Circular Dependency Analysis](#circular-dependency-analysis)
-35. [Visual Dependency Graph](#visual-dependency-graph)
-36. [Summary Statistics](#summary-statistics)
+21. [Scxml Dependencies](#scxml-dependencies)
+22. [Structure Dependencies](#structure-dependencies)
+23. [Svg Dependencies](#svg-dependencies)
+24. [Sysml Dependencies](#sysml-dependencies)
+25. [Tex Dependencies](#tex-dependencies)
+26. [Vcd Dependencies](#vcd-dependencies)
+27. [Wavedrom Dependencies](#wavedrom-dependencies)
+28. [Worker Dependencies](#worker-dependencies)
+29. [Xml Dependencies](#xml-dependencies)
+30. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+31. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+32. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+33. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+34. [Dependency Matrix](#dependency-matrix)
+35. [Circular Dependency Analysis](#circular-dependency-analysis)
+36. [Visual Dependency Graph](#visual-dependency-graph)
+37. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -75,6 +76,7 @@ The codebase is organized into the following modules:
 - **newick**: 8 files
 - **plot**: 14 files
 - **raster**: 2 files
+- **scxml**: 9 files
 - **structure**: 3 files
 - **svg**: 1 file
 - **sysml**: 10 files
@@ -511,6 +513,7 @@ The codebase is organized into the following modules:
 | `../wavedrom/backend-svg.ts` | `*` | Import |
 | `../vcd/backend-svg.ts` | `*` | Import |
 | `../bpmn/backend-svg.ts` | `*` | Import |
+| `../scxml/backend-svg.ts` | `*` | Import |
 | `../newick/backend-svg.ts` | `*` | Import |
 | `../dmn/backend-svg.ts` | `*` | Import |
 | `../math/backend-mathml-svg.ts` | `*` | Import |
@@ -820,6 +823,7 @@ The codebase is organized into the following modules:
 | `../plot/jcamp.ts` | `*` | Import |
 | `../sysml/parse.ts` | `*` | Import |
 | `../bpmn/model.ts` | `*` | Import |
+| `../scxml/model.ts` | `*` | Import |
 | `../plot/touchstone.ts` | `*` | Import |
 | `../geojson/reader.ts` | `*` | Import |
 | `../newick/reader.ts` | `*` | Import |
@@ -3755,6 +3759,152 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="scxml-dependencies"></a>
+
+## Scxml Dependencies
+
+### `src/scxml/backend-json.ts` - Renders one SCXML source to json: the graph schema, with the states, the initial nodes, the transitions and the
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `sourceText` | Import |
+| `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./model.ts` | `readScxml` | Import |
+| `./structure.ts` | `scxmlToGraph` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/scxml/backend-pdf.ts` - backend-pdf module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderScxmlSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/scxml/backend-png.ts` - Renders one SCXML source to PNG: the SVG of the chart, then the raster stage. The option scale multiplies the pixel
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/backend-png.ts` | `renderSvgStageToPng` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./render.ts` | `renderScxmlSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/scxml/backend-svg.ts` - backend-svg module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `../graph/text.ts` | `sourceText` | Import |
+| `./render.ts` | `renderScxmlSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/scxml/dot.ts` - The DOT writer of the SCXML stage. Each identifier of the DOT text is a number of the engine. Each id and each label
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/text.ts` | `escapeDot` | Import |
+| `./model.ts` | `ScxmlModel, ScxmlState` | Import (type-only) |
+
+**Exports:**
+- Functions: `transitionLabel`, `scxmlToDot`
+- Constants: `ENTRY_ROW`, `EXIT_ROW`
+
+---
+
+### `src/scxml/index.ts` - The public surface of the SCXML stage. The surface holds the mapper of the State Chart XML subset, the DOT writer,
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./model.ts` | `readScxml, MAX_SCXML_ARROWS, MAX_SCXML_ID, MAX_SCXML_LABEL, MAX_SCXML_STATES, SCXML_NAMESPACE, ScxmlModel, ScxmlState, ScxmlStateKind, ScxmlTransition` | Re-export |
+| `./dot.ts` | `scxmlToDot, transitionLabel, ENTRY_ROW, EXIT_ROW` | Re-export |
+| `./structure.ts` | `scxmlToGraph, CHART_INITIAL` | Re-export |
+| `./render.ts` | `renderScxmlSvg, ScxmlSvg` | Re-export |
+
+**Exports:**
+- Re-exports:
+
+  ```text
+  readScxml, MAX_SCXML_ARROWS, MAX_SCXML_ID, MAX_SCXML_LABEL, MAX_SCXML_STATES, SCXML_NAMESPACE,
+  ScxmlModel, ScxmlState, ScxmlStateKind, ScxmlTransition, scxmlToDot, transitionLabel, ENTRY_ROW,
+  EXIT_ROW, scxmlToGraph, CHART_INITIAL, renderScxmlSvg, ScxmlSvg
+  ```
+
+
+---
+
+### `src/scxml/model.ts` - The SCXML mapper. It reads the tree of the XML reader and gives the model of one state chart: the states with their
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, RenderError` | Import |
+| `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
+
+**Exports:**
+- Interfaces: `ScxmlState`, `ScxmlTransition`, `ScxmlModel`
+- Types: `ScxmlStateKind`
+- Functions: `readScxml`
+- Constants: `SCXML_NAMESPACE`, `MAX_SCXML_STATES`, `MAX_SCXML_ARROWS`, `MAX_SCXML_ID`, `MAX_SCXML_LABEL`
+
+---
+
+### `src/scxml/render.ts` - Renders one SCXML source to SVG: the XML reader, the mapper, the DOT writer, then the graph stage with its
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../graph/dot.ts` | `dotToSvg` | Import |
+| `./dot.ts` | `scxmlToDot` | Import |
+| `./model.ts` | `readScxml` | Import |
+
+**Exports:**
+- Interfaces: `ScxmlSvg`
+- Functions: `renderScxmlSvg`
+
+---
+
+### `src/scxml/structure.ts` - The graph of a state chart. Each state is a node, and each initial dot is a node of the kind `initial`. Each state
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../structure/types.ts` | `STRUCTURE_VERSION, GraphEdge, GraphGroup, GraphNode, GraphStructure` | Import |
+| `./dot.ts` | `transitionLabel` | Import |
+| `./model.ts` | `ScxmlModel, ScxmlState` | Import (type-only) |
+
+**Exports:**
+- Functions: `scxmlToGraph`
+- Constants: `CHART_INITIAL`
+
+---
+
 <a id="structure-dependencies"></a>
 
 ## Structure Dependencies
@@ -4804,36 +4954,36 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 121 files |
-| `src/worker/protocol` | 4 files | 85 files |
-| `src/graph/text` | 1 file | 52 files |
+| `src/errors` | 0 files | 122 files |
+| `src/worker/protocol` | 4 files | 89 files |
+| `src/graph/text` | 1 file | 57 files |
 | `src/svg/safe` | 1 file | 32 files |
-| `src/check/stages` | 28 files | 2 files |
-| `src/mermaid/browser` | 6 files | 19 files |
+| `src/check/stages` | 29 files | 2 files |
+| `src/mermaid/browser` | 6 files | 20 files |
 | `src/options` | 12 files | 13 files |
-| `src/browser/backend-svg-image` | 23 files | 0 files |
-| `src/graph/backend-png` | 8 files | 15 files |
+| `src/browser/backend-svg-image` | 24 files | 0 files |
+| `src/graph/backend-png` | 8 files | 16 files |
 | `src/browser/render` | 12 files | 8 files |
 | `src/mesh/backend-glb` | 8 files | 12 files |
+| `src/graph/dot` | 5 files | 13 files |
 | `src/browser/input` | 1 file | 16 files |
-| `src/graph/dot` | 5 files | 12 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
+| `src/structure/types` | 0 files | 16 files |
 | `src/mermaid/common` | 3 files | 12 files |
 | `src/mesh/index` | 15 files | 0 files |
 | `src/nesting` | 1 file | 14 files |
-| `src/structure/types` | 0 files | 15 files |
+| `src/structure/write` | 3 files | 12 files |
 | `src/math/source` | 6 files | 8 files |
-| `src/structure/write` | 3 files | 11 files |
 | `src/mesh/read` | 3 files | 10 files |
 | `src/network/render` | 7 files | 6 files |
 | `src/types` | 3 files | 10 files |
+| `src/xml/strict` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/dmn/render` | 8 files | 4 files |
 | `src/markdown/blocks` | 11 files | 1 file |
 | `src/plot/backend-svg` | 6 files | 6 files |
 | `src/tex/index` | 12 files | 0 files |
-| `src/xml/strict` | 3 files | 9 files |
 | `src/geojson/render` | 6 files | 5 files |
 | `src/markdown/document` | 9 files | 2 files |
 | `src/mermaid/render` | 7 files | 4 files |
@@ -5083,143 +5233,156 @@ graph TD
         N156[warnings]
     end
 
+    subgraph Scxml
+        N157[backend-json]
+        N158[backend-pdf]
+        N159[backend-png]
+        N160[backend-svg]
+        N161[dot]
+        N162[index]
+        N163[model]
+        N164[render]
+        N165[structure]
+    end
+
     subgraph Structure
-        N157[schemas]
-        N158[types]
-        N159[write]
+        N166[schemas]
+        N167[types]
+        N168[write]
     end
 
     subgraph Svg
-        N160[safe]
+        N169[safe]
     end
 
     subgraph Sysml
-        N161[backend-json]
-        N162[backend-pdf]
-        N163[backend-png]
-        N164[backend-svg]
-        N165[index]
-        N166[parse]
-        N167[render]
-        N168[structure]
-        N169[tokens]
-        N170[views]
-    end
-
-    subgraph Tex
+        N170[backend-json]
         N171[backend-pdf]
         N172[backend-png]
         N173[backend-svg]
-        N174[bundles]
-        N175[detect]
-        N176[dvi]
-        N177[fontmap]
-        N178[host]
-        N179[index]
-        N180[preamble]
-        N181[...8 more]
+        N174[index]
+        N175[parse]
+        N176[render]
+        N177[structure]
+        N178[tokens]
+        N179[views]
+    end
+
+    subgraph Tex
+        N180[backend-pdf]
+        N181[backend-png]
+        N182[backend-svg]
+        N183[bundles]
+        N184[detect]
+        N185[dvi]
+        N186[fontmap]
+        N187[host]
+        N188[index]
+        N189[preamble]
+        N190[...8 more]
     end
 
     subgraph Vcd
-        N182[backend-json]
-        N183[backend-pdf]
-        N184[backend-png]
-        N185[backend-svg]
-        N186[index]
-        N187[reader]
-        N188[render]
-        N189[sample]
-        N190[structure]
-    end
-
-    subgraph Wavedrom
-        N191[annotations]
+        N191[backend-json]
         N192[backend-pdf]
         N193[backend-png]
         N194[backend-svg]
-        N195[draw]
-        N196[index]
-        N197[overlay]
-        N198[reader]
-        N199[render]
+        N195[index]
+        N196[reader]
+        N197[render]
+        N198[sample]
+        N199[structure]
+    end
+
+    subgraph Wavedrom
+        N200[annotations]
+        N201[backend-pdf]
+        N202[backend-png]
+        N203[backend-svg]
+        N204[draw]
+        N205[index]
+        N206[overlay]
+        N207[reader]
+        N208[render]
     end
 
     subgraph Worker
-        N200[entry]
-        N201[heap-flags]
-        N202[protocol]
-        N203[run]
-        N204[thrown]
-        N205[wasm-limit]
+        N209[entry]
+        N210[heap-flags]
+        N211[protocol]
+        N212[run]
+        N213[thrown]
+        N214[wasm-limit]
     end
 
     subgraph Xml
-        N206[strict]
+        N215[strict]
     end
 
     subgraph Trials/t1-graph
-        N207[compare-layout.mjs]
-        N208[make-sources.mjs]
-        N209[measure.mjs]
+        N216[compare-layout.mjs]
+        N217[make-sources.mjs]
+        N218[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N210[measure.mjs]
+        N219[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N211[index.cjs]
+        N220[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N212[pinned.js]
-        N213[measure.mjs]
+        N221[pinned.js]
+        N222[measure.mjs]
     end
 
     N0 --> N5
     N11 --> N107
     N11 --> N76
-    N11 --> N202
+    N11 --> N211
     N11 --> N17
     N12 --> N70
     N12 --> N76
-    N12 --> N202
+    N12 --> N211
     N12 --> N17
-    N13 --> N202
+    N13 --> N211
     N13 --> N76
     N13 --> N17
     N14 --> N76
     N14 --> N16
-    N15 --> N206
+    N15 --> N215
     N15 --> N16
     N15 --> N14
     N15 --> N17
     N16 --> N5
-    N16 --> N206
+    N16 --> N215
     N17 --> N72
     N17 --> N14
     N17 --> N16
-    N18 --> N202
+    N18 --> N211
     N18 --> N25
-    N19 --> N202
+    N19 --> N211
     N19 --> N25
     N20 --> N70
     N20 --> N76
     N20 --> N5
     N20 --> N107
     N20 --> N109
-    N20 --> N202
+    N20 --> N211
     N20 --> N25
     N20 --> N71
     N20 --> N106
     N20 --> N98
-    N20 --> N173
+    N20 --> N182
     N20 --> N148
     N20 --> N34
-    N20 --> N164
+    N20 --> N173
+    N20 --> N203
     N20 --> N194
-    N20 --> N185
     N20 --> N13
+    N20 --> N160
     N20 --> N139
     N20 --> N42
     N20 --> N94
@@ -5231,7 +5394,7 @@ graph TD
     N24 --> N21
     N24 --> N23
     N25 --> N5
-    N29 --> N202
+    N29 --> N211
     N29 --> N30
     N30 --> N5
     N30 --> N4
@@ -5242,15 +5405,14 @@ graph TD
     N30 --> N152
     N30 --> N38
     N30 --> N151
-    N30 --> N166
+    N30 --> N175
     N30 --> N16
+    N30 --> N163
     N30 --> N66
     N30 --> N142
+    N30 --> N207
+    N30 --> N196
     N30 --> N198
-    N30 --> N187
-    N30 --> N189
-    N30 --> N45
-    N30 --> N133
 ```
 
 ---
@@ -5260,17 +5422,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 738 |
-| Subsystems | 31 |
-| Total Lines of Code | 101995 |
-| Total Exports | 2135 |
-| Total Re-exports | 571 |
+| Total Source Files | 753 |
+| Subsystems | 32 |
+| Total Lines of Code | 103771 |
+| Total Exports | 2175 |
+| Total Re-exports | 589 |
 | Total Classes | 13 |
-| Total Interfaces | 354 |
-| Total Functions | 810 |
+| Total Interfaces | 358 |
+| Total Functions | 819 |
 | Total Type Guards | 14 |
 | Total Enums | 0 |
-| Type-only Imports | 272 |
+| Type-only Imports | 279 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 1 |
 | Files in Runtime Cycles | 0 |

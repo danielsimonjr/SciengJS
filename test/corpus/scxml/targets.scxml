@@ -1,0 +1,37 @@
+<!-- Transitions with two targets, with no target, and between a state and a state inside it. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" xmlns:tool="urn:sciengjs:corpus:tool" version="1.0" name="Targets &amp; &quot;loops&quot;">
+  <script>setup();</script>
+  <tool:layout x="10" y="20"/>
+  <state id="wait">
+    <transition event="go" target="left1 right2"/>
+    <transition event="tick" cond="count &lt; 10"/>
+    <transition cond="ready"/>
+    <transition target="work"/>
+    <invoke type="scxml" src="file:///etc/hostname"/>
+  </state>
+  <parallel id="work">
+    <state id="left">
+      <state id="left1">
+        <transition event="next" target="left2" type="internal"/>
+      </state>
+      <state id="left2">
+        <transition event="up" target="left"/>
+      </state>
+      <transition event="reset" target="left1" type="external"/>
+      <transition event="log"/>
+    </state>
+    <state id="right" initial="right1 right2">
+      <state id="right1"/>
+      <state id="right2"/>
+      <transition event="again" target="right"/>
+    </state>
+    <transition event="abort" target="wait"/>
+    <transition event="both" target="left right"/>
+    <final id="never"/>
+    <final id="never2"/>
+  </parallel>
+  <state>
+    <transition event="back" target="wait"/>
+    <note>no id</note>
+  </state>
+</scxml>

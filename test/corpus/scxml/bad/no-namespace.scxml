@@ -1,0 +1,4 @@
+<!-- The root element has no namespace. -->
+<scxml version="1.0">
+  <state id="a"/>
+</scxml>

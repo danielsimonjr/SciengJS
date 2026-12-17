@@ -65,6 +65,10 @@
       "types": "./dist/bpmn/index.d.ts",
       "default": "./dist/bpmn/index.js"
     },
+    "./scxml": {
+      "types": "./dist/scxml/index.d.ts",
+      "default": "./dist/scxml/index.js"
+    },
     "./newick": {
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"

@@ -1,0 +1,4 @@
+<!-- A state does not close. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml">
+  <state id="a">
+</scxml>

@@ -1,0 +1,780 @@
+{
+  "mutants": [
+    {
+      "id": "sr-1",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "SCXML_NAMESPACE = \"http://www.w3.org/2005/07/scxml\";",
+      "replacement": "SCXML_NAMESPACE = \"http://www.w3.org/2005/07/scxml/\";",
+      "equivalent": null
+    },
+    {
+      "id": "sr-2",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "MAX_SCXML_STATES = 500;",
+      "replacement": "MAX_SCXML_STATES = 501;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-3",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "MAX_SCXML_ARROWS = 1000;",
+      "replacement": "MAX_SCXML_ARROWS = 1001;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-4",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "MAX_SCXML_ID = 256;",
+      "replacement": "MAX_SCXML_ID = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-5",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "MAX_SCXML_LABEL = 256;",
+      "replacement": "MAX_SCXML_LABEL = 257;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-6",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  scxml: [\"state\", \"parallel\", \"final\"],",
+      "replacement": "  scxml: [\"state\", \"parallel\", \"final\", \"history\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-7",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  scxml: [\"state\", \"parallel\", \"final\"],",
+      "replacement": "  scxml: [\"state\", \"parallel\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-8",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  state: [\"state\", \"parallel\", \"final\", \"history\"],",
+      "replacement": "  state: [\"state\", \"parallel\", \"final\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-9",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  state: [\"state\", \"parallel\", \"final\", \"history\"],",
+      "replacement": "  state: [\"state\", \"final\", \"history\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-10",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  parallel: [\"state\", \"parallel\", \"history\"],",
+      "replacement": "  parallel: [\"state\", \"parallel\", \"history\", \"final\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-11",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  parallel: [\"state\", \"parallel\", \"history\"],",
+      "replacement": "  parallel: [\"state\", \"parallel\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-12",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  final: [],",
+      "replacement": "  final: [\"state\"],",
+      "equivalent": null
+    },
+    {
+      "id": "sr-13",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  history: [],\n};",
+      "replacement": "  history: [\"state\"],\n};",
+      "equivalent": null
+    },
+    {
+      "id": "sr-14",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"state\", \"parallel\", \"history\"]);",
+      "replacement": "new Set([\"state\", \"parallel\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-15",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"state\", \"parallel\", \"history\"]);",
+      "replacement": "new Set([\"state\", \"history\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-16",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"state\", \"parallel\", \"history\"]);",
+      "replacement": "new Set([\"state\", \"parallel\", \"history\", \"final\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-17",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"state\", \"parallel\", \"history\"]);",
+      "replacement": "new Set([\"state\", \"parallel\", \"history\", \"scxml\"]);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-18",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "\"datamodel\", \"invoke\", \"script\", \"donedata\"]",
+      "replacement": "\"datamodel\", \"invoke\", \"script\"]",
+      "equivalent": null
+    },
+    {
+      "id": "sr-19",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"onentry\", \"onexit\", \"datamodel\", \"invoke\", \"script\", \"donedata\"])",
+      "replacement": "new Set([\"onentry\", \"onexit\", \"datamodel\", \"script\", \"donedata\"])",
+      "equivalent": null
+    },
+    {
+      "id": "sr-20",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"onentry\", \"onexit\", \"datamodel\", \"invoke\", \"script\", \"donedata\"])",
+      "replacement": "new Set([\"onentry\", \"onexit\", \"invoke\", \"script\", \"donedata\"])",
+      "equivalent": null
+    },
+    {
+      "id": "sr-21",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "new Set([\"onentry\", \"onexit\", \"datamodel\", \"invoke\", \"script\", \"donedata\"])",
+      "replacement": "new Set([\"onentry\", \"onexit\", \"datamodel\", \"invoke\", \"donedata\"])",
+      "equivalent": null
+    },
+    {
+      "id": "sr-22",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[ \\t\\n]/;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-23",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[ \\n\\r]/;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-24",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const BLANK = /[ \\t\\n\\r]/;",
+      "replacement": "const BLANK = /[ \\t\\r]/;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-25",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const BLANKS = /[ \\t\\n\\r]+/;",
+      "replacement": "const BLANKS = /[ \\t\\r]+/;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-26",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const BLANKS = /[ \\t\\n\\r]+/;",
+      "replacement": "const BLANKS = /[ \\n\\r]+/;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-27",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const BLANKS = /[ \\t\\n\\r]+/;",
+      "replacement": "const BLANKS = / /;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-28",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "throw inputError(position.line, message, position.column);",
+      "replacement": "throw inputError(position.line, message);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-29",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, position);",
+      "replacement": "throw new RenderError(\"E_INPUT\", `line ${position.line}: ${message}`, position);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-30",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, position);",
+      "replacement": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-31",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "element.namespace === SCXML_NAMESPACE && element.local === local;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-32",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "element.namespace === SCXML_NAMESPACE && element.local === local;",
+      "replacement": "element.namespace === SCXML_NAMESPACE;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-33",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  if (!isScxml(root, \"scxml\")) fail(",
+      "replacement": "  if (!isScxml(root, \"scxml\") && false) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "sr-34",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    arrows += count;",
+      "replacement": "    arrows += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-35",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (arrows > MAX_SCXML_ARROWS) overLimit",
+      "replacement": "if (arrows >= MAX_SCXML_ARROWS) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "sr-36",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": ".filter((id) => id !== \"\");\n    if (ids.length === 0) fail",
+      "replacement": ".filter((id) => id !== \"\");\n    if (ids.length < 0) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-37",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const ids = value.split(BLANKS).filter((id) => id !== \"\");",
+      "replacement": "const ids = value.split(BLANKS);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-38",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (text.length > MAX_SCXML_LABEL) overLimit",
+      "replacement": "if (text.length >= MAX_SCXML_LABEL) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "sr-39",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (text.length > MAX_SCXML_LABEL) overLimit",
+      "replacement": "if (false) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "sr-40",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (type !== undefined && type !== \"internal\" && type !== \"external\") fail",
+      "replacement": "if (type !== undefined && type !== \"internal\") fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-41",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (type !== undefined && type !== \"internal\" && type !== \"external\") fail",
+      "replacement": "if (type !== undefined && type !== \"external\") fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-42",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (type !== undefined && type !== \"internal\" && type !== \"external\") fail",
+      "replacement": "if (false) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-43",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const ids = target === undefined ? [] : idList(element, target, \"target of the transition\");",
+      "replacement": "const ids = target === undefined || target === \"\" ? [] : idList(element, target, \"target of the transition\");",
+      "equivalent": null
+    },
+    {
+      "id": "sr-44",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "event: labelText(element, \"event\"), cond: labelText(element, \"cond\")",
+      "replacement": "event: labelText(element, \"cond\"), cond: labelText(element, \"event\")",
+      "equivalent": null
+    },
+    {
+      "id": "sr-45",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    if (type !== undefined) transition.type = type as \"internal\" | \"external\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-46",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "addArrows(element, Math.max(1, ids.length));",
+      "replacement": "addArrows(element, ids.length);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-47",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "addArrows(element, Math.max(1, ids.length));",
+      "replacement": "addArrows(element, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-48",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const target = inner.length === 1 ? xmlAttribute(inner[0]!, \"target\") : undefined;",
+      "replacement": "const target = inner.length >= 1 ? xmlAttribute(inner[0]!, \"target\") : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-49",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "element.children.filter((child) => isScxml(child, \"transition\"));",
+      "replacement": "element.children.filter((child) => child.local === \"transition\");",
+      "equivalent": null
+    },
+    {
+      "id": "sr-50",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "ids: idList(inner[0]!, target, \"initial of the state\") };",
+      "replacement": "ids: idList(element, target, \"initial of the state\") };",
+      "equivalent": null
+    },
+    {
+      "id": "sr-51",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "return { element: inner[0]!, ids: idList(",
+      "replacement": "return { element, ids: idList(",
+      "equivalent": null
+    },
+    {
+      "id": "sr-52",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const attribute = kind === \"scxml\" || kind === \"state\" ? xmlAttribute(container, \"initial\") : undefined;",
+      "replacement": "const attribute = xmlAttribute(container, \"initial\");",
+      "equivalent": null
+    },
+    {
+      "id": "sr-53",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const attribute = kind === \"scxml\" || kind === \"state\" ? xmlAttribute(container, \"initial\") : undefined;",
+      "replacement": "const attribute = kind === \"state\" ? xmlAttribute(container, \"initial\") : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-54",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (pending !== undefined) addArrows(container, pending.ids.length);\n    else if (kind === \"scxml\") addArrows(container, 1);",
+      "replacement": "if (pending !== undefined) addArrows(container, 1);\n    else if (kind === \"scxml\") addArrows(container, 1);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-55",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    else if (kind === \"scxml\") addArrows(container, 1);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-56",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const known = child.namespace === SCXML_NAMESPACE;",
+      "replacement": "const known = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-57",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "} else if (known && local === \"transition\" && WITH_TRANSITIONS.has(kind)) {",
+      "replacement": "} else if (known && local === \"transition\") {",
+      "equivalent": null
+    },
+    {
+      "id": "sr-58",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "} else if (known && local === \"initial\" && kind === \"state\") {",
+      "replacement": "} else if (known && local === \"initial\" && kind !== \"scxml\") {",
+      "equivalent": null
+    },
+    {
+      "id": "sr-59",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "        if (initialChild) fail(child, \"the state has two initial children\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-60",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "        if (attribute !== undefined) fail(child, \"the state has an initial attribute and an initial child\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-61",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "        addArrows(pending.element, pending.ids.length);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-62",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "        addArrows(pending.element, pending.ids.length);\n",
+      "replacement": "        addArrows(pending.element, 1);\n",
+      "equivalent": null
+    },
+    {
+      "id": "sr-63",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (local === \"onentry\" && owner !== undefined) owner.entry = true;",
+      "replacement": "if (owner !== undefined) owner.entry = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-64",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (local === \"onexit\" && owner !== undefined) owner.exit = true;",
+      "replacement": "if (owner !== undefined) owner.exit = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-65",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (local === \"onexit\" && owner !== undefined) owner.exit = true;",
+      "replacement": "if (local === \"onexit\" && owner !== undefined) owner.entry = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-66",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const name = `{${child.namespace}}${local}`;",
+      "replacement": "const name = `{${child.namespace}}`;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-67",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "unknown.set(name, { element: child, count: 1 });",
+      "replacement": "unknown.set(name, { element: child, count: 0 });",
+      "equivalent": null
+    },
+    {
+      "id": "sr-68",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "        else entry.count += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-69",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    if (kind !== \"scxml\" && kind !== \"state\") return states;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-70",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "      if (kind === \"state\" && states.length === 0) fail(container, \"the state has an initial and no child state\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-71",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const first = states.find((state) => state.kind !== \"history\");",
+      "replacement": "const first = states[0];",
+      "equivalent": null
+    },
+    {
+      "id": "sr-72",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const first = states.find((state) => state.kind !== \"history\");",
+      "replacement": "const first = states.find((state) => state.kind === \"state\");",
+      "equivalent": null
+    },
+    {
+      "id": "sr-73",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    else {\n      addArrows(container, 1);\n      owner.initial.push(first.key);",
+      "replacement": "    else {\n      owner.initial.push(first.key);",
+      "equivalent": null
+    },
+    {
+      "id": "sr-74",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (ordered.length >= MAX_SCXML_STATES) overLimit",
+      "replacement": "if (ordered.length > MAX_SCXML_STATES) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "sr-75",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "      if (id === \"\") fail(element, `the id of the ${kind} is empty`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-76",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "      if (BLANK.test(id)) fail(element, `the id of the ${kind} holds a blank`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-77",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (id.length > MAX_SCXML_ID) overLimit",
+      "replacement": "if (id.length >= MAX_SCXML_ID) overLimit",
+      "equivalent": null
+    },
+    {
+      "id": "sr-78",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "      if (byId.has(id)) fail(element, `the id \"${shownName(id)}\" is on two states of the chart`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-79",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "      byId.set(id, state);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-80",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const type = xmlAttribute(element, \"type\") ?? \"shallow\";",
+      "replacement": "const type = xmlAttribute(element, \"type\") ?? \"deep\";",
+      "equivalent": null
+    },
+    {
+      "id": "sr-81",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (type !== \"shallow\" && type !== \"deep\") fail",
+      "replacement": "if (false) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-82",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "state.deep = type === \"deep\";",
+      "replacement": "state.deep = type !== \"shallow\";",
+      "equivalent": "The line before this one rejects each type that is not shallow or deep. Thus a type that is not shallow is deep, and the two tests give the same value."
+    },
+    {
+      "id": "sr-83",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "state.deep = type === \"deep\";",
+      "replacement": "state.deep = type === \"shallow\";",
+      "equivalent": null
+    },
+    {
+      "id": "sr-84",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    state.last = ordered.length - 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-85",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    state.last = ordered.length - 1;",
+      "replacement": "    state.last = ordered.length;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-86",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "  if (states.length === 0) fail(root, \"the chart holds no state\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sr-87",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "owner === undefined ? \"scxml\" : \"state\");",
+      "replacement": "\"state\");",
+      "equivalent": null
+    },
+    {
+      "id": "sr-88",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (state.key <= owner.key || state.key > owner.last) fail",
+      "replacement": "if (state.key < owner.key || state.key > owner.last) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-89",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (state.key <= owner.key || state.key > owner.last) fail",
+      "replacement": "if (state.key <= owner.key || state.key >= owner.last) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-90",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (state.key <= owner.key || state.key > owner.last) fail",
+      "replacement": "if (state.key <= owner.key) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-91",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "if (state.key <= owner.key || state.key > owner.last) fail",
+      "replacement": "if (state.key > owner.last) fail",
+      "equivalent": null
+    },
+    {
+      "id": "sr-92",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    ordered[index]!.state.line = line;",
+      "replacement": "    ordered[index]!.state.line = line + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-93",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "    transitions[index]!.transition.line = line;",
+      "replacement": "    transitions[index]!.transition.line = line + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "sr-94",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "xmlLines(source, transitions.map(({ pending }) => pending.element.offset))",
+      "replacement": "xmlLines(source, transitions.map(() => 0))",
+      "equivalent": null
+    },
+    {
+      "id": "sr-95",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "(${count} in the chart)`",
+      "replacement": "(${count + 1} in the chart)`",
+      "equivalent": null
+    },
+    {
+      "id": "sr-96",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "const warnings = [...document.warnings];",
+      "replacement": "const warnings: string[] = [];",
+      "equivalent": null
+    },
+    {
+      "id": "sr-97",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/scxml-model.test.ts",
+      "original": "return { name: xmlAttribute(root, \"name\") ?? \"\", initial: rootInitial,",
+      "replacement": "return { name: xmlAttribute(root, \"id\") ?? \"\", initial: rootInitial,",
+      "equivalent": null
+    }
+  ]
+}

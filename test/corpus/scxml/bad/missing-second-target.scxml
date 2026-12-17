@@ -1,0 +1,7 @@
+<!-- The second target of a transition names no state. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="a">
+    <transition event="go"
+                target="a nowhere"/>
+  </state>
+</scxml>

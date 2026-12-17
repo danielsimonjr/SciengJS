@@ -54,6 +54,11 @@ const cases: { name: string; what: string; source: (n: number) => { type: string
     what: "XML source",
     source: (n) => ({ type: "mathml", format: "svg", source: `<math xmlns="http://www.w3.org/1998/Math/MathML">${"<mrow>".repeat(n - 2)}<mi>x</mi>${"</mrow>".repeat(n - 2)}</math>` }),
   },
+  {
+    name: "SCXML states",
+    what: "XML source",
+    source: (n) => ({ type: "scxml", format: "svg", source: `<scxml xmlns="http://www.w3.org/2005/07/scxml">${"<state>".repeat(n - 1)}${"</state>".repeat(n - 1)}</scxml>` }),
+  },
   { name: "Mermaid sequence blocks", what: "sequence diagram", source: (n) => ({ type: "mermaid", format: "svg", source: "sequenceDiagram\n" + "alt x\n".repeat(n) + "A->>B: m\n" + "end\n".repeat(n) }) },
   { name: "html divs", what: "page", source: (n) => ({ type: "html", format: "md", source: "<div>".repeat(n) + "x" }) },
   { name: "html lists", what: "page", source: (n) => ({ type: "html", format: "md", source: "<ul><li>".repeat(n) + "x" }), perLevel: 2 },

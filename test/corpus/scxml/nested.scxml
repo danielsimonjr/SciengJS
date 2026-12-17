@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A door controller with nested states. The project wrote this file. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" name="Door controller" initial="closed">
+  <datamodel>
+    <data id="tries" expr="0"/>
+  </datamodel>
+  <state id="closed" initial="locked">
+    <onentry>
+      <log expr="'the door is closed'"/>
+    </onentry>
+    <state id="locked">
+      <transition event="unlock" cond="code == 1234 &amp;&amp; tries &lt; 3" target="unlocked"/>
+      <transition event="unlock" cond="tries >= 3" target="blocked"/>
+    </state>
+    <state id="unlocked">
+      <onentry>
+        <assign location="tries" expr="0"/>
+      </onentry>
+      <onexit>
+        <script>beep();</script>
+      </onexit>
+      <transition event="lock" target="locked"/>
+    </state>
+    <transition event="open" cond="In('unlocked')" target="open"/>
+  </state>
+  <state id="open">
+    <initial>
+      <transition target="moving"/>
+    </initial>
+    <state id="still">
+      <transition event="push" target="moving"/>
+    </state>
+    <state id="moving">
+      <state id="slow">
+        <transition event="faster" target="fast"/>
+      </state>
+      <state id="fast"/>
+      <transition event="stop" target="still"/>
+    </state>
+    <transition event="close" target="closed"/>
+  </state>
+  <final id="blocked">
+    <onentry>
+      <send event="alarm" target="#_security"/>
+    </onentry>
+  </final>
+</scxml>

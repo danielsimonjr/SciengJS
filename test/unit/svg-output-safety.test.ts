@@ -74,6 +74,7 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   graphml: (p) => ({ type: "graphml", source: graphmlSource(p) }),
   "graphml neato": (p) => ({ type: "graphml", source: graphmlSource(p), options: { layout: "neato", label: "name" } }),
   gexf: (p) => ({ type: "gexf", source: gexfSource(p) }),
+  scxml: (p) => ({ type: "scxml", source: scxmlSource(p) }),
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
@@ -171,6 +172,19 @@ function bpmnSource(p: string): string {
     `<boundaryEvent id="b" name="${v}" attachedToRef="t"/><endEvent id="x" name="${v}"/>` +
     `<sequenceFlow name="${v}" sourceRef="s" targetRef="t"/><sequenceFlow name="${v}" sourceRef="t" targetRef="u"/>` +
     `<sequenceFlow name="${v}" sourceRef="g" targetRef="x"/></process></definitions>`
+  );
+}
+
+/**
+ * An SCXML source that puts the payload into each text that the stage draws: the name, an event and a condition. An id
+ * takes the payload with each blank removed. The source cuts a long payload below the label limit.
+ */
+function scxmlSource(p: string): string {
+  const v = xmlValue(p.slice(0, 200));
+  const id = xmlValue(p.slice(0, 200).replace(/[ \t\r\n]/g, "")) || "a";
+  return (
+    `<scxml xmlns="http://www.w3.org/2005/07/scxml" name="${v}"><state id="${id}"><onentry><script>${v.replace(/]]>/g, "")}</script></onentry>` +
+    `<transition event="${v}" cond="${v}" target="f"/><transition cond="${v}"/></state><state id="g"><state id="h"><transition event="${v}" target="g"/></state></state><final id="f"/></scxml>`
   );
 }
 

@@ -1,0 +1,177 @@
+{
+  "blank-id.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "doctype.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "duplicate-id.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 6
+  },
+  "empty-id.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "empty-root-initial.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "empty-target.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "entity-in-cond.scxml": {
+    "code": "E_INPUT",
+    "column": 25,
+    "line": 4
+  },
+  "history-missing-target.scxml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "history-type.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "initial-atomic.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 3
+  },
+  "initial-both.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "initial-no-target.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "initial-no-transition.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "initial-outside.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 3
+  },
+  "initial-self.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 3
+  },
+  "initial-two-transitions.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "initial-two.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 7
+  },
+  "long-cond.scxml": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 4
+  },
+  "long-event.scxml": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 4
+  },
+  "long-id.scxml": {
+    "code": "E_LIMIT",
+    "column": 3,
+    "line": 3
+  },
+  "missing-initial-child.scxml": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 5
+  },
+  "missing-initial.scxml": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 3
+  },
+  "missing-root-initial.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "missing-second-target.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "missing-target.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "nesting.scxml": {
+    "code": "E_LIMIT",
+    "column": 1786,
+    "line": 3
+  },
+  "no-namespace.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "no-state.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "not-scxml.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "target-data-id.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 7
+  },
+  "too-many-arrows.scxml": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 1003
+  },
+  "too-many-states.scxml": {
+    "code": "E_LIMIT",
+    "column": 3,
+    "line": 503
+  },
+  "transition-type.scxml": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 4
+  },
+  "unclosed-state.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 4
+  },
+  "wrong-namespace.scxml": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  }
+}

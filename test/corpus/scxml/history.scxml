@@ -1,0 +1,31 @@
+<!-- An oven that continues its program after the door closes. One history state is shallow and one is deep. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="idle">
+  <state id="idle">
+    <transition event="start" target="cooking"/>
+  </state>
+  <state id="cooking">
+    <history id="last" type="shallow">
+      <transition target="heating"/>
+    </history>
+    <history id="lastDeep" type="deep">
+      <transition target="grill"/>
+    </history>
+    <state id="heating">
+      <transition event="hot" target="baking"/>
+    </state>
+    <state id="baking">
+      <state id="fan">
+        <transition event="mode" target="grill"/>
+      </state>
+      <state id="grill"/>
+    </state>
+    <history id="plain"/>
+    <transition event="door.open" target="paused"/>
+    <transition event="time" target="done"/>
+  </state>
+  <state id="paused">
+    <transition event="door.close" cond="shallow" target="last"/>
+    <transition event="door.close" cond="!shallow" target="lastDeep"/>
+  </state>
+  <final id="done"/>
+</scxml>

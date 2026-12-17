@@ -862,6 +862,27 @@
       "warningDiagnostics",
       "withCleanupFailure"
     ],
+    "scxml": [
+      "CHART_INITIAL",
+      "ENTRY_ROW",
+      "EXIT_ROW",
+      "MAX_SCXML_ARROWS",
+      "MAX_SCXML_ID",
+      "MAX_SCXML_LABEL",
+      "MAX_SCXML_STATES",
+      "SCXML_NAMESPACE",
+      "ScxmlModel",
+      "ScxmlState",
+      "ScxmlStateKind",
+      "ScxmlSvg",
+      "ScxmlTransition",
+      "readScxml",
+      "render",
+      "renderScxmlSvg",
+      "scxmlToDot",
+      "scxmlToGraph",
+      "transitionLabel"
+    ],
     "structure": [
       "STRUCTURE_SCHEMAS",
       "STRUCTURE_VERSION",
