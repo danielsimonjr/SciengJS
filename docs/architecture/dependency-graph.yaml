@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 915
+  totalFiles: 918
   totalModules: 3
-  totalExports: 2882
+  totalExports: 2897
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1993,6 +1993,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/cdf/records.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mesh/usdz-read.ts
           imports:
             - '*'
           typeOnly: false
@@ -7386,6 +7390,10 @@ modules:
           imports:
             - UsdaResult
           typeOnly: true
+        - file: src/mesh/usdz-read.ts
+          imports:
+            - readUsdz
+          typeOnly: false
         - file: src/mesh/read-3mf.ts
           imports:
             - ThreeMfLimits
@@ -7496,6 +7504,7 @@ modules:
         - read3mf
         - readUsda
         - UsdaResult
+        - readUsdz
         - ThreeMfLimits
         - CadFormat
         - CadFace
@@ -7698,6 +7707,10 @@ modules:
           imports:
             - readUsda
           typeOnly: false
+        - file: src/mesh/usdz-read.ts
+          imports:
+            - readUsdz
+          typeOnly: false
       exports:
         - USD_SOURCE_TYPES
         - readUsdRequest
@@ -7862,6 +7875,8 @@ modules:
         - ZIP_LIMITS
         - ZipDirectoryEntry
         - ZipDirectory
+        - DESCRIPTOR_FLAG
+        - shown
         - readZipDirectory
         - readZipEntry
     src/mesh/usd.ts:
@@ -7978,6 +7993,35 @@ modules:
         - usdaScanner
         - nextToken
         - decodeUsdaString
+    src/mesh/usdz-read.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/unzip.ts
+          imports:
+            - DESCRIPTOR_FLAG
+            - readZipDirectory
+            - shown
+          typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - crc32
+          typeOnly: false
+        - file: src/mesh/usda-mesh.ts
+          imports:
+            - readUsda
+            - UsdaResult
+          typeOnly: false
+      exports:
+        - UsdzEntry
+        - UsdzLayer
+        - readUsdzEntries
+        - readUsdzLayer
+        - readUsdz
     src/mesh/viewer-script.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -12517,7 +12561,9 @@ modules:
         - file: test/support/usd-corpus.ts
           imports:
             - BAD_USDA
+            - BAD_USDZ
             - GOOD_USDA
+            - GOOD_USDZ
           typeOnly: false
         - file: test/support/usd-summary.ts
           imports:
@@ -13571,6 +13617,10 @@ modules:
           imports:
             - boxPrim
             - usdaFile
+          typeOnly: false
+        - file: test/support/usdz-zip-files.ts
+          imports:
+            - zipFile
           typeOnly: false
       exports: []
     test/integration/viewer-watch.test.ts:
@@ -15337,10 +15387,22 @@ modules:
             - usdaFile
             - xformPrim
           typeOnly: false
+        - file: test/support/usdz-zip-files.ts
+          imports:
+            - zipFile
+            - ZipFileEntry
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - zipFile
+          typeOnly: false
       exports:
         - BadUsda
         - GOOD_USDA
         - BAD_USDA
+        - BadUsdz
+        - GOOD_USDZ
+        - BAD_USDZ
     test/support/usd-files.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -15385,6 +15447,15 @@ modules:
       exports:
         - renderUsd
         - usdSummary
+    test/support/usdz-zip-files.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - ZipFileEntry
+        - ZipFileOptions
+        - testCrc32
+        - zipFile
     test/support/wasm-growth-child.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -24196,7 +24267,9 @@ modules:
         - file: test/support/usd-corpus.ts
           imports:
             - BAD_USDA
+            - BAD_USDZ
             - GOOD_USDA
+            - GOOD_USDZ
           typeOnly: false
         - file: test/support/usd-summary.ts
           imports:
@@ -24258,6 +24331,7 @@ modules:
         - file: test/support/rejections.ts
           imports:
             - rejectionOf
+            - '*'
           typeOnly: false
         - file: test/support/test-registry.ts
           imports:
@@ -24271,6 +24345,10 @@ modules:
           imports:
             - boxPrim
             - usdaFile
+          typeOnly: false
+        - file: test/support/usdz-zip-files.ts
+          imports:
+            - zipFile
           typeOnly: false
         - file: src/mesh/read-usd.ts
           imports:
@@ -24356,6 +24434,58 @@ modules:
             - nextToken
             - usdaScanner
             - UsdaToken
+          typeOnly: false
+      exports: []
+    test/unit/usdz-read.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+        - file: src/mesh/usd.ts
+          imports:
+            - writeUsdz
+          typeOnly: false
+        - file: src/mesh/unzip.ts
+          imports:
+            - ZIP_LIMITS
+          typeOnly: false
+        - file: src/mesh/usdz-read.ts
+          imports:
+            - readUsdz
+            - readUsdzEntries
+            - readUsdzLayer
+          typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - writeStoredZip
+          typeOnly: false
+        - file: test/support/mesh-files.ts
+          imports:
+            - bytesOf
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+          typeOnly: false
+        - file: test/support/usd-files.ts
+          imports:
+            - boxPrim
+            - usdaFile
+          typeOnly: false
+        - file: test/support/usdz-zip-files.ts
+          imports:
+            - testCrc32
+            - zipFile
+            - ZipFileEntry
+            - ZipFileOptions
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - zipFile
           typeOnly: false
       exports: []
     test/unit/vcd-backends.test.ts:
@@ -24837,19 +24967,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 915
-  totalSourceFiles: 915
+  totalTypeScriptFiles: 918
+  totalSourceFiles: 918
   totalModules: 3
-  totalLinesOfCode: 133052
-  totalExports: 2882
-  entryRoots: 348
-  reachableFiles: 349
+  totalLinesOfCode: 134125
+  totalExports: 2897
+  entryRoots: 349
+  reachableFiles: 350
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
-  totalTypeOnlyImports: 357
+  totalTypeOnlyImports: 358
   noImporterFileCount: 8
   unusedExportsCount: 136
   circularDepsTruncated: false
@@ -24858,12 +24988,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 5
   totalClasses: 13
-  totalInterfaces: 473
-  totalFunctions: 1012
+  totalInterfaces: 478
+  totalFunctions: 1018
   totalTypeGuards: 20
   totalEnums: 0
-  totalConstants: 454
-  totalReExports: 811
+  totalConstants: 457
+  totalReExports: 812
 reachability:
   roots:
     - src/index.ts
@@ -25093,6 +25223,7 @@ reachability:
     - src/mesh/usda-mesh.ts
     - src/mesh/usda-parse.ts
     - src/mesh/usda-tokens.ts
+    - src/mesh/usdz-read.ts
     - src/mesh/viewer-script.ts
     - src/mesh/viewer.ts
     - src/mesh/wall-clearance.ts
@@ -25214,7 +25345,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 349
+  reachableCount: 350
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

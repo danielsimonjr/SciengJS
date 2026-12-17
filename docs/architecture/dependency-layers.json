@@ -3036,6 +3036,12 @@
             ]
           },
           {
+            "file": "../mesh/usdz-read.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../ipynb/reader.ts",
             "imports": [
               "*"
@@ -12151,7 +12157,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 50 symbols)",
+        "description": "Package entry point for mesh (re-exports 51 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -12204,6 +12210,13 @@
             ],
             "reExport": true,
             "typeOnly": true
+          },
+          {
+            "file": "./usdz-read.ts",
+            "imports": [
+              "readUsdz"
+            ],
+            "reExport": true
           },
           {
             "file": "./read-3mf.ts",
@@ -12385,6 +12398,7 @@
           "read3mf",
           "readUsda",
           "UsdaResult",
+          "readUsdz",
           "ThreeMfLimits",
           "CadFormat",
           "CadFace",
@@ -12436,6 +12450,7 @@
           "read3mf",
           "readUsda",
           "UsdaResult",
+          "readUsdz",
           "ThreeMfLimits",
           "CadFormat",
           "CadFace",
@@ -12763,6 +12778,12 @@
             "imports": [
               "readUsda"
             ]
+          },
+          {
+            "file": "./usdz-read.ts",
+            "imports": [
+              "readUsdz"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -13031,7 +13052,7 @@
         ]
       },
       "src/mesh/unzip.ts": {
-        "description": "The ZIP reader of the mesh stage (design section \"OBJ and 3MF\"). The 3MF reader uses it. The reader checks each",
+        "description": "The ZIP reader of the mesh stage (design section \"OBJ and 3MF\"). The 3MF reader and the USD package reader use it.",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -13058,6 +13079,8 @@
         "workspaceDependencies": [],
         "exports": [
           "ZIP_LIMITS",
+          "DESCRIPTOR_FLAG",
+          "shown",
           "readZipDirectory",
           "readZipEntry"
         ],
@@ -13067,11 +13090,13 @@
           "ZipDirectory"
         ],
         "functions": [
+          "shown",
           "readZipDirectory",
           "readZipEntry"
         ],
         "constants": [
-          "ZIP_LIMITS"
+          "ZIP_LIMITS",
+          "DESCRIPTOR_FLAG"
         ]
       },
       "src/mesh/usd.ts": {
@@ -13267,6 +13292,55 @@
         ],
         "constants": [
           "MAX_USDA_TOKENS"
+        ]
+      },
+      "src/mesh/usdz-read.ts": {
+        "description": "The reader of a USD package (design section \"USD input\", part \"USD packages\"). A `usdz` file is a ZIP archive with",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./unzip.ts",
+            "imports": [
+              "DESCRIPTOR_FLAG",
+              "readZipDirectory",
+              "shown"
+            ]
+          },
+          {
+            "file": "./zip.ts",
+            "imports": [
+              "crc32"
+            ]
+          },
+          {
+            "file": "./usda-mesh.ts",
+            "imports": [
+              "readUsda",
+              "UsdaResult"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readUsdzEntries",
+          "readUsdzLayer",
+          "readUsdz"
+        ],
+        "interfaces": [
+          "UsdzEntry",
+          "UsdzLayer"
+        ],
+        "functions": [
+          "readUsdzEntries",
+          "readUsdzLayer",
+          "readUsdz"
         ]
       },
       "src/mesh/viewer-script.ts": {
@@ -20206,6 +20280,7 @@
         "src/mesh/usda-mesh.ts",
         "src/mesh/usda-parse.ts",
         "src/mesh/usda-tokens.ts",
+        "src/mesh/usdz-read.ts",
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",
         "src/mesh/wall-clearance.ts",

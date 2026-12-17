@@ -80,7 +80,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 15 files
 - **mermaid**: 15 files
-- **mesh**: 48 files
+- **mesh**: 49 files
 - **molecule**: 13 files
 - **network**: 13 files
 - **newick**: 8 files
@@ -1043,6 +1043,7 @@ The codebase is organized into the following modules:
 | `../fits/table.ts` | `*` | Import |
 | `../mesh/usda-mesh.ts` | `*` | Import |
 | `../cdf/records.ts` | `*` | Import |
+| `../mesh/usdz-read.ts` | `*` | Import |
 | `../ipynb/reader.ts` | `*` | Import |
 
 **Exports:**
@@ -3822,7 +3823,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 50 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 51 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3834,6 +3835,7 @@ The codebase is organized into the following modules:
 | `./read-3mf.ts` | `read3mf` | Re-export |
 | `./usda-mesh.ts` | `readUsda` | Re-export |
 | `./usda-mesh.ts` | `UsdaResult` | Re-export (type-only) |
+| `./usdz-read.ts` | `readUsdz` | Re-export |
 | `./read-3mf.ts` | `ThreeMfLimits` | Re-export (type-only) |
 | `./read.ts` | `CadFormat, CadFace, CadMesh, LinearUnit, MeshFile` | Re-export (type-only) |
 | `./glb.ts` | `writeGlb` | Re-export |
@@ -3859,9 +3861,9 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  readCad, readStl, readGlb, readObj, read3mf, readUsda, UsdaResult, ThreeMfLimits, CadFormat,
-  CadFace, CadMesh, LinearUnit, MeshFile, writeGlb, readMeshOptions, writeStl, write3mf, writeUsda,
-  writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions,
+  readCad, readStl, readGlb, readObj, read3mf, readUsda, UsdaResult, readUsdz, ThreeMfLimits,
+  CadFormat, CadFace, CadMesh, LinearUnit, MeshFile, writeGlb, readMeshOptions, writeStl, write3mf,
+  writeUsda, writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions,
   checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS,
   type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes, measureCad, sizeCad,
   WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews, ThinSection, chooseScale,
@@ -3981,6 +3983,7 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
 | `./read.ts` | `CadMesh` | Import (type-only) |
 | `./usda-mesh.ts` | `readUsda` | Import |
+| `./usdz-read.ts` | `readUsdz` | Import |
 
 **Exports:**
 - Functions: `readUsdRequest`
@@ -4080,7 +4083,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/unzip.ts` - The ZIP reader of the mesh stage (design section "OBJ and 3MF"). The 3MF reader uses it. The reader checks each
+### `src/mesh/unzip.ts` - The ZIP reader of the mesh stage (design section "OBJ and 3MF"). The 3MF reader and the USD package reader use it.
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -4095,8 +4098,8 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ZipLimits`, `ZipDirectoryEntry`, `ZipDirectory`
-- Functions: `readZipDirectory`, `readZipEntry`
-- Constants: `ZIP_LIMITS`
+- Functions: `shown`, `readZipDirectory`, `readZipEntry`
+- Constants: `ZIP_LIMITS`, `DESCRIPTOR_FLAG`
 
 ---
 
@@ -4162,6 +4165,22 @@ The codebase is organized into the following modules:
 - Types: `UsdaTokenKind`
 - Functions: `usdaScanner`, `nextToken`, `decodeUsdaString`
 - Constants: `MAX_USDA_TOKENS`
+
+---
+
+### `src/mesh/usdz-read.ts` - The reader of a USD package (design section "USD input", part "USD packages"). A `usdz` file is a ZIP archive with
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./unzip.ts` | `DESCRIPTOR_FLAG, readZipDirectory, shown` | Import |
+| `./zip.ts` | `crc32` | Import |
+| `./usda-mesh.ts` | `readUsda, UsdaResult` | Import |
+
+**Exports:**
+- Interfaces: `UsdzEntry`, `UsdzLayer`
+- Functions: `readUsdzEntries`, `readUsdzLayer`, `readUsdz`
 
 ---
 
@@ -6261,10 +6280,10 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 162 files |
+| `src/errors` | 0 files | 163 files |
 | `src/worker/protocol` | 4 files | 111 files |
 | `src/graph/text` | 1 file | 71 files |
-| `src/check/stages` | 38 files | 2 files |
+| `src/check/stages` | 39 files | 2 files |
 | `src/svg/safe` | 1 file | 39 files |
 | `src/mermaid/browser` | 6 files | 22 files |
 | `src/browser/backend-svg-image` | 26 files | 1 file |
@@ -6273,11 +6292,11 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-glb` | 12 files | 12 files |
 | `src/browser/render` | 12 files | 9 files |
 | `src/structure/types` | 0 files | 21 files |
+| `src/mesh/index` | 20 files | 0 files |
 | `src/mesh/read` | 3 files | 17 files |
 | `src/nesting` | 1 file | 19 files |
 | `src/structure/write` | 3 files | 17 files |
 | `src/graph/dot` | 5 files | 14 files |
-| `src/mesh/index` | 19 files | 0 files |
 | `src/xml/strict` | 3 files | 16 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
@@ -6552,7 +6571,7 @@ graph TD
         N166[backend-png]
         N167[backend-stl]
         N168[backend-svg]
-        N169[...38 more]
+        N169[...39 more]
     end
 
     subgraph Molecule
@@ -6802,17 +6821,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 915 |
+| Total Source Files | 918 |
 | Subsystems | 37 |
-| Total Lines of Code | 133052 |
-| Total Exports | 2882 |
-| Total Re-exports | 811 |
+| Total Lines of Code | 134125 |
+| Total Exports | 2897 |
+| Total Re-exports | 812 |
 | Total Classes | 13 |
-| Total Interfaces | 473 |
-| Total Functions | 1012 |
+| Total Interfaces | 478 |
+| Total Functions | 1018 |
 | Total Type Guards | 20 |
 | Total Enums | 0 |
-| Type-only Imports | 357 |
+| Type-only Imports | 358 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

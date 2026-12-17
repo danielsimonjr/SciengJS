@@ -18,6 +18,7 @@ import { rejectionOf } from "../support/rejections.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 import { GOOD_USDA } from "../support/usd-corpus.ts";
 import { boxPrim, usdaFile } from "../support/usd-files.ts";
+import { zipFile } from "../support/usdz-zip-files.ts";
 
 const CORPUS = fileURLToPath(new URL("../corpus/", import.meta.url));
 const BOX = usdaFile(boxPrim("box", [10, 20, 30]));
@@ -132,6 +133,14 @@ describe("a render of a usda file", () => {
     const { testSettings } = await import("../support/settings.ts");
     const request = { type: "usda", format: "glb", source: "not a usda file", options: { z: 1 }, settings: testSettings() } as never;
     expect(() => readUsdRequest(request)).toThrow("usda takes no option z");
+    // The reader checks the kind of the source itself, for a caller that does not come through the public call.
+    const of = (type: string, source: string | Uint8Array) => ({ type, format: "glb", source, options: {}, settings: testSettings() }) as never;
+    const { rejection } = await import("../support/rejections.ts");
+    const bytes = rejection(() => readUsdRequest(of("usda", new TextEncoder().encode(BOX))));
+    expect([bytes.code, bytes.message]).toEqual(["E_INPUT", "usda takes text, not bytes"]);
+    const string = rejection(() => readUsdRequest(of("usdz", BOX)));
+    expect([string.code, string.message]).toEqual(["E_INPUT", "usdz takes bytes, not text"]);
+    expect(readUsdRequest(of("usda", BOX)).length).toBe(1);
   });
 
   test("maxCadFacets is the triangle limit, and maxSourceBytes is the size limit", async () => {
@@ -196,4 +205,102 @@ describe("a check of a usda source", () => {
     const out = await check({ type: "usda", source: BOX }, { maxCadFacets: 11 });
     expect(out.diagnostics.map((d) => [d.code, d.message])).toEqual([["E_LIMIT", "line 10: the usda file has more than 11 triangles"]]);
   });
+});
+
+describe("the pairs of the usdz input", () => {
+  test("usdz goes to html, png, webp, jpeg, glb, stl, usda, dxf, svg and pdf", () => {
+    expect(formatsOf("usdz")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usda", "dxf", "svg", "pdf"]);
+  });
+
+  test("each pair has the stage, the backend module and the options of the same usda pair", () => {
+    for (const pair of PAIRS.filter((p) => p.type === "usdz")) {
+      const image = pair.format === "webp" || pair.format === "jpeg";
+      expect(`${pair.format} ${pair.stage}`).toBe(`${pair.format} ${pair.format === "png" || pair.format === "pdf" || image ? "browser" : "mesh"}`);
+      const entry = DEFAULT_REGISTRY[registryKey(pair.type, pair.format)]!;
+      expect(entry.moduleUrl).toContain(`/mesh/backend-${image ? "png" : pair.format}.`);
+      expect(entry.backend.startsWith("mesh/usdz+")).toBe(true);
+      const twin = pair.format === "usda" ? "stl:usda" : `usda:${pair.format}`;
+      expect(entry.backend).toBe(DEFAULT_REGISTRY[twin]!.backend.replace(/^mesh\/(usda|stl)\+/, "mesh/usdz+"));
+      expect(Object.keys(OPTION_TABLE[`usdz:${pair.format}` as keyof typeof OPTION_TABLE]).sort()).toEqual(Object.keys(OPTION_TABLE[twin as keyof typeof OPTION_TABLE]).sort());
+    }
+  });
+
+  test("a package does not go to its own format, and usdz is an input type and an output format", async () => {
+    const usdz = (await render("usda", BOX, "usdz")).bytes;
+    expect(await fault(render("usdz", usdz, "usdz"))).toBe("E_UNSUPPORTED: usdz to usdz is not a supported pair");
+    expect(await fault(render("usdz", usdz, "3mf"))).toBe("E_UNSUPPORTED: usdz to 3mf is not a supported pair");
+    expect(Object.hasOwn(DEFAULT_REGISTRY, "usdz:usdz")).toBe(false);
+    expect(Object.hasOwn(OPTION_TABLE, "usdz:usdz")).toBe(false);
+    expect(DEFAULT_REGISTRY["usda:usdz"]!.backend).toBe("mesh/usda+usdz");
+    expect(DEFAULT_REGISTRY["usdz:usda"]!.backend).toBe("mesh/usdz+usda");
+  }, 60000);
+
+  test("the source is bytes: text rejects with E_INPUT", async () => {
+    expect(BINARY_INPUT_TYPES).toContain("usdz");
+    expect(await fault(render("usdz", BOX, "glb"))).toBe("E_INPUT: usdz takes bytes, not text");
+  });
+
+  test("the mesh subpath exports the reader", async () => {
+    const usdz = (await render("usda", BOX, "usdz")).bytes;
+    expect(mesh.readUsdz(usdz, 12).meshes[0]!.indices.length).toBe(36);
+  }, 60000);
+});
+
+describe("a render of a usdz package", () => {
+  const pack = async (source: string): Promise<Uint8Array> => (await render("usda", source, "usdz")).bytes;
+
+  test("a package of the engine goes to each mesh output", async () => {
+    const usdz = await pack(BOX);
+    const glb = await render("usdz", usdz, "glb");
+    expect(glb.backend).toBe("mesh/usdz+glb");
+    expect(glb.warnings).toEqual([]);
+    expect(glbSummary(glb.bytes)).toEqual(BOX_SUMMARY);
+    expect(stlSummary((await render("usdz", usdz, "stl")).bytes)).toEqual({ triangles: 12, min: [0, 0, 0], max: [10, 20, 30] });
+    expect(text((await render("usdz", usdz, "html")).bytes)).toContain("<title>usdz model</title>");
+    expect(dxfPolylines((await render("usdz", usdz, "dxf", { z: 15 })).bytes)).toBe(1);
+    expect(text((await render("usdz", usdz, "svg", { title: "a box" })).bytes)).toContain("a box");
+  }, 60000);
+
+  test("usdz to usda gives the text of a usda output, and that text gives the same package again", async () => {
+    const usdz = await pack(BOX);
+    const usda = await render("usdz", usdz, "usda");
+    expect(usda.mime).toBe("model/vnd.usda");
+    expect(text(usda.bytes).startsWith("#usda 1.0\n")).toBe(true);
+    // The first package has the default grey of the writer for a mesh with no colour. From there the text does not change.
+    const again = await pack(text(usda.bytes));
+    expect(text((await render("usdz", again, "usda")).bytes)).toBe(text(usda.bytes));
+    expect(Buffer.from(await pack(text((await render("usdz", again, "usda")).bytes))).equals(Buffer.from(again))).toBe(true);
+  }, 60000);
+
+  test("a CAD document to usdz and back to glb gives the glb of the CAD document", async () => {
+    const cad = readFileSync(`${CORPUS}cad/plate-bore.json`, "utf8");
+    const usdz = (await render("cad", cad, "usdz")).bytes;
+    const back = await render("usdz", usdz, "glb");
+    expect(back.warnings).toEqual([]);
+    expect(glbSummary(back.bytes)).toEqual(glbSummary((await render("cad", cad, "glb")).bytes));
+  }, 60000);
+
+  test("the warnings of the two readers are in the output, and the limits of the configuration apply", async () => {
+    const usdz = await pack(WARNS);
+    // The usdz output of the engine holds the colour as a material too, and the reader skips a material with no warning.
+    expect((await render("usdz", usdz, "stl")).warnings).toEqual(["stl holds no colour; the colours of the model are dropped"]);
+    // A package with a second entry and a prim that the reader skips: one warning of each reader, then the warning of the output.
+    const two = zipFile([{ name: "scene.usda", data: new TextEncoder().encode(WARNS) }, { name: "skin.png", data: new Uint8Array(4) }]);
+    expect((await render("usdz", two, "stl")).warnings).toEqual([...READER_WARNINGS, "the package holds 1 other entry; the reader reads the first entry only", "stl holds no colour; the colours of the model are dropped"]);
+    expect((await check({ type: "usdz", source: two })).diagnostics.map((d) => d.message)).toEqual([...READER_WARNINGS, "the package holds 1 other entry; the reader reads the first entry only"]);
+    expect(await fault(render("usdz", usdz, "glb", { linearUnit: "inch" }))).toBe("E_INPUT: usdz to glb takes no option linearUnit");
+    expect(await fault(render("usdz", usdz, "glb", undefined, { maxCadFacets: 11 }))).toStartWith("E_LIMIT: line ");
+    expect(await fault(render("usdz", usdz, "glb", undefined, { maxSourceBytes: usdz.length - 1 }))).toBe(`E_LIMIT: source is ${usdz.length} bytes; the limit is ${usdz.length - 1}`);
+    expect(await fault(render("usdz", new Uint8Array(100), "glb"))).toBe("E_INPUT: the ZIP archive has no end record in its last 65557 bytes");
+  }, 60000);
+
+  test("a check of a usdz source runs the two readers", async () => {
+    const usdz = await pack(BOX);
+    expect(await check({ type: "usdz", source: usdz })).toEqual({ diagnostics: [] });
+    expect((await check({ type: "usdz", source: new Uint8Array(100) })).diagnostics).toEqual([{ code: "E_INPUT", severity: "error", message: "the ZIP archive has no end record in its last 65557 bytes" }]);
+    expect((await check({ type: "usdz", source: usdz }, { maxCadFacets: 11 })).diagnostics.map((d) => d.code)).toEqual(["E_LIMIT"]);
+    // A source of the other kind rejects, as for a render.
+    expect(await fault(check({ type: "usdz", source: BOX }))).toBe("E_INPUT: usdz takes bytes, not text");
+    expect(await fault(check({ type: "usda", source: usdz }))).toBe("E_INPUT: usda takes text, not bytes");
+  }, 60000);
 });

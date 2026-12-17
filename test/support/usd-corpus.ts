@@ -1,8 +1,11 @@
-// The corpus of the USD reader: each file of test/corpus/usda, built by the builders of usd-files.ts. The script
+// The corpus of the USD readers: each file of test/corpus/usda and test/corpus/usdz, built by the builders of
+// usd-files.ts and zip-files.ts. The script
 // test/corpus/regenerate-usd-files.ts writes the files. A test holds that the files in git are the files of this
 // table, so a file cannot change without a change here.
 import { BOX_INDICES, boxVertices } from "./mesh-files.ts";
 import { boxPrim, meshPrim, tuples, usdaFile, xformPrim } from "./usd-files.ts";
+import { zipFile, type ZipFileEntry } from "./usdz-zip-files.ts";
+import { zipFile as zipWithParts } from "./zip-files.ts";
 
 /** A text that the reader must reject: the error code, a part of the message, and the line and the column of the error. */
 export interface BadUsda {
@@ -249,4 +252,71 @@ export const BAD_USDA: Record<string, BadUsda> = {
   "deep-prims.usda": { text: usdaFile('def "a" {\n'.repeat(300) + "}\n".repeat(300)), code: "E_LIMIT", message: "the usda file nests deeper than 256 levels", line: 263, column: 1 },
   "deep-value.usda": { text: usdaFile(`def "a"\n{\n    custom int[] deep = ${"[".repeat(5000)}${"]".repeat(5000)}\n}`), code: "E_LIMIT", message: "the usda file nests deeper than 256 levels", line: 9, column: 280 },
   "no-triangles.usda": { text: usdaFile('def Xform "empty"\n{\n    def Mesh "nothing"\n    {\n    }\n}'), code: "E_INPUT", message: "the usda source holds no triangles" },
+};
+
+/** A package that the reader must reject: the bytes, the error code, a part of the message, and the position of an error of the text. */
+export interface BadUsdz {
+  bytes: Uint8Array;
+  code: "E_INPUT" | "E_LIMIT" | "E_UNSUPPORTED";
+  message: string;
+  line?: number;
+  column?: number;
+}
+
+const bytesOfText = (text: string): Uint8Array => new TextEncoder().encode(text);
+const LAYER: ZipFileEntry = { name: "model.usda", data: bytesOfText(boxQuads) };
+/** A layer with one triangle, for the bad packages. */
+const SMALL: ZipFileEntry = { name: "model.usda", data: bytesOfText(triangle([])) };
+/** Bytes that start as a PNG file. The reader does not read them. */
+const PNG: ZipFileEntry = { name: "textures/skin.png", data: Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 1, 2, 3]) };
+const USDC: ZipFileEntry = { name: "scene.usdc", data: Uint8Array.from([...bytesOfText("PXR-USDC"), 0, 8, 0, 0, 0, 0, 0, 0, 0x58, 0, 0, 0, 0, 0, 0, 0]) };
+
+/** The good packages, by file name. */
+export const GOOD_USDZ: Record<string, Uint8Array> = {
+  "box.usdz": zipFile([LAYER], { align: true }),
+  "with-texture.usdz": zipFile([{ name: "scene.usd", data: bytesOfText(colours) }, PNG, { name: "notes/readme.txt", data: bytesOfText("The reader does not read this entry.\n") }], { align: true }),
+};
+
+const cutPackage = zipFile([SMALL], { align: true });
+
+/** The bad packages, by file name: one for each rejection of the package reader, and three with a fault of the text. */
+export const BAD_USDZ: Record<string, BadUsdz> = {
+  "binary-first.usdz": { bytes: zipFile([USDC, PNG], { align: true }), code: "E_UNSUPPORTED", message: 'the usdz file has the first entry "scene.usdc", which is a usdc file; the reader does not read the binary form of USD' },
+  "binary-in-usd.usdz": { bytes: zipFile([{ ...USDC, name: "scene.usd" }], { align: true }), code: "E_UNSUPPORTED", message: 'the usdz file has the first entry "scene.usd", which is a usdc file' },
+  "picture-first.usdz": { bytes: zipFile([PNG, SMALL], { align: true }), code: "E_INPUT", message: 'the usdz file has the first entry "textures/skin.png", which is not a USD file; the first entry must be a usda file' },
+  "compressed.usdz": { bytes: zipFile([{ ...SMALL, method: 8 }]), code: "E_UNSUPPORTED", message: 'the usdz file has the entry "model.usda" with the compression method 8; a USD package holds stored entries only' },
+  "compressed-second.usdz": { bytes: zipFile([SMALL, { ...PNG, method: 8 }]), code: "E_UNSUPPORTED", message: 'the usdz file has the entry "textures/skin.png" with the compression method 8' },
+  "encrypted.usdz": { bytes: zipFile([{ ...SMALL, flags: 1 }]), code: "E_UNSUPPORTED", message: 'the entry "model.usda" of the ZIP archive is encrypted' },
+  "data-descriptor.usdz": { bytes: zipWithParts([{ name: "model.usda", data: SMALL.data, descriptor: {} }]), code: "E_UNSUPPORTED", message: 'the usdz file has the entry "model.usda" with a data descriptor' },
+  "zip64.usdz": { bytes: zipFile([SMALL], { zip64Locator: true }), code: "E_UNSUPPORTED", message: "the ZIP archive uses ZIP64; the reader reads no ZIP64 archive" },
+  "zip64-size.usdz": { bytes: zipFile([{ ...SMALL, size: 0xffffffff, packedSize: 0xffffffff }]), code: "E_UNSUPPORTED", message: "the ZIP archive uses ZIP64" },
+  "two-parts.usdz": { bytes: zipFile([SMALL], { disk: 1, directoryDisk: 1 }), code: "E_UNSUPPORTED", message: "the ZIP archive has more than one disk; the reader reads one file only" },
+  "path-traversal.usdz": { bytes: zipFile([SMALL, { name: "../../outside.usda", data: SMALL.data }]), code: "E_INPUT", message: 'the entry name "../../outside.usda" of the ZIP archive has a .. segment' },
+  "absolute-path.usdz": { bytes: zipFile([SMALL, { name: "/etc/passwd", data: new Uint8Array(0) }]), code: "E_INPUT", message: 'the entry name "/etc/passwd" of the ZIP archive starts with a slash' },
+  "backslash-path.usdz": { bytes: zipFile([{ name: "..\\model.usda", data: SMALL.data }]), code: "E_INPUT", message: 'the entry name "..\\\\model.usda" of the ZIP archive has a backslash' },
+  "name-not-utf8.usdz": { bytes: zipFile([{ name: Uint8Array.from([0x6d, 0xff, 0xfe, 0x2e, 0x75, 0x73, 0x64, 0x61]), data: SMALL.data }]), code: "E_INPUT", message: "the name of the entry 1 of the ZIP archive is not UTF-8 text" },
+  "overlap.usdz": { bytes: zipFile([SMALL, { ...SMALL, name: "other.usda", localOffset: 0 }]), code: "E_INPUT", message: 'the entry "other.usda" of the ZIP archive starts at the offset 0, before the end of the entry before it at the offset' },
+  "size-past-directory.usdz": {
+    bytes: zipFile([{ ...PNG, name: "a.usda", size: 4000, packedSize: 4000, local: { size: 4000, packedSize: 4000 } }]),
+    code: "E_INPUT",
+    message: 'the data of the entry "a.usda" of the ZIP archive is outside the data of the archive',
+  },
+  "offset-past-file.usdz": { bytes: zipFile([{ ...SMALL, localOffset: 4000000000 }]), code: "E_INPUT", message: 'the entry "model.usda" of the ZIP archive has no local header at the offset 4000000000' },
+  "directory-past-file.usdz": { bytes: zipFile([SMALL], { directoryOffset: 4000000000 }), code: "E_INPUT", message: "the central directory of the ZIP archive (56 bytes at the offset 4000000000)" },
+  "local-name.usdz": { bytes: zipFile([{ ...SMALL, local: { name: "other.usda" } }]), code: "E_INPUT", message: 'the local header of the entry "model.usda" of the ZIP archive has another name' },
+  "wrong-crc.usdz": { bytes: zipFile([{ ...SMALL, crc: 0x12345678 }]), code: "E_INPUT", message: ", but the directory gives 12345678" },
+  "too-many-entries.usdz": { bytes: zipFile([SMALL], { count: 5000 }), code: "E_LIMIT", message: "the ZIP archive has 5000 entries; the limit is 1024" },
+  "no-entry.usdz": { bytes: zipFile([]), code: "E_INPUT", message: "the ZIP archive has no entry" },
+  "cut-file.usdz": { bytes: cutPackage.slice(0, cutPackage.length - 10), code: "E_INPUT", message: "the ZIP archive has no end record in its last 65557 bytes" },
+  "usda-text.usdz": { bytes: bytesOfText(boxQuads), code: "E_INPUT", message: "the ZIP archive has no end record in its last 65557 bytes" },
+  "text-not-utf8.usdz": { bytes: zipFile([{ name: "model.usda", data: Uint8Array.from([...bytesOfText("#usda 1.0\n# "), 0xc3, 0x28, 0x0a]) }]), code: "E_INPUT", message: 'the usdz file has the first entry "model.usda" with text that is not valid UTF-8' },
+  "payload-in-text.usdz": {
+    bytes: zipFile([{ name: "model.usda", data: bytesOfText(BAD_USDA["payload.usda"]!.text) }, USDC], { align: true }),
+    code: "E_UNSUPPORTED",
+    message: BAD_USDA["payload.usda"]!.message,
+    line: 8,
+    column: 5,
+  },
+  "fault-in-text.usdz": { bytes: zipFile([{ name: "model.usda", data: bytesOfText(BAD_USDA["index-past-points.usda"]!.text) }], { align: true }), code: "E_INPUT", message: BAD_USDA["index-past-points.usda"]!.message, line: 11, column: 11 },
+  "no-triangles.usdz": { bytes: zipFile([{ name: "model.usda", data: bytesOfText("#usda 1.0\n") }], { align: true }), code: "E_INPUT", message: "the usdz source holds no triangles" },
 };

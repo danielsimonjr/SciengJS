@@ -8,9 +8,9 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 355 |
-| Total Test Files | 378 |
-| Source Files with Tests | 281 |
+| Total Source Files | 356 |
+| Total Test Files | 379 |
+| Source Files with Tests | 282 |
 | Source Files without Tests | 74 |
 | Coverage (raw, direct-import) | **79.2%** |
 ---
@@ -354,21 +354,22 @@ The following 74 source files are not directly imported by any test file:
 | `mesh/read-obj.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-obj.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-stl.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-usd.ts` | `usd-source-render.test.ts` |
-| `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts` |
+| `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/section-index.ts` | `mesh-section-index.test.ts` |
 | `mesh/stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/structure.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `structure-write.test.ts`, `usd-source-render.test.ts` |
 | `mesh/threemf-model.ts` | `mesh-3mf-copies.test.ts`, `mesh-3mf-model.test.ts`, `mesh-read-3mf.test.ts` |
 | `mesh/threemf.ts` | `mesh-viewer.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `mesh-zip.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/unzip.ts` | `mesh-unzip.test.ts` |
-| `mesh/usd.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts` |
+| `mesh/unzip.ts` | `mesh-unzip.test.ts`, `usdz-read.test.ts` |
+| `mesh/usd.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/usda-mesh.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts` |
 | `mesh/usda-parse.ts` | `usda-parse.test.ts` |
 | `mesh/usda-tokens.ts` | `usda-tokens.test.ts` |
+| `mesh/usdz-read.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usdz-read.test.ts` |
 | `mesh/viewer-script.ts` | `mesh-viewer-script.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer-script.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/wall-clearance.ts` | `cad-names.test.ts`, `mesh-dfm.test.ts` |
-| `mesh/zip.ts` | `mesh-unzip.test.ts`, `mesh-zip.test.ts` |
+| `mesh/zip.ts` | `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
 | `molecule/backend-json.ts` | `molecule-json.test.ts` |
 | `molecule/bonds.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-cif.test.ts`, `molecule-json.test.ts`, `molecule-mesh.test.ts`, `molecule-pdb.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `molecule/build.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-json.test.ts`, `molecule-mesh.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
@@ -492,7 +493,7 @@ The following 74 source files are not directly imported by any test file:
 | `integration/mermaid-browser-corpus.test.ts` | 10 files |
 | `integration/mermaid-browser.test.ts` | 9 files |
 | `integration/mermaid-embedded-reach.test.ts` | 12 files |
-| `integration/mesh-viewer.test.ts` | 43 files |
+| `integration/mesh-viewer.test.ts` | 44 files |
 | `integration/molecule-viewer.test.ts` | 10 files |
 | `integration/obj-3mf-browser.test.ts` | 9 files |
 | `integration/page-checker.test.ts` | 0 files |
@@ -699,7 +700,7 @@ The following 74 source files are not directly imported by any test file:
 | `unit/mesh-edges.test.ts` | 1 files |
 | `unit/mesh-file-corpus.test.ts` | 2 files |
 | `unit/mesh-file-drawing.test.ts` | 19 files |
-| `unit/mesh-file-render.test.ts` | 43 files |
+| `unit/mesh-file-render.test.ts` | 44 files |
 | `unit/mesh-finite.test.ts` | 17 files |
 | `unit/mesh-glb.test.ts` | 3 files |
 | `unit/mesh-holes.test.ts` | 3 files |
@@ -714,7 +715,7 @@ The following 74 source files are not directly imported by any test file:
 | `unit/mesh-unit-scan.test.ts` | 3 files |
 | `unit/mesh-units.test.ts` | 4 files |
 | `unit/mesh-unzip.test.ts` | 2 files |
-| `unit/mesh-usd.test.ts` | 38 files |
+| `unit/mesh-usd.test.ts` | 39 files |
 | `unit/mesh-viewer-script.test.ts` | 2 files |
 | `unit/mesh-viewer.test.ts` | 5 files |
 | `unit/mesh-zip.test.ts` | 2 files |
@@ -741,7 +742,7 @@ The following 74 source files are not directly imported by any test file:
 | `unit/no-bun-api.test.ts` | 0 files |
 | `unit/no-sandbox-flag.test.ts` | 0 files |
 | `unit/obj-3mf-corpus.test.ts` | 0 files |
-| `unit/obj-3mf-render.test.ts` | 43 files |
+| `unit/obj-3mf-render.test.ts` | 44 files |
 | `unit/options-contract.test.ts` | 14 files |
 | `unit/options-export.test.ts` | 10 files |
 | `unit/options-render.test.ts` | 2 files |
@@ -831,10 +832,11 @@ The following 74 source files are not directly imported by any test file:
 | `unit/third-party-notices.test.ts` | 0 files |
 | `unit/three-pinned.test.ts` | 1 files |
 | `unit/usd-corpus.test.ts` | 0 files |
-| `unit/usd-source-render.test.ts` | 43 files |
+| `unit/usd-source-render.test.ts` | 44 files |
 | `unit/usda-mesh.test.ts` | 3 files |
 | `unit/usda-parse.test.ts` | 2 files |
 | `unit/usda-tokens.test.ts` | 2 files |
+| `unit/usdz-read.test.ts` | 5 files |
 | `unit/vcd-backends.test.ts` | 17 files |
 | `unit/vcd-corpus.test.ts` | 3 files |
 | `unit/vcd-reader.test.ts` | 2 files |

@@ -226,6 +226,11 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "usda", source: "", format: "jpeg", options: { width: 100, height: 100, scale: 1, quality: 80 } });
   // @ts-expect-error an unknown name: usda to glb takes no option
   void render({ type: "usda", source: "", format: "glb", options: { linearUnit: "inch" } });
+  // usdz
+  void render({ type: "usdz", source: bytes, format: "svg", options: { title: "a part" } });
+  void render({ type: "usdz", source: bytes, format: "webp", options: { width: 100, height: 100, scale: 1, quality: 80 } });
+  // @ts-expect-error an unknown name: usdz to usda takes no option
+  void render({ type: "usdz", source: bytes, format: "usda", options: { linearUnit: "inch" } });
 
   // xyz
   void render({ type: "xyz", source: "", format: "glb", options: { style: "spacefill", hydrogens: false } });
