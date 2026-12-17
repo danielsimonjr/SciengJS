@@ -140,6 +140,16 @@ describe("the steps of the release procedure", () => {
     expect(job("publish")).toContain('npm publish "$TARBALL" --ignore-scripts --access public --provenance');
   });
 
+  test("a run again compares each file that the release already has with the checked file, byte for byte", () => {
+    // A release of the tag can exist before the job: a run before, or another writer. The job keeps no file that it did
+    // not check, so it downloads each pinned file that the release has and stops when one differs.
+    const step = stepsOf(job("github-release")).find((s) => /gh release view "\$TAG"/.test(s.text))?.text ?? "";
+    expect(step).toContain('gh release download "$TAG" --pattern "$file" --dir "$existing"');
+    expect(step).toContain('cmp -s "$existing/$file" "$assets/$file"');
+    expect(step.indexOf("cmp -s")).toBeLessThan(step.indexOf("gh release upload"));
+    expect(step).toMatch(/::error::.*other bytes/);
+  });
+
   test("a run again after a publish skips the guard and the publish, and still checks the registry", () => {
     expect(stepsOf(job("guard")).find((step) => /check:release/.test(step.text))?.text).toContain("if: steps.registry.outputs.published != 'true'");
     expect(stepsOf(job("publish")).find((step) => /npm publish/.test(step.text))?.text).toContain("if: needs.guard.outputs.published != 'true'");
