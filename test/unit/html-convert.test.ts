@@ -194,12 +194,68 @@ describe("inline SVG assets", () => {
     expect(result.assets.map((a) => a.name)).toEqual(["image-1.svg"]);
     expect(result.assets[0]?.mediaType).toBe("image/svg+xml");
   });
-  test("the asset holds the serialized svg with xmlns added", () => {
+  test("the asset holds the svg as XML with xmlns added", () => {
     const [asset] = convertHtml('<svg viewBox="0 0 10 10"><rect width="5" height="5"/></svg>').assets;
     expect(asset?.data).toBeInstanceOf(Uint8Array);
     expect(new TextDecoder().decode(asset?.data)).toBe(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="5" height="5"></rect></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="5" height="5"/></svg>',
     );
+  });
+  test("the asset goes through the SVG sanitiser, and each warning names the asset", () => {
+    const result = convertHtml('<svg><rect onclick="x" width="5"/><a href="javascript:x">t</a><script>x</script></svg>');
+    expect(new TextDecoder().decode(result.assets[0]?.data)).toBe('<svg xmlns="http://www.w3.org/2000/svg"><rect width="5"/><a>t</a></svg>');
+    expect(result.warnings).toEqual([
+      "image-1.svg: an attribute onclick of rect was removed",
+      "image-1.svg: an attribute href of a was removed",
+      "image-1.svg: an element script was removed",
+    ]);
+  });
+  test("the asset is well-formed XML: text, quotes, an HTML entity and an empty HTML element", () => {
+    const html =
+      '<svg><text font-family="a &quot;b&quot; &amp; c">1 &lt; 2 &nbsp;&amp; 3</text>' +
+      '<foreignObject><div>a<br>b</div></foreignObject></svg>';
+    expect(new TextDecoder().decode(convertHtml(html).assets[0]?.data)).toBe(
+      '<svg xmlns="http://www.w3.org/2000/svg"><text font-family="a &quot;b&quot; &amp; c">1 &lt; 2 \u00a0&amp; 3</text>' +
+        '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml">a<br/>b</div></foreignObject></svg>',
+    );
+  });
+  test("the asset declares the xlink prefix when an attribute uses it", () => {
+    const [asset] = convertHtml('<svg><use xlink:href="#a"/></svg>').assets;
+    expect(new TextDecoder().decode(asset?.data)).toBe(
+      '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#a"/></svg>',
+    );
+  });
+  test("an existing xlink declaration is kept once", () => {
+    const [asset] = convertHtml('<svg xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#a"/></svg>').assets;
+    expect(new TextDecoder().decode(asset?.data).match(/xmlns:xlink=/g)).toHaveLength(1);
+  });
+  test("a comment and a name that XML does not permit do not reach the asset", () => {
+    const result = convertHtml('<svg><!-- c --><g a"b="1"><x"y>t</x"y></g></svg>');
+    expect(new TextDecoder().decode(result.assets[0]?.data)).toBe('<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>');
+    expect(result.warnings).toEqual([
+      "image-1.svg: an attribute with a name that XML does not permit was removed",
+      "image-1.svg: an element with a name that XML does not permit was removed",
+    ]);
+  });
+  test("the namespace attributes of the source go, and the writer declares each namespace", () => {
+    const [asset] = convertHtml('<svg xmlns="urn:x" xmlns:xlink="urn:y"><use xlink:href="#a"/></svg>').assets;
+    expect(new TextDecoder().decode(asset?.data)).toBe(
+      '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#a"/></svg>',
+    );
+  });
+  test("an svg that the sanitiser rejects gives no asset and a warning", () => {
+    const result = convertHtml('<p>a <svg href="http://h/x"><g/></svg></p><svg></svg>');
+    expect(result.markdown).toBe("a\n\n![](image-1.svg)\n");
+    expect(result.assets.map((a) => a.name)).toEqual(["image-1.svg"]);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.warnings[0]).toStartWith("an inline svg is not written: the SVG output is not well-formed XML at offset ");
+  });
+  test("a page with no svg has no warning", () => {
+    expect(convertHtml("<p>a</p>").warnings).toEqual([]);
+  });
+  test("an empty svg becomes an empty root element", () => {
+    const [asset] = convertHtml("<svg></svg>").assets;
+    expect(new TextDecoder().decode(asset?.data)).toBe('<svg xmlns="http://www.w3.org/2000/svg"/>');
   });
   test("an existing xmlns is kept once", () => {
     const [asset] = convertHtml('<svg xmlns="http://www.w3.org/2000/svg"><circle r="1"/></svg>').assets;

@@ -1,7 +1,9 @@
 /** The HTML to Markdown converter: parse5 parses the document, and the walk emits GitHub Flavored Markdown. */
-import { parse, serializeOuter, type DefaultTreeAdapterMap } from "parse5";
+import { parse, type DefaultTreeAdapterMap } from "parse5";
+import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { indexFrom } from "../scan-work.ts";
+import { escapeXml, sanitizeSvg } from "../svg/safe.ts";
 
 type Element = DefaultTreeAdapterMap["element"];
 type Text = DefaultTreeAdapterMap["textNode"];
@@ -27,16 +29,18 @@ export interface AssetCounter {
   count: number;
 }
 
-/** The result of one conversion: the Markdown and the assets that it links. */
+/** The result of one conversion: the Markdown, the assets that it links and the warnings of the SVG assets. */
 export interface ConvertResult {
   readonly markdown: string;
   readonly assets: Asset[];
+  readonly warnings: string[];
 }
 
 /** The state of one conversion: the footnote definitions, the assets and the link prefix. */
 interface Context {
   readonly footnotes: string[];
   readonly assets: Asset[];
+  readonly warnings: string[];
   readonly assetPrefix: string;
   readonly counter: AssetCounter;
   /** True while the walk is inside a table cell. */
@@ -255,15 +259,79 @@ function isDisplayMath(node: Node): node is Element {
   return isElement(node) && node.tagName === "math" && attr(node, "display") === "block";
 }
 
-/** Adds the xmlns attribute to a serialized svg when it has none. */
+const SVG_NS = "http://www.w3.org/2000/svg";
+const XHTML_NS = "http://www.w3.org/1999/xhtml";
+const XLINK_NS = "http://www.w3.org/1999/xlink";
+
+/** A name that the XML reader of the SVG sanitiser permits. */
+const XML_NAME = /^[A-Za-z_][A-Za-z0-9._:-]*$/;
+
+/**
+ * Writes an inline svg element as XML. Each text and each attribute value is escaped, and an element with no content ends
+ * with "/>". Each comment goes. An HTML parser ignores the namespace attributes of the source, so they go too: the root
+ * gets the SVG namespace, the first XHTML element of a branch gets the XHTML namespace, and the root declares the xlink
+ * prefix when an attribute uses it. An element or an attribute with a name that XML does not permit goes, with a warning.
+ */
+function svgXml(root: Element, warnings: Set<string>): string {
+  let xlink = false;
+  const attributes = (el: Element): string => {
+    let out = "";
+    for (const a of el.attrs) {
+      const name = a.prefix ? `${a.prefix}:${a.name}` : a.name;
+      if (a.prefix === "xmlns" || name === "xmlns") continue;
+      if (!XML_NAME.test(name)) {
+        warnings.add("an attribute with a name that XML does not permit was removed");
+        continue;
+      }
+      if (a.prefix === "xlink") xlink = true;
+      out += ` ${name}="${escapeXml(a.value)}"`;
+    }
+    return out;
+  };
+  const content = (el: Element): string => {
+    let out = "";
+    for (const node of el.childNodes) {
+      if (isText(node)) out += escapeXml(node.value);
+      else if (isElement(node)) out += element(node, el.namespaceURI);
+    }
+    return out;
+  };
+  const element = (el: Element, parentNamespace: string): string => {
+    if (!XML_NAME.test(el.tagName)) {
+      warnings.add("an element with a name that XML does not permit was removed");
+      return "";
+    }
+    const namespace = el.namespaceURI === XHTML_NS && parentNamespace !== XHTML_NS ? ` xmlns="${XHTML_NS}"` : "";
+    const start = `<${el.tagName}${namespace}${attributes(el)}`;
+    const inner = content(el);
+    return inner === "" ? `${start}/>` : `${start}>${inner}</${el.tagName}>`;
+  };
+  const rootAttributes = attributes(root);
+  const inner = content(root);
+  const start = `<svg xmlns="${SVG_NS}"${xlink ? ` xmlns:xlink="${XLINK_NS}"` : ""}${rootAttributes}`;
+  return inner === "" ? `${start}/>` : `${start}>${inner}</svg>`;
+}
+
+/**
+ * Writes an inline svg as an asset file and gives its image link. The svg goes through the SVG sanitiser, and each
+ * warning names the asset. An svg that the sanitiser rejects gives no asset and a warning.
+ */
 function svgAsset(el: Element, ctx: Context): string {
-  let markup = serializeOuter(el);
-  if (attr(el, "xmlns") === undefined) {
-    markup = markup.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+  const name = `image-${ctx.counter.count + 1}.svg`;
+  const warnings = new Set<string>();
+  let svg: string;
+  try {
+    const result = sanitizeSvg(svgXml(el, warnings));
+    svg = result.svg;
+    for (const warning of result.warnings) warnings.add(warning);
+  } catch (err) {
+    if (!(err instanceof RenderError)) throw err;
+    ctx.warnings.push(`an inline svg is not written: ${err.message}`);
+    return "";
   }
   ctx.counter.count += 1;
-  const name = `image-${ctx.counter.count}.svg`;
-  ctx.assets.push({ name, data: new TextEncoder().encode(markup), mediaType: "image/svg+xml" });
+  for (const warning of warnings) ctx.warnings.push(`${name}: ${warning}`);
+  ctx.assets.push({ name, data: new TextEncoder().encode(svg), mediaType: "image/svg+xml" });
   return `![](${ctx.assetPrefix}${name})`;
 }
 
@@ -600,13 +668,14 @@ export function convertHtml(html: string, options: ConvertOptions = {}): Convert
   const ctx: Context = {
     footnotes: [],
     assets: [],
+    warnings: [],
     assetPrefix: options.assetPrefix ?? "",
     counter: options.counter ?? { count: 0 },
     inCell: false,
   };
   const out = [...blocks(document.childNodes, ctx), ...ctx.footnotes];
   const markdown = out.length === 0 ? "" : `${out.join("\n\n")}\n`;
-  return { markdown, assets: ctx.assets };
+  return { markdown, assets: ctx.assets, warnings: ctx.warnings };
 }
 
 /** Converts an HTML document to GitHub Flavored Markdown. The assets are dropped. */

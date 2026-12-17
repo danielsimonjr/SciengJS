@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 379,
-    "totalTestFiles": 385,
+    "totalTestFiles": 386,
     "testedCount": 291,
     "untestedCount": 88,
     "coveragePercent": "76.8",
@@ -2418,6 +2418,7 @@
       "test/unit/structure-json.test.ts",
       "test/unit/structure-write.test.ts",
       "test/unit/svg-animation.test.ts",
+      "test/unit/svg-sanitize-html.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/tex-svg-sanitize.test.ts"
     ],
@@ -2734,6 +2735,7 @@
       "test/unit/bpmn-xml.test.ts",
       "test/unit/geojson-gpx.test.ts",
       "test/unit/mathml-output.test.ts",
+      "test/unit/svg-sanitize-html.test.ts",
       "test/unit/xml-take.test.ts"
     ],
     "trials/t1-graph/compare-layout.mjs": [],
@@ -4847,6 +4849,10 @@
       "src/config.ts",
       "src/types.ts",
       "src/raster/index.ts"
+    ],
+    "test/unit/svg-sanitize-html.test.ts": [
+      "src/svg/safe.ts",
+      "src/xml/strict.ts"
     ],
     "test/unit/svg-sanitize.test.ts": [
       "src/errors.ts",

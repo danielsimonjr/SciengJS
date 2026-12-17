@@ -119,6 +119,6 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
   }
   const converted = convertHtml(serialize(document), { counter });
   const svgAssets: RenderAsset[] = converted.assets.map((a) => ({ name: a.name, bytes: a.data, mime: a.mediaType }));
-  return { markdown: converted.markdown, assets: [...assets, ...svgAssets], warnings };
+  return { markdown: converted.markdown, assets: [...assets, ...svgAssets], warnings: [...warnings, ...converted.warnings] };
 }
 

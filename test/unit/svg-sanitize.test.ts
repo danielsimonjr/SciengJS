@@ -37,11 +37,11 @@ describe("sanitizeSvg: a clean SVG", () => {
     expect(count).toBeGreaterThan(30);
   });
 
-  test("keeps the XML declaration, a DOCTYPE, comments, CDATA, references and allowed links", () => {
+  test("keeps the XML declaration, a DOCTYPE, comments, references and allowed links", () => {
     const svg =
       '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n' +
       wrap(
-        '<!-- a comment --><defs><style><![CDATA[.a{fill:url(#g)}]]></style><linearGradient id="g"/></defs>' +
+        '<!-- a comment --><defs><style>.a{fill:url(#g)}</style><linearGradient id="g"/></defs>' +
           '<a xlink:href="https://example.org/a?x=1&amp;y=2" target="_blank"><text>&lt;&#65;&#x42;&quot;&apos;</text></a>' +
           '<a href="mailto:a@example.org"/><a href="#n1"/><a href="page.html"/><use href="#g"/><rect fill="url(#g)" style="fill:red"/>' +
           '<image href="data:image/png;base64,AAAA"/><g data-scieng-id="x" aria-label="y"/>' +
@@ -58,6 +58,7 @@ describe("sanitizeSvg: removals", () => {
     ["a nested removed tree", "<script><g><script>x</script></g></script><g/>", "<g/>", "an element script was removed"],
     ["an event handler", '<g onload="alert(1)" id="a"/>', '<g id="a"/>', "an attribute onload of g was removed"],
     ["an upper-case event handler", '<g ONclick="x"/>', "<g/>", "an attribute ONclick of g was removed"],
+    ["a style with a binding and no url", '<rect style="-moz-binding:x"/>', "<rect/>", "an attribute style of rect was removed"],
     ["an unknown attribute", '<text a="">x</text>', "<text>x</text>", "an attribute a of text was removed"],
     ["a script link", '<a xlink:href="javascript:alert(1)"/>', "<a/>", "an attribute xlink:href of a was removed"],
     ["a script link with spaces, case and a reference", '<a href=" Java&#x09;Script:x"/>', "<a/>", "an attribute href of a was removed"],
@@ -134,6 +135,61 @@ describe("sanitizeSvg: removals", () => {
   });
 });
 
+describe("sanitizeSvg: an output that an HTML parser reads as an XML reader does", () => {
+  const MARKUP_COMMENT = "a comment that an HTML parser can read as markup was removed";
+  const cases: Array<[string, string, string, string[]]> = [
+    ["writes a CDATA section as escaped text", "<text><![CDATA[1 < 2 & 3 > 0]]></text>", "<text>1 &lt; 2 &amp; 3 &gt; 0</text>", []],
+    ["keeps the quotes of a CDATA section", "<text><![CDATA[a \"b\" 'c']]></text>", "<text>a \"b\" 'c'</text>", []],
+    ["writes the CDATA section of a style element as escaped text", '<style><![CDATA[a > b{fill:url("#g")}]]></style>', '<style>a &gt; b{fill:url("#g")}</style>', []],
+    ["writes an empty CDATA section as no text", "<text>a<![CDATA[]]>b</text>", "<text>ab</text>", []],
+    ["removes a comment that holds >", "<!-->a<g/>--><rect/>", "<rect/>", [MARKUP_COMMENT]],
+    ["removes a comment that starts with ->", "<!--->a--><rect/>", "<rect/>", [MARKUP_COMMENT]],
+    ["removes a comment that holds <", "<!-- a < b --><rect/>", "<rect/>", [MARKUP_COMMENT]],
+    ["removes a comment in a style element", "<style>a{fill:red}<!-- b{fill:blue} --></style>", "<style>a{fill:red}</style>", [MARKUP_COMMENT]],
+    ["keeps a comment with no < and no >", "<!-- a&#45;&gt;b --><rect/>", "<!-- a&#45;&gt;b --><rect/>", []],
+    ["removes an element in a title", "<title>a<tspan>b</tspan>c</title>", "<title>ac</title>", ["an element tspan in title was removed"]],
+    ["removes an element in a desc", "<desc><style>a{}</style>d</desc>", "<desc>d</desc>", ["an element style in desc was removed"]],
+    ["removes an element in a style element", "<style>a{}<g/></style>", "<style>a{}</style>", ["an element g in style was removed"]],
+    ["gives an end tag to an empty HTML element in a foreignObject", "<foreignObject><div/><span/></foreignObject>", "<foreignObject><div></div><span></span></foreignObject>", []],
+    ["keeps an empty br and an empty hr in a foreignObject", "<foreignObject><p>a<br/>b<hr/></p></foreignObject>", "<foreignObject><p>a<br/>b<hr/></p></foreignObject>", []],
+    ["keeps an empty SVG element", "<g/><rect/>", "<g/><rect/>", []],
+    ["removes a style element whose text loads a resource only as written", "<style>a{fill:url(&#35;g)}</style><g/>", "<g/>", ["a style element that loads or runs content was removed"]],
+    ["removes a style element whose text loads a resource only when decoded", "<style>&#64;import 'http://h/x.css';</style><g/>", "<g/>", ["a style element that loads or runs content was removed"]],
+  ];
+  for (const [what, body, kept, warnings] of cases) {
+    test(what, () => {
+      expect(sanitizeSvg(wrap(body))).toEqual({ svg: wrap(kept), warnings });
+    });
+  }
+
+  test("a comment and a CDATA section in a removed element add no edit and no warning", () => {
+    expect(sanitizeSvg(wrap("<script><!-- <x> --><![CDATA[y]]></script><g/>"))).toEqual({
+      svg: wrap("<g/>"),
+      warnings: ["an element script was removed"],
+    });
+  });
+
+  test("the CDATA section of a style element with unsafe CSS goes with the element", () => {
+    expect(sanitizeSvg(wrap("<style><![CDATA[a > b{background:url(http://h/x)}]]></style><g/>"))).toEqual({
+      svg: wrap("<g/>"),
+      warnings: ["a style element that loads or runs content was removed"],
+    });
+  });
+
+  test("keeps each form of a well-formed XML declaration", () => {
+    for (const declaration of [
+      '<?xml version="1.0"?>',
+      "<?xml version='1.0' encoding='UTF-8'?>",
+      '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
+      "<?xml version = '1.1'  standalone = 'yes' ?>",
+      '<?xml\tversion="1.0"\nencoding="iso-8859-1"?>',
+    ]) {
+      const svg = declaration + wrap("<g/>");
+      expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+    }
+  });
+});
+
 describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT", () => {
   const bad: Array<[string, string]> = [
     ["a quote in an attribute", '<svg><text font-family="g"x">a</text></svg>'],
@@ -172,6 +228,15 @@ describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT",
     ["an end tag with no name", "<svg></ ></svg>"],
     ["an end tag with no >", "<svg><g></g x></svg>"],
     ["a bad attribute name", '<svg><g -x="1"/></svg>'],
+    ["an XML declaration with no version", "<?xml?><svg/>"],
+    ["an XML declaration with a bad version", '<?xml version="2.0"?><svg/>'],
+    ["an XML declaration with a > in its encoding", '<?xml version="1.0" encoding="a>b"?><svg/>'],
+    ["an XML declaration with a bad encoding name", '<?xml version="1.0" encoding="1a"?><svg/>'],
+    ["an XML declaration with a bad standalone value", '<?xml version="1.0" standalone="maybe"?><svg/>'],
+    ["an XML declaration with its parts in another order", '<?xml version="1.0" standalone="no" encoding="UTF-8"?><svg/>'],
+    ["an XML declaration with an unknown part", '<?xml version="1.0" x="y"?><svg/>'],
+    ["an XML declaration with mixed quotes", "<?xml version=\"1.0'?><svg/>"],
+    ["an XML declaration with no space before encoding", '<?xml version="1.0"encoding="UTF-8"?><svg/>'],
   ];
   for (const [what, svg] of bad) {
     test(what, () => {
@@ -188,9 +253,49 @@ describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT",
 describe("cssSafe", () => {
   test("allows fragment urls and plain CSS, and refuses each loader", () => {
     expect(cssSafe("a{fill:url(#g);stroke:url( '#h' )} /* url(http://x) */")).toBe(true);
-    for (const css of ["url(x.png)", 'url("http://h")', "@IMPORT 'x'", "a\\62", "x:expression(1)", "behavior:url(#x)", "-moz-binding:x", "background:JavaScript:x", "vbscript:x", "image-set('a' 1x)"]) {
+    for (const css of ["url(x.png)", 'url("http://h")', "@IMPORT 'x'", "a\\62", "x:expression(1)", "behavior:url(#x)", "-moz-binding:x", "background:JavaScript:x", "vbscript:x", "image-set('a' 1x)", "a{b:image('x.png')}", "a{b:src('x.png')}"]) {
       expect([css, cssSafe(css)]).toEqual([css, false]);
     }
+  });
+
+  test("reads a comment only where the CSS tokenizer reads one", () => {
+    const refused = [
+      'a{content:"/*"} b{background:url(http://h/x)} c{content:"*/"}',
+      "a{content:'/*'} b{background:url(http://h/x)} c{content:'*/'}",
+      "a{fill:url(#x/*)} b{background:url(http://h/x)} c{fill:url(#y*/)}",
+      "a{fill:URL(#x/*)} b{background:url(http://h/x)} c{fill:url(#y*/)}",
+      "a{fill:url(  #x/*)} b{background:url(http://h/x)} c{fill:url(#y*/)}",
+      '/**/url(#x/*) b{background:url(http://h/x)} */',
+      'a{content:"x"url(#y/*)} b{background:url(http://h/x)} */',
+      "a{x:xurl(#a/* ) /*/ url(http://h/x) */}",
+      "a{x:-url(#a/* ) /*/ url(http://h/x) */}",
+      "a{x:2url(#a/* ) /*/ url(http://h/x) */}",
+      "a{x:@url(#a/* ) /*/ url(http://h/x) */}",
+      "a{x:#url(#a/* ) /*/ url(http://h/x) */}",
+      "a{x:\u00e9url(#a/* ) /*/ url(http://h/x) */}",
+      "/**/*url(http://h/x)",
+      "a{b:xurl(#a url(http://h/x))}",
+    ];
+    for (const css of refused) expect([css, cssSafe(css)]).toEqual([css, false]);
+    const allowed = [
+      "a{fill:url(#g)}/* b{background:url(http://h/x)} */",
+      "/* x */url(#a) b{fill:red}",
+      "a{fill:url(#g)} /* open to the end url(http://h/x)",
+      'a{content:"open to the end',
+      "a{fill:url(#g",
+      "a{x:xurl(/* ) */#a)}",
+      'a{fill:url( "#g" )} /* "x */',
+    ];
+    for (const css of allowed) expect([css, cssSafe(css)]).toEqual([css, true]);
+  });
+
+  test("refuses a string with a line end, which the XML and HTML readers end at other places", () => {
+    for (const end of ["\n", "\r", "\f"]) {
+      const css = `a{background:url(#a) '${end}/* '; b:url(http://h/x); /* */`;
+      expect([css, cssSafe(css)]).toEqual([css, false]);
+      expect(cssSafe(`a{content:"x${end}"}`)).toBe(false);
+    }
+    expect(cssSafe("a{content:'x\ty'}")).toBe(true);
   });
 });
 
